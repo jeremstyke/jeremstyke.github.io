@@ -1301,13 +1301,15 @@ $('evc').addEventListener('click', () => {
 const SERC = { tl: n => 5000 * Math.pow(2, n - 1), pg: n => 25 + 5 * n, s: n => 150 + 50 * n };
 const SERN = { tl: [lang === 'fr' ? 'niveaux au total' : 'levels in total', '🏗️'], pg: [lang === 'fr' ? 'prestiges' : 'prestiges', '🔄'], s: [lang === 'fr' ? 'Studio niveau' : 'Studio level', '🛋️'] };
 const serM = id => /^(tl|pg|s)~(\d+)$/.exec(id);
+const plM = id => /^pl(\d+)~(\d+)$/.exec(id);
 const achProg = id => {
+  const pm = plM(id); if (pm) return [S.lv[+pm[1]] || 0, 50 * +pm[2]];
   const sm = serM(id); if (sm) { const th = SERC[sm[1]](+sm[2]); return [sm[1] === 'tl' ? S.lv.reduce((a, b) => a + b, 0) : sm[1] === 'pg' ? (S.pr || 0) : S.lv[0], th]; }
   const m = /^p(\d)$/.exec(id); if (m) return [S.lv[+m[1]] > 0 ? 1 : 0, 1];
   const mgc = S.mg.filter(Boolean).length, tl = S.lv.reduce((a, b) => a + b, 0);
   return ({ mgr1: [mgc, 1], s10: [S.lv[0], 10], s25: [S.lv[0], 25], s50: [S.lv[0], 50], mgr5: [mgc, 5], mgr10: [mgc, 10], pr1: [S.lv[14] > 0 ? 1 : 0, 1], pr5: [S.lv[19] > 0 ? 1 : 0, 1], st7: [S.streak, 7], fr1: [S.ref_n, 1], fr5: [S.ref_n, 5], pg1: [S.pr, 1], pg3: [S.pr, 3], pg5: [S.pr, 5], pg10: [S.pr, 10], p30: [S.lv[29] > 0 ? 1 : 0, 1], p45: [S.lv[44] > 0 ? 1 : 0, 1], s75: [S.lv[0], 75], s100: [S.lv[0], 100], s150: [S.lv[0], 150], tl100: [tl, 100], tl500: [tl, 500], tl1000: [tl, 1000], tl2500: [tl, 2500], p35: [S.lv[34] > 0 ? 1 : 0, 1], p40: [S.lv[39] > 0 ? 1 : 0, 1], p50: [S.lv[49] > 0 ? 1 : 0, 1], p55: [S.lv[54] > 0 ? 1 : 0, 1], p60: [S.lv[59] > 0 ? 1 : 0, 1], mgr20: [mgc, 20], mgr30: [mgc, 30], mgr45: [mgc, 45], mgr60: [mgc, 60], st3: [S.streak, 3], st14: [S.streak, 14], st30: [S.streak, 30], fr10: [S.ref_n, 10], fr20: [S.ref_n, 20], pg15: [S.pr, 15], pg25: [S.pr, 25] })[id] || [0, 1];
 };
-const achInfo = id => { const sm = serM(id); if (sm) { const th = SERC[sm[1]](+sm[2]); const nm = SERN[sm[1]]; return [nm[1], sm[1] === 's' ? nm[0] + ' ' + fmt(th) : fmt(th) + ' ' + nm[0], lang === 'fr' ? 'Objectif sans fin' : 'Endless goal']; } const m = /^p(\d)$/.exec(id); return m ? ['🏆', L.names[+m[1]], L.achOwn] : (L.ach[id] || ['🏆', id, '']); };
+const achInfo = id => { const pm = plM(id); if (pm) return ['🏢', (L.names[+pm[1]] || '#' + (+pm[1] + 1)) + ' ' + (lang === 'fr' ? 'niveau ' : 'level ') + 50 * +pm[2], lang === 'fr' ? 'Objectif sans fin' : 'Endless goal']; const sm = serM(id); if (sm) { const th = SERC[sm[1]](+sm[2]); const nm = SERN[sm[1]]; return [nm[1], sm[1] === 's' ? nm[0] + ' ' + fmt(th) : fmt(th) + ' ' + nm[0], lang === 'fr' ? 'Objectif sans fin' : 'Endless goal']; } const m = /^p(\d)$/.exec(id); return m ? ['🏆', L.names[+m[1]], L.achOwn] : (L.ach[id] || ['🏆', id, '']); };
 const qReady = () => (S && S.q ? S.q.list.filter(x => !x.done && x.v >= x.t).length + (!S.q.all && S.q.list.length && S.q.list.every(x => x.done) ? 1 : 0) : 0);
 const readyIds = () => (S && S.defs ? S.defs.filter(d => !S.ach.includes(d.id) && achProg(d.id)[0] >= achProg(d.id)[1]).map(d => d.id) : []);
 const minTxt = m => '🪙 ~$' + fm(Math.max(rateNow() * 60 * m, 0.001 * m)) + ' (' + m + ' ' + L.minInc + ')';
