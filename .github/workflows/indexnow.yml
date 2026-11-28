@@ -1,0 +1,19 @@
+name: IndexNow
+on:
+  workflow_dispatch:
+    inputs:
+      host: {description: "Domaine", required: true}
+      key: {description: "Cle IndexNow", required: true}
+      urls: {description: "Adresses separees par des espaces", required: true}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Envoi
+        env: {H: "${{ inputs.host }}", K: "${{ inputs.key }}", U: "${{ inputs.urls }}"}
+        run: |
+          python3 - <<'PY' > body.json
+          import json, os
+          print(json.dumps({"host": os.environ["H"], "key": os.environ["K"], "keyLocation": f"https://{os.environ['H']}/{os.environ['K']}.txt", "urlList": os.environ["U"].split()}))
+          PY
+          curl -s -w "\nHTTP %{http_code}\n" -X POST https://api.indexnow.org/indexnow -H "Content-Type: application/json; charset=utf-8" --data @body.json
