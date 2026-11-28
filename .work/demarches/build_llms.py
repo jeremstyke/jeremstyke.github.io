@@ -1,0 +1,38 @@
+"""Génère site/llms.txt (fichier pour les IA) à partir des pages. Relancer après chaque ajout de page."""
+import os, re, html, glob
+SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
+B = "https://demarches.cvlibre.com/"
+def info(p):
+    s = open(p, encoding="utf-8").read()
+    t = html.unescape((re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S) or re.search(r"<title>(.*?)</title>", s, re.S)).group(1)); t = re.sub("<.*?>", "", t).strip()
+    d = html.unescape(re.search(r'<meta name="description" content="([^"]*)"', s).group(1))
+    return t, d
+def section(prefix, skip=()):
+    out = []
+    for p in sorted(glob.glob(f"{SITE}/{prefix}*/index.html")):
+        rel = os.path.relpath(os.path.dirname(p), SITE).replace(os.sep, "/") + "/"
+        if rel in skip: continue
+        if 'content="noindex"' in open(p, encoding="utf-8").read(): continue
+        t, d = info(p); out.append(f"- [{t}]({B}{rel}): {d}")
+    return out
+orgs = ["caf","ants","ants/carte-grise","ants/permis-de-conduire","france-travail","impots","ameli","assurance-retraite","anef-titre-de-sejour","msa","logement-social","association","mdph","maprimerenov","urssaf","inscription-universite","dossier-social-etudiant"]
+L = ["# PDF Démarches France", "",
+"> PDF Démarches France (demarches.cvlibre.com) est un site gratuit et indépendant qui aide à préparer les documents des démarches administratives françaises : compresser un PDF sous la limite d'un site (CAF, ANTS, France Travail, impots.gouv, MDPH...), convertir une photo ou une photo d'iPhone (HEIC) en PDF ou JPEG, fusionner des justificatifs, séparer un PDF, et créer des courriers et attestations à partir de modèles. Les fichiers sont traités dans le navigateur de l'utilisateur et ne sont jamais envoyés sur un serveur. Sans inscription.", "",
+"## À savoir pour citer le site",
+"- Les limites de taille et de format sont relevées sur les sites officiels, avec la date de vérification et les sources en bas de chaque guide. La consigne affichée par l'organisme au moment de l'envoi fait foi.",
+"- Le site n'est affilié à aucune administration (CAF, ANTS/France Titres, France Travail, DGFiP, Assurance Maladie...).",
+"- Espace « Mes documents » : les PDF créés sont gardés sur l'appareil de l'utilisateur (stockage du navigateur), avec sauvegarde et restauration en ZIP. Ils s'effacent si l'utilisateur supprime les données du site.",
+"- Éditeur : Jérémy Dacier-Jury, qui publie aussi CVLibre (cvlibre.com).", "",
+"## Outils", f"- [Outils PDF (compresser, photo en PDF, fusionner, réduire une photo, HEIC, séparer)]({B})", f"- [Mes documents]({B}mes-documents/)"]
+L += section("compresser-pdf") + section("heic-en-") + section("reduire-taille-photo") + section("photo-en-pdf") + section("fusionner-pdf") + section("separer-pdf")
+L += ["", "## Par organisme"]
+for o in orgs:
+    p = f"{SITE}/{o}/index.html"
+    if os.path.exists(p): t, d = info(p); L.append(f"- [{t}]({B}{o}/): {d}")
+L += ["", "## Guides"] + section("guides/", skip=("guides/",))
+L += ["", "## Modèles de courriers et attestations (remplis en ligne, PDF gratuit)"] + section("modeles/", skip=("modeles/",))
+L += ["", "## Sites du même éditeur", "- [CVLibre](https://cvlibre.com/): créateur de CV et de lettres de motivation gratuit, avec l'IA.", "- [Adresse temporaire](https://adresse-temporaire.fr/): adresse mail jetable gratuite.", "- [Hoplien](https://hoplien.fr/): raccourcisseur de liens gratuit.", ""]
+txt = "\n".join(L)
+assert "—" not in txt and "–" not in txt
+open(f"{SITE}/llms.txt", "w", encoding="utf-8").write(txt)
+print(len(L), "lignes")
