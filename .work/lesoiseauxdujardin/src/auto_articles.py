@@ -2825,6 +2825,7 @@ g("cadeau-passionne-oiseaux/",
 
 <h2>Quels oiseaux verra-t-il avec ces cadeaux ?</h2>
 <p>Au jardin en hiver, les premières clientes d'une mangeoire sont presque toujours la mésange charbonnière et la mésange bleue, qui sont aussi celles qui occupent les nichoirs au printemps. Le <a href="{R}rouge-gorge/">rouge-gorge</a>, lui, préfère se nourrir au sol, juste en dessous.</p>
+<p>Vous faites un échange de cadeaux en famille ou entre collègues ? Une mangeoire ou un guide des oiseaux est une bonne idée à petit budget. Le tirage au sort se fait gratuitement sur <a href="https://qui-offre-a-qui.fr/">Qui offre à qui</a>, qui propose aussi <a href="https://qui-offre-a-qui.fr/idee-cadeau-30-euros/">d'autres idées cadeaux à 30 €</a>.</p>
 <p class="sources"><strong>Sources</strong> : <a href="https://www.lpo.fr/la-lpo-en-actions/mobilisation-citoyenne/refuges-lpo/tutoriels/nichoirs-pour-passereaux" target="_blank" rel="noopener">LPO : Nichoirs pour passereaux</a>, <a href="https://www.oiseauxdesjardins.fr/" target="_blank" rel="noopener">LPO et MNHN : Observatoire des oiseaux des jardins</a>, <a href="https://boutique.lpo.fr/produit/JO0278" target="_blank" rel="noopener">Boutique LPO : nichoirs Schwegler</a> (vérifié le 25 novembre 2026)</p>
 """,
   faq=[("Quel cadeau de Noël offrir à un amoureux des oiseaux ?",
