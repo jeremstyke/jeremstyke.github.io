@@ -6,7 +6,7 @@ import html, json, re, sys
 ROOT = __file__.rsplit("/", 1)[0] + "/site/"
 g = json.load(open(sys.argv[1]))
 T = open(ROOT + "guides/taille-max-fichier-france-travail/index.html").read()
-E = lambda s: html.escape(s, quote=True)
+E = lambda s: html.escape(s, quote=False).replace('"', "&quot;")
 URL = f"https://demarches.cvlibre.com/guides/{g['slug']}/"
 s = T
 s = re.sub(r"<title>.*?</title>", f"<title>{E(g['title'])}</title>", s)
