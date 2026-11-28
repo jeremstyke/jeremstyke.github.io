@@ -1,0 +1,149 @@
+# Vraies vidéos YouTube (tutos de 2 à 5 minutes, format 16:9, sans voix, textes à l'écran).
+# Usage : python3 tuto.py <scenario> <port> <sortie_dir>
+# Le scénario est une fonction async plus bas (cvlibre_cv_ia, ...). On filme le vrai site servi en local,
+# avec un curseur et des légendes ajoutés dans la page. Les appels réseau sont simulés (aucun vrai lien, aucun vrai appel IA).
+# Le script écrit <sortie_dir>/rec.webm et <sortie_dir>/chapitres.json (secondes depuis le début de l'enregistrement).
+import asyncio, json, sys, time, os, glob, shutil
+from playwright.async_api import async_playwright
+
+W, H = 1600, 900
+CSS = """
+#tuto-cur{position:fixed;z-index:2147483647;width:26px;height:26px;margin:-4px 0 0 -4px;pointer-events:none;transition:transform .12s}
+#tuto-cur svg{width:26px;height:26px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+#tuto-cur.clic{transform:scale(.8)}
+#tuto-cap{position:fixed;z-index:2147483646;left:50%;bottom:34px;transform:translateX(-50%);max-width:1100px;background:rgba(15,23,42,.94);color:#fff;
+ font:600 30px/1.3 Inter,"Source Sans 3",Arial,sans-serif;padding:16px 30px;border-radius:16px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:opacity .3s}
+#tuto-cap small{display:block;font-weight:500;font-size:21px;opacity:.8;margin-top:4px}
+#tuto-cap:empty{opacity:0}
+#tuto-chap{position:fixed;z-index:2147483646;right:28px;top:96px;background:#FFD23F;color:#0F172A;font:800 20px Inter,Arial,sans-serif;padding:8px 16px;border-radius:10px}
+#tuto-chap:empty{display:none}
+"""
+JS = """(()=>{if(document.getElementById('tuto-cur'))return;const s=document.createElement('style');s.textContent=%s;
+const c=document.createElement('div');c.id='tuto-cur';c.innerHTML='<svg viewBox="0 0 24 24"><path d="M3 2l7 19 2.5-7.5L20 11z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+const p=document.createElement('div');p.id='tuto-cap';const h=document.createElement('div');h.id='tuto-chap';
+const add=()=>{document.head.appendChild(s);document.body.appendChild(c);document.body.appendChild(p);document.body.appendChild(h);
+ const x=sessionStorage.getItem('tuto-xy');if(x){const[a,b]=x.split(',');c.style.left=a+'px';c.style.top=b+'px'}};
+if(document.body)add();else document.addEventListener('DOMContentLoaded',add);
+addEventListener('mousemove',e=>{c.style.left=e.clientX+'px';c.style.top=e.clientY+'px';sessionStorage.setItem('tuto-xy',e.clientX+','+e.clientY)},true);
+addEventListener('mousedown',()=>c.classList.add('clic'),true);addEventListener('mouseup',()=>c.classList.remove('clic'),true);})()""" % json.dumps(CSS)
+
+class T:
+    def __init__(s, page): s.p = page; s.t0 = time.time(); s.chap = []; s.x = W // 2; s.y = H // 2
+    def now(s): return round(time.time() - s.t0, 1)
+    async def wait(s, sec): await s.p.wait_for_timeout(int(sec * 1000))
+    async def cap(s, txt, sub=""):
+        await s.p.evaluate("([t,u])=>{const e=document.getElementById('tuto-cap');if(e)e.innerHTML=t?(t+(u?'<small>'+u+'</small>':'')):''}", [txt, sub])
+    async def chapitre(s, titre):
+        s.chap.append((s.now(), titre))
+        await s.p.evaluate("t=>{const e=document.getElementById('tuto-chap');if(e)e.textContent=t}", titre)
+    async def move(s, x, y, steps=30):
+        await s.p.mouse.move(x, y, steps=steps); s.x, s.y = x, y
+    async def to(s, sel):
+        el = s.p.locator(sel).first
+        await el.scroll_into_view_if_needed(); await s.wait(.3)
+        b = await el.bounding_box()
+        await s.move(b["x"] + min(b["width"] / 2, 60), b["y"] + b["height"] / 2)
+        return el
+    async def click(s, sel, pause=.4):
+        el = await s.to(sel); await s.wait(pause)
+        await s.p.mouse.down(); await s.wait(.08); await s.p.mouse.up()
+        await s.wait(.5)
+    async def typ(s, sel, txt, delay=28):
+        await s.click(sel); await s.p.keyboard.type(txt, delay=delay)
+    async def scroll(s, dy, steps=25):
+        for _ in range(steps): await s.p.mouse.wheel(0, dy / steps); await s.wait(.03)
+
+# ---------- scénarios ----------
+CV_IA = {"cv": {"name": "Camille Martin", "title": "Vendeuse en prêt-à-porter", "email": "camille.martin@exemple.fr", "phone": "06 12 34 56 78", "city": "Lyon (69)", "link": "",
+  "summary": "Vendeuse depuis 4 ans en boutique de prêt-à-porter, à l'aise avec la clientèle et la caisse. Je cherche un poste de vendeuse ou de conseillère de vente dans une enseigne de mode à Lyon.",
+  "exp": [{"role": "Vendeuse", "company": "Boutique de prêt-à-porter", "city": "Lyon", "from": "2022", "to": "Aujourd'hui", "desc": "Accueil et conseil des clientes\nEncaissement et ouverture de la caisse\nMise en rayon et réception des livraisons\nParticipation aux inventaires"},
+          {"role": "Vendeuse saisonnière", "company": "Grand magasin", "city": "Lyon", "from": "2020", "to": "2022", "desc": "Renfort pendant les soldes et les fêtes\nConseil et vente au rayon femme"}],
+  "edu": [{"degree": "Bac pro Métiers du commerce et de la vente", "school": "Lycée professionnel", "from": "2017", "to": "2020", "desc": ""}],
+  "skills": ["Conseil client", "Encaissement", "Merchandising", "Gestion des stocks", "Travail en équipe"],
+  "langs": [{"name": "Anglais", "level": "Intermédiaire (B1)"}], "hobbies": "Couture, course à pied"}, "left": 4}
+
+async def cvlibre_cv_ia(t, base):
+    p = t.p
+    async def ia(route):
+        await asyncio.sleep(2.5)
+        await route.fulfill(status=200, content_type="application/json", body=json.dumps(CV_IA))
+    await p.route("**/cvlibre-ai-production.up.railway.app/fill", ia)
+    async def rw(route):
+        await asyncio.sleep(2)
+        await route.fulfill(status=200, content_type="application/json", body=json.dumps({"text": "Vendeuse en prêt-à-porter depuis 4 ans, je conseille les clientes avec le sourire, je tiens la caisse et je participe à la mise en valeur des collections. Je souhaite rejoindre une enseigne de mode à Lyon pour développer mes ventes et fidéliser la clientèle.", "left": 3}))
+    await p.route("**/cvlibre-ai-production.up.railway.app/rewrite", rw)
+    await p.goto(base + "/"); await t.wait(1.2)
+    await t.chapitre("1. Ouvrir CVLibre")
+    await t.cap("Allez sur cvlibre.com", "Gratuit, sans inscription, sans filigrane")
+    await t.move(800, 400); await t.wait(2.5)
+    await t.scroll(500); await t.wait(2); await t.scroll(-500); await t.wait(1)
+    await t.cap("Cliquez sur « Créer mon CV »")
+    await t.click('a.btn[href="/creer-un-cv/"]', pause=1)
+    await p.wait_for_load_state("networkidle"); await t.wait(1.5)
+    await t.chapitre("2. Remplir le CV avec l'IA")
+    await t.cap("Décrivez votre parcours en quelques lignes", "Ou ajoutez votre ancien CV en PDF ou en photo")
+    await t.wait(2)
+    await t.typ("#ai-text", "Je suis vendeuse depuis 2022 dans une boutique de vêtements à Lyon, avant j'ai fait les soldes et les fêtes au grand magasin pendant 2 ans. Bac pro commerce en 2020. Je parle un peu anglais, j'aime la couture.", delay=22)
+    await t.wait(1)
+    await t.cap("Cliquez sur « Remplir mon CV »", "L'IA travaille 5 à 15 secondes")
+    await t.click("#ai-go", pause=.8); await t.wait(4)
+    await t.cap("Votre CV est rempli", "Relisez toujours : l'IA peut se tromper")
+    await t.wait(3.5)
+    await t.chapitre("3. Vérifier et corriger")
+    await t.cap("Corrigez ce que vous voulez, l'aperçu suit en direct")
+    await t.click("#f-title"); await p.keyboard.press("End")
+    await p.keyboard.type(" et conseillère de vente", delay=40); await t.wait(2)
+    await t.scroll(600); await t.wait(2.5); await t.scroll(600); await t.wait(2)
+    await t.cap("Ajoutez une expérience ou une formation en un clic")
+    await t.to('[data-add="exp"]'); await t.wait(2.5)
+    await t.chapitre("4. Reformuler avec l'IA")
+    await t.cap("Une phrase vous plaît moyennement ?", "Cliquez sur « Reformuler avec l'IA » sous le texte")
+    await t.to('[data-k="summary"]'); await t.wait(2.5)
+    await t.click('[data-rw="summary"]', pause=.8); await t.wait(3.5)
+    await t.cap("Le texte est réécrit, vous gardez la main", "Modifiez-le librement ensuite")
+    await t.wait(4)
+    await t.chapitre("5. Choisir le modèle")
+    await t.cap("Changez de modèle", "33 modèles, tous gratuits")
+    async def modele(n):
+        if await p.locator("#tpl-cur").is_visible(): await t.click("#tpl-cur", pause=.6); await t.wait(1)
+        await t.click(f'[data-tpl="{n}"]:visible', pause=.6); await t.wait(2.5)
+    for n in ("classique", "sobre", "moderne"): await modele(n)
+    await t.cap("Choisissez la couleur")
+    sw = p.locator("#swatches button")
+    if await sw.count() > 2:
+        for i in (2, 4, 1):
+            b = await sw.nth(i).bounding_box()
+            if b: await t.move(b["x"] + b["width"] / 2, b["y"] + b["height"] / 2); await t.wait(.4); await sw.nth(i).click(); await t.wait(1.6)
+    await t.chapitre("6. Aller plus loin")
+    await t.cap("Avec le Pass CVLibre : adapter le CV à une offre, score ATS, traduction", "4,99 € pour 3 mois, sans abonnement")
+    await t.to("#tailor summary"); await t.wait(4.5)
+    await t.chapitre("7. Télécharger en PDF")
+    await t.cap("Téléchargez votre CV en PDF", "Sans filigrane, sans créer de compte")
+    await t.to("#print"); await t.wait(3)
+    await t.cap("C'est fini : votre CV est prêt en quelques minutes", "cvlibre.com")
+    await t.wait(3.5)
+
+SCEN = {"cvlibre_cv_ia": (cvlibre_cv_ia, {"cvlibre.consent": json.dumps({"t": 9e12, "v": "no"})})}
+
+async def main(name, port, out):
+    os.makedirs(out, exist_ok=True)
+    fn, ls = SCEN[name]
+    base = f"http://localhost:{port}"
+    async with async_playwright() as pw:
+        b = await pw.chromium.launch()
+        ctx = await b.new_context(viewport={"width": W, "height": H}, record_video_dir=out + "/raw", record_video_size={"width": W, "height": H}, locale="fr-FR")
+        await ctx.add_init_script(JS)
+        init = "".join(f"try{{localStorage.setItem({json.dumps(k)},{json.dumps(v)})}}catch(e){{}};" for k, v in ls.items())
+        await ctx.add_init_script(init)
+        # rien ne sort vers Internet : pubs, polices externes, statistiques
+        await ctx.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base) else (r.abort() if "railway.app" not in r.request.url else r.fallback()))
+        p = await ctx.new_page(); t = T(p)
+        await fn(t, base)
+        await ctx.close(); await b.close()
+    raw = glob.glob(out + "/raw/*.webm")[0]
+    shutil.move(raw, out + "/rec.webm"); shutil.rmtree(out + "/raw")
+    json.dump(t.chap, open(out + "/chapitres.json", "w"), ensure_ascii=False)
+    print("ok", t.chap)
+
+if __name__ == "__main__":
+    asyncio.run(main(sys.argv[1], int(sys.argv[2]), sys.argv[3]))
