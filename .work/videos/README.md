@@ -3,7 +3,7 @@
 Règles fixées par Jeremy (28 nov 2026) :
 - Chaîne YouTube « Jeremstyke » (Tech), publiée via le connecteur **Buffer** (organisation « My organization », chaîne YouTube « Jeremstyke », id 6b0a93758541f09ecbd081b6).
 - Seulement **CVLibre, Hoplien et Adresse temporaire** (adresse-temporaire.fr, ajouté le 28 nov 2026) sur cette chaîne : ce sont les 3 sites avec une offre payante. Qui offre à qui garde SA chaîne, via Metricool : ne jamais publier Qui offre à qui ici.
-- **3 vidéos par semaine maximum** (limite Buffer gratuite selon Jeremy) : lundi, mercredi, vendredi à 12h30 (Europe/Paris). Tourner entre les 3 sites : chaque semaine, un de chaque (ordre de la semaine : le site dont la dernière vidéo est la plus ancienne passe en premier).
+- **3 vidéos par semaine maximum** (limite Buffer gratuite selon Jeremy) : lundi, mercredi, vendredi à 12h30 (Europe/Paris). Règle du 28 nov 2026 : **1 vraie vidéo (le mercredi) + 2 Shorts (lundi et vendredi)**, chaque semaine un site différent pour la vraie vidéo. Tourner entre les 3 sites : chaque semaine, un de chaque (ordre de la semaine : le site dont la dernière vidéo est la plus ancienne passe en premier).
 - Shorts verticaux 1080x1920, 15 à 25 s, en « vous », sans tiret long ni demi-cadratin.
 - Les liens ne sont pas cliquables dans les Shorts : écrire « Lien dans la bio de la chaîne » + hoplien.fr/cvlibre (CVLibre), hoplien.fr (Hoplien) ou adresse-temporaire.fr (Adresse temporaire).
 - Ne jamais inventer une fonction : ne montrer que ce que le site fait vraiment (capturé en local).
@@ -24,3 +24,11 @@ Règles fixées par Jeremy (28 nov 2026) :
 CVLibre : lettre de motivation gratuite, CV adapté à une offre avec l'IA, modèles de CV, CV sans expérience, CV étudiant, CV en anglais (versions UK/US), télécharger son CV en PDF, mail de candidature, lettre de démission, relance après entretien.
 Hoplien : QR code gratuit qui n'expire pas, QR code de menu restaurant, QR code avis Google, lien WhatsApp direct, lien en bio Instagram/TikTok, nom personnalisé pour un lien, suivre les clics, vérifier un lien avant de cliquer, Hoplien dans ChatGPT/Claude (connecteur IA), installer l'appli Hoplien.
 Adresse temporaire : adresse mail jetable en 1 clic sans inscription, recevoir un code de confirmation sans donner son vrai e-mail, éviter le spam des newsletters et des essais gratuits, réserver une adresse à son nom (compte gratuit), plusieurs adresses avec le Premium, recevoir ses mails sur Telegram, installer l'appli. Jamais de sujet pour contourner un bannissement, créer de faux comptes ou rester « indétectable ».
+
+## Vraies vidéos (règle du 28 nov 2026)
+Tutos de 1 min 30 à 5 min, format 16:9 1920x1080, SANS VOIX (choix de Jeremy : la seule voix de synthèse disponible ici prononce mal le français), textes à l'écran, curseur visible, chapitres.
+1. Écrire un scénario dans `tuto.py` (une fonction async par vidéo, voir `cvlibre_cv_ia`) : vrai site servi en local, appels réseau simulés avec des réponses crédibles, `t.chapitre()`, `t.cap()`, `t.click()`, `t.typ()`. Ajouter le scénario au dictionnaire SCEN.
+2. `python3 tuto.py <scenario> <port> /home/claude/videos/<dossier>` puis vérifier 6 à 8 images extraites (légendes lisibles, rien de cassé).
+3. `python3 tuto_render.py <dossier> /home/claude/videos/<fichier>.mp4 "<titre>" "<sous-titre>" "<site>" "<fond>" "<accent>"` : carte de titre, enregistrement, carte de fin, piste muette, et `<fichier>.mp4.chapitres.txt`.
+4. MP4 dans videos/ de ce dépôt, push, attendre 1 minute, puis Buffer create_post : metadata.youtube.type **regularVideo**, categoryId 26, titre SEO (sans #shorts), description avec le lien Hoplien du site (hoplien.fr/cvlibre, hoplien.fr/adresse-temporaire, hoplien.fr), les chapitres et 3 à 5 hashtags.
+Idées : CVLibre (lettre de motivation avec l'IA, adapter son CV à une offre, CV sans expérience), Hoplien (créer un QR code pour son commerce, suivre les clics d'un lien, lien personnalisé), Adresse temporaire (s'inscrire sans donner son e-mail, réserver son adresse, recevoir ses mails sur Telegram).
