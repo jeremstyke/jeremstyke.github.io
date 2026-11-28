@@ -1,0 +1,13 @@
+name: Verif
+on:
+  workflow_dispatch:
+    inputs:
+      url: {description: "Adresse", required: true}
+      body: {description: "Corps JSON (POST si rempli)", required: false}
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    steps:
+      - env: {U: "${{ inputs.url }}", B: "${{ inputs.body }}"}
+        run: |
+          if [ -n "$B" ]; then curl -s -m 60 -w "\nHTTP %{http_code}\n" -X POST "$U" -H "content-type: application/json" -H "origin: https://demarches.cvlibre.com" --data "$B"; else curl -s -m 60 -w "\nHTTP %{http_code}\n" "$U"; fi
