@@ -266,10 +266,11 @@ g("comment-choisir-rollator/",
 
 AUTO_META['planche-de-bain/'] = ('🛁', 'ciel')
 g("planche-de-bain/",
-  "Planche de bain senior : bien choisir et utiliser en sécurité",
-  "Planche de bain pour senior : comment bien la choisir",
-  "Planche de bain, siège de baignoire pivotant ou élévateur : comment choisir selon la largeur de la baignoire, bien la régler et entrer dans le bain sans risque.",
+  "Planche de bain pour personne âgée : la choisir et l'utiliser",
+  "Planche pour baignoire pour personne âgée : comment bien la choisir",
+  "Planche pour baignoire pour personne âgée : mesures à prendre, réglage, poignée et charge maximale. Nos conseils, 3 modèles vendus en France et les gestes sûrs.",
   """
+<p><strong>En bref</strong> : une planche de bain se pose en travers de la baignoire pour se laver assis, sans descendre au fond. La plupart des modèles mesurent autour de 70 cm de long et s'adaptent, grâce à des butées réglables, à une baignoire d'environ 40 à 62 cm de large à l'intérieur ; ils supportent souvent 150 kg. Chez Vieillir chez soi, nous conseillons un modèle avec poignée et assise ajourée, et une barre d'appui fixée au mur à l'endroit où l'on enjambe.</p>
 <p>La baignoire est souvent le premier endroit de la maison qui pose problème : il faut enjamber un rebord haut, s'asseoir au fond puis se relever sur une surface glissante. Une planche de bain permet de continuer à se laver dans sa baignoire en restant assis, sans gros travaux. Encore faut-il choisir le bon modèle et bien l'installer.</p>
 {CTA}
 <h2>Planche, siège ou élévateur : les différentes solutions</h2>
@@ -286,6 +287,20 @@ g("planche-de-bain/",
 <p>Son assise tourne sur elle-même. On s'assoit face à l'extérieur de la baignoire, les pieds au sol, puis on fait pivoter l'assise pour faire passer les jambes. Ce geste est souvent plus facile que de soulever les jambes au-dessus du rebord. Beaucoup de modèles ont un dossier, et certains des accoudoirs, ce qui rassure. <a href="{AMZ:siege de baignoire pivotant}" """ + A + """>Voir les sièges de baignoire pivotants</a>.</p>
 <h3>L'élévateur de bain</h3>
 <p>L'élévateur de bain est un siège qui descend doucement au fond de la baignoire, puis remonte la personne à la hauteur du rebord (voir notre <a href="{R}meilleur-elevateur-de-bain/">comparatif des élévateurs de bain</a>). Il permet de garder le plaisir du bain quand se relever seul n'est plus possible. C'est un équipement plus important : avant de l'acheter, demandez l'avis d'un ergothérapeute, qui vérifiera qu'il convient à la personne et à la baignoire. <a href="{AMZ:elevateur de bain}" """ + A + """>Voir les élévateurs de bain</a>.</p>
+<h2>Trois planches de bain vendues en France</h2>
+<p>Ces trois modèles sont vendus sur Amazon.fr. Les caractéristiques viennent des fiches du revendeur ou du vendeur, sans test en main ; comparez toujours avec les mesures de votre baignoire.</p>
+<table><thead><tr><th>Modèle</th><th>Dimensions</th><th>Largeur intérieure de baignoire</th><th>Charge maximale</th><th>Poignée</th></tr></thead><tbody>
+<tr><td>Invacare Marina</td><td>69 x 33 cm, 1,6 kg</td><td>40 à 62 cm</td><td>150 kg</td><td>Oui, avec porte-savon</td></tr>
+<tr><td>ACXIN planche de bain</td><td>Non précisé</td><td>41 à 63 cm (réglage annoncé)</td><td>150 kg</td><td>Oui, avec porte-savon et plateau tournant</td></tr>
+<tr><td>YARDIN planche de bain</td><td>70 x 31 cm</td><td>Non précisé</td><td>150 kg</td><td>Oui, avec porte-savon</td></tr>
+</tbody></table>
+<p><strong>Invacare Marina</strong> : selon la fiche de la Pharmacie GDD, ses quatre pieds se repositionnent pour s'adapter à la largeur de la baignoire, l'assise est antidérapante et percée pour que l'eau s'écoule, et la poignée latérale se clipse au montage. C'est le modèle d'une marque de matériel médical, le plus simple à recommander à un proche. Une version XL existe pour les baignoires plus larges.</p>
+<p><a href="{AMZ:Invacare Marina planche de bain}" """ + A + """>Voir la planche Invacare Marina sur Amazon</a></p>
+<p><strong>ACXIN</strong> : le vendeur annonce un réglage de 41 à 63 cm et un plateau tournant, qui aide à pivoter pour passer les jambes. Utile pour une personne qui a du mal à tourner sur une surface fixe.</p>
+<p><a href="{AMZ:ACXIN planche de bain plaque tournante}" """ + A + """>Voir la planche ACXIN sur Amazon</a></p>
+<p><strong>YARDIN</strong> : 70 x 31 cm en polypropylène selon le vendeur, avec poignée et porte-savon. Une planche classique, à choisir si votre baignoire est standard.</p>
+<p><a href="{AMZ:YARDIN planche de bain personnes agees}" """ + A + """>Voir la planche YARDIN sur Amazon</a></p>
+
 <h2>Bien mesurer la baignoire avant d'acheter</h2>
 <p>C'est l'erreur la plus fréquente : une planche trop courte qui ne tient pas sur les rebords, ou trop longue qui dépasse dans le passage. Avant de commander, prenez quelques mesures.</p>
 <ul>
@@ -328,8 +343,10 @@ g("planche-de-bain/",
 <h2>Demander conseil</h2>
 <p>Si la personne a des difficultés à se tenir assise, des douleurs importantes, ou si elle a déjà chuté, parlez-en à son médecin traitant. Il peut orienter vers un ergothérapeute, qui vient au domicile, observe les gestes dans la vraie salle de bains et propose l'équipement le plus adapté. Certaines aides techniques peuvent être financées en partie : renseignez-vous auprès du médecin, du pharmacien, de la mutuelle et des services sociaux.</p>
 <p>Si la baignoire est remplacée un jour par une douche, notre <a href="{R}meilleur-siege-de-douche/">comparatif des sièges de douche</a> vous aidera à choisir la suite.</p>
+<p class="sources"><strong>Sources</strong> : <a href="https://www.pharma-gdd.com/fr/planche-de-bain-poignee/4028698114270" target="_blank" rel="noopener">Pharmacie GDD, planche de bain avec poignée Invacare</a>, <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F37501" target="_blank" rel="noopener">Service-Public, MaPrimeAdapt'</a> (vérifié le 30 novembre 2026)</p>
 """,
-  faq=[("Quelle est la différence entre une planche de bain et un siège de baignoire ?", "La planche se pose sur les rebords et n'a pas de dossier. Le siège de baignoire, suspendu ou pivotant, offre souvent un dossier et parfois des accoudoirs, ce qui rassure davantage."),
+  faq=[("Quelle charge maximale pour une planche de bain ?", "Les planches de bain courantes supportent souvent 150 kg selon les fabricants, et certains modèles renforcés davantage. Choisissez une charge nettement supérieure au poids de la personne et vérifiez-la sur la fiche du modèle exact."),
+       ("Quelle est la différence entre une planche de bain et un siège de baignoire ?", "La planche se pose sur les rebords et n'a pas de dossier. Le siège de baignoire, suspendu ou pivotant, offre souvent un dossier et parfois des accoudoirs, ce qui rassure davantage."),
        ("Comment savoir si une planche de bain est compatible avec ma baignoire ?", "Mesurez la largeur extérieure et intérieure de la baignoire, ainsi que ses rebords, puis comparez avec les dimensions et la plage de réglage indiquées par le fabricant."),
        ("Quand faut-il remplacer la baignoire par une douche ?", "Quand passer les jambes par-dessus le rebord devient difficile, même assis, ou après une glissade. Une douche de plain-pied supprime cet obstacle. Un ergothérapeute peut vous conseiller.")],
   short="Planche de bain", cat="Salle de bains")
@@ -1533,10 +1550,11 @@ g("meilleur-detecteur-de-chute/",
 
 AUTO_META['pince-de-prehension/'] = ('🦾', 'sable')
 g("pince-de-prehension/",
-  "Pince de préhension : bien la choisir pour éviter de se baisser",
-  "Pince de préhension : comment bien la choisir ?",
-  "Longueur, aimant, mâchoires, modèle pliant : nos conseils pour choisir une pince de préhension qui vous évite de vous baisser ou de monter sur un escabeau.",
+  "Pince pour ramasser sans se baisser : laquelle choisir en 2026 ?",
+  "Pince de préhension : la pince pour ramasser sans se baisser",
+  "Pince pour ramasser sans se baisser : 60 ou 80 cm, aimant, pliante ? Nos conseils, 4 modèles vendus en France et une idée de cadeau de Noël vraiment utile.",
   """
+<p><strong>En bref</strong> : pour ramasser sans se baisser, prenez une pince de préhension d'environ 75 à 90 cm si vous restez debout, ou d'environ 60 cm si vous ramassez depuis votre fauteuil. Une gâchette qui se serre à pleine main, des mâchoires caoutchoutées et un petit aimant au bout couvrent la plupart des besoins. Chez Vieillir chez soi, nous conseillons d'en garder une à chaque endroit où l'on fait tomber des objets : près du fauteuil, du lit et dans la cuisine.</p>
 <p>Ramasser une lettre tombée par terre, attraper un paquet en haut du placard, récupérer une chaussette sous le lit : ces gestes banals deviennent fatigants, voire risqués, quand le dos ou les genoux se font moins souples ou quand l'équilibre est moins sûr. Se pencher très bas ou monter sur une chaise fait partie des situations où l'on peut perdre l'équilibre. La pince de préhension, aussi appelée pince à long manche ou ramasse-objets, est une aide technique toute simple qui prolonge le bras et permet de saisir un objet sans se baisser ni grimper. Voici comment choisir un modèle adapté à la personne et à ses habitudes.</p>
 {CTA}
 <h2>À quoi sert une pince de préhension ?</h2>
@@ -1572,7 +1590,27 @@ g("pince-de-prehension/",
 <tr><td>Après une prothèse de hanche</td><td>Pince longue, avec les autres aides prescrites</td><td>Limite les flexions déconseillées</td></tr>
 </tbody></table>
 
-<h2>Notre sélection de types de pinces</h2>
+<h2>Quatre modèles vendus en France</h2>
+<p>Voici quatre pinces que l'on trouve sur Amazon.fr, avec les caractéristiques lues sur les fiches des fabricants et des revendeurs, sans test en main. Les fiches ne donnent pas toujours le poids : nous l'indiquons comme non précisé.</p>
+<table><thead><tr><th>Modèle</th><th>Longueur</th><th>Aimant</th><th>Pliante</th><th>Le bon choix si...</th></tr></thead><tbody>
+<tr><td>Homecraft Pick-Up</td><td>75 cm ou 90 cm</td><td>Oui, petit embout</td><td>Non</td><td>vous voulez une pince de pharmacie classique, avec clip pour le déambulateur</td></tr>
+<tr><td>Aidapt Deluxe</td><td>889 mm (environ 89 cm)</td><td>Non précisé</td><td>Non</td><td>vous ramassez surtout debout et cherchez une grande longueur</td></tr>
+<tr><td>com-four en aluminium</td><td>76 cm</td><td>Oui</td><td>Non</td><td>vous voulez une pince légère en aluminium, aussi pour le jardin</td></tr>
+<tr><td>Helping Hand Classic Folding Reacher Pro</td><td>68 cm</td><td>Non précisé</td><td>Oui</td><td>vous voulez l'emporter dans un sac ou le panier du rollator</td></tr>
+</tbody></table>
+<p><strong>Homecraft Pick-Up</strong> : selon la fiche de la Pharmacie GDD, ses mâchoires sont garnies de caoutchouc antidérapant avec des crans, la gâchette demande peu d'effort et un clip permet de l'accrocher à un cadre de marche, un fauteuil roulant ou une barrière de lit. C'est la plus complète pour un usage quotidien à la maison.</p>
+<p><a href="{AMZ:Homecraft Pick-Up pince de prehension 75 cm}" """ + A + """>Voir la Homecraft Pick-Up sur Amazon</a></p>
+<p><strong>Aidapt Deluxe</strong> : avec près de 89 cm, c'est la plus longue des quatre. Elle convient à une personne grande, ou qui doit éviter de plier le dos et les hanches. Plus longue, elle demande un peu plus de force au poignet pour tenir l'objet au bout.</p>
+<p><a href="{AMZ:Aidapt Deluxe pince de prehension}" """ + A + """>Voir l'Aidapt Deluxe sur Amazon</a></p>
+<p><strong>com-four en aluminium</strong> : 76 cm et un aimant au bout, pour une personne qui bricole ou jardine et ramasse aussi des vis ou des clous.</p>
+<p><a href="{AMZ:com-four pince de prehension aluminium aimant 76 cm}" """ + A + """>Voir la pince com-four sur Amazon</a></p>
+<p><strong>Helping Hand Classic Folding Reacher Pro</strong> : 68 cm et repliable, c'est la pince à emporter en courses, en voyage ou chez le médecin.</p>
+<p><a href="{AMZ:Helping Hand Classic Folding Reacher Pro}" """ + A + """>Voir la pince pliante Helping Hand sur Amazon</a></p>
+
+<h2>Une idée de cadeau de Noël utile</h2>
+<p>Une pince de préhension n'a rien de spectaculaire sous le sapin, et c'est justement ce qui la rend précieuse : c'est le genre d'objet que l'on n'achète pas pour soi, mais que l'on utilise ensuite tous les jours. Offrez-la avec un enfile-bas ou un chausse-pied à long manche, ou glissez-la avec un cadeau plus personnel. Présentez-la simplement comme un outil pratique, pas comme un signe que la personne vieillit. Pour d'autres idées dans le même esprit, voyez nos <a href="{R}cadeau-noel-personne-agee-a-domicile/">cadeaux de Noël pour une personne âgée qui vit chez elle</a>.</p>
+
+<h2>Les autres types de pinces</h2>
 <p>Pour un usage courant à la maison, une <strong>pince de préhension classique d'environ 80 cm</strong> avec des embouts antidérapants couvre la plupart des besoins. <a href="{AMZ:pince de prehension senior}" """ + A + """>Voir les pinces de préhension</a>.</p>
 <p>Si vous laissez souvent tomber des clés ou des épingles, choisissez une <strong>pince avec aimant</strong>. <a href="{AMZ:pince de prehension aimant}" """ + A + """>Voir les pinces avec aimant</a>.</p>
 <p>Pour l'emporter partout, une <strong>pince pliante</strong> trouve sa place dans le panier du rollator. <a href="{AMZ:pince de prehension pliante}" """ + A + """>Voir les pinces pliantes</a>.</p>
@@ -1590,8 +1628,10 @@ g("pince-de-prehension/",
 
 <h2>Demander conseil</h2>
 <p>Si les difficultés à se baisser ou à attraper les objets sont récentes, ou si elles s'aggravent, parlez-en à votre médecin traitant. Un ergothérapeute peut évaluer les gestes du quotidien, proposer les aides techniques les plus adaptées et conseiller un réaménagement du logement ; depuis juillet 2023, les ergothérapeutes peuvent d'ailleurs prescrire certaines aides techniques, sous conditions. Le kinésithérapeute et le pharmacien sont aussi de bon conseil pour choisir et apprendre à utiliser ce type d'aide.</p>
+<p class="sources"><strong>Sources</strong> : <a href="https://www.pharma-gdd.com/fr/homecraft-pick-up-pince-de-prehension-long-manche" target="_blank" rel="noopener">Pharmacie GDD, fiche Homecraft Pick-Up</a>, <a href="https://www.pharma-gdd.com/fr/pince-de-prehension-pliante-euromedis" target="_blank" rel="noopener">Pharmacie GDD, pince de préhension pliante</a> (vérifié le 30 novembre 2026)</p>
 """,
-  faq=[("Quelle longueur de pince de préhension choisir ?", "Pour ramasser un objet en restant assis, une pince d'environ 60 cm suffit. Pour atteindre le sol debout sans se pencher, ou un objet en hauteur, préférez une pince plus longue, autour de 75 à 90 cm. Plus elle est longue, plus l'objet paraît lourd au bout : avec peu de force dans les mains, une longueur moyenne est un bon compromis."),
+  faq=[("Quelle pince pour ramasser sans se baisser ?", "Une pince de préhension d'environ 75 à 90 cm, avec une gâchette à pleine main et des mâchoires antidérapantes, permet de ramasser au sol en restant debout et bien droit. Pour ramasser depuis un fauteuil, une pince d'environ 60 cm est plus maniable."),
+       ("Quelle longueur de pince de préhension choisir ?", "Pour ramasser un objet en restant assis, une pince d'environ 60 cm suffit. Pour atteindre le sol debout sans se pencher, ou un objet en hauteur, préférez une pince plus longue, autour de 75 à 90 cm. Plus elle est longue, plus l'objet paraît lourd au bout : avec peu de force dans les mains, une longueur moyenne est un bon compromis."),
        ("Une pince de préhension avec aimant est-elle utile ?", "Oui si vous faites souvent tomber de petits objets métalliques comme des clés ou des épingles. Par prudence, si vous portez un stimulateur cardiaque ou un autre appareil implanté, demandez conseil à votre médecin avant d'utiliser un aimant près de vous."),
        ("Peut-on soulever un objet lourd avec une pince de préhension ?", "Non. La pince est conçue pour des objets légers. Un objet lourd ou fragile risque de glisser des mâchoires. Pour ce qui est lourd, mieux vaut le ranger à hauteur de taille ou demander de l'aide.")],
   short="Pince de préhension", cat="Vie quotidienne")
@@ -3107,7 +3147,7 @@ g("teleassistance-comment-ca-marche/",
 <ul>
 <li><strong>Le bouton reste sur la table de nuit.</strong> C'est de loin la plus fréquente. Un pendentif qu'on enlève pour dormir ou pour se doucher ne sert à rien la nuit ni dans la salle de bains, là où l'on tombe le plus. Vérifiez qu'il est étanche et prévu pour être gardé sous la douche.</li>
 <li><strong>Personne ne teste.</strong> Faites un essai à l'installation, puis de temps en temps, en prévenant la plateforme. On vérifie que le signal passe depuis le jardin, la cave ou la salle de bains.</li>
-<li><strong>La liste des proches n'est pas à jour.</strong> Un voisin qui a déménagé, un numéro qui a changé : mettez la fiche à jour dès que quelque chose bouge.</li>
+<li><strong>La liste des proches n'est pas à jour.</strong> Un voisin qui a déménagé, un numéro qui a changé : mettez la fiche à jour dès que quelque chose bouge. Pour les secours, gardez aussi à la maison notre <a href="{R}fiche-urgence-personne-agee/">fiche d'urgence à imprimer pour une personne âgée</a>, avec les traitements et les contacts.</li>
 <li><strong>Les clés.</strong> Si personne ne peut entrer, les secours devront forcer la porte. Une boîte à clés sécurisée à code, fixée près de l'entrée, règle souvent le problème.</li>
 <li><strong>La personne n'en veut pas.</strong> Imposer un bouton, c'est prendre le risque qu'il finisse dans un tiroir. Présentez-le comme ce qui permet de rester chez soi, pas comme un signe de faiblesse, et laissez-la choisir entre bracelet et pendentif.</li>
 </ul>
@@ -3590,7 +3630,7 @@ g("personne-agee-qui-tombe-la-nuit/",
 <li><strong>Le lit trop bas ou trop haut.</strong> Assis au bord, les pieds doivent être à plat au sol, genoux à peu près à angle droit.</li>
 </ul>
 <h2>Et si votre proche vit seul ?</h2>
-<p>Le plus grand danger d'une chute la nuit, c'est de rester au sol des heures sans pouvoir appeler. Un service de téléassistance, avec un médaillon ou une montre portés en permanence, permet de joindre une centrale d'écoute à toute heure. Certains appareils détectent aussi la chute automatiquement. Pour comprendre les différences, lisez notre guide <a href="{R}teleassistance-comment-ca-marche/">téléassistance : comment ça marche</a> et notre <a href="{R}meilleur-detecteur-de-chute/">comparatif des détecteurs de chute</a>. <a href="{AMZ:montre detection de chute senior}" """ + A + """>Voir les montres avec détection de chute</a></p>
+<p>Le plus grand danger d'une chute la nuit, c'est de rester au sol des heures sans pouvoir appeler. Un service de téléassistance, avec un médaillon ou une montre portés en permanence, permet de joindre une centrale d'écoute à toute heure. Certains appareils détectent aussi la chute automatiquement. Pour comprendre les différences, lisez notre guide <a href="{R}teleassistance-comment-ca-marche/">téléassistance : comment ça marche</a> et notre <a href="{R}meilleur-detecteur-de-chute/">comparatif des détecteurs de chute</a>. Posez enfin près du lit ou sur le réfrigérateur une <a href="{R}fiche-urgence-personne-agee/">fiche d'urgence avec les traitements et les personnes à prévenir</a> : les secours la trouvent tout de suite. <a href="{AMZ:montre detection de chute senior}" """ + A + """>Voir les montres avec détection de chute</a></p>
 <p>Notre conseil : si votre proche est déjà tombé, commencez par la veilleuse et le moyen d'alerte. La veilleuse réduit le risque de chute, l'alerte réduit la gravité si elle arrive quand même. Les deux ensemble coûtent peu et rassurent tout le monde.</p>
 <h2>Quand faut-il consulter ?</h2>
 <p>Parlez-en au médecin traitant dès la première chute, même sans blessure, et plus encore si :</p>
@@ -4446,7 +4486,7 @@ g("cadeau-noel-personne-agee-a-domicile/",
 <li><strong>Encore un objet à ranger.</strong> Quand la maison est déjà pleine, préférez un cadeau qui se consomme ou un moment partagé : un repas, une sortie, une journée pour faire ensemble le tri ou les petits travaux.</li>
 <li><strong>Acheter trop tard.</strong> Les commandes de mi-décembre arrivent parfois après le 25. Le Black Friday, le 27 novembre, est un bon moment pour comparer et commander tôt, à condition de vérifier que le prix affiché est vraiment intéressant : voyez notre <a href="{R}black-friday-2026-materiel-maintien-domicile/">liste du matériel de maintien à domicile à surveiller pendant le Black Friday</a>.</li>
 </ul>
-<p>Si le cadeau est pour un grand-parent très âgé, chez lui ou en EHPAD, voyez nos <a href="{R}cadeau-noel-grand-parent-plus-de-80-ans/">idées de cadeaux de Noël pour un grand-parent de plus de 80 ans</a>. Pour d'autres idées valables toute l'année, consultez notre guide <a href="{R}cadeau-personne-agee/">cadeau pour une personne âgée</a>, et pour repérer ce qui manque dans la maison, notre <a href="{R}amenager-logement-personne-agee/">guide pour aménager le logement pièce par pièce</a>.</p>
+<p>Si le cadeau est pour un grand-parent très âgé, chez lui ou en EHPAD, voyez nos <a href="{R}cadeau-noel-grand-parent-plus-de-80-ans/">idées de cadeaux de Noël pour un grand-parent de plus de 80 ans</a>. Pour d'autres idées valables toute l'année, consultez notre guide <a href="{R}cadeau-personne-agee/">cadeau pour une personne âgée</a>, et pour repérer ce qui manque dans la maison, notre <a href="{R}amenager-logement-personne-agee/">guide pour aménager le logement pièce par pièce</a>. Et si un proche s'occupe d'elle au quotidien, pensez à lui aussi : voyez nos <a href="{R}cadeau-aidant-familial/">idées de cadeaux pour un aidant familial</a>.</p>
 <p>Si vous faites un échange de cadeaux en famille, le tirage au sort de <a href="https://qui-offre-a-qui.fr/">Qui offre à qui</a> est gratuit et se fait en 2 minutes : chacun sait pour qui il cherche, et personne n'oublie la personne âgée de la famille.</p>
 """,
   faq=[("Quel cadeau de Noël offrir à une personne âgée qui vit seule chez elle ?", "Un cadeau qui facilite l'hiver à la maison : veilleuses à détecteur pour les nuits, plaid chauffant avec arrêt automatique, bottines fermées, cadre photo connecté pour recevoir les photos de la famille. Si elle est plus fragile, un bouton d'appel d'urgence offert à plusieurs, après en avoir parlé avec elle."),

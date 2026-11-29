@@ -195,10 +195,11 @@ g("deambulateur-ou-rollator/",
   short="Déambulateur ou rollator", cat="Se déplacer")
 
 g("barre-d-appui-salle-de-bain/",
-  "Barre d'appui salle de bain : comment la choisir et la placer",
-  "Barre d'appui pour la salle de bains : bien la choisir",
-  "Droite, coudée, relevable ou à ventouses : quelle barre d'appui choisir pour la douche et les toilettes, où la placer et comment la fixer solidement.",
+  "Barre d'appui salle de bain : modèle, hauteur et fixation sûre",
+  "Barre d'appui pour la salle de bain : bien la choisir et la placer",
+  "Barre d'appui salle de bain pour senior : droite, coudée ou relevable, à quelle hauteur la poser près des WC, comment la fixer, et 3 modèles vendus en France.",
   """
+<p><strong>En bref</strong> : pour la plupart des salles de bain, une barre droite vissée de 30 à 60 cm à l'entrée de la douche et une barre coudée ou relevable près des toilettes suffisent. Près des WC, les règles d'accessibilité reprises par le fabricant Delabie placent la barre entre 70 et 80 cm du sol. Chez Vieillir chez soi, nous déconseillons les barres à ventouses pour se relever : elles servent seulement à garder l'équilibre.</p>
 <p>Une barre d'appui coûte peu et change beaucoup de choses : on s'y tient pour entrer dans la douche, s'asseoir, se relever des toilettes. À condition de choisir le bon modèle et de bien la fixer.</p>
 {CTA}
 <h2>Les différents modèles</h2>
@@ -208,17 +209,24 @@ g("barre-d-appui-salle-de-bain/",
 <tr><td>Barre relevable</td><td>À côté des toilettes</td><td>Se relève contre le mur pour libérer le passage</td></tr>
 <tr><td>Barre à ventouses</td><td>Logement en location, appoint</td><td>Aide à l'équilibre, pas à supporter tout le poids</td></tr>
 </tbody></table>
-<p>La <strong>barre droite</strong> suffit dans la plupart des cas. <a href="{AMZ:barre d'appui droite inox}" """ + A + """>Voir les barres droites</a>. La <strong>barre coudée</strong> est pratique dans la douche, car elle offre une prise à plusieurs hauteurs. <a href="{AMZ:barre d'appui coudee douche}" """ + A + """>Voir les barres coudées</a>. La <strong>barre relevable</strong> se place à côté des toilettes quand il n'y a pas de mur proche. <a href="{AMZ:barre d'appui relevable wc}" """ + A + """>Voir les barres relevables</a>.</p>
+<h2>Nos trois choix, un par usage</h2>
+<p>Trois barres du fabricant français Pellet, vendues sur Amazon.fr. Les caractéristiques sont celles des fiches du vendeur, sans test en main.</p>
+<p><strong>Pour l'entrée de la douche : Pellet barre d'appui droite 600 mm en inox brossé.</strong> La barre droite suffit dans la plupart des cas, et l'inox ne rouille pas dans une pièce humide. Si la place manque, une barre de 30 cm fait l'affaire.</p>
+<p><a href="{AMZ:Pellet barre appui 600 mm inox brosse}" """ + A + """>Voir la barre droite Pellet sur Amazon</a></p>
+<p><strong>Pour se relever des toilettes ou dans la douche : Pellet barre de relèvement coudée à 90°.</strong> La barre coudée offre une prise à plusieurs hauteurs : on tire sur la partie horizontale pour se lever, on se tient à la partie verticale une fois debout.</p>
+<p><a href="{AMZ:Pellet barre relevement 90 049250}" """ + A + """>Voir la barre coudée Pellet sur Amazon</a></p>
+<p><strong>Quand il n'y a pas de mur près des WC : Pellet ASC barre relevable 600 mm.</strong> Elle se fixe au mur derrière la cuvette, se baisse pour l'appui et se relève pour libérer le passage.</p>
+<p><a href="{AMZ:Pellet ASC barre relevable 600 mm}" """ + A + """>Voir la barre relevable Pellet sur Amazon</a></p>
 <h2>Les barres à ventouses : avec prudence</h2>
 <p>Les barres à ventouses s'installent sans percer, ce qui séduit en location. Elles peuvent se décoller, surtout sur un carrelage avec des joints ou un mur humide. Utilisez-les pour garder l'équilibre, jamais pour vous relever en tirant de tout votre poids, et vérifiez-les avant chaque utilisation comme l'indique la notice. Pour un vrai appui, une barre vissée reste la solution.</p>
 <h2>Où placer les barres ?</h2>
 <ul>
 <li><strong>À l'entrée de la douche</strong> : une barre verticale pour se tenir en enjambant ou en entrant.</li>
 <li><strong>Dans la douche</strong> : près du siège de douche, pour s'asseoir et se relever.</li>
-<li><strong>Près de la baignoire</strong> : là où l'on enjambe le rebord.</li>
+<li><strong>Près de la baignoire</strong> : là où l'on enjambe le rebord. Si entrer dans le bain devient impossible, même avec une barre, un <a href="{R}meilleur-elevateur-de-bain/">élévateur de bain</a> descend et remonte la personne.</li>
 <li><strong>À côté des toilettes</strong> : du côté où la personne se relève naturellement.</li>
 </ul>
-<p>La bonne hauteur dépend de la taille de la personne et de son usage. Le plus simple : faites mimer le geste (s'asseoir, se relever, entrer dans la douche) et repérez où la main se pose naturellement. Un ergothérapeute peut aider à trouver les bons emplacements.</p>
+<p>Pour les toilettes, les règles d'accessibilité des bâtiments, reprises par le fabricant Delabie, placent la barre de maintien entre 70 et 80 cm du sol, à 40 à 45 cm de l'axe de la cuvette. Chez soi, ce n'est pas une obligation : c'est un bon point de départ. La bonne hauteur dépend de la taille de la personne et de son usage. Le plus simple : faites mimer le geste (s'asseoir, se relever, entrer dans la douche) et repérez où la main se pose naturellement. Un ergothérapeute peut aider à trouver les bons emplacements.</p>
 <h2>Une fixation solide avant tout</h2>
 <p>Une barre d'appui doit supporter le poids d'une personne qui glisse. Tout se joue dans la fixation :</p>
 <ul>
@@ -234,10 +242,13 @@ g("barre-d-appui-salle-de-bain/",
 <li><strong>Une couleur contrastée</strong> avec le mur, plus facile à repérer quand la vue baisse.</li>
 <li><strong>Un matériau qui ne rouille pas</strong> : inox ou aluminium.</li>
 </ul>
-<p>Pour aller plus loin, lisez notre guide pour <a href="{R}comment-choisir-siege-de-douche/">choisir un siège de douche</a> et parcourez la <a href="{R}checklist/">checklist du maintien à domicile</a>. Un <a href="{AMZ:rehausseur wc}" """ + A + """>rehausseur de WC</a> complète souvent les barres près des toilettes.</p>
+<p>Pour aller plus loin, lisez notre guide pour <a href="{R}comment-choisir-siege-de-douche/">choisir un siège de douche</a> et notre <a href="{R}amenager-logement-personne-agee/">guide pour aménager le logement pièce par pièce</a>. Près des toilettes, un rehausseur de WC complète souvent les barres : notre guide du <a href="{R}rehausseur-wc/">rehausseur WC</a> aide à choisir la bonne hauteur. <a href="{AMZ:rehausseur wc}" """ + A + """>Voir les rehausseurs de WC</a></p>
+<p>Si la salle de bain demande de vrais travaux d'adaptation, certains peuvent être aidés sous conditions, par exemple avec MaPrimeAdapt' : voyez les <a href="{R}aides-adapter-logement-senior/">aides pour adapter le logement</a>.</p>
 <p>Pour voir des modèles précis, avec leur charge et leur fixation, parcourez notre <a href="{R}meilleure-barre-d-appui/">comparatif des barres d'appui</a>.</p>
+<p class="sources"><strong>Sources</strong> : <a href="https://www.delabie.fr/nos-services/support-technique/normes-et-reglementation/accessibilite-et-autonomie" target="_blank" rel="noopener">Delabie, accessibilité et autonomie : normes et réglementation</a>, <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F37501" target="_blank" rel="noopener">Service-Public, MaPrimeAdapt'</a> (vérifié le 30 novembre 2026)</p>
 """,
-  faq=[("Les barres d'appui à ventouses sont-elles fiables ?", "Elles aident à garder l'équilibre mais peuvent se décoller. Elles ne remplacent pas une barre vissée pour se relever en prenant appui."),
+  faq=[("À quelle hauteur poser une barre d'appui près des toilettes ?", "Les règles d'accessibilité des bâtiments, reprises par le fabricant Delabie, placent la barre entre 70 et 80 cm du sol, à 40 à 45 cm de l'axe de la cuvette. Chez soi, ajustez selon la taille de la personne en lui faisant mimer le geste de se relever."),
+       ("Les barres d'appui à ventouses sont-elles fiables ?", "Elles aident à garder l'équilibre mais peuvent se décoller. Elles ne remplacent pas une barre vissée pour se relever en prenant appui."),
        ("Où mettre une barre d'appui près des toilettes ?", "Du côté où la personne se relève naturellement. Sans mur proche, une barre relevable ou un cadre de toilettes est une bonne solution."),
        ("Peut-on fixer une barre d'appui sur du placo ?", "Oui, avec des fixations adaptées, mais une cloison en plaque de plâtre demande souvent un renfort. En cas de doute, faites appel à un artisan.")],
   short="Barres d'appui", cat="Salle de bains")
