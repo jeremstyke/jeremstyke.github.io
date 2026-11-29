@@ -69,6 +69,7 @@ main{padding:16px max(4vw,14px) 40px;max-width:1100px;margin:0 auto}
 <option value="bebe">Ma liste bébé</option>
 <option value="mariage">Ma liste mariage</option>
 <option value="demarches">PDF Démarches</option>
+<option value="hop">Hoplien</option>
 <option value="cvlibre">CVLibre</option>
 </select>
 <div class="seg" id="per" role="group" aria-label="Période">
@@ -114,7 +115,7 @@ const $ = (i) => document.getElementById(i);
 const esc = (x) => String(x ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nb = (x) => (x ?? 0).toLocaleString('fr-FR');
 const temps = (s) => s == null ? 'pas encore' : s < 60 ? Math.round(s) + ' s' : Math.floor(s / 60) + ' min ' + String(Math.round(s % 60)).padStart(2, '0');
-const NOMS = {qoaq:'Qui offre à qui', vieillir:'Vieillir chez soi', oiseaux:'Les oiseaux du jardin', bebe:'Ma liste bébé', mariage:'Ma liste mariage', demarches:'PDF Démarches'};
+const NOMS = {qoaq:'Qui offre à qui', vieillir:'Vieillir chez soi', oiseaux:'Les oiseaux du jardin', bebe:'Ma liste bébé', mariage:'Ma liste mariage', demarches:'PDF Démarches', hop:'Hoplien'};
 const OCC = {noel:'Noël', nouvelan:'Nouvel An', stnicolas:'Saint-Nicolas', anniv:'Anniversaire', collegues:'Collègues', amis:'Amis', classe:'Classe, club', autre:'Autre'};
 let code = '', jours = 7, site = 'qoaq', minuteur = null;
 try { code = localStorage.getItem('stats_code') || ''; site = localStorage.getItem('stats_site') || 'qoaq'; } catch (e) {}
