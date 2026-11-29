@@ -5,13 +5,13 @@ E = lambda s: html.escape(s, quote=False).replace('"', "&quot;")
 tpl = open(f"{SITE}/modeles/recours-caf/index.html", encoding="utf-8").read()
 for m in json.load(open(sys.argv[1], encoding="utf-8")):
     s = tpl
-    url = f"https://demarches.cvlibre.com/modeles/{m['slug']}/"
+    url = f"https://pdfdemarches.fr/modeles/{m['slug']}/"
     s = re.sub(r"<title>.*?</title>", f"<title>{E(m['title'])}</title>", s)
     s = s.replace('content="Contester une décision de la CAF : lettre de recours gratuite"', f'content="{E(m["title"])}"')
     s = re.sub(r'(<meta (?:name|property)="(?:og:)?description" content=")[^"]*"', lambda x: x.group(1) + E(m["desc"]) + '"', s)
-    s = s.replace("https://demarches.cvlibre.com/modeles/recours-caf/", url)
+    s = s.replace("https://pdfdemarches.fr/modeles/recours-caf/", url)
     ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://demarches.cvlibre.com/"}, {"@type": "ListItem", "position": 2, "name": "Modèles", "item": "https://demarches.cvlibre.com/modeles/"}, {"@type": "ListItem", "position": 3, "name": m["crumb"], "item": url}]},
+        {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://pdfdemarches.fr/"}, {"@type": "ListItem", "position": 2, "name": "Modèles", "item": "https://pdfdemarches.fr/modeles/"}, {"@type": "ListItem", "position": 3, "name": m["crumb"], "item": url}]},
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in m["faq"]]}]}
     s = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda x: '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>", s, flags=re.S)
     s = s.replace("<span>Recours CAF</span></nav>", f"<span>{E(m['crumb'])}</span></nav>")

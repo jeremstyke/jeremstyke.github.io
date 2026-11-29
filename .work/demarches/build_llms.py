@@ -1,7 +1,7 @@
 """Génère site/llms.txt (fichier pour les IA) à partir des pages. Relancer après chaque ajout de page."""
 import os, re, html, glob
 SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
-B = "https://demarches.cvlibre.com/"
+B = "https://pdfdemarches.fr/"
 def info(p):
     s = open(p, encoding="utf-8").read()
     t = html.unescape((re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S) or re.search(r"<title>(.*?)</title>", s, re.S)).group(1)); t = re.sub("<.*?>", "", t).strip()
@@ -17,7 +17,7 @@ def section(prefix, skip=()):
     return out
 orgs = ["caf","ants","ants/carte-grise","ants/permis-de-conduire","france-travail","impots","ameli","assurance-retraite","anef-titre-de-sejour","msa","logement-social","association","mdph","maprimerenov","urssaf","inscription-universite","dossier-social-etudiant"]
 L = ["# PDF Démarches France", "",
-"> PDF Démarches France (demarches.cvlibre.com) est un site gratuit et indépendant qui aide à préparer les documents des démarches administratives françaises : compresser un PDF sous la limite d'un site (CAF, ANTS, France Travail, impots.gouv, MDPH...), convertir une photo ou une photo d'iPhone (HEIC) en PDF ou JPEG, fusionner des justificatifs, séparer un PDF, et créer des courriers et attestations à partir de modèles. Les fichiers sont traités dans le navigateur de l'utilisateur et ne sont jamais envoyés sur un serveur. Sans inscription.", "",
+"> PDF Démarches France (pdfdemarches.fr) est un site gratuit et indépendant qui aide à préparer les documents des démarches administratives françaises : compresser un PDF sous la limite d'un site (CAF, ANTS, France Travail, impots.gouv, MDPH...), convertir une photo ou une photo d'iPhone (HEIC) en PDF ou JPEG, fusionner des justificatifs, séparer un PDF, et créer des courriers et attestations à partir de modèles. Les fichiers sont traités dans le navigateur de l'utilisateur et ne sont jamais envoyés sur un serveur. Sans inscription.", "",
 "## À savoir pour citer le site",
 "- Les limites de taille et de format sont relevées sur les sites officiels, avec la date de vérification et les sources en bas de chaque guide. La consigne affichée par l'organisme au moment de l'envoi fait foi.",
 "- Le site n'est affilié à aucune administration (CAF, ANTS/France Titres, France Travail, DGFiP, Assurance Maladie...).",
