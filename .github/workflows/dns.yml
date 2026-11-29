@@ -14,3 +14,4 @@ jobs:
           echo "== NS"; dig +short NS "$H" @1.1.1.1
           echo "== Registre (d.nic.fr)"; dig NS "$H" @d.nic.fr +norecurse | grep -E "status|IN.*NS" | head -6
           echo "== Google"; dig +short A "$H" @8.8.8.8
+          echo "== LWS"; dig "$H" ANY @ns17.lwsdns.com +norecurse | grep -v "^;" | grep . ; dig +short CNAME "$H" @ns18.lwsdns.com
