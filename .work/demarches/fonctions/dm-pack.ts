@@ -7,7 +7,7 @@ const H = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": 
 const J = (o: unknown, s = 200) => new Response(JSON.stringify(o), { status: s, headers: H });
 const DUREE = 24 * 3600e3; // le pack reste ouvert 24 h sur l'appareil qui a payé
 const TOK = /^[A-Za-z0-9]{20,64}$/;
-const MAX_IA = 5; // rédactions par achat du Courrier IA
+const MAX_IA = 3; // 29 nov 2026 : 1,99 € TTC la lettre, jusqu'à 3 versions (avant : 5 rédactions)
 const GRATUIT_JOUR = 0; // 29 nov 2026 (Jeremy, 9h) : plus de lettre offerte, le Courrier IA est payant directement (avant : 50 par jour)
 const jour0 = () => new Date(new Date().toISOString().slice(0, 10) + "T00:00:00Z").toISOString();
 async function gratuitDispo(t: string) {
