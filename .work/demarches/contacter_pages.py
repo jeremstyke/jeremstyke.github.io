@@ -175,6 +175,89 @@ P.append(dict(slug="contacter-ants", crumb="Contacter l'ANTS", card_t="Contacter
   sources=src([("https://ants.gouv.fr/","ants.gouv.fr"),("https://www.service-public.fr/","service-public.fr")]),
   voir=card("../../ants/","Documents ANTS","Réduire un fichier")+card("../photo-identite-ants/","Photo d'identité ANTS","Les règles à respecter")+card("../contacter-les-impots/","Contacter les impôts","0 809 401 401")+CV))
 
+P.append(dict(slug="contacter-urssaf", crumb="Contacter l'URSSAF", card_t="Contacter l'URSSAF", card_s="3957, 3698, messagerie",
+  title="Contacter l'URSSAF : 3957, 3698, messagerie et numéro de rappel",
+  desc="Joindre l'URSSAF : le 3957 pour les employeurs, le 3698 pour les indépendants et micro-entrepreneurs, la messagerie sécurisée et le seul numéro de rappel officiel.",
+  h1="Contacter l'URSSAF",
+  lead="L'URSSAF a deux numéros principaux : le <b>3957</b> pour les employeurs et le <b>3698</b> pour les indépendants et micro-entrepreneurs (service gratuit + prix d'un appel), du lundi au vendredi de 9h à 17h. La messagerie de votre espace en ligne reste le canal le plus sûr.",
+  tool_mode="compress", tool_size="2m", tool_label="l'URSSAF",
+  content=f"""<h2>Les moyens de contacter l'URSSAF</h2>
+{table([("Employeurs","<b>3957</b> (gratuit + prix d'un appel)","Lun-ven, 9h-17h"),("Indépendants, micro-entrepreneurs","<b>3698</b> (gratuit + prix d'un appel)","Lun-ven, 9h-17h"),("Particuliers employeurs (Cesu)","0 806 802 378","Lun-ven"),("Artistes-auteurs","0 806 804 208","Lun-ven"),("Praticiens et auxiliaires médicaux","0 806 804 209","Lun-ven"),("Messagerie sécurisée","Votre espace sur urssaf.fr ou autoentrepreneur.urssaf.fr","24h/24")])}
+<h2>Le seul numéro de rappel officiel</h2>
+<p>Quand l'URSSAF vous rappelle, c'est uniquement depuis le <b>0 806 801 525</b>. Si un autre numéro se présente comme l'URSSAF et demande vos identifiants ou un paiement, raccrochez sans rien communiquer.</p>
+<h2>Écrire par la messagerie</h2>
+<p>Dans votre espace en ligne, la messagerie permet de choisir un motif (cotisations, attestation, délai de paiement, changement de situation) et de joindre un document. Votre message arrive directement dans votre dossier, avec un historique des échanges.</p>
+{AD_IN}
+<h2>Depuis l'étranger</h2>
+<p>Le 3698 et le 3957 ne fonctionnent que depuis la France. Depuis l'étranger, l'URSSAF recommande d'utiliser la messagerie sécurisée de votre espace en ligne, qui reste accessible partout.</p>
+<h2>Demander un délai ou contester</h2>
+<p>En cas de difficulté pour payer vos cotisations, demandez un échéancier par la messagerie avant la date limite. Pour contester une décision, écrivez à la commission de recours amiable de votre URSSAF dans les 2 mois. Notre <a href="../../modeles/lettre-reclamation/">modèle de lettre de réclamation</a> peut vous servir de base.</p>
+{liens([("../../urssaf/","Documents pour l'URSSAF"),("../../modeles/lettre-reclamation/","Modèle de lettre de réclamation"),("../../modeles/relance-dossier-administration/","Relancer un dossier en attente"),("../../compresser-pdf/","Compresser un PDF")])}""",
+  faq=[["Quel numéro pour joindre l'URSSAF ?","Le 3957 pour les employeurs et le 3698 pour les travailleurs indépendants et micro-entrepreneurs, du lundi au vendredi de 9h à 17h."],
+       ["Le 3698 est-il gratuit ?","Le service est gratuit, seul le prix d'un appel est facturé selon votre opérateur."],
+       ["L'URSSAF m'a appelé, comment savoir si c'est vrai ?","L'URSSAF rappelle uniquement depuis le 0 806 801 525. Un autre numéro qui se présente comme l'URSSAF doit vous alerter."],
+       ["Comment joindre l'URSSAF depuis l'étranger ?","Les numéros courts ne marchent que depuis la France. Utilisez la messagerie sécurisée de votre espace en ligne."],
+       ["Comment écrire à l'URSSAF ?","Par la messagerie sécurisée de votre espace sur urssaf.fr ou autoentrepreneur.urssaf.fr, en choisissant le motif de votre demande."]],
+  sources=src([("https://www.urssaf.fr/","urssaf.fr"),("https://www.service-public.fr/","service-public.fr")]),
+  voir=card("../../urssaf/","Documents URSSAF","Réduire un PDF")+card("../contacter-les-impots/","Contacter les impôts","0 809 401 401")+card("../contacter-france-travail/","Contacter France Travail","3949 et messagerie")+CV))
+
+P.append(dict(slug="contacter-la-msa", crumb="Contacter la MSA", card_t="Contacter la MSA", card_s="Numéro de votre caisse, messagerie",
+  title="Contacter la MSA : trouver le numéro de sa caisse et la messagerie",
+  desc="Comment joindre la MSA : pas de numéro national, le numéro de votre caisse sur msa.fr, la messagerie « Mes messages, mes réponses », l'envoi de documents et l'accueil.",
+  h1="Contacter la MSA (Mutualité sociale agricole)",
+  lead="La MSA n'a <b>pas de numéro national unique</b> : chaque caisse a le sien. Vous le trouvez sur msa.fr, rubrique « Nous contacter » de votre MSA. Pour écrire, utilisez « Mes messages, mes réponses » dans Mon espace privé.",
+  tool_mode="compress", tool_size="3m", tool_label="la MSA",
+  content=f"""<h2>Les moyens de contacter la MSA</h2>
+{table([("Téléphone","Numéro de votre caisse MSA","Horaires sur le site de votre caisse"),("Messagerie","« Mes messages, mes réponses » dans Mon espace privé","24h/24"),("Envoi de documents","Service « Envoyer un document » dans Mon espace privé","24h/24"),("Accueil","Agences et permanences de votre caisse, souvent sur rendez-vous","Selon la caisse")])}
+<h2>Trouver le numéro de sa caisse</h2>
+<p>Allez sur msa.fr et choisissez votre caisse (le site vous la propose selon votre département). Dans la rubrique « Nous contacter », vous trouvez le numéro de téléphone, les horaires, les adresses d'accueil et le numéro d'assistance internet. Méfiez-vous des sites qui affichent un « numéro MSA » payant : ce ne sont pas des numéros officiels.</p>
+<h2>Se connecter à Mon espace privé</h2>
+<p>Votre identifiant est votre <b>numéro de sécurité sociale sans la clé</b> (13 chiffres) si vous êtes salarié, retraité ou particulier, ou votre numéro de Siret si vous êtes exploitant ou employeur. Vous pouvez aussi passer par FranceConnect.</p>
+{AD_IN}
+<h2>Écrire et envoyer un document</h2>
+<p>« Mes messages, mes réponses » permet d'écrire à votre caisse en choisissant un thème (santé, famille, retraite, cotisations). Pour un justificatif attendu, utilisez plutôt « Envoyer un document » : il est rattaché directement à votre dossier. Si le fichier est trop lourd, compressez-le avec l'outil ci-dessus.</p>
+<h2>Prendre rendez-vous</h2>
+<p>La plupart des caisses proposent un rendez-vous en agence ou un rappel téléphonique, à demander depuis Mon espace privé. Ayez votre numéro de sécurité sociale et votre courrier sous la main.</p>
+<h2>Contester une décision</h2>
+<p>Pour contester, écrivez à la commission de recours amiable de votre MSA dans les 2 mois. Notre <a href="../../modeles/lettre-reclamation/">modèle de lettre de réclamation</a> vous aide à structurer votre demande.</p>
+{liens([("../../msa/","Documents pour la MSA"),("../../modeles/lettre-reclamation/","Modèle de lettre de réclamation"),("../../modeles/relance-dossier-administration/","Relancer un dossier en attente"),("../contacter-la-caf/","Contacter la CAF")])}""",
+  faq=[["La MSA a-t-elle un numéro national ?","Non. Chaque caisse MSA a son propre numéro, indiqué sur msa.fr dans la rubrique « Nous contacter » de votre caisse."],
+       ["Comment écrire à la MSA ?","Par « Mes messages, mes réponses » dans Mon espace privé sur msa.fr."],
+       ["Comment envoyer un document à la MSA ?","Avec le service « Envoyer un document » de Mon espace privé. Le fichier doit être en PDF ou en image et rester léger."],
+       ["Quel identifiant pour Mon espace privé MSA ?","Votre numéro de sécurité sociale sans la clé pour un particulier, votre numéro de Siret pour un professionnel. FranceConnect fonctionne aussi."],
+       ["Un site affiche un numéro MSA payant, est-ce officiel ?","Non. Les numéros officiels sont ceux affichés sur le site de votre caisse MSA."]],
+  sources=src([("https://www.msa.fr/","msa.fr"),("https://www.service-public.fr/","service-public.fr")]),
+  voir=card("../../msa/","Documents MSA","Réduire un PDF")+card("../contacter-la-caf/","Contacter la CAF","3230 et messagerie")+card("../contacter-ameli/","Contacter l'Assurance Maladie","3646")+CV))
+
+P.append(dict(slug="contacter-la-mdph", crumb="Contacter la MDPH", card_t="Contacter la MDPH", card_s="Trouver sa MDPH, suivre son dossier",
+  title="Contacter la MDPH : trouver sa MDPH et suivre son dossier",
+  desc="Comment joindre la MDPH : une MDPH par département, l'annuaire officiel par code postal, le suivi du dossier, le délai de 4 mois et les recours possibles.",
+  h1="Contacter la MDPH de son département",
+  lead="Il existe <b>une MDPH par département</b>, chacune avec son propre numéro. Vous trouvez la vôtre dans l'annuaire officiel de Mon Parcours Handicap, avec votre code postal. Gardez votre numéro de dossier pour chaque échange.",
+  tool_mode="compress", tool_size="2m", tool_label="la MDPH",
+  content=f"""<h2>Les moyens de contacter la MDPH</h2>
+{table([("Téléphone","Numéro de la MDPH de votre département","Horaires propres à chaque MDPH"),("Annuaire","monparcourshandicap.gouv.fr, par code postal","24h/24"),("En ligne","Téléservice MDPH en ligne (selon les départements)","24h/24"),("Accueil","Siège et antennes de votre MDPH","Selon le département")])}
+<h2>Trouver sa MDPH</h2>
+<p>La MDPH compétente est celle du département de votre <b>résidence principale</b>. Sur monparcourshandicap.gouv.fr, l'annuaire des MDPH donne l'adresse, le téléphone et le courriel à partir de votre code postal. Le site de votre MDPH indique aussi ses horaires et ses antennes locales.</p>
+<h2>Avant d'appeler ou d'écrire</h2>
+<p>Préparez votre <b>numéro de dossier</b> et une pièce d'identité (la vôtre ou celle de la personne que vous représentez). Sans numéro de dossier, la MDPH ne peut souvent pas vous renseigner sur l'avancement.</p>
+{AD_IN}
+<h2>Suivre et compléter son dossier</h2>
+<p>La MDPH dispose en principe de <b>4 mois</b> pour répondre. Si votre département propose MDPH en ligne, vous suivez l'avancement et ajoutez des pièces depuis votre compte. Les fichiers trop lourds sont refusés : compressez-les avec l'outil ci-dessus. Notre guide <a href="../pieces-dossier-mdph/">pièces du dossier MDPH</a> liste ce qu'il faut fournir.</p>
+<p>Si le délai est dépassé sans réponse, une relance écrite aide à débloquer la situation : voir notre <a href="../../modeles/relance-dossier-administration/">modèle de relance</a>.</p>
+<h2>Se faire aider</h2>
+<p>Le <b>0 800 360 360</b> (appel gratuit) oriente les personnes handicapées et leurs aidants vers des solutions d'accompagnement près de chez eux. Il ne remplace pas la MDPH mais peut vous aider quand vous êtes bloqué.</p>
+<h2>Contester une décision</h2>
+<p>Une décision de la CDAPH peut être contestée par un recours administratif préalable obligatoire, dans les 2 mois après la notification. La procédure est rappelée sur le courrier de décision.</p>
+{liens([("../../mdph/","Documents pour la MDPH"),("../pieces-dossier-mdph/","Pièces du dossier MDPH"),("../taille-max-fichier-mdph/","Taille maximum des fichiers MDPH"),("../../modeles/relance-dossier-administration/","Modèle de relance de dossier")])}""",
+  faq=[["Y a-t-il un numéro national pour la MDPH ?","Non, chaque MDPH départementale a son numéro. Le 0 800 360 360 est un numéro d'orientation gratuit, mais il ne traite pas votre dossier."],
+       ["Comment trouver ma MDPH ?","Dans l'annuaire des MDPH de monparcourshandicap.gouv.fr, avec votre code postal. C'est celle du département de votre résidence principale."],
+       ["Combien de temps la MDPH a-t-elle pour répondre ?","En principe 4 mois à partir du dépôt du dossier complet."],
+       ["Que préparer avant d'appeler la MDPH ?","Votre numéro de dossier et une pièce d'identité, ou celle de la personne que vous représentez."],
+       ["Comment contester une décision de la MDPH ?","Par un recours administratif préalable obligatoire dans les 2 mois après la notification, selon les indications du courrier de décision."]],
+  sources=src([("https://www.monparcourshandicap.gouv.fr/","monparcourshandicap.gouv.fr"),("https://www.service-public.fr/","service-public.fr")]),
+  voir=card("../pieces-dossier-mdph/","Dossier MDPH","Les pièces à fournir")+card("../../mdph/","Documents MDPH","Réduire un PDF")+card("../contacter-la-caf/","Contacter la CAF","3230 et messagerie")+CV))
+
 for p in P:
     p["date"] = DATE
     path = f"/tmp/cg_{p['slug']}.json"
@@ -188,4 +271,5 @@ for p in P:
     for slot in ("3685176599", "4144662398", "8218096782"):
         assert s.count(f'data-ad-slot="{slot}"') == 1, (p["slug"], slot, s.count(slot))
     assert "—" not in s and "–" not in s
+    s = s.replace("og/guides-taille-max-fichier-france-travail.png", f"og/guides-{p['slug']}.png")
     open(f, "w").write(s)
