@@ -432,7 +432,8 @@ const K = 20000; // display scale: 1 game unit = $20,000, so a studio costs $80,
 const fm = n => fmt(n * K);
 const hap = k => { try { tgw && tgw.HapticFeedback && (k === 'ok' ? tgw.HapticFeedback.notificationOccurred('success') : tgw.HapticFeedback.impactOccurred(k || 'light')); } catch (e) {} };
 const EM = ['🛋️', '🏠', '🏡', '🏢', '🏘️', '🏨', '🏬', '🌆', '🏖️', '🏙️', '🌇', '✈️', '🎢', '🏟️', '⚓', '💻', '🏔️', '🏝️', '🎈', '🛰️', '🌙', '🔴', '🚀', '☄️', '🌍', '⭐', '💫', '🌀', '☀️', '🌌', '🌃', '☁️', '🐠', '🌋', '🧊', '🏜️', '🌴', '🎰', '🎬', '🛸', '🔮', '🌉', '🤖', '🧬', '⚛️', '⏳', '🐉', '🧙', '🏴‍☠️', '🪐', '🌠', '🕳️', '🌸', '🔬', '🚄', '🎲', '🪞', '💤', '♾️', '💖'];
-let NB = 60; // number of properties: follows the server list (v62: 200)
+let NB = 60; // properties known to the client: follows the cfg list the server sends (it sends the owned ones plus a few more)
+const NBMAX = 1000; // properties that exist (cards are built once, hidden until unlocked)
 let toastT;
 function toast(t) { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), 2200); }
 function float(txt, x, y, gold) {
@@ -585,6 +586,7 @@ function apply(r, full) {
     const keep = S;
     S = { cash: r.cash, life_all: r.life_all, lv: r.lv.slice(), mg: r.mg.slice(), ts: r.ts.slice(), inv: r.inv, prest: r.prest, unl: r.unl || 10, ib: r.ib || 0.05, incm: r.incm || 1, ibt: r.ibt || {}, ibv: r.ibv || {}, perm2: r.perm2, vault: r.vault, welcome: r.welcome, streak: r.streak, dailyOk: r.daily_ok,
       adAt: r.now + (r.adn || 0), adk: r.adk || 0, pr: r.pr || 0, pbonus: r.pbonus || 0, prn: r.prn || 0, prmin: r.prmin || 15, prgain: r.prgain || 0, bank: r.bank || 0, bank3: r.bank3 || 0, bank5: r.bank5 || 0, bank10: r.bank10 || 0, use: r.use || 3600, boostEnd: r.boost ? r.now + r.boost.left : 0, startEnd: r.start ? r.now + r.start.left : 0, adEnd: r.adx ? r.now + r.adx.left : 0, bmult: r.boost ? r.boost.mult : 1, vipEnd: r.vip ? r.now + r.vip.left : 0, cfg: r.cfg, ms: r.ms, mb: r.mb || 2.5, g: r.g, shop: r.shop, notify: r.notify, loc: r.now, cap: r.cap, stars: r.stars, ach: r.ach || [], defs: r.ach_defs || [], uid: r.uid, ref_n: r.ref_n || 0, ref_cap: r.ref_cap || 20, ref_got: r.ref_got || 0, ref_pend: r.ref_pend || 0, ref_share: r.ref_share || 0.1, ref_com: r.ref_com || 0.1, wallet_addr: r.wallet_addr || null, offers: r.offers || [], offersEnd: r.offers_end || 0, goldEnd: r.gold ? r.now + r.gold.left : 0, deal: r.deal || null, q: r.q || { list: [], all: false } };
+    NB = S.cfg.length;
     if (!keep) build();
     else { buildSky(); }
   }
@@ -635,15 +637,14 @@ function popOn(i, v) {
 // ---------- UI build
 const cardEl = [];
 function build() {
-  NB = Math.max(60, (S.cfg || []).length);
-  for (let i = L.names.length; i < NB; i++) L.names.push((lang === 'fr' ? 'Quartier ' : 'District ') + (i - 59));
+  for (let i = L.names.length; i < NBMAX; i++) L.names.push((lang === 'fr' ? 'Quartier ' : 'District ') + (i - 59));
   $('load').style.display = 'none';
   $('nav').innerHTML = [['estate', '🏠', L.estate], ['goals', '🎯', L.goals], ['shop', '⭐', L.shop], ['mk', '🏪', MKT.tab], ['top', '🏆', L.top], ['more', '☰', L.more]].map(([k, e, t]) => `<button data-t="${k}"${k === 'estate' ? ' class="on"' : ''}><span>${e}</span>${t}</button>`).join('');
   $('nav').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.t === 'more') { hap('light'); openMore(); } else go(b.dataset.t); };
   $('seg').innerHTML = [1, 10, 100, 'max'].map(m => `<button data-m="${m}">${m === 'max' ? L.max : 'x' + m}</button>`).join('');
   $('seg').onclick = e => { const b = e.target.closest('button'); if (!b) return; mode = b.dataset.m === 'max' ? 'max' : Number(b.dataset.m); try { localStorage.setItem('ie_mode', JSON.stringify(mode)); } catch (e) {} hap('light'); paint(); };
   let h = '';
-  for (let i = 0; i < NB; i++) {
+  for (let i = 0; i < NBMAX; i++) {
     h += `<div class="card" data-i="${i}" hidden>
       <div class="ic bare"><em></em></div>
       <div class="mid"><div class="nm"><span class="n">${L.names[i]}</span><s></s></div><div class="bar"><i></i><b></b></div></div>
