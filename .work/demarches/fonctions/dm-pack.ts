@@ -121,6 +121,18 @@ Deno.serve(async (req: Request) => {
       await sb.from("dm_ia_log").insert({ mode: "payant", modele: "", ok: false, raison: "rendu_" + String(b.raison || "").slice(0, 20), longueur: 0 });
       return J({ ok: true, reste: MAX_IA - u });
     }
+    // 29 nov 2026 : aperçu de la dernière lettre, envoyé uniquement à Jeremy (adresse fixe, 1 envoi toutes les 10 minutes au plus).
+    if (b.action === "nl_apercu") {
+      const { data: l } = await sb.from("dm_lettres").select("id,sujet,html,texte,apercu_at").order("id", { ascending: false }).limit(1).maybeSingle();
+      if (!l) return J({ ok: false, raison: "aucune" });
+      if (l.apercu_at && Date.now() - new Date(l.apercu_at).getTime() < 600e3) return J({ ok: false, raison: "deja" }, 429);
+      const moi = "juryjeremy@gmail.com";
+      const { data: ab } = await sb.from("dm_abonnes").select("jeton").eq("email", moi).maybeSingle();
+      const stop = ab?.jeton ? `${SITE}/newsletter/?stop=${ab.jeton}` : `${SITE}/newsletter/`;
+      const ok = await envoyer(moi, l.sujet, String(l.html).split("{{STOP}}").join(stop), String(l.texte).split("{{STOP}}").join(stop));
+      if (ok) await sb.from("dm_lettres").update({ apercu_at: new Date().toISOString() }).eq("id", l.id);
+      return J({ ok, id: l.id });
+    }
     if (b.action === "nl_inscrire") {
       const em = String(b.email || "").trim().toLowerCase().slice(0, 254);
       if (!EMAIL.test(em)) return J({ ok: false, raison: "email" }, 400);
