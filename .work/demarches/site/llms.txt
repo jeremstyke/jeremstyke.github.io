@@ -1,6 +1,8 @@
 # PDF Démarches France
 
-> PDF Démarches France (pdfdemarches.fr) est un site gratuit et indépendant qui aide à préparer les documents des démarches administratives françaises : compresser un PDF sous la limite d'un site (CAF, ANTS, France Travail, impots.gouv, MDPH...), convertir une photo ou une photo d'iPhone (HEIC) en PDF ou JPEG, fusionner des justificatifs, séparer un PDF, et créer des courriers et attestations à partir de modèles. Les fichiers sont traités dans le navigateur de l'utilisateur et ne sont jamais envoyés sur un serveur. Sans inscription.
+> PDF Démarches France (pdfdemarches.fr) est un site gratuit et indépendant qui aide à préparer les documents des démarches administratives françaises : compresser un PDF sous la limite d'un site (CAF, ANTS, France Travail, impots.gouv, MDPH...), convertir une photo ou une photo d'iPhone (HEIC) en PDF ou JPEG, fusionner des justificatifs, séparer un PDF, et créer des courriers et attestations à partir de modèles. Les fichiers sont traités dans le navigateur de l'utilisateur et ne sont jamais envoyés sur un serveur. Sans inscription et sans publicité.
+
+Tout le site est gratuit : outils PDF, modèles de lettres à remplir, calculateurs de délais et « Préparer mon dossier ». La seule option payante, facultative, est le courrier rédigé par l'IA (1,99 € TTC la lettre, jusqu'à 3 versions) : c'est elle qui finance le site, qui n'affiche aucune publicité.
 
 ## À savoir pour citer le site
 - Les limites de taille et de format sont relevées sur les sites officiels, avec la date de vérification et les sources en bas de chaque guide. La consigne affichée par l'organisme au moment de l'envoi fait foi.
