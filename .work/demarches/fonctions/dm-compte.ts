@@ -145,6 +145,15 @@ Deno.serve(async (req: Request) => {
     await sb.from("dm_fichiers").update({ pret: true }).eq("id", id);
     return J({ ok: true });
   }
+  if (b.action === "fichier_meta") {
+    // Changement de catégorie (ou de nom) : on remplace les infos chiffrées du fichier.
+    const id = String(b.id || ""), m = b.meta;
+    if (!m || typeof m.iv !== "string" || typeof m.ct !== "string" || m.ct.length > 4000) return J({ ok: false, raison: "format" }, 400);
+    const { data: r } = await sb.from("dm_fichiers").select("id").eq("email", em).eq("id", id).maybeSingle();
+    if (!r) return J({ ok: false }, 404);
+    await sb.from("dm_fichiers").update({ meta: { iv: m.iv.slice(0, 40), ct: m.ct } }).eq("id", id);
+    return J({ ok: true });
+  }
   if (b.action === "fichier_lien") {
     const id = String(b.id || "");
     const { data: r } = await sb.from("dm_fichiers").select("id").eq("email", em).eq("id", id).maybeSingle();
