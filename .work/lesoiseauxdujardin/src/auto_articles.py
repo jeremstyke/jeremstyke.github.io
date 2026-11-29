@@ -297,10 +297,11 @@ g("comment-choisir-mangeoire-connectee/",
 
 AUTO_META['meilleure-mangeoire-connectee/'] = ('🏆', 'ciel')
 g("meilleure-mangeoire-connectee/",
-  "Meilleure mangeoire connectée 2026 : top 8 avec caméra",
+  "Meilleure mangeoire connectée 2026 : 8 caméras, sans abonnement ?",
   "Meilleure mangeoire connectée 2026 : 8 modèles avec caméra comparés",
-  "Birdfy, Bird Buddy, Kiwibit, Avidsen : 8 mangeoires connectées avec caméra comparées (résolution, solaire, IA, abonnement) d'après les fiches officielles.",
+  "Meilleure mangeoire connectée : Birdfy, Bird Buddy, Kiwibit, Avidsen comparées (2K, 4K, solaire, IA sans abonnement). Notre choix et nos conseils pour Noël.",
   """
+<p><strong>En bref</strong> : la meilleure mangeoire connectée pour la plupart des jardins est la <strong>Birdfy Feeder 2 Pro</strong> en version « Lifetime » : deux caméras (2K et 1080p), panneau solaire de 5 W fourni, batterie de 9 000 mAh et reconnaissance des espèces sans abonnement selon le fabricant. Pour la 4K et une carte microSD, prenez la Kiwibit Beako ; pour une image sans cloud ni IA, l'Avidsen Smart Birdfeeder. Presque toutes demandent un Wi-Fi 2,4 GHz qui atteint la mangeoire.</p>
 <p>Une mangeoire connectée vous permet de voir de près les mésanges, rouges-gorges ou chardonnerets qui viennent se nourrir, directement sur votre téléphone. Mais entre les modèles en 4K, ceux qui reconnaissent les espèces gratuitement, ceux qui demandent un abonnement et ceux qui enregistrent sur carte mémoire, le choix n'est pas simple. Nous avons retenu huit modèles réellement vendus en France, de quatre marques, et nous les présentons selon l'usage auquel ils conviennent le mieux. Nous n'en avons gardé que huit, et non dix, parce que nous n'avons pas trouvé assez de fiches fiables pour les autres.</p>
 {CTA}
 <div class="note"><strong>Comment nous avons fait cette sélection</strong> : à partir des fiches publiées par les fabricants et les revendeurs, sans test en main. Nous n'indiquons que les données lues sur ces fiches ; quand une information n'y figure pas, nous écrivons « non précisé ». Les fabricants changent souvent leurs offres d'abonnement et proposent parfois plusieurs versions d'un même modèle : vérifiez toujours la fiche de la version exacte que vous achetez.</div>
@@ -316,6 +317,8 @@ g("meilleure-mangeoire-connectee/",
 <tr><td>Bird Buddy Pro Solar</td><td>Photos 5 Mpx, vidéo 2K (fiche contradictoire)</td><td>Toit solaire amovible</td><td>3 800 mAh</td><td>Oui</td><td>Oui pour la reconnaissance automatique</td><td>Non précisé</td></tr>
 <tr><td>Avidsen Smart Birdfeeder</td><td>1080p</td><td>Inclus (1,5 W)</td><td>4 400 mAh (2 accus 18650)</td><td>Non mentionnée</td><td>Non mentionné</td><td>microSD 4 à 128 Go (non fournie)</td></tr>
 </tbody></table>
+<p><strong>Notre choix</strong> : Birdfy Feeder 2 Pro, version « Lifetime ».</p>
+<p><a href="{AMZ:Birdfy Feeder 2 Pro}" """ + A + """>Voir la Birdfy Feeder 2 Pro sur Amazon</a></p>
 <p>Vous guettez une baisse de prix ? Consultez notre <a href="{R}black-friday-2026-mangeoire-nichoir-jumelles/">liste des mangeoires, nichoirs caméra et jumelles à surveiller pendant le Black Friday</a>.</p>
 <p>Retenez trois points avant d'entrer dans le détail : la plupart de ces mangeoires ne se connectent qu'au Wi-Fi 2,4 GHz, la reconnaissance des espèces n'est pas toujours gratuite, et le stockage se fait soit dans le cloud du fabricant, soit sur une carte microSD, rarement les deux.</p>
 
@@ -383,6 +386,16 @@ g("meilleure-mangeoire-connectee/",
 </ul>
 <p><a href="{AMZ:Avidsen Smart Birdfeeder}" """ + A + """>Voir sur Amazon</a></p>
 
+<h2>Offrir une mangeoire connectée à Noël : ce qu'il faut vérifier</h2>
+<p>C'est l'un des cadeaux de Noël les plus appréciés des amoureux des oiseaux, à condition qu'il fonctionne le jour J. Avant de l'emballer, vérifiez quatre points :</p>
+<ul>
+<li><strong>Le Wi-Fi</strong> : la personne a-t-elle une box dont le signal 2,4 GHz atteint l'endroit où sera la mangeoire ?</li>
+<li><strong>Le téléphone</strong> : l'application du fabricant s'installe sur un smartphone ; prévoyez de la configurer ensemble, surtout pour un parent âgé.</li>
+<li><strong>La formule d'IA</strong> : offrez de préférence une version où la reconnaissance des espèces est incluse, pour ne pas laisser un abonnement à payer.</li>
+<li><strong>Les graines</strong> : glissez un sac de graines de tournesol dans le paquet, pour que les premiers visiteurs arrivent vite.</li>
+</ul>
+<p>Pour d'autres idées, du nichoir à monter au guide des chants, voyez nos <a href="{R}cadeau-passionne-oiseaux/">idées de cadeau pour un passionné d'oiseaux</a>.</p>
+
 <h2>Comment choisir</h2>
 <p>Pour le détail, lisez notre guide <a href="{R}comment-choisir-mangeoire-connectee/">pour choisir une mangeoire connectée</a>. En résumé, posez-vous ces questions :</p>
 <ul>
@@ -393,9 +406,11 @@ g("meilleure-mangeoire-connectee/",
 <li><strong>Le solaire est-il fourni ?</strong> Sans panneau, il faudra décrocher la caméra pour la recharger. Vérifiez qu'il est inclus dans le pack choisi.</li>
 </ul>
 <p>Une mangeoire connectée fait aussi un très beau cadeau pour un parent ou un grand-parent qui sort moins : il voit les oiseaux de près sans quitter son fauteuil. Pour d'autres idées, notre site frère Vieillir chez soi propose une liste de <a href="https://vieillir-chez-soi.fr/cadeau-personne-agee/">cadeaux pour une personne âgée</a>.</p>
-<p>Pensez aussi aux oiseaux. La LPO conseille de ne pas installer la mangeoire près des fenêtres, pour éviter les collisions, et de la placer dans un endroit dégagé, loin des buissons où les chats peuvent se cacher. Elle recommande de nourrir dès les premières gelées et jusqu'au retour de températures plus clémentes, vers mars, puis d'arrêter quand la reproduction commence. Côté hygiène, la LPO nationale conseille de nettoyer et désinfecter les mangeoires chaque semaine, avec une brosse, de l'eau et du savon de Marseille ou du savon noir ; la LPO Auvergne-Rhône-Alpes propose plutôt une brosse puis de l'eau bouillante. Les deux méthodes vont dans le même sens : une mangeoire propre, souvent. Une mangeoire connectée se nettoie comme une autre, en retirant d'abord la caméra si le fabricant le permet. Pour bien démarrer, lisez notre guide <a href="{R}nourrir-les-oiseaux-du-jardin/">pour nourrir les oiseaux du jardin</a> et notre page sur <a href="{R}quelles-graines-pour-les-oiseaux/">les graines à proposer</a>. Et si vous aimez observer plus loin que la mangeoire, voyez notre sélection de <a href="{R}meilleures-jumelles-oiseaux/">jumelles pour les oiseaux</a>.</p>
+<p>Pensez aussi aux oiseaux. La LPO conseille de ne pas installer la mangeoire près des fenêtres, pour éviter les collisions, et de la placer dans un endroit dégagé, loin des buissons où les chats peuvent se cacher. Elle recommande de nourrir dès les premières gelées et jusqu'au retour de températures plus clémentes, vers mars, puis d'arrêter quand la reproduction commence. Côté hygiène, la LPO nationale conseille de nettoyer et désinfecter les mangeoires chaque semaine, avec une brosse, de l'eau et du savon de Marseille ou du savon noir ; la LPO Auvergne-Rhône-Alpes propose plutôt une brosse puis de l'eau bouillante. Les deux méthodes vont dans le même sens : une mangeoire propre, souvent. Une mangeoire connectée se nettoie comme une autre, en retirant d'abord la caméra si le fabricant le permet. Ne vous étonnez pas si certains oiseaux apparaissent peu à l'image : le <a href="{R}pinson-des-arbres/">pinson des arbres</a>, par exemple, préfère ramasser les graines tombées au sol, sous la mangeoire. Pour bien démarrer, lisez notre guide <a href="{R}nourrir-les-oiseaux-du-jardin/">pour nourrir les oiseaux du jardin</a> et notre page sur <a href="{R}quelles-graines-pour-les-oiseaux/">les graines à proposer</a>. Et si vous aimez observer plus loin que la mangeoire, voyez notre sélection de <a href="{R}meilleures-jumelles-oiseaux/">jumelles pour les oiseaux</a>.</p>
 """,
-  faq=[("Quelle mangeoire connectée choisir sans abonnement ?", "Parmi les modèles de cette sélection, Birdfy annonce une identification des espèces gratuite et sans abonnement sur les Feeder Metal, Wood et Rookie, ainsi que sur la version « Lifetime » du Feeder 2 Pro, avec un stockage cloud gratuit. L'Avidsen Smart Birdfeeder enregistre sur carte microSD, sans abonnement mentionné, mais sa fiche ne parle pas de reconnaissance par IA. Vérifiez toujours la version exacte, car certaines marques vendent le même modèle avec ou sans IA incluse."),
+  faq=[("Quelle est la meilleure mangeoire connectée ?", "Pour la plupart des jardins, la Birdfy Feeder 2 Pro en version « Lifetime » : deux caméras, panneau solaire de 5 W fourni et reconnaissance des espèces sans abonnement selon le fabricant. La Kiwibit Beako est le choix pour la 4K et l'enregistrement sur carte microSD."),
+       ("Quelle alternative à Bird Buddy sans abonnement ?", "D'après la page des abonnements de Bird Buddy, la reconnaissance automatique y est réservée aux formules payantes. Les Birdfy Feeder Metal, Wood et Rookie annoncent au contraire une identification gratuite à vie, et la Kiwibit Beako existe en version « Lifetime AI ». Vérifiez toujours la version exacte avant l'achat."),
+       ("Quelle mangeoire connectée choisir sans abonnement ?", "Parmi les modèles de cette sélection, Birdfy annonce une identification des espèces gratuite et sans abonnement sur les Feeder Metal, Wood et Rookie, ainsi que sur la version « Lifetime » du Feeder 2 Pro, avec un stockage cloud gratuit. L'Avidsen Smart Birdfeeder enregistre sur carte microSD, sans abonnement mentionné, mais sa fiche ne parle pas de reconnaissance par IA. Vérifiez toujours la version exacte, car certaines marques vendent le même modèle avec ou sans IA incluse."),
        ("Une mangeoire connectée fonctionne-t-elle sans Wi-Fi ?", "Pour voir les images en direct et recevoir les notifications sur votre téléphone, il faut un Wi-Fi qui atteint la mangeoire, le plus souvent en 2,4 GHz pour les modèles présentés ici. Testez le signal à l'endroit prévu avant d'acheter. Si votre réseau est trop faible au fond du jardin, rapprochez la mangeoire ou renforcez le signal, sans la mettre trop près d'une fenêtre, ce que la LPO déconseille à cause des collisions."),
        ("Faut-il nettoyer une mangeoire avec caméra ?", "Oui, comme toute mangeoire. La LPO conseille un nettoyage et une désinfection réguliers, chaque semaine, avec une brosse, de l'eau et du savon de Marseille ou du savon noir. Si vous voyez des oiseaux malades, elle recommande d'arrêter le nourrissage pendant 4 semaines et de désinfecter la mangeoire. Retirez la caméra avant le nettoyage si le fabricant le permet et suivez sa notice.")],
   short="Top 8 mangeoires connectées", cat="Mangeoires")
@@ -500,10 +515,11 @@ g("installer-un-nichoir/",
 
 AUTO_META['meilleures-jumelles-oiseaux/'] = ('🔭', 'lilas')
 g("meilleures-jumelles-oiseaux/",
-  "Meilleures jumelles pour observer les oiseaux 2026 : top 10",
-  "Les meilleures jumelles pour observer les oiseaux : 10 modèles 8x42 comparés",
-  "8x42 ou 10x42, poids, étanchéité, mise au point rapprochée : 10 jumelles pour observer les oiseaux du jardin, comparées d'après les fiches techniques.",
+  "Meilleures jumelles d'observation des oiseaux 2026 : comparatif",
+  "Meilleures jumelles pour observer les oiseaux : 10 modèles 8x42 comparés",
+  "Meilleures jumelles d'observation des oiseaux : 10 modèles 8x42 comparés (poids, étanchéité, mise au point), notre choix par usage et l'idée cadeau de Noël.",
   """
+<p><strong>En bref</strong> : pour observer les oiseaux, prenez des jumelles <strong>8x42</strong> : 8 fois de grossissement pour un champ large et une image stable, 42 mm d'objectif pour la luminosité, entre 590 et 725 g selon les modèles de notre comparatif. La Nikon Prostaff P7 est la plus légère (590 g), la Celestron Nature DX la plus simple pour débuter, et la Zeiss Terra ED fait la mise au point dès 1,6 m. Choisissez-les étanches, remplies d'azote ou de gaz inerte.</p>
 <p>Une mésange qui s'affaire à la mangeoire, un rouge-gorge sur la haie, une grive au fond du jardin : avec de bonnes jumelles, vous les observez de près sans les déranger. Encore faut-il s'y retrouver entre les chiffres « 8x42 » ou « 10x42 », le poids, l'étanchéité ou la distance de mise au point. Voici d'abord ce que signifient ces chiffres, puis dix jumelles de marques reconnues, toutes en format 8x42 et disponibles sur Amazon.fr.</p>
 {CTA}
 <div class="note"><strong>Comment nous avons fait cette sélection</strong> : à partir des fiches publiées par les fabricants et les revendeurs, sans test en main.</div>
@@ -523,6 +539,15 @@ g("meilleures-jumelles-oiseaux/",
 <tr><td>Steiner Wildlife 8x42</td><td>8x</td><td>42 mm</td><td>725 g</td><td>Jusqu'à 3 m, azote</td><td>2 m</td></tr>
 <tr><td>OM System 8x42 PRO</td><td>8x</td><td>42 mm</td><td>non précisé</td><td>IPX7 (1 m pendant 5 min)</td><td>1,5 m</td></tr>
 </tbody></table>
+<h2>Notre choix selon votre profil</h2>
+<ul>
+<li><strong>Pour débuter ou équiper la famille</strong> : Celestron Nature DX 8x42, étanche et remplie d'azote, mise au point dès 2 m.</li>
+<li><strong>Pour les longues balades</strong> : Nikon Prostaff P7 8x42, la plus légère de la sélection.</li>
+<li><strong>Pour observer souvent, avec des verres ED</strong> : Hawke Endurance ED ou Bushnell Engage EDX, cette dernière avec une étanchéité IPX7 chiffrée.</li>
+<li><strong>Pour monter en gamme</strong> : Zeiss Terra ED ou Nikon Monarch M7, de grandes marques d'optique.</li>
+<li><strong>Pour les oiseaux tout près de la maison</strong> : Vortex Diamondback HD ou OM System 8x42 PRO, mise au point dès 1,5 m environ.</li>
+</ul>
+<p><a href="{AMZ:Celestron Nature DX 8x42}" """ + A + """>Voir les Celestron Nature DX 8x42 sur Amazon</a></p>
 <p>Les dix modèles ont le même format 8x42 : ce qui les distingue, c'est surtout le poids, la qualité de l'étanchéité annoncée et la distance minimale de mise au point. Les valeurs peuvent varier selon la version ou la couleur : vérifiez toujours la fiche du modèle que vous achetez.</p>
 
 <h2>1. Nikon Prostaff P7 8x42 : la plus légère de la sélection</h2>
@@ -605,6 +630,18 @@ g("meilleures-jumelles-oiseaux/",
 </ul>
 <p><a href="{AMZ:OM System Olympus 8x42 PRO jumelles}" """ + A + """>Voir sur Amazon</a></p>
 
+<h2>Régler ses jumelles en trois gestes</h2>
+<p>Des jumelles mal réglées donnent une image floue et fatiguent les yeux, quel que soit leur prix. Avant la première sortie :</p>
+<ol>
+<li>écartez ou rapprochez les deux corps jusqu'à voir un seul cercle net ;</li>
+<li>fermez l'œil droit et faites la mise au point avec la molette centrale ;</li>
+<li>fermez l'œil gauche et ajustez la bague de correction (souvent sous l'oculaire droit), sans toucher à la molette.</li>
+</ol>
+<p>Ensuite, la molette centrale suffit. Si vous portez des lunettes, rentrez les œilletons.</p>
+
+<h2>Des jumelles à offrir à Noël</h2>
+<p>Des jumelles 8x42 sont un cadeau qui dure des années, pour un grand-parent qui regarde la mangeoire depuis sa fenêtre comme pour un ado curieux de nature. Pensez à un modèle léger pour une personne âgée, et glissez dans le paquet notre <a href="{R}fiche-oiseaux-du-jardin-a-imprimer/">fiche des oiseaux du jardin à imprimer</a>, pour mettre tout de suite un nom sur les premiers oiseaux observés.</p>
+
 <h2>Comment choisir</h2>
 <p>La fiche de la Station ornithologique suisse, de BirdLife Suisse et de Nos Oiseaux donne plusieurs conseils simples :</p>
 <ul>
@@ -618,7 +655,8 @@ g("meilleures-jumelles-oiseaux/",
 <p>Pour profiter de vos jumelles, encore faut-il que les oiseaux viennent au jardin. Notre <a href="{R}nourrir-les-oiseaux-du-jardin/">guide pour bien nourrir les oiseaux du jardin</a> explique quand et comment les aider, et notre article sur <a href="{R}installer-un-nichoir/">l'installation d'un nichoir</a> vous aide à accueillir une nichée. Si vous préférez observer sans être sur place, regardez aussi notre sélection des <a href="{R}meilleure-mangeoire-connectee/">meilleures mangeoires connectées</a>.</p>
 <p>Vous cherchez des jumelles à offrir ? Notre liste d'<a href="{R}cadeau-passionne-oiseaux/">idées de cadeau pour un passionné d'oiseaux</a> les compare à d'autres présents, du guide au nichoir avec caméra.</p>
 """,
-  faq=[("Faut-il choisir des jumelles 8x42 ou 10x42 pour observer les oiseaux ?", "Le premier chiffre est le grossissement, le second le diamètre de l'objectif en millimètres. Selon la fiche de la Station ornithologique suisse, de BirdLife Suisse et de Nos Oiseaux, le 8x offre un champ plus large et une image plus stable, tandis que le 10x montre plus de détails et est apprécié de nombreux ornithologues. Pour un jardin, où les oiseaux sont souvent proches, le 8x42 est un choix confortable."),
+  faq=[("Quelles sont les meilleures jumelles pour observer les oiseaux ?", "Des jumelles 8x42 étanches, remplies d'azote, d'environ 600 à 700 g, avec une mise au point dès 2 m. Dans notre comparatif, la Celestron Nature DX convient pour débuter, la Nikon Prostaff P7 est la plus légère et la Zeiss Terra ED fait la mise au point dès 1,6 m."),
+       ("Faut-il choisir des jumelles 8x42 ou 10x42 pour observer les oiseaux ?", "Le premier chiffre est le grossissement, le second le diamètre de l'objectif en millimètres. Selon la fiche de la Station ornithologique suisse, de BirdLife Suisse et de Nos Oiseaux, le 8x offre un champ plus large et une image plus stable, tandis que le 10x montre plus de détails et est apprécié de nombreux ornithologues. Pour un jardin, où les oiseaux sont souvent proches, le 8x42 est un choix confortable."),
        ("Des jumelles étanches sont-elles vraiment utiles ?", "Oui, si vous observez dehors par tous les temps. La fiche suisse recommande des jumelles étanches et remplies d'azote, ce qui protège de l'humidité et évite la buée à l'intérieur. Les fabricants l'indiquent de façon différente : profondeur et durée d'immersion, indice IPX7, ou simple mention « étanche »."),
        ("Avez-vous testé ces jumelles ?", "Non. Cette sélection repose uniquement sur les fiches publiées par les fabricants et par de grands revendeurs d'optique. Nous indiquons « non précisé » quand une donnée n'y figure pas, sans note ni avis de prise en main.")],
   short="Top 10 jumelles", cat="Observer")
@@ -1632,14 +1670,17 @@ g("rouge-gorge/",
 
 AUTO_META['meilleure-boule-de-graisse/'] = ('🏆', 'ciel')
 g("meilleure-boule-de-graisse/",
-  "Boules de graisse sans filet 2026 : top 10 pour les oiseaux",
-  "Les meilleures boules de graisse sans filet pour les oiseaux du jardin : 10 produits comparés",
-  "Suif ou graisse végétale, insectes, graines, seau ou carton : 10 boules de graisse sans filet comparées d'après les fiches des fabricants, et laquelle choisir.",
+  "Meilleure boule de graisse pour oiseaux 2026 : top 10 sans filet",
+  "Meilleure boule de graisse pour les oiseaux du jardin : 10 boules sans filet comparées",
+  "Meilleure boule de graisse pour oiseaux : 10 boules sans filet comparées (suif ou végétal, insectes, seau ou carton), notre choix et une idée cadeau de Noël.",
   """
+<p><strong>En bref</strong> : la meilleure boule de graisse pour les oiseaux du jardin est une boule <strong>sans filet</strong>, riche en tournesol ou en insectes, posée dans un support métallique rigide. Notre premier choix est le carton LPO de 50 boules de 85 g aux insectes ; pour un grand jardin, le lot Klasebo de 200 boules d'environ 90 g ; pour un balcon, le seau Vitakraft de 25 boules. La boutique LPO conseille de les proposer de mi-novembre à fin mars, et Natagora exclut toute graisse salée ou fumée.</p>
 <p>Pour la plupart des jardins, prenez un carton ou un seau de <strong>boules sans filet aux insectes</strong>, comme celles de la LPO ou de Klasebo, et un support métallique rigide. Si vous tenez à une graisse 100 % végétale, sachez qu'elle est rare : dans notre sélection, une seule boule l'annonce clairement.</p>
 <p>C'est la surprise de ce comparatif. La LPO Nord recommande une graisse végétale sans huile de palme, mais en lisant les fiches, on découvre que presque toutes les boules vendues sans filet sont à base de <strong>suif de bœuf</strong>. Ce n'est pas un défaut en soi : Natagora accepte les graisses animales tant qu'elles ne sont ni salées ni fumées. Mais autant savoir ce que vous achetez.</p>
 {CTA}
 <div class="note"><strong>Comment nous avons fait cette sélection</strong> : à partir des fiches publiées par les fabricants et les revendeurs, sans test en main.</div>
+<p><strong>Nos trois choix rapides</strong> : le carton LPO aux insectes pour la plupart des jardins, le grand lot Klasebo aux insectes s'il y a plusieurs supports, le petit seau Vitakraft Vita Garden pour un balcon.</p>
+<p><a href="{AMZ:Klasebo boules de graisse insectes sans filet}" """ + A + """>Voir les boules Klasebo aux insectes sur Amazon</a></p>
 
 <h2>Le tableau récapitulatif</h2>
 <table><thead><tr><th>Produit</th><th>Quantité</th><th>Graisse annoncée</th><th>Plus</th></tr></thead><tbody>
@@ -1757,6 +1798,10 @@ g("meilleure-boule-de-graisse/",
 <p><strong>Support pour boules de graisse en métal</strong> : <a href="{AMZ:support boules de graisse metal anneau oiseaux}" """ + A + """>Voir sur Amazon</a></p>
 <p>Vous préférez une seule mangeoire pour tout ? Certains silos acceptent graines et boule de graisse ensemble ; notre sélection des <a href="{R}meilleure-mangeoire-oiseaux/">meilleures mangeoires pour oiseaux</a> vous aidera à choisir.</p>
 
+<h2>Une idée de cadeau de Noël pour un ami des oiseaux</h2>
+<p>Un seau de boules sans filet et un support métallique avec toit, c'est un petit cadeau qui sert tout l'hiver, au moment où les oiseaux en ont le plus besoin. Il plaît aussi aux enfants, qui guettent les mésanges depuis la fenêtre. Ajoutez-y notre <a href="{R}fiche-oiseaux-du-jardin-a-imprimer/">fiche des oiseaux du jardin à imprimer</a> pour reconnaître les visiteurs. C'est aussi une bonne idée pour un échange de cadeaux à petit budget : Qui offre à qui rassemble d'autres <a href="https://qui-offre-a-qui.fr/idee-cadeau-20-euros/">idées de cadeaux à 20 euros</a>. Pour un cadeau plus important, voyez nos <a href="{R}cadeau-passionne-oiseaux/">idées de cadeau pour un passionné d'oiseaux</a>.</p>
+<p><a href="{AMZ:support boules de graisse metal toit oiseaux}" """ + A + """>Voir les supports pour boules de graisse avec toit</a></p>
+
 <h2>Comment choisir ses boules de graisse ?</h2>
 <p><strong>Sans filet, toujours.</strong> La LPO Nord, Natagora et la Ligue royale belge pour la protection des oiseaux sont unanimes : un oiseau peut s'y prendre la patte ou le bec. Si vous avez encore des boules en filet, coupez-le avant de les poser. Tout est expliqué dans notre article sur <a href="{R}boule-de-graisse-oiseaux/">les boules de graisse</a>, avec la recette maison de la LPO.</p>
 <p><strong>Lisez la graisse.</strong> Végétale sans palme, c'est l'idéal pour la LPO Nord. Le suif reste acceptable pour Natagora s'il n'est ni salé ni fumé. Une fiche qui ne dit rien sur la graisse, c'est un achat à l'aveugle.</p>
@@ -1765,9 +1810,11 @@ g("meilleure-boule-de-graisse/",
 <p><strong>Notre conseil</strong> : un carton LPO ou Klasebo aux insectes pour l'hiver, un support métallique avec toit, et quelques boules émiettées sur un plateau bas les jours de gel pour les oiseaux qui mangent au sol.</p>
 
 <h2>Quels oiseaux viendront ?</h2>
-<p>Les mésanges en premier : la <a href="{R}mesange-charbonniere/">mésange charbonnière</a> est souvent la plus assidue au support. La sittelle et le pic épeiche viennent aussi, et les recettes aux insectes sont citées pour le <a href="{R}rouge-gorge/">rouge-gorge</a>, à condition de lui émietter la boule au sol. Pour le reste du menu, graines et eau comprises, suivez notre guide pour <a href="{R}nourrir-les-oiseaux-du-jardin/">bien nourrir les oiseaux du jardin</a>.</p>
+<p>Les mésanges en premier : la <a href="{R}mesange-charbonniere/">mésange charbonnière</a> est souvent la plus assidue au support. Un petit oiseau brun que vous ne reconnaissez pas ? Notre page pour <a href="{R}petit-oiseau-marron-jardin/">identifier un petit oiseau marron du jardin</a> vous aidera. La sittelle et le pic épeiche viennent aussi, et les recettes aux insectes sont citées pour le <a href="{R}rouge-gorge/">rouge-gorge</a>, à condition de lui émietter la boule au sol. Pour le reste du menu, graines et eau comprises, suivez notre guide pour <a href="{R}nourrir-les-oiseaux-du-jardin/">bien nourrir les oiseaux du jardin</a>.</p>
 """,
-  faq=[("Les boules de graisse sans filet sont-elles toutes végétales ?",
+  faq=[("Quelle est la meilleure boule de graisse pour les oiseaux ?",
+        "Une boule sans filet, riche en tournesol ou en insectes, avec une graisse non salée et non fumée. Dans notre sélection, le carton LPO de 50 boules aux insectes est notre premier choix, et la boule géante CJ Wildlife est la seule annoncée 100 % végétale."),
+       ("Les boules de graisse sans filet sont-elles toutes végétales ?",
         "Non, au contraire. Sur les dix produits de notre sélection, la plupart sont au suif de bœuf. Seule la boule géante CJ Wildlife vendue par Vivara annonce une graisse 100 % végétale. La LPO Nord recommande le végétal sans huile de palme, Natagora accepte la graisse animale non salée et non fumée."),
        ("Combien de boules de graisse faut-il pour l'hiver ?",
         "Cela dépend du nombre de supports et de la durée du gel. Les associations belges réservent la graisse aux périodes de gel, la LPO situe l'aide alimentaire de novembre à mars environ. Un seau de 20 à 30 boules suffit souvent pour un seul support ; les cartons de 100 ou plus servent aux grands jardins."),
@@ -2746,7 +2793,7 @@ g("cadeau-passionne-oiseaux/",
 <li><strong>Limites</strong> : diamètre du trou non précisé ; les dimensions affichées par les revendeurs semblent être celles de l'emballage.</li>
 </ul>
 <p><a href="{AMZ:HABA Terra Kids kit nichoir 304544}" """ + A + """>Voir sur Amazon</a></p>
-<p>D'autres idées pour les plus jeunes sont dans notre sélection des <a href="{R}meilleurs-livres-oiseaux-enfants/">meilleurs livres sur les oiseaux pour enfants</a>.</p>
+<p>D'autres idées pour les plus jeunes sont dans notre sélection des <a href="{R}meilleurs-livres-oiseaux-enfants/">meilleurs livres sur les oiseaux pour enfants</a>, et notre <a href="{R}fiche-oiseaux-du-jardin-a-imprimer/">fiche gratuite des oiseaux du jardin à imprimer</a> se glisse facilement avec un kit nichoir.</p>
 
 <h2>3. Guide des oiseaux de France (Belin) : avec les chants</h2>
 <p><strong>Pour qui ?</strong> Celui qui entend plus qu'il ne voit, et veut enfin mettre un nom sur le chant qui le réveille le matin.</p>
