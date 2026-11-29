@@ -8,6 +8,14 @@ const J = (o: unknown, s = 200) => new Response(JSON.stringify(o), { status: s, 
 const DUREE = 24 * 3600e3; // le pack reste ouvert 24 h sur l'appareil qui a payé
 const TOK = /^[A-Za-z0-9]{20,64}$/;
 const MAX_IA = 5; // rédactions par achat du Courrier IA
+const GRATUIT_JOUR = 50; // 29 nov 2026 : 1re lettre IA offerte par appareil, 50 par jour au maximum sur tout le site, 2 par adresse IP et par jour
+const jour0 = () => new Date(new Date().toISOString().slice(0, 10) + "T00:00:00Z").toISOString();
+async function gratuitDispo(t: string) {
+  const { data } = await sb.from("dm_ia_free").select("token").eq("token", t).maybeSingle();
+  if (data) return false;
+  const { count } = await sb.from("dm_ia_free").select("token", { count: "exact", head: true }).gte("at", jour0());
+  return (count || 0) < GRATUIT_JOUR;
+}
 async function alerte(sujet: string, lignes: string[]) {
   try {
     const { data } = await sb.from("tm_cfg").select("v").eq("k", "resend_qoaq").maybeSingle();
@@ -67,10 +75,11 @@ Deno.serve(async (req: Request) => {
     const t = u.searchParams.get("t") || "";
     if (!TOK.test(t)) return J({ paye: false }, 400);
     const produit = u.searchParams.get("p") === "courrier" ? "courrier" : "pack";
+    const gratuit = produit === "courrier" ? await gratuitDispo(t) : undefined;
     const { data } = await sb.from("dm_packs").select("paid_at,rembourse,usages").eq("token", t).eq("produit", produit).order("paid_at", { ascending: false }).limit(1).maybeSingle();
-    if (!data || data.rembourse) return J({ paye: false });
+    if (!data || data.rembourse) return J({ paye: false, gratuit });
     const fin = new Date(data.paid_at).getTime() + DUREE;
-    return J({ paye: fin > Date.now(), jusqu: new Date(fin).toISOString(), reste: produit === "courrier" ? Math.max(0, MAX_IA - (data.usages || 0)) : undefined });
+    return J({ paye: fin > Date.now(), gratuit, jusqu: new Date(fin).toISOString(), reste: produit === "courrier" ? Math.max(0, MAX_IA - (data.usages || 0)) : undefined });
   }
   if (req.method === "POST") {
     let b: any; try { b = await req.json(); } catch { return J({ ok: false }, 400); }
@@ -80,11 +89,23 @@ Deno.serve(async (req: Request) => {
       const { data: kc } = await sb.from("tm_cfg").select("v").eq("k", "dm_ia_key").maybeSingle();
       if (!kc?.v || b.k !== kc.v) return J({ ok: false }, 403);
       const t = String(b.t || "");
-      if (!TOK.test(t)) return J({ ok: false, raison: "jeton" });
+      const modele = String(b.modele || "").slice(0, 80), longueur = Number(b.longueur || 0) || 0;
+      const log = (mode: string, ok: boolean, raison = "") => sb.from("dm_ia_log").insert({ mode, modele, ok, raison, longueur });
+      if (!TOK.test(t)) { await log("?", false, "jeton"); return J({ ok: false, raison: "jeton" }); }
+      if (b.gratuit) {
+        const ipH = await sha("dmia|" + String(b.ip || "?"));
+        const { count: nip } = await sb.from("dm_ia_free").select("token", { count: "exact", head: true }).eq("ip_hash", ipH).gte("at", jour0());
+        if (!(await gratuitDispo(t)) || (nip || 0) >= 2) { await log("gratuit", false, "deja_utilise"); return J({ ok: false, raison: "gratuit_fini" }); }
+        const { error } = await sb.from("dm_ia_free").insert({ token: t, ip_hash: ipH });
+        if (error) { await log("gratuit", false, "deja_utilise"); return J({ ok: false, raison: "gratuit_fini" }); }
+        await log("gratuit", true);
+        return J({ ok: true, gratuit: true, reste: 0 });
+      }
       const { data } = await sb.from("dm_packs").select("token,paid_at,rembourse,usages").eq("token", t).eq("produit", "courrier").maybeSingle();
-      if (!data || data.rembourse || new Date(data.paid_at).getTime() + DUREE < Date.now()) return J({ ok: false, raison: "paiement" });
-      if ((data.usages || 0) >= MAX_IA) return J({ ok: false, raison: "epuise" });
+      if (!data || data.rembourse || new Date(data.paid_at).getTime() + DUREE < Date.now()) { await log("payant", false, "paiement"); return J({ ok: false, raison: "paiement" }); }
+      if ((data.usages || 0) >= MAX_IA) { await log("payant", false, "epuise"); return J({ ok: false, raison: "epuise" }); }
       await sb.from("dm_packs").update({ usages: (data.usages || 0) + 1 }).eq("token", t);
+      await log("payant", true);
       return J({ ok: true, reste: MAX_IA - (data.usages || 0) - 1 });
     }
     if (b.action === "nl_inscrire") {
