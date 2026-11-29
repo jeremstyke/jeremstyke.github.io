@@ -15,3 +15,5 @@ Format à envoyer : l'adresse de l'article, puis le bloc HTML à coller (bloc Pa
 - [ ] https://handi360.fr/rendre-son-logement-accessible/ | partie sur les aides aux travaux | <p>Pour une demande d'aide aux travaux, <a href="https://pdfdemarches.fr/maprimerenov/">préparez vos documents pour MaPrimeRénov'</a> au bon format.</p>
 
 Quand la liste est finie : la tâche propose 5 nouveaux liens (articles RQTH, AEEH, aidants, PCH...) vers des pages de pdfdemarches.fr qui existent vraiment, les ajoute ici, et prévient Jeremy.
+
+Dernier envoi : Handi360 (29 nov 2026)
