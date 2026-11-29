@@ -31,6 +31,7 @@ for o in orgs:
     if os.path.exists(p): t, d = info(p); L.append(f"- [{t}]({B}{o}/): {d}")
 L += ["", "## Guides"] + section("guides/", skip=("guides/",))
 L += ["", "## Modèles de courriers et attestations (remplis en ligne, PDF gratuit)"] + section("modeles/", skip=("modeles/",))
+L += ["", "## Calculateurs (dates limites et montants, calcul sur l'appareil)"] + section("calculateurs/", skip=("calculateurs/",))
 L += ["", "## Sites du même éditeur", "- [CVLibre](https://cvlibre.com/): créateur de CV et de lettres de motivation gratuit, avec l'IA.", "- [Adresse temporaire](https://adresse-temporaire.fr/): adresse mail jetable gratuite.", "- [Hoplien](https://hoplien.fr/): raccourcisseur de liens gratuit.", ""]
 txt = "\n".join(L)
 assert "—" not in txt and "–" not in txt
