@@ -10,4 +10,4 @@ jobs:
     steps:
       - env: {U: "${{ inputs.url }}", B: "${{ inputs.body }}"}
         run: |
-          if [ -n "$B" ]; then curl -s -m 60 -w "\nHTTP %{http_code}\n" -X POST "$U" -H "content-type: application/json" -H "origin: https://demarches.cvlibre.com" --data "$B"; else curl -s -m 60 -w "\nHTTP %{http_code}\n" "$U"; fi
+          if [ -n "$B" ]; then curl -s -m 60 -w "\nHTTP %{http_code}\n" -X POST "$U" -H "content-type: application/json" -H "origin: https://pdfdemarches.fr" --data "$B"; else curl -s -m 60 -w "\nHTTP %{http_code}\n" "$U"; fi
