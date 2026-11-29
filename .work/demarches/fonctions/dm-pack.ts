@@ -65,9 +65,12 @@ Deno.serve(async (req: Request) => {
       await alerte("⚠️ Pack dossier PDF Démarches : paiement sans jeton", [`E-mail : ${mail}`, `Vente : ${sale}`, "Le client n'a pas pu être débloqué automatiquement. Demande à Claude de l'aider."]);
       return J({ ok: false });
     }
-    const { data: avant } = await sb.from("dm_packs").select("rembourse").eq("token", token).maybeSingle();
-    if (avant && avant.rembourse === rembourse) return J({ ok: true, deja: true });
-    await sb.from("dm_packs").upsert({ token, produit, pack, sale_id: sale, email: mail, prix: `${f.get("price") || ""} ${f.get("currency") || ""}`, rembourse, body }, { onConflict: "token" });
+    // 29 nov 2026 : un nouvel achat sur le même appareil (même jeton) repart à 0 version et 24 h ; avant, il était ignoré.
+    const { data: avant } = await sb.from("dm_packs").select("rembourse,sale_id").eq("token", token).maybeSingle();
+    const nouvelle = !avant || (sale && avant.sale_id !== sale);
+    if (avant && !nouvelle && avant.rembourse === rembourse) return J({ ok: true, deja: true });
+    if (avant && nouvelle && rembourse) return J({ ok: true, ancien: true }); // remboursement d'une vente plus ancienne : ne touche pas à l'achat en cours
+    await sb.from("dm_packs").upsert({ token, produit, pack, sale_id: sale, email: mail, prix: `${f.get("price") || ""} ${f.get("currency") || ""}`, rembourse, body, ...(nouvelle ? { usages: 0, paid_at: new Date().toISOString() } : {}) }, { onConflict: "token" });
     await alerte((estIA ? "Courrier IA" : "Pack dossier") + (rembourse ? " PDF Démarches : remboursement ↩️" : " PDF Démarches vendu 💶"), [`Pack : ${pack || "?"}`, `E-mail : ${mail}`, `Prix : ${(Number(f.get("price") || 0) / 100).toFixed(2)} ${f.get("currency") || ""}`, "Déblocage automatique, rien à faire."]);
     return J({ ok: true });
   }
