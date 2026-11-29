@@ -34,7 +34,7 @@ content = """<div class="content">
 """
 a = s.index('<div class="content">'); b = s.index('<div class="promo">')
 s = s[:a] + content + s[b:]
-s = re.sub(r'<script src="\.\./assets/app\.js\?v=\d+" defer></script>', '<script src="../assets/compte.js?v=4" defer></script>', s)
+s = re.sub(r'<script src="\.\./assets/app\.js\?v=\d+" defer></script>', '<script src="../assets/compte.js?v=5" defer></script>', s)
 assert "compte.js" in s and "data-compte" in s and "—" not in s and "–" not in s
 import os; os.makedirs(ROOT + "compte", exist_ok=True)
 open(ROOT + "compte/index.html", "w").write(s)
