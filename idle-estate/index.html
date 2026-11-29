@@ -590,6 +590,7 @@ function apply(r, full) {
   }
   if (r.top) topData = r;
   if (r.market) mkD = r.market;
+  if (S && r.auto !== undefined) { S.auto = r.auto; S.autoCost = r.auto_cost; }
 }
 
 // ---------- economy (mirror of the server)
@@ -940,11 +941,15 @@ function renderShop() {
     const own = (k === 'perm2' && S.perm2) || (k === 'vault' && S.vault);
     h += `<div class="row${k === 'welcome' ? ' hot' : ''}"><div class="e">${it[0]}</div><div class="tx"><b>${it[1]}</b><span>${it[2]}</span></div>${own ? '<span class="chip">✅</span>' : `<button class="star" data-sku="${k}">⭐ ${S.shop[k]}</button>`}</div>`;
   }
+  { const fr = lang === 'fr', ac = S.autoCost || 1e13, on = S.auto === 1, have = S.auto > 0;
+    h += `<div class="row${have ? '' : ' hot'}"><div class="e">🤖</div><div class="tx"><b>${fr ? 'Intendant automatique' : 'Auto manager'}</b><span>${fr ? 'Il achète tout seul, en continu : niveaux, nouveaux biens et gestionnaires, toujours le moins cher en premier.' : 'Buys on its own, nonstop: levels, new properties and managers, cheapest first.'}</span>${have ? `<div class="rw">${on ? (fr ? '✅ Actif' : '✅ On') : (fr ? '⏸️ En pause' : '⏸️ Paused')}</div>` : `<div class="rw">$${fm(ac)}</div>`}</div>${have ? `<button class="btn" id="autoTog">${on ? (fr ? 'Pause' : 'Pause') : (fr ? 'Activer' : 'Turn on')}</button>` : `<button class="btn gold${S.cash >= ac ? '' : ' off'}" id="autoBuy">${S.cash >= ac ? (fr ? 'Acheter' : 'Buy') : '🔒'}</button>`}</div>`; }
   h += `<div class="sw"><span>🔔 ${L.remind}</span><button id="nt" class="${S.notify ? 'on' : ''}"></button></div>`;
   const p = $('p-shop'); p.innerHTML = h;
   p.onclick = e => {
     if (e.target.closest('#adb')) { watchAd(); return; }
     const s = e.target.closest('[data-sku]'); if (s) buy(s.dataset.sku, s.dataset.deal === '1');
+    if (e.target.id === 'autoBuy') { if (S.cash < (S.autoCost || 1e13)) { toast(lang === 'fr' ? 'Pas assez de cash' : 'Not enough cash'); return; } e.target.disabled = true; call({ act: 'autobuy' }).then(r => { if (r && r.ok && !r.err) { hap('ok'); snd('win'); toast(lang === 'fr' ? '🤖 Intendant activé' : '🤖 Auto manager on'); } else toast(lang === 'fr' ? 'Pas assez de cash' : 'Not enough cash'); renderShop(); }); return; }
+    if (e.target.id === 'autoTog') { e.target.disabled = true; call({ act: 'autotog' }).then(() => renderShop()); return; }
     if (e.target.id === 'nt') { S.notify = !S.notify; e.target.classList.toggle('on', S.notify); call({ act: 'notify', on: S.notify }); }
   };
 }
