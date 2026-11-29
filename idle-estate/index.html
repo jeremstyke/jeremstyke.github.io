@@ -432,7 +432,7 @@ const K = 20000; // display scale: 1 game unit = $20,000, so a studio costs $80,
 const fm = n => fmt(n * K);
 const hap = k => { try { tgw && tgw.HapticFeedback && (k === 'ok' ? tgw.HapticFeedback.notificationOccurred('success') : tgw.HapticFeedback.impactOccurred(k || 'light')); } catch (e) {} };
 const EM = ['🛋️', '🏠', '🏡', '🏢', '🏘️', '🏨', '🏬', '🌆', '🏖️', '🏙️', '🌇', '✈️', '🎢', '🏟️', '⚓', '💻', '🏔️', '🏝️', '🎈', '🛰️', '🌙', '🔴', '🚀', '☄️', '🌍', '⭐', '💫', '🌀', '☀️', '🌌', '🌃', '☁️', '🐠', '🌋', '🧊', '🏜️', '🌴', '🎰', '🎬', '🛸', '🔮', '🌉', '🤖', '🧬', '⚛️', '⏳', '🐉', '🧙', '🏴‍☠️', '🪐', '🌠', '🕳️', '🌸', '🔬', '🚄', '🎲', '🪞', '💤', '♾️', '💖'];
-const NB = 60; // number of properties (the ladder is endless in spirit: more can be added)
+let NB = 60; // number of properties: follows the server list (v62: 200)
 let toastT;
 function toast(t) { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), 2200); }
 function float(txt, x, y, gold) {
@@ -634,6 +634,8 @@ function popOn(i, v) {
 // ---------- UI build
 const cardEl = [];
 function build() {
+  NB = Math.max(60, (S.cfg || []).length);
+  for (let i = L.names.length; i < NB; i++) L.names.push((lang === 'fr' ? 'Quartier ' : 'District ') + (i - 59));
   $('load').style.display = 'none';
   $('nav').innerHTML = [['estate', '🏠', L.estate], ['goals', '🎯', L.goals], ['shop', '⭐', L.shop], ['mk', '🏪', MKT.tab], ['top', '🏆', L.top], ['more', '☰', L.more]].map(([k, e, t]) => `<button data-t="${k}"${k === 'estate' ? ' class="on"' : ''}><span>${e}</span>${t}</button>`).join('');
   $('nav').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.t === 'more') { hap('light'); openMore(); } else go(b.dataset.t); };
