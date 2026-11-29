@@ -1,5 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
-// PDF Démarches : Pack dossier et Courrier IA à l'acte (Gumroad, 2,99 € TTC chacun). 28 nov 2026.
+// PDF Démarches : Pack dossier (gratuit depuis le 29 nov 2026) et Courrier IA à l'acte (Gumroad, 1,99 € TTC la lettre, 3 versions). 28 nov 2026.
 // Le ping Gumroad arrive par gumroad-ping (relais unique du compte) avec la clé dm_ping_key (tm_cfg).
 // Le site envoie un jeton aléatoire dans l'adresse Gumroad (?dm=<jeton>) puis demande ici si ce jeton est payé.
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
@@ -107,6 +107,19 @@ Deno.serve(async (req: Request) => {
       await sb.from("dm_packs").update({ usages: (data.usages || 0) + 1 }).eq("token", t);
       await log("payant", true);
       return J({ ok: true, reste: MAX_IA - (data.usages || 0) - 1 });
+    }
+    // 29 nov 2026 : si l'IA échoue (erreur ou réponse illisible), la version n'est pas décomptée.
+    if (b.action === "ia_rendre") {
+      const { data: kc } = await sb.from("tm_cfg").select("v").eq("k", "dm_ia_key").maybeSingle();
+      if (!kc?.v || b.k !== kc.v) return J({ ok: false }, 403);
+      const t = String(b.t || "");
+      if (!TOK.test(t)) return J({ ok: false });
+      const { data } = await sb.from("dm_packs").select("usages").eq("token", t).eq("produit", "courrier").maybeSingle();
+      if (!data) return J({ ok: false });
+      const u = Math.max(0, (data.usages || 0) - 1);
+      await sb.from("dm_packs").update({ usages: u }).eq("token", t);
+      await sb.from("dm_ia_log").insert({ mode: "payant", modele: "", ok: false, raison: "rendu_" + String(b.raison || "").slice(0, 20), longueur: 0 });
+      return J({ ok: true, reste: MAX_IA - u });
     }
     if (b.action === "nl_inscrire") {
       const em = String(b.email || "").trim().toLowerCase().slice(0, 254);
