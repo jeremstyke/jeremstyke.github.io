@@ -12,3 +12,5 @@ jobs:
           for t in A AAAA CNAME; do echo "== $t $H"; dig +short $t "$H" @1.1.1.1; done
           echo "== CNAME www.$H"; dig +short CNAME "www.$H" @1.1.1.1
           echo "== NS"; dig +short NS "$H" @1.1.1.1
+          echo "== Registre (d.nic.fr)"; dig NS "$H" @d.nic.fr +norecurse | grep -E "status|IN.*NS" | head -6
+          echo "== Google"; dig +short A "$H" @8.8.8.8
