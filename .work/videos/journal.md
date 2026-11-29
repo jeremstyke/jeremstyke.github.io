@@ -5,3 +5,5 @@
 | 28/11/2026 12:30 | CVLibre | Faire un CV gratuit en 3 minutes, sans inscription | videos/cvlibre-cv-en-3-minutes.mp4 | 6b0a9534c84d4c572b4a2eff |
 | 28/11/2026 18:30 | Hoplien | Raccourcir un lien en 5 secondes + QR code | videos/hoplien-raccourcir-un-lien.mp4 | 6b0a953a6f5b4d9c17ccb946 |
 | 02/12/2026 12:30 | CVLibre | VRAIE VIDÉO : Faire un CV gratuit avec l'IA, tuto complet (1 min 53) | videos/cvlibre-tuto-cv-ia.mp4 | 6b0b4915c2c05b6cf4a3f8ea |
+| 30/11/2026 12:30 | Adresse temporaire | Short : un mail jetable en 1 clic, sans inscription | videos/adresse-temporaire-mail-jetable-1-clic.mp4 | 6b0c492f29c771e720b5f313 |
+| 04/12/2026 12:30 | Hoplien | Short : un QR code gratuit pour le menu d'un restaurant | videos/hoplien-qr-code-menu.mp4 | 6b0c49323e3c740122c39252 |
