@@ -1,0 +1,14 @@
+name: DNS
+on:
+  workflow_dispatch:
+    inputs:
+      host: {description: "Domaine", required: true}
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - env: {H: "${{ inputs.host }}"}
+        run: |
+          for t in A AAAA CNAME; do echo "== $t $H"; dig +short $t "$H" @1.1.1.1; done
+          echo "== CNAME www.$H"; dig +short CNAME "www.$H" @1.1.1.1
+          echo "== NS"; dig +short NS "$H" @1.1.1.1
