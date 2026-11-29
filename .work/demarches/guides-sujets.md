@@ -16,6 +16,14 @@
 # Règle : uniquement des informations lues sur les sites officiels (caf.fr, ants.gouv.fr, service-public.fr, impots.gouv.fr, francetravail.fr, ameli.fr, mdphenligne.cnsa.fr, demarches-simplifiees.fr, etudiant.gouv.fr, urssaf.fr, msa.fr, lassuranceretraite.fr, maprimerenov.gouv.fr)
 
 - [x] justificatif-de-domicile/ | quel justificatif de domicile accepté pour une démarche | factures, ancienneté demandée, hébergé chez un tiers (lien vers le modèle d'attestation d'hébergement)
+# PRIORITÉ (règle du 29 nov 2026, plan de Jeremy) : ces sujets passent avant tous les autres, dans l'ordre. Chaque guide relie son outil, sa page d'organisme et un modèle ou un calculateur utile, dans un encart <div class="box liens-utiles"> comme les pages existantes.
+- [ ] limites-taille-fichier-par-organisme/ | taille maximum des fichiers selon l'organisme (CAF, ANTS, MDPH, France Travail, impots.gouv, ameli, MSA, URSSAF, ANEF) | un grand tableau organisme par organisme (taille, formats, lien officiel), lu sur chaque site officiel ; liens vers les guides taille-max-fichier-* et vers l'outil de compression ; remplace les pages par taille (100 Ko, 200 Ko...) qui restent en noindex
+- [ ] attestation-employeur-france-travail/ | attestation employeur pour France Travail : comment l'obtenir et l'envoyer | délai, obligation de l'employeur, que faire s'il ne la donne pas (lien vers le modèle demande-documents-fin-contrat), envoi dans l'espace France Travail
+- [ ] indemnite-rupture-conventionnelle/ | comment est calculée l'indemnité de rupture conventionnelle | minimum légal (1/4 de mois par année jusqu'à 10 ans, 1/3 au-delà, sur service-public.fr), salaire de référence, exemples chiffrés, homologation, lien France Travail
+- [ ] conges-payes-calcul/ | comment calculer ses congés payés | 2,5 jours ouvrables par mois, ouvrables et ouvrés, période de référence, congés pendant un arrêt maladie (règles en vigueur lues sur service-public.fr)
+- [ ] lettre-recommandee-en-ligne/ | comment envoyer une lettre recommandée en ligne | La Poste en ligne, valeur juridique, accusé de réception, quand c'est utile (résiliation, préavis, recours) ; liens vers les modèles concernés
+- [ ] allocation-chomage-montant/ | comment est calculée l'allocation chômage (ARE) | salaire journalier de référence, les deux formules, durée, dégressivité, lien vers le simulateur officiel de France Travail ; jamais un montant inventé
+
 - [ ] justificatifs-caf-changement-de-situation/ | quels justificatifs envoyer à la CAF en cas de changement de situation | séparation, naissance, déménagement, perte d'emploi ; comment les envoyer depuis Mon Compte
 - [x] photo-identite-ants/ | photo d'identité acceptée par l'ANTS | photo numérique avec code e-photo, cabines agréées, ce qui est refusé
 - [x] pieces-dossier-mdph/ | quelles pièces fournir pour un dossier MDPH | formulaire, certificat médical et sa durée de validité, justificatifs, dépôt en ligne
@@ -40,3 +48,13 @@
 - [ ] documents-msa/ | comment envoyer un document à la MSA | espace privé, formats, démarches courantes
 - [ ] justificatifs-bourse-crous/ | quels justificatifs pour une bourse du CROUS | avis fiscal, situations particulières, envoi
 - [ ] nom-de-fichier-pour-depot/ | comment nommer ses fichiers pour une démarche en ligne | caractères refusés, longueur, ordre des pièces (lien vers le guide existant sur les noms refusés)
+
+
+# MODÈLES (le vendredi, à la place d'un guide, règle du 29 nov 2026) : un nouveau modèle de courrier par semaine, avec new_modele.py et forms.js, sur le modèle des pages modeles/ existantes. Texte juridique lu sur service-public.fr. Le courrier rédigé par l'IA est proposé comme sur les autres modèles.
+- [ ] mise-en-demeure-paiement/ | modèle de mise en demeure de payer | particulier à particulier ou à une entreprise, délai, suite possible (conciliateur, injonction de payer)
+- [ ] demande-attestation-employeur/ | lettre pour réclamer son attestation employeur | rappel de l'obligation, délai, copie à France Travail si besoin
+- [ ] contestation-facture/ | modèle de lettre pour contester une facture | énergie, téléphone, artisan ; médiateur ensuite
+- [ ] lettre-voisin-bruit/ | lettre à un voisin pour du bruit | ton amiable d'abord, puis conciliateur ; ce que dit la loi
+- [ ] recours-france-travail/ | modèle de recours auprès de France Travail | contester une décision, médiateur régional, délai
+- [ ] demande-remboursement-trop-percu/ | lettre pour demander un remboursement | trop-perçu, prélèvement en double, produit non livré
+- [ ] signalement-logement-indecent/ | lettre au propriétaire pour un logement indécent | critères de décence, demande de travaux, CAF et ADIL
