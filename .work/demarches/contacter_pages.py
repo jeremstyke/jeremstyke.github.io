@@ -3,8 +3,8 @@ import json, os, re, subprocess
 D = os.path.dirname(os.path.abspath(__file__))
 SITE = D + "/site/"
 DATE = "2026-11-29"
-AD_IN = '<div class="ad-in"><ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="ca-pub-8638687738606649" data-ad-slot="4144662398"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>'
-AD_MX = '<div class="ad-in"><ins class="adsbygoogle" style="display:block" data-ad-format="autorelaxed" data-ad-client="ca-pub-8638687738606649" data-ad-slot="8218096782"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>'
+AD_IN = ''  # 29 nov 2026 : blocs AdSense manuels retirés
+AD_MX = ''
 CV = '<a class="card" href="https://cvlibre.com/creer-un-cv/?utm_source=demarches"><b>Créer un CV gratuit</b><span>PDF léger, prêt à envoyer</span></a>'
 
 def card(h, t, s): return f'<a class="card" href="{h}"><b>{t}</b><span>{s}</span></a>'
@@ -266,10 +266,6 @@ for p in P:
     print(out.stdout.strip(), out.stderr.strip()[-400:])
     f = SITE + "guides/" + p["slug"] + "/index.html"
     s = open(f).read()
-    if AD_MX not in s:
-        s = s.replace('<div class="promo">', AD_MX + '\n<div class="promo">', 1)
-    for slot in ("3685176599", "4144662398", "8218096782"):
-        assert s.count(f'data-ad-slot="{slot}"') == 1, (p["slug"], slot, s.count(slot))
     assert "—" not in s and "–" not in s
     s = s.replace("og/guides-taille-max-fichier-france-travail.png", f"og/guides-{p['slug']}.png")
     open(f, "w").write(s)

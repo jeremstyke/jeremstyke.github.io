@@ -24,14 +24,13 @@ def build(p):
     a = s.index('<div class="content">\n') + len('<div class="content">\n'); b = s.index('<h2>Voir aussi</h2>')
     c = p['content']
     hs = [m.start() for m in re.finditer(r'<h2>', c)]
-    AD = '<div class="ad-in"><ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="ca-pub-8638687738606649" data-ad-slot="4144662398"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>\n'
+    AD = ''  # 29 nov 2026 : blocs AdSense manuels retirés (espaces vides avant validation)
     if len(hs) >= 2: c = c[:hs[len(hs) // 2]] + AD + c[hs[len(hs) // 2]:]
     box = '<div class="box liens-utiles"><b>Sur le même sujet</b><ul>' + ''.join('<li><a href="' + h + '">' + t + '</a></li>' for h, t in p['liens']) + '</ul></div>\n'
     faq = '<h2>Questions fréquentes</h2>' + ''.join('<details><summary>' + q + '</summary><p>' + r + '</p></details>' for q, r in p['faq']) + '\n'
     s = s[:a] + c + box + faq + s[b:]
     s = re.sub(r'<h2>Voir aussi</h2><div class="grid">.*?</div>', lambda m: '<h2>Voir aussi</h2><div class="grid">' + ''.join('<a class="card" href="' + h + '"><b>' + t + '</b><span>' + d + '</span></a>' for h, t, d in p['voir']) + '</div>', s, flags=re.S)
     assert '—' not in s and '–' not in s
-    assert s.count('3685176599') == 1 and s.count('4144662398') == 1 and s.count('8218096782') == 1
     os.makedirs(SITE + '/calculateurs/' + p['slug'], exist_ok=True)
     open(SITE + '/calculateurs/' + p['slug'] + '/index.html', 'w').write(s)
     sm = open(SITE + '/sitemap.xml').read()
