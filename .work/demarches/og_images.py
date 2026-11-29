@@ -11,7 +11,7 @@ def cat(rel):
     if p=='calculateurs': return 'Calculateur' if rel!='calculateurs' else 'Calculateurs'
     if p=='guides': return 'Guide pratique'
     if p in ORG or rel.startswith('ants'): return 'Démarche'
-    if p in ('pack',): return 'Dossier complet'
+    if p in ('pack',): return 'Préparer mon dossier'
     if p in ('mes-documents','a-propos','confidentialite','mentions-legales','newsletter'): return 'PDF Démarches'
     return 'Outil PDF'
 pages=[]
