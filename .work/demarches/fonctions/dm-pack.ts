@@ -43,6 +43,14 @@ async function envoyer(to: string, sujet: string, html: string, text: string) {
   }
   return false;
 }
+// 29 nov 2026 : abonnés du Compte PDF Démarches (Gumroad gnfvub). Leur jeton IA (ia_tok) donne l'IA sans payer, avec un garde-fou mensuel.
+const IA_ABO_MAX = 200;
+async function abonneParJeton(t: string) {
+  const { data } = await sb.from("dm_comptes").select("email,abo_jusqu,ia_mois,ia_n").eq("ia_tok", t).maybeSingle();
+  if (!data || !data.abo_jusqu || new Date(data.abo_jusqu).getTime() < Date.now()) return null;
+  const mois = new Date().toISOString().slice(0, 7);
+  return { email: data.email, n: data.ia_mois === mois ? data.ia_n || 0 : 0, mois };
+}
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: H });
   const u = new URL(req.url);
@@ -52,6 +60,20 @@ Deno.serve(async (req: Request) => {
     if (!kc?.v || pk !== kc.v) return J({ ok: false }, 403);
     const f = new URLSearchParams(await req.text());
     const perm = `${f.get("product_permalink") || ""} ${f.get("permalink") || ""} ${f.get("product_name") || ""}`;
+    if (/gnfvub|Compte PDF D/i.test(perm)) {
+      const compte = String(f.get("url_params[compte]") || "").toLowerCase().trim().slice(0, 254), mailA = String(f.get("email") || "").toLowerCase().trim().slice(0, 254);
+      let cible = "";
+      for (const e of [compte, mailA]) { if (!e || cible) continue; const { data } = await sb.from("dm_comptes").select("email").eq("email", e).maybeSingle(); if (data) cible = data.email; }
+      const res = String(f.get("resource_name") || "sale"), sub = String(f.get("subscription_id") || "").slice(0, 80);
+      if (!cible) { await alerte("⚠️ Abonnement PDF Démarches sans compte", [`E-mail : ${mailA}`, `Compte indiqué : ${compte || "aucun"}`, `Type : ${res}`, "Demande à Claude de relier cet abonnement à un compte."]); return J({ ok: true, sans_compte: true }); }
+      const fin = (f.get("refunded") === "true" || f.get("disputed") === "true" || res === "subscription_ended") ? new Date() : res === "cancellation" ? null
+        : f.get("free_trial_ends_at") ? new Date(new Date(String(f.get("free_trial_ends_at"))).getTime() + 864e5) : new Date(Date.now() + 32 * 864e5);
+      const maj: Record<string, unknown> = { ...(sub ? { abo_sub_id: sub } : {}), ...(res === "sale" ? { abo_sale: String(f.get("sale_id") || "").slice(0, 80) } : {}) };
+      if (fin) maj.abo_jusqu = fin.toISOString();
+      await sb.from("dm_comptes").update(maj).eq("email", cible);
+      await alerte(res === "cancellation" ? "Compte PDF Démarches : résiliation (accès jusqu'à la fin de la période)" : res === "subscription_ended" ? "Compte PDF Démarches : abonnement terminé" : f.get("free_trial_ends_at") ? "Compte PDF Démarches : essai gratuit commencé 🎉" : "Compte PDF Démarches : abonnement payé 💶", [`Compte : ${cible}`, `Prix : ${(Number(f.get("price") || 0) / 100).toFixed(2)} ${f.get("currency") || ""}`]);
+      return J({ ok: true });
+    }
     const estIA = /snwwwm|Courrier r.dig. par l/i.test(perm);
     if (!estIA && !/tenqbu|Pack dossier PDF D/i.test(perm)) return J({ ok: true, skip: true });
     const produit = estIA ? "courrier" : "pack";
@@ -79,6 +101,7 @@ Deno.serve(async (req: Request) => {
     if (!TOK.test(t)) return J({ paye: false }, 400);
     const produit = u.searchParams.get("p") === "courrier" ? "courrier" : "pack";
     const gratuit = produit === "courrier" ? await gratuitDispo(t) : undefined;
+    if (produit === "courrier") { const ab = await abonneParJeton(t); if (ab) return J({ paye: true, gratuit: false, abonne: true, reste: Math.max(0, IA_ABO_MAX - ab.n) }); }
     const { data } = await sb.from("dm_packs").select("paid_at,rembourse,usages").eq("token", t).eq("produit", produit).order("paid_at", { ascending: false }).limit(1).maybeSingle();
     if (!data || data.rembourse) return J({ paye: false, gratuit });
     const fin = new Date(data.paid_at).getTime() + DUREE;
@@ -104,6 +127,13 @@ Deno.serve(async (req: Request) => {
         await log("gratuit", true);
         return J({ ok: true, gratuit: true, reste: 0 });
       }
+      const ab = await abonneParJeton(t);
+      if (ab) {
+        if (ab.n >= IA_ABO_MAX) { await log("abonne", false, "epuise"); return J({ ok: false, raison: "epuise" }); }
+        await sb.from("dm_comptes").update({ ia_mois: ab.mois, ia_n: ab.n + 1 }).eq("email", ab.email);
+        await log("abonne", true);
+        return J({ ok: true, reste: IA_ABO_MAX - ab.n - 1, abonne: true });
+      }
       const { data } = await sb.from("dm_packs").select("token,paid_at,rembourse,usages").eq("token", t).eq("produit", "courrier").maybeSingle();
       if (!data || data.rembourse || new Date(data.paid_at).getTime() + DUREE < Date.now()) { await log("payant", false, "paiement"); return J({ ok: false, raison: "paiement" }); }
       if ((data.usages || 0) >= MAX_IA) { await log("payant", false, "epuise"); return J({ ok: false, raison: "epuise" }); }
@@ -117,6 +147,8 @@ Deno.serve(async (req: Request) => {
       if (!kc?.v || b.k !== kc.v) return J({ ok: false }, 403);
       const t = String(b.t || "");
       if (!TOK.test(t)) return J({ ok: false });
+      const ab = await abonneParJeton(t);
+      if (ab) { await sb.from("dm_comptes").update({ ia_mois: ab.mois, ia_n: Math.max(0, ab.n - 1) }).eq("email", ab.email); return J({ ok: true, reste: IA_ABO_MAX - Math.max(0, ab.n - 1) }); }
       const { data } = await sb.from("dm_packs").select("usages").eq("token", t).eq("produit", "courrier").maybeSingle();
       if (!data) return J({ ok: false });
       const u = Math.max(0, (data.usages || 0) - 1);
