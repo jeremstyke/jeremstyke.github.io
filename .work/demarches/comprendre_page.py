@@ -39,7 +39,7 @@ content = """<div class="content">
 <h2>Questions fréquentes</h2>""" + "".join("<details><summary>" + html.escape(q) + "</summary><p>" + html.escape(r) + "</p></details>" for q, r in faq) + "\n</div>\n\n"
 a = s.index('<div class="content">'); b = s.index('<div class="promo">')
 s = s[:a] + content + s[b:]
-s = re.sub(r'<script src="\.\./assets/app\.js\?v=\d+" defer></script>', '<script src="../assets/comprendre.js?v=3" defer></script>', s)
+s = re.sub(r'<script src="\.\./assets/app\.js\?v=\d+" defer></script>', '<script src="../assets/comprendre.js?v=4" defer></script>', s)
 assert "comprendre.js" in s and "data-comprendre" in s and "—" not in s and "–" not in s
 import os; os.makedirs(ROOT + "comprendre-un-courrier", exist_ok=True)
 open(ROOT + "comprendre-un-courrier/index.html", "w").write(s)

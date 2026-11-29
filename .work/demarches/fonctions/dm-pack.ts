@@ -74,7 +74,7 @@ Deno.serve(async (req: Request) => {
       await alerte(res === "cancellation" ? "Compte PDF Démarches : résiliation (accès jusqu'à la fin de la période)" : res === "subscription_ended" ? "Compte PDF Démarches : abonnement terminé" : f.get("free_trial_ends_at") ? "Compte PDF Démarches : essai gratuit commencé 🎉" : "Compte PDF Démarches : abonnement payé 💶", [`Compte : ${cible}`, `Prix : ${(Number(f.get("price") || 0) / 100).toFixed(2)} ${f.get("currency") || ""}`]);
       return J({ ok: true });
     }
-    const estIA = /snwwwm|Courrier r.dig. par l/i.test(perm);
+    const estIA = /snwwwm|zgaamy|Courrier r.dig. par l|Comprendre un courrier/i.test(perm); // zgaamy : Comprendre un courrier reçu (29 nov 2026), même fonctionnement
     if (!estIA && !/tenqbu|Pack dossier PDF D/i.test(perm)) return J({ ok: true, skip: true });
     const produit = estIA ? "courrier" : "pack";
     const body: Record<string, string> = {}; f.forEach((v, k) => { body[k] = v; });
