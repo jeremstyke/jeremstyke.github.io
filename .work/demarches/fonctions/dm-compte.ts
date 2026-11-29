@@ -40,6 +40,14 @@ async function lettre(email: string, oui: boolean) {
   const hex = () => { const a = new Uint8Array(24); crypto.getRandomValues(a); return [...a].map((x) => x.toString(16).padStart(2, "0")).join(""); };
   await sb.from("dm_abonnes").upsert({ email, jeton: d?.jeton || hex(), actif: oui, source: "compte", ...(oui ? { confirme: true, confirme_at: new Date().toISOString() } : {}) }, { onConflict: "email" });
 }
+const BUCKET = "dm-fichiers";
+async function chemin(email: string, id: string) { return `${(await sha("f|" + email)).slice(0, 32)}/${id}`; }
+async function viderFichiers(email: string) {
+  const { data } = await sb.from("dm_fichiers").select("id").eq("email", email);
+  const ch = await Promise.all((data || []).map((r) => chemin(email, r.id)));
+  for (let i = 0; i < ch.length; i += 100) await sb.storage.from(BUCKET).remove(ch.slice(i, i + 100));
+  await sb.from("dm_fichiers").delete().eq("email", email);
+}
 async function etat(email: string) {
   const { data: c } = await sb.from("dm_comptes").select("email,created_at,sel,verif,abo_jusqu,abo_sub_id,ia_tok").eq("email", email).maybeSingle();
   if (!c) return null;
@@ -97,7 +105,7 @@ Deno.serve(async (req: Request) => {
     if (!/^[A-Za-z0-9+/=]{16,64}$/.test(sel) || !v || typeof v.iv !== "string" || typeof v.ct !== "string" || v.ct.length > 400) return J({ ok: false, raison: "format" }, 400);
     const { data: c } = await sb.from("dm_comptes").select("verif").eq("email", em).maybeSingle();
     if (c?.verif && !b.remplacer) return J({ ok: false, raison: "deja" }, 409);
-    if (b.remplacer) await sb.from("dm_coffre").delete().eq("email", em);
+    if (b.remplacer) { await sb.from("dm_coffre").delete().eq("email", em); await viderFichiers(em); }
     await sb.from("dm_comptes").update({ sel, verif: { iv: v.iv.slice(0, 40), ct: v.ct } }).eq("email", em);
     return J({ ok: true, compte: await etat(em) });
   }
@@ -114,9 +122,46 @@ Deno.serve(async (req: Request) => {
     const { data } = await sb.from("dm_coffre").insert({ email: em, kind, data: { iv: d.iv.slice(0, 40), ct: d.ct } }).select("id").single();
     return J({ ok: true, id: data?.id });
   }
+  // 29 nov 2026 (Jeremy) : les fichiers de « Mes documents » aussi, sans limite totale. Chiffrés sur l'appareil, on ne stocke que du chiffré.
+  if (b.action === "fichiers") {
+    const { data } = await sb.from("dm_fichiers").select("id,meta,taille,created_at").eq("email", em).eq("pret", true).order("created_at", { ascending: false }).limit(2000);
+    return J({ ok: true, items: data || [] });
+  }
+  if (b.action === "fichier_envoi") {
+    const st = await etat(em);
+    if (!st?.abonne) return J({ ok: false, raison: "abonnement" }, 402);
+    const m = b.meta, t = Number(b.taille) || 0;
+    if (!m || typeof m.iv !== "string" || typeof m.ct !== "string" || m.ct.length > 4000 || t <= 0 || t > 52428800) return J({ ok: false, raison: "format" }, 400);
+    const { data: r } = await sb.from("dm_fichiers").insert({ email: em, meta: { iv: m.iv.slice(0, 40), ct: m.ct }, taille: t }).select("id").single();
+    if (!r) return J({ ok: false }, 500);
+    const { data: u, error } = await sb.storage.from(BUCKET).createSignedUploadUrl(await chemin(em, r.id));
+    if (error || !u) { await sb.from("dm_fichiers").delete().eq("id", r.id); return J({ ok: false, raison: "stockage" }, 500); }
+    return J({ ok: true, id: r.id, url: u.signedUrl });
+  }
+  if (b.action === "fichier_pret") {
+    const id = String(b.id || "");
+    const { data: r } = await sb.from("dm_fichiers").select("id").eq("email", em).eq("id", id).maybeSingle();
+    if (!r) return J({ ok: false }, 404);
+    await sb.from("dm_fichiers").update({ pret: true }).eq("id", id);
+    return J({ ok: true });
+  }
+  if (b.action === "fichier_lien") {
+    const id = String(b.id || "");
+    const { data: r } = await sb.from("dm_fichiers").select("id").eq("email", em).eq("id", id).maybeSingle();
+    if (!r) return J({ ok: false }, 404);
+    const { data: u } = await sb.storage.from(BUCKET).createSignedUrl(await chemin(em, id), 600);
+    return u ? J({ ok: true, url: u.signedUrl }) : J({ ok: false }, 404);
+  }
+  if (b.action === "fichier_retirer") {
+    const id = String(b.id || "");
+    const { data: r } = await sb.from("dm_fichiers").select("id").eq("email", em).eq("id", id).maybeSingle();
+    if (r) { await sb.storage.from(BUCKET).remove([await chemin(em, id)]); await sb.from("dm_fichiers").delete().eq("id", id); }
+    return J({ ok: true });
+  }
   if (b.action === "lettre") { await lettre(em, b.oui === true); return J({ ok: true, compte: await etat(em) }); }
   if (b.action === "retirer") { await sb.from("dm_coffre").delete().eq("email", em).eq("id", Number(b.id) || 0); return J({ ok: true }); }
   if (b.action === "supprimer_compte") {
+    await viderFichiers(em);
     await sb.from("dm_coffre").delete().eq("email", em);
     await sb.from("dm_codes").delete().eq("email", em);
     await sb.from("dm_abonnes").delete().eq("email", em).eq("source", "compte");
