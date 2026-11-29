@@ -16,4 +16,6 @@ Format à envoyer : l'adresse de l'article, puis le bloc HTML à coller (bloc Pa
 
 Quand la liste est finie : la tâche propose 5 nouveaux liens (articles RQTH, AEEH, aidants, PCH...) vers des pages de pdfdemarches.fr qui existent vraiment, les ajoute ici, et prévient Jeremy.
 
+- Fiche annuaire Handi360 (handi360.fr/annuaire/) vers https://pdfdemarches.fr/ : fait le 29 nov 2026
+
 Dernier envoi : Handi360 (29 nov 2026)
