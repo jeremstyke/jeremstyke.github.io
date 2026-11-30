@@ -761,7 +761,7 @@ g("cadeau-personne-agee/",
 <p>Au fond, le cadeau qui compte le plus reste souvent votre présence : un après-midi passé ensemble, un appel régulier, une visite. Un objet bien choisi vient simplement prolonger ce lien.</p>
 <h2>Une idée de cadeau qui ne prend pas de place</h2>
 <p>Si votre proche aimait lire mais se fatigue vite, pensez au livre audio. Le plus simple est de l'installer avec lui sur son téléphone ou sa tablette, puis de choisir ensemble un premier titre (notre guide pour <a href="{R}livres-audio-personne-agee/">écouter des livres audio quand on est âgé</a> détaille chaque étape). Audible propose un essai gratuit de 30 jours avec un livre audio offert, résiliable à tout moment : de quoi vérifier que le format lui plaît avant tout abonnement. <a href="{AUDIBLE}" """ + A + """>Essayer Audible gratuitement</a></p>
-<p>Pour un grand lecteur dont la vue baisse, notre <a href="{R}meilleurs-livres-gros-caracteres/">sélection de livres en gros caractères</a> donne des idées concrètes.</p>
+<p>Pour un grand lecteur dont la vue baisse, notre <a href="{R}meilleurs-livres-gros-caracteres/">sélection de livres en gros caractères</a> donne des idées concrètes. Et si votre proche répète qu'il a déjà tout, voyez nos <a href="{R}cadeau-personne-agee-qui-a-tout/">idées de cadeaux pour une personne âgée qui a tout</a>, misant sur le temps partagé et les services.</p>
 """,
   faq=[("Quel cadeau utile offrir à une personne âgée ?", "Partez de ses besoins : un plaid chauffant ou des chaussons fermés pour le confort, un casque TV si elle monte le son, une loupe si elle a du mal à lire, un cadre photo numérique pour garder le lien avec la famille."),
        ("Quelle idée de cadeau de Noël pour une personne âgée qui a déjà tout ?", "Misez sur le lien et les souvenirs : album photo, cadre photo numérique, sortie partagée ou moment en famille. Un cadeau commun entre frères et sœurs permet aussi d'offrir un équipement de qualité."),
@@ -4819,7 +4819,7 @@ g("cadeau-noel-grand-parent-plus-de-80-ans/",
 <li><strong>Offrir pour soi.</strong> La tablette « pour qu'on puisse faire des visios » arrange surtout la famille. Si elle n'est pas installée et accompagnée, elle ne servira pas.</li>
 <li><strong>Le paquet difficile à ouvrir.</strong> Ruban serré, scotch partout : avec des mains raides, ouvrir son cadeau devant tout le monde peut gêner. Emballez simplement.</li>
 <li><strong>Le cadeau qui parle de l'âge.</strong> Un objet présenté « parce que tu tombes » vexe. Parlez de ce qu'il apporte : « pour lire plus facilement ».</li>
-<li><strong>Oublier janvier.</strong> Les fêtes passées, les visites se raréfient. Le plus beau cadeau est parfois une date notée dans l'agenda pour revenir.</li>
+<li><strong>Oublier janvier.</strong> Les fêtes passées, les visites se raréfient. Le plus beau cadeau est parfois une date notée dans l'agenda pour revenir. Pour les anniversaires du reste de l'année, nos <a href="{R}cadeau-personne-agee-qui-a-tout/">idées pour une personne âgée qui a tout</a> suivent la même logique.</li>
 </ul>
 <p>Pour des idées classées par budget autour du confort et de la sécurité en hiver, voyez notre page <a href="{R}cadeau-noel-personne-agee-a-domicile/">cadeau de Noël pour une personne âgée qui vit chez elle</a>, et pour le reste de l'année, notre guide <a href="{R}cadeau-personne-agee/">cadeau pour une personne âgée</a>. Si vous profitez des fêtes pour repérer ce qui manque dans la maison, notre <a href="{R}amenager-logement-personne-agee/">guide pour aménager le logement pièce par pièce</a> vous aide à en faire le tour.</p>
 <p>Toute la famille se retrouve à Noël ? Pour éviter que plusieurs personnes offrent le même cadeau, vous pouvez tirer au sort qui offre à qui. <a href="https://qui-offre-a-qui.fr/pere-noel-secret-famille/">Le Père Noël secret en famille</a> s'organise gratuitement en 2 minutes, sans créer de compte.</p>
@@ -4900,3 +4900,66 @@ g("aide-achat-velo-tricycle-electrique-senior/",
        ("Faut-il demander l'aide avant ou après l'achat ?", "Lisez le règlement avant d'acheter. La plupart des aides se demandent après l'achat avec la facture, mais elles imposent une date minimale, un vélo neuf, un vendeur professionnel ou un marquage. Une facture trop ancienne ou au mauvais nom suffit à faire refuser le dossier."),
        ("La MDPH peut-elle financer un tricycle ?", "La prestation de compensation du handicap comprend un volet aides techniques, mais un tricycle n'est pas pris en charge d'office. La demande s'étudie au cas par cas : joignez un argumentaire du médecin ou de l'ergothérapeute et déposez-la avant l'achat.")],
   short="Aides achat tricycle électrique senior", cat="Se déplacer")
+
+AUTO_META['cadeau-personne-agee-qui-a-tout/'] = ('🎁', 'sable')
+g("cadeau-personne-agee-qui-a-tout/",
+  "Cadeau pour personne âgée qui a tout : 12 idées qui servent",
+  "Cadeau pour une personne âgée qui a tout : des idées qui ne finissent pas au placard",
+  "Votre parent répond « je n'ai besoin de rien » ? Moments partagés, services à domicile, souvenirs, petits plaisirs qui se consomment : nos idées pour toute l'année.",
+  """
+<p><strong>En bref</strong> : pour une personne âgée qui a déjà tout, le bon cadeau ne prend pas de place. Offrez du temps (une sortie, une visite promise chaque mois), un service qui la soulage (ménage, jardinage, coiffeur à domicile), un souvenir de famille ou un petit plaisir qui se consomme. Nous avons classé 12 idées en 4 familles, avec ce qui convient selon son âge et son autonomie.</p>
+<p>« Surtout, ne m'achetez rien. » Pour un anniversaire, la fête des mères ou des pères, la phrase revient chaque année, et elle est souvent sincère : les placards sont pleins et un objet de plus ressemble à une corvée de rangement. Chez Vieillir chez soi, nous conseillons de prendre la phrase au mot, mais pas au pied de la lettre. Elle ne veut pas d'objet ; elle n'a rien dit contre un bon moment.</p>
+{CTA}
+<h2>12 idées classées par famille</h2>
+<table><thead><tr><th>Famille</th><th>Idées</th><th>Pour qui surtout</th></tr></thead><tbody>
+<tr><td>Le temps partagé</td><td>Sortie au restaurant ou au spectacle, « carnet de visites » à utiliser dans l'année, après-midi photos en famille</td><td>Tout le monde, et d'abord les personnes qui vivent seules</td></tr>
+<tr><td>Les services</td><td>Heures de ménage ou de jardinage, coiffeur ou pédicure à domicile, petits travaux faits par un proche</td><td>Une personne qui fatigue mais tient à rester chez elle</td></tr>
+<tr><td>Les souvenirs</td><td>Album photo légendé, livre de souvenirs rempli ensemble, cadre photo connecté alimenté par la famille</td><td>Les grands-parents éloignés de leurs petits-enfants</td></tr>
+<tr><td>Ce qui se consomme</td><td>Livres audio, produits de sa région, bouquet chaque mois, abonnement à un magazine en gros caractères</td><td>Ceux qui détestent l'encombrement</td></tr>
+</tbody></table>
+
+<h2>Le temps partagé, le cadeau qui manque le plus</h2>
+<p>Une personne âgée qui a tout manque rarement d'objets. Elle manque souvent de visites, de sorties et de conversations. C'est donc là que votre cadeau aura le plus d'effet.</p>
+<p><strong>Le carnet de visites.</strong> Fabriquez un petit carnet de 12 bons, un par mois : « un déjeuner chez toi », « une balade au marché », « une après-midi à trier les photos ». Fixez la première date le jour même. Sans date, le bon reste dans le tiroir, et c'est pire que pas de cadeau du tout.</p>
+<p><strong>La sortie choisie par elle.</strong> Un concert, un spectacle, un musée, le restaurant où elle allait avec son mari : demandez-lui ce qui lui ferait plaisir, puis organisez tout, du transport à la place près de la sortie. Si elle se déplace mal, vérifiez avant l'accès en fauteuil ou les marches à monter.</p>
+<p><strong>L'activité ensemble.</strong> Pour un parent qui aime regarder le jardin, installer avec lui une mangeoire près de sa fenêtre devient un rendez-vous quotidien avec les mésanges. Notre site frère Les oiseaux du jardin compare les <a href="https://lesoiseauxdujardin.fr/meilleure-mangeoire-fenetre/" target="_blank" rel="noopener">mangeoires à fixer sur une vitre</a>.</p>
+
+<h2>Offrir un service plutôt qu'un objet</h2>
+<p>C'est l'idée la moins évidente et souvent la plus appréciée. Des heures de ménage, de repassage ou de jardinage soulagent une personne qui commence à fatiguer, sans lui donner l'impression d'être « aidée ». Le coiffeur, l'esthéticienne ou le pédicure qui se déplacent à domicile font aussi de très beaux cadeaux, surtout l'hiver, quand sortir devient compliqué.</p>
+<p>Bon à savoir côté impôts : selon impots.gouv.fr, les dépenses d'emploi d'un salarié à domicile ouvrent droit à un crédit d'impôt de 50 % des sommes payées, dans la limite de 12 000 € par an (plafond majoré dans certains cas). Si vous payez vous-même un salarié qui travaille chez votre parent, le crédit d'impôt n'est possible que si ce parent remplit les conditions pour bénéficier de l'APA, l'allocation personnalisée d'autonomie. Dans les autres cas, c'est la personne qui emploie et paie qui en profite. Pour un montage précis, renseignez-vous auprès de votre centre des impôts.</p>
+<p>Notre conseil : présentez ce cadeau comme un confort, jamais comme un constat. « Pour que tu aies plus de temps pour ton jardin » passe beaucoup mieux que « parce que tu n'y arrives plus ».</p>
+
+<h2>Les souvenirs de famille</h2>
+<p>Un album photo bien fait reste l'un des cadeaux les plus feuilletés. Écrivez sous chaque photo les prénoms et l'année : les arrière-petits-enfants changent vite et on les confond quand on les voit peu. Imprimez grand, et choisissez un album rigide qui se tient sur les genoux.</p>
+<p>Le livre de souvenirs à remplir marche aussi très bien, à une condition : le remplir ensemble. Un petit-enfant pose les questions sur l'enfance, le métier, le premier logement, et note les réponses. Le livre est le prétexte ; le cadeau, ce sont les après-midi passées à raconter. <a href="{AMZ:livre souvenirs raconte-moi ta vie grand-parent}" """ + A + """>Voir les livres de souvenirs à remplir</a></p>
+<p>Le cadre photo connecté convient aux familles dispersées : chacun envoie ses photos depuis son téléphone, et elles apparaissent chez le grand-parent sans qu'il ait rien à faire. Choisissez un modèle qui se règle entièrement depuis l'application de la famille, branchez-le et réglez-le vous-même avant de l'offrir. Si votre parent n'a pas de connexion internet, ce n'est pas le bon cadeau. <a href="{AMZ:cadre photo numerique wifi famille}" """ + A + """>Voir les cadres photo connectés</a></p>
+
+<h2>Les petits plaisirs qui se consomment</h2>
+<p>Ce qui se mange, se boit, s'écoute ou se lit ne s'accumule pas. Quelques pistes :</p>
+<ul>
+<li><strong>Les produits de sa région</strong> ou de son enfance : une boîte de biscuits d'une maison qu'elle connaît, un bon café, du miel. Vérifiez avant les éventuels régimes (diabète, sel).</li>
+<li><strong>Un bouquet de fleurs chaque mois</strong>, livré ou apporté par un petit-enfant : le plaisir revient douze fois.</li>
+<li><strong>Un abonnement</strong> à un magazine qu'elle aime, en version gros caractères si la vue baisse.</li>
+<li><strong>Des livres audio</strong>, pour un grand lecteur que la lecture fatigue. Notre guide des <a href="{R}livres-audio-personne-agee/">livres audio pour une personne âgée</a> explique comment les écouter simplement. Audible propose un essai gratuit de 30 jours avec un livre audio offert, résiliable à tout moment, et le livre reste acquis après la résiliation.</li>
+</ul>
+<p><a href="{AUDIBLE}" """ + A + """>Essayer Audible gratuitement</a></p>
+<p>Pour écouter sans monter le son de la télévision ou de la radio, un casque sans fil peut aussi rendre service : voyez notre <a href="{R}meilleur-casque-tv-senior/">comparatif des casques TV pour senior</a>. <a href="{AMZ:enceinte radio simple gros boutons senior}" """ + A + """>Voir les radios et enceintes simples</a></p>
+
+<h2>Ce qu'il vaut mieux éviter</h2>
+<ul>
+<li><strong>Le gadget à apprendre.</strong> Montre connectée, assistant vocal, nouvelle télécommande : sans quelqu'un pour installer et revenir aider, il reste éteint.</li>
+<li><strong>Le cadeau qui parle de l'âge.</strong> Un objet offert « parce que tu tombes » blesse. Le matériel de sécurité se discute à part, pas sous l'emballage.</li>
+<li><strong>Le bon cadeau sans date.</strong> Une sortie « un jour » n'arrive jamais. Notez la date sur le bon.</li>
+<li><strong>La décoration.</strong> Sauf demande précise, elle a déjà la sienne et y tient.</li>
+</ul>
+
+<h2>Un cadeau commun, à plusieurs</h2>
+<p>Pour un anniversaire rond, 80 ou 90 ans par exemple, frères, sœurs et petits-enfants peuvent se regrouper : un week-end en famille près de chez elle, un repas avec tout le monde, ou une année de services à domicile. Un seul beau cadeau vaut mieux que cinq petits. Et si la famille se réunit aussi à Noël, le site <a href="https://qui-offre-a-qui.fr/pere-noel-secret-famille/">Qui offre à qui</a> tire au sort gratuitement qui offre à qui, en 2 minutes et sans compte.</p>
+<p>Pour d'autres pistes classées par besoin, voyez notre guide <a href="{R}cadeau-personne-agee/">cadeau pour une personne âgée</a>, et pour les fêtes de fin d'année, nos <a href="{R}cadeau-noel-personne-agee-a-domicile/">idées de cadeaux de Noël pour une personne âgée qui vit chez elle</a>. Si en lui rendant visite vous repérez une pièce devenue difficile, notre <a href="{R}amenager-logement-personne-agee/">guide pour aménager le logement pièce par pièce</a> vous aide à faire le tour.</p>
+<p class="sources"><strong>Sources</strong> : <a href="https://www.impots.gouv.fr/particulier/questions/comment-beneficier-du-credit-dimpot-pour-lemploi-dun-salarie-domicile" target="_blank" rel="noopener">impots.gouv.fr, Comment bénéficier du crédit d'impôt pour l'emploi d'un salarié à domicile ?</a>, <a href="https://www.impots.gouv.fr/particulier/emploi-domicile" target="_blank" rel="noopener">impots.gouv.fr, Emploi à domicile</a> (vérifié le 30 novembre 2026)</p>
+""",
+  faq=[("Quel cadeau offrir à une personne âgée qui dit n'avoir besoin de rien ?", "Un cadeau qui ne prend pas de place : du temps partagé (sortie, visites programmées), un service à domicile (ménage, jardinage, coiffeur) ou un petit plaisir qui se consomme. L'important est de fixer une date pour que le cadeau se réalise vraiment."),
+       ("Peut-on offrir des heures de ménage à un parent âgé ?", "Oui, via une entreprise de services à la personne ou un salarié à domicile. Selon impots.gouv.fr, si vous payez vous-même un salarié qui travaille chez votre parent, vous ne bénéficiez du crédit d'impôt de 50 % que si ce parent remplit les conditions de l'APA."),
+       ("Quel cadeau d'anniversaire pour les 90 ans d'une grand-mère ?", "Un cadeau commun de la famille marque plus qu'une addition de petits objets : un repas avec tout le monde, un album photo légendé par chacun, ou un livre de souvenirs rempli avec un petit-enfant. Adaptez la sortie à sa fatigue et à ses déplacements."),
+       ("Un cadre photo connecté convient-il à une personne âgée ?", "Oui, si la maison a une connexion internet et si un proche l'installe. La personne âgée n'a rien à manipuler : la famille envoie les photos depuis son téléphone. Sans internet sur place, préférez un album imprimé.")],
+  short="Cadeau personne âgée qui a tout", cat="Vie quotidienne")
