@@ -1,8 +1,8 @@
 # 30 nov 2026 (Jeremy) : le créateur de CV et la lettre de motivation de CVLibre passent sur pdfdemarches.fr (étape 1 de la fusion).
 # Copie les pages et leurs fichiers depuis le dépôt cvlibre-site, puis les adapte (marque, liens, en-tête, pied de page, consentement et mesure d'audience de PDF Démarches).
-# Usage : python3 cv_port.py /chemin/vers/cvlibre-site
+# Usage : git -C cvlibre-site archive 726de85^ creer-un-cv lettre-de-motivation assets | tar -x -C /tmp/cvsrc ; python3 cv_port.py /tmp/cvsrc
 import os, re, sys, shutil, html, json
-SRC = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/cvlibre-site"
+SRC = sys.argv[1]  # dossier extrait de cvlibre-site AVANT la redirection (git archive 726de85^), pas le dépôt actuel qui ne contient plus que des redirections
 SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
 APP = os.path.join(SITE, "cv-app")
 B = "https://pdfdemarches.fr"
@@ -57,6 +57,7 @@ def port(slug, title, desc):
     s = re.sub(r'<nav class="nav"[^>]*>.*?</nav>', NAV, s, count=1, flags=re.S)
     s = re.sub(r'<footer class="foot">.*?</footer>', FOOT, s, count=1, flags=re.S)
     s = s.replace("</head>", HIDE + "\n</head>", 1)
+    s = s.replace("</body>", '<script src="/cv-app/garder.js?v=1" defer></script>\n</body>', 1)  # garder le CV ou la lettre dans le compte PDF Démarches
     # liens vers des pages pas encore déménagées
     for a, b in [('href="/cgv/"', 'href="/conditions-de-vente/"'), ('href="/blog/"', 'href="/guides/"'), ('href="/courriers/"', 'href="/modeles/"'),
                  ('href="/offres-emploi/"', 'href="https://cvlibre.com/offres-emploi/"'), ('href="/mon-espace/?pass=1"', 'href="/compte/"'), ('href="/mon-espace/"', 'href="/compte/"'),
