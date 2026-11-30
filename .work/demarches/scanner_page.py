@@ -4,8 +4,8 @@ ROOT = "site/"
 s = open(ROOT + "guides/contacter-la-caf/index.html").read()
 SLUG = "scanner-un-document"
 URL = "https://pdfdemarches.fr/" + SLUG + "/"
-T = "Scanner un document avec son téléphone en PDF, gratuit et sans appli"
-D = "Scannez vos papiers avec l'appareil photo de votre téléphone : bords détectés, page redressée, rendu de scanner et PDF à la bonne taille. Gratuit, sans appli, rien n'est envoyé."
+T = "Scanner un document avec son téléphone en PDF, sans appli"
+D = "Scannez vos papiers avec votre téléphone : bords détectés, page redressée, rendu scanner et PDF à la bonne taille. Gratuit, sans appli, rien n'est envoyé."
 E = lambda x: html.escape(x, quote=True)
 s = re.sub(r"<title>.*?</title>", "<title>" + html.escape(T, quote=False) + "</title>", s)
 for k in ['name="description"', 'property="og:description"']:
