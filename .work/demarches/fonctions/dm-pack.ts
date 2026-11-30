@@ -1,5 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
-// PDF Démarches : Pack dossier (gratuit depuis le 29 nov 2026) et Courrier IA à l'acte (Gumroad, 1,99 € TTC la lettre, 3 versions). 28 nov 2026.
+// PDF Démarches : Pack dossier (gratuit depuis le 29 nov 2026) et IA (Courrier IA, Comprendre un courrier) : gratuite au quotidien depuis le 30 nov 2026 (2 rédactions par appareil et par jour), illimitée avec le compte. Les anciens achats Gumroad restent honorés.
 // Le ping Gumroad arrive par gumroad-ping (relais unique du compte) avec la clé dm_ping_key (tm_cfg).
 // Le site envoie un jeton aléatoire dans l'adresse Gumroad (?dm=<jeton>) puis demande ici si ce jeton est payé.
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
@@ -8,13 +8,16 @@ const J = (o: unknown, s = 200) => new Response(JSON.stringify(o), { status: s, 
 const DUREE = 24 * 3600e3; // le pack reste ouvert 24 h sur l'appareil qui a payé
 const TOK = /^[A-Za-z0-9]{20,64}$/;
 const MAX_IA = 3; // 29 nov 2026 : 1,99 € TTC la lettre, jusqu'à 3 versions (avant : 5 rédactions)
-const GRATUIT_JOUR = 0; // 29 nov 2026 (Jeremy, 9h) : plus de lettre offerte, le Courrier IA est payant directement (avant : 50 par jour)
+// 30 nov 2026 (Jeremy, option A) : l'IA est gratuite au quotidien. Chaque appareil a 2 rédactions offertes par jour
+// (lettres et explications de courrier confondues), avec un plafond global pour borner la dépense IA. Le compte reste illimité.
+const GRATUIT_TOKEN_JOUR = 2, GRATUIT_IP_JOUR = 4, GRATUIT_JOUR = 40;
 const jour0 = () => new Date(new Date().toISOString().slice(0, 10) + "T00:00:00Z").toISOString();
-async function gratuitDispo(t: string) {
-  const { data } = await sb.from("dm_ia_free").select("token").eq("token", t).maybeSingle();
-  if (data) return false;
-  const { count } = await sb.from("dm_ia_free").select("token", { count: "exact", head: true }).gte("at", jour0());
-  return (count || 0) < GRATUIT_JOUR;
+async function gratuitReste(t: string) {
+  const [{ count: nt }, { count: ng }] = await Promise.all([
+    sb.from("dm_ia_free").select("id", { count: "exact", head: true }).eq("token", t).gte("at", jour0()),
+    sb.from("dm_ia_free").select("id", { count: "exact", head: true }).gte("at", jour0())]);
+  if ((ng || 0) >= GRATUIT_JOUR) return { reste: 0, plein: true };
+  return { reste: Math.max(0, GRATUIT_TOKEN_JOUR - (nt || 0)), plein: false };
 }
 async function alerte(sujet: string, lignes: string[]) {
   try {
@@ -100,17 +103,18 @@ Deno.serve(async (req: Request) => {
     const t = u.searchParams.get("t") || "";
     if (!TOK.test(t)) return J({ paye: false }, 400);
     const produit = u.searchParams.get("p") === "courrier" ? "courrier" : "pack";
-    const gratuit = produit === "courrier" ? await gratuitDispo(t) : undefined;
     if (produit === "courrier") { const ab = await abonneParJeton(t); if (ab) return J({ paye: true, gratuit: false, abonne: true, reste: Math.max(0, IA_ABO_MAX - ab.n) }); }
+    const g = produit === "courrier" ? await gratuitReste(t) : undefined;
+    const gratuit = g ? g.reste > 0 : undefined;
     const { data } = await sb.from("dm_packs").select("paid_at,rembourse,usages").eq("token", t).eq("produit", produit).order("paid_at", { ascending: false }).limit(1).maybeSingle();
-    if (!data || data.rembourse) return J({ paye: false, gratuit });
+    if (!data || data.rembourse) return J({ paye: false, gratuit, gratuit_reste: g?.reste, plein: g?.plein });
     const fin = new Date(data.paid_at).getTime() + DUREE;
-    return J({ paye: fin > Date.now(), gratuit, jusqu: new Date(fin).toISOString(), reste: produit === "courrier" ? Math.max(0, MAX_IA - (data.usages || 0)) : undefined });
+    return J({ paye: fin > Date.now() && (data.usages || 0) < MAX_IA, gratuit, gratuit_reste: g?.reste, plein: g?.plein, jusqu: new Date(fin).toISOString(), reste: produit === "courrier" ? Math.max(0, MAX_IA - (data.usages || 0)) : undefined });
   }
   if (req.method === "POST") {
     let b: any; try { b = await req.json(); } catch { return J({ ok: false }, 400); }
     const ip = req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "?";
-    // Appel interne du serveur IA (cvlibre-ai) : vérifie et compte une rédaction payée.
+    // Appel interne du serveur IA (cvlibre-ai) : vérifie et compte une rédaction (abonné, ancien achat ou rédaction offerte).
     if (b.action === "ia_use") {
       const { data: kc } = await sb.from("tm_cfg").select("v").eq("k", "dm_ia_key").maybeSingle();
       if (!kc?.v || b.k !== kc.v) return J({ ok: false }, 403);
@@ -118,15 +122,6 @@ Deno.serve(async (req: Request) => {
       const modele = String(b.modele || "").slice(0, 80), longueur = Number(b.longueur || 0) || 0;
       const log = (mode: string, ok: boolean, raison = "") => sb.from("dm_ia_log").insert({ mode, modele, ok, raison, longueur });
       if (!TOK.test(t)) { await log("?", false, "jeton"); return J({ ok: false, raison: "jeton" }); }
-      if (b.gratuit) {
-        const ipH = await sha("dmia|" + String(b.ip || "?"));
-        const { count: nip } = await sb.from("dm_ia_free").select("token", { count: "exact", head: true }).eq("ip_hash", ipH).gte("at", jour0());
-        if (!(await gratuitDispo(t)) || (nip || 0) >= 2) { await log("gratuit", false, "deja_utilise"); return J({ ok: false, raison: "gratuit_fini" }); }
-        const { error } = await sb.from("dm_ia_free").insert({ token: t, ip_hash: ipH });
-        if (error) { await log("gratuit", false, "deja_utilise"); return J({ ok: false, raison: "gratuit_fini" }); }
-        await log("gratuit", true);
-        return J({ ok: true, gratuit: true, reste: 0 });
-      }
       const ab = await abonneParJeton(t);
       if (ab) {
         if (ab.n >= IA_ABO_MAX) { await log("abonne", false, "epuise"); return J({ ok: false, raison: "epuise" }); }
@@ -135,11 +130,24 @@ Deno.serve(async (req: Request) => {
         return J({ ok: true, reste: IA_ABO_MAX - ab.n - 1, abonne: true });
       }
       const { data } = await sb.from("dm_packs").select("token,paid_at,rembourse,usages").eq("token", t).eq("produit", "courrier").maybeSingle();
-      if (!data || data.rembourse || new Date(data.paid_at).getTime() + DUREE < Date.now()) { await log("payant", false, "paiement"); return J({ ok: false, raison: "paiement" }); }
-      if ((data.usages || 0) >= MAX_IA) { await log("payant", false, "epuise"); return J({ ok: false, raison: "epuise" }); }
-      await sb.from("dm_packs").update({ usages: (data.usages || 0) + 1 }).eq("token", t);
-      await log("payant", true);
-      return J({ ok: true, reste: MAX_IA - (data.usages || 0) - 1 });
+      // Achat encore valable (anciens achats Gumroad) : on l'utilise d'abord.
+      if (data && !data.rembourse && new Date(data.paid_at).getTime() + DUREE > Date.now() && (data.usages || 0) < MAX_IA) {
+        await sb.from("dm_packs").update({ usages: (data.usages || 0) + 1 }).eq("token", t);
+        await log("payant", true);
+        return J({ ok: true, reste: MAX_IA - (data.usages || 0) - 1 });
+      }
+      // Sinon, rédaction offerte (2 par appareil et par jour, 4 par adresse IP, 40 pour tout le site).
+      const g = await gratuitReste(t);
+      if (g.plein) { await log("gratuit", false, "plein"); return J({ ok: false, raison: "plein" }); }
+      if (g.reste <= 0) { await log("gratuit", false, "deja_utilise"); return J({ ok: false, raison: "gratuit_fini" }); }
+      const ipv = String(b.ip || "?"), ipH = await sha("dmia|" + ipv);
+      if (ipv !== "?") {
+        const { count: nip } = await sb.from("dm_ia_free").select("id", { count: "exact", head: true }).eq("ip_hash", ipH).gte("at", jour0());
+        if ((nip || 0) >= GRATUIT_IP_JOUR) { await log("gratuit", false, "ip"); return J({ ok: false, raison: "gratuit_fini" }); }
+      }
+      await sb.from("dm_ia_free").insert({ token: t, ip_hash: ipH });
+      await log("gratuit", true);
+      return J({ ok: true, gratuit: true, reste: g.reste - 1 });
     }
     // 29 nov 2026 : si l'IA échoue (erreur ou réponse illisible), la version n'est pas décomptée.
     if (b.action === "ia_rendre") {
@@ -149,8 +157,14 @@ Deno.serve(async (req: Request) => {
       if (!TOK.test(t)) return J({ ok: false });
       const ab = await abonneParJeton(t);
       if (ab) { await sb.from("dm_comptes").update({ ia_mois: ab.mois, ia_n: Math.max(0, ab.n - 1) }).eq("email", ab.email); return J({ ok: true, reste: IA_ABO_MAX - Math.max(0, ab.n - 1) }); }
-      const { data } = await sb.from("dm_packs").select("usages").eq("token", t).eq("produit", "courrier").maybeSingle();
-      if (!data) return J({ ok: false });
+      const { data } = await sb.from("dm_packs").select("usages,paid_at").eq("token", t).eq("produit", "courrier").maybeSingle();
+      if (!data || new Date(data.paid_at).getTime() + DUREE < Date.now()) {
+        // Rédaction offerte ratée : on la rend (on retire la dernière du jour pour cet appareil).
+        const { data: f } = await sb.from("dm_ia_free").select("id").eq("token", t).gte("at", jour0()).order("at", { ascending: false }).limit(1).maybeSingle();
+        if (f) await sb.from("dm_ia_free").delete().eq("id", f.id);
+        await sb.from("dm_ia_log").insert({ mode: "gratuit", modele: "", ok: false, raison: "rendu_" + String(b.raison || "").slice(0, 20), longueur: 0 });
+        return J({ ok: true, gratuit: true });
+      }
       const u = Math.max(0, (data.usages || 0) - 1);
       await sb.from("dm_packs").update({ usages: u }).eq("token", t);
       await sb.from("dm_ia_log").insert({ mode: "payant", modele: "", ok: false, raison: "rendu_" + String(b.raison || "").slice(0, 20), longueur: 0 });
