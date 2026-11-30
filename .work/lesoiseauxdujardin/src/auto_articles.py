@@ -1329,7 +1329,7 @@ g("oiseau-noir-bec-jaune/",
 <li><strong>Il est plus petit et trapu</strong> : environ 21 cm, avec une queue courte.</li>
 <li><strong>Il vit en groupe</strong>. En hiver, il se rassemble en dortoirs de plusieurs milliers d'oiseaux.</li>
 </ul>
-<p>Le jeune étourneau, lui, est brun gris uniforme, ce qui peut dérouter en juillet. Sa silhouette courte et sa façon de marcher restent les meilleurs repères.</p>
+<p>Le jeune étourneau, lui, est brun gris uniforme, ce qui peut dérouter en juillet. Sa silhouette courte et sa façon de marcher restent les meilleurs repères. Et si l'oiseau noir est bien plus grand, avec un bec noir, voyez notre page sur la <a href="{R}difference-corbeau-corneille/">différence entre corbeau et corneille</a>.</p>
 
 <h2>Comment confirmer sans se tromper ?</h2>
 <p>Commencez par observer comment l'oiseau se déplace au sol : c'est souvent plus parlant que les couleurs, qui changent avec la lumière. Ensuite, écoutez. Le chant flûté du merle à la tombée du jour est facile à mémoriser, et les applications de reconnaissance des chants comme Merlin Bird ID ou BirdNET peuvent vous proposer un nom à partir d'un enregistrement fait avec votre téléphone. Prenez leur réponse comme une piste à vérifier, pas comme une certitude.</p>
@@ -2641,7 +2641,7 @@ g("oiseau-noir-et-blanc-longue-queue/",
 <h2>La pie bavarde : le grand oiseau noir et blanc qui jacasse</h2>
 <p>Difficile de la manquer. Noir et blanc bien tranché, longue queue aux reflets vert brillant, œil noir. De près et au soleil, les ailes et la queue prennent des reflets bleus et verts que l'on ne soupçonne pas de loin. Mâle, femelle et jeunes se ressemblent ; le jeune qui vient de quitter le nid se reconnaît surtout à sa queue plus courte.</p>
 <p>Elle est presque totalement sédentaire : selon la SHNA-OFAB, elle s'éloigne rarement à plus de 10 km de son lieu de naissance. Elle vit volontiers près des maisons, dans les parcs et les jardins qui ont de grands arbres. En hiver, les pies se regroupent la nuit en dortoirs de quelques dizaines d'oiseaux.</p>
-<p>Son nid aussi la trahit : une grosse boule de branchages perchée haut dans un arbre, coiffée d'un dôme avec une entrée sur le côté. Le couple en construit un nouveau chaque année, à la fin de l'hiver.</p>
+<p>Son nid aussi la trahit : une grosse boule de branchages perchée haut dans un arbre, coiffée d'un dôme avec une entrée sur le côté. Le couple en construit un nouveau chaque année, à la fin de l'hiver. Comme le corbeau et la corneille, la pie fait partie de la famille des corvidés : notre page <a href="{R}difference-corbeau-corneille/">corbeau ou corneille</a> aide à reconnaître ses cousins tout noirs.</p>
 <p><strong>Et sa mauvaise réputation ?</strong> La pie mange de tout, y compris des œufs et des oisillons, c'est vrai. Mais la même fiche rappelle que les invertébrés (limaces, insectes) font plus de 80 % de son alimentation, et que les nids de petits passereaux pèsent environ 2 % de son régime au printemps et en été. Quant à la pie voleuse d'objets brillants, cela concerne des oiseaux apprivoisés ; une pie sauvage cherche surtout ses propres cachettes de nourriture.</p>
 
 <h2>La bergeronnette grise : la petite qui hoche la queue sur la pelouse</h2>
@@ -4157,3 +4157,74 @@ g("nichoir-avec-camera/",
        ("Où fixer la caméra dans un nichoir ?", "Sous le toit, objectif tourné vers le fond, pour voir le nid d'en haut. Le câble sort par un petit trou à part, jamais par le trou d'envol, et la caméra ne doit pas réduire l'espace au-dessus de l'entrée."),
        ("Une caméra attire-t-elle plus d'oiseaux dans le nichoir ?", "Non. Ce sont le diamètre du trou d'envol, l'orientation et le calme de l'emplacement qui comptent : 32 mm pour la mésange charbonnière, 26 à 28 mm pour la mésange bleue. La caméra sert seulement à observer sans ouvrir.")],
   short="Nichoir avec caméra : installation", cat="Nichoirs")
+
+AUTO_META['difference-corbeau-corneille/'] = ('🐦‍⬛', 'ciel')
+g("difference-corbeau-corneille/",
+  "Différence corbeau corneille : bec, taille, cri et choucas",
+  "Différence entre corbeau et corneille : reconnaître les 4 oiseaux noirs du jardin",
+  "Corbeau ou corneille ? Regardez la base du bec, la taille et le groupe. Corneille noire, corbeau freux, grand corbeau, choucas : les critères simples de la LPO.",
+  """
+<p><strong>En bref</strong> : la différence entre un corbeau et une corneille se voit d'abord au bec. La corneille noire a un bec entièrement noir, avec des plumes jusqu'à sa base ; le corbeau freux adulte a la base du bec nue et blanchâtre. Le grand corbeau, lui, est bien plus gros : jusqu'à 70 cm et environ 1 kg selon la LPO Morbihan, contre 44 à 51 cm et 400 à 600 g pour la corneille d'après la fiche de la LPO.</p>
+<p>Le grand oiseau noir qui marche sur votre pelouse ou se pose sur l'antenne du voisin est donc, le plus souvent, une corneille noire : la LPO la décrit comme très présente en ville, dans les parcs et les jardins, alors que le grand corbeau vit peu en zone habitée. Dans le langage courant, on dit « corbeau » pour tous ces oiseaux noirs. Les ornithologues, eux, en distinguent quatre, que voici.</p>
+{CTA}
+
+<h2>Les 4 oiseaux noirs en un coup d'œil</h2>
+<table><thead><tr><th>Espèce</th><th>Taille</th><th>Bec</th><th>Ce qu'on remarque</th><th>Seul ou en groupe</th></tr></thead><tbody>
+<tr><td>Corneille noire</td><td>44 à 51 cm, envergure 93 à 104 cm</td><td>Noir, plumes jusqu'à la base</td><td>Tout noire, reflets bleu vert, cri « aaaarrh » répété</td><td>En couple, les jeunes en bandes</td></tr>
+<tr><td>Corbeau freux</td><td>41 à 49 cm, envergure 81 à 94 cm</td><td>Droit et pointu, base nue et blanchâtre</td><td>« Culotte » de plumes aux pattes, reflets violets</td><td>En colonies et grands dortoirs</td></tr>
+<tr><td>Grand corbeau</td><td>Jusqu'à 70 cm, 120 cm d'envergure</td><td>Très fort</td><td>Collerette de plumes au cou, tournoie comme un rapace</td><td>Seul ou en très petits groupes</td></tr>
+<tr><td>Choucas des tours</td><td>Environ 33 cm, envergure 64 à 73 cm</td><td>Non précisé</td><td>Nuque grise, œil très clair, cri « kia » aigu</td><td>En groupes, parfois des centaines</td></tr>
+</tbody></table>
+<p>Ces mesures viennent des fiches de la LPO (nationale, Auvergne-Rhône-Alpes et Morbihan). Sur le terrain, la taille trompe facilement : fiez-vous d'abord au bec, à la nuque et au comportement.</p>
+
+<h2>La corneille noire, l'oiseau noir des villes et des jardins</h2>
+<p>Entièrement noire, « des becs aux griffes » comme le résume la LPO Auvergne-Rhône-Alpes, la corneille a un plumage lisse aux reflets bleu vert. Son bec est noir, un peu arqué, couvert de plumes à la base. Mâle et femelle se ressemblent. Le jeune se reconnaît à son œil gris et à l'intérieur de sa bouche rouge quand il réclame.</p>
+<p>Elle vit souvent en couple, très attachée à son territoire au printemps. Les jeunes et les oiseaux sans territoire se regroupent en bandes, et le soir beaucoup de corneilles rejoignent des dortoirs communs. Elle mange de tout : céréales, graines, fruits, glands, insectes, vers, parfois des charognes. C'est pour cela qu'on la voit fouiller les pelouses.</p>
+<p>Son nid de brindilles est construit en hauteur dans un arbre, en mars et avril, et la ponte a lieu en avril : 3 à 5 œufs verts tachés de brun, selon la LPO.</p>
+
+<h2>Le corbeau freux, le corbeau des champs</h2>
+<p>Oiseau des plaines et des grandes vallées, à peine plus petit que la corneille, il s'en distingue par sa <strong>base de bec nue et claire</strong>, qui remonte jusque vers l'œil, et par son bec plus droit et pointu. Ses plumes de cuisse un peu ébouriffées lui font une sorte de culotte. Son plumage a des reflets violets.</p>
+<p>Attention au piège classique : le jeune freux n'a pas encore la base du bec dégarnie, et on le confond alors facilement avec une corneille. Regardez le groupe : là où un freux se pose, d'autres suivent.</p>
+<p>Car le freux est très sociable. Il niche en colonies, plusieurs nids dans le même arbre, au sommet de grands feuillus, et passe l'hiver dans des dortoirs de plusieurs milliers d'oiseaux. La LPO Morbihan cite des rassemblements jusqu'à 20 000 individus. On le voit aussi parfois nicher dans les parcs urbains.</p>
+
+<h2>Le grand corbeau, le vrai « corbeau » des falaises</h2>
+<p>C'est lui, le corbeau des contes et des falaises. Jusqu'à 70 cm de long, 120 cm d'envergure, un bec à la base forte, une légère collerette de plumes fines autour du cou : on ne le confond pas quand on le voit de près. En vol, ses ailes angulaires et pointues, aux plumes écartées comme des doigts, le trahissent, et il lui arrive de tournoyer plusieurs minutes comme un rapace.</p>
+<p>Son cri est un « crââh » très rauque, souvent lancé seul. Il vit en couple ou en très petits groupes, surtout dans les campagnes dégagées et sur les falaises. Si vous habitez en ville, il y a peu de chances que ce soit lui.</p>
+
+<h2>Le choucas des tours, le petit à l'œil clair</h2>
+<p>Le plus petit des quatre, environ 33 cm, a la tête ronde, une calotte noire et la nuque et les joues gris clair. Son œil, très pâle, presque bleuté, se voit de loin. Il ne croasse pas : il lance un « kia » ou un « couac » aigu, répété, souvent en groupe.</p>
+<p>Le choucas niche dans les cavités : clochers, vieux bâtiments, falaises et arbres creux. La LPO Auvergne-Rhône-Alpes l'indique comme espèce protégée.</p>
+
+<h2>Comment ne plus vous tromper : la méthode en 4 questions</h2>
+<ol>
+<li><strong>La base du bec est-elle claire ?</strong> Oui : corbeau freux adulte. Non : passez à la suite.</li>
+<li><strong>La nuque est-elle grise et l'œil clair ?</strong> Oui : choucas des tours.</li>
+<li><strong>L'oiseau est-il énorme, avec une collerette au cou et un cri très rauque ?</strong> Oui : grand corbeau.</li>
+<li><strong>Tout noir, bec noir couvert de plumes, en couple dans un parc ou un jardin ?</strong> C'est une corneille noire.</li>
+</ol>
+<p>Une bonne paire de jumelles aide beaucoup : la base du bec du freux ou l'œil du choucas se voient mal à l'œil nu au-delà de quelques mètres. Notre <a href="{R}meilleures-jumelles-oiseaux/">comparatif des jumelles pour observer les oiseaux</a> présente des modèles simples à prendre en main.</p>
+<p><strong>Jumelles 8x42 pour le jardin</strong> : <a href="{AMZ:jumelles 8x42 observation oiseaux}" """ + A + """>Voir sur Amazon</a></p>
+<p>Pour aller plus loin, un guide de terrain avec les silhouettes en vol permet de comparer les quatre espèces côte à côte. Voyez notre <a href="{R}meilleur-guide-oiseaux/">sélection de guides d'identification</a>.</p>
+<p><strong>Guide des oiseaux de France</strong> : <a href="{AMZ:guide des oiseaux de France identification}" """ + A + """>Voir sur Amazon</a></p>
+
+<h2>Corneilles à la mangeoire : comment protéger les petits oiseaux ?</h2>
+<p>Les corneilles et les choucas, curieux et opportunistes, viennent parfois se servir sous les mangeoires, surtout quand on jette des graines ou du pain au sol. Ils ne sont pas les ennemis du jardin, mais ils peuvent prendre la place des mésanges et des rouges-gorges.</p>
+<ul>
+<li><strong>Ne nourrissez pas au sol</strong> en grande quantité, et jamais avec du pain, peu adapté aux oiseaux.</li>
+<li><strong>Choisissez une mangeoire entourée d'une cage</strong> à mailles larges : les petits oiseaux passent, les gros restent dehors. Nos conseils sont dans le comparatif des <a href="{R}meilleure-mangeoire-oiseaux/">meilleures mangeoires pour oiseaux</a>.</li>
+<li><strong>Accrochez les boules de graisse</strong> dans un support suspendu, sans filet, plutôt que de les poser sur une table.</li>
+</ul>
+<p><strong>Mangeoire avec cage de protection</strong> : <a href="{AMZ:mangeoire oiseaux cage protection petits oiseaux}" """ + A + """>Voir sur Amazon</a></p>
+<p><strong>Support pour boules de graisse</strong> : <a href="{AMZ:support boules de graisse suspendu metal}" """ + A + """>Voir sur Amazon</a></p>
+<p>Pour bien nourrir les oiseaux de votre jardin tout l'hiver, sans attirer que les plus gros, suivez notre guide <a href="{R}nourrir-les-oiseaux-du-jardin/">nourrir les oiseaux du jardin</a>. Et si votre oiseau noir a un bec jaune, ce n'est ni un corbeau ni une corneille : c'est probablement un <a href="{R}oiseau-noir-bec-jaune/">merle noir mâle</a>.</p>
+
+<h2>Corbeaux et corneilles sont-ils protégés ?</h2>
+<p>Pas tous de la même façon. Selon la LPO, la corneille noire et le corbeau freux sont des espèces chassables, et elles peuvent être classées « susceptibles d'occasionner des dégâts » par arrêté, département par département. La LPO Auvergne-Rhône-Alpes présente le choucas des tours comme protégé. Les règles changent selon les départements et les années : en cas de doute, renseignez-vous auprès de la préfecture ou de la LPO de votre région, et ne détruisez jamais un nid occupé.</p>
+
+<p class="sources"><strong>Sources</strong> : <a href="https://www.lpo.fr/decouvrir-la-nature/fiches-especes/fiches-especes/oiseaux/corvides/corneille-noire" target="_blank" rel="noopener">LPO : fiche Corneille noire</a> ; <a href="https://www.lpo.fr/decouvrir-la-nature/fiches-especes/fiches-especes/oiseaux/corvides/corbeau-freux" target="_blank" rel="noopener">LPO : fiche Corbeau freux</a> ; <a href="https://morbihan.lpo.fr/les-infos-de-la-biodiversite/apprendre-a-observer-la-biodiversite/article/differencier-les-oiseaux-noirs-en-morbihan" target="_blank" rel="noopener">LPO Morbihan : différencier les oiseaux noirs</a> ; <a href="https://auvergne-rhone-alpes.lpo.fr/corvides-voisins-sociables/" target="_blank" rel="noopener">LPO Auvergne-Rhône-Alpes : les corvidés, nos voisins sociables</a> (vérifié le 30 novembre 2026)</p>
+""",
+  faq=[("Quelle est la différence entre un corbeau et une corneille ?", "La corneille noire a un bec entièrement noir couvert de plumes à la base et vit souvent en couple. Le corbeau freux adulte a la base du bec nue et blanchâtre et vit en groupes. Le grand corbeau est beaucoup plus gros, jusqu'à 70 cm, avec une collerette de plumes fines au cou."),
+       ("Le gros oiseau noir de mon jardin est-il un corbeau ?", "Le plus souvent, c'est une corneille noire, très présente dans les villes, les parcs et les jardins selon la LPO. Le grand corbeau vit peu en zone habitée, surtout dans les falaises et les campagnes dégagées."),
+       ("Comment reconnaître un choucas d'une corneille ?", "Le choucas est nettement plus petit, environ 33 cm, avec la nuque grise et un œil très clair. Il pousse un cri aigu, « kia », au lieu de croasser, et vit en groupes autour des clochers et des vieux bâtiments."),
+       ("Comment empêcher les corneilles de vider la mangeoire ?", "Évitez de nourrir au sol, ne donnez pas de pain et utilisez une mangeoire entourée d'une cage à larges mailles : les petits oiseaux entrent, les corneilles et les choucas restent dehors.")],
+  short="Différence corbeau corneille", cat="Observer")
