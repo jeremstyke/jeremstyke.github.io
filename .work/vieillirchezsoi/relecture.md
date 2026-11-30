@@ -41,3 +41,7 @@ Blocs Sources ajoutés ou mis à jour :
 Remise à niveau des anciennes pages : aucune page publiée il y a plus de 3 semaines (site lancé mi-novembre 2026), rien à reprendre.
 
 Remarque : service-public.gouv.fr, pour-les-personnes-agees.gouv.fr et les pages Amazon n'ont pas pu être ouverts depuis l'outil cette semaine ; les vérifications ont été faites sur justice.fr, justice.gouv.fr, sante.fr, has-sante.fr, les fiches fabricants et la présence des produits dans les résultats de recherche limités à amazon.fr.
+
+## Relecture du 30 nov 2026 (entretien du dimanche rattrapé à la main)
+Pages de la semaine du 23 au 27 nov relues (5) : longueur, bloc Sources présent, liens Amazon, aucune tournure interdite ni tiret long. Page Black Friday : ajout d'une mise à jour du 30 nov (Black Friday passé, Cyber Monday, liste valable jusqu'à Noël), adresse inchangée.
+Remise à niveau des anciennes pages : aucune page publiée il y a plus de 3 semaines (site lancé mi-novembre), rien à reprendre.

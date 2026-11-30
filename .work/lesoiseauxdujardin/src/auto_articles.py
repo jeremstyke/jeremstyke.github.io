@@ -3971,6 +3971,7 @@ g("black-friday-2026-mangeoire-nichoir-jumelles/",
   "Black Friday 2026 : mangeoires, nichoirs caméra et jumelles à surveiller pour l'hiver",
   "Black Friday le 27 novembre 2026 : mangeoire connectée, nichoir caméra, jumelles et guide, repris de nos comparatifs, et comment repérer une vraie baisse.",
   """
+<p><strong>Mise à jour du 30 novembre 2026</strong> : le Black Friday est passé. Certaines offres continuent ce lundi 30 novembre (Cyber Monday), puis les prix bougent encore avant Noël. La liste ci-dessous reste valable pour équiper le jardin cet hiver ou faire un cadeau à un passionné d'oiseaux.</p>
 <p><strong>En bref</strong> : le Black Friday tombe le vendredi 27 novembre 2026, juste au début de la saison où la LPO nationale préconise une aide alimentaire, de novembre à mars environ. C'est un bon moment pour l'équipement qui sert tout l'hiver (mangeoire connectée, mangeoire de fenêtre, jumelles) et pour un nichoir à caméra, qui se pose de préférence en automne ou au début de l'hiver. Selon service-public.fr, une réduction affichée doit se comparer au prix pratiqué pendant au moins 30 jours avant.</p>
 <p>Chez Les oiseaux du jardin, nous ne savons pas quels produits seront en promotion. Nous vous donnons donc une liste courte de modèles arrivés en tête de nos comparatifs, à regarder vendredi, et ce qu'il faut vérifier pour ne pas acheter le mauvais.</p>
 {CTA}

@@ -20,3 +20,7 @@ Blocs Sources ajoutés : rouge-gorge/ (LPO, oiseaux.net, Ligue royale belge), ea
 Remise à niveau des anciennes pages : aucune page publiée il y a plus de 3 semaines (site lancé mi-novembre 2026), rien à reprendre.
 
 À faire aux prochains dimanches : bloc Sources pour moineau-domestique/ et les autres anciennes pages qui n'en ont pas ; revérifier la présence du Squirrel Buster Classic sur Amazon.fr (fiche « Brome 150, 1,1 kg, 4 ports » à identifier) et les plaques 28 / 32 mm du Nestera sur le site de la marque.
+
+## Relecture du 30 nov 2026 (entretien du dimanche rattrapé à la main)
+Pages de la semaine du 23 au 27 nov relues (5) : longueur, bloc Sources présent, liens Amazon, aucune tournure interdite ni tiret long. Page Black Friday : ajout d'une mise à jour du 30 nov (Black Friday passé, Cyber Monday, liste valable jusqu'à Noël), adresse inchangée.
+Remise à niveau des anciennes pages : aucune page publiée il y a plus de 3 semaines (site lancé mi-novembre), rien à reprendre.

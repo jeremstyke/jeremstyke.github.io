@@ -4607,6 +4607,7 @@ g("black-friday-2026-materiel-maintien-domicile/",
   "Black Friday 2026 : le matériel de maintien à domicile à surveiller pour un senior",
   "Black Friday le 27 novembre 2026 : le matériel pour aider un senior à rester chez lui, repris de nos comparatifs, et comment savoir si une baisse est réelle.",
   """
+<p><strong>Mise à jour du 30 novembre 2026</strong> : le Black Friday est passé. Certaines offres continuent ce lundi 30 novembre (Cyber Monday), puis les prix bougent encore avant Noël. La liste ci-dessous reste valable : ce sont les modèles arrivés en tête de nos comparatifs, à acheter quand le prix vous convient, y compris pour un cadeau de fin d'année.</p>
 <p><strong>En bref</strong> : le Black Friday a lieu le vendredi 27 novembre 2026. Pour le maintien à domicile d'une personne âgée, il peut valoir le coup sur le matériel qu'on achète de toute façon (fauteuil releveur, casque TV, téléphone, veilleuses), à condition d'avoir choisi le modèle avant. Selon service-public.fr, une réduction affichée doit se comparer au prix pratiqué pendant au moins 30 jours avant.</p>
 <p>Une promotion n'a de valeur que sur un équipement adapté à la personne. Chez Vieillir chez soi, nous vous proposons donc une liste courte : les modèles arrivés en tête de nos comparatifs, à surveiller vendredi, et les achats pour lesquels mieux vaut demander un avis médical ou une prescription avant de payer quoi que ce soit.</p>
 {CTA}
