@@ -2,7 +2,7 @@
 import re, json, html, os
 ROOT = "site/"
 s = open(ROOT + "guides/contacter-la-caf/index.html").read()
-URL = "https://pdfdemarches.fr/envoyer/"
+URL = "https://pdfdemarches.fr/envoyer-des-documents/"
 T = "Envoyer des documents par lien sécurisé, chiffré et gratuit"
 D = "Envoyez vos justificatifs à une assistante sociale, un notaire ou un proche par un lien chiffré : 100 Mo, gratuit, sans inscription, supprimé au bout de 7 jours."
 E = lambda x: html.escape(x, quote=True)
@@ -10,7 +10,7 @@ s = re.sub(r"<title>.*?</title>", "<title>" + html.escape(T, quote=False) + "</t
 for k in ['name="description"', 'property="og:description"']:
     s = re.sub(r'(<meta ' + k + r' content=")[^"]*', lambda m: m.group(1) + E(D), s)
 s = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + E(T), s)
-s = s.replace("https://pdfdemarches.fr/guides/contacter-la-caf/", URL).replace("og/guides-contacter-la-caf.png", "og/envoyer.png")
+s = s.replace("https://pdfdemarches.fr/guides/contacter-la-caf/", URL).replace("og/guides-contacter-la-caf.png", "og/envoyer-des-documents.png")
 s = s.replace('href="../../', 'href="../').replace('src="../../', 'src="../')
 faq = [["Le service est-il gratuit ?", "Oui, sans inscription et sans publicité dans le lien. Vous pouvez envoyer jusqu'à 100 Mo par lien, et 10 envois par jour."],
        ["Qui peut lire mes documents ?", "Seulement les personnes qui ont le lien complet. Les documents sont chiffrés sur votre appareil avant l'envoi et la clé se trouve dans le lien, après le #. Elle n'est jamais envoyée sur nos serveurs : nous ne pouvons pas les lire."],
@@ -43,8 +43,8 @@ a = s.index('<div class="content">'); b = s.index('<div class="promo">')
 s = s[:a] + content + s[b:]
 s = re.sub(r'(<script src="\.\./assets/app\.js\?v=\d+" defer></script>)', r'\1<script src="../assets/envoyer.js?v=1" defer></script>', s)
 assert "envoyer.js" in s and "data-envoyer" in s and "—" not in s and "–" not in s
-os.makedirs(ROOT + "envoyer", exist_ok=True)
-open(ROOT + "envoyer/index.html", "w").write(s)
+os.makedirs(ROOT + "envoyer-des-documents", exist_ok=True)
+open(ROOT + "envoyer-des-documents/index.html", "w").write(s)
 sm = open(ROOT + "sitemap.xml").read()
 if URL not in sm: open(ROOT + "sitemap.xml", "w").write(sm.replace("</urlset>", "<url><loc>" + URL + "</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url></urlset>"))
 print("ok")
