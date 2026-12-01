@@ -41,7 +41,7 @@ content = """<div class="content">
 <h2>Questions fréquentes</h2>""" + "".join("<details><summary>" + html.escape(q) + "</summary><p>" + html.escape(r) + "</p></details>" for q, r in faq) + "\n</div>\n\n"
 a = s.index('<div class="content">'); b = s.index('<div class="promo">')
 s = s[:a] + content + s[b:]
-s = re.sub(r'(<script src="\.\./assets/app\.js\?v=\d+" defer></script>)', r'\1<script src="../assets/envoyer.js?v=4" defer></script>', s)
+s = re.sub(r'(<script src="\.\./assets/app\.js\?v=\d+" defer></script>)', r'\1<script src="../assets/envoyer.js?v=5" defer></script>', s)
 assert "envoyer.js" in s and "data-envoyer" in s and "—" not in s and "–" not in s
 os.makedirs(ROOT + "envoyer-des-documents", exist_ok=True)
 # 1 dec 2026 (Jeremy) : pas de pub ni de bandeau cookies sur la page où l'on récupère des documents (lien ?d=)
