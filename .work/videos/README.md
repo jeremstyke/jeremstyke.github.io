@@ -1,4 +1,6 @@
-# Vidéos YouTube de la chaîne Jeremstyke (CVLibre, Hoplien et Adresse temporaire)
+# Vidéos YouTube de la chaîne Jeremstyke (PDF Démarches, Hoplien et Adresse temporaire)
+
+**Mise à jour du 30 nov 2026 (Jeremy) : CVLibre est FERMÉ (fusionné dans PDF Démarches), plus aucune vidéo CVLibre. Sites : PDF Démarches (priorité, au moins 2 vidéos sur 3), Hoplien, Adresse temporaire (entièrement gratuite, jamais de Premium). Liens directs vers les sites avec ?src=youtube. PDF Démarches : servir `.work/demarches/site` avec srv.py (port 8799), consentement `pdfdem.consent={v:'no'}`, scénario modèle `pdfdemarches_reduire_caf` dans tuto.py (PDF fictif de démonstration : /home/claude/videos/demo, à recréer si absent). Les règles ci-dessous qui parlent de CVLibre ou du Premium sont périmées.**
 
 Règles fixées par Jeremy (28 nov 2026) :
 - Chaîne YouTube « Jeremstyke » (Tech), publiée via le connecteur **Buffer** (organisation « My organization », chaîne YouTube « Jeremstyke », id 6b0a93758541f09ecbd081b6).

@@ -123,7 +123,48 @@ async def cvlibre_cv_ia(t, base):
     await t.cap("C'est fini : votre CV est prêt en quelques minutes", "cvlibre.com")
     await t.wait(3.5)
 
-SCEN = {"cvlibre_cv_ia": (cvlibre_cv_ia, {"cvlibre.consent": json.dumps({"t": 9e12, "v": "no"})})}
+async def pdfdemarches_reduire_caf(t, base):
+    # 30 nov 2026 : réduire un PDF trop lourd pour la CAF (outil 100 % local, rien n'est simulé)
+    p = t.p
+    fichier = "/home/claude/videos/demo/quittance-loyer-scan.pdf"  # PDF fictif de 6 Mo (« DOCUMENT D'EXEMPLE »)
+    await p.goto(base + "/"); await t.wait(1.2)
+    await t.chapitre("1. Le problème")
+    await t.cap("La CAF refuse votre PDF trop lourd ?", "Sur caf.fr, visez environ 1 Mo par fichier")
+    await t.move(800, 420); await t.wait(3)
+    await t.cap("Allez sur pdfdemarches.fr", "Gratuit, sans inscription : le fichier reste sur votre appareil")
+    await t.scroll(350); await t.wait(2.5); await t.scroll(-350); await t.wait(1)
+    await t.chapitre("2. Ouvrir la page CAF")
+    await t.cap("Ouvrez la page de votre organisme : ici la CAF")
+    await p.goto(base + "/caf/"); await p.wait_for_load_state("networkidle"); await t.wait(1.5)
+    await t.cap("La taille conseillée est déjà réglée pour la CAF", "1 Mo par fichier, 10 Mo au total par envoi")
+    await t.wait(3.5)
+    await t.chapitre("3. Ajouter votre PDF")
+    await t.cap("Cliquez sur « Choisir des fichiers »", "Ou glissez votre PDF dans le cadre")
+    await t.to("label.drop"); await t.wait(1)
+    async with p.expect_file_chooser() as fc:
+        await p.mouse.down(); await t.wait(.08); await p.mouse.up()
+    await (await fc.value).set_files(fichier); await t.wait(1.5)
+    await t.cap("Votre PDF fait 6 Mo : trop lourd pour la CAF")
+    await t.scroll(260); await t.wait(3)
+    await t.chapitre("4. Réduire la taille")
+    await t.cap("Taille maximale : 1 Mo pour la CAF", "Vous pouvez choisir un autre organisme ou une autre taille")
+    await t.to("select"); await t.wait(3)
+    await t.cap("Cliquez sur « Réduire la taille »")
+    await t.click("button.go", pause=.8); await t.wait(1)
+    await t.cap("La réduction se fait sur votre appareil", "Votre document n'est envoyé nulle part")
+    await p.locator("a.dl").first.wait_for(state="visible", timeout=60000); await t.wait(1)
+    await t.chapitre("5. Télécharger")
+    await t.scroll(320); await t.wait(.6)
+    await t.to("a.dl"); await t.wait(.5)
+    await t.cap("Votre PDF passe sous 1 Mo", "Téléchargez-le, puis envoyez-le sur caf.fr")
+    await t.wait(4.5)
+    await t.cap("Même chose pour les impôts, l'ANTS, France Travail ou la MDPH", "Choisissez l'organisme dans la liste")
+    await t.wait(4)
+    await t.cap("C'est fini : votre PDF est prêt pour la CAF", "pdfdemarches.fr")
+    await t.wait(3.5)
+
+SCEN = {"cvlibre_cv_ia": (cvlibre_cv_ia, {"cvlibre.consent": json.dumps({"t": 9e12, "v": "no"})}),
+        "pdfdemarches_reduire_caf": (pdfdemarches_reduire_caf, {"pdfdem.consent": json.dumps({"t": 9e12, "v": "no"})})}
 
 async def main(name, port, out):
     os.makedirs(out, exist_ok=True)
