@@ -7,5 +7,5 @@
 | 02/12/2026 12:30 | CVLibre | VRAIE VIDÉO : Faire un CV gratuit avec l'IA, tuto complet (1 min 53) | videos/cvlibre-tuto-cv-ia.mp4 | 6b0b4915c2c05b6cf4a3f8ea |
 | 30/11/2026 12:30 | Adresse temporaire | Short : un mail jetable en 1 clic, sans inscription | videos/adresse-temporaire-mail-jetable-1-clic.mp4 | 6b0c492f29c771e720b5f313 |
 | 04/12/2026 12:30 | Hoplien | Short : un QR code gratuit pour le menu d'un restaurant | videos/hoplien-qr-code-menu.mp4 | 6b0c49323e3c740122c39252 |
-| 02/12/2026 12:30 | PDF Démarches | VRAIE VIDÉO : Réduire un PDF pour la CAF en 30 secondes (1 min 03) | videos/pdfdemarches-reduire-pdf-caf.mp4 | (id Buffer à venir) |
+| 02/12/2026 12:30 | PDF Démarches | VRAIE VIDÉO : Réduire un PDF pour la CAF en 30 secondes (1 min 03) | videos/pdfdemarches-reduire-pdf-caf.mp4 | 6b0e6e19ea667602cb95e8fb |
 | 30/11/2026 | CVLibre | Tuto CVLibre du 02/12 remis en brouillon dans Buffer (CVLibre fermé, fusionné dans PDF Démarches) | videos/cvlibre-tuto-cv-ia.mp4 | 6b0b4915c2c05b6cf4a3f8ea |
