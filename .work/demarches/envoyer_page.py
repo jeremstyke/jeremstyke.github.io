@@ -41,9 +41,12 @@ content = """<div class="content">
 <h2>Questions fréquentes</h2>""" + "".join("<details><summary>" + html.escape(q) + "</summary><p>" + html.escape(r) + "</p></details>" for q, r in faq) + "\n</div>\n\n"
 a = s.index('<div class="content">'); b = s.index('<div class="promo">')
 s = s[:a] + content + s[b:]
-s = re.sub(r'(<script src="\.\./assets/app\.js\?v=\d+" defer></script>)', r'\1<script src="../assets/envoyer.js?v=3" defer></script>', s)
+s = re.sub(r'(<script src="\.\./assets/app\.js\?v=\d+" defer></script>)', r'\1<script src="../assets/envoyer.js?v=4" defer></script>', s)
 assert "envoyer.js" in s and "data-envoyer" in s and "—" not in s and "–" not in s
 os.makedirs(ROOT + "envoyer-des-documents", exist_ok=True)
+# 1 dec 2026 (Jeremy) : pas de pub ni de bandeau cookies sur la page où l'on récupère des documents (lien ?d=)
+_tag = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8638687738606649" crossorigin="anonymous"></script>'
+s = s.replace(_tag, '<script>window.dmNoAds=/[?&]d=/.test(location.search);if(!window.dmNoAds){var _a=document.createElement("script");_a.async=1;_a.crossOrigin="anonymous";_a.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8638687738606649";document.head.appendChild(_a);}</script>', 1)
 open(ROOT + "envoyer-des-documents/index.html", "w").write(s)
 sm = open(ROOT + "sitemap.xml").read()
 if URL not in sm: open(ROOT + "sitemap.xml", "w").write(sm.replace("</urlset>", "<url><loc>" + URL + "</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url></urlset>"))
