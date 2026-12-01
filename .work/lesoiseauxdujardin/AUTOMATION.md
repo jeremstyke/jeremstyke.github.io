@@ -1,5 +1,7 @@
 # Les oiseaux du jardin (https://lesoiseauxdujardin.fr)
 
+IMPORTANT (2 déc 2026) : le rythme de publication est fixé UNIQUEMENT par le planning de .work/PUBLICATION.md (1 page par jour ouvré au maximum). Les anciens rythmes ci-dessous (2 ou 3 pages par jour, 2e publication à 10h37) ne s'appliquent plus. Du 3 au 16 décembre 2026, les pages sont des fiches programmées (src/fiches_dec2026.py) : ne rien publier d'autre sur ce site ces jours-là.
+
 Sources : .work/lesoiseauxdujardin/ dans jeremstyke/jeremstyke.github.io. Le site est construit automatiquement (toutes les heures) dans le dépôt jeremstyke/lesoiseauxdujardin par GitHub Actions. Ne pas écrire dans ce dépôt-là.
 Ici, `python3 .work/lesoiseauxdujardin/src/build.py` génère docs/ (ignoré par git) pour vérifier, met à jour src/dates.json et crée les images og/<slug>.png : commite dates.json et og/.
 

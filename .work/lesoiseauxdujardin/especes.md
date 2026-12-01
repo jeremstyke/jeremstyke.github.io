@@ -23,20 +23,20 @@
 - [x] petit-oiseau-marron-jardin/ | petit oiseau marron jardin | Observer | identification : troglodyte, moineau, grimpereau, accenteur
 - [x] heron-cendre/ | héron cendré | Observer | fiche espèce et bassin de jardin : protéger ses poissons (filet, leurre), espèce protégée
 - [x] difference-corbeau-corneille/ | différence corbeau corneille | Observer | identification : corneille noire, grand corbeau, corbeau freux, choucas
-- [ ] verdier-d-europe/ | verdier | Observer | fiche espèce : trichomonose et hygiène des mangeoires (sources sérieuses)
+- [x] verdier-d-europe/ | verdier | Observer | fiche espèce : trichomonose et hygiène des mangeoires (sources sérieuses) (écrite le 2 déc, en ligne automatiquement le 3 déc 2026)
 - [ ] martin-pecheur/ | martin-pêcheur | Observer | fiche espèce : reconnaître, où le voir, au bord des bassins et rivières
-- [ ] oiseau-qui-tape-a-la-fenetre/ | oiseau qui tape à la vitre | Observer | pourquoi (reflet, territoire au printemps), solutions sans danger
-- [ ] sittelle-torchepot/ | sittelle torchepot | Observer | fiche espèce : descend la tête en bas, nichoir, graisse et graines
-- [ ] buse-variable/ | buse variable | Observer | fiche espèce : reconnaître, différence avec le milan et l'épervier, rapace protégé
-- [ ] pic-epeiche/ | pic épeiche | Observer | fiche espèce : reconnaître, tambourinage, attirer avec graisse
+- [x] oiseau-qui-tape-a-la-fenetre/ | oiseau qui tape à la vitre | Observer | pourquoi (reflet, territoire au printemps), solutions sans danger (écrite le 2 déc, en ligne automatiquement le 8 déc 2026)
+- [x] sittelle-torchepot/ | sittelle torchepot | Observer | fiche espèce : descend la tête en bas, nichoir, graisse et graines (écrite le 2 déc, en ligne automatiquement le 4 déc 2026)
+- [x] buse-variable/ | buse variable | Observer | fiche espèce : reconnaître, différence avec le milan et l'épervier, rapace protégé (écrite le 2 déc, en ligne automatiquement le 16 déc 2026)
+- [x] pic-epeiche/ | pic épeiche | Observer | fiche espèce : reconnaître, tambourinage, attirer avec graisse (écrite le 2 déc, en ligne automatiquement le 7 déc 2026)
 - [ ] oiseau-qui-chante-la-nuit/ | oiseau qui chante la nuit | Observer | rouge-gorge, merle, rossignol ; éclairage urbain (sources sérieuses)
 - [ ] coucou-gris/ | coucou gris | Observer | fiche espèce : chant, parasitisme des nids, période de présence
-- [ ] tourterelle-turque/ | tourterelle turque | Observer | fiche espèce : différence avec le pigeon, nourriture au sol
-- [ ] rougequeue-noir/ | rougequeue noir | Observer | fiche espèce : migrateur partiel, nichoir semi-ouvert
+- [x] tourterelle-turque/ | tourterelle turque | Observer | fiche espèce : différence avec le pigeon, nourriture au sol (écrite le 2 déc, en ligne automatiquement le 15 déc 2026)
+- [x] rougequeue-noir/ | rougequeue noir | Observer | fiche espèce : migrateur partiel, nichoir semi-ouvert (écrite le 2 déc, en ligne automatiquement le 14 déc 2026)
 - [ ] difference-mouette-goeland/ | différence mouette goéland | Observer | identification : taille, bec, pattes, espèces courantes en ville
-- [ ] troglodyte-mignon/ | troglodyte mignon | Observer | fiche espèce : tout petit, chant puissant, abris en hiver
-- [ ] bouvreuil-pivoine/ | bouvreuil pivoine | Observer | fiche espèce : mâle et femelle, bourgeons, graines
-- [ ] mesange-a-longue-queue/ | mésange à longue queue | Observer | fiche espèce : groupes en hiver, graisse
+- [x] troglodyte-mignon/ | troglodyte mignon | Observer | fiche espèce : tout petit, chant puissant, abris en hiver (écrite le 2 déc, en ligne automatiquement le 11 déc 2026)
+- [x] bouvreuil-pivoine/ | bouvreuil pivoine | Observer | fiche espèce : mâle et femelle, bourgeons, graines (écrite le 2 déc, en ligne automatiquement le 9 déc 2026)
+- [x] mesange-a-longue-queue/ | mésange à longue queue | Observer | fiche espèce : groupes en hiver, graisse (écrite le 2 déc, en ligne automatiquement le 10 déc 2026)
 - [ ] accenteur-mouchet/ | accenteur mouchet | Observer | fiche espèce : souvent confondu avec le moineau, nourriture au sol
 - [ ] etourneau-sansonnet/ | étourneau sansonnet | Observer | fiche espèce : plumage selon la saison, groupes à la mangeoire
 - [ ] pie-bavarde/ | pie bavarde | Observer | fiche espèce : comportement, idées reçues, cohabitation avec les petits oiseaux

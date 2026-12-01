@@ -4329,3 +4329,6 @@ g("mangeoire-connectee-cadeau-noel/",
        ("Quels oiseaux viennent à une mangeoire connectée en hiver ?", "Les mêmes qu'à une mangeoire classique : mésanges charbonnières et bleues, rouges-gorges, chardonnerets, verdiers. Le pinson des arbres se nourrit plutôt au sol, sous la mangeoire, donc il apparaît moins à l'image."),
        ("Que faire si le Wi-Fi n'arrive pas au jardin ?", "Rapprochez la mangeoire de la maison sans la coller aux vitres, ou ajoutez un répéteur Wi-Fi. Sinon, offrez plutôt une mangeoire de fenêtre, qui montre les oiseaux de près sans aucune connexion.")],
   short="Top 6 mangeoires connectées à offrir", cat="Mangeoires")
+
+# Fiches écrites à l avance le 2 déc 2026, mises en ligne une par jour (voir fiches_dec2026.py)
+import fiches_dec2026  # noqa

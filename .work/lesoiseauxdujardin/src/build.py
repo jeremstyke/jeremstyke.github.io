@@ -18,7 +18,14 @@ LLMS_INTRO = "Les oiseaux du jardin aide à reconnaître, nourrir et accueillir 
 TAG = 'lesoiseauxdujardin-21'   # identifiant Amazon Partenaires
 CONTACT = 'contact@cvlibre.com'
 YEAR = 2026
-TODAY = datetime.date.today().isoformat()
+try:
+    from zoneinfo import ZoneInfo
+    TODAY = datetime.datetime.now(ZoneInfo('Europe/Paris')).date().isoformat()
+except Exception:
+    TODAY = datetime.date.today().isoformat()
+TODAY = os.environ.get('OISEAUX_TODAY') or TODAY  # pour tester une date future
+# Pages programmées (règle du 2 déc 2026) : une page avec pub= n'existe pas avant ce jour-là
+GUIDES[:] = [x for x in GUIDES if not x.get('pub') or x['pub'] <= TODAY]
 DISCLOSURE = "En tant que Partenaire Amazon, nous réalisons un bénéfice sur les achats remplissant les conditions requises."
 A = 'rel="sponsored nofollow noopener" target="_blank"'
 PILIER = 'nourrir-les-oiseaux-du-jardin/'
@@ -326,7 +333,7 @@ def build():
     guides = GUIDES[:]
     try: dates = json.load(open(DATES_F))
     except Exception: dates = {}
-    for x in guides: dates.setdefault(x['slug'], TODAY)
+    for x in guides: dates.setdefault(x['slug'], x.get('pub') or TODAY)
     json.dump(dates, open(DATES_F, 'w'), indent=1, ensure_ascii=False, sort_keys=True)
     def og_for(slug, title, cat, tint=None):
         rel = slug.strip('/') + '.png'
