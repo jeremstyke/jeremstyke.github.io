@@ -41,6 +41,9 @@ async function lettre(email: string, oui: boolean) {
   await sb.from("dm_abonnes").upsert({ email, jeton: d?.jeton || hex(), actif: oui, source: "compte", ...(oui ? { confirme: true, confirme_at: new Date().toISOString() } : {}) }, { onConflict: "email" });
 }
 const BUCKET = "dm-fichiers";
+// 1 dec 2026 (Jeremy) : sauvegarde des documents pour tous les comptes. Gratuit : 25 Mo ; abonnés : 500 Mo.
+const QUOTA_GRATUIT = 25 * 1048576, QUOTA_ABONNE = 500 * 1048576;
+async function utilise(email: string) { const { data } = await sb.from("dm_fichiers").select("taille").eq("email", email); return (data || []).reduce((a, r) => a + (Number(r.taille) || 0), 0); }
 async function chemin(email: string, id: string) { return `${(await sha("f|" + email)).slice(0, 32)}/${id}`; }
 async function viderFichiers(email: string) {
   const { data } = await sb.from("dm_fichiers").select("id").eq("email", email);
@@ -55,7 +58,7 @@ async function etat(email: string) {
   const { data: nl } = await sb.from("dm_abonnes").select("actif,confirme").eq("email", email).maybeSingle();
   const abonne = !!(c.abo_jusqu && new Date(c.abo_jusqu).getTime() > Date.now());
   return { email, abonne, jusqu: c.abo_jusqu, gerer: c.abo_sub_id ? `https://app.gumroad.com/subscriptions/${c.abo_sub_id}/manage` : "https://app.gumroad.com/library",
-    sabonner: `${GR_ABO}${Date.now() < Date.parse("2027-01-01T00:00:00+01:00") ? "/LANCEMENT" : ""}?wanted=true&compte=${encodeURIComponent(email)}`, sel: c.sel, verif: c.verif, ia_tok: abonne ? c.ia_tok : null, nb: count || 0, lettre: !!(nl?.actif && nl?.confirme) };
+    sabonner: `${GR_ABO}${Date.now() < Date.parse("2027-01-01T00:00:00+01:00") ? "/LANCEMENT" : ""}?wanted=true&compte=${encodeURIComponent(email)}`, sel: c.sel, verif: c.verif, ia_tok: abonne ? c.ia_tok : null, nb: count || 0, lettre: !!(nl?.actif && nl?.confirme), utilise: await utilise(email), quota: abonne ? QUOTA_ABONNE : QUOTA_GRATUIT };
 }
 Deno.serve(async (req: Request) => {
   const o = req.headers.get("origin") || "";
@@ -116,7 +119,7 @@ Deno.serve(async (req: Request) => {
   }
   if (b.action === "garder") {
     const st = await etat(em);
-    if (!st?.abonne) return J({ ok: false, raison: "abonnement" }, 402);
+    if (!st) return J({ ok: false }, 404);
     const d = b.data, kind = String(b.kind || "").replace(/[^a-z-]/g, "").slice(0, 20) || "lettre";
     if (!d || typeof d.iv !== "string" || typeof d.ct !== "string" || d.ct.length > 300000) return J({ ok: false, raison: "format" }, 400);
     if ((st.nb || 0) >= 1000) return J({ ok: false, raison: "plein" }, 400);
@@ -130,9 +133,10 @@ Deno.serve(async (req: Request) => {
   }
   if (b.action === "fichier_envoi") {
     const st = await etat(em);
-    if (!st?.abonne) return J({ ok: false, raison: "abonnement" }, 402);
+    if (!st) return J({ ok: false }, 404);
     const m = b.meta, t = Number(b.taille) || 0;
     if (!m || typeof m.iv !== "string" || typeof m.ct !== "string" || m.ct.length > 4000 || t <= 0 || t > 52428800) return J({ ok: false, raison: "format" }, 400);
+    if (st.utilise + t > st.quota) return J({ ok: false, raison: "plein", utilise: st.utilise, quota: st.quota, abonne: st.abonne }, 400);
     const { data: r } = await sb.from("dm_fichiers").insert({ email: em, meta: { iv: m.iv.slice(0, 40), ct: m.ct }, taille: t }).select("id").single();
     if (!r) return J({ ok: false }, 500);
     const { data: u, error } = await sb.storage.from(BUCKET).createSignedUploadUrl(await chemin(em, r.id));
