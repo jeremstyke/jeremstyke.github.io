@@ -387,7 +387,7 @@ g("meilleure-mangeoire-connectee/",
 <p><a href="{AMZ:Avidsen Smart Birdfeeder}" """ + A + """>Voir sur Amazon</a></p>
 
 <h2>Offrir une mangeoire connectée à Noël : ce qu'il faut vérifier</h2>
-<p>C'est l'un des cadeaux de Noël les plus appréciés des amoureux des oiseaux, à condition qu'il fonctionne le jour J. Avant de l'emballer, vérifiez quatre points :</p>
+<p>C'est l'un des cadeaux de Noël les plus appréciés des amoureux des oiseaux, à condition qu'il fonctionne le jour J. Pour savoir quel modèle offrir selon la personne, voyez notre page <a href="{R}mangeoire-connectee-cadeau-noel/">mangeoire connectée à offrir pour Noël</a>. Avant de l'emballer, vérifiez quatre points :</p>
 <ul>
 <li><strong>Le Wi-Fi</strong> : la personne a-t-elle une box dont le signal 2,4 GHz atteint l'endroit où sera la mangeoire ?</li>
 <li><strong>Le téléphone</strong> : l'application du fabricant s'installe sur un smartphone ; prévoyez de la configurer ensemble, surtout pour un parent âgé.</li>
@@ -4228,3 +4228,104 @@ g("difference-corbeau-corneille/",
        ("Comment reconnaître un choucas d'une corneille ?", "Le choucas est nettement plus petit, environ 33 cm, avec la nuque grise et un œil très clair. Il pousse un cri aigu, « kia », au lieu de croasser, et vit en groupes autour des clochers et des vieux bâtiments."),
        ("Comment empêcher les corneilles de vider la mangeoire ?", "Évitez de nourrir au sol, ne donnez pas de pain et utilisez une mangeoire entourée d'une cage à larges mailles : les petits oiseaux entrent, les corneilles et les choucas restent dehors.")],
   short="Différence corbeau corneille", cat="Observer")
+
+AUTO_META['mangeoire-connectee-cadeau-noel/'] = ('🎁', 'rouge')
+g("mangeoire-connectee-cadeau-noel/",
+  "Mangeoire connectée à offrir à Noël 2026 : laquelle choisir ?",
+  "Mangeoire connectée à offrir pour Noël 2026 : le bon modèle selon la personne",
+  "Mangeoire connectée à offrir pour Noël : 6 modèles selon la personne (grand-parent, enfants, photo), ce qu'il faut vérifier avant d'offrir et quoi glisser avec.",
+  """
+<p><strong>En bref</strong> : une mangeoire connectée à offrir pour Noël doit surtout marcher chez la personne qui la reçoit. Pour un grand-parent, choisissez un modèle avec reconnaissance des espèces incluse et panneau solaire fourni, comme la Birdfy Feeder Metal ; pour un passionné de photo, la Kiwibit Beako en 4K ; pour quelqu'un sans smartphone à l'aise, l'Avidsen Smart Birdfeeder, plus simple. Dans tous les cas, vérifiez que le Wi-Fi 2,4 GHz atteint l'endroit prévu.</p>
+<p>Offrir une <strong>mangeoire connectée pour Noël</strong>, c'est offrir des mois de mésanges et de rouges-gorges vus de tout près, sur un téléphone. C'est aussi un cadeau qui peut décevoir s'il reste dans son carton parce que le Wi-Fi ne porte pas ou qu'un abonnement surprise arrive au bout d'un mois. Chez Les oiseaux du jardin, nous avons donc classé six modèles réellement vendus en France non pas par fiche technique, mais selon la personne à qui vous l'offrez.</p>
+{CTA}
+<div class="note"><strong>Comment nous avons fait cette sélection</strong> : à partir des fiches publiées par les fabricants et les revendeurs, sans test en main. Nous n'indiquons que les données lues sur ces fiches ; quand une information n'y figure pas, nous écrivons « non précisé ». Les marques vendent parfois le même modèle en plusieurs versions (avec ou sans IA incluse, avec ou sans panneau) : vérifiez la version exacte avant de commander.</div>
+
+<h2>Pourquoi une mangeoire connectée fait un bon cadeau pour les oiseaux du jardin ?</h2>
+<p>Parce que le cadeau tombe pile au bon moment pour les oiseaux. La LPO conseille de nourrir dès les premières gelées et jusqu'au retour de températures plus douces, vers mars : une mangeoire installée à Noël sert donc tout de suite, pendant la période où les oiseaux en ont le plus besoin. Les habitués de décembre sont la <a href="{R}mesange-charbonniere/">mésange charbonnière</a>, la <a href="{R}mesange-bleue/">mésange bleue</a>, le <a href="{R}rouge-gorge/">rouge-gorge</a> ou le <a href="{R}chardonneret-elegant/">chardonneret élégant</a>, qui se posent volontiers sur une mangeoire suspendue.</p>
+<p>La caméra ajoute le plaisir de savoir qui vient, quand, et combien de fois. Pour une personne qui découvre les oiseaux, la reconnaissance automatique des espèces est une vraie porte d'entrée. Notre conseil : offrez une version où cette reconnaissance est incluse, sans abonnement, pour que le cadeau reste un cadeau.</p>
+
+<h2>Le bon modèle selon la personne, en un coup d'œil</h2>
+<table><thead><tr><th>Pour qui</th><th>Modèle</th><th>Pourquoi</th><th>À vérifier</th></tr></thead><tbody>
+<tr><td>Passionné qui veut la meilleure image</td><td>Birdfy Feeder 2 Pro</td><td>Deux caméras (2K + 1080p), panneau 5 W fourni</td><td>Mention « Lifetime » pour l'IA sans abonnement</td></tr>
+<tr><td>Grand-parent, personne qui sort peu</td><td>Birdfy Feeder Metal</td><td>Batterie 9 000 mAh, panneau intégré, IA gratuite annoncée</td><td>Wi-Fi 2,4 GHz au jardin</td></tr>
+<tr><td>Amateur de jardin naturel</td><td>Birdfy Feeder Wood</td><td>Corps en sapin, panneau intégré, ralentis à 60 images/s</td><td>Petit réservoir de 1,3 L</td></tr>
+<tr><td>Passionné de photo et de vidéo</td><td>Kiwibit Beako</td><td>4K, carte microSD jusqu'à 512 Go</td><td>Version « Lifetime AI » ou abonnement</td></tr>
+<tr><td>Famille qui partage les photos</td><td>Bird Buddy Pro Solar</td><td>Application pensée pour le partage, toit solaire</td><td>Reconnaissance auto réservée aux formules payantes</td></tr>
+<tr><td>Personne peu à l'aise avec les applis</td><td>Avidsen Smart Birdfeeder</td><td>Pas de cloud, enregistrement sur microSD, vision de nuit</td><td>Carte microSD non fournie</td></tr>
+</tbody></table>
+<p>Pour la comparaison technique complète, avec deux modèles de plus, voyez notre <a href="{R}meilleure-mangeoire-connectee/">comparatif des mangeoires connectées</a>.</p>
+
+<h2>1. Birdfy Feeder 2 Pro : pour le passionné qui a déjà tout</h2>
+<p><strong>Pour qui ?</strong> La personne qui observe déjà les oiseaux, a des jumelles et un guide, et appréciera des portraits très détaillés. C'est le cadeau le plus complet de cette sélection.</p>
+<ul>
+<li><strong>Points forts</strong> : deux objectifs, l'un en 2K qui peut pivoter pour suivre les mouvements, l'autre en 1080p grand angle pour voir toute la mangeoire. Panneau solaire de 5 W fourni, batterie de 9 000 mAh, réservoir de 2,5 L. Selon Birdfy, la version « Lifetime » identifie les espèces sans abonnement et le cloud gratuit garde les clips 30 jours.</li>
+<li><strong>Limites</strong> : pas de carte microSD, tout passe par le cloud. Le même modèle existe en version avec IA par abonnement : regardez bien le nom exact avant de valider le panier.</li>
+</ul>
+<p><a href="{AMZ:Birdfy Feeder 2 Pro}" """ + A + """>Voir sur Amazon</a></p>
+
+<h2>2. Birdfy Feeder Metal : pour un grand-parent qui sort peu</h2>
+<p><strong>Pour qui ?</strong> Un parent ou grand-parent qui passe ses journées près de la fenêtre et veut voir les visiteurs sans avoir à recharger la caméra toutes les semaines.</p>
+<ul>
+<li><strong>Points forts</strong> : boîtier en métal, panneau solaire de 2 W intégré, donc rien à fixer à côté. Grosse batterie de 9 000 mAh et réservoir de 2,5 L, pour espacer les remplissages. Birdfy annonce une identification de plus de 6 000 espèces gratuite à vie et un stockage cloud gratuit.</li>
+<li><strong>Limites</strong> : image en 1080p, moins fine que le Feeder 2 Pro. Pas de microSD. Il faut un smartphone pour l'application : prévoyez de l'installer ensemble le jour de Noël.</li>
+</ul>
+<p><a href="{AMZ:Birdfy Feeder Metal}" """ + A + """>Voir sur Amazon</a></p>
+
+<h2>3. Birdfy Feeder Wood : pour un jardin au naturel</h2>
+<p><strong>Pour qui ?</strong> Quelqu'un qui tient à l'aspect d'une mangeoire en bois classique, et ne veut pas d'un objet qui ressemble à un gadget électronique au milieu des arbustes.</p>
+<ul>
+<li><strong>Points forts</strong> : corps en sapin naturel (avec des pièces en ABS), panneau solaire intégré, batterie de 5 200 mAh. Vidéo en 1080p, ou en 1280 x 960 à 60 images par seconde pour des ralentis plus fluides au moment de l'envol. Identification gratuite, « aucun abonnement requis » selon le fabricant.</li>
+<li><strong>Limites</strong> : réservoir de 1,3 L, à remplir plus souvent par grand froid. Puissance du panneau non précisée.</li>
+</ul>
+<p><a href="{AMZ:Birdfy Feeder Wood}" """ + A + """>Voir sur Amazon</a></p>
+
+<h2>4. Kiwibit Beako : pour le passionné de photo</h2>
+<p><strong>Pour qui ?</strong> La personne qui recadre ses images, monte de petites vidéos ou veut garder ses fichiers chez elle plutôt que sur un serveur.</p>
+<ul>
+<li><strong>Points forts</strong> : vidéo 4K (3 840 x 2 160) avec un champ de 132°. Panneau solaire de 3 W orientable fourni, batterie amovible de 5 200 mAh rechargeable en USB-C, réservoir de 1,5 L à deux compartiments. Elle accepte une carte microSD jusqu'à 512 Go (non fournie), en plus d'un historique cloud gratuit de 24 heures.</li>
+<li><strong>Limites</strong> : Kiwibit vend une version « Lifetime AI » et une version « AI by Subscription ». Pour un cadeau, prenez la première. Pensez à offrir la carte microSD avec.</li>
+</ul>
+<p><a href="{AMZ:Kiwibit Beako 4K}" """ + A + """>Voir sur Amazon</a></p>
+
+<h2>5. Bird Buddy Pro Solar : pour une famille qui partage tout</h2>
+<p><strong>Pour qui ?</strong> Une famille où plusieurs personnes veulent recevoir les photos, par exemple des grands-parents et leurs petits-enfants à distance, et qui accepte de payer une formule.</p>
+<ul>
+<li><strong>Points forts</strong> : toit solaire amovible, batterie de 3 800 mAh, connexion Wi-Fi 2,4 GHz et Bluetooth. Bird Buddy propose une formule Family Premium pour partager l'application avec ses proches et met en avant des photos de 5 Mpx et une vidéo 2K.</li>
+<li><strong>Limites</strong> : petit réservoir de 0,9 L. D'après la page des abonnements de Bird Buddy, la reconnaissance automatique des espèces est réservée aux formules payantes. Si vous l'offrez, dites-le clairement à la personne, ou offrez la première année d'abonnement avec.</li>
+</ul>
+<p><a href="{AMZ:Bird Buddy Pro Solar}" """ + A + """>Voir sur Amazon</a></p>
+
+<h2>6. Avidsen Smart Birdfeeder : pour une personne qui ne veut pas d'un compte en ligne</h2>
+<p><strong>Pour qui ?</strong> Quelqu'un qui veut juste voir et filmer les oiseaux, sans créer de compte cloud ni recevoir le nom des espèces, avec une marque française.</p>
+<ul>
+<li><strong>Points forts</strong> : caméra 1080p avec un angle de 100°, vision de nuit par LED infrarouges, notification quand un oiseau se pose. Panneau solaire de 1,5 W, deux accus 18650 fournis (4 400 mAh au total), jusqu'à 3 mois sans recharge selon Avidsen. Réservoir de 2 L, indice de protection IP65, enregistrement sur carte microSD de 4 à 128 Go.</li>
+<li><strong>Limites</strong> : pas de reconnaissance des espèces mentionnée sur la fiche. Carte microSD et adaptateur secteur non fournis.</li>
+</ul>
+<p><a href="{AMZ:Avidsen Smart Birdfeeder}" """ + A + """>Voir sur Amazon</a></p>
+
+<h2>Ce qu'il faut vérifier avant d'offrir</h2>
+<p>Le piège d'un cadeau connecté, c'est qu'on l'achète chez soi et qu'il fonctionne chez quelqu'un d'autre. Quatre questions à régler discrètement avant Noël :</p>
+<ul>
+<li><strong>Le Wi-Fi arrive-t-il au jardin ?</strong> Ces modèles se connectent le plus souvent en 2,4 GHz. Lors de votre prochaine visite, regardez le nombre de barres de votre téléphone, connecté à leur box, à l'endroit où irait la mangeoire. Si le signal est faible, prévoyez un répéteur ou un emplacement plus proche de la maison.</li>
+<li><strong>Où l'accrocher ?</strong> La LPO conseille un endroit dégagé, loin des buissons où un chat peut se cacher, et pas collé aux vitres, pour éviter les collisions. Une branche ou un poteau à quelques mètres de la fenêtre est souvent le bon compromis.</li>
+<li><strong>Qui va installer l'application ?</strong> Pour un parent âgé, le plus simple est de la configurer ensemble le jour même, avec son téléphone, et de lui montrer comment ouvrir le direct.</li>
+<li><strong>Y a-t-il un abonnement ?</strong> Vérifiez la version achetée. Un cadeau qui demande de payer chaque mois pour connaître le nom des oiseaux laisse un goût amer.</li>
+</ul>
+<p>Si le jardin n'a pas de Wi-Fi du tout, une mangeoire de fenêtre, qui se colle à la vitre côté extérieur, fait voir les oiseaux de très près sans aucune technologie : voyez notre <a href="{R}meilleure-mangeoire-fenetre/">sélection de mangeoires de fenêtre</a>.</p>
+
+<h2>Quoi glisser dans le paquet</h2>
+<p>Une mangeoire vide le 25 décembre, c'est dommage. Ajoutez de quoi la remplir dès le premier jour : des graines de tournesol, très appréciées des mésanges et des verdiers, ou un mélange de qualité. Nous avons comparé les sacs dans notre page sur <a href="{R}meilleure-graine-tournesol/">les graines de tournesol pour oiseaux</a>.</p>
+<p><a href="{AMZ:graines tournesol oiseaux}" """ + A + """>Voir les graines de tournesol sur Amazon</a></p>
+<p>Selon le modèle, pensez aussi à la carte microSD (Kiwibit, Avidsen) et à un support : un piquet ou une potence pour planter la mangeoire au milieu de la pelouse, si aucune branche ne convient.</p>
+<p><a href="{AMZ:potence mangeoire oiseaux piquet}" """ + A + """>Voir les supports de mangeoire sur Amazon</a></p>
+<p>Et pour aller plus loin, retrouvez toutes nos idées, des jumelles aux livres, dans notre page <a href="{R}cadeau-passionne-oiseaux/">cadeau pour un passionné d'oiseaux</a>. Si toute la famille se retrouve à Noël et que vous voulez vous cotiser pour un cadeau de cette taille, un <a href="https://qui-offre-a-qui.fr/pere-noel-secret-famille/">Père Noël secret en famille</a> permet de répartir les cadeaux sans doublon.</p>
+
+<h2>Comment choisir sans se tromper</h2>
+<p>Retenez trois critères, dans cet ordre : la personne a-t-elle un Wi-Fi qui porte jusqu'au jardin, veut-elle connaître le nom des oiseaux sans abonnement, et préfère-t-elle le cloud ou une carte mémoire. Pour le détail de chaque critère (résolution, autonomie, réservoir, stockage), lisez notre guide <a href="{R}comment-choisir-mangeoire-connectee/">pour choisir une mangeoire connectée</a>. Et pour que les oiseaux trouvent la mangeoire dès les premiers jours, suivez nos conseils pour <a href="{R}nourrir-les-oiseaux-du-jardin/">nourrir les oiseaux du jardin</a> : bonne nourriture, nettoyage chaque semaine, eau fraîche à côté.</p>
+<p class="sources"><strong>Sources</strong> : <a href="https://auvergne-rhone-alpes.lpo.fr/s-engager/en-tant-que-citoyen/les-petits-gestes/le-nourrissage-hivernal/" target="_blank" rel="noopener">LPO Auvergne-Rhône-Alpes : le nourrissage hivernal</a>, <a href="https://www.lpo.fr/lpo-locales/lpo-bourgogne-franche-comte/menu-d-accueil-pictogrammes/aider-la-faune-sauvage/comment-nourrir-les-oiseaux-en-hiver" target="_blank" rel="noopener">LPO Bourgogne-Franche-Comté : comment nourrir les oiseaux en hiver ?</a>, fiches des fabricants Birdfy, Kiwibit, Bird Buddy et Avidsen (vérifié le 1er décembre 2026)</p>
+""",
+  faq=[("Quelle mangeoire connectée offrir à un grand-parent ?", "Un modèle simple à vivre au quotidien : panneau solaire intégré, grosse batterie et reconnaissance des espèces incluse, comme la Birdfy Feeder Metal (9 000 mAh, panneau de 2 W). Installez l'application avec lui le jour de Noël, sur son téléphone."),
+       ("Une mangeoire connectée demande-t-elle un abonnement ?", "Cela dépend de la marque et de la version. Birdfy annonce une identification gratuite sur ses Feeder Metal et Wood et sur la version « Lifetime » du Feeder 2 Pro ; chez Bird Buddy, la reconnaissance automatique est réservée aux formules payantes. Vérifiez le nom exact de la version avant d'acheter."),
+       ("Quels oiseaux viennent à une mangeoire connectée en hiver ?", "Les mêmes qu'à une mangeoire classique : mésanges charbonnières et bleues, rouges-gorges, chardonnerets, verdiers. Le pinson des arbres se nourrit plutôt au sol, sous la mangeoire, donc il apparaît moins à l'image."),
+       ("Que faire si le Wi-Fi n'arrive pas au jardin ?", "Rapprochez la mangeoire de la maison sans la coller aux vitres, ou ajoutez un répéteur Wi-Fi. Sinon, offrez plutôt une mangeoire de fenêtre, qui montre les oiseaux de près sans aucune connexion.")],
+  short="Top 6 mangeoires connectées à offrir", cat="Mangeoires")
