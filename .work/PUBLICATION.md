@@ -21,6 +21,8 @@ Les règles détaillées de chaque site restent dans son AUTOMATION.md (ou fichi
 
 ## Planning de la semaine
 
+Règle du 2 déc 2026 (Jeremy veut plus de trafic sur Hoplien et adresse-temporaire.fr, mais toujours 1 page par site et par jour au maximum) : avant de publier sur un site, vérifie dans son dépôt (git log du jour, dates des guides) qu'aucune page n'y a déjà été publiée aujourd'hui ; si c'est le cas, passe ce site. Le mercredi 2 déc 2026, Hoplien (guides/qr-code-wifi) et adresse-temporaire.fr (blog/mail-jetable-gratuit-sans-inscription) ont déjà été publiés à la main : ne publie rien sur ces 2 sites ce jour-là. Pour Hoplien, les sujets QR code (qr-code-...) passent en priorité sur les autres sujets de _build/sujets.md, car ce sont les recherches les plus nombreuses.
+
 | Jour | Sites affiliés | Autres sites |
 |---|---|---|
 | Lundi | Vieillir chez soi : 1 article ; Les oiseaux du jardin : 1 fiche ; Ma liste mariage : 1 top | Qui offre à qui : 1 guide (voir le paragraphe Qui offre à qui sous ce tableau) ; Hoplien : 1 guide (voir le paragraphe Hoplien sous ce tableau) ; adresse-temporaire.fr : 1 article ; PDF Démarches : 1 guide (sauf pause indiquée dans sa section) |
