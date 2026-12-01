@@ -3834,7 +3834,7 @@ g("ccas-aides-personnes-agees/",
 </tbody></table>
 <p>Certains CCAS gèrent aussi des établissements : résidence autonomie, accueil de jour, voire EHPAD. Ce n'est pas systématique, mais quand c'est le cas, ils connaissent très bien les places disponibles et les délais du secteur.</p>
 <h2>L'aide aux dossiers : souvent le service le plus utile</h2>
-<p>Les grosses aides pour les personnes âgées, comme l'<strong>APA</strong> (allocation personnalisée d'autonomie) ou l'aide sociale à l'hébergement, sont gérées par le département. Mais le dossier se prépare souvent avec le CCAS, qui aide à le remplir et le transmet. Dans certains départements, le CCAS va plus loin et instruit lui-même les demandes, par délégation.</p>
+<p>Les grosses aides pour les personnes âgées, comme l'<strong>APA</strong> (allocation personnalisée d'autonomie) ou l'aide sociale à l'hébergement, sont gérées par le département. Mais le dossier se prépare souvent avec le CCAS, qui aide à le remplir et le transmet. Dans certains départements, le CCAS va plus loin et instruit lui-même les demandes, par délégation. Il peut aussi aider à demander la <a href="{R}carte-mobilite-inclusion-senior/">carte mobilité inclusion pour une personne âgée</a>, qui se demande souvent avec l'APA.</p>
 <p>Par exemple, si votre mère commence à avoir du mal à faire ses courses et sa toilette seule, le CCAS peut vous expliquer comment demander l'APA, quelles pièces fournir, et vous orienter vers un service d'aide à domicile en attendant la réponse. Au moment d'envoyer les justificatifs, des outils gratuits comme <a href="https://pdfdemarches.fr/" target="_blank" rel="noopener">PDF Démarches France</a> aident à réduire ou rassembler les scans en un seul fichier.</p>
 <p>Il peut aussi vous parler d'une <strong>aide extralégale</strong>, versée par la mairie ou le département en plus des aides prévues par la loi. Elles existent dans certaines communes seulement, d'où l'intérêt de poser la question.</p>
 <h2>Les aides d'urgence et les coups de pouce</h2>
@@ -4963,3 +4963,63 @@ g("cadeau-personne-agee-qui-a-tout/",
        ("Quel cadeau d'anniversaire pour les 90 ans d'une grand-mère ?", "Un cadeau commun de la famille marque plus qu'une addition de petits objets : un repas avec tout le monde, un album photo légendé par chacun, ou un livre de souvenirs rempli avec un petit-enfant. Adaptez la sortie à sa fatigue et à ses déplacements."),
        ("Un cadre photo connecté convient-il à une personne âgée ?", "Oui, si la maison a une connexion internet et si un proche l'installe. La personne âgée n'a rien à manipuler : la famille envoie les photos depuis son téléphone. Sans internet sur place, préférez un album imprimé.")],
   short="Cadeau personne âgée qui a tout", cat="Vie quotidienne")
+
+AUTO_META['carte-mobilite-inclusion-senior/'] = ('🪪', 'ciel')
+g("carte-mobilite-inclusion-senior/",
+  "Carte mobilité inclusion personne âgée : qui l'obtient, comment",
+  "Carte mobilité inclusion pour une personne âgée : les 3 mentions et la demande après 60 ans",
+  "Carte mobilité inclusion pour une personne âgée : mentions invalidité, priorité et stationnement, demande au département après 60 ans, cas de l'APA et du GIR.",
+  """
+<p><strong>En bref</strong> : la carte mobilité inclusion (CMI) est gratuite et existe en trois mentions : invalidité, priorité et stationnement. Après 60 ans, si la personne touche ou demande l'APA, le dossier se fait auprès du conseil départemental, pas de la MDPH. Pour une personne en GIR 1 ou 2 qui touche l'APA, les cartes demandées sont attribuées automatiquement et à titre définitif, selon monparcourshandicap.gouv.fr.</p>
+<p>Votre père ne peut plus marcher jusqu'au bout du parking du supermarché, votre mère doit s'asseoir dans la file d'attente de la pharmacie ? La <strong>carte mobilité inclusion pour une personne âgée</strong> peut changer ces petites choses du quotidien : une place de stationnement réservée près de l'entrée, une priorité pour s'asseoir dans le bus ou passer en caisse. Beaucoup de familles ne la demandent pas, en pensant qu'elle est réservée aux personnes handicapées jeunes. Ce n'est pas le cas.</p>
+{CTA}
+<h2>Les trois mentions de la CMI, et ce qu'elles apportent</h2>
+<p>La CMI a remplacé les anciennes cartes d'invalidité, de priorité et de stationnement. On peut en cumuler deux : priorité et stationnement, ou invalidité et stationnement.</p>
+<table><thead><tr><th>Mention</th><th>Pour qui</th><th>Ce qu'elle permet</th></tr></thead><tbody>
+<tr><td>Priorité</td><td>Taux d'incapacité inférieur à 80 % et station debout pénible</td><td>Priorité pour les places assises dans les transports et les salles d'attente, priorité dans les files d'attente et aux caisses</td></tr>
+<tr><td>Invalidité</td><td>Taux d'incapacité d'au moins 80 % (attribution automatique en GIR 1 ou 2 avec l'APA, si elle est demandée)</td><td>Les mêmes priorités, plus certaines réductions (transports, lieux culturels) ; mention « besoin d'accompagnement » possible, avec des avantages pour l'accompagnant, notamment dans le train</td></tr>
+<tr><td>Stationnement</td><td>Capacité de marche très limitée, ou besoin d'être accompagné pour se déplacer, quel que soit le taux d'incapacité</td><td>Stationnement sur les places réservées et gratuité des places en accès libre</td></tr>
+</tbody></table>
+<p>Un point que beaucoup ignorent : la carte de stationnement est attachée à la personne, pas à une voiture. Votre mère qui ne conduit plus peut donc l'utiliser dans la voiture de la personne qui la conduit, à condition d'être à bord. Elle se pose derrière le pare-brise.</p>
+<p><a href="{AMZ:porte carte stationnement handicape pare-brise}" """ + A + """>Voir les porte-cartes pour pare-brise</a></p>
+<h2>Faut-il passer par la MDPH ou par le département ?</h2>
+<p>C'est la question qui embrouille le plus les familles. La règle générale, c'est la MDPH. Mais pour les personnes de 60 ans et plus qui touchent l'APA, ou qui la demandent en même temps, la demande se fait auprès du <strong>conseil départemental</strong> de leur domicile.</p>
+<ul>
+<li><strong>Si la personne touche déjà l'APA</strong> : elle demande au département un formulaire simplifié de demande de CMI, et y joint un certificat médical.</li>
+<li><strong>Si elle demande l'APA et la CMI en même temps</strong> : un seul formulaire sert aux deux demandes. Pratique pour ne pas remplir deux dossiers.</li>
+<li><strong>Si elle n'a pas l'APA et ne la demande pas</strong> : la demande passe en général par la MDPH, avec le formulaire de demande (Cerfa n° 15692) et le certificat médical (Cerfa n° 15695). Appelez la MDPH de votre département pour vérifier la marche à suivre.</li>
+</ul>
+<p>Vous n'êtes pas sûr d'avoir droit à l'APA ? Notre guide sur <a href="{R}ccas-aides-personnes-agees/">les aides du CCAS pour les personnes âgées</a> explique comment se faire aider pour ce dossier.</p>
+<h2>Qui décide, selon le GIR</h2>
+<p>Le GIR mesure le niveau de perte d'autonomie, de 1 (le plus dépendant) à 6. Il est fixé lors de l'évaluation pour l'APA. Selon monparcourshandicap.gouv.fr, pour les bénéficiaires de l'APA :</p>
+<ul>
+<li><strong>GIR 1 ou 2</strong> : le conseil départemental attribue automatiquement les CMI demandées, pour toujours, et prévient par courrier.</li>
+<li><strong>GIR 3 ou 4</strong> : le département étudie les mentions priorité et stationnement ; la mention invalidité est étudiée par la MDPH. Le président du département décide ensuite et envoie un courrier.</li>
+</ul>
+<p>En dehors du cas GIR 1 ou 2, la carte est accordée pour une durée de 1 à 20 ans, ou à titre définitif selon la situation. Pensez à demander le renouvellement environ 6 mois avant la date de fin.</p>
+<h2>La demande pas à pas</h2>
+<ol>
+<li><strong>Demandez le formulaire</strong> au conseil départemental de votre domicile (ou téléchargez-le sur son site).</li>
+<li><strong>Prenez rendez-vous chez le médecin traitant</strong> pour le certificat médical. Expliquez-lui concrètement les difficultés : distance que la personne peut faire à pied, besoin de s'arrêter, de s'appuyer, d'être accompagnée. Ce sont ces détails qui comptent pour la mention stationnement.</li>
+<li><strong>Remplissez, datez et signez</strong> le formulaire, joignez le certificat.</li>
+<li><strong>Envoyez le tout en recommandé avec accusé de réception</strong> au conseil départemental. Gardez une copie de chaque page.</li>
+</ol>
+<p>Si vous envoyez vos justificatifs en ligne et que les fichiers sont trop lourds, l'outil gratuit de PDF Démarches pour <a href="https://pdfdemarches.fr/mdph/">les dossiers MDPH</a> permet de les réduire ou de les assembler en un seul PDF.</p>
+<p>Vous pouvez vous faire aider pour remplir le dossier par un travailleur social du CCAS ou du CIAS, un agent d'une maison France Services ou une association.</p>
+<h2>Après l'accord : la photo et la fabrication</h2>
+<p>La CMI est un titre sécurisé fabriqué par l'Imprimerie nationale. Après l'accord, la personne reçoit un courrier qui demande une photo d'identité récente (moins de 6 mois). On peut l'envoyer en ligne sur le portail des bénéficiaires de la CMI (photo au format JPEG, 1 Mo au plus) ou par courrier avec le coupon reçu. La carte arrive par la poste environ 10 jours après la réception de la photo. Pour suivre l'envoi, le numéro indiqué par monparcourshandicap.gouv.fr est le 0 809 360 280.</p>
+<p>Gardez précieusement le courrier d'appel photo : l'identifiant et le mot de passe qu'il contient servent aussi en cas de perte.</p>
+<h2>Carte perdue, volée ou abîmée</h2>
+<p>Déclarez la perte sur le portail des bénéficiaires de la CMI, puis demandez une nouvelle carte sur le même site. Le duplicata coûte 10 €. L'ancienne carte ne fonctionne plus dès que la nouvelle est demandée. Si la démarche en ligne coince, la MDPH peut faire la demande pour vous.</p>
+<h2>Refus : comment contester</h2>
+<p>En cas de refus, un recours amiable est possible auprès du président du conseil départemental, dans les 2 mois qui suivent la décision. Joignez un nouveau certificat médical plus détaillé si la situation a été mal décrite la première fois. Chez Vieillir chez soi, nous conseillons de ne pas laisser passer ce délai : beaucoup de refus viennent d'un certificat trop court.</p>
+<h2>Et en attendant la carte ?</h2>
+<p>La CMI ne règle pas tout. Si la marche devient difficile, parlez-en au médecin ou à un kinésithérapeute : un rollator bien réglé redonne souvent de l'assurance pour les sorties. Notre page <a href="{R}deambulateur-ou-rollator/">déambulateur ou rollator</a> vous aide à choisir. Et pour la maison, notre guide pour <a href="{R}amenager-logement-personne-agee/">aménager le logement pièce par pièce</a> reprend les gestes qui évitent les chutes.</p>
+<p><a href="{AMZ:rollator 4 roues pliable siege}" """ + A + """>Voir les rollators pliables</a></p>
+<p class="sources"><strong>Sources</strong> : <a href="https://www.monparcourshandicap.gouv.fr/demarches/demarches-pour-demander-la-cmi-si-vous-avez-plus-de-60-ans" target="_blank" rel="noopener">Mon parcours handicap, Démarches pour demander la CMI si vous avez plus de 60 ans</a>, <a href="https://www.monparcourshandicap.gouv.fr/aides/la-carte-mobilite-inclusion-mention-priorite" target="_blank" rel="noopener">Mon parcours handicap, La carte mobilité inclusion, mention priorité</a> (vérifié le 1er décembre 2026)</p>
+""",
+  faq=[("Une personne âgée peut-elle avoir la carte mobilité inclusion ?", "Oui, il n'y a pas de limite d'âge. Après 60 ans, si la personne touche l'APA ou la demande, le dossier se fait auprès du conseil départemental. En GIR 1 ou 2 avec l'APA, les cartes demandées sont attribuées automatiquement et à titre définitif."),
+       ("Combien coûte la carte mobilité inclusion ?", "La CMI est gratuite. Seul le duplicata, en cas de perte, de vol ou de carte abîmée, coûte 10 €, à payer sur le portail des bénéficiaires de la CMI."),
+       ("La carte de stationnement peut-elle servir dans la voiture d'un proche ?", "Oui. La CMI stationnement est attribuée à une personne, pas à un véhicule. Elle s'utilise dans n'importe quelle voiture qui transporte son titulaire, posée derrière le pare-brise."),
+       ("Combien de temps faut-il pour recevoir la CMI ?", "Après l'accord, l'Imprimerie nationale demande une photo d'identité. La carte arrive environ 10 jours après la réception de la photo. Le délai d'instruction du dossier, lui, varie selon les départements.")],
+  short="Carte mobilité inclusion senior", cat="Conseils pour les proches")
