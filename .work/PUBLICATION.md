@@ -35,7 +35,7 @@ Les oiseaux du jardin, du 3 au 16 décembre 2026 : 10 fiches ont été écrites 
 
 PDF Démarches, depuis le 2 déc 2026 : un assistant de discussion lit site/llms.txt pour connaître les pages du site. Après chaque nouvelle page PDF Démarches, lance `python3 .work/demarches/build_llms.py` et commite site/llms.txt avec la page, sinon l'assistant ne la proposera pas.
 
-ADRESSE-TEMPORAIRE.FR (2 déc 2026) : 16 guides sont écrits et programmés (articles_dec2026.py et articles_dec2026b.py du dépôt jeremstyke/adresse-temporaire), publiés tout seuls chaque matin du 3 au 24 déc 2026 par le workflow du dépôt. Jusqu'au 24 déc inclus, ne publie RIEN d'autre sur ce site.
+ADRESSE-TEMPORAIRE.FR (2 déc 2026) : 16 guides sont écrits et programmés (articles_dec2026.py et articles_dec2026b.py du dépôt jeremstyke/adresse-temporaire), publiés tout seuls chaque matin du 3 au 21 déc 2026 par le workflow du dépôt (3 publiés d'un coup le 2 déc à la demande de Jeremy). Jusqu'au 21 déc inclus, ne publie RIEN d'autre sur ce site.
 
 HOPLIEN (2 déc 2026, Jeremy) : la page lien en bio a été retirée. Hoplien se concentre sur la réduction de liens : n'écris aucun guide sur le lien en bio, Linktree ou les pages de liens. 10 guides QR code sont déjà écrits et programmés dans hoplien/_build/guides_qr.py, publiés tout seuls chaque matin du 3 au 16 déc 2026 (un par jour ouvré) par le workflow du dépôt : ces jours-là, ne publie RIEN d'autre sur Hoplien.
 
