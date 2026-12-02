@@ -41,8 +41,8 @@ async function lettre(email: string, oui: boolean) {
   await sb.from("dm_abonnes").upsert({ email, jeton: d?.jeton || hex(), actif: oui, source: "compte", ...(oui ? { confirme: true, confirme_at: new Date().toISOString() } : {}) }, { onConflict: "email" });
 }
 const BUCKET = "dm-fichiers";
-// 1 dec 2026 (Jeremy) : sauvegarde des documents pour tous les comptes. Gratuit : 25 Mo ; abonnés : 500 Mo.
-const QUOTA_GRATUIT = 25 * 1048576, QUOTA_ABONNE = 500 * 1048576;
+// 1 dec 2026 (Jeremy) : sauvegarde des documents pour tous les comptes. Gratuit : 10 Mo (25 Mo avant le 2 dec 2026) ; abonnés : 500 Mo.
+const QUOTA_GRATUIT = 10 * 1048576, QUOTA_ABONNE = 500 * 1048576;
 async function utilise(email: string) { const { data } = await sb.from("dm_fichiers").select("taille").eq("email", email); return (data || []).reduce((a, r) => a + (Number(r.taille) || 0), 0); }
 async function chemin(email: string, id: string) { return `${(await sha("f|" + email)).slice(0, 32)}/${id}`; }
 async function viderFichiers(email: string) {
