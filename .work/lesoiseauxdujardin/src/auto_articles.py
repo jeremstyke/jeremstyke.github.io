@@ -3950,7 +3950,7 @@ g("heron-cendre/",
 <p>Pas longtemps. Les épouvantails et autres signaux visuels n'effraient le héron que temporairement, d'après la Station ornithologique suisse : il s'y habitue vite. Le faux héron en plastique, souvent vendu pour ça, n'est cité comme efficace par aucune des fiches que nous avons lues. Notre conseil : si vous en mettez un, changez-le de place tous les jours, et comptez d'abord sur les fils et les cachettes.</p>
 
 <h2>Observer le héron sans lui faire peur</h2>
-<p>Si votre bassin est protégé, le héron devient un beau visiteur à regarder de loin. Restez derrière une fenêtre : il s'envole dès qu'il vous voit bouger. Avec de bonnes jumelles, on suit très bien sa technique de pêche ; notre comparatif des <a href="{R}meilleures-jumelles-oiseaux/">meilleures jumelles pour les oiseaux</a> couvre tous les budgets. <a href="{AMZ:jumelles 8x42 observation oiseaux}" """ + A + """>Voir sur Amazon</a></p>
+<p>Si votre bassin est protégé, le héron devient un beau visiteur à regarder de loin. Restez derrière une fenêtre : il s'envole dès qu'il vous voit bouger. Si votre jardin borde une rivière, guettez aussi un autre pêcheur bien plus petit, le <a href="{R}martin-pecheur/">martin-pêcheur</a>, reconnaissable à son bleu vif. Avec de bonnes jumelles, on suit très bien sa technique de pêche ; notre comparatif des <a href="{R}meilleures-jumelles-oiseaux/">meilleures jumelles pour les oiseaux</a> couvre tous les budgets. <a href="{AMZ:jumelles 8x42 observation oiseaux}" """ + A + """>Voir sur Amazon</a></p>
 <p>Le bassin profite aussi aux petits oiseaux, qui viennent y boire et s'y baigner : pensez à garder un bord en pente douce. Nos conseils pour leur offrir de l'<a href="{R}eau-pour-les-oiseaux-en-hiver/">eau en hiver</a> et notre guide pour <a href="{R}nourrir-les-oiseaux-du-jardin/">nourrir les oiseaux du jardin</a> complètent cette page. Chez Les oiseaux du jardin, nous rappelons qu'un jardin accueillant pour les oiseaux l'est aussi pour leurs prédateurs : le tout est de trouver un équilibre.</p>
 
 <p class="sources"><strong>Sources</strong> : <a href="https://www.oiseaux.net/oiseaux/heron.cendre.html" target="_blank" rel="noopener">oiseaux.net : Héron cendré</a> ; <a href="https://cdnfiles2.biolovision.net/www.nosoiseaux.ch/pdffiles/infos/Herons_cendres_dans_les_etangs_de_jardin-3082.pdf" target="_blank" rel="noopener">Station ornithologique suisse : Hérons cendrés dans les étangs de jardin</a> ; <a href="https://alsace.lpo.fr/images/stories/Articles/docLPO/heron-dans-etang.pdf" target="_blank" rel="noopener">LPO Alsace : le héron dans l'étang</a> ; <a href="https://inpn.mnhn.fr/espece/cd_nom/2506/tab/statut" target="_blank" rel="noopener">INPN : statuts du héron cendré</a> (vérifié le 23 novembre 2026)</p>
@@ -4329,6 +4329,76 @@ g("mangeoire-connectee-cadeau-noel/",
        ("Quels oiseaux viennent à une mangeoire connectée en hiver ?", "Les mêmes qu'à une mangeoire classique : mésanges charbonnières et bleues, rouges-gorges, chardonnerets, verdiers. Le pinson des arbres se nourrit plutôt au sol, sous la mangeoire, donc il apparaît moins à l'image."),
        ("Que faire si le Wi-Fi n'arrive pas au jardin ?", "Rapprochez la mangeoire de la maison sans la coller aux vitres, ou ajoutez un répéteur Wi-Fi. Sinon, offrez plutôt une mangeoire de fenêtre, qui montre les oiseaux de près sans aucune connexion.")],
   short="Top 6 mangeoires connectées à offrir", cat="Mangeoires")
+
+AUTO_META['martin-pecheur/'] = ('🐦', 'ciel')
+g("martin-pecheur/",
+  "Martin-pêcheur : le reconnaître et où le voir près de chez soi",
+  "Martin-pêcheur d'Europe : le reconnaître, où le voir et l'observer au bord de l'eau",
+  "Le martin-pêcheur, petit oiseau bleu et orange des rivières : le reconnaître, mâle ou femelle, où et quand l'observer, et s'il peut venir à un bassin de jardin.",
+  """
+<p><strong>En bref</strong> : le martin-pêcheur d'Europe est le petit oiseau bleu vif et orange qui file au ras de l'eau en lançant un sifflement aigu. Il mesure 17 à 19,5 cm pour 35 à 45 g selon les Cahiers d'habitat du Muséum national d'Histoire naturelle, à peine la taille d'un étourneau, avec un long bec en poignard. Il vit au bord des rivières et des étangs, pêche des poissons de 4 à 7 cm et niche dans un terrier creusé dans une berge.</p>
+<p>Un éclair bleu turquoise au-dessus de la rivière, et c'est déjà fini : la plupart des gens voient le martin-pêcheur une seconde avant de le perdre de vue. Avec un peu de patience et en sachant où regarder, on peut pourtant l'observer posé, immobile sur une branche au-dessus de l'eau. Voici comment le reconnaître et le trouver.</p>
+{CTA}
+
+<h2>Comment reconnaître le martin-pêcheur ?</h2>
+<p>Impossible de le confondre avec un autre oiseau de France. Oiseaux.net décrit des parties supérieures bleues, d'un bleu particulièrement vif sur le dos, des parties inférieures d'un roux vif, une gorge blanche à crème et un petit collier blanc esquissé sur les côtés du cou. Les pattes sont rouge vermillon et très courtes. Le bec, noir, mesure environ 4 cm d'après les Cahiers d'habitat, une taille énorme pour un oiseau aussi petit. Oiseaux.net lui donne une envergure de 24 à 26 cm.</p>
+<p>Son cri aide beaucoup : un sifflement aigu, bref et perçant, parfois en deux syllabes, que l'on entend souvent avant de voir l'oiseau passer en vol rasant.</p>
+<table><thead><tr><th>Critère</th><th>Mâle</th><th>Femelle</th></tr></thead><tbody>
+<tr><td>Plumage</td><td>Bleu dessus, orange dessous</td><td>Identique, la différence est faible</td></tr>
+<tr><td>Bec</td><td>Entièrement noir</td><td>Base de la mandibule inférieure orange ou rougeâtre</td></tr>
+<tr><td>Taille</td><td colspan="2">17 à 19,5 cm, 35 à 45 g (Cahiers d'habitat, MNHN)</td></tr>
+<tr><td>Pattes</td><td colspan="2">Rouge vermillon, très courtes</td></tr>
+</tbody></table>
+<p>Le truc à retenir : regardez le dessous du bec. S'il y a de l'orange à la base, c'est une femelle. Tout noir, c'est un mâle.</p>
+<p>Vous hésitez avec un autre oiseau coloré ? Notre page <a href="{R}oiseau-ventre-rouge/">oiseau ventre rouge</a> compare les espèces à poitrine orange du jardin, comme le rouge-gorge ou le bouvreuil.</p>
+
+<h2>Où et quand voir un martin-pêcheur ?</h2>
+<p>Au bord de l'eau douce, toute l'année. Il fréquente les rivières et les ruisseaux aux eaux claires, mais aussi les eaux stagnantes, étangs et gravières, comme le précise la fiche de la LPO Alsace. Il lui faut deux choses : des petits poissons et des perchoirs au-dessus de l'eau. Selon oiseaux.net, il guette depuis une branche située à 3 m de hauteur au plus, puis plonge tête la première.</p>
+<p>Il défend un territoire. La LPO Alsace indique qu'un couple occupe 2 à 3 km sur une petite rivière, et en moyenne 7 km sur un grand cours d'eau. Si vous en voyez un un jour au même endroit, vos chances de le revoir y sont donc bonnes.</p>
+<ul>
+<li><strong>Le meilleur moment</strong> : tôt le matin, quand les berges sont calmes.</li>
+<li><strong>Le bon poste</strong> : assis, sans bouger, face à une portion de rivière avec des branches basses au-dessus de l'eau.</li>
+<li><strong>En hiver</strong> : quand le gel prend les étangs, la LPO Loire explique que la nourriture devient inaccessible et que les oiseaux se déplacent. Les Cahiers d'habitat ajoutent qu'en dehors de la nidification, il fréquente régulièrement le littoral, surtout les côtes rocheuses. C'est souvent l'occasion de le voir dans un endroit inhabituel.</li>
+</ul>
+<p>Des jumelles changent tout : à l'œil nu, ce n'est qu'une tache bleue. Notre comparatif des <a href="{R}meilleures-jumelles-oiseaux/">meilleures jumelles pour les oiseaux</a> conseille des modèles 8x42, lumineux et faciles à tenir.</p>
+<p><a href="{AMZ:jumelles 8x42 observation oiseaux}" """ + A + """>Voir les jumelles 8x42 sur Amazon</a></p>
+
+<h2>Peut-il venir dans un jardin ?</h2>
+<p>Oui, si le jardin borde une rivière, un ruisseau ou un étang. Les fiches que nous avons lues ne parlent pas des petits bassins d'ornement, et nous ne vous promettrons donc pas de le voir sur votre mare de 2 m². Un jardin au bord de l'eau, avec des arbustes ou des branches qui surplombent la rive, lui offre en revanche exactement ce qu'il cherche : un poste de pêche tranquille.</p>
+<p>Il ne vient jamais à la mangeoire, puisqu'il ne mange ni graines ni graisse. Il se nourrit de poissons, avec des proies de 4 à 7 cm d'après les Cahiers d'habitat, plus rarement jusqu'à 11 cm, et d'environ 20 g de nourriture par jour. Oiseaux.net précise que les poissons représentent au moins 60 % de son régime, le reste étant fait de petits amphibiens et de gros insectes aquatiques comme les larves de libellules.</p>
+<p>Notre conseil : si un martin-pêcheur fréquente votre rive, laissez en place une ou deux branches mortes au-dessus de l'eau. C'est son perchoir de chasse, et c'est là que vous pourrez l'observer depuis la maison.</p>
+<p>Et si c'est plutôt un grand oiseau gris qui vide votre bassin, lisez notre fiche du <a href="{R}heron-cendre/">héron cendré</a> : elle explique comment protéger les poissons sans nuire à l'oiseau.</p>
+
+<h2>Un nid au bout d'un tunnel</h2>
+<p>Le martin-pêcheur ne construit pas de nid dans un arbre. Le mâle et la femelle creusent ensemble un terrier dans une berge verticale de terre ou de sable. Oiseaux.net décrit un tunnel de 5 à 7 cm de large, creusé le plus haut possible dans la berge pour éviter les crues, qui se termine par une chambre de ponte. Les Cahiers d'habitat donnent une profondeur de 15 cm à plus de 130 cm, 60 cm en moyenne.</p>
+<table><thead><tr><th>Étape</th><th>Ce qu'en disent les sources</th></tr></thead><tbody>
+<tr><td>Début des pontes</td><td>Dès la mi-mars (LPO Alsace, Cahiers d'habitat)</td></tr>
+<tr><td>Nombre d'œufs</td><td>6 ou 7 en général, de 4 à 9 (Cahiers d'habitat)</td></tr>
+<tr><td>Couvaison</td><td>Environ 3 semaines selon oiseaux.net, 24 à 27 jours selon les Cahiers d'habitat</td></tr>
+<tr><td>Départ des jeunes</td><td>23 à 27 jours après l'éclosion</td></tr>
+<tr><td>Nichées par an</td><td>Deux, parfois trois</td></tr>
+</tbody></table>
+<p>Les sources ne donnent pas toutes la même durée de couvaison : nous indiquons les deux chiffres plutôt que d'en choisir un.</p>
+<p>Si vous avez une berge sur votre terrain, la Ligue royale belge pour la protection des oiseaux propose un nichoir spécial, à enterrer dans une rive verticale, à environ 90 cm ou 1 m au-dessus du niveau maximal de l'eau, avec le trou d'envol orienté de préférence au nord-est. Elle conseille de le poser en automne ou au plus tard fin février. Pour les nichoirs des autres espèces, voyez notre guide pour <a href="{R}installer-un-nichoir/">installer un nichoir</a>.</p>
+
+<h2>Un oiseau protégé et fragile en hiver</h2>
+<p>Le martin-pêcheur est une espèce protégée en France (arrêté du 17 avril 1981, rappelé par les Cahiers d'habitat) et inscrit à l'annexe I de la directive européenne Oiseaux. Il est donc interdit de le capturer, de le déranger volontairement ou de détruire son terrier. La LPO Alsace le classe « à surveiller » en France.</p>
+<p>Son point faible, c'est le froid. Les Cahiers d'habitat le disent « très sensible au froid », avec des effectifs nicheurs qui peuvent varier de plus de 50 % d'une année à l'autre après un hiver rude. La LPO Loire cite deux autres menaces : moins de petits poissons à cause d'une eau de mauvaise qualité, et la destruction des berges de sable où il niche lors des aménagements de rivières. Garder une rive naturelle, sans enrochement, est le plus beau cadeau qu'un propriétaire puisse lui faire.</p>
+<p>Pour l'identifier à coup sûr et découvrir les autres oiseaux du bord de l'eau, un bon guide de terrain aide beaucoup : notre sélection des <a href="{R}meilleur-guide-oiseaux/">meilleurs guides d'identification</a> les compare.</p>
+<p><a href="{AMZ:le guide ornitho delachaux}" """ + A + """>Voir le guide ornitho sur Amazon</a></p>
+<p>Chez Les oiseaux du jardin, nous conseillons de profiter de l'hiver pour l'observer : moins de feuilles, des oiseaux qui se rapprochent des eaux libres. Et au jardin, le reste de l'année, notre guide pour <a href="{R}nourrir-les-oiseaux-du-jardin/">nourrir les oiseaux du jardin</a> vous aide à accueillir les autres espèces.</p>
+
+<p class="sources"><strong>Sources</strong> : <a href="https://inpn.mnhn.fr/docs-web/docs/download/440882" target="_blank" rel="noopener">Cahiers d'habitat Oiseaux (MNHN, INPN) : martin-pêcheur d'Europe</a> ; <a href="https://www.oiseaux.net/oiseaux/martin-pecheur.d.europe.html" target="_blank" rel="noopener">oiseaux.net : Martin-pêcheur d'Europe</a> ; <a href="https://www.grand-est.developpement-durable.gouv.fr/IMG/pdf/martin_pecheur_europe_fiche_espece_cle5647c8.pdf" target="_blank" rel="noopener">LPO Alsace : fiche espèce martin-pêcheur</a> ; <a href="https://cdnfiles1.biolovision.net/www.faune-loire.org/userfiles/Articles/Publications/PlaquetteLPOMartinpecheurrectorduite.pdf" target="_blank" rel="noopener">LPO Loire : le martin-pêcheur d'Europe</a> ; <a href="https://protectiondesoiseaux.be/wp-content/uploads/2024/09/Fiche-nichoir-Martin-pecheur.pdf" target="_blank" rel="noopener">Ligue royale belge pour la protection des oiseaux : fiche nichoir martin-pêcheur</a> (vérifié le 2 décembre 2026)</p>
+""",
+  faq=[("Comment savoir si un martin-pêcheur est un mâle ou une femelle ?",
+        "Regardez le bec. Celui du mâle est entièrement noir, celui de la femelle a la base de la mandibule inférieure orange ou rougeâtre. Le plumage, lui, est presque identique."),
+       ("Le martin-pêcheur peut-il venir à un bassin de jardin ?",
+        "Il vient surtout dans les jardins qui bordent une rivière ou un étang avec des petits poissons et des branches au-dessus de l'eau. Il ne fréquente jamais les mangeoires, car il se nourrit de poissons de 4 à 7 cm."),
+       ("Le martin-pêcheur est-il protégé ?",
+        "Oui, c'est une espèce protégée en France et inscrite à l'annexe I de la directive Oiseaux. Il est interdit de le capturer, de le déranger volontairement ou de détruire son terrier."),
+       ("Où va le martin-pêcheur en hiver ?",
+        "Il cherche de l'eau libre pour continuer à pêcher. Quand les étangs gèlent, il quitte les sites pris par la glace, et beaucoup fréquentent alors le littoral, surtout les côtes rocheuses. Les hivers très froids font chuter ses effectifs.")],
+  short="Martin-pêcheur", cat="Observer")
 
 # Fiches écrites à l avance le 2 déc 2026, mises en ligne une par jour (voir fiches_dec2026.py)
 import fiches_dec2026  # noqa

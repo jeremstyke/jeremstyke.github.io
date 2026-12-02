@@ -24,7 +24,7 @@
 - [x] heron-cendre/ | héron cendré | Observer | fiche espèce et bassin de jardin : protéger ses poissons (filet, leurre), espèce protégée
 - [x] difference-corbeau-corneille/ | différence corbeau corneille | Observer | identification : corneille noire, grand corbeau, corbeau freux, choucas
 - [x] verdier-d-europe/ | verdier | Observer | fiche espèce : trichomonose et hygiène des mangeoires (sources sérieuses) (écrite le 2 déc, en ligne automatiquement le 3 déc 2026)
-- [ ] martin-pecheur/ | martin-pêcheur | Observer | fiche espèce : reconnaître, où le voir, au bord des bassins et rivières
+- [x] martin-pecheur/ | martin-pêcheur | Observer | fiche espèce : reconnaître, où le voir, au bord des bassins et rivières
 - [x] oiseau-qui-tape-a-la-fenetre/ | oiseau qui tape à la vitre | Observer | pourquoi (reflet, territoire au printemps), solutions sans danger (écrite le 2 déc, en ligne automatiquement le 8 déc 2026)
 - [x] sittelle-torchepot/ | sittelle torchepot | Observer | fiche espèce : descend la tête en bas, nichoir, graisse et graines (écrite le 2 déc, en ligne automatiquement le 4 déc 2026)
 - [x] buse-variable/ | buse variable | Observer | fiche espèce : reconnaître, différence avec le milan et l'épervier, rapace protégé (écrite le 2 déc, en ligne automatiquement le 16 déc 2026)
