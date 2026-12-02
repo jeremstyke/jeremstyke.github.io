@@ -46,7 +46,7 @@ assert "envoyer.js" in s and "data-envoyer" in s and "—" not in s and "–" no
 os.makedirs(ROOT + "envoyer-des-documents", exist_ok=True)
 # 1 dec 2026 (Jeremy) : pas de pub ni de bandeau cookies sur la page où l'on récupère des documents (lien ?d=)
 _tag = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8638687738606649" crossorigin="anonymous"></script>'
-s = s.replace(_tag, '<script>window.dmNoAds=/[?&]d=/.test(location.search);if(!window.dmNoAds){var _a=document.createElement("script");_a.async=1;_a.crossOrigin="anonymous";_a.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8638687738606649";document.head.appendChild(_a);}</script>', 1)
+s = s.replace(_tag, '<script>window.dmNoAds=/[?&]d=/.test(location.search);</script>', 1)
 open(ROOT + "envoyer-des-documents/index.html", "w").write(s)
 sm = open(ROOT + "sitemap.xml").read()
 if URL not in sm: open(ROOT + "sitemap.xml", "w").write(sm.replace("</urlset>", "<url><loc>" + URL + "</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url></urlset>"))
