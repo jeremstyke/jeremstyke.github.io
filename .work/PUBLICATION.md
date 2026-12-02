@@ -35,7 +35,7 @@ Les oiseaux du jardin, du 3 au 16 décembre 2026 : 10 fiches ont été écrites 
 
 PDF Démarches, depuis le 2 déc 2026 : un assistant de discussion lit site/llms.txt pour connaître les pages du site. Après chaque nouvelle page PDF Démarches, lance `python3 .work/demarches/build_llms.py` et commite site/llms.txt avec la page, sinon l'assistant ne la proposera pas.
 
-HOPLIEN, LIEN EN BIO (2 déc 2026, demande de Jeremy « boost le SEO du link in bio ») : 5 guides sont déjà programmés dans hoplien/_build/guides_bio.py (3, 4, 7, 8 et 9 déc 2026), publiés tout seuls chaque matin par le workflow du dépôt. Ces 5 jours, ne publie RIEN d'autre sur Hoplien. La page /lien-en-bio/ est en ligne.
+HOPLIEN (2 déc 2026, Jeremy) : la page lien en bio a été retirée. Hoplien se concentre sur la réduction de liens : n'écris aucun guide sur le lien en bio, Linktree ou les pages de liens.
 
 PLANNING DU 2 DÉC 2026 (décision de Jeremy, remplace toutes les règles de rythme plus anciennes de ce fichier, y compris « Pages utiles d'abord », « Vieillir chez soi passe à 5 pages », « Les oiseaux du jardin passe à 5 pages », le rythme du paragraphe Hoplien et celui de adresse-temporaire.fr) : ses 2 sites prioritaires sont PDF Démarches (numéro un) et Les oiseaux du jardin (2e sur Google et seul site affilié qui fait cliquer vers Amazon), 1 page par jour chacun du lundi au vendredi. Qui offre à qui garde 1 guide par jour jusqu'au 24 décembre, puis son rythme d'après Noël. Hoplien, adresse-temporaire.fr, Vieillir chez soi, Ma liste bébé et Ma liste mariage : 1 page par semaine chacun, au jour indiqué dans le tableau. Les procédures, formats et listes de sujets de chaque site ne changent pas.
 
