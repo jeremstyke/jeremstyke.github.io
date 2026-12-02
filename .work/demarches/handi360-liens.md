@@ -18,4 +18,4 @@ Quand la liste est finie : la tâche propose 5 nouveaux liens (articles RQTH, AE
 
 - Fiche annuaire Handi360 (handi360.fr/annuaire/) vers https://pdfdemarches.fr/ : fait le 29 nov 2026
 
-Dernier envoi : Handi360 (29 nov 2026)
+Dernier envoi : Quora (2 déc 2026, question dépôt de garantie non rendu ; prochain forum ou Quora : forum)
