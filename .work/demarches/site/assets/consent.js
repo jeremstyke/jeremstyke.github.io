@@ -13,11 +13,12 @@
     // Charge compte.js une seule fois, seulement si la personne est connectée avec sa clé (compte facultatif).
     window.dmLoadDMC = function () { try { if (!localStorage.getItem("dm_s") || !localStorage.getItem("dm_k")) return Promise.resolve(null); } catch (e) { return Promise.resolve(null); }
       if (window.DMC) return Promise.resolve(window.DMC);
-      if (!dmcP) dmcP = new Promise(function (res) { var sc = document.createElement("script"); sc.src = "/assets/compte.js?v=16"; sc.onload = function () { res(window.DMC || null); }; sc.onerror = function () { dmcP = null; res(null); }; document.head.appendChild(sc); });
+      if (!dmcP) dmcP = new Promise(function (res) { var sc = document.createElement("script"); sc.src = "/assets/compte.js?v=17"; sc.onload = function () { res(window.DMC || null); }; sc.onerror = function () { dmcP = null; res(null); }; document.head.appendChild(sc); });
       return dmcP; };
     function dmc(f) { return window.dmLoadDMC().then(function (D) { return D ? f(D) : null; }); }
     window.dmGarder = function (kind, obj) { dmc(function (D) { return D.garder(kind, obj); }); };
     window.dmSyncDocs = function () { return dmc(function (D) { return D.sync(); }); };
+    window.dmSuivi = { lire: function () { return dmc(function (D) { return D.suiviLire ? D.suiviLire() : null; }); }, garder: function (o, a) { return dmc(function (D) { return D.suiviGarder ? D.suiviGarder(o, a) : null; }); } };
     window.dmCloudDel = function (cid) { return dmc(function (D) { return D.retirerFichier(cid); }); };
     var K = "pdfdem.consent", c = null;
     try { var v = JSON.parse(localStorage.getItem(K) || "null"); if (v && v.t && Date.now() - v.t < 15552000000) c = v.v; } catch (e) {}
@@ -87,14 +88,14 @@
       // Autres pages de contenu (organismes, calculateurs, outils avec explications...) : In-article au premier tiers.
       var outil = /^\/(creer-un-cv|lettre-de-motivation|scanner-un-document|comprendre-un-courrier|pack)\/$/.test(p) || /^\/modeles\/[^/]+\/$/.test(p);
       if (!guide && !exclu && !outil && p !== "/guides/") {
-        var h2 = m.querySelectorAll("h2");
+        var h2 = Array.prototype.filter.call(m.querySelectorAll("h2"), function (x) { return !x.closest(".mdhero"); });
         if (h2.length >= 3) window.dmAd(h2[Math.max(1, Math.floor(h2.length / 3))], false, true);
       }
       // 2 déc 2026 (Jeremy) : « les pubs en bas ne sont pas vues ». La bannière Display passe juste après l'introduction
       // (avant le premier titre de section, donc vue en début de lecture, sans passer devant l'outil).
       // Dans les outils (CV, scanner...), les titres sont dans le formulaire : elle reste sous l'outil.
       if (!exclu && p !== "/guides/") {
-        var h1s = m.querySelectorAll("h2"), premier = h1s[0], cible = h1s[Math.max(1, Math.floor(h1s.length / 3))];
+        var h1s = Array.prototype.filter.call(m.querySelectorAll("h2"), function (x) { return !x.closest(".mdhero"); }), premier = h1s[0], cible = h1s[Math.max(1, Math.floor(h1s.length / 3))];
         if (!outil && premier && premier !== cible && h1s.length >= 2) window.dmAd(premier);
         else if (outil && !/^\/modeles\//.test(p) && m.lastElementChild) window.dmAd(m.lastElementChild, true);
       }

@@ -1,5 +1,5 @@
 // 1 dec 2026 (Jeremy) : test des prix. Paiement unique pour 1 an, sans renouvellement automatique.
-// PDF Démarches : 6,99 € TTC (Gumroad zuyahi). Hoplien Pro : 4,99 € TTC (Gumroad flkvpv).
+// PDF Démarches : 9,99 € TTC (4,99 € avec NOEL en décembre 2026) (Gumroad zuyahi). Hoplien Pro : 4,99 € TTC (Gumroad flkvpv).
 // Reçoit le ping Gumroad relayé par gumroad-ping (?gumroad=clé) et ajoute 1 an au compte.
 // Une fois par jour (pg_cron, ?rappels=clé) : rappels par mail 15 jours et 3 jours avant la fin, puis le jour de la fin.
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -7,7 +7,7 @@ const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SE
 const J = (x: unknown, s = 200) => new Response(JSON.stringify(x), { status: s, headers: { "Content-Type": "application/json" } });
 const AN = 365 * 864e5;
 const SITES = {
-  demarches: { nom: "PDF Démarches", offre: "le compte complet PDF Démarches", prix: "6,99 €", lien: "https://pdfdemarches.fr/compte/?src=rappel", couleur: "#17784A" },
+  demarches: { nom: "PDF Démarches", offre: "le compte complet PDF Démarches", prix: "9,99 €", lien: "https://pdfdemarches.fr/compte/?src=rappel", couleur: "#17784A" },
   hop: { nom: "Hoplien", offre: "Hoplien Pro", prix: "4,99 €", lien: "https://hoplien.fr/pro/?src=rappel", couleur: "#2563EB" },
 };
 async function cles() { const { data } = await sb.from("tm_cfg").select("k,v").in("k", ["annuel_ping_key", "resend_cvlibre", "resend_qoaq"]); const c: Record<string, string> = {}; (data || []).forEach((r) => { c[r.k] = r.v; }); return c; }

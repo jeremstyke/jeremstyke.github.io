@@ -30,6 +30,7 @@
   function liste(key, box) {
     api({ action: 'liste', s: ls('dm_s') }).then(function (j) {
       if (!j.ok) { box.innerHTML = '<p>Impossible de charger vos documents.</p>'; return; }
+      j.items = j.items.filter(function (it) { return it.kind !== 'suivi'; }); // 3 dec 2026 : le suivi de Mon dossier est synchronisé à part
       if (!j.items.length) { box.innerHTML = '<p>Aucun document pour l\'instant. Vos prochaines lettres, explications IA et CV gardés arriveront ici.</p>'; return; }
       box.innerHTML = '';
       j.items.forEach(function (it) {
@@ -124,7 +125,22 @@
     return enCours;
   }
   function retirerFichier(cid) { var s = ls('dm_s'); if (!s || !cid) return Promise.resolve(); return api({ action: 'fichier_retirer', s: s, id: cid }); }
-  window.DMC = { garder: garder, afficher: afficher, sync: sync, retirerFichier: retirerFichier };
+  // 3 dec 2026 (Jeremy) : synchronisation chiffrée du suivi de « Mon dossier » entre appareils (un seul élément « suivi » gardé).
+  function suiviLire() {
+    var s = ls('dm_s'); if (!s) return Promise.resolve(null);
+    return cleLocale().then(function (key) { if (!key) return null; return api({ action: 'liste', s: s }).then(function (j) {
+      if (!j.ok) return null; var it = (j.items || []).filter(function (x) { return x.kind === 'suivi'; });
+      if (!it.length) return { ids: [], data: null };
+      return dechiffrer(key, it[0].data).then(function (o) { return { ids: it.map(function (x) { return x.id; }), data: o }; }).catch(function () { return { ids: it.map(function (x) { return x.id; }), data: null }; });
+    }); });
+  }
+  function suiviGarder(obj, anciens) {
+    var s = ls('dm_s'); if (!s) return Promise.resolve(null);
+    return cleLocale().then(function (key) { if (!key) return null; return chiffrer(key, obj).then(function (d) { return api({ action: 'garder', s: s, kind: 'suivi', data: d }); }).then(function (j) {
+      if (!j.ok) return null; (anciens || []).forEach(function (id) { if (id !== j.id) api({ action: 'retirer', s: s, id: id }); }); return j.id;
+    }); });
+  }
+  window.DMC = { suiviLire: suiviLire, suiviGarder: suiviGarder, garder: garder, afficher: afficher, sync: sync, retirerFichier: retirerFichier };
 
   /* ---------- Page /compte/ ---------- */
   var root = document.querySelector('[data-compte]'); if (!root) return;
@@ -225,10 +241,10 @@
     var offre = '';
     // 1 dec 2026 (Jeremy) : l'offre du compte complet passe après Mes fichiers et les lettres
     if (!C.abonne) offre += '<div class="cpt-card"><h2>Passez au compte complet</h2><p class="cpt-promesse">🔒 <b>Vos documents vous appartiennent. Nous ne pouvons pas les consulter. Vous seul détenez la clé permettant de les déchiffrer.</b></p><ul class="cpt-av"><li><b>🔒 500 Mo de sauvegarde</b> pour vos documents (10 Mo avec le compte gratuit), toujours chiffrés avec votre clé secrète. Personne d\'autre que vous ne peut les lire, pas même nous.</li><li><b>📱 Accès depuis plusieurs appareils</b> : téléphone, ordinateur, tablette</li><li><b>🗂️ Classés par catégories</b> (identité, logement, CAF, MDPH, impôts...) et <b>prêts pour vos prochaines démarches</b></li><li><b>✨ L\'IA sans limite</b> pour vos lettres et vos courriers, et <b>pas de publicité</b></li></ul>'
-      // 1 dec 2026 (Jeremy) : code NOEL appliqué automatiquement jusqu'au 31 décembre 2026 ; 2 déc 2026 : offre spéciale 0,99 € TTC pour 1 an (au lieu de 6,99 €)
-      + (lanc ? '<p class="cpt-lanc">🎄 <b>Offre spéciale jusqu\'au 31 décembre</b> : <s>6,99 €</s> <b>0,99 € pour 1 an</b>, code NOEL déjà appliqué.</p>' : '')
-      + '<p class="cpt-prix"><b>6,99 € TTC pour 1 an</b>, payé une seule fois. <b>Pas d\'abonnement</b>, pas de renouvellement automatique : nous vous envoyons un rappel avant la fin.</p>'
-      + '<p><a class="go" id="cpt-abo" href="https://jeremstyke.gumroad.com/l/zuyahi?wanted=true' + (lanc ? '&code=NOEL' : '') + '&compte=' + encodeURIComponent(C.email) + '" target="_blank" rel="noopener">Prendre 1 an pour ' + (lanc ? '0,99 €' : '6,99 €') + '</a></p><p class="cpt-petit">Le paiement se fait sur Gumroad. Utilisez de préférence la même adresse e-mail. Voir les <a href="/conditions-de-vente/">conditions de vente</a>. Revenez ensuite sur cette page : votre compte se met à jour tout seul.</p></div>';
+      // 1 dec 2026 (Jeremy) : code NOEL appliqué automatiquement jusqu'au 31 décembre 2026 ; 2 déc 2026 : offre spéciale 4,99 € TTC pour 1 an (au lieu de 9,99 €)
+      + (lanc ? '<p class="cpt-lanc">🎄 <b>Offre spéciale jusqu\'au 31 décembre</b> : <s>9,99 €</s> <b>4,99 € pour 1 an</b>, code NOEL déjà appliqué.</p>' : '')
+      + '<p class="cpt-prix"><b>9,99 € TTC pour 1 an</b>, payé une seule fois. <b>Pas d\'abonnement</b>, pas de renouvellement automatique : nous vous envoyons un rappel avant la fin.</p>'
+      + '<p><a class="go" id="cpt-abo" href="https://jeremstyke.gumroad.com/l/zuyahi?wanted=true' + (lanc ? '&code=NOEL' : '') + '&compte=' + encodeURIComponent(C.email) + '" target="_blank" rel="noopener">Prendre 1 an pour ' + (lanc ? '4,99 €' : '9,99 €') + '</a></p><p class="cpt-petit">Le paiement se fait sur Gumroad. Utilisez de préférence la même adresse e-mail. Voir les <a href="/conditions-de-vente/">conditions de vente</a>. Revenez ensuite sur cette page : votre compte se met à jour tout seul.</p></div>';
     h += '<label class="cpt-chk"><input type="checkbox" id="cpt-nl"' + (C.lettre ? ' checked' : '') + '><span>Recevoir les nouveautés du site et les infos utiles sur les administrations</span></label></div>';
     var mo = function (n) { return (n / 1048576).toFixed(n < 10485760 ? 1 : 0).replace('.', ',') + ' Mo'; }, pc = C.quota ? Math.min(100, Math.round(100 * (C.utilise || 0) / C.quota)) : 0;
     h += '<div class="cpt-card"><h2>Mes fichiers sauvegardés</h2><p class="cpt-petit">Les fichiers de <a href="/mes-documents/">Mes documents</a> sont sauvegardés ici automatiquement, chiffrés. Pour en supprimer un, utilisez Mes documents.</p>'
