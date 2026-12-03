@@ -3,7 +3,7 @@ import glob,os,re,html,json,sys
 from playwright.sync_api import sync_playwright
 SITE=os.path.join(os.path.dirname(os.path.abspath(__file__)),'site')
 OUT=SITE+'/og'; os.makedirs(OUT,exist_ok=True)
-ORG={'caf','ants','france-travail','impots','ameli','assurance-retraite','mdph','maprimerenov','urssaf','msa','logement-social','anef-titre-de-sejour','dossier-social-etudiant','inscription-universite','association'}
+ORG={'caf','ants','france-travail','impots','ameli','assurance-retraite','mdph','maprimerenov','urssaf','msa','logement-social','anef-titre-de-sejour','dossier-social-etudiant','inscription-universite','association','cnieg','camieg'}
 LOGO=re.search(r'<svg viewBox="0 0 32 32".*?</svg>',open(SITE+'/index.html').read(),re.S).group(0)
 def cat(rel):
     p=rel.split('/')[0]
