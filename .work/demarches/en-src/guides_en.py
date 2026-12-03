@@ -1,0 +1,70 @@
+# Guided files of « My file » (English, 3 Dec 2026). Each step: (text, link or "").
+# Organisation values stay the French names (they are shared with the French version of the tracker).
+GUIDES = [
+ ("apl", "🏠", "Apply for housing aid (APL)", "CAF", "Help with your rent, online on caf.fr", [
+  ("Run a simulation on caf.fr to see if you are eligible (CAF is the family benefits office)", "https://www.caf.fr/allocataires/mes-services-en-ligne/estimer-vos-droits"),
+  ("Gather your lease, the rent certificate signed by your landlord, a RIB (French bank details) and an ID document", "/guides/justificatif-de-domicile/"),
+  ("Put the documents in the right format for the CAF", "/en/prepare-my-file/?d=caf"),
+  ("Apply online in your Mon Compte space on caf.fr", "https://www.caf.fr"),
+  ("Check progress in Mon Compte and answer any request for documents", "/en/understand-a-letter/"),
+ ]),
+ ("mdph", "♿", "Apply to the MDPH (disability)", "MDPH", "AAH allowance, PCH, RQTH, mobility card", [
+  ("Download the application form (Cerfa 15692) and the medical certificate (Cerfa 15695)", "https://www.service-public.fr/particuliers/vosdroits/R19993"),
+  ("Have your doctor fill in the medical certificate (it must be less than 1 year old)", ""),
+  ("Gather the documents: ID, proof of address, medical reports", "/guides/pieces-dossier-mdph/"),
+  ("Put the documents in the right format for the MDPH", "/en/prepare-my-file/?d=mdph"),
+  ("Send the file (online or by post) and keep a copy", "/guides/contacter-la-mdph/"),
+  ("If there is no answer after 4 months, send a reminder to the MDPH", "/modeles/relance-dossier-administration/"),
+ ]),
+ ("identite", "🪪", "Renew a French ID card or passport", "ANTS", "Online pre-application, town hall appointment, collection", [
+  ("Get a compliant ID photo (less than 6 months old)", "/guides/photo-identite-ants/"),
+  ("Buy a tax stamp (timbre fiscal) if needed: passport, or lost or stolen ID card", "https://timbres.impots.gouv.fr"),
+  ("Fill in the pre-application on ants.gouv.fr and note the number", "https://ants.gouv.fr"),
+  ("Book an appointment at a town hall (mairie) that handles ID documents", "https://rendezvouspasseport.ants.gouv.fr"),
+  ("Go to the appointment with your old document, the photo and a proof of address", "/guides/justificatif-de-domicile/"),
+  ("Collect the document at the town hall once you get the text message (you have 3 months)", ""),
+ ]),
+ ("carte-grise", "🚗", "Register a car (carte grise)", "ANTS", "Buying a vehicle, change of owner", [
+  ("Get the transfer certificate (certificat de cession) and the old registration, crossed out", "/guides/documents-carte-grise/"),
+  ("Check the roadworthiness test (less than 6 months old for a car over 4 years old)", ""),
+  ("Put the documents in the right format for the ANTS", "/en/prepare-my-file/?d=carte-grise"),
+  ("Apply on ants.gouv.fr within one month of the purchase", "https://ants.gouv.fr"),
+  ("Print the temporary certificate (it lets you drive for 1 month)", ""),
+ ]),
+ ("france-travail", "💼", "Register with France Travail (job seekers)", "France Travail", "After a contract ends or a dismissal", [
+  ("Ask your employer for the attestation employeur and the work certificate", "/modeles/demande-documents-fin-contrat/"),
+  ("Put the documents in the right format for France Travail", "/en/prepare-my-file/?d=france-travail"),
+  ("Register online on francetravail.fr (the French public employment service)", "https://www.francetravail.fr"),
+  ("Prepare the first meeting with your adviser (up-to-date CV)", "/creer-un-cv/"),
+  ("Update your situation every month (actualisation), from the 28th to the 15th of the next month", "/guides/dates-paiement-france-travail/"),
+ ]),
+ ("recours-caf", "⚖️", "Challenge a CAF decision", "CAF", "Overpayment, reduced or refused benefit", [
+  ("Understand the letter and what you are being told", "/en/understand-a-letter/"),
+  ("Work out the deadline to challenge it (usually 2 months)", "/calculateurs/delai-recours-caf/"),
+  ("Write the appeal to the commission de recours amiable (letter must be in French)", "/modeles/recours-caf/"),
+  ("Attach your supporting documents in the right format", "/en/prepare-my-file/?d=caf"),
+  ("Send it by registered letter or through Mon Compte, and keep the proof", ""),
+  ("For a debt, also ask for a write-off or a payment plan", "/modeles/remise-de-dette-caf/"),
+ ]),
+ ("logement-social", "🏢", "Apply for social housing", "Bailleur, logement", "Online application and unique number", [
+  ("Gather the documents: ID or residence permit, tax notice, proof of income", "/guides/pieces-demande-logement-social/"),
+  ("Put the documents in the right format", "/en/prepare-my-file/?d=logement-social"),
+  ("Apply on demande-logement-social.gouv.fr", "https://www.demande-logement-social.gouv.fr"),
+  ("Write down your unique registration number (numéro unique)", ""),
+  ("Renew the application every year before its anniversary date", ""),
+ ]),
+ ("retraite", "🧓", "Claim your French pension", "Assurance retraite", "Start 6 months before your retirement date", [
+  ("Check your career record on info-retraite.fr", "https://www.info-retraite.fr"),
+  ("Report missing periods, with their proof (including years worked abroad)", "/guides/contacter-assurance-retraite/"),
+  ("Apply online (one application for all French pension schemes)", "https://www.info-retraite.fr"),
+  ("Put your supporting documents in the right format", "/en/"),
+  ("Note the payment dates", "/guides/calendrier-paiement-retraite/"),
+ ]),
+ ("demenagement", "📦", "Move house without forgetting anything", "Autre", "Notice, deposit, change of address", [
+  ("Work out your notice period and send the letter to your landlord (in French)", "/modeles/preavis-depart-logement/"),
+  ("Do the check-out inspection (état des lieux) and note the date", ""),
+  ("Claim back your deposit (1 month if the check-out is fine)", "/modeles/restitution-depot-de-garantie/"),
+  ("Report your change of address once on service-public.fr", "https://www.service-public.fr/particuliers/vosdroits/R11193"),
+  ("Tell your bank, insurer, employer and subscriptions", "/modeles/changement-adresse/"),
+ ]),
+]

@@ -1,0 +1,23 @@
+[
+["[\"📄\", \"Réduire un PDF\", \"/\"], [\"🖼️\", \"Photo en PDF\", \"/photo-en-pdf/\"], [\"📎\", \"Fusionner des PDF\", \"/fusionner-pdf/\"], [\"📷\", \"Scanner un document\", \"/scanner-un-document/\"],\n    [\"👔\", \"Créer mon CV\", \"/creer-un-cv/\"], [\"✍️\", \"Lettre de motivation\", \"/lettre-de-motivation/\"], [\"📬\", \"Comprendre un courrier\", \"/comprendre-un-courrier/\"], [\"📝\", \"Modèles de lettres\", \"/modeles/\"],\n    [\"🗂️\", \"Préparer mon dossier\", \"/pack/\"], [\"🔒\", \"Envoyer des documents\", \"/envoyer-des-documents/\"], [\"📁\", \"Mes documents\", \"/mes-documents/\"], [\"👤\", \"Mon compte\", \"/compte/\"],\n    [\"🧮\", \"Calculateurs\", \"/calculateurs/\"], [\"📚\", \"Guides\", \"/guides/\"]]",
+ "[\"📌\", \"My file (track procedures)\", \"/en/my-file/\"], [\"📬\", \"Understand a French letter\", \"/en/understand-a-letter/\"], [\"📄\", \"Reduce a PDF\", \"/en/\"], [\"📷\", \"Scan a document\", \"/en/scan-a-document/\"],\n    [\"🗂️\", \"Prepare my file\", \"/en/prepare-my-file/\"], [\"🔒\", \"Send documents\", \"/en/send-documents/\"], [\"🖼️\", \"Compress a photo\", \"/en/compress-photo/\"], [\"📱\", \"HEIC to JPG\", \"/en/heic-to-jpg/\"],\n    [\"🇫🇷\", \"Letter templates (French)\", \"/modeles/\"], [\"🇫🇷\", \"Guides (French)\", \"/guides/\"], [\"👤\", \"My account (French)\", \"/compte/\"]]"],
+["'<div class=\"dma-s\">Tous les outils du site</div>'","'<div class=\"dma-s\">All the tools</div>'"],
+["\"Ou posez une question\"","\"Or ask a question\""],
+["[\"Mon PDF est trop lourd pour la CAF\", \"Faire mon CV\", \"Je ne comprends pas un courrier\", \"Envoyer des documents à quelqu'un\"]","[\"I don't understand a French letter\", \"How do I apply for CAF housing aid?\", \"My PDF is too large to upload\", \"Send documents to someone securely\"]"],
+["\"Poser une question à l'assistant\"","\"Ask the assistant a question\""],
+["'Vous avez utilisé vos 3 questions gratuites du jour. Je peux toujours vous indiquer la bonne page du site.'","'You have used your 3 free questions for today. I can still point you to the right page of the site.'"],
+["'<br><b>Questions illimitées</b> avec le compte complet : 9,99 € pour 1 an, en un seul paiement, sans abonnement.'","'<br><b>Unlimited questions</b> with the full account: €9.99 for 1 year, one payment, no subscription.'"],
+["\"<br><b>Offre spéciale : 4,99 € pour 1 an</b> jusqu'au 31 décembre (au lieu de 9,99 €).\"","\"<br><b>Special offer: €4.99 for 1 year</b> until 31 December (instead of €9.99).\""],
+["'<br><a href=\"/compte/\">Voir le compte complet</a>'","'<br><a href=\"/compte/\">See the full account (French)</a>'"],
+["'Bonjour 👋 Je vous aide pour vos démarches (CAF, impôts, ANTS, France Travail...) et je vous indique le bon outil du site.'","'Hello 👋 I help with French paperwork (CAF, taxes, ANTS, France Travail...) and point you to the right tool on the site.'"],
+["\"L'assistant peut se tromper : vérifiez sur le site officiel. N'écrivez pas de numéro personnel.\"","\"The assistant can make mistakes: check on the official website. Do not type any personal numbers.\""],
+["\"Vous avez posé beaucoup de questions aujourd'hui. Revenez demain, ou utilisez le menu du site.\"","\"You have asked a lot of questions today. Come back tomorrow, or use the site menu.\""],
+["\"L'assistant est très demandé aujourd'hui. Revenez demain, ou utilisez le menu du site.\"","\"The assistant is very busy today. Come back tomorrow, or use the site menu.\""],
+["\"Je n'ai pas pu répondre. Vérifiez votre connexion et réessayez.\"","\"I could not answer. Check your connection and try again.\""],
+["'Assistant PDF Démarches'","'PDF Démarches assistant'"],
+["<b>Assistant PDF Démarches</b><small>Démarches et outils du site</small>","<b>PDF Démarches assistant</b><small>French paperwork and site tools</small>"],
+["aria-label=\"Voir tous les outils du site\">Outils</button>","aria-label=\"See all the tools\">Tools</button>"],
+["aria-label=\"Fermer\">","aria-label=\"Close\">"],
+["placeholder=\"Votre question sur une démarche...\" aria-label=\"Votre question\"></textarea><button type=\"button\">Envoyer</button>","placeholder=\"Your question about French paperwork...\" aria-label=\"Your question\"></textarea><button type=\"button\">Send</button>"],
+["\"Bonjour 👋 Besoin d'aide ? Je suis là 😁\"","\"Hello 👋 Need help with French paperwork? 😁\""]
+]

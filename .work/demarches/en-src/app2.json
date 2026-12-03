@@ -1,0 +1,5 @@
+[
+["return bytes + ' o';","return bytes + ' B';"],
+["(bytes / 1000).toFixed(bytes < 10000 ? 1 : 0).replace('.', ',') + ' Ko';","(bytes / 1000).toFixed(bytes < 10000 ? 1 : 0) + ' KB';"],
+["(bytes / 1000 / 1000).toFixed(2).replace('.', ',') + ' Mo';","(bytes / 1000 / 1000).toFixed(2) + ' MB';"]
+]
