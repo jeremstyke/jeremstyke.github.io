@@ -38,4 +38,4 @@ main = f'''{ST}
 ld = {"@context": "https://schema.org", "@graph": [
  {"@type": "WebApplication", "name": "Understand a French letter in English", "url": B + "/en/understand-a-letter/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "inLanguage": "en", "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}},
  faq_ld(FAQ)]}
-print(page('/en/understand-a-letter/', '/comprendre-un-courrier/', 'Understand a French letter in English: CAF, taxes, prefecture', 'Take a photo of a French letter from the CAF, tax office or prefecture: the AI explains it in plain English, gives the deadline and writes your reply in French. Free.', main, 'comprendre-un-courrier', ld, ['/assets/en/comprendre.js?v=1']))
+print(page('/en/understand-a-letter/', '/comprendre-un-courrier/', 'Understand a French letter in English: CAF, taxes, prefecture', 'Take a photo of a French letter from the CAF, tax office or prefecture: the AI explains it in plain English, gives the deadline and writes your reply in French. Free.', main, 'comprendre-un-courrier', ld, ['/assets/en/comprendre.js?v=2']))

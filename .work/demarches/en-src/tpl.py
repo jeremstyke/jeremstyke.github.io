@@ -4,7 +4,7 @@ S = '/home/claude/jeremstyke.github.io/.work/demarches/site/'
 B = 'https://pdfdemarches.fr'
 LOGO = open('/home/claude/scratch/en/logo.svg').read()
 CPT = open('/home/claude/scratch/en/cpt.svg').read()
-V = {'css': '20261203b', 'consent': '20261203q', 'en': '1'}
+V = {'css': '20261203b', 'consent': '20261203r', 'en': '1'}
 ADS = '<script>(window.adsbygoogle=window.adsbygoogle||[]).pauseAdRequests=1</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8638687738606649" crossorigin="anonymous"></script>'
 
 NAV = [('/en/my-file/', 'My file'), ('/en/understand-a-letter/', 'Understand a letter'), ('/en/prepare-my-file/', 'Prepare my file'),
