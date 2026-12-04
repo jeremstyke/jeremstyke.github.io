@@ -71,7 +71,7 @@
 
 
 # MODÈLES (le vendredi, à la place d'un guide, règle du 29 nov 2026) : un nouveau modèle de courrier par semaine, avec new_modele.py et forms.js, sur le modèle des pages modeles/ existantes. Texte juridique lu sur service-public.fr. Le courrier rédigé par l'IA est proposé comme sur les autres modèles.
-- [ ] mise-en-demeure-paiement/ | modèle de mise en demeure de payer | particulier à particulier ou à une entreprise, délai, suite possible (conciliateur, injonction de payer)
+- [x] mise-en-demeure-paiement/ | modèle de mise en demeure de payer | particulier à particulier ou à une entreprise, délai, suite possible (conciliateur, injonction de payer)
 - [ ] demande-attestation-employeur/ | lettre pour réclamer son attestation employeur | rappel de l'obligation, délai, copie à France Travail si besoin
 - [ ] contestation-facture/ | modèle de lettre pour contester une facture | énergie, téléphone, artisan ; médiateur ensuite
 - [ ] lettre-voisin-bruit/ | lettre à un voisin pour du bruit | ton amiable d'abord, puis conciliateur ; ce que dit la loi
