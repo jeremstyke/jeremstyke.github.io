@@ -10,6 +10,7 @@ def cat(rel):
     if p=='modeles': return 'Modèle à remplir' if rel!='modeles' else 'Modèles à remplir'
     if p=='calculateurs': return 'Calculateur' if rel!='calculateurs' else 'Calculateurs'
     if p=='guides': return 'Guide pratique'
+    if p=='actus': return 'Actu des démarches' if rel!='actus' else 'Actus des démarches'
     if p in ORG or rel.startswith('ants'): return 'Démarche'
     if p in ('pack',): return 'Préparer mon dossier'
     if p in ('mes-documents','a-propos','confidentialite','mentions-legales','newsletter'): return 'PDF Démarches'

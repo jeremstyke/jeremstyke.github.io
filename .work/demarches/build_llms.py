@@ -37,6 +37,7 @@ for o in orgs:
     p = f"{SITE}/{o}/index.html"
     if os.path.exists(p): t, d = info(p); L.append(f"- [{t}]({B}{o}/): {d}")
 L += ["", "## Guides"] + section("guides/", skip=("guides/",))
+L += ["", "## Actus des démarches"] + section("actus/", skip=("actus/",))
 L += ["", "## Modèles de courriers et attestations (remplis en ligne, PDF gratuit)"] + section("modeles/", skip=("modeles/",))
 L += ["", "## Calculateurs (dates limites et montants, calcul sur l'appareil)"] + section("calculateurs/", skip=("calculateurs/",))
 L += ["", "## English version (pour les expatriés et étudiants étrangers)", f"- [Accueil en anglais]({B}en/): French paperwork made simple, outils PDF en anglais.", f"- [My file]({B}en/my-file/): Mon dossier en anglais, dossiers guidés traduits, rappels par e-mail.", f"- [Understand a French letter]({B}en/understand-a-letter/): l'IA explique un courrier français en anglais et rédige la réponse en français.", f"- [Prepare my file]({B}en/prepare-my-file/), [Send documents]({B}en/send-documents/), [Scan a document]({B}en/scan-a-document/), [Compress a photo]({B}en/compress-photo/), [HEIC to JPG]({B}en/heic-to-jpg/)."]
