@@ -1,0 +1,13 @@
+diff --git a/build.py b/build.py
+index 9b7e656..567e7cd 100644
+--- a/build.py
++++ b/build.py
+@@ -322,6 +322,8 @@ function rnd(){var c="abcdefghijkmnpqrstuvwxyz23456789",s="";var a=new Uint32Arr
+ function lg(k){try{return localStorage.getItem(k)}catch(e){return null}}
+ function ls(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}}
+ var tok=lg(KT);
++/* 4 déc 2026 (Jeremy) : lien « Lire le mail sur le site » du bot Telegram, connecté au compte du bot (?s=jeton) */
++(function(){var m=location.search.match(/[?&]s=([a-f0-9]{48})/);if(!m)return;tok=m[1];ls(KT,tok);try{history.replaceState(null,"",location.pathname+location.search.replace(/[?&]s=[a-f0-9]{48}/,"").replace(/^&/,"?"))}catch(e){}})();
+ function H(x){var h=x||{};if(tok)h.Authorization="Bearer "+tok;return h}
+ function api(p,o){o=o||{};o.headers=H(o.headers);o.cache="no-store";return fetch(API+p,o).then(function(r){return r.json().then(function(j){j._s=r.status;return j})})}
+ function post(p,b){return api(p,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b||{})})}
