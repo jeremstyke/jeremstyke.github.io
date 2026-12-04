@@ -182,14 +182,14 @@ var li=document.createElement("li");if(x.id)li.id="d-"+x.id;
 li.innerHTML='<span class="'+cl+'">'+tx+'</span><span class="t"><b>'+esc(x.t)+'</b><small>'+(P.length>1||x.p!=="Moi"?'<b style="display:inline;color:#1f4fd1">'+esc(x.p)+'</b> · ':'')+esc(x.o)+(x.dl?" · avant le "+fr(x.dl):"")+(ck.length?" · "+nf+"/"+ck.length+" étapes":"")+'</small></span>'+
 '<select aria-label="Statut"><option value="afaire">À faire</option><option value="envoye">Envoyé</option><option value="fini">Terminé</option></select>'+
 (x.dl&&x.s!=="fini"?'<button type="button" class="ag">Ajouter à mon agenda</button>'+(x.rt?'<span class="md-ok">'+(x.rc?"📧 Rappel e-mail activé":"📧 Rappel à confirmer (voir vos mails)")+'</span>':'<button type="button" class="rp">Rappel par e-mail</button>'):'')+
-'<button type="button" class="sup" aria-label="Supprimer cette démarche">Supprimer</button>'+
+(x.s!=="fini"?'<button type="button" class="fin" style="border-color:#16a34a;color:#15803d;font-weight:600">✓ Terminer</button>':'')+'<button type="button" class="sup" aria-label="Supprimer cette démarche">Supprimer</button>'+
 '<details'+(x.open?" open":"")+'><summary>'+(ck.length?"Étapes à suivre":"Modifier la date")+'</summary>'+
 (ck.length?'<ul class="md-ck">'+ck.map(function(c,i){return '<li><input type="checkbox" id="c-'+(x.id||x.c)+'-'+i+'"'+(c.f?" checked":"")+' data-i="'+i+'"><label for="c-'+(x.id||x.c)+'-'+i+'"'+(c.f?' class="f"':'')+'>'+esc(c.x)+'</label>'+(c.u?' <a href="'+esc(c.u)+'"'+(/^https?:/.test(c.u)?' target="_blank" rel="noopener"':'')+'>'+(/^https?:/.test(c.u)?"Site officiel":"Ouvrir")+'</a>':'')+'</li>'}).join("")+'</ul>':'')+
 '<div class="md-ed"><label>Date limite <input type="date" value="'+esc(x.dl)+'"></label></div></details>';
 var sel=li.querySelector("select");sel.value=x.s||"afaire";sel.onchange=function(){x.s=sel.value;if(x.s==="fini")oubli(x);save(x);rendre();hit("statut-"+x.s)};
 var ag=li.querySelector(".ag");if(ag)ag.onclick=function(){ics(x)};
 var rp=li.querySelector(".rp");if(rp)rp.onclick=function(){rappel(x,li,rp)};
-li.querySelector(".sup").onclick=function(){if(!confirm("Supprimer « "+x.t+" » de votre suivi ?"))return;oubli(x);D.push(x.id);L=L.filter(function(y){return y!==x});save();rendre()};
+var fin=li.querySelector(".fin");if(fin)fin.onclick=function(){x.s="fini";oubli(x);save(x);rendre();hit("statut-fini")};li.querySelector(".sup").onclick=function(){var b=this;if(!b.dataset.ok){b.dataset.ok="1";b.textContent="Confirmer la suppression";b.style.borderColor="#b42318";b.style.color="#b42318";setTimeout(function(){if(b.isConnected&&b.dataset.ok){delete b.dataset.ok;b.textContent="Supprimer";b.style.borderColor="";b.style.color=""}},6000);return}oubli(x);D.push(x.id);L=L.filter(function(y){return y!==x});save();rendre()};
 var dt=li.querySelector("details");dt.ontoggle=function(){x.open=dt.open;try{localStorage.setItem(K,JSON.stringify(L))}catch(e){}};
 Array.prototype.forEach.call(li.querySelectorAll(".md-ck input"),function(cb){cb.onchange=function(){ck[+cb.dataset.i].f=cb.checked;
 if(ck.length&&ck.every(function(c){return c.f})&&x.s==="afaire")x.s="envoye";save(x);rendre();hit("etape")}});
