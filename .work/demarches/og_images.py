@@ -68,3 +68,5 @@ for f,rel,slug,t,c in pages:
     if 'name="twitter:image"' in s: s=re.sub(r'<meta name="twitter:image" content="[^"]*">',f'<meta name="twitter:image" content="{img}">',s)
     else: s=s.replace('<meta name="twitter:card" content="summary_large_image">',f'<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:image" content="{img}">',1)
     if s!=o: open(f,'w').write(s)
+    if re.match(r'(guides|actus)/[^/]+$', rel.strip('/')):
+        import hero; hero.add_hero(f)
