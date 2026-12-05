@@ -48,3 +48,4 @@ txt = "\n".join(L)
 assert "—" not in txt and "–" not in txt
 open(f"{SITE}/llms.txt", "w", encoding="utf-8").write(txt)
 print(len(L), "lignes")
+import subprocess, sys as _s, os as _o; subprocess.run([_s.executable, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "a_lire.py")])  # 5 déc 2026 : bloc « À lire aussi »
