@@ -140,7 +140,7 @@ g("nourrir-les-oiseaux-du-jardin/",
 
 AUTO_META['quelles-graines-pour-les-oiseaux/'] = ('🌰', 'sable')
 g("quelles-graines-pour-les-oiseaux/",
-  "Quelles graines pour les oiseaux ? Le guide pour bien choisir",
+  "Quelles graines pour les oiseaux en hiver ? Le guide pour choisir",
   "Quelles graines pour les oiseaux du jardin ? Ce qu'il faut donner (et éviter)",
   "Tournesol noir ou décortiqué, mélanges, cacahuètes, graisse végétale, fruits : quelles graines donner aux oiseaux du jardin, à qui, et comment les conserver.",
   """
@@ -4020,7 +4020,7 @@ g("black-friday-2026-mangeoire-nichoir-jumelles/",
 
 AUTO_META['livres-sur-les-oiseaux/'] = ('📚', 'mousse')
 g("livres-sur-les-oiseaux/",
-  "Livre sur les oiseaux du jardin : lequel choisir selon l'usage",
+  "Livre sur les oiseaux du jardin : lequel choisir ou offrir à Noël",
   "Quel livre sur les oiseaux du jardin choisir ? Identifier, écouter, accueillir",
   "Livre sur les oiseaux du jardin : guide pour débutant, livre de chants avec QR codes, livre pour accueillir les oiseaux ou beau livre à offrir. Lequel choisir ?",
   """

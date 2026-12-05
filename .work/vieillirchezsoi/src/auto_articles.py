@@ -851,7 +851,7 @@ g("aides-adapter-logement-senior/",
 
 AUTO_META['meilleur-telephone-portable-senior/'] = ('🏆', 'rose')
 g("meilleur-telephone-portable-senior/",
-  "Meilleur téléphone portable senior 2026 : 5 modèles 4G comparés",
+  "Téléphone portable senior 2026 : 5 modèles 4G simples à offrir",
   "Meilleur téléphone portable senior : 5 modèles 4G à comparer",
   "Doro Leva et Gigaset GL : 5 portables seniors 4G comparés d'après les fiches des fabricants. Clapet ou classique, bouton SOS, socle, appareils auditifs.",
   """
