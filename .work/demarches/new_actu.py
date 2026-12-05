@@ -22,7 +22,7 @@ def page(g):
     s = s.replace("https://pdfdemarches.fr/guides/taille-max-fichier-france-travail/", URL)
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://pdfdemarches.fr/"}, {"@type": "ListItem", "position": 2, "name": "Actus", "item": "https://pdfdemarches.fr/actus/"}, {"@type": "ListItem", "position": 3, "name": g["crumb"], "item": URL}]},
-        {"@type": "NewsArticle", "headline": g["h1"], "description": g["desc"], "inLanguage": "fr-FR", "datePublished": g["date"], "dateModified": g.get("maj", g["date"]), "author": {"@type": "Person", "name": "Jérémy Dacier-Jury", "url": "https://pdfdemarches.fr/a-propos/"}, "publisher": {"@type": "Organization", "name": "PDF Démarches France", "logo": {"@type": "ImageObject", "url": "https://pdfdemarches.fr/assets/apple-touch-icon.png"}}, "image": f"https://pdfdemarches.fr/og/actus-{g['slug']}.png", "mainEntityOfPage": URL}]}
+        {"@type": "NewsArticle", "headline": g["h1"], "description": g["desc"], "inLanguage": "fr-FR", "datePublished": g["date"], "dateModified": g.get("maj", g["date"]), "author": {"@type": "Person", "name": "Jérémy Dacier-Jury", "url": "https://pdfdemarches.fr/la-redaction/"}, "publisher": {"@type": "Organization", "name": "PDF Démarches France", "logo": {"@type": "ImageObject", "url": "https://pdfdemarches.fr/assets/apple-touch-icon.png"}}, "image": f"https://pdfdemarches.fr/og/actus-{g['slug']}.png", "mainEntityOfPage": URL}]}
     s = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>", s, flags=re.S)
     s = s.replace('<a href="../../guides/">Guides</a> › <span>Taille maximum France Travail</span>', f'<a href="../../actus/">Actus</a> › <span>{E(g["crumb"])}</span>')
     s = re.sub(r"<h1>.*?</h1>", f'<h1>{E(g["h1"])}</h1>\n<p class="actu-meta"><span class="actu-cat">{E(g["cat"])}</span> Publié le <time datetime="{g["date"]}">{jour(g["date"])}</time>{" · mis à jour le " + jour(g["maj"]) if g.get("maj") else ""}</p>', s, count=1)
@@ -31,8 +31,9 @@ def page(g):
     liens = "".join(f'<li><a href="{h}">{E(t)}</a></li>' for t, h in g["liens"])
     a = s.index('<div class="content">'); b = s.index('<div class="promo">')
     body = ('<div class="content">\n' + g["content"] + f'\n<div class="box liens-utiles"><b>Sur le même sujet</b><ul>{liens}</ul></div>\n'
-            + g["sources"] + '\n<p class="actu-plus"><a href="../../actus/">Toutes les actus des démarches</a></p>\n</div>\n\n')
+            + g["sources"] + '\n<p class="actu-plus"><a href="../../actus/">Toutes les actus des démarches</a> · <a href="../../la-redaction/">Comment nous écrivons nos actus</a></p>\n</div>\n\n')
     s = s[:a] + body + s[b:]
+    if "application/rss+xml" not in s: s = s.replace("</head>", '<link rel="alternate" type="application/rss+xml" title="Actus des démarches" href="/actus/feed.xml">\n</head>', 1)
     assert "—" not in s and "–" not in s, "tiret long interdit"
     os.makedirs(ROOT + "actus/" + g["slug"], exist_ok=True)
     open(ROOT + "actus/" + g["slug"] + "/index.html", "w").write(s)
@@ -57,6 +58,8 @@ def index(items):
     lignes = "".join(f'<li><a href="{x["slug"]}/"><span class="actu-cat">{E(x["cat"])}</span><b>{E(x["card_t"])}</b><span>{E(x["card_s"])}</span><time datetime="{x["date"]}">{jour(x["date"])}</time></a></li>' for x in items)
     a = s.index('<div class="content">'); b = s.index('<div class="promo">')
     s = s[:a] + f'<div class="content">\n<ul class="actus">{lignes}</ul>\n<p>Vous cherchez une explication plus complète ? Voir aussi nos <a href="../guides/">guides pratiques</a> et les <a href="../guides/dates-versement-caf/">dates de versement</a>.</p>\n</div>\n' + s[b:]
+    s = s.replace('<ul class="actus">', '<p class="actu-plus"><a href="/la-redaction/">Comment nous écrivons nos actus</a> · <a href="/actus/feed.xml">Flux RSS</a></p>\n<ul class="actus">', 1)
+    if "application/rss+xml" not in s: s = s.replace("</head>", '<link rel="alternate" type="application/rss+xml" title="Actus des démarches" href="/actus/feed.xml">\n</head>', 1)
     os.makedirs(ROOT + "actus", exist_ok=True)
     open(ROOT + "actus/index.html", "w").write(s)
 
@@ -88,4 +91,5 @@ if __name__ == "__main__":
     items.sort(key=lambda x: x["date"], reverse=True)
     json.dump(items, open(jf, "w"), ensure_ascii=False, indent=1)
     index(items); accueil(items); sitemap(url, g["date"])
+    import subprocess; subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "build_news.py")])
     print("ok", url, n, "mots")
