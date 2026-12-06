@@ -9,3 +9,6 @@
 | 04/12/2026 12:30 | Hoplien | Short : un QR code gratuit pour le menu d'un restaurant | videos/hoplien-qr-code-menu.mp4 | 6b0c49323e3c740122c39252 |
 | 02/12/2026 12:30 | PDF Démarches | VRAIE VIDÉO : Réduire un PDF pour la CAF en 30 secondes (1 min 03) | videos/pdfdemarches-reduire-pdf-caf.mp4 | 6b0e6e19ea667602cb95e8fb |
 | 30/11/2026 | CVLibre | Tuto CVLibre du 02/12 remis en brouillon dans Buffer (CVLibre fermé, fusionné dans PDF Démarches) | videos/cvlibre-tuto-cv-ia.mp4 | 6b0b4915c2c05b6cf4a3f8ea |
+| 07/12/2026 12:30 | PDF Démarches | Short : attestation d'hébergement gratuite en PDF | videos/pdfdemarches-attestation-hebergement.mp4 | 6b15851b53f3e69d92c6d38d |
+| 09/12/2026 12:30 | PDF Démarches | VRAIE VIDÉO : fusionner ses justificatifs en un seul PDF (1 min 11) | videos/pdfdemarches-fusionner-justificatifs.mp4 | 6b15851fd2f760b7337d18a2 |
+| 11/12/2026 12:30 | Adresse temporaire | Short : un mail jetable avec le nom que vous voulez | videos/adresse-temporaire-mail-jetable-a-votre-nom.mp4 | 6b158523584d9bf481d36164 |
