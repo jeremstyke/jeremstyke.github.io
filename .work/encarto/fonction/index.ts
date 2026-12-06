@@ -454,7 +454,7 @@ Deno.serve(async (req) => {
         if (!error) {
           await sb.rpc("enc_hit", { p_cid: c.id, p_host: host, p_kind: a });
           const payant = c.annonceur_id && !c.gratuit && ((a === "c" && c.modele !== "cpm") || (a === "v" && c.modele === "cpm" && (await sb.rpc("enc_vue_cpm", { p_cid: c.id })).data === true));
-          if (a === "v" && c.gratuit && !HOSTS.includes(host) && Math.random() < MAISON_CPM / 1000) await sb.rpc("enc_gain", { p_cid: c.id, p_host: host, p_cents: 1 }); // 1 centime en moyenne tous les 100 affichages
+          if (a === "v" && c.gratuit && Math.random() < (HOSTS.includes(host) ? MAISON_CPM / 2 : MAISON_CPM) / 1000) await sb.rpc("enc_gain", { p_cid: c.id, p_host: host, p_cents: 1 }); // éditeurs : 1 centime brut en moyenne tous les 100 affichages (0,05 € net les 1000) ; mes sites : 0,05 € les 1000 affichés pour info, sans paiement
           if (payant) {
             const cents = COUT(c);
             const { data: ok } = await sb.rpc("enc_debit", { p_cid: c.id, p_cents: cents });
