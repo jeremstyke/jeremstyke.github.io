@@ -1,14 +1,29 @@
-// Encarto : encart sponsorisé (pub native) pour les sites de Jeremy.
-// a=serve  : jusqu'à 3 annonces différentes pour le site appelant (JSON, n=1 à 3)
-// a=v      : compte un affichage (encart vu à l'écran)
-// a=c      : compte un clic puis redirige vers l'annonceur
-// a=demande: formulaire « Annoncer » (POST JSON), e-mail à Jeremy
-// a=admin  : tableau de bord (clé admin dans enc_cfg)
+// Encarto : régie d'encarts sponsorisés en libre-service (6 déc 2026).
+// Diffusion : a=serve (1 à 3 annonces), a=v (affichage vu), a=c (clic, débit 0,20 € pour une annonce payante, puis redirection).
+// Annonceurs (POST JSON) : code, login, moi, campagne, pause, suppr, image, profil, supprimer_compte, logout.
+// Paiement : a=ping&k=... (relais gumroad-ping) crédite le compte. Admin : a=admin&k=... (clé admin_key dans enc_cfg).
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+const PAGE = "https://jeremstyke.github.io/encarto/";
+const GUMROAD = "https://jeremstyke.gumroad.com/l/vxxirw";
 const HOSTS = ["pdfdemarches.fr", "lesoiseauxdujardin.fr", "vieillir-chez-soi.fr", "malistebebe.fr", "malistedemariage.fr", "qui-offre-a-qui.fr", "diagnostic-logement.fr", "hoplien.fr", "adresse-temporaire.fr", "encarto.fr", "jeremstyke.github.io"];
-const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type", "Access-Control-Allow-Methods": "GET,POST,OPTIONS" };
+// Thèmes proposés aux annonceurs et sites correspondants
+const THEMES: Record<string, { nom: string; sites: string[] }> = {
+  "maison-seniors": { nom: "Maison et seniors", sites: ["vieillir-chez-soi.fr"] },
+  "jardin-nature": { nom: "Jardin et nature", sites: ["lesoiseauxdujardin.fr"] },
+  "bebe-famille": { nom: "Bébé et famille", sites: ["malistebebe.fr"] },
+  "mariage": { nom: "Mariage", sites: ["malistedemariage.fr"] },
+  "cadeaux-fetes": { nom: "Cadeaux et fêtes", sites: ["qui-offre-a-qui.fr"] },
+  "demarches": { nom: "Démarches et papiers", sites: ["pdfdemarches.fr"] },
+  "logement": { nom: "Logement et immobilier", sites: ["diagnostic-logement.fr", "vieillir-chez-soi.fr"] },
+  "outils-web": { nom: "Outils internet", sites: ["adresse-temporaire.fr", "hoplien.fr"] },
+};
+const PRIX: Record<string, number> = { cpc: 20, cpm: 200 }; // 0,20 € le clic, 2 € les 1000 affichages
+const UNITE = (m: string) => (m === "cpm" ? PRIX.cpm / 100 : PRIX.cpc); // coût débité d'un coup : 1 clic, ou 10 affichages en CPM
+// Sites où Encarto est installé, avec leur nom dans vcs_hits (mesure d'audience)
+const MES_SITES: [string, string, string][] = [["pdfdemarches.fr", "PDF Démarches", "demarches"], ["qui-offre-a-qui.fr", "Qui offre à qui", "qoaq"], ["lesoiseauxdujardin.fr", "Les oiseaux du jardin", "oiseaux"], ["vieillir-chez-soi.fr", "Vieillir chez soi", "vieillir"], ["adresse-temporaire.fr", "Adresse temporaire", "tm"], ["malistebebe.fr", "Ma liste bébé", "bebe"], ["hoplien.fr", "Hoplien", "hop"], ["malistedemariage.fr", "Ma liste mariage", "mariage"], ["diagnostic-logement.fr", "Diagnostic Logement", "dl"]];
+const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type,authorization", "Access-Control-Allow-Methods": "GET,POST,OPTIONS" };
 const BOT = /bot|crawl|spider|slurp|lighthouse|headless|preview|facebookexternalhit/i;
 
 function hostOf(v: string | null): string {
@@ -18,107 +33,318 @@ function hostOf(v: string | null): string {
 function json(d: unknown, s = 200) { return new Response(JSON.stringify(d), { status: s, headers: { ...CORS, "Content-Type": "application/json", "Cache-Control": "no-store" } }); }
 const E = (s: unknown) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]!));
 const today = () => new Date(Date.now() + 3600e3).toISOString().slice(0, 10);
-
+const eur = (c: number) => (c / 100).toFixed(2).replace(".", ",") + " €";
+const t = (v: unknown, n: number) => String(v ?? "").trim().slice(0, n);
+async function sha(s: string) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join(""); }
+function hex(n: number) { const a = new Uint8Array(n); crypto.getRandomValues(a); return [...a].map((x) => x.toString(16).padStart(2, "0")).join(""); }
 async function cfg(k: string) { const { data } = await sb.from("enc_cfg").select("v").eq("k", k).maybeSingle(); return data?.v || ""; }
 
+async function envoyer(to: string, sujet: string, html: string) {
+  const { data } = await sb.from("tm_cfg").select("v").eq("k", "resend_qoaq").maybeSingle();
+  if (!data?.v) return false;
+  try {
+    const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${data.v}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ from: "Encarto <nepasrepondre@qui-offre-a-qui.fr>", to: [to], subject: sujet, html }) });
+    if (!r.ok) console.log("resend", (await r.text()).slice(0, 200));
+    return r.ok;
+  } catch (e) { console.log("resend", String(e).slice(0, 200)); return false; }
+}
+function gab(titre: string, corps: string, bouton?: [string, string]) {
+  return `<!doctype html><html lang="fr"><body style="margin:0;background:#EEF3F7;font-family:Arial,sans-serif;color:#10253F"><div style="max-width:560px;margin:0 auto;padding:24px 16px"><div style="background:#fff;border-radius:14px;padding:24px;border-top:6px solid #FFB703"><p style="font-weight:800;font-size:18px;margin:0 0 16px">encarto</p><h1 style="font-size:20px;margin:0 0 12px">${titre}</h1>${corps}${bouton ? `<p style="margin:22px 0 4px"><a href="${bouton[1]}" style="background:#10253F;color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:999px;display:inline-block">${bouton[0]}</a></p>` : ""}</div></div></body></html>`;
+}
+const P = (s: string) => `<p style="margin:0 0 10px;line-height:1.5">${s}</p>`;
+const ALERTE = "juryjeremy@gmail.com";
+
+function sitesDe(themes: string[]) {
+  if (!themes.length || themes.includes("tous")) return ["*"];
+  return [...new Set(themes.flatMap((k) => THEMES[k]?.sites || []))];
+}
+
+// ---------- Diffusion ----------
 async function serve(host: string, n: number) {
   const d = today();
-  const { data } = await sb.from("enc_campagnes").select("id,titre,texte,image,cta,label,sites,exclure,poids,debut,fin").eq("actif", true);
-  const ok = (data || []).filter((c) =>
+  const { data } = await sb.from("enc_campagnes").select("id,titre,texte,image,cta,label,sites,exclure,poids,debut,fin,annonceur_id,modele,statut,enc_annonceurs(credit_cents)").eq("actif", true);
+  const ok = (data || []).filter((c: any) =>
     (c.sites.includes("*") || c.sites.includes(host)) && !c.exclure.includes(host) &&
-    (!c.debut || c.debut <= d) && (!c.fin || c.fin >= d));
-  const out = [];
-  while (ok.length && out.length < n) {
-    let t = ok.reduce((s, c) => s + Math.max(1, c.poids), 0) * Math.random();
-    let i = 0;
-    for (; i < ok.length - 1; i++) { t -= Math.max(1, ok[i].poids); if (t <= 0) break; }
-    out.push(ok.splice(i, 1)[0]);
+    (!c.debut || c.debut <= d) && (!c.fin || c.fin >= d) &&
+    (c.annonceur_id == null || (c.statut === "active" && (c.enc_annonceurs?.credit_cents || 0) >= UNITE(c.modele))));
+  const pick = (l: any[], k: number, out: any[]) => {
+    while (l.length && out.length < k) {
+      let r = l.reduce((s, c) => s + Math.max(1, c.poids), 0) * Math.random(), i = 0;
+      for (; i < l.length - 1; i++) { r -= Math.max(1, l[i].poids); if (r <= 0) break; }
+      out.push(l.splice(i, 1)[0]);
+    }
+    return out;
+  };
+  const out = pick(ok.filter((c: any) => c.annonceur_id != null), n, []); // les annonces payantes d'abord
+  return pick(ok.filter((c: any) => c.annonceur_id == null), n, out);
+}
+
+// ---------- Annonceurs ----------
+async function session(req: Request, b: any) {
+  const tok = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "") || t(b.t, 80);
+  if (!/^[0-9a-f]{64}$/.test(tok)) return null;
+  const { data } = await sb.from("enc_sessions").select("annonceur_id,exp").eq("h", await sha("encs|" + tok)).maybeSingle();
+  if (!data || new Date(data.exp).getTime() < Date.now()) return null;
+  const { data: a } = await sb.from("enc_annonceurs").select("*").eq("id", data.annonceur_id).maybeSingle();
+  return a;
+}
+async function etat(a: any) {
+  const { data: camps } = await sb.from("enc_campagnes").select("id,titre,texte,image,lien,cta,themes,statut,motif,modele,depense_cents,created_at").eq("annonceur_id", a.id).order("id", { ascending: false });
+  const ids = (camps || []).map((c) => c.id);
+  const st: Record<number, { v: number; c: number }> = {};
+  if (ids.length) {
+    const { data } = await sb.from("enc_stats").select("cid,vues,clics").in("cid", ids);
+    for (const s of data || []) { (st[s.cid] ||= { v: 0, c: 0 }); st[s.cid].v += s.vues; st[s.cid].c += s.clics; }
   }
-  return out;
+  return {
+    email: a.email, nom: a.nom || "", id: a.id, credit_cents: a.credit_cents, prix: PRIX,
+    payer: `${GUMROAD}?wanted=true&annonceur=${a.id}&email=${encodeURIComponent(a.email)}`,
+    themes: Object.entries(THEMES).map(([k, v]) => ({ k, nom: v.nom })),
+    campagnes: (camps || []).map((c) => ({ ...c, vues: st[c.id]?.v || 0, clics: st[c.id]?.c || 0 })),
+  };
+}
+async function annonceurs(req: Request, a: string, b: any, ip: string) {
+  if (a === "code") {
+    const email = t(b.email, 160).toLowerCase();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ ok: false, err: "email" }, 400);
+    const { data: c } = await sb.from("enc_codes").select("*").eq("email", email).maybeSingle();
+    const j = today(); const envois = c && c.jour === j ? c.envois : 0;
+    if (envois >= 5) return json({ ok: false, err: "limite" }, 429);
+    const code = String(100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000));
+    await sb.from("enc_codes").upsert({ email, h: await sha("encc|" + email + "|" + code), exp: new Date(Date.now() + 15 * 60e3).toISOString(), essais: 0, envois: envois + 1, jour: j });
+    const ok = await envoyer(email, `Votre code Encarto : ${code}`, gab("Votre code de connexion", P(`Voici votre code pour ouvrir votre espace annonceur Encarto : <b style="font-size:22px;letter-spacing:3px">${code}</b>`) + P("Il est valable 15 minutes. Si vous n'avez rien demandé, ignorez ce message.")));
+    return json({ ok });
+  }
+  if (a === "login") {
+    const email = t(b.email, 160).toLowerCase(), code = t(b.code, 10);
+    const { data: c } = await sb.from("enc_codes").select("*").eq("email", email).maybeSingle();
+    if (!c || new Date(c.exp).getTime() < Date.now()) return json({ ok: false, err: "expire" }, 400);
+    if (c.essais >= 5) return json({ ok: false, err: "essais" }, 429);
+    if (c.h !== await sha("encc|" + email + "|" + code)) { await sb.from("enc_codes").update({ essais: c.essais + 1 }).eq("email", email); return json({ ok: false, err: "code" }, 400); }
+    await sb.from("enc_codes").delete().eq("email", email);
+    let { data: an } = await sb.from("enc_annonceurs").select("*").eq("email", email).maybeSingle();
+    if (!an) {
+      an = (await sb.from("enc_annonceurs").insert({ email }).select("*").single()).data;
+      await envoyer(ALERTE, `Encarto : nouvel annonceur (${email})`, gab("Nouvel annonceur", P(`${E(email)} vient de créer son compte.`)));
+    }
+    const tok = hex(32);
+    await sb.from("enc_sessions").insert({ h: await sha("encs|" + tok), annonceur_id: an.id, exp: new Date(Date.now() + 60 * 864e5).toISOString() });
+    return json({ ok: true, t: tok, etat: await etat(an) });
+  }
+  const an = await session(req, b);
+  if (!an) return json({ ok: false, err: "session" }, 401);
+  if (a === "moi") return json({ ok: true, etat: await etat(an) });
+  if (a === "logout") { const tok = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "") || t(b.t, 80); await sb.from("enc_sessions").delete().eq("h", await sha("encs|" + tok)); return json({ ok: true }); }
+  if (a === "profil") { await sb.from("enc_annonceurs").update({ nom: t(b.nom, 120) }).eq("id", an.id); return json({ ok: true }); }
+  if (a === "image") {
+    const type = t(b.type, 20); const ext = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" }[type];
+    if (!ext) return json({ ok: false, err: "format" }, 400);
+    const bin = Uint8Array.from(atob(String(b.data || "")), (x) => x.charCodeAt(0));
+    if (bin.length > 1_500_000 || bin.length < 200) return json({ ok: false, err: "taille" }, 400);
+    const path = `${an.id}/${hex(8)}.${ext}`;
+    const { error } = await sb.storage.from("encarto").upload(path, bin, { contentType: type });
+    if (error) return json({ ok: false, err: "upload" }, 500);
+    return json({ ok: true, url: sb.storage.from("encarto").getPublicUrl(path).data.publicUrl });
+  }
+  if (a === "campagne") {
+    const titre = t(b.titre, 70), texte = t(b.texte, 140), cta = t(b.cta, 24) || "Découvrir", image = t(b.image, 400), lien = t(b.lien, 400);
+    const themes = (Array.isArray(b.themes) ? b.themes : []).map((x: unknown) => t(x, 30)).filter((k: string) => k === "tous" || THEMES[k]).slice(0, 6);
+    let url: URL;
+    try { url = new URL(lien); } catch { return json({ ok: false, err: "lien" }, 400); }
+    if (url.protocol !== "https:") return json({ ok: false, err: "lien" }, 400);
+    if (titre.length < 5 || texte.length < 10) return json({ ok: false, err: "texte" }, 400);
+    if (image && !/^https:\/\//.test(image)) return json({ ok: false, err: "image" }, 400);
+    const modele = b.modele === "cpm" ? "cpm" : "cpc";
+    const row = { modele, titre, texte, cta, image: image || null, lien: url.toString(), themes, sites: sitesDe(themes), statut: "attente", motif: null, actif: true, label: "Sponsorisé", annonceur: an.email, nom: `${an.nom || an.email} : ${titre}`.slice(0, 120), cpc_cents: PRIX.cpc, poids: 3 };
+    let id = Number(b.id) || 0;
+    if (id) {
+      const { data: c } = await sb.from("enc_campagnes").select("id").eq("id", id).eq("annonceur_id", an.id).maybeSingle();
+      if (!c) return json({ ok: false, err: "introuvable" }, 404);
+      await sb.from("enc_campagnes").update(row).eq("id", id);
+    } else {
+      const { count } = await sb.from("enc_campagnes").select("id", { count: "exact", head: true }).eq("annonceur_id", an.id);
+      if ((count || 0) >= 10) return json({ ok: false, err: "max" }, 400);
+      id = (await sb.from("enc_campagnes").insert({ ...row, annonceur_id: an.id }).select("id").single()).data!.id;
+    }
+    const k = await cfg("admin_key"), base = `https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/encarto?a=admin&k=${k}`;
+    await envoyer(ALERTE, `Encarto : annonce à valider (${an.email})`, gab("Annonce à valider",
+      P(`<b>${E(titre)}</b><br>${E(texte)}`) + P(`Bouton : ${E(cta)}<br>Lien : ${E(url.toString())}<br>Thèmes : ${E(themes.join(", ") || "tous")}<br>Facturation : ${modele === "cpm" ? "aux 1000 affichages" : "au clic"}<br>Crédit du compte : ${eur(an.credit_cents)}`) + (image ? `<p><img src="${E(image)}" alt="" style="max-width:100%;border-radius:8px"></p>` : ""),
+      ["Ouvrir le tableau de bord", `${base}#attente`]));
+    return json({ ok: true, id, etat: await etat(an) });
+  }
+  if (a === "pause" || a === "suppr") {
+    const id = Number(b.id) || 0;
+    const { data: c } = await sb.from("enc_campagnes").select("id,statut").eq("id", id).eq("annonceur_id", an.id).maybeSingle();
+    if (!c) return json({ ok: false, err: "introuvable" }, 404);
+    if (a === "suppr") await sb.from("enc_campagnes").delete().eq("id", id);
+    else if (c.statut === "active" || c.statut === "pause") await sb.from("enc_campagnes").update({ statut: c.statut === "active" ? "pause" : "active" }).eq("id", id);
+    return json({ ok: true, etat: await etat(an) });
+  }
+  if (a === "supprimer_compte") {
+    await sb.from("enc_annonceurs").delete().eq("id", an.id);
+    await envoyer(ALERTE, `Encarto : compte supprimé (${an.email})`, gab("Compte supprimé", P(`${E(an.email)} a supprimé son compte. Crédit restant perdu : ${eur(an.credit_cents)}.`)));
+    return json({ ok: true });
+  }
+  return json({ ok: false, err: "action" }, 400);
 }
 
-async function mail(sujet: string, html: string) {
-  const { data } = await sb.from("tm_cfg").select("v").eq("k", "resend_qoaq").maybeSingle();
-  if (!data?.v) return;
-  try {
-    await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${data.v}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: "Encarto <alertes@qui-offre-a-qui.fr>", to: ["juryjeremy@gmail.com"], subject: sujet, html }) });
-  } catch (e) { console.log("resend", String(e).slice(0, 200)); }
+// ---------- Paiement Gumroad (relais gumroad-ping) ----------
+async function ping(k: string, raw: string) {
+  if (!k || k !== await cfg("ping_key")) return json({ ok: false }, 403);
+  const f = new URLSearchParams(raw);
+  const perm = `${f.get("product_permalink") || ""} ${f.get("permalink") || ""} ${f.get("product_name") || ""}`;
+  if (!/vxxirw|Crédit publicitaire Encarto/i.test(perm)) return json({ ok: true, skip: true });
+  const sale = t(f.get("sale_id"), 80), mailA = t(f.get("email"), 160).toLowerCase();
+  const cents = Math.round(Number(f.get("price") || 0));
+  const rembourse = ["refunded", "disputed", "chargebacked"].some((x) => f.get(x) === "true");
+  if (!sale) return json({ ok: false, sans_vente: true });
+  const { data: deja } = await sb.from("enc_paiements").select("*").eq("sale_id", sale).maybeSingle();
+  if (deja) {
+    if (rembourse && !deja.rembourse) {
+      await sb.from("enc_paiements").update({ rembourse: true }).eq("id", deja.id);
+      if (deja.annonceur_id) { const { data: an } = await sb.from("enc_annonceurs").select("credit_cents").eq("id", deja.annonceur_id).maybeSingle(); if (an) await sb.from("enc_annonceurs").update({ credit_cents: Math.max(0, an.credit_cents - deja.cents) }).eq("id", deja.annonceur_id); }
+      await envoyer(ALERTE, "↩️ Crédit Encarto remboursé", gab("Remboursement", P(`Vente ${E(sale)} (${E(deja.email)}) : ${eur(deja.cents)} retirés du crédit.`)));
+    }
+    return json({ ok: true, deja: true });
+  }
+  if (rembourse || cents <= 0) return json({ ok: true, ignore: true });
+  let an: any = null;
+  const idA = Number(f.get("url_params[annonceur]")) || 0;
+  if (idA) an = (await sb.from("enc_annonceurs").select("*").eq("id", idA).maybeSingle()).data;
+  if (!an && mailA) an = (await sb.from("enc_annonceurs").select("*").eq("email", mailA).maybeSingle()).data;
+  if (!an && mailA) an = (await sb.from("enc_annonceurs").insert({ email: mailA }).select("*").single()).data;
+  const { error } = await sb.from("enc_paiements").insert({ sale_id: sale, annonceur_id: an?.id || null, email: mailA, cents });
+  if (error) return json({ ok: true, deja: true });
+  if (!an) { await envoyer(ALERTE, "⚠️ Crédit Encarto payé sans compte", gab("Paiement à rattacher", P(`Vente ${E(sale)}, ${eur(cents)}, e-mail ${E(mailA)}. Demande à Claude de le rattacher.`))); return json({ ok: true, sans_compte: true }); }
+  const total = an.credit_cents + cents;
+  await sb.from("enc_annonceurs").update({ credit_cents: total }).eq("id", an.id);
+  await envoyer(an.email, "Votre crédit Encarto est ajouté", gab("Merci pour votre achat", P(`${eur(cents)} ont été ajoutés à votre compte. Votre crédit est maintenant de <b>${eur(total)}</b>.`) + P("Vos annonces validées sont diffusées automatiquement tant qu'il reste du crédit."), ["Ouvrir mon espace", PAGE + "compte/"]));
+  await envoyer(ALERTE, `💶 Crédit Encarto vendu : ${eur(cents)} (${an.email})`, gab("Crédit vendu", P(`${E(an.email)} : +${eur(cents)}, crédit total ${eur(total)}. Ajout automatique, rien à faire.`)));
+  return json({ ok: true });
 }
 
+// ---------- Tableau de bord ----------
 async function admin(url: URL) {
   const k = url.searchParams.get("k") || "";
   if (!k || k !== await cfg("admin_key")) return new Response("Accès refusé", { status: 403 });
-  const id = url.searchParams.get("toggle");
-  if (id) {
-    const { data } = await sb.from("enc_campagnes").select("actif").eq("id", id).maybeSingle();
-    if (data) await sb.from("enc_campagnes").update({ actif: !data.actif }).eq("id", id);
-    return new Response(null, { status: 303, headers: { Location: `?a=admin&k=${k}` } });
+  const back = new Response(null, { status: 303, headers: { Location: `?a=admin&k=${k}` } });
+  const tg = url.searchParams.get("toggle"), val = url.searchParams.get("valider"), ref = url.searchParams.get("refuser");
+  if (tg) {
+    const { data } = await sb.from("enc_campagnes").select("actif").eq("id", tg).maybeSingle();
+    if (data) await sb.from("enc_campagnes").update({ actif: !data.actif }).eq("id", tg);
+    return back;
+  }
+  if (val || ref) {
+    const id = Number(val || ref);
+    const { data: c } = await sb.from("enc_campagnes").select("id,titre,annonceur_id,enc_annonceurs(email,credit_cents)").eq("id", id).maybeSingle();
+    if (c) {
+      const motif = t(url.searchParams.get("motif"), 300) || "L'annonce ne respecte pas nos règles de diffusion.";
+      await sb.from("enc_campagnes").update(val ? { statut: "active", motif: null } : { statut: "refusee", motif }).eq("id", id);
+      const em = (c as any).enc_annonceurs?.email;
+      if (em) {
+        if (val) await envoyer(em, "Votre annonce Encarto est validée", gab("Annonce validée", P(`Votre annonce « ${E(c.titre)} » est validée.`) + P((c as any).enc_annonceurs.credit_cents >= PRIX.cpc ? "Elle est diffusée dès maintenant." : "Ajoutez du crédit pour lancer sa diffusion."), ["Ouvrir mon espace", PAGE + "compte/"]));
+        else await envoyer(em, "Votre annonce Encarto n'a pas été acceptée", gab("Annonce non acceptée", P(`Votre annonce « ${E(c.titre)} » n'a pas été acceptée.`) + P(`Raison : ${E(motif)}`) + P("Vous pouvez la modifier et la renvoyer depuis votre espace."), ["Ouvrir mon espace", PAGE + "compte/"]));
+      }
+    }
+    return back;
   }
   const depuis = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
-  const [{ data: camps }, { data: st }, { data: dem }] = await Promise.all([
-    sb.from("enc_campagnes").select("*").order("id"),
+  const [{ data: camps }, { data: st }, { data: dem }, { data: ans }, { data: pay }, { data: v7 }, { data: v1 }] = await Promise.all([
+    sb.from("enc_campagnes").select("*").order("id", { ascending: false }),
     sb.from("enc_stats").select("*").gte("day", depuis),
     sb.from("enc_demandes").select("*").order("id", { ascending: false }).limit(20),
+    sb.from("enc_annonceurs").select("*").order("id", { ascending: false }),
+    sb.from("enc_paiements").select("*").order("id", { ascending: false }).limit(20),
+    sb.rpc("enc_visites", { p_depuis: new Date(Date.now() - 7 * 864e5).toISOString() }),
+    sb.rpc("enc_visites", { p_depuis: new Date(today() + "T00:00:00+01:00").toISOString() }),
   ]);
-  const tot: Record<number, { v: number; c: number }> = {}; const parSite: Record<string, { v: number; c: number }> = {}; const parJour: Record<string, { v: number; c: number }> = {};
+  const vis = (l: any, k: string) => (l || []).find((x: any) => x.site === k)?.visiteurs || 0;
+  const tot: Record<number, { v: number; c: number }> = {}; const parSite: Record<string, { v: number; c: number; g: number }> = {}; const parJour: Record<string, { v: number; c: number }> = {};
   for (const s of st || []) {
     (tot[s.cid] ||= { v: 0, c: 0 }); tot[s.cid].v += s.vues; tot[s.cid].c += s.clics;
-    (parSite[s.host] ||= { v: 0, c: 0 }); parSite[s.host].v += s.vues; parSite[s.host].c += s.clics;
+    (parSite[s.host] ||= { v: 0, c: 0, g: 0 }); parSite[s.host].v += s.vues; parSite[s.host].c += s.clics; parSite[s.host].g += s.gains_cents || 0;
     (parJour[s.day] ||= { v: 0, c: 0 }); parJour[s.day].v += s.vues; parJour[s.day].c += s.clics;
   }
   const taux = (o?: { v: number; c: number }) => o && o.v ? (100 * o.c / o.v).toFixed(1) + " %" : "-";
-  const rows = (camps || []).map((c) => `<tr><td><b>${E(c.nom)}</b><br><small>${E(c.titre)}</small></td><td>${E(c.label)}</td><td>${c.actif ? "Active" : "En pause"}${c.fin ? "<br><small>jusqu'au " + E(c.fin) + "</small>" : ""}</td><td>${tot[c.id]?.v || 0}</td><td>${tot[c.id]?.c || 0}</td><td>${taux(tot[c.id])}</td><td><a href="?a=admin&k=${k}&toggle=${c.id}">${c.actif ? "Mettre en pause" : "Activer"}</a></td></tr>`).join("");
-  const sites = Object.entries(parSite).sort((a, b) => b[1].v - a[1].v).map(([h, o]) => `<tr><td>${E(h)}</td><td>${o.v}</td><td>${o.c}</td><td>${taux(o)}</td></tr>`).join("");
+  const mes = MES_SITES.map(([h, nom, k]) => { const o = parSite[h]; return `<tr><td><b>${E(nom)}</b><br><small>${E(h)}</small></td><td>${vis(v1, k)}</td><td>${vis(v7, k)}</td><td>${o?.v || 0}</td><td>${o?.c || 0}</td><td>${taux(o)}</td><td>${eur(o?.g || 0)}</td></tr>`; }).join("");
+  const L = (q: string, txt: string) => `<a href="?a=admin&k=${k}&${q}">${txt}</a>`;
+  const attente = (camps || []).filter((c) => c.statut === "attente").map((c) => `<div class="att">${c.image ? `<img src="${E(c.image)}" alt="">` : ""}<p><b>${E(c.titre)}</b><br>${E(c.texte)}<br><small>${E(c.annonceur)} · ${c.modele === "cpm" ? "CPM" : "CPC"} · bouton « ${E(c.cta)} » · <a href="${E(c.lien)}" target="_blank" rel="noopener">${E(c.lien)}</a> · thèmes : ${E((c.themes || []).join(", ") || "tous")}</small></p><p>${L("valider=" + c.id, "✅ Valider")} &nbsp; ${L("refuser=" + c.id, "❌ Refuser")}</p></div>`).join("") || "<p>Rien à valider.</p>";
+  const ST: Record<string, string> = { active: "Active", attente: "À valider", pause: "En pause", refusee: "Refusée" };
+  const rows = (camps || []).map((c) => `<tr><td><b>${E(c.titre)}</b><br><small>${E(c.annonceur)}</small></td><td>${c.actif ? E(ST[c.statut] || c.statut) : "Coupée"}</td><td>${tot[c.id]?.v || 0}</td><td>${tot[c.id]?.c || 0}</td><td>${taux(tot[c.id])}</td><td>${c.annonceur_id ? eur(c.depense_cents) : "-"}</td><td>${L("toggle=" + c.id, c.actif ? "Couper" : "Rallumer")}</td></tr>`).join("");
+  const sites = Object.entries(parSite).filter(([h]) => !MES_SITES.some((m) => m[0] === h)).sort((a, b) => b[1].v - a[1].v).map(([h, o]) => `<tr><td>${E(h)}</td><td>${o.v}</td><td>${o.c}</td><td>${taux(o)}</td></tr>`).join("");
   const jours = Object.entries(parJour).sort((a, b) => b[0].localeCompare(a[0])).slice(0, 14).map(([d, o]) => `<tr><td>${E(d)}</td><td>${o.v}</td><td>${o.c}</td><td>${taux(o)}</td></tr>`).join("");
+  const anl = (ans || []).map((a) => `<tr><td>${E(a.email)}</td><td>${E(a.nom || "")}</td><td>${eur(a.credit_cents)}</td><td>${E(String(a.created_at).slice(0, 10))}</td></tr>`).join("");
+  const encaisse = (pay || []).filter((p) => !p.rembourse).reduce((s, p) => s + p.cents, 0);
+  const pl = (pay || []).map((p) => `<tr><td>${E(String(p.created_at).slice(0, 10))}</td><td>${E(p.email)}</td><td>${eur(p.cents)}${p.rembourse ? " (remboursé)" : ""}</td></tr>`).join("");
   const dems = (dem || []).map((d) => `<li><b>${E(d.nom)}</b> (${E(d.email)}) ${E(d.site)}<br>${E(d.message)}<br><small>${E(String(d.created_at).slice(0, 16).replace("T", " "))}</small></li>`).join("") || "<li>Aucune pour l'instant.</li>";
+  const vide = (n: number) => `<tr><td colspan=${n}>Pas encore de données.</td></tr>`;
   const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Encarto : tableau de bord</title>
-<style>body{font:15px/1.5 system-ui,sans-serif;margin:0;background:#f4f1ec;color:#1d1b18}main{max-width:900px;margin:auto;padding:16px}h1{font-size:22px}h2{font-size:17px;margin-top:28px}.t{overflow-x:auto;background:#fff;border-radius:12px;border:1px solid #e5ded3}table{border-collapse:collapse;width:100%}td,th{padding:8px 10px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}th{font-size:13px;color:#6b6358}small{color:#6b6358}a{color:#b4432b}ul{background:#fff;border-radius:12px;padding:12px 28px;border:1px solid #e5ded3}</style></head><body><main>
-<h1>Encarto : 30 derniers jours</h1>
-<h2>Annonces</h2><div class="t"><table><tr><th>Annonce</th><th>Mention</th><th>État</th><th>Vues</th><th>Clics</th><th>Taux</th><th></th></tr>${rows}</table></div>
-<h2>Par site</h2><div class="t"><table><tr><th>Site</th><th>Vues</th><th>Clics</th><th>Taux</th></tr>${sites || "<tr><td colspan=4>Pas encore de données.</td></tr>"}</table></div>
-<h2>Par jour</h2><div class="t"><table><tr><th>Jour</th><th>Vues</th><th>Clics</th><th>Taux</th></tr>${jours || "<tr><td colspan=4>Pas encore de données.</td></tr>"}</table></div>
-<h2>Demandes d'annonceurs</h2><ul>${dems}</ul></main></body></html>`;
+<style>body{font:15px/1.5 system-ui,sans-serif;margin:0;background:#EEF3F7;color:#10253F}main{max-width:900px;margin:auto;padding:16px}h1{font-size:22px}h2{font-size:17px;margin-top:28px}.t{overflow-x:auto;background:#fff;border-radius:12px;border:1px solid #D5DEE7}table{border-collapse:collapse;width:100%}td,th{padding:8px 10px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}th{font-size:13px;color:#4A5B70}small{color:#4A5B70}a{color:#10253F;font-weight:600}ul{background:#fff;border-radius:12px;padding:12px 28px;border:1px solid #D5DEE7}.att{background:#fff;border:2px solid #FFB703;border-radius:12px;padding:12px 14px;margin:0 0 10px}.att img{max-width:220px;border-radius:8px;display:block;margin:0 0 8px}.k{display:flex;gap:10px;flex-wrap:wrap}.k div{background:#fff;border:1px solid #D5DEE7;border-radius:12px;padding:10px 14px}.k b{font-size:20px;display:block}</style></head><body><main>
+<h1>Encarto : tableau de bord</h1>
+<div class="k"><div><b>${(ans || []).length}</b>annonceurs</div><div><b>${eur(encaisse)}</b>encaissés (20 derniers paiements)</div><div><b>${(camps || []).filter((c) => c.statut === "attente").length}</b>à valider</div></div>
+<h2>Mes sites</h2><div class="t"><table><tr><th>Site</th><th>Visiteurs aujourd'hui</th><th>Visiteurs 7 jours</th><th>Affichages encart (30 j)</th><th>Clics</th><th>Taux</th><th>Gagné (30 j)</th></tr>${mes}</table></div>
+<h2 id="attente">Annonces à valider</h2>${attente}
+<h2>Annonces (30 derniers jours)</h2><div class="t"><table><tr><th>Annonce</th><th>État</th><th>Vues</th><th>Clics</th><th>Taux</th><th>Dépensé</th><th></th></tr>${rows}</table></div>
+<h2>Annonceurs</h2><div class="t"><table><tr><th>E-mail</th><th>Nom</th><th>Crédit</th><th>Inscrit le</th></tr>${anl || vide(4)}</table></div>
+<h2>Paiements</h2><div class="t"><table><tr><th>Date</th><th>E-mail</th><th>Montant</th></tr>${pl || vide(3)}</table></div>
+<h2>Autres sites</h2><div class="t"><table><tr><th>Site</th><th>Vues</th><th>Clics</th><th>Taux</th></tr>${sites || vide(4)}</table></div>
+<h2>Par jour</h2><div class="t"><table><tr><th>Jour</th><th>Vues</th><th>Clics</th><th>Taux</th></tr>${jours || vide(4)}</table></div>
+<h2>Messages reçus</h2><ul>${dems}</ul></main></body></html>`;
   return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
 }
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
   const url = new URL(req.url);
-  const a = url.searchParams.get("a");
+  const a = url.searchParams.get("a") || "";
   const ua = req.headers.get("user-agent") || "";
+  const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim();
   try {
     if (a === "serve") {
       const host = hostOf(url.searchParams.get("h")) || hostOf(req.headers.get("origin"));
       if (!HOSTS.includes(host)) return json([]);
       const n = Math.min(3, Math.max(1, Number(url.searchParams.get("n")) || 1));
       const l = await serve(host, n);
-      return json(l.map((c) => ({ id: c.id, titre: c.titre, texte: c.texte, image: c.image, cta: c.cta, label: c.label })));
+      return json(l.map((c: any) => ({ id: c.id, titre: c.titre, texte: c.texte, image: c.image, cta: c.cta, label: c.label })));
     }
     if (a === "v" || a === "c") {
       const id = Number(url.searchParams.get("id")); const host = hostOf(url.searchParams.get("h"));
-      const { data: c } = await sb.from("enc_campagnes").select("id,lien").eq("id", id).maybeSingle();
-      if (c && HOSTS.includes(host) && !BOT.test(ua) && url.searchParams.get("moi") !== "1") await sb.rpc("enc_hit", { p_cid: c.id, p_host: host, p_kind: a });
+      const { data: c } = await sb.from("enc_campagnes").select("id,lien,annonceur_id,modele").eq("id", id).maybeSingle();
+      const compte = c && HOSTS.includes(host) && !BOT.test(ua) && url.searchParams.get("moi") !== "1";
+      if (compte) {
+        // un même visiteur n'est compté (et facturé) qu'une fois par jour et par annonce
+        const iph = (await sha("enci|" + ip + "|" + ua)).slice(0, 32);
+        const { error } = await sb.from(a === "v" ? "enc_vus" : "enc_clics").insert({ cid: c.id, iph, day: today() });
+        if (!error) {
+          await sb.rpc("enc_hit", { p_cid: c.id, p_host: host, p_kind: a });
+          const payant = c.annonceur_id && ((a === "c" && c.modele !== "cpm") || (a === "v" && c.modele === "cpm" && (await sb.rpc("enc_vue_cpm", { p_cid: c.id })).data === true));
+          if (payant) {
+            const cents = UNITE(c.modele);
+            const { data: ok } = await sb.rpc("enc_debit", { p_cid: c.id, p_cents: cents });
+            if (ok) await sb.rpc("enc_gain", { p_cid: c.id, p_host: host, p_cents: cents });
+          }
+        }
+      }
       if (a === "v") return new Response(null, { status: 204, headers: CORS });
-      if (!c) return new Response("Annonce introuvable", { status: 404 });
+      if (!c) return new Response(null, { status: 302, headers: { Location: PAGE } });
       const dest = new URL(c.lien);
-      if (!dest.searchParams.has("src")) dest.searchParams.set("src", "encarto");
       dest.searchParams.set("utm_source", "encarto"); dest.searchParams.set("utm_medium", host || "inconnu");
       return new Response(null, { status: 302, headers: { Location: dest.toString(), "Cache-Control": "no-store" } });
     }
+    if (a === "ping" && req.method === "POST") return await ping(url.searchParams.get("k") || "", await req.text());
     if (a === "demande" && req.method === "POST") {
       const b = await req.json().catch(() => ({}));
-      const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim();
-      const nom = String(b.nom || "").slice(0, 120), email = String(b.email || "").slice(0, 160), site = String(b.site || "").slice(0, 200), message = String(b.message || "").slice(0, 2000);
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !message.trim()) return json({ ok: false, err: "champs" }, 400);
-      const depuis = new Date(Date.now() - 864e5).toISOString();
-      const { count } = await sb.from("enc_demandes").select("id", { count: "exact", head: true }).eq("ip", ip).gte("created_at", depuis);
+      const nom = t(b.nom, 120), email = t(b.email, 160), site = t(b.site, 200), message = t(b.message, 2000);
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !message) return json({ ok: false, err: "champs" }, 400);
+      const { count } = await sb.from("enc_demandes").select("id", { count: "exact", head: true }).eq("ip", ip).gte("created_at", new Date(Date.now() - 864e5).toISOString());
       if ((count || 0) >= 3) return json({ ok: false, err: "limite" }, 429);
       await sb.from("enc_demandes").insert({ nom, email, site, message, ip });
-      await mail("Encarto : nouvelle demande d'annonceur", `<p><b>${E(nom)}</b> (${E(email)})</p><p>Site : ${E(site)}</p><p>${E(message).replace(/\n/g, "<br>")}</p>`);
+      await envoyer(ALERTE, "Encarto : nouveau message", gab("Nouveau message", P(`<b>${E(nom)}</b> (${E(email)})`) + P(`Site : ${E(site)}`) + P(E(message).replace(/\n/g, "<br>"))));
       return json({ ok: true });
     }
     if (a === "admin") return await admin(url);
+    if (req.method === "POST") { const b = await req.json().catch(() => ({})); return await annonceurs(req, a, b, ip); }
     return json({ ok: true, service: "encarto" });
   } catch (e) {
     console.log("encarto", String(e).slice(0, 300));

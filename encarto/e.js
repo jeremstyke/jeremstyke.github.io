@@ -5,7 +5,8 @@
   var H = location.hostname.replace(/^www\./, '');
   function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   var MOI = (ls('aff_moi') === '1' || ls('vcs_moi') === '1') ? '&moi=1' : '';
-  if (document.querySelector('[data-encarto="off"]')) return;
+  if (document.querySelector('[data-encarto="off"],[data-tool]')) return; // pas sur les pages outils
+  if (!/^fr/i.test(document.documentElement.lang || 'fr')) return; // annonces en français uniquement
 
   function zone() {
     return document.querySelector('[data-encarto]') || document.querySelector('article') ||
@@ -24,17 +25,17 @@
   function css() {
     var s = document.createElement('style');
     s.textContent =
-      '.encarto{margin:1.6em 0;font:inherit;color:inherit;clear:both}' +
-      '.encarto a.enc-a{position:relative;display:flex;gap:14px;align-items:center;padding:14px 16px 14px 14px;border:1px solid rgba(127,127,127,.25);border-left:5px solid #FFB703;border-radius:12px;background:rgba(127,127,127,.04);color:inherit;text-decoration:none}' +
-      '.encarto a.enc-a:hover{background:rgba(127,127,127,.09)}' +
+      '.encarto{margin:1.6em 0;border:1px solid rgba(127,127,127,.28);border-radius:12px;overflow:hidden;background:rgba(127,127,127,.05);font:inherit;color:inherit}' +
+      '.encarto a.enc-a{display:grid;grid-template-columns:1fr;color:inherit;text-decoration:none}' +
+      '.encarto img{display:block;width:100%;aspect-ratio:1200/630;object-fit:cover;background:rgba(127,127,127,.12)}' +
+      '.encarto .enc-b{padding:12px 14px 14px}' +
+      '.encarto .enc-l{font-size:.75em;opacity:.7;margin:0 0 4px}' +
+      '.encarto .enc-t{font-weight:700;font-size:1.05em;line-height:1.3;margin:0 0 4px}' +
+      '.encarto .enc-x{font-size:.92em;line-height:1.45;margin:0 0 10px;opacity:.85}' +
+      '.encarto .enc-c{display:inline-block;padding:7px 14px;border:1.5px solid currentColor;border-radius:999px;font-weight:600;font-size:.9em}' +
+      '.encarto a.enc-a:hover .enc-c{background:rgba(127,127,127,.12)}' +
       '.encarto a.enc-a:focus-visible{outline:3px solid currentColor;outline-offset:2px}' +
-      '.encarto img{flex:0 0 auto;width:84px;height:84px;object-fit:cover;border-radius:10px;background:rgba(127,127,127,.12)}' +
-      '.encarto .enc-b{flex:1;min-width:0}' +
-      '.encarto .enc-l{display:inline-block;font-size:.7em;font-weight:600;letter-spacing:.02em;padding:1px 8px;border-radius:999px;background:rgba(127,127,127,.14);opacity:.85;margin:0 0 6px}' +
-      '.encarto .enc-t{font-weight:700;font-size:1.02em;line-height:1.3;margin:0 0 3px}' +
-      '.encarto .enc-x{font-size:.9em;line-height:1.45;margin:0 0 6px;opacity:.8}' +
-      '.encarto .enc-c{font-weight:700;font-size:.9em;text-decoration:underline;text-underline-offset:3px}' +
-      '@media(min-width:600px){.encarto img{width:120px;height:120px}.encarto a.enc-a{gap:18px}}';
+      '@media(min-width:600px){.encarto a.enc-a{grid-template-columns:200px 1fr}.encarto img{height:100%;aspect-ratio:auto;min-height:120px}}';
     document.head.appendChild(s);
   }
   function el(t, c, txt) { var e = document.createElement(t); if (c) e.className = c; if (txt) e.textContent = txt; return e; }
