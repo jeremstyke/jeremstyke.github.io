@@ -97,6 +97,12 @@ T = {
  "ad2t": ("Gagnez de l'argent avec votre site", "Earn money with your website"),
  "ad2x": ("Une ligne de code et vous touchez 50 % des revenus des annonces.", "One line of code and you earn 50% of the ad revenue."),
  "ad2c": ("Inscrire mon site", "Add my website"),
+ "nav_fmt": ("Formats", "Formats"), "fm_h": ("Nos formats", "Our formats"),
+ "fm1t": ("Dans l'article", "In the article"), "fm1": ("Entre deux paragraphes, placé automatiquement.", "Between two paragraphs, placed automatically."),
+ "fm2t": ("À l'emplacement choisi", "In a chosen slot"), "fm2": ("Barre latérale, sous un outil, bas de page.", "Sidebar, under a tool, bottom of the page."),
+ "fm3t": ("Flottant en bas", "Floating at the bottom"), "fm3": ("Petite barre après un défilement, fermable.", "Small bar after scrolling, closable."),
+ "fm4t": ("Plein écran", "Full screen"), "fm4": ("Entre deux pages, fermable tout de suite.", "Between two pages, closable right away."),
+ "fm_all": ("Voir tous les formats en détail", "See all formats in detail"),
  "nbfmt": ("fr-FR", "en-GB"),
 }
 
@@ -164,7 +170,18 @@ textarea{min-height:100px;resize:vertical}
 footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--mut)}
 footer .w{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
 footer nav{display:flex;flex-wrap:wrap;gap:8px 18px}footer a{color:var(--mut);text-decoration:none}footer a:hover{color:var(--ink)}
-@media(min-width:720px){.demo{grid-template-columns:1fr 240px}.two{grid-template-columns:1fr 1fr}.q{grid-template-columns:1fr 1fr}.hero{padding:96px 0 64px}}
+.fm4{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.fm{display:block;text-decoration:none;color:var(--txt)}.fm b{display:block;color:var(--ink);font-size:15px;margin:10px 0 2px}.fm>span:not(.mini){display:block;font-size:14px;line-height:1.45}
+.fm:hover b{text-decoration:underline}
+.mini{position:relative;display:block;height:150px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:16px 14px;overflow:hidden}
+.mini i{display:block;height:7px;border-radius:4px;background:#E9ECF0;margin:0 0 8px}
+.mini b{display:block;margin:0}
+.m-art b{height:34px;border-radius:6px;background:#D7EEE8;border:1px solid #9FD3C6;margin:6px 0 12px}
+.m-side{padding-right:42%}.m-side b{position:absolute;right:12px;top:16px;width:34%;height:70px;border-radius:6px;background:#D7EEE8;border:1px solid #9FD3C6}
+.m-fl b{position:absolute;left:10px;right:10px;bottom:10px;height:22px;border-radius:6px;background:#D7EEE8;border:1px solid #9FD3C6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+.m-pe:after{content:"";position:absolute;inset:0;background:rgba(17,24,39,.45)}.m-pe b{position:absolute;z-index:1;left:22%;right:22%;top:24px;bottom:24px;border-radius:8px;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.m-pe b:before{content:"";position:absolute;left:8px;right:8px;top:8px;height:45%;border-radius:5px;background:#D7EEE8}
+@media(min-width:720px){.fm4{grid-template-columns:repeat(4,1fr)}.demo{grid-template-columns:1fr 240px}.two{grid-template-columns:1fr 1fr}.q{grid-template-columns:1fr 1fr}.hero{padding:96px 0 64px}}
 """
 
 def page(i):
@@ -203,7 +220,7 @@ def page(i):
 <body>
 <header class="top"><div class="w">
 <a class="logo" href="./"><i aria-hidden="true"></i>encarto</a>
-<div class="r">{lang}<a href="compte/" style="margin-left:6px">{t('login')}</a></div>
+<div class="r"><a href="formats/">{t('nav_fmt')}</a>{lang}<a href="compte/" style="margin-left:6px">{t('login')}</a></div>
 </div></header>
 <main>
 <section class="hero"><div class="w">
@@ -219,6 +236,17 @@ def page(i):
 <div class="side"><p class="dl">{t('d_side')}</p>{ad(1)}</div>
 </div>
 <p class="cap">{t('cap')}</p></div>
+</div></section>
+
+<section class="sc" id="formats"><div class="w">
+<h2>{t('fm_h')}</h2>
+<div class="fm4">
+<a class="fm" href="formats/#article"><span class="mini m-art"><i></i><i></i><b></b><i></i></span><b>{t('fm1t')}</b><span>{t('fm1')}</span></a>
+<a class="fm" href="formats/#emplacement"><span class="mini m-side"><i></i><i></i><i></i><b></b></span><b>{t('fm2t')}</b><span>{t('fm2')}</span></a>
+<a class="fm" href="formats/#flottant"><span class="mini m-fl"><i></i><i></i><i></i><b></b></span><b>{t('fm3t')}</b><span>{t('fm3')}</span></a>
+<a class="fm" href="formats/#plein-ecran"><span class="mini m-pe"><i></i><i></i><i></i><b></b></span><b>{t('fm4t')}</b><span>{t('fm4')}</span></a>
+</div>
+<p style="margin:22px 0 0;font-size:15px"><a href="formats/">{t('fm_all')}</a></p>
 </div></section>
 
 <section class="sc" id="tarifs"><div class="w two">
@@ -256,7 +284,7 @@ def page(i):
 
 <footer><div class="w">
 <span>Encarto</span>
-<nav><a href="compte/">{t('ft_adv2')}</a><a href="editeur/">{t('ft_pub2')}</a><a href="parrainage/">{t('ft_ref')}</a><a href="mentions-legales/">{t('ft_legal')}</a></nav>
+<nav><a href="formats/">{t('nav_fmt')}</a><a href="compte/">{t('ft_adv2')}</a><a href="editeur/">{t('ft_pub2')}</a><a href="parrainage/">{t('ft_ref')}</a><a href="mentions-legales/">{t('ft_legal')}</a></nav>
 </div></footer>
 <script>
 (function(){{var p=new URLSearchParams(location.search).get('p');if(p)try{{localStorage.setItem('enc_p',p)}}catch(e){{}}}})();
