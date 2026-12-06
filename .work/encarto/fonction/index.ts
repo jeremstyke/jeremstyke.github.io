@@ -1,6 +1,7 @@
 // Encarto : régie d'encarts sponsorisés en libre-service (6 déc 2026).
 // Diffusion : a=serve (1 à 3 annonces), a=v (affichage vu), a=c (clic, débit 0,20 € pour une annonce payante, puis redirection).
 // Annonceurs (POST JSON) : code, login, moi, campagne, pause, suppr, image, profil, supprimer_compte, logout.
+// Éditeurs (POST JSON) : ed_etat, ed_site, ed_suppr_site, ed_paypal, ed_retrait (50 % des gains reversés, retrait dès 10 €).
 // Paiement : a=ping&k=... (relais gumroad-ping) crédite le compte. Admin : a=admin&k=... (clé admin_key dans enc_cfg).
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
@@ -55,6 +56,22 @@ function gab(titre: string, corps: string, bouton?: [string, string]) {
 const P = (s: string) => `<p style="margin:0 0 10px;line-height:1.5">${s}</p>`;
 const ALERTE = "juryjeremy@gmail.com";
 
+// Sites d'éditeurs validés (cache 60 s)
+let EXT: { t: number; m: Record<string, string> } = { t: 0, m: {} };
+async function sitesEditeurs() {
+  if (Date.now() - EXT.t < 60e3) return EXT.m;
+  const { data } = await sb.from("enc_sites").select("domaine,theme").eq("statut", "actif");
+  const m: Record<string, string> = {}; (data || []).forEach((x) => { m[x.domaine] = x.theme; });
+  EXT = { t: Date.now(), m }; return m;
+}
+async function autorise(host: string) { return HOSTS.includes(host) || !!(await sitesEditeurs())[host]; }
+async function themesDe(host: string) {
+  const l = Object.entries(THEMES).filter(([, v]) => v.sites.includes(host)).map(([k]) => k);
+  const e = (await sitesEditeurs())[host]; if (e) l.push(e);
+  return l;
+}
+function domaineDe(v: string) { return hostOf(v).toLowerCase(); }
+
 function sitesDe(themes: string[]) {
   if (!themes.length || themes.includes("tous")) return ["*"];
   return [...new Set(themes.flatMap((k) => THEMES[k]?.sites || []))];
@@ -62,10 +79,10 @@ function sitesDe(themes: string[]) {
 
 // ---------- Diffusion ----------
 async function serve(host: string, n: number) {
-  const d = today();
-  const { data } = await sb.from("enc_campagnes").select("id,titre,texte,image,cta,label,sites,exclure,poids,debut,fin,annonceur_id,modele,statut,enc_annonceurs(credit_cents)").eq("actif", true);
+  const d = today(); const th = await themesDe(host);
+  const { data } = await sb.from("enc_campagnes").select("id,titre,texte,image,cta,label,sites,themes,exclure,poids,debut,fin,annonceur_id,modele,statut,enc_annonceurs(credit_cents)").eq("actif", true);
   const ok = (data || []).filter((c: any) =>
-    (c.sites.includes("*") || c.sites.includes(host)) && !c.exclure.includes(host) &&
+    (c.sites.includes("*") || c.sites.includes(host) || (c.themes || []).some((k: string) => th.includes(k))) && !c.exclure.includes(host) &&
     (!c.debut || c.debut <= d) && (!c.fin || c.fin >= d) &&
     (c.annonceur_id == null || (c.statut === "active" && (c.enc_annonceurs?.credit_cents || 0) >= UNITE(c.modele))));
   const pick = (l: any[], k: number, out: any[]) => {
@@ -181,10 +198,65 @@ async function annonceurs(req: Request, a: string, b: any, ip: string) {
     else if (c.statut === "active" || c.statut === "pause") await sb.from("enc_campagnes").update({ statut: c.statut === "active" ? "pause" : "active" }).eq("id", id);
     return json({ ok: true, etat: await etat(an) });
   }
+  if (a.startsWith("ed_")) return await editeur(a, b, an);
   if (a === "supprimer_compte") {
     await sb.from("enc_annonceurs").delete().eq("id", an.id);
     await envoyer(ALERTE, `Encarto : compte supprimé (${an.email})`, gab("Compte supprimé", P(`${E(an.email)} a supprimé son compte. Crédit restant perdu : ${eur(an.credit_cents)}.`)));
     return json({ ok: true });
+  }
+  return json({ ok: false, err: "action" }, 400);
+}
+
+// ---------- Éditeurs ----------
+async function edEtat(an: any) {
+  const { data: sites } = await sb.from("enc_sites").select("*").eq("compte_id", an.id).order("id");
+  const doms = (sites || []).map((x) => x.domaine);
+  const parH: Record<string, { v: number; c: number; g: number; g30: number }> = {};
+  if (doms.length) {
+    const depuis = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
+    const { data } = await sb.from("enc_stats").select("host,day,vues,clics,gains_cents").in("host", doms);
+    for (const s of data || []) { const o = (parH[s.host] ||= { v: 0, c: 0, g: 0, g30: 0 }); o.v += s.vues; o.c += s.clics; o.g += s.gains_cents || 0; if (s.day >= depuis) o.g30 += s.gains_cents || 0; }
+  }
+  const part = an.part || 50;
+  const gagne = Math.floor(Object.values(parH).reduce((t, o) => t + o.g, 0) * part / 100);
+  const { data: ret } = await sb.from("enc_retraits").select("id,cents,statut,created_at,paye_le").eq("compte_id", an.id).order("id", { ascending: false });
+  const retire = (ret || []).filter((r) => r.statut !== "refuse").reduce((t, r) => t + r.cents, 0);
+  return {
+    part, paypal: an.paypal || "", gagne_cents: gagne, solde_cents: Math.max(0, gagne - retire), seuil_cents: 1000,
+    themes: Object.entries(THEMES).map(([k, v]) => ({ k, nom: v.nom })),
+    sites: (sites || []).map((x) => ({ id: x.id, domaine: x.domaine, theme: x.theme, statut: x.statut, motif: x.motif, vues: parH[x.domaine]?.v || 0, clics: parH[x.domaine]?.c || 0, gains_cents: Math.floor((parH[x.domaine]?.g || 0) * part / 100), gains30_cents: Math.floor((parH[x.domaine]?.g30 || 0) * part / 100) })),
+    retraits: ret || [],
+  };
+}
+async function editeur(a: string, b: any, an: any) {
+  if (a === "ed_etat") return json({ ok: true, ed: await edEtat(an) });
+  if (a === "ed_site") {
+    const dom = domaineDe(t(b.domaine, 200)), theme = t(b.theme, 30);
+    if (!dom || !dom.includes(".") || HOSTS.includes(dom)) return json({ ok: false, err: "domaine" }, 400);
+    if (!THEMES[theme]) return json({ ok: false, err: "theme" }, 400);
+    const { count } = await sb.from("enc_sites").select("id", { count: "exact", head: true }).eq("compte_id", an.id);
+    if ((count || 0) >= 10) return json({ ok: false, err: "max" }, 400);
+    const { error } = await sb.from("enc_sites").insert({ compte_id: an.id, domaine: dom, theme });
+    if (error) return json({ ok: false, err: "deja" }, 400);
+    const k = await cfg("admin_key");
+    await envoyer(ALERTE, `Encarto : site à valider (${dom})`, gab("Nouveau site éditeur", P(`${E(an.email)} veut afficher Encarto sur <b>${E(dom)}</b> (thème : ${E(THEMES[theme].nom)}).`) + P("Vérifie que le site est en français, avec du vrai contenu, sans trafic acheté."), ["Ouvrir le tableau de bord", `https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/encarto?a=admin&k=${k}#sites`]));
+    return json({ ok: true, ed: await edEtat(an) });
+  }
+  if (a === "ed_suppr_site") { await sb.from("enc_sites").delete().eq("id", Number(b.id) || 0).eq("compte_id", an.id); EXT.t = 0; return json({ ok: true, ed: await edEtat(an) }); }
+  if (a === "ed_paypal") {
+    const pp = t(b.paypal, 160).toLowerCase();
+    if (pp && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(pp)) return json({ ok: false, err: "email" }, 400);
+    await sb.from("enc_annonceurs").update({ paypal: pp || null }).eq("id", an.id);
+    return json({ ok: true, ed: await edEtat({ ...an, paypal: pp }) });
+  }
+  if (a === "ed_retrait") {
+    const ed = await edEtat(an);
+    if (!an.paypal) return json({ ok: false, err: "paypal" }, 400);
+    if (ed.solde_cents < ed.seuil_cents) return json({ ok: false, err: "seuil" }, 400);
+    await sb.from("enc_retraits").insert({ compte_id: an.id, email: an.email, paypal: an.paypal, cents: ed.solde_cents });
+    const k = await cfg("admin_key");
+    await envoyer(ALERTE, `Encarto : retrait demandé (${eur(ed.solde_cents)})`, gab("Retrait à payer", P(`${E(an.email)} demande ${eur(ed.solde_cents)} sur le PayPal ${E(an.paypal)}.`) + P("Paie-le depuis ton PayPal, puis marque-le comme payé dans le tableau de bord."), ["Ouvrir le tableau de bord", `https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/encarto?a=admin&k=${k}#retraits`]));
+    return json({ ok: true, ed: await edEtat(an) });
   }
   return json({ ok: false, err: "action" }, 400);
 }
@@ -229,6 +301,25 @@ async function admin(url: URL) {
   const k = url.searchParams.get("k") || "";
   if (!k || k !== await cfg("admin_key")) return new Response("Accès refusé", { status: 403 });
   const back = new Response(null, { status: 303, headers: { Location: `?a=admin&k=${k}` } });
+  const vs = url.searchParams.get("valider_site"), rs = url.searchParams.get("refuser_site"), pr = url.searchParams.get("paye");
+  if (vs || rs) {
+    const { data: si } = await sb.from("enc_sites").select("id,domaine,enc_annonceurs(email)").eq("id", Number(vs || rs)).maybeSingle();
+    if (si) {
+      await sb.from("enc_sites").update(vs ? { statut: "actif", motif: null } : { statut: "refuse", motif: "Le site ne correspond pas à nos critères (site en français, contenu original, vrais visiteurs)." }).eq("id", si.id);
+      EXT.t = 0;
+      const em = (si as any).enc_annonceurs?.email;
+      if (em) await envoyer(em, vs ? `Votre site ${si.domaine} est accepté sur Encarto` : `Votre site ${si.domaine} n'a pas été accepté`, gab(vs ? "Site accepté" : "Site non accepté", vs ? P(`${E(si.domaine)} peut maintenant afficher des encarts. Collez le code de votre espace éditeur sur votre site si ce n'est pas déjà fait.`) : P("Votre site ne correspond pas à nos critères (site en français, contenu original, vrais visiteurs)."), ["Ouvrir mon espace éditeur", PAGE + "editeur/"]));
+    }
+    return back;
+  }
+  if (pr) {
+    const { data: r } = await sb.from("enc_retraits").select("*").eq("id", Number(pr)).maybeSingle();
+    if (r && r.statut === "demande") {
+      await sb.from("enc_retraits").update({ statut: "paye", paye_le: new Date().toISOString() }).eq("id", r.id);
+      if (r.email) await envoyer(r.email, "Votre paiement Encarto est envoyé", gab("Paiement envoyé", P(`${eur(r.cents)} ont été envoyés sur votre compte PayPal ${E(r.paypal)}. Merci de faire partie d'Encarto.`)));
+    }
+    return back;
+  }
   const tg = url.searchParams.get("toggle"), val = url.searchParams.get("valider"), ref = url.searchParams.get("refuser");
   if (tg) {
     const { data } = await sb.from("enc_campagnes").select("actif").eq("id", tg).maybeSingle();
@@ -250,7 +341,7 @@ async function admin(url: URL) {
     return back;
   }
   const depuis = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
-  const [{ data: camps }, { data: st }, { data: dem }, { data: ans }, { data: pay }, { data: v7 }, { data: v1 }] = await Promise.all([
+  const [{ data: camps }, { data: st }, { data: dem }, { data: ans }, { data: pay }, { data: v7 }, { data: v1 }, { data: eds }, { data: rets }] = await Promise.all([
     sb.from("enc_campagnes").select("*").order("id", { ascending: false }),
     sb.from("enc_stats").select("*").gte("day", depuis),
     sb.from("enc_demandes").select("*").order("id", { ascending: false }).limit(20),
@@ -258,6 +349,8 @@ async function admin(url: URL) {
     sb.from("enc_paiements").select("*").order("id", { ascending: false }).limit(20),
     sb.rpc("enc_visites", { p_depuis: new Date(Date.now() - 7 * 864e5).toISOString() }),
     sb.rpc("enc_visites", { p_depuis: new Date(today() + "T00:00:00+01:00").toISOString() }),
+    sb.from("enc_sites").select("*,enc_annonceurs(email)").order("id", { ascending: false }),
+    sb.from("enc_retraits").select("*").order("id", { ascending: false }).limit(30),
   ]);
   const vis = (l: any, k: string) => (l || []).find((x: any) => x.site === k)?.visiteurs || 0;
   const tot: Record<number, { v: number; c: number }> = {}; const parSite: Record<string, { v: number; c: number; g: number }> = {}; const parJour: Record<string, { v: number; c: number }> = {};
@@ -269,10 +362,13 @@ async function admin(url: URL) {
   const taux = (o?: { v: number; c: number }) => o && o.v ? (100 * o.c / o.v).toFixed(1) + " %" : "-";
   const mes = MES_SITES.map(([h, nom, k]) => { const o = parSite[h]; return `<tr><td><b>${E(nom)}</b><br><small>${E(h)}</small></td><td>${vis(v1, k)}</td><td>${vis(v7, k)}</td><td>${o?.v || 0}</td><td>${o?.c || 0}</td><td>${taux(o)}</td><td>${eur(o?.g || 0)}</td></tr>`; }).join("");
   const L = (q: string, txt: string) => `<a href="?a=admin&k=${k}&${q}">${txt}</a>`;
+  const STS: Record<string, string> = { actif: "Actif", attente: "À valider", refuse: "Refusé" };
+  const edl = (eds || []).map((x: any) => { const o = parSite[x.domaine]; return `<tr><td><b>${E(x.domaine)}</b><br><small>${E(x.enc_annonceurs?.email || "")} · ${E(THEMES[x.theme]?.nom || x.theme)}</small></td><td>${E(STS[x.statut] || x.statut)}</td><td>${o?.v || 0}</td><td>${o?.c || 0}</td><td>${eur(o?.g || 0)}</td><td>${x.statut === "attente" ? L("valider_site=" + x.id, "✅ Valider") + " " + L("refuser_site=" + x.id, "❌ Refuser") : x.statut === "actif" ? L("refuser_site=" + x.id, "Retirer") : L("valider_site=" + x.id, "Accepter")}</td></tr>`; }).join("");
+  const rl = (rets || []).map((r) => `<tr><td>${E(String(r.created_at).slice(0, 10))}</td><td>${E(r.email)}<br><small>PayPal : ${E(r.paypal)}</small></td><td>${eur(r.cents)}</td><td>${r.statut === "demande" ? L("paye=" + r.id, "Marquer payé") : r.statut === "paye" ? "Payé le " + E(String(r.paye_le).slice(0, 10)) : E(r.statut)}</td></tr>`).join("");
   const attente = (camps || []).filter((c) => c.statut === "attente").map((c) => `<div class="att">${c.image ? `<img src="${E(c.image)}" alt="">` : ""}<p><b>${E(c.titre)}</b><br>${E(c.texte)}<br><small>${E(c.annonceur)} · ${c.modele === "cpm" ? "CPM" : "CPC"} · bouton « ${E(c.cta)} » · <a href="${E(c.lien)}" target="_blank" rel="noopener">${E(c.lien)}</a> · thèmes : ${E((c.themes || []).join(", ") || "tous")}</small></p><p>${L("valider=" + c.id, "✅ Valider")} &nbsp; ${L("refuser=" + c.id, "❌ Refuser")}</p></div>`).join("") || "<p>Rien à valider.</p>";
   const ST: Record<string, string> = { active: "Active", attente: "À valider", pause: "En pause", refusee: "Refusée" };
   const rows = (camps || []).map((c) => `<tr><td><b>${E(c.titre)}</b><br><small>${E(c.annonceur)}</small></td><td>${c.actif ? E(ST[c.statut] || c.statut) : "Coupée"}</td><td>${tot[c.id]?.v || 0}</td><td>${tot[c.id]?.c || 0}</td><td>${taux(tot[c.id])}</td><td>${c.annonceur_id ? eur(c.depense_cents) : "-"}</td><td>${L("toggle=" + c.id, c.actif ? "Couper" : "Rallumer")}</td></tr>`).join("");
-  const sites = Object.entries(parSite).filter(([h]) => !MES_SITES.some((m) => m[0] === h)).sort((a, b) => b[1].v - a[1].v).map(([h, o]) => `<tr><td>${E(h)}</td><td>${o.v}</td><td>${o.c}</td><td>${taux(o)}</td></tr>`).join("");
+  const sites = Object.entries(parSite).filter(([h]) => !MES_SITES.some((m) => m[0] === h) && !(eds || []).some((x: any) => x.domaine === h)).sort((a, b) => b[1].v - a[1].v).map(([h, o]) => `<tr><td>${E(h)}</td><td>${o.v}</td><td>${o.c}</td><td>${taux(o)}</td></tr>`).join("");
   const jours = Object.entries(parJour).sort((a, b) => b[0].localeCompare(a[0])).slice(0, 14).map(([d, o]) => `<tr><td>${E(d)}</td><td>${o.v}</td><td>${o.c}</td><td>${taux(o)}</td></tr>`).join("");
   const anl = (ans || []).map((a) => `<tr><td>${E(a.email)}</td><td>${E(a.nom || "")}</td><td>${eur(a.credit_cents)}</td><td>${E(String(a.created_at).slice(0, 10))}</td></tr>`).join("");
   const encaisse = (pay || []).filter((p) => !p.rembourse).reduce((s, p) => s + p.cents, 0);
@@ -282,9 +378,11 @@ async function admin(url: URL) {
   const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Encarto : tableau de bord</title>
 <style>body{font:15px/1.5 system-ui,sans-serif;margin:0;background:#EEF3F7;color:#10253F}main{max-width:900px;margin:auto;padding:16px}h1{font-size:22px}h2{font-size:17px;margin-top:28px}.t{overflow-x:auto;background:#fff;border-radius:12px;border:1px solid #D5DEE7}table{border-collapse:collapse;width:100%}td,th{padding:8px 10px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}th{font-size:13px;color:#4A5B70}small{color:#4A5B70}a{color:#10253F;font-weight:600}ul{background:#fff;border-radius:12px;padding:12px 28px;border:1px solid #D5DEE7}.att{background:#fff;border:2px solid #FFB703;border-radius:12px;padding:12px 14px;margin:0 0 10px}.att img{max-width:220px;border-radius:8px;display:block;margin:0 0 8px}.k{display:flex;gap:10px;flex-wrap:wrap}.k div{background:#fff;border:1px solid #D5DEE7;border-radius:12px;padding:10px 14px}.k b{font-size:20px;display:block}</style></head><body><main>
 <h1>Encarto : tableau de bord</h1>
-<div class="k"><div><b>${(ans || []).length}</b>annonceurs</div><div><b>${eur(encaisse)}</b>encaissés (20 derniers paiements)</div><div><b>${(camps || []).filter((c) => c.statut === "attente").length}</b>à valider</div></div>
+<div class="k"><div><b>${(ans || []).length}</b>annonceurs</div><div><b>${eur(encaisse)}</b>encaissés (20 derniers paiements)</div><div><b>${(camps || []).filter((c) => c.statut === "attente").length}</b>annonces à valider</div><div><b>${(eds || []).filter((x: any) => x.statut === "attente").length}</b>sites à valider</div><div><b>${(rets || []).filter((r) => r.statut === "demande").length}</b>retraits à payer</div></div>
 <h2>Mes sites</h2><div class="t"><table><tr><th>Site</th><th>Visiteurs aujourd'hui</th><th>Visiteurs 7 jours</th><th>Affichages encart (30 j)</th><th>Clics</th><th>Taux</th><th>Gagné (30 j)</th></tr>${mes}</table></div>
 <h2 id="attente">Annonces à valider</h2>${attente}
+<h2 id="sites">Sites des éditeurs</h2><div class="t"><table><tr><th>Site</th><th>État</th><th>Affichages (30 j)</th><th>Clics</th><th>Généré (30 j)</th><th></th></tr>${edl || vide(6)}</table></div>
+<h2 id="retraits">Retraits des éditeurs</h2><div class="t"><table><tr><th>Date</th><th>Éditeur</th><th>Montant</th><th></th></tr>${rl || vide(4)}</table></div>
 <h2>Annonces (30 derniers jours)</h2><div class="t"><table><tr><th>Annonce</th><th>État</th><th>Vues</th><th>Clics</th><th>Taux</th><th>Dépensé</th><th></th></tr>${rows}</table></div>
 <h2>Annonceurs</h2><div class="t"><table><tr><th>E-mail</th><th>Nom</th><th>Crédit</th><th>Inscrit le</th></tr>${anl || vide(4)}</table></div>
 <h2>Paiements</h2><div class="t"><table><tr><th>Date</th><th>E-mail</th><th>Montant</th></tr>${pl || vide(3)}</table></div>
@@ -303,7 +401,7 @@ Deno.serve(async (req) => {
   try {
     if (a === "serve") {
       const host = hostOf(url.searchParams.get("h")) || hostOf(req.headers.get("origin"));
-      if (!HOSTS.includes(host)) return json([]);
+      if (!(await autorise(host))) return json([]);
       const n = Math.min(3, Math.max(1, Number(url.searchParams.get("n")) || 1));
       const l = await serve(host, n);
       return json(l.map((c: any) => ({ id: c.id, titre: c.titre, texte: c.texte, image: c.image, cta: c.cta, label: c.label })));
@@ -311,7 +409,7 @@ Deno.serve(async (req) => {
     if (a === "v" || a === "c") {
       const id = Number(url.searchParams.get("id")); const host = hostOf(url.searchParams.get("h"));
       const { data: c } = await sb.from("enc_campagnes").select("id,lien,annonceur_id,modele").eq("id", id).maybeSingle();
-      const compte = c && HOSTS.includes(host) && !BOT.test(ua) && url.searchParams.get("moi") !== "1";
+      const compte = c && (await autorise(host)) && !BOT.test(ua) && url.searchParams.get("moi") !== "1";
       if (compte) {
         // un même visiteur n'est compté (et facturé) qu'une fois par jour et par annonce
         const iph = (await sha("enci|" + ip + "|" + ua)).slice(0, 32);
