@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My publisher dashboard: Encarto</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='6' width='28' height='20' rx='5' fill='%230E7C6B'/%3E%3Crect x='5.5' y='9.5' width='21' height='13' rx='2' fill='none' stroke='%2310253F' stroke-width='2' stroke-dasharray='3 2.5'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#10253F;--muted:#4A5B70;--bg:#EEF3F7;--card:#fff;--acc:#0E7C6B;--line:#D5DEE7;--ok:#1E7A4C;--err:#B3261E}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px 40px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0}header span{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 14px;font-size:14px;text-align:right}header span a{margin:0!important}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.02em;text-decoration:none;color:var(--ink)}
+.logo i{width:32px;height:22px;border-radius:6px;background:var(--acc);position:relative;display:inline-block}
+.logo i:after{content:"";position:absolute;left:6px;right:6px;top:6px;height:2px;background:#fff;border-radius:2px;box-shadow:0 5px 0 #fff}
+h1{font-size:26px;letter-spacing:-.02em;margin:6px 0 14px}
+h2{font-size:20px;letter-spacing:-.01em;margin:30px 0 12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.btn{display:inline-block;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.jaune{background:var(--acc);color:#fff}
+.btn.petit{padding:6px 12px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+.lien{background:none;border:0;padding:0;font:inherit;color:var(--ink);text-decoration:underline;cursor:pointer}
+.btn:focus-visible,.lien:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+label.f{display:block;font-weight:600;margin:0 0 14px}
+label.f input,label.f textarea{display:block;width:100%;margin-top:5px;font:inherit;padding:10px 12px;border:1.5px solid #B9C5D1;border-radius:10px;background:#fff;color:var(--ink)}
+label.f small{font-weight:400;color:var(--muted)}
+.msg{margin:10px 0 0;font-weight:600}.msg.ok{color:var(--ok)}.msg.err{color:var(--err)}
+.credit{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.credit b{font-size:34px;letter-spacing:-.02em;display:block;line-height:1.1}
+.credit small{color:var(--muted)}
+.grille{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:860px){.grille{grid-template-columns:1.1fr .9fr}}
+fieldset{border:0;margin:0 0 14px;padding:0}
+legend{font-weight:700;margin:0 0 8px}
+.choix{display:flex;flex-wrap:wrap;gap:8px}
+.choix label{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer;font-weight:600;font-size:15px;background:#fff}
+.choix input{accent-color:var(--ink)}
+.prev-wrap{position:sticky;top:12px}
+.prev-wrap p.t{font-weight:700;margin:0 0 8px}
+.faux{height:9px;background:#DCE3EA;border-radius:5px;margin:0 0 8px}.faux.c{width:70%}
+/* même rendu que l'encart publié */
+.encarto{margin:14px 0;border:1px solid rgba(127,127,127,.28);border-radius:12px;overflow:hidden;background:rgba(127,127,127,.05)}
+.encarto .enc-a{display:grid;grid-template-columns:1fr;color:inherit;text-decoration:none}
+.encarto img,.encarto .vide{display:block;width:100%;aspect-ratio:1200/630;object-fit:cover;background:rgba(127,127,127,.12)}
+.encarto .enc-b{padding:12px 14px 14px}
+.encarto .enc-l{font-size:.75em;opacity:.7;margin:0 0 4px}
+.encarto .enc-t{font-weight:700;font-size:1.05em;line-height:1.3;margin:0 0 4px;overflow-wrap:anywhere}
+.encarto .enc-x{font-size:.92em;line-height:1.45;margin:0 0 10px;opacity:.85;overflow-wrap:anywhere}
+.encarto .enc-c{display:inline-block;padding:7px 14px;border:1.5px solid currentColor;border-radius:999px;font-weight:600;font-size:.9em}
+@media(min-width:600px){.encarto .enc-a{grid-template-columns:200px 1fr}.encarto img,.encarto .vide{height:100%;aspect-ratio:auto;min-height:120px}}
+.annonce{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 12px}
+.annonce .haut{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.statut{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:#E6ECF2}
+.statut.active{background:#DDF1E6;color:var(--ok)}.statut.refusee{background:#F8E1DF;color:var(--err)}.statut.attente{background:#FFF1CC}
+.chiffres{display:flex;flex-wrap:wrap;gap:18px;margin:8px 0;font-size:14px;color:var(--muted)}
+.chiffres b{color:var(--ink);font-size:17px;display:block}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.motif{color:var(--err);font-size:14px;margin:6px 0 0}
+.vide-liste{color:var(--muted)}
+footer{color:var(--muted);font-size:14px;margin-top:40px}
+[hidden]{display:none!important}
+.code{display:block;background:#10253F;color:#fff;border-radius:10px;padding:12px 14px;font:13px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-all;overflow-wrap:anywhere}
+.site{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 12px}
+select{display:block;width:100%;margin-top:5px;font:inherit;padding:10px 12px;border:1.5px solid #B9C5D1;border-radius:10px;background:#fff;color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="logo" href="../"><i aria-hidden="true"></i>encarto</a><span><a href="../compte/" style="font-weight:600;color:inherit;margin-right:14px">Advertiser dashboard</a><button class="lien" id="sortir" hidden>Log out</button></span></header>
+
+<section id="v-login" hidden>
+<h1>My publisher dashboard</h1>
+<div class="box" style="max-width:460px">
+<p style="margin-top:0">Earn money with your website: get a code by email to open your dashboard. The same account also lets you advertise.</p>
+<form id="f-mail" novalidate>
+<label class="f">Your email<input type="email" name="email" autocomplete="email" required></label>
+<button class="btn" type="submit">Send me a code</button>
+</form>
+<form id="f-code" hidden novalidate>
+<p>Code sent to <b id="mail-aff"></b>. Remember to check your spam folder.</p>
+<label class="f">Code received<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></label>
+<button class="btn" type="submit">Open my dashboard</button>
+<button class="lien" type="button" id="autre" style="margin-left:12px">Use another email</button>
+</form>
+<p class="msg" id="m-login" role="status" aria-live="polite"></p>
+</div>
+</section>
+
+<section id="v-espace" hidden>
+<h1>My publisher dashboard</h1>
+<div class="box" id="adm" hidden style="border:2px solid #0E7C6B">
+<p style="margin:0 0 4px;font-weight:800;font-size:19px">To review <span id="adm-n" style="color:#0E7C6B"></span></p>
+<p style="margin:0 0 10px;font-size:14px;color:var(--muted)">Visible only to you. You also get an email at juryjeremy@gmail.com for each new request.</p>
+<div id="adm-l"></div>
+<p style="margin:10px 0 0"><a id="adm-tab" href="#" target="_blank" rel="noopener">Open the full admin dashboard</a></p>
+</div>
+
+<div class="box credit">
+<div><small>Available balance</small><b id="solde">0,00 €</b><small id="attente" style="font-weight:600"></small><small>Paid by PayPal from €10. You earn <span id="part">50</span> % of paid ads.</small></div>
+<button class="btn jaune" id="retrait">Request my payout</button>
+</div>
+<p class="msg" id="m-ret" role="status" aria-live="polite"></p>
+<details class="box" open style="margin-top:12px"><summary style="font-weight:700;cursor:pointer">How you earn money</summary><ol style="margin:8px 0 0;padding-left:1.3em">
+<li><b>Paid ads</b> : you earn 50% of what the advertiser pays, so at least €0.50 per 1,000 impressions (advertisers pay €1 minimum).</li>
+<li><b>Encarto's own ads</b> : when no advertiser is available, Encarto shows its own ads. They still earn you €0.05 per 1,000 impressions. Launch bonus: €0.20 for the first 10 approved websites, for 3 months (€5 per month at most).</li>
+<li><b>Referrals</b> : you earn 10% of what advertisers spend and of what publishers' websites bring in when they sign up with your link, for 12 months. Encarto ads on your website already carry your link: you have nothing to do.</li>
+</ol>
+<p style="margin:10px 0 0">Everything adds up in your balance, and you are paid by PayPal from €10.</p></details>
+
+<h2>My websites</h2>
+<div id="sites"></div>
+<form class="box" id="f-site" novalidate>
+<p style="margin:0 0 12px;font-weight:700">Add a website</p>
+<label class="f">Website address <small>(e.g. myblog.com)</small><input name="domaine" inputmode="url" required></label>
+<label class="f">Main topic<select name="theme" id="theme"></select></label>
+<label class="f">Website language<select name="lang" id="lang"></select></label>
+<label class="f">Ads per page <small>(maximum)</small><select name="nb"><option value="0">None</option><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option></select></label>
+<p style="font-size:14px;color:var(--muted);margin:0 0 14px">Every website is checked by hand: English or French website, original content, real visitors. No bought traffic and no traffic exchanges.</p>
+<button class="btn" type="submit">Submit this website</button>
+<p class="msg" id="m-site" role="status" aria-live="polite"></p>
+</form>
+
+<h2>Your code to paste</h2>
+<div class="box">
+<p style="margin-top:0">Paste this line once on your website, just before &lt;/body&gt; (or in your WordPress theme footer). Ads place themselves in your articles, 3 per page at most, and only once your website is approved.</p>
+<code class="code" id="code">&lt;script async src="https://jeremstyke.github.io/encarto/e.js"&gt;&lt;/script&gt;</code>
+<p style="margin:10px 0 0"><button class="btn alt petit" id="copier">Copy the code</button> <span class="msg" id="m-copie" role="status" aria-live="polite"></span></p>
+</div>
+
+<h2 id="parrainage">Referrals</h2>
+<div class="box">
+<p style="margin-top:0">Share your link: you earn <b id="pr-taux">10</b> % of what advertisers spend and of what publishers' websites bring in when they sign up with it, for <span id="pr-mois">12</span> months. It is added to your balance, paid by PayPal like the rest, and costs them nothing.</p>
+<p style="margin:0 0 12px;font-weight:600;color:var(--ok)">Automatic: Encarto ads shown on your websites already carry your referral link. Every advertiser or publisher who signs up by clicking them becomes your referral.</p>
+<code class="code" id="pr-lien"></code>
+<p style="margin:10px 0 0"><button class="btn alt petit" id="pr-copier" type="button">Copy my link</button> <span class="msg" id="m-pr" role="status" aria-live="polite"></span></p>
+<p style="margin:14px 0 0"><b id="pr-total">0,00 €</b> earned with <span id="pr-nb">0</span> referral(s)</p>
+<div id="pr-liste" style="font-size:15px;color:var(--muted)"></div>
+<p style="margin:12px 0 0"><a href="../parrainage/">All about the referral program</a></p>
+</div>
+
+<h2>Payout</h2>
+<div class="box">
+<form id="f-pp" novalidate style="max-width:420px">
+<label class="f">Email address of your PayPal account<input name="paypal" type="email" autocomplete="email"></label>
+<button class="btn alt petit" type="submit">Save</button>
+<span class="msg" id="m-pp" role="status" aria-live="polite"></span>
+</form>
+<div id="rets" style="margin-top:14px"></div>
+</div>
+</section>
+
+<footer><a href="../mentions-legales/" style="color:inherit">Legal notice</a>. Questions: <a href="../#contact" style="color:inherit">contact form</a>.</footer>
+</div>
+<script>
+var LANGN={fr:'French',en:'English'};
+var _p=(function(){var p=new URLSearchParams(location.search).get('p');try{if(p)localStorage.setItem('enc_p',p);return p||localStorage.getItem('enc_p')||''}catch(e){return p||''}})();
+(function(){
+var API='https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/encarto';
+var $=function(id){return document.getElementById(id)};
+var tok=null,email='';
+try{tok=localStorage.getItem('enc_t')}catch(e){}
+function eur(c){return '€'+(c/100).toFixed(2)}
+function msg(id,t,ok){var m=$(id);m.className='msg '+(ok?'ok':'err');m.textContent=t}
+function api(a,b){return fetch(API+'?a='+a,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+(tok||'')},body:JSON.stringify(b||{})}).then(function(r){return r.json()}).catch(function(){return {ok:false,err:'reseau'}})}
+var ERR={langue:'Choose the website language.',email:'This email address does not look valid.',limite:'Too many codes requested today. Please try again tomorrow.',expire:'This code has expired. Ask for a new one.',essais:'Too many attempts. Ask for a new code.',code:'This code is not correct.',domaine:'This website address is not valid.',theme:'Choose a topic.',deja:'This website is already on Encarto.',max:'You already have 10 websites.',paypal:'Enter your PayPal address first.',seuil:'Payouts are possible from €10.',reseau:'Connection failed. Check your network and try again.'};
+function err(r){return ERR[r&&r.err]||'Something went wrong. Please try again in a moment.'}
+function vue(n){$('v-login').hidden=n!=='login';$('v-espace').hidden=n!=='espace';$('sortir').hidden=n!=='espace'}
+function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
+$('f-mail').addEventListener('submit',function(e){e.preventDefault();email=(this.email.value||'').trim().toLowerCase();var b=this.querySelector('button');b.disabled=true;msg('m-login','Sending the code...',true);api('code',{email:email,lang:'en'}).then(function(r){b.disabled=false;if(r.ok){$('f-mail').hidden=true;$('f-code').hidden=false;$('mail-aff').textContent=email;msg('m-login','',true);$('f-code').code.focus()}else msg('m-login',err(r))})});
+$('autre').onclick=function(){$('f-code').hidden=true;$('f-mail').hidden=false;msg('m-login','',true)};
+$('f-code').addEventListener('submit',function(e){e.preventDefault();var b=this.querySelector('button');b.disabled=true;api('login',{email:email,code:(this.code.value||'').trim(),p:_p,lang:'en'}).then(function(r){b.disabled=false;if(r.ok){tok=r.t;try{localStorage.setItem('enc_t',tok)}catch(e){}charger()}else msg('m-login',err(r))})});
+$('sortir').onclick=function(){api('logout');tok=null;try{localStorage.removeItem('enc_t')}catch(e){}vue('login')};
+function choixNb(nb,envoi){var nl=el('label','nb');nl.style.cssText='display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:15px';nl.appendChild(document.createTextNode('Ads per page:'));var ns=el('select');[[0,'None'],[1,'1'],[2,'2'],[3,'3']].forEach(function(v){var o=el('option','',v[1]);o.value=v[0];ns.appendChild(o)});ns.value=nb==null?3:nb;ns.onchange=function(){ns.disabled=true;envoi(ns.value).then(function(r){ns.disabled=false;if(r.ok)afficher(r.ed)})};nl.appendChild(ns);return nl}
+var ST={actif:['Ads live','active'],attente:['Under review','attente'],refuse:['Rejected','refusee']};
+var TH={};
+function parrainage(pr){if(!pr||!$('pr-lien'))return;$('pr-lien').textContent=pr.lien;$('pr-taux').textContent=pr.taux;$('pr-mois').textContent=pr.mois;if($('pr-total'))$('pr-total').textContent=eur(pr.total_cents);if($('pr-nb'))$('pr-nb').textContent=pr.filleuls.length;var L=$('pr-liste');if(L){L.textContent='';pr.filleuls.forEach(function(f){L.appendChild(el('p','',f.email+' : '+eur(f.cents)+(f.jusqu?' (jusqu\'au '+f.jusqu.split('-').reverse().join('/')+')':'')))})}
+  $('pr-copier').onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(pr.lien):Promise.reject()).then(function(){msg('m-pr','Link copied.',true)}).catch(function(){msg('m-pr','Select the link to copy it.',false)})}}
+function admListe(r){var go=function(x){if(!x||!x.ok)return;var L=$('adm-l');L.textContent='';var n=x.annonces.length+x.sites.length;$('adm-n').textContent=n?'('+n+')':'';$('adm-tab').href=x.tableau;
+  if(!n)L.appendChild(el('p','','Nothing to review for now.'));
+  var bloc=function(titre,lignes,quoiOk,quoiNon,id,img){var d=el('div','');d.style.cssText='border-top:1px solid #E2E7EC;padding:12px 0';if(img){var im=el('img');im.src=img;im.alt='';im.style.cssText='width:100%;max-width:320px;border-radius:10px;display:block;margin:0 0 8px';d.appendChild(im)}d.appendChild(el('b','',titre));lignes.forEach(function(t){if(t)d.appendChild(el('p','',t))});Array.prototype.forEach.call(d.querySelectorAll('p'),function(p){p.style.cssText='margin:4px 0;font-size:15px'});
+    var mo=el('input');mo.placeholder='Reason for rejection (optional)';mo.style.cssText='display:block;width:100%;margin:8px 0;padding:8px 10px;border:1px solid #C8D1DA;border-radius:8px;font:inherit';
+    var ok=el('button','btn petit','Valider'),no=el('button','btn alt petit','Refuser');ok.type=no.type='button';ok.style.marginRight='8px';
+    var act=function(q){ok.disabled=no.disabled=true;api('adm_action',{quoi:q,id:id,motif:mo.value}).then(go)};ok.onclick=function(){act(quoiOk)};no.onclick=function(){act(quoiNon)};
+    d.appendChild(mo);d.appendChild(ok);d.appendChild(no);L.appendChild(d)};
+  x.annonces.forEach(function(c){bloc('Annonce : '+c.titre,[c.texte,'Bouton : '+c.cta+' → '+c.lien,'Par '+c.annonceur+' · '+eur(c.cpc_cents||200)+' les 1000 affichages · '+(c.themes.join(', ')||'All websites')],'valider','refuser',c.id,c.image)});
+  x.sites.forEach(function(s){var a=el('a','',s.domaine);bloc('Site : '+s.domaine,['Topic: '+s.theme,'Éditeur : '+s.email,'Check: English or French website, real content, real visitors.'],'valider_site','refuser_site',s.id,null)})};
+  if(r)return go(r);api('adm_liste').then(go)}
+function afficher(ed){if(ed.admin){$('adm').hidden=false;admListe()}parrainage(ed.parrainage);
+  vue('espace');$('solde').textContent=eur(ed.solde_cents);$('attente').textContent=ed.attente_cents?'+ '+eur(ed.attente_cents)+' pending (earnings can be withdrawn after '+ed.attente_jours+' days, the time needed to check the traffic)':'';$('part').textContent=ed.part;$('f-pp').paypal.value=ed.paypal||'';
+  $('retrait').disabled=ed.solde_cents<ed.seuil_cents;
+  var LG=$('lang'),LN=ed.langs||{fr:'French'};if(!LG.options.length){Object.keys(LN).forEach(function(k){var o=el('option','',LANGN[k]||LN[k]);o.value=k;LG.appendChild(o)});LG.value='en'}LG.parentNode.hidden=LG.options.length<2;
+  var S=$('theme');if(!S.options.length){ed.themes.forEach(function(t){TH[t.k]=t.en||t.nom;var o=el('option','',t.en||t.nom);o.value=t.k;S.appendChild(o)})}
+  var L=$('sites');L.textContent='';
+  (ed.mes_sites||[]).forEach(function(s){
+    var d=el('div','site'),h=el('div','haut');
+    h.style.cssText='display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between';
+    h.appendChild(el('b','',s.nom+' ('+s.domaine+')'));h.appendChild(el('span','statut active','My website'));d.appendChild(h);
+    d.appendChild(el('small','',s.theme||'All topics'));
+    d.appendChild(choixNb(s.nb,function(v){return api('ed_nb_mien',{domaine:s.domaine,nb:v})}));
+    var ch=el('div','chiffres');
+    [['Affichages',s.vues],['Clics',s.clics],['Earned (30 days)',eur(s.gains30_cents)],['Earned in total',eur(s.gains_cents)]].forEach(function(x){var sp=el('span');sp.appendChild(el('b','',String(x[1])));sp.appendChild(document.createTextNode(x[0]));ch.appendChild(sp)});
+    d.appendChild(ch);L.appendChild(d);
+  });
+  if(!ed.sites.length&&!(ed.mes_sites||[]).length)L.appendChild(el('p','vide-liste','No websites yet. Add yours below, then paste the code.'));
+  ed.sites.forEach(function(s){
+    var d=el('div','site'),h=el('div','haut'),st=ST[s.statut]||[s.statut,''];
+    h.style.cssText='display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between';
+    var t=el('b','',s.domaine);h.appendChild(t);h.appendChild(el('span','statut '+st[1],st[0]));d.appendChild(h);
+    d.appendChild(el('small','',(TH[s.theme]||s.theme)+' · '+(LANGN[s.lang]||s.lang)));
+    if(s.bonus_jusqu&&s.bonus_jusqu>=new Date().toISOString().slice(0,10)){var bo=el('p','',' Launch bonus: Encarto ads earn you €0.20 per 1,000 impressions until '+s.bonus_jusqu.split('-').reverse().join('/')+' (€5 per month at most).');bo.style.cssText='margin:8px 0 0;font-size:14px;font-weight:600;color:var(--ok)';d.appendChild(bo)}
+    d.appendChild(choixNb(s.nb,function(v){return api('ed_nb',{id:s.id,nb:v})}));
+    if(s.statut==='refuse'&&s.motif)d.appendChild(el('p','motif',s.motif));
+    var ch=el('div','chiffres');
+    [['Affichages',s.vues],['Clics',s.clics],['Earned (30 days)',eur(s.gains30_cents)],['Earned in total',eur(s.gains_cents)]].forEach(function(x){var sp=el('span');sp.appendChild(el('b','',String(x[1])));sp.appendChild(document.createTextNode(x[0]));ch.appendChild(sp)});
+    d.appendChild(ch);
+    var sp=el('button','lien','Remove this website');sp.onclick=function(){if(sp.dataset.c){api('ed_suppr_site',{id:s.id}).then(function(r){if(r.ok)afficher(r.ed)})}else{sp.dataset.c=1;sp.textContent='Confirm: remove this website'}};d.appendChild(sp);
+    L.appendChild(d);
+  });
+  var R=$('rets');R.textContent='';
+  if(ed.retraits.length){var tb=el('table'),tr=el('tr');['Date','Montant','État'].forEach(function(x){tr.appendChild(el('th','',x))});tb.appendChild(tr);
+    ed.retraits.forEach(function(r){var tr=el('tr');tr.appendChild(el('td','',String(r.created_at).slice(0,10).split('-').reverse().join('/')));tr.appendChild(el('td','',eur(r.cents)));tr.appendChild(el('td','',r.statut==='paye'?'Paid':r.statut==='demande'?'En cours':'Rejected'));tb.appendChild(tr)});R.appendChild(tb)}
+}
+function charger(){return api('ed_etat').then(function(r){if(r.ok)afficher(r.ed);else{tok=null;vue('login')}})}
+$('f-site').addEventListener('submit',function(e){e.preventDefault();var f=this,b=f.querySelector('button');b.disabled=true;api('ed_site',{domaine:f.domaine.value,theme:f.theme.value,lang:f.lang.value,nb:f.nb.value}).then(function(r){b.disabled=false;if(r.ok){f.domaine.value='';afficher(r.ed);msg('m-site','Website submitted. We\'ll check it and let you know by email.',true)}else msg('m-site',err(r))})});
+$('f-pp').addEventListener('submit',function(e){e.preventDefault();api('ed_paypal',{paypal:this.paypal.value}).then(function(r){msg('m-pp',r.ok?'Saved.':err(r),r.ok);if(r.ok)afficher(r.ed)})});
+$('retrait').onclick=function(){var b=this;b.disabled=true;api('ed_retrait').then(function(r){if(r.ok){afficher(r.ed);msg('m-ret','Request sent. The payment will reach your PayPal within a few days.',true)}else{b.disabled=false;msg('m-ret',err(r))}})};
+$('copier').onclick=function(){var t='<script async src="https://jeremstyke.github.io/encarto/e.js"></'+'script>';(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){msg('m-copie','Copied.',true)},function(){msg('m-copie','Select the code and copy it manually.')})};
+if(tok)charger();else vue('login');
+})();
+</script>
+</body>
+</html>

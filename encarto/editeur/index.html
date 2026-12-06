@@ -120,7 +120,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:7px 8px;b
 <label class="f">Thème principal<select name="theme" id="theme"></select></label>
 <label class="f">Langue du site<select name="lang" id="lang"></select></label>
 <label class="f">Annonces par page <small>(au maximum)</small><select name="nb"><option value="0">Aucune</option><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option></select></label>
-<p style="font-size:14px;color:var(--muted);margin:0 0 14px">Chaque site est vérifié à la main : site en français, contenu original, vrais visiteurs. Pas de trafic acheté ni d'échange de visites.</p>
+<p style="font-size:14px;color:var(--muted);margin:0 0 14px">Chaque site est vérifié à la main : site en français ou en anglais, contenu original, vrais visiteurs. Pas de trafic acheté ni d'échange de visites.</p>
 <button class="btn" type="submit">Proposer ce site</button>
 <p class="msg" id="m-site" role="status" aria-live="polite"></p>
 </form>
@@ -187,7 +187,7 @@ function admListe(r){var go=function(x){if(!x||!x.ok)return;var L=$('adm-l');L.t
     var act=function(q){ok.disabled=no.disabled=true;api('adm_action',{quoi:q,id:id,motif:mo.value}).then(go)};ok.onclick=function(){act(quoiOk)};no.onclick=function(){act(quoiNon)};
     d.appendChild(mo);d.appendChild(ok);d.appendChild(no);L.appendChild(d)};
   x.annonces.forEach(function(c){bloc('Annonce : '+c.titre,[c.texte,'Bouton : '+c.cta+' → '+c.lien,'Par '+c.annonceur+' · '+eur(c.cpc_cents||200)+' les 1000 affichages · '+(c.themes.join(', ')||'Tous les sites')],'valider','refuser',c.id,c.image)});
-  x.sites.forEach(function(s){var a=el('a','',s.domaine);bloc('Site : '+s.domaine,['Thème : '+s.theme,'Éditeur : '+s.email,'Vérifie : site en français, vrai contenu, vrais visiteurs.'],'valider_site','refuser_site',s.id,null)})};
+  x.sites.forEach(function(s){var a=el('a','',s.domaine);bloc('Site : '+s.domaine,['Thème : '+s.theme,'Éditeur : '+s.email,'Vérifie : site en français ou en anglais, vrai contenu, vrais visiteurs.'],'valider_site','refuser_site',s.id,null)})};
   if(r)return go(r);api('adm_liste').then(go)}
 function afficher(ed){if(ed.admin){$('adm').hidden=false;admListe()}parrainage(ed.parrainage);
   vue('espace');$('solde').textContent=eur(ed.solde_cents);$('attente').textContent=ed.attente_cents?'+ '+eur(ed.attente_cents)+' en attente de validation (les gains deviennent retirables après '+ed.attente_jours+' jours, le temps de vérifier le trafic)':'';$('part').textContent=ed.part;$('f-pp').paypal.value=ed.paypal||'';

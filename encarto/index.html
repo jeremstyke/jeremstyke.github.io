@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="alternate" hreflang="en" href="https://jeremstyke.github.io/encarto/en/">
+<link rel="alternate" hreflang="fr" href="https://jeremstyke.github.io/encarto/">
 <title>Encarto : annoncez dans le texte, ou gagnez de l'argent avec votre site</title>
 <meta name="description" content="Encarto, l'encart sponsorisé simple : une annonce claire au milieu des articles, sans pop-up. Annoncez à petit budget, ou ajoutez Encarto à votre site pour toucher une part des revenus.">
 <meta property="og:title" content="Encarto : votre annonce dans le texte, pas sur le côté">
@@ -76,7 +78,7 @@ footer{padding:32px 0;color:var(--muted);font-size:14px;border-top:1px solid var
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="logo" href="./"><i aria-hidden="true"></i>encarto</a><a class="connexion" href="compte/">Connexion</a></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="./"><i aria-hidden="true"></i>encarto</a><span style="display:flex;gap:14px;align-items:center"><a href="en/" hreflang="en" lang="en" style="font-weight:600;font-size:15px;color:inherit">English</a><a class="connexion" href="compte/">Connexion</a></span></div></header>
 <main>
 <div class="wrap hero">
 <h1>Faites connaître votre activité sur des sites français.</h1>
@@ -89,7 +91,7 @@ footer{padding:32px 0;color:var(--muted);font-size:14px;border-top:1px solid var
 </div>
 <div class="carte">
 <h2>Gagner de l'argent avec votre site</h2>
-<p>Vous avez un site en français ? Collez une ligne de code et <span class="prix">touchez 50 % des revenus</span> des annonces. Paiement PayPal dès 10 €.</p>
+<p>Vous avez un site en français ou en anglais ? Collez une ligne de code et <span class="prix">touchez 50 % des revenus</span> des annonces. Paiement PayPal dès 10 €.</p>
 <a class="btn sec" href="editeur/">Inscrire mon site</a>
 </div>
 </div>
@@ -134,26 +136,21 @@ footer{padding:32px 0;color:var(--muted);font-size:14px;border-top:1px solid var
 <li><b>Le parrainage</b> : vous touchez 10 % de ce que dépensent les annonceurs et de ce que rapportent les sites des éditeurs qui s'inscrivent avec votre lien, pendant 12 mois. Les annonces d'Encarto affichées sur votre site contiennent déjà votre lien : vous n'avez rien à faire.</li>
 </ol>
 <p style="margin:10px 0 0">Tout s'additionne dans votre solde, et vous êtes payé par PayPal dès 10 €.</p><p>Vous suivez vos gains en direct dans votre espace éditeur ; ils deviennent retirables après 30 jours, le temps de vérifier que le trafic est réel. Les revenus dépendent du nombre de visiteurs et des annonceurs du moment : on ne promet pas de montant.</p></details>
-<details><summary>Quels sites peuvent rejoindre Encarto ?</summary><p>Des sites avec du vrai contenu, en français, lus par de vrais visiteurs. Pas de trafic acheté, pas de pages remplies de liens. Chaque site est vérifié avant d'être accepté.</p></details>
+<details><summary>Quels sites peuvent rejoindre Encarto ?</summary><p>Des sites avec du vrai contenu, en français ou en anglais, lus par de vrais visiteurs. Pas de trafic acheté, pas de pages remplies de liens. Chaque site est vérifié avant d'être accepté.</p></details>
 <details><summary>Comment s'installe Encarto ?</summary><p>Une seule ligne de code à coller sur votre site. L'encart se place tout seul dans vos articles et ne s'affiche que s'il y a une annonce.</p></details>
 </div>
 </div></section>
 
 <section id="contact"><div class="wrap deux">
 <div>
-<h2 class="s">Parlons-en</h2>
-<p>Dites-nous qui vous êtes et ce que vous cherchez. On vous répond par e-mail.</p>
+<h2 class="s">Une question ?</h2>
+<p>Pour annoncer ou inscrire votre site, pas besoin d'écrire : <a href="compte/">créez votre annonce</a> ou <a href="editeur/">inscrivez votre site</a> directement. Pour toute autre question, écrivez-nous ici, on vous répond par e-mail.</p>
 </div>
 <form id="f" novalidate>
-<fieldset><legend>Vous voulez</legend>
-<div class="radios">
-<label><input type="radio" name="type" value="annonceur" checked> Annoncer</label>
-<label><input type="radio" name="type" value="editeur"> Inscrire mon site</label>
-</div></fieldset>
 <label class="f">Votre nom<input name="nom" autocomplete="name" maxlength="120"></label>
 <label class="f">Votre e-mail<input name="email" type="email" autocomplete="email" required maxlength="160"></label>
 <label class="f">Votre site<input name="site" type="url" inputmode="url" placeholder="https://" maxlength="200"></label>
-<label class="f">Votre message<textarea name="message" required maxlength="2000" placeholder="Ce que vous proposez, votre budget, ou le thème et le nombre de visiteurs de votre site."></textarea></label>
+<label class="f">Votre message<textarea name="message" required maxlength="2000" placeholder="Votre question."></textarea></label>
 <button class="btn" type="submit">Envoyer</button>
 <p class="msg" id="m" role="status" aria-live="polite"></p>
 <p style="font-size:13px;color:var(--muted);margin:12px 0 0">Vos coordonnées servent uniquement à vous répondre. Elles ne sont ni revendues ni utilisées pour de la publicité.</p>
@@ -168,7 +165,7 @@ footer{padding:32px 0;color:var(--muted);font-size:14px;border-top:1px solid var
   document.querySelectorAll('[data-type]').forEach(function(a){a.addEventListener('click',function(){var r=f.querySelector('input[value="'+a.getAttribute('data-type')+'"]');if(r)r.checked=true;});});
   f.addEventListener('submit',function(e){
     e.preventDefault();
-    var d=new FormData(f),type=d.get('type')==='editeur'?'Éditeur (inscrire son site)':'Annonceur';
+    var d=new FormData(f),type='Question';
     var email=(d.get('email')||'').trim(),msg=(d.get('message')||'').trim();
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)||!msg){m.className='msg err';m.textContent='Indiquez votre e-mail et votre message.';return;}
     var b=f.querySelector('button');b.disabled=true;m.className='msg';m.textContent='Envoi en cours...';

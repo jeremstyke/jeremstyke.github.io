@@ -8,7 +8,7 @@
   var SLOTS = document.querySelectorAll('[data-encarto-place]'); // emplacements choisis par le site (ex. sous un outil)
   if (!SLOTS.length && document.querySelector('[data-encarto="off"],[data-tool]')) return; // pas sur les pages outils
   var LANG = (document.documentElement.lang || 'fr').slice(0, 2).toLowerCase();
-  if (LANG !== 'fr') return; // France uniquement pour l'instant
+  if (LANG !== 'fr' && LANG !== 'en') return; // français et anglais
 
   function zone() {
     return document.querySelector('[data-encarto]') || document.querySelector('article') ||

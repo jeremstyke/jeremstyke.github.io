@@ -10,18 +10,18 @@ const PAGE = "https://jeremstyke.github.io/encarto/";
 const GUMROAD = "https://jeremstyke.gumroad.com/l/vxxirw";
 const HOSTS = ["pdfdemarches.fr", "lesoiseauxdujardin.fr", "vieillir-chez-soi.fr", "malistebebe.fr", "malistedemariage.fr", "qui-offre-a-qui.fr", "diagnostic-logement.fr", "hoplien.fr", "adresse-temporaire.fr", "encarto.fr", "jeremstyke.github.io"];
 // Thèmes proposés aux annonceurs et sites correspondants
-const THEMES: Record<string, { nom: string; sites: string[] }> = {
-  "maison": { nom: "Maison, jardin et logement", sites: ["vieillir-chez-soi.fr", "lesoiseauxdujardin.fr", "diagnostic-logement.fr"] },
-  "famille": { nom: "Famille, enfants et fêtes", sites: ["malistebebe.fr", "malistedemariage.fr", "qui-offre-a-qui.fr"] },
-  "pratique": { nom: "Vie pratique et démarches", sites: ["pdfdemarches.fr", "diagnostic-logement.fr", "vieillir-chez-soi.fr"] },
-  "internet": { nom: "Internet et high-tech", sites: ["adresse-temporaire.fr", "hoplien.fr"] },
-  "sante": { nom: "Santé et bien-être", sites: ["vieillir-chez-soi.fr"] },
-  "argent": { nom: "Argent, emploi et entreprise", sites: ["pdfdemarches.fr"] },
-  "loisirs": { nom: "Loisirs, sport et voyages", sites: [] },
-  "shopping": { nom: "Shopping et bons plans", sites: ["qui-offre-a-qui.fr", "malistebebe.fr", "malistedemariage.fr"] },
+const THEMES: Record<string, { nom: string; en?: string; sites: string[] }> = {
+  "maison": { nom: "Maison, jardin et logement", en: "Home, garden and housing", sites: ["vieillir-chez-soi.fr", "lesoiseauxdujardin.fr", "diagnostic-logement.fr"] },
+  "famille": { nom: "Famille, enfants et fêtes", en: "Family, kids and celebrations", sites: ["malistebebe.fr", "malistedemariage.fr", "qui-offre-a-qui.fr"] },
+  "pratique": { nom: "Vie pratique et démarches", en: "Everyday life and paperwork", sites: ["pdfdemarches.fr", "diagnostic-logement.fr", "vieillir-chez-soi.fr"] },
+  "internet": { nom: "Internet et high-tech", en: "Internet and tech", sites: ["adresse-temporaire.fr", "hoplien.fr"] },
+  "sante": { nom: "Santé et bien-être", en: "Health and wellbeing", sites: ["vieillir-chez-soi.fr"] },
+  "argent": { nom: "Argent, emploi et entreprise", en: "Money, jobs and business", sites: ["pdfdemarches.fr"] },
+  "loisirs": { nom: "Loisirs, sport et voyages", en: "Leisure, sport and travel", sites: [] },
+  "shopping": { nom: "Shopping et bons plans", en: "Shopping and deals", sites: ["qui-offre-a-qui.fr", "malistebebe.fr", "malistedemariage.fr"] },
 };
 // Prix choisi par l'annonceur (colonne cpc_cents) : centimes par clic en CPC, centimes pour 1000 affichages en CPM
-const LANGS: Record<string, string> = { fr: "Français" }; // France uniquement pour l'instant (autres langues prêtes : en, es, de...)
+const LANGS: Record<string, string> = { fr: "Français", en: "Anglais" }; // 6 déc 2026 : français et anglais
 const langDe = (v: unknown) => { const l = String(v ?? "").slice(0, 2).toLowerCase(); return LANGS[l] ? l : ""; };
 const MAISON_CPM = 10; // 6 déc 2026 (Jeremy) : mes pubs gratuites rapportent quand même 0,10 € brut les 1000 affichages aux éditeurs, soit 0,05 € pour eux (part de 50 %), payé par Jeremy
 const BONUS = { sites: 10, mois: 3, cpm: 40, plafond: 1000 }; // 6 déc 2026 (Jeremy) : 10 premiers sites d'éditeurs acceptés, 0,40 € brut (0,20 € net) les 1000 affichages sur mes pubs pendant 3 mois, plafond 10 € brut (5 € net) par site et par mois
@@ -209,7 +209,7 @@ async function etat(a: any) {
   return {
     email: a.email, nom: a.nom || "", id: a.id, credit_cents: a.credit_cents, prix: PRIX, bornes: BORNES, langs: LANGS, admin: a.email === ALERTE, parrainage: await parrainage(a),
     payer: `${GUMROAD}?wanted=true&annonceur=${a.id}&email=${encodeURIComponent(a.email)}`,
-    themes: Object.entries(THEMES).map(([k, v]) => ({ k, nom: v.nom })),
+    themes: Object.entries(THEMES).map(([k, v]) => ({ k, nom: v.nom, en: v.en })),
     campagnes: (camps || []).map((c) => ({ ...c, vues: st[c.id]?.v || 0, clics: st[c.id]?.c || 0 })),
   };
 }
@@ -222,7 +222,9 @@ async function annonceurs(req: Request, a: string, b: any, ip: string) {
     if (envois >= 5) return json({ ok: false, err: "limite" }, 429);
     const code = String(100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000));
     await sb.from("enc_codes").upsert({ email, h: await sha("encc|" + email + "|" + code), exp: new Date(Date.now() + 15 * 60e3).toISOString(), essais: 0, envois: envois + 1, jour: j });
-    const ok = await envoyer(email, `Votre code Encarto : ${code}`, gab("Votre code de connexion", P(`Voici votre code pour ouvrir votre espace annonceur Encarto : <b style="font-size:22px;letter-spacing:3px">${code}</b>`) + P("Il est valable 15 minutes. Si vous n'avez rien demandé, ignorez ce message.")));
+    const en = b.lang === "en";
+    const ok = en ? await envoyer(email, `Your Encarto code: ${code}`, gab("Your login code", P(`Here is your code to open your Encarto dashboard: <b style="font-size:22px;letter-spacing:3px">${code}</b>`) + P("It is valid for 15 minutes. If you didn't ask for it, just ignore this email.")))
+      : await envoyer(email, `Votre code Encarto : ${code}`, gab("Votre code de connexion", P(`Voici votre code pour ouvrir votre espace annonceur Encarto : <b style="font-size:22px;letter-spacing:3px">${code}</b>`) + P("Il est valable 15 minutes. Si vous n'avez rien demandé, ignorez ce message.")));
     return json({ ok });
   }
   if (a === "login") {
@@ -238,7 +240,8 @@ async function annonceurs(req: Request, a: string, b: any, ip: string) {
       if (/^[a-z0-9]{4,12}$/.test(pc)) par = (await sb.from("enc_annonceurs").select("id,email,iph").eq("code_parrain", pc).maybeSingle()).data;
       if (par && par.iph && par.iph === (await sha("encl|" + ip)).slice(0, 24)) par = null; // même appareil que le parrain : pas de parrainage
       const fin = new Date(); fin.setMonth(fin.getMonth() + PARRAIN.mois);
-      an = (await sb.from("enc_annonceurs").insert(par ? { email, parrain_id: par.id, parrain_jusqu: fin.toISOString().slice(0, 10) } : { email }).select("*").single()).data;
+      const lg = b.lang === "en" ? "en" : "fr";
+      an = (await sb.from("enc_annonceurs").insert(par ? { email, lang: lg, parrain_id: par.id, parrain_jusqu: fin.toISOString().slice(0, 10) } : { email, lang: lg }).select("*").single()).data;
       await envoyer(ALERTE, `Encarto : nouveau compte (${email})`, gab("Nouveau compte", P(`${E(email)} vient de créer son compte.` + (par ? ` Parrainé par ${E(par.email)}.` : ""))));
     }
     await sb.from("enc_annonceurs").update({ iph: (await sha("encl|" + ip)).slice(0, 24) }).eq("id", an.id);
@@ -346,7 +349,7 @@ async function edEtat(an: any) {
   const retire = (ret || []).filter((r) => r.statut !== "refuse").reduce((t, r) => t + r.cents, 0);
   return {
     part, paypal: an.paypal || "", gagne_cents: gagne, solde_cents: Math.max(0, dispo - retire), attente_cents: Math.max(0, gagne - Math.max(dispo, retire)), attente_jours: FRAUDE.attente, seuil_cents: 1000,
-    themes: Object.entries(THEMES).map(([k, v]) => ({ k, nom: v.nom })), langs: LANGS,
+    themes: Object.entries(THEMES).map(([k, v]) => ({ k, nom: v.nom, en: v.en })), langs: LANGS,
     sites: (sites || []).map((x) => ({ id: x.id, domaine: x.domaine, theme: x.theme, lang: x.lang, nb: x.nb, bonus_jusqu: x.bonus_jusqu, statut: x.statut, motif: x.motif, vues: parH[x.domaine]?.v || 0, clics: parH[x.domaine]?.c || 0, gains_cents: Math.floor((parH[x.domaine]?.g || 0) * part / 100), gains30_cents: Math.floor((parH[x.domaine]?.g30 || 0) * part / 100) })),
     retraits: ret || [], parrainage: pr, admin: an.email === ALERTE,
     mes_sites: an.email === ALERTE ? await mesSitesStats() : [],
@@ -468,9 +471,9 @@ async function admin(url: URL) {
     return back;
   }
   if (vs || rs) {
-    const { data: si } = await sb.from("enc_sites").select("id,domaine,enc_annonceurs(email)").eq("id", Number(vs || rs)).maybeSingle();
+    const { data: si } = await sb.from("enc_sites").select("id,domaine,enc_annonceurs(email,lang)").eq("id", Number(vs || rs)).maybeSingle();
     if (si) {
-      await sb.from("enc_sites").update(vs ? { statut: "actif", motif: null } : { statut: "refuse", motif: "Le site ne correspond pas à nos critères (site en français, contenu original, vrais visiteurs)." }).eq("id", si.id);
+      await sb.from("enc_sites").update(vs ? { statut: "actif", motif: null } : { statut: "refuse", motif: "Le site ne correspond pas à nos critères (site en français ou en anglais, contenu original, vrais visiteurs)." }).eq("id", si.id);
       if (vs) { // bonus de lancement pour les 10 premiers sites acceptés
         const { count } = await sb.from("enc_sites").select("id", { count: "exact", head: true }).not("bonus_jusqu", "is", null);
         if ((count || 0) < BONUS.sites) { const f = new Date(); f.setMonth(f.getMonth() + BONUS.mois); await sb.from("enc_sites").update({ bonus_jusqu: f.toISOString().slice(0, 10) }).eq("id", si.id).is("bonus_jusqu", null); }
@@ -478,7 +481,8 @@ async function admin(url: URL) {
       }
       EXT.t = 0;
       const em = (si as any).enc_annonceurs?.email;
-      if (em) await envoyer(em, vs ? `Votre site ${si.domaine} est accepté sur Encarto` : `Votre site ${si.domaine} n'a pas été accepté`, gab(vs ? "Site accepté" : "Site non accepté", vs ? P(`${E(si.domaine)} peut maintenant afficher des encarts. Collez le code de votre espace éditeur sur votre site si ce n'est pas déjà fait.`) + P("Vous gagnez de trois façons :<br>1. Annonces payantes : 50 % de ce que paie l'annonceur, soit au moins 0,50 € les 1000 affichages.<br>2. Annonces d'Encarto, quand aucun annonceur n'est disponible : 0,05 € les 1000 affichages" + (BONUS.sites ? ", ou 0,20 € pendant 3 mois si votre site fait partie des 10 premiers acceptés (5 € maximum par mois)" : "") + ".<br>3. Parrainage : 10 % de ce que dépensent ou rapportent les comptes qui s'inscrivent avec votre lien, pendant 12 mois. Les annonces d'Encarto sur votre site contiennent déjà votre lien.<br>Tout s'additionne dans votre solde, payé par PayPal dès 10 €.") : P("Votre site ne correspond pas à nos critères (site en français, contenu original, vrais visiteurs)."), ["Ouvrir mon espace éditeur", PAGE + "editeur/"]));
+      if (em && (si as any).enc_annonceurs?.lang === "en") await envoyer(em, vs ? `Your website ${si.domaine} is approved on Encarto` : `Your website ${si.domaine} was not approved`, gab(vs ? "Website approved" : "Website not approved", vs ? P(`${E(si.domaine)} can now show ads. Paste the code from your publisher dashboard on your website if you haven't already.`) + P("You earn in three ways: 1. Paid ads: 50% of what the advertiser pays, at least €0.50 per 1,000 impressions. 2. Encarto's own ads, when no advertiser is available: €0.05 per 1,000 impressions. 3. Referrals: 10% of what the accounts that sign up with your link spend or earn, for 12 months. Everything adds up in your balance, paid by PayPal from €10.") : P("Your website does not meet our criteria (English or French website, original content, real visitors)."), ["Open my dashboard", PAGE + "en/editeur/"]));
+      else if (em) await envoyer(em, vs ? `Votre site ${si.domaine} est accepté sur Encarto` : `Votre site ${si.domaine} n'a pas été accepté`, gab(vs ? "Site accepté" : "Site non accepté", vs ? P(`${E(si.domaine)} peut maintenant afficher des encarts. Collez le code de votre espace éditeur sur votre site si ce n'est pas déjà fait.`) + P("Vous gagnez de trois façons :<br>1. Annonces payantes : 50 % de ce que paie l'annonceur, soit au moins 0,50 € les 1000 affichages.<br>2. Annonces d'Encarto, quand aucun annonceur n'est disponible : 0,05 € les 1000 affichages" + (BONUS.sites ? ", ou 0,20 € pendant 3 mois si votre site fait partie des 10 premiers acceptés (5 € maximum par mois)" : "") + ".<br>3. Parrainage : 10 % de ce que dépensent ou rapportent les comptes qui s'inscrivent avec votre lien, pendant 12 mois. Les annonces d'Encarto sur votre site contiennent déjà votre lien.<br>Tout s'additionne dans votre solde, payé par PayPal dès 10 €.") : P("Votre site ne correspond pas à nos critères (site en français ou en anglais, contenu original, vrais visiteurs)."), ["Ouvrir mon espace éditeur", PAGE + "editeur/"]));
     }
     return back;
   }
@@ -498,13 +502,16 @@ async function admin(url: URL) {
   }
   if (val || ref) {
     const id = Number(val || ref);
-    const { data: c } = await sb.from("enc_campagnes").select("id,titre,annonceur_id,enc_annonceurs(email,credit_cents)").eq("id", id).maybeSingle();
+    const { data: c } = await sb.from("enc_campagnes").select("id,titre,annonceur_id,enc_annonceurs(email,credit_cents,lang)").eq("id", id).maybeSingle();
     if (c) {
       const motif = t(url.searchParams.get("motif"), 300) || "L'annonce ne respecte pas nos règles de diffusion.";
       await sb.from("enc_campagnes").update(val ? { statut: "active", motif: null } : { statut: "refusee", motif }).eq("id", id);
       const em = (c as any).enc_annonceurs?.email;
       if (em) {
-        if (val) await envoyer(em, "Votre annonce Encarto est validée", gab("Annonce validée", P(`Votre annonce « ${E(c.titre)} » est validée.`) + P((c as any).enc_annonceurs.credit_cents >= PRIX.cpc ? "Elle est diffusée dès maintenant." : "Ajoutez du crédit pour lancer sa diffusion."), ["Ouvrir mon espace", PAGE + "compte/"]));
+        if ((c as any).enc_annonceurs?.lang === "en") {
+          if (val) await envoyer(em, "Your Encarto ad is approved", gab("Ad approved", P(`Your ad "${E(c.titre)}" is approved.`) + P((c as any).enc_annonceurs.credit_cents >= 100 ? "It is running now." : "Add credit to start running it."), ["Open my dashboard", PAGE + "en/compte/"]));
+          else await envoyer(em, "Your Encarto ad was not approved", gab("Ad not approved", P(`Your ad "${E(c.titre)}" was not approved.`) + P(`Reason: ${E(motif)}`) + P("You can edit it and submit it again from your dashboard."), ["Open my dashboard", PAGE + "en/compte/"]));
+        } else if (val) await envoyer(em, "Votre annonce Encarto est validée", gab("Annonce validée", P(`Votre annonce « ${E(c.titre)} » est validée.`) + P((c as any).enc_annonceurs.credit_cents >= PRIX.cpc ? "Elle est diffusée dès maintenant." : "Ajoutez du crédit pour lancer sa diffusion."), ["Ouvrir mon espace", PAGE + "compte/"]));
         else await envoyer(em, "Votre annonce Encarto n'a pas été acceptée", gab("Annonce non acceptée", P(`Votre annonce « ${E(c.titre)} » n'a pas été acceptée.`) + P(`Raison : ${E(motif)}`) + P("Vous pouvez la modifier et la renvoyer depuis votre espace."), ["Ouvrir mon espace", PAGE + "compte/"]));
       }
     }
@@ -581,7 +588,7 @@ Deno.serve(async (req) => {
       const n = Math.min(max, 3, Math.max(1, Number(url.searchParams.get("n")) || 1));
       const l = await serve(host, n, langDe(url.searchParams.get("l")) || "fr");
       const vis = (await sha("encv|" + ip + "|" + ua)).slice(0, 24);
-      return json(await Promise.all(l.map(async (c: any) => ({ id: c.id, titre: c.titre, texte: c.texte, image: c.image, cta: c.cta, label: c.label, t: await jeton(c.id, host, vis) }))));
+      return json(await Promise.all(l.map(async (c: any) => ({ id: c.id, titre: c.titre, texte: c.texte, image: c.image, cta: c.cta, label: c.lang === "en" ? "Sponsored" : c.label, t: await jeton(c.id, host, vis) }))));
     }
     if (a === "v" || a === "c") {
       const id = Number(url.searchParams.get("id")); const host = hostOf(url.searchParams.get("h"));
