@@ -154,7 +154,16 @@ function afficher(ed){
   $('retrait').disabled=ed.solde_cents<ed.seuil_cents;
   var S=$('theme');if(!S.options.length){ed.themes.forEach(function(t){TH[t.k]=t.nom;var o=el('option','',t.nom);o.value=t.k;S.appendChild(o)})}
   var L=$('sites');L.textContent='';
-  if(!ed.sites.length)L.appendChild(el('p','vide-liste','Aucun site pour l\'instant. Ajoutez le vôtre ci-dessous, puis collez le code.'));
+  (ed.mes_sites||[]).forEach(function(s){
+    var d=el('div','site'),h=el('div','haut');
+    h.style.cssText='display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between';
+    h.appendChild(el('b','',s.nom+' ('+s.domaine+')'));h.appendChild(el('span','statut active','Mon site'));d.appendChild(h);
+    d.appendChild(el('small','',s.theme||'Tous les thèmes'));
+    var ch=el('div','chiffres');
+    [['Affichages',s.vues],['Clics',s.clics],['Gagné (30 jours)',eur(s.gains30_cents)],['Gagné au total',eur(s.gains_cents)]].forEach(function(x){var sp=el('span');sp.appendChild(el('b','',String(x[1])));sp.appendChild(document.createTextNode(x[0]));ch.appendChild(sp)});
+    d.appendChild(ch);L.appendChild(d);
+  });
+  if(!ed.sites.length&&!(ed.mes_sites||[]).length)L.appendChild(el('p','vide-liste','Aucun site pour l\'instant. Ajoutez le vôtre ci-dessous, puis collez le code.'));
   ed.sites.forEach(function(s){
     var d=el('div','site'),h=el('div','haut'),st=ST[s.statut]||[s.statut,''];
     h.style.cssText='display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between';

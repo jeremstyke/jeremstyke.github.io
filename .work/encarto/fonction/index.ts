@@ -11,14 +11,14 @@ const GUMROAD = "https://jeremstyke.gumroad.com/l/vxxirw";
 const HOSTS = ["pdfdemarches.fr", "lesoiseauxdujardin.fr", "vieillir-chez-soi.fr", "malistebebe.fr", "malistedemariage.fr", "qui-offre-a-qui.fr", "diagnostic-logement.fr", "hoplien.fr", "adresse-temporaire.fr", "encarto.fr", "jeremstyke.github.io"];
 // Thèmes proposés aux annonceurs et sites correspondants
 const THEMES: Record<string, { nom: string; sites: string[] }> = {
-  "maison-seniors": { nom: "Maison et seniors", sites: ["vieillir-chez-soi.fr"] },
-  "jardin-nature": { nom: "Jardin et nature", sites: ["lesoiseauxdujardin.fr"] },
-  "bebe-famille": { nom: "Bébé et famille", sites: ["malistebebe.fr"] },
-  "mariage": { nom: "Mariage", sites: ["malistedemariage.fr"] },
-  "cadeaux-fetes": { nom: "Cadeaux et fêtes", sites: ["qui-offre-a-qui.fr"] },
-  "demarches": { nom: "Démarches et papiers", sites: ["pdfdemarches.fr"] },
-  "logement": { nom: "Logement et immobilier", sites: ["diagnostic-logement.fr", "vieillir-chez-soi.fr"] },
-  "outils-web": { nom: "Outils internet", sites: ["adresse-temporaire.fr", "hoplien.fr"] },
+  "maison": { nom: "Maison, jardin et logement", sites: ["vieillir-chez-soi.fr", "lesoiseauxdujardin.fr", "diagnostic-logement.fr"] },
+  "famille": { nom: "Famille, enfants et fêtes", sites: ["malistebebe.fr", "malistedemariage.fr", "qui-offre-a-qui.fr"] },
+  "pratique": { nom: "Vie pratique et démarches", sites: ["pdfdemarches.fr", "diagnostic-logement.fr", "vieillir-chez-soi.fr"] },
+  "internet": { nom: "Internet et high-tech", sites: ["adresse-temporaire.fr", "hoplien.fr"] },
+  "sante": { nom: "Santé et bien-être", sites: ["vieillir-chez-soi.fr"] },
+  "argent": { nom: "Argent, emploi et entreprise", sites: ["pdfdemarches.fr"] },
+  "loisirs": { nom: "Loisirs, sport et voyages", sites: [] },
+  "shopping": { nom: "Shopping et bons plans", sites: ["qui-offre-a-qui.fr", "malistebebe.fr", "malistedemariage.fr"] },
 };
 const PRIX: Record<string, number> = { cpc: 20, cpm: 200 }; // 0,20 € le clic, 2 € les 1000 affichages
 const UNITE = (m: string) => (m === "cpm" ? PRIX.cpm / 100 : PRIX.cpc); // coût débité d'un coup : 1 clic, ou 10 affichages en CPM
@@ -51,7 +51,7 @@ async function envoyer(to: string, sujet: string, html: string) {
   } catch (e) { console.log("resend", String(e).slice(0, 200)); return false; }
 }
 function gab(titre: string, corps: string, bouton?: [string, string]) {
-  return `<!doctype html><html lang="fr"><body style="margin:0;background:#EEF3F7;font-family:Arial,sans-serif;color:#10253F"><div style="max-width:560px;margin:0 auto;padding:24px 16px"><div style="background:#fff;border-radius:14px;padding:24px;border-top:6px solid #FFB703"><p style="font-weight:800;font-size:18px;margin:0 0 16px">encarto</p><h1 style="font-size:20px;margin:0 0 12px">${titre}</h1>${corps}${bouton ? `<p style="margin:22px 0 4px"><a href="${bouton[1]}" style="background:#10253F;color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:999px;display:inline-block">${bouton[0]}</a></p>` : ""}</div></div></body></html>`;
+  return `<!doctype html><html lang="fr"><body style="margin:0;background:#EEF3F7;font-family:Arial,sans-serif;color:#10253F"><div style="max-width:560px;margin:0 auto;padding:24px 16px"><div style="background:#fff;border-radius:14px;padding:24px;border-top:6px solid #0E7C6B"><p style="font-weight:800;font-size:18px;margin:0 0 16px">encarto</p><h1 style="font-size:20px;margin:0 0 12px">${titre}</h1>${corps}${bouton ? `<p style="margin:22px 0 4px"><a href="${bouton[1]}" style="background:#10253F;color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:999px;display:inline-block">${bouton[0]}</a></p>` : ""}</div></div></body></html>`;
 }
 const P = (s: string) => `<p style="margin:0 0 10px;line-height:1.5">${s}</p>`;
 const ALERTE = "juryjeremy@gmail.com";
@@ -166,7 +166,7 @@ async function annonceurs(req: Request, a: string, b: any, ip: string) {
   }
   if (a === "campagne") {
     const titre = t(b.titre, 70), texte = t(b.texte, 140), cta = t(b.cta, 24) || "Découvrir", image = t(b.image, 400), lien = t(b.lien, 400);
-    const themes = (Array.isArray(b.themes) ? b.themes : []).map((x: unknown) => t(x, 30)).filter((k: string) => k === "tous" || THEMES[k]).slice(0, 6);
+    const themes = (Array.isArray(b.themes) ? b.themes : []).map((x: unknown) => t(x, 30)).filter((k: string) => k === "tous" || THEMES[k]).slice(0, 8);
     let url: URL;
     try { url = new URL(lien); } catch { return json({ ok: false, err: "lien" }, 400); }
     if (url.protocol !== "https:") return json({ ok: false, err: "lien" }, 400);
@@ -226,7 +226,17 @@ async function edEtat(an: any) {
     themes: Object.entries(THEMES).map(([k, v]) => ({ k, nom: v.nom })),
     sites: (sites || []).map((x) => ({ id: x.id, domaine: x.domaine, theme: x.theme, statut: x.statut, motif: x.motif, vues: parH[x.domaine]?.v || 0, clics: parH[x.domaine]?.c || 0, gains_cents: Math.floor((parH[x.domaine]?.g || 0) * part / 100), gains30_cents: Math.floor((parH[x.domaine]?.g30 || 0) * part / 100) })),
     retraits: ret || [],
+    mes_sites: an.email === ALERTE ? await mesSitesStats() : [],
   };
+}
+// Les sites de Jeremy (100 % des revenus pour lui, hors solde à retirer)
+async function mesSitesStats() {
+  const doms = MES_SITES.map((x) => x[0]);
+  const depuis = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
+  const { data } = await sb.from("enc_stats").select("host,day,vues,clics,gains_cents").in("host", doms);
+  const o: Record<string, { v: number; c: number; g: number; g30: number }> = {};
+  for (const s of data || []) { const x = (o[s.host] ||= { v: 0, c: 0, g: 0, g30: 0 }); x.v += s.vues; x.c += s.clics; x.g += s.gains_cents || 0; if (s.day >= depuis) x.g30 += s.gains_cents || 0; }
+  return MES_SITES.map(([d, nom]) => ({ domaine: d, nom, theme: Object.entries(THEMES).filter(([, v]) => v.sites.includes(d)).map(([, v]) => v.nom).join(", "), vues: o[d]?.v || 0, clics: o[d]?.c || 0, gains_cents: o[d]?.g || 0, gains30_cents: o[d]?.g30 || 0 }));
 }
 async function editeur(a: string, b: any, an: any) {
   if (a === "ed_etat") return json({ ok: true, ed: await edEtat(an) });
