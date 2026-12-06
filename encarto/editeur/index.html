@@ -151,8 +151,6 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:7px 8px;b
 </div>
 <script>
 var _p=(function(){var p=new URLSearchParams(location.search).get('p');try{if(p)localStorage.setItem('enc_p',p);return p||localStorage.getItem('enc_p')||''}catch(e){return p||''}})();
-function parrainage(pr){if(!pr||!$('pr-lien'))return;$('pr-lien').textContent=pr.lien;$('pr-taux').textContent=pr.taux;$('pr-mois').textContent=pr.mois;if($('pr-total'))$('pr-total').textContent=eur(pr.total_cents);if($('pr-nb'))$('pr-nb').textContent=pr.filleuls.length;var L=$('pr-liste');if(L){L.textContent='';pr.filleuls.forEach(function(f){L.appendChild(el('p','',f.email+' : '+eur(f.cents)+(f.jusqu?' (jusqu\'au '+f.jusqu.split('-').reverse().join('/')+')':'')))})}
-  $('pr-copier').onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(pr.lien):Promise.reject()).then(function(){msg('m-pr','Lien copié.',true)}).catch(function(){msg('m-pr','Sélectionnez le lien pour le copier.',false)})}}
 (function(){
 var API='https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/encarto';
 var $=function(id){return document.getElementById(id)};
@@ -172,6 +170,8 @@ $('sortir').onclick=function(){api('logout');tok=null;try{localStorage.removeIte
 function choixNb(nb,envoi){var nl=el('label','nb');nl.style.cssText='display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:15px';nl.appendChild(document.createTextNode('Annonces par page :'));var ns=el('select');[[0,'Aucune'],[1,'1'],[2,'2'],[3,'3']].forEach(function(v){var o=el('option','',v[1]);o.value=v[0];ns.appendChild(o)});ns.value=nb==null?3:nb;ns.onchange=function(){ns.disabled=true;envoi(ns.value).then(function(r){ns.disabled=false;if(r.ok)afficher(r.ed)})};nl.appendChild(ns);return nl}
 var ST={actif:['Encarts actifs','active'],attente:['En cours de vérification','attente'],refuse:['Refusé','refusee']};
 var TH={};
+function parrainage(pr){if(!pr||!$('pr-lien'))return;$('pr-lien').textContent=pr.lien;$('pr-taux').textContent=pr.taux;$('pr-mois').textContent=pr.mois;if($('pr-total'))$('pr-total').textContent=eur(pr.total_cents);if($('pr-nb'))$('pr-nb').textContent=pr.filleuls.length;var L=$('pr-liste');if(L){L.textContent='';pr.filleuls.forEach(function(f){L.appendChild(el('p','',f.email+' : '+eur(f.cents)+(f.jusqu?' (jusqu\'au '+f.jusqu.split('-').reverse().join('/')+')':'')))})}
+  $('pr-copier').onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(pr.lien):Promise.reject()).then(function(){msg('m-pr','Lien copié.',true)}).catch(function(){msg('m-pr','Sélectionnez le lien pour le copier.',false)})}}
 function afficher(ed){parrainage(ed.parrainage);
   vue('espace');$('solde').textContent=eur(ed.solde_cents);$('attente').textContent=ed.attente_cents?'+ '+eur(ed.attente_cents)+' en attente de validation (les gains deviennent retirables après '+ed.attente_jours+' jours, le temps de vérifier le trafic)':'';$('part').textContent=ed.part;$('f-pp').paypal.value=ed.paypal||'';
   $('retrait').disabled=ed.solde_cents<ed.seuil_cents;

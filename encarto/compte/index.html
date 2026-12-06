@@ -166,8 +166,6 @@ footer{color:var(--muted);font-size:14px;margin-top:40px}
 </div>
 <script>
 var _p=(function(){var p=new URLSearchParams(location.search).get('p');try{if(p)localStorage.setItem('enc_p',p);return p||localStorage.getItem('enc_p')||''}catch(e){return p||''}})();
-function parrainage(pr){if(!pr||!$('pr-lien'))return;$('pr-lien').textContent=pr.lien;$('pr-taux').textContent=pr.taux;$('pr-mois').textContent=pr.mois;if($('pr-total'))$('pr-total').textContent=eur(pr.total_cents);if($('pr-nb'))$('pr-nb').textContent=pr.filleuls.length;var L=$('pr-liste');if(L){L.textContent='';pr.filleuls.forEach(function(f){L.appendChild(el('p','',f.email+' : '+eur(f.cents)+(f.jusqu?' (jusqu\'au '+f.jusqu.split('-').reverse().join('/')+')':'')))})}
-  $('pr-copier').onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(pr.lien):Promise.reject()).then(function(){msg('m-pr','Lien copié.',true)}).catch(function(){msg('m-pr','Sélectionnez le lien pour le copier.',false)})}}
 (function(){
 var API='https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/encarto';
 var $=function(id){return document.getElementById(id)};
@@ -215,6 +213,8 @@ function carte(c){
   a.appendChild(b);w.appendChild(a);return w;
 }
 function typePub(){var f=$('f-annonce');$('fs-prix').hidden=!$('fs-type').hidden&&f.gratuit.value==='1'}
+function parrainage(pr){if(!pr||!$('pr-lien'))return;$('pr-lien').textContent=pr.lien;$('pr-taux').textContent=pr.taux;$('pr-mois').textContent=pr.mois;if($('pr-total'))$('pr-total').textContent=eur(pr.total_cents);if($('pr-nb'))$('pr-nb').textContent=pr.filleuls.length;var L=$('pr-liste');if(L){L.textContent='';pr.filleuls.forEach(function(f){L.appendChild(el('p','',f.email+' : '+eur(f.cents)+(f.jusqu?' (jusqu\'au '+f.jusqu.split('-').reverse().join('/')+')':'')))})}
+  $('pr-copier').onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(pr.lien):Promise.reject()).then(function(){msg('m-pr','Lien copié.',true)}).catch(function(){msg('m-pr','Sélectionnez le lien pour le copier.',false)})}}
 function afficher(et){parrainage(et.parrainage);$('fs-type').hidden=!et.admin;
   E=et;vue('espace');
   $('nom-aff').textContent=et.nom?' '+et.nom:'';$('credit').textContent=eur(et.credit_cents);$('credit-perdu').textContent=eur(et.credit_cents);
