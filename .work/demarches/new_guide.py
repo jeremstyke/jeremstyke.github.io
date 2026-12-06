@@ -1,6 +1,7 @@
 # Crée un guide PDF Démarches à partir du gabarit guides/taille-max-fichier-france-travail/ (en-tête, outil, pied de page).
 # Usage : python3 new_guide.py <fichier_guide.json>
 # JSON : slug, title, desc, crumb, h1, lead, tool_mode, tool_size, tool_label, content (HTML entre l'outil et la FAQ),
+#        rub (rubrique de l'index : fichiers, dossiers, dates, contact, logement, cv ; défaut fichiers),
 #        faq [[q, r], ...], sources (HTML du paragraphe « Vérifié le »), voir (HTML des cartes), card_t, card_s, date
 import html, json, re, sys
 ROOT = __file__.rsplit("/", 1)[0] + "/site/"
@@ -36,7 +37,10 @@ open(ROOT + "guides/" + g["slug"] + "/index.html", "w").write(s)
 ix = open(ROOT + "guides/index.html").read()
 card = f'<a class="card" href="../guides/{g["slug"]}/"><b>{E(g["card_t"])}</b><span>{E(g["card_s"])}</span></a>'
 if card not in ix:
-    ix = ix.replace('<div class="grid"><a class="card" href="../guides/', '<div class="grid">' + card + '<a class="card" href="../guides/', 1)
+    rub = g.get("rub", "fichiers")  # fichiers, dossiers, dates, contact, logement, cv
+    mark = f'<div class="grid" data-rub="{rub}">'
+    assert mark in ix, "rubrique inconnue : " + rub
+    ix = ix.replace(mark, mark + card, 1)
     open(ROOT + "guides/index.html", "w").write(ix)
 sm = open(ROOT + "sitemap.xml").read()
 if URL not in sm:
