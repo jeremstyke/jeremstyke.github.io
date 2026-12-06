@@ -131,7 +131,7 @@
     w.setAttribute('aria-label', ad.label); if (haut) { w.style.bottom = 'auto'; w.style.top = '8px'; } x.type = 'button'; x.setAttribute('aria-label', LANG === 'en' ? 'Close' : 'Fermer');
     if (ad.image) { var im = el('img'); im.src = ad.image; im.alt = ''; a.appendChild(im); }
     var b = el('span'); b.appendChild(el('span', 'enc-fl-l', ad.label)); b.appendChild(el('span', 'enc-fl-t', ad.titre)); a.appendChild(b);
-    w.appendChild(a); w.appendChild(x); x.onclick = function () { ss('enc_fl_ferme', '1'); w.parentNode.removeChild(w); };
+    w.appendChild(a); w.appendChild(x); x.onclick = function () { ss('enc_fl_ferme', String(Date.now())); w.parentNode.removeChild(w); };
     document.body.appendChild(w); decale(w, haut); vu(w, ad.id, ad.t);
   }
   function decale(w, enHaut) { // au-dessus des boutons fixés en bas (cookies, chat...), ou sous un menu fixé en haut
@@ -153,7 +153,7 @@
         pe = f.pf ? PAGES % f.pf === 0 : !ss('enc_pe_vu'); // une fois par visite, ou toutes les N pages
         if (pe) { ss('enc_pe_vu', '1'); une('pe', plein); }
       }
-      if (f.fl && !pe && !ss('enc_fl_ferme')) {
+      if (f.fl && !pe && !(Date.now() - (Number(ss('enc_fl_ferme')) || 0) < 30 * 60e3)) { // fermé : revient 30 min plus tard
         var onScroll = function () { if ((window.scrollY || 0) < 300) return; window.removeEventListener('scroll', onScroll); une('fl', function (ad) { flottant(ad, !!f.fh); }); };
         window.addEventListener('scroll', onScroll, { passive: true });
       }
