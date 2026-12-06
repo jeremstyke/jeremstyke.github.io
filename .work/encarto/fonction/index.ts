@@ -7,7 +7,8 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 const PAGE = "https://jeremstyke.github.io/encarto/";
-const GUMROAD = "https://jeremstyke.gumroad.com/l/vxxirw";
+const GUMROAD = "https://jeremstyke.gumroad.com/l/vxxirw"; // crédit, version française
+const GUMROAD_EN = "https://jeremstyke.gumroad.com/l/porari"; // crédit, version anglaise
 const HOSTS = ["pdfdemarches.fr", "lesoiseauxdujardin.fr", "vieillir-chez-soi.fr", "malistebebe.fr", "malistedemariage.fr", "qui-offre-a-qui.fr", "diagnostic-logement.fr", "hoplien.fr", "adresse-temporaire.fr", "jetboxmail.com", "encarto.fr", "jeremstyke.github.io"];
 // Thèmes proposés aux annonceurs et sites correspondants
 const THEMES: Record<string, { nom: string; en?: string; sites: string[] }> = {
@@ -210,6 +211,7 @@ async function etat(a: any) {
   return {
     email: a.email, nom: a.nom || "", id: a.id, credit_cents: a.credit_cents, credit_offert_cents: a.credit_offert_cents || 0, offre: today() <= OFFRE.fin && !a.offert_le ? { cents: OFFRE.cents, fin: OFFRE.fin } : null, prix: PRIX, bornes: BORNES, langs: LANGS, admin: a.email === ALERTE, parrainage: await parrainage(a),
     payer: `${GUMROAD}?wanted=true&annonceur=${a.id}&email=${encodeURIComponent(a.email)}`,
+    payer_en: `${GUMROAD_EN}?wanted=true&annonceur=${a.id}&email=${encodeURIComponent(a.email)}`,
     themes: Object.entries(THEMES).map(([k, v]) => ({ k, nom: v.nom, en: v.en })),
     campagnes: (camps || []).map((c) => ({ ...c, vues: st[c.id]?.v || 0, clics: st[c.id]?.c || 0 })),
   };
@@ -410,7 +412,7 @@ async function ping(k: string, raw: string) {
   if (!k || k !== await cfg("ping_key")) return json({ ok: false }, 403);
   const f = new URLSearchParams(raw);
   const perm = `${f.get("product_permalink") || ""} ${f.get("permalink") || ""} ${f.get("product_name") || ""}`;
-  if (!/vxxirw|Crédit publicitaire Encarto/i.test(perm)) return json({ ok: true, skip: true });
+  if (!/vxxirw|porari|Crédit publicitaire Encarto|Encarto advertising credit/i.test(perm)) return json({ ok: true, skip: true });
   const sale = t(f.get("sale_id"), 80), mailA = t(f.get("email"), 160).toLowerCase();
   const cents = Math.round(Number(f.get("price") || 0));
   const rembourse = ["refunded", "disputed", "chargebacked"].some((x) => f.get(x) === "true");

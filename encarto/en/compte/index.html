@@ -236,7 +236,7 @@ function admListe(r){var go=function(x){if(!x||!x.ok)return;var L=$('adm-l');L.t
 function afficher(et){if(et.admin){$('adm').hidden=false;admListe()}parrainage(et.parrainage);$('fs-type').hidden=!et.admin;
   E=et;vue('espace');
   $('nom-aff').textContent=et.nom?' '+et.nom:'';$('credit').textContent=eur(et.credit_cents);$('offre').textContent=et.offre?'€10 free: added to your credit as soon as your first ad is approved (until January 31).':(et.credit_offert_cents?'Including '+eur(et.credit_offert_cents)+' of free credit.':'');$('credit-perdu').textContent=eur(et.credit_cents);
-  $('payer').href=et.payer;$('mail-compte').textContent=et.email;$('f-profil').nom.value=et.nom||'';
+  $('payer').href=et.payer_en||et.payer;$('mail-compte').textContent=et.email;$('f-profil').nom.value=et.nom||'';
   var L=$('liste');L.textContent='';
   if(!et.campagnes.length)L.appendChild(el('p','vide-liste','No ads yet. Create your first one: it will run once approved, as soon as you have credit.'));
   et.campagnes.forEach(function(c){
