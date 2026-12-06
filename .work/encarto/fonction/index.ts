@@ -54,10 +54,11 @@ async function hmac(m: string) {
   const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(await tokKey()), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   return Array.from(new Uint8Array(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode(m))), (b) => b.toString(16).padStart(2, "0")).join("").slice(0, 32);
 }
-async function jeton(cid: number, host: string, vis: string) { const ts = Date.now().toString(36); return ts + "." + await hmac(`${cid}|${host}|${vis}|${ts}`); }
+const FORMATS = ["fl", "pe"]; // fl : encart flottant en bas, pe : plein écran entre deux pages ; un affichage compte double
+async function jeton(cid: number, host: string, vis: string, f = "") { const ts = Date.now().toString(36); return ts + "." + await hmac(`${cid}|${host}|${vis}|${ts}${f ? "|" + f : ""}`) + (f ? "." + f : ""); }
 async function jetonOk(tk: string, cid: number, host: string, vis: string, min: number, max: number) {
-  const [ts, sig] = String(tk || "").split("."); if (!ts || !sig) return "jeton";
-  if (sig !== await hmac(`${cid}|${host}|${vis}|${ts}`)) return "jeton";
+  const [ts, sig, f] = String(tk || "").split("."); if (!ts || !sig || (f && !FORMATS.includes(f))) return "jeton";
+  if (sig !== await hmac(`${cid}|${host}|${vis}|${ts}${f ? "|" + f : ""}`)) return "jeton";
   const age = Date.now() - parseInt(ts, 36); if (!(age >= min)) return "trop_vite"; if (age > max) return "expire";
   return "";
 }
@@ -103,12 +104,17 @@ const ALERTE = "juryjeremy@gmail.com";
 // Sites d'éditeurs validés (cache 60 s)
 let EXT: { t: number; m: Record<string, string> } = { t: 0, m: {} };
 const NB: Record<string, number> = {}; // annonces maximum par page, choisi par l'éditeur
+const FREQS = [0, 2, 3, 5, 10]; // plein écran : 0 = une fois par visite, sinon toutes les N pages
+const FMT: Record<string, { fl: boolean; pe: boolean; pf: number }> = {}; // formats en plus choisis par l'éditeur : flottant en bas, plein écran entre deux pages (6 déc 2026)
 async function sitesEditeurs() {
   if (Date.now() - EXT.t < 60e3) return EXT.m;
-  const { data } = await sb.from("enc_sites").select("domaine,theme,nb,bonus_jusqu").eq("statut", "actif");
-  const m: Record<string, string> = {}; (data || []).forEach((x) => { m[x.domaine] = x.theme; NB[x.domaine] = x.nb ?? 3; if (x.bonus_jusqu) BON[x.domaine] = x.bonus_jusqu; });
+  const { data } = await sb.from("enc_sites").select("domaine,theme,nb,bonus_jusqu,flottant,plein,pe_freq").eq("statut", "actif");
+  const m: Record<string, string> = {}; (data || []).forEach((x) => { m[x.domaine] = x.theme; NB[x.domaine] = x.nb ?? 3; FMT[x.domaine] = { fl: !!x.flottant, pe: !!x.plein, pf: x.pe_freq || 0 }; if (x.bonus_jusqu) BON[x.domaine] = x.bonus_jusqu; });
   const { data: mes } = await sb.from("enc_cfg").select("k,v").like("k", "nb:%"); // mes sites : nombre d'annonces par page
   (mes || []).forEach((x) => { NB[x.k.slice(3)] = Number(x.v); });
+  const { data: fm } = await sb.from("enc_cfg").select("k,v").like("k", "fmt:%"); // mes sites : formats en plus ("fl,pe")
+  for (const [d] of MES_SITES) FMT[d] = { fl: false, pe: false, pf: 0 };
+  (fm || []).forEach((x) => { FMT[x.k.slice(4)] = { fl: x.v.includes("fl"), pe: x.v.includes("pe"), pf: Number((x.v.match(/pe:(\d+)/) || [])[1]) || 0 }; });
   EXT = { t: Date.now(), m }; return m;
 }
 async function autorise(host: string) { return HOSTS.includes(host) || !!(await sitesEditeurs())[host]; }
@@ -179,10 +185,10 @@ async function parrainage(an: any) {
 }
 
 // ---------- Diffusion ----------
-async function serve(host: string, n: number, lang: string) {
+async function serve(host: string, n: number, lang: string, f = "") {
   const d = today(); const th = await themesDe(host);
-  const { data } = await sb.from("enc_campagnes").select("id,titre,texte,image,cta,label,sites,themes,exclure,poids,cpc_cents,lang,gratuit,debut,fin,annonceur_id,modele,statut,enc_annonceurs(credit_cents)").eq("actif", true).eq("lang", lang);
-  const ok = (data || []).filter((c: any) =>
+  const { data } = await sb.from("enc_campagnes").select("id,titre,texte,image,cta,label,sites,themes,exclure,poids,cpc_cents,lang,gratuit,grands,debut,fin,annonceur_id,modele,statut,enc_annonceurs(credit_cents)").eq("actif", true).eq("lang", lang);
+  const ok = (data || []).filter((c: any) => (!f || c.grands !== false) &&
     (c.sites.includes("*") || c.sites.includes(host) || (c.themes || []).some((k: string) => th.includes(k))) && !c.exclure.includes(host) &&
     (!c.debut || c.debut <= d) && (!c.fin || c.fin >= d) &&
     (c.annonceur_id == null || (c.statut === "active" && (c.gratuit || (c.enc_annonceurs?.credit_cents || 0) >= UNITE(c)))));
@@ -209,7 +215,7 @@ async function session(req: Request, b: any) {
   return a;
 }
 async function etat(a: any) {
-  const { data: camps } = await sb.from("enc_campagnes").select("id,titre,texte,image,lien,cta,themes,sites,statut,motif,modele,cpc_cents,lang,gratuit,depense_cents,created_at").eq("annonceur_id", a.id).order("id", { ascending: false });
+  const { data: camps } = await sb.from("enc_campagnes").select("id,titre,texte,image,lien,cta,themes,sites,statut,motif,modele,cpc_cents,lang,gratuit,grands,depense_cents,created_at").eq("annonceur_id", a.id).order("id", { ascending: false });
   const ids = (camps || []).map((c) => c.id);
   const st: Record<number, { v: number; c: number }> = {};
   if (ids.length) {
@@ -296,7 +302,7 @@ async function annonceurs(req: Request, a: string, b: any, ip: string) {
       cible = [...new Set(b.sites.map((x: unknown) => t(x, 200).toLowerCase()))].filter((d) => ok.includes(d)).slice(0, 30) as string[];
       if (!cible.length) return json({ ok: false, err: "sites" }, 400);
     }
-    const row = { modele, titre, texte, cta, image: image || null, lien: url.toString(), themes: cible.length ? [] : themes, sites: cible.length ? cible : sitesDe(themes), statut: gratuit ? "active" : "attente", motif: null, actif: true, gratuit, label: "Sponsorisé", annonceur: an.email, nom: `${an.nom || an.email} : ${titre}`.slice(0, 120), cpc_cents: prix, lang, poids: 3 };
+    const row = { modele, titre, texte, cta, image: image || null, lien: url.toString(), themes: cible.length ? [] : themes, sites: cible.length ? cible : sitesDe(themes), statut: gratuit ? "active" : "attente", motif: null, actif: true, gratuit, label: "Sponsorisé", annonceur: an.email, nom: `${an.nom || an.email} : ${titre}`.slice(0, 120), cpc_cents: prix, lang, poids: 3, grands: b.grands !== false };
     let id = Number(b.id) || 0;
     if (id) {
       const { data: c } = await sb.from("enc_campagnes").select("id").eq("id", id).eq("annonceur_id", an.id).maybeSingle();
@@ -368,7 +374,7 @@ async function edEtat(an: any) {
   return {
     part, paypal: an.paypal || "", gagne_cents: gagne, solde_cents: Math.max(0, dispo - retire), attente_cents: Math.max(0, gagne - Math.max(dispo, retire)), attente_jours: FRAUDE.attente, seuil_cents: 1000,
     themes: Object.entries(THEMES).map(([k, v]) => ({ k, nom: v.nom, en: v.en })), langs: LANGS,
-    sites: (sites || []).map((x) => ({ id: x.id, domaine: x.domaine, theme: x.theme, lang: x.lang, nb: x.nb, bonus_jusqu: x.bonus_jusqu, statut: x.statut, motif: x.motif, vues: parH[x.domaine]?.v || 0, clics: parH[x.domaine]?.c || 0, gains_cents: Math.floor((parH[x.domaine]?.g || 0) * part / 100), gains30_cents: Math.floor((parH[x.domaine]?.g30 || 0) * part / 100) })),
+    sites: (sites || []).map((x) => ({ id: x.id, domaine: x.domaine, theme: x.theme, lang: x.lang, nb: x.nb, flottant: !!x.flottant, plein: !!x.plein, pe_freq: x.pe_freq || 0, bonus_jusqu: x.bonus_jusqu, statut: x.statut, motif: x.motif, vues: parH[x.domaine]?.v || 0, clics: parH[x.domaine]?.c || 0, gains_cents: Math.floor((parH[x.domaine]?.g || 0) * part / 100), gains30_cents: Math.floor((parH[x.domaine]?.g30 || 0) * part / 100) })),
     retraits: ret || [], parrainage: pr, admin: an.email === ALERTE,
     mes_sites: an.email === ALERTE ? await mesSitesStats() : [],
   };
@@ -381,7 +387,7 @@ async function mesSitesStats() {
   const o: Record<string, { v: number; c: number; g: number; g30: number }> = {};
   for (const s of data || []) { const x = (o[s.host] ||= { v: 0, c: 0, g: 0, g30: 0 }); x.v += s.vues; x.c += s.clics; x.g += s.gains_cents || 0; if (s.day >= depuis) x.g30 += s.gains_cents || 0; }
   await sitesEditeurs();
-  return MES_SITES.map(([d, nom]) => ({ domaine: d, nom, nb: NB[d] ?? 3, theme: Object.entries(THEMES).filter(([, v]) => v.sites.includes(d)).map(([, v]) => v.nom).join(", "), vues: o[d]?.v || 0, clics: o[d]?.c || 0, gains_cents: o[d]?.g || 0, gains30_cents: o[d]?.g30 || 0 }));
+  return MES_SITES.map(([d, nom]) => ({ domaine: d, nom, nb: NB[d] ?? 3, flottant: !!FMT[d]?.fl, plein: !!FMT[d]?.pe, pe_freq: FMT[d]?.pf || 0, theme: Object.entries(THEMES).filter(([, v]) => v.sites.includes(d)).map(([, v]) => v.nom).join(", "), vues: o[d]?.v || 0, clics: o[d]?.c || 0, gains_cents: o[d]?.g || 0, gains30_cents: o[d]?.g30 || 0 }));
 }
 async function editeur(a: string, b: any, an: any) {
   if (a === "ed_etat") return json({ ok: true, ed: await edEtat(an) });
@@ -402,6 +408,11 @@ async function editeur(a: string, b: any, an: any) {
   if (a === "ed_nb_mien") {
     const d = t(b.domaine, 100); if (an.email !== ALERTE || !MES_SITES.some((x) => x[0] === d)) return json({ ok: false, err: "action" }, 403);
     await sb.from("enc_cfg").upsert({ k: "nb:" + d, v: String(nbDe(b.nb)) }); EXT.t = 0; return json({ ok: true, ed: await edEtat(an) });
+  }
+  if (a === "ed_fmt") { await sb.from("enc_sites").update({ flottant: b.flottant === true, plein: b.plein === true, pe_freq: FREQS.includes(Number(b.pe_freq)) ? Number(b.pe_freq) : 0 }).eq("id", Number(b.id) || 0).eq("compte_id", an.id); EXT.t = 0; return json({ ok: true, ed: await edEtat(an) }); }
+  if (a === "ed_fmt_mien") {
+    const d = t(b.domaine, 100); if (an.email !== ALERTE || !MES_SITES.some((x) => x[0] === d)) return json({ ok: false, err: "action" }, 403);
+    await sb.from("enc_cfg").upsert({ k: "fmt:" + d, v: [b.flottant === true ? "fl" : "", b.plein === true ? "pe:" + (FREQS.includes(Number(b.pe_freq)) ? Number(b.pe_freq) : 0) : ""].filter(Boolean).join(",") || "-" }); EXT.t = 0; return json({ ok: true, ed: await edEtat(an) });
   }
   if (a === "ed_suppr_site") { await sb.from("enc_sites").delete().eq("id", Number(b.id) || 0).eq("compte_id", an.id); EXT.t = 0; return json({ ok: true, ed: await edEtat(an) }); }
   if (a === "ed_paypal") {
@@ -612,10 +623,16 @@ Deno.serve(async (req) => {
       const host = hostOf(url.searchParams.get("h")) || hostOf(req.headers.get("origin"));
       if (!(await autorise(host))) return json([]);
       await sitesEditeurs(); const max = NB[host] ?? 3; if (max <= 0) return json([]);
-      const n = Math.min(max, 3, Math.max(1, Number(url.searchParams.get("n")) || 1));
-      const l = await serve(host, n, langDe(url.searchParams.get("l")) || "fr");
+      const f = url.searchParams.get("f") || ""; if (f && !(FORMATS.includes(f) && FMT[host]?.[f as "fl" | "pe"])) return json([]);
+      const n = f ? 1 : Math.min(max, 3, Math.max(1, Number(url.searchParams.get("n")) || 1));
+      const l = await serve(host, n, langDe(url.searchParams.get("l")) || "fr", f);
       const vis = (await sha("encv|" + ip + "|" + ua)).slice(0, 24);
-      return json(await Promise.all(l.map(async (c: any) => ({ id: c.id, titre: c.titre, texte: c.texte, image: c.image, cta: c.cta, label: c.lang === "en" ? "Sponsored" : c.label, t: await jeton(c.id, host, vis) }))));
+      return json(await Promise.all(l.map(async (c: any) => ({ id: c.id, titre: c.titre, texte: c.texte, image: c.image, cta: c.cta, label: c.lang === "en" ? "Sponsored" : c.label, t: await jeton(c.id, host, vis, f) }))));
+    }
+    if (a === "fmt") { // formats en plus activés par le site (lu par e.js, mis en cache 5 min)
+      const host = hostOf(url.searchParams.get("h"));
+      await sitesEditeurs(); const x = (await autorise(host)) && (NB[host] ?? 3) > 0 ? FMT[host] || { fl: false, pe: false, pf: 0 } : { fl: false, pe: false, pf: 0 };
+      return new Response(JSON.stringify(x), { headers: { ...CORS, "Content-Type": "application/json", "Cache-Control": "public, max-age=300" } });
     }
     if (a === "v" || a === "c") {
       const id = Number(url.searchParams.get("id")); const host = hostOf(url.searchParams.get("h"));
@@ -638,6 +655,8 @@ Deno.serve(async (req) => {
         const { error } = await sb.from(a === "v" ? "enc_vus" : "enc_clics").insert({ cid: c.id, iph, day: today() });
         if (!error) {
           await sb.rpc("enc_hit", { p_cid: c.id, p_host: host, p_kind: a });
+          const fois = a === "v" && FORMATS.includes(String(url.searchParams.get("t") || "").split(".")[2]) ? 2 : 1; // flottant et plein écran : l'affichage compte double
+          for (let k = 0; k < fois; k++) {
           const payant = c.annonceur_id && !c.gratuit && ((a === "c" && c.modele !== "cpm") || (a === "v" && c.modele === "cpm" && (await sb.rpc("enc_vue_cpm", { p_cid: c.id })).data === true));
           if (a === "v" && c.gratuit) await gainMaison(c.id, host); // éditeurs : 1 centime brut en moyenne tous les 100 affichages (0,05 € net les 1000) ; mes sites : 0,05 € les 1000 affichés pour info, sans paiement
           if (payant) {
@@ -650,6 +669,7 @@ Deno.serve(async (req) => {
               if (offert > 0) await sb.from("enc_annonceurs").update({ credit_offert_cents: (ao!.credit_offert_cents || 0) - offert }).eq("id", c.annonceur_id);
               if (cents - offert > 0) await commissions(c.annonceur_id, host, cents - offert); // pas de commission de parrainage sur le crédit offert
             }
+          }
           }
         }
       }

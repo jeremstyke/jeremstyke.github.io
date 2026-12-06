@@ -67,6 +67,7 @@ footer{color:var(--muted);font-size:14px;margin-top:40px}
 .site{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 12px}
 select{display:block;width:100%;margin-top:5px;font:inherit;padding:10px 12px;border:1.5px solid #B9C5D1;border-radius:10px;background:#fff;color:var(--ink)}
 table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+label.nb,label.fq{white-space:nowrap}label.nb select,label.fq select{flex:1;min-width:0;width:auto}
 </style>
 </head>
 <body>
@@ -178,6 +179,18 @@ $('f-mail').addEventListener('submit',function(e){e.preventDefault();email=(this
 $('autre').onclick=function(){$('f-code').hidden=true;$('f-mail').hidden=false;msg('m-login','',true)};
 $('f-code').addEventListener('submit',function(e){e.preventDefault();var b=this.querySelector('button');b.disabled=true;api('login',{email:email,code:(this.code.value||'').trim(),p:_p}).then(function(r){b.disabled=false;if(r.ok){tok=r.t;try{localStorage.setItem('enc_t',tok)}catch(e){}charger()}else msg('m-login',err(r))})});
 $('sortir').onclick=function(){api('logout');tok=null;try{localStorage.removeItem('enc_t')}catch(e){}vue('login')};
+function choixFmt(x,envoi){
+  var w=el('div','fmts');w.style.cssText='margin:10px 0 0;font-size:15px';
+  var fl=el('input'),pe=el('input'),fr=el('select');fl.type=pe.type='checkbox';fl.checked=!!x.flottant;pe.checked=!!x.plein;
+  [[0,'1 fois par visite'],[2,'toutes les 2 pages'],[3,'toutes les 3 pages'],[5,'toutes les 5 pages'],[10,'toutes les 10 pages']].forEach(function(v){var o=el('option','',v[1]);o.value=v[0];fr.appendChild(o)});fr.value=x.pe_freq||0;fr.disabled=!pe.checked;
+  function ligne(i,txt,aide){var l=el('label');l.style.cssText='display:flex;gap:8px;align-items:flex-start;margin:6px 0 0';l.appendChild(i);var t=el('span','',txt);t.appendChild(el('small','',' '+aide));l.appendChild(t);return l}
+  w.appendChild(ligne(fl,'Encart flottant en bas','(petit, apparaît après un défilement, le visiteur peut le fermer)'));
+  w.appendChild(ligne(pe,'Plein écran entre deux pages','(jamais à la première page, fermable tout de suite)'));
+  var fl2=el('label','fq');fl2.style.cssText='display:flex;align-items:center;gap:8px;margin:6px 0 0 26px';fl2.appendChild(document.createTextNode('Fréquence :'));fl2.appendChild(fr);w.appendChild(fl2);
+  function go(){fl.disabled=pe.disabled=fr.disabled=true;envoi({flottant:fl.checked,plein:pe.checked,pe_freq:Number(fr.value)}).then(function(r){if(r.ok)afficher(r.ed);else{fl.disabled=pe.disabled=false;fr.disabled=!pe.checked}})}
+  fl.onchange=pe.onchange=fr.onchange=go;
+  w.appendChild(el('p','',''));var n=w.lastChild;n.style.cssText='margin:6px 0 0;font-size:13px;color:var(--muted)';n.textContent='Ces deux formats sont plus visibles : chaque affichage compte double, et vous rapporte donc deux fois plus. Ils sont désactivés par défaut. Rien à changer sur votre site, le même code suffit.';
+  return w}
 function choixNb(nb,envoi){var nl=el('label','nb');nl.style.cssText='display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:15px';nl.appendChild(document.createTextNode('Annonces par page :'));var ns=el('select');[[0,'Aucune'],[1,'1'],[2,'2'],[3,'3']].forEach(function(v){var o=el('option','',v[1]);o.value=v[0];ns.appendChild(o)});ns.value=nb==null?3:nb;ns.onchange=function(){ns.disabled=true;envoi(ns.value).then(function(r){ns.disabled=false;if(r.ok)afficher(r.ed)})};nl.appendChild(ns);return nl}
 var ST={actif:['Encarts actifs','active'],attente:['En cours de vérification','attente'],refuse:['Refusé','refusee']};
 var TH={};
@@ -205,6 +218,7 @@ function afficher(ed){if(ed.admin){$('adm').hidden=false;admListe()}parrainage(e
     h.appendChild(el('b','',s.nom+' ('+s.domaine+')'));h.appendChild(el('span','statut active','Mon site'));d.appendChild(h);
     d.appendChild(el('small','',s.theme||'Tous les thèmes'));
     d.appendChild(choixNb(s.nb,function(v){return api('ed_nb_mien',{domaine:s.domaine,nb:v})}));
+    d.appendChild(choixFmt(s,function(o){o.domaine=s.domaine;return api('ed_fmt_mien',o)}));
     var ch=el('div','chiffres');
     [['Affichages',s.vues],['Clics',s.clics],['Gagné (30 jours)',eur(s.gains30_cents)],['Gagné au total',eur(s.gains_cents)]].forEach(function(x){var sp=el('span');sp.appendChild(el('b','',String(x[1])));sp.appendChild(document.createTextNode(x[0]));ch.appendChild(sp)});
     d.appendChild(ch);L.appendChild(d);
@@ -217,6 +231,7 @@ function afficher(ed){if(ed.admin){$('adm').hidden=false;admListe()}parrainage(e
     d.appendChild(el('small','',(TH[s.theme]||s.theme)+' · '+(LN[s.lang]||s.lang)));
     if(s.bonus_jusqu&&s.bonus_jusqu>=new Date().toISOString().slice(0,10)){var bo=el('p','',' Bonus de lancement : les annonces Encarto vous rapportent 0,20 € les 1000 affichages jusqu\'au '+s.bonus_jusqu.split('-').reverse().join('/')+' (5 € maximum par mois).');bo.style.cssText='margin:8px 0 0;font-size:14px;font-weight:600;color:var(--ok)';d.appendChild(bo)}
     d.appendChild(choixNb(s.nb,function(v){return api('ed_nb',{id:s.id,nb:v})}));
+    d.appendChild(choixFmt(s,function(o){o.id=s.id;return api('ed_fmt',o)}));
     if(s.statut==='refuse'&&s.motif)d.appendChild(el('p','motif',s.motif));
     var ch=el('div','chiffres');
     [['Affichages',s.vues],['Clics',s.clics],['Gagné (30 jours)',eur(s.gains30_cents)],['Gagné au total',eur(s.gains_cents)]].forEach(function(x){var sp=el('span');sp.appendChild(el('b','',String(x[1])));sp.appendChild(document.createTextNode(x[0]));ch.appendChild(sp)});

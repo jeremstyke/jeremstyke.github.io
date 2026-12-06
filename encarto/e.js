@@ -7,7 +7,8 @@
   function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   var MOI = (ls('aff_moi') === '1' || ls('vcs_moi') === '1') ? '&moi=1' : '';
   var SLOTS = document.querySelectorAll('[data-encarto-place]'); // emplacements choisis par le site (ex. sous un outil)
-  if (!SLOTS.length && document.querySelector('[data-encarto="off"],[data-tool]')) return; // pas sur les pages outils
+  if (document.querySelector('[data-encarto="off"]')) return; // désactivé sur cette page
+  var INLINE = !!SLOTS.length || !document.querySelector('[data-tool]'); // pas d'encart dans le texte des pages outils
   var LANG = (document.documentElement.lang || 'fr').slice(0, 2).toLowerCase();
   if (LANG !== 'fr' && LANG !== 'en') return; // français et anglais
 
@@ -25,7 +26,9 @@
     }
     return out;
   }
+  var CSSOK = 0;
   function css() {
+    if (CSSOK) return; CSSOK = 1;
     var s = document.createElement('style');
     s.textContent =
       '.encarto{margin:1.6em 0;border:1px solid rgba(127,127,127,.28);border-radius:12px;overflow:hidden;background:rgba(127,127,127,.05);box-shadow:0 4px 16px rgba(0,0,0,.08);font:inherit;color:inherit}' +
@@ -41,6 +44,16 @@
       '.encarto a.enc-a:hover .enc-c{background:rgba(127,127,127,.12)}' +
       '.encarto a.enc-a:focus-visible{outline:3px solid currentColor;outline-offset:2px}' +
       '.encarto{container-type:inline-size}' +
+      '.enc-fl{position:fixed;left:50%;bottom:8px;transform:translateX(-50%);width:calc(100% - 16px);max-width:560px;z-index:2147483000;background:#fff;color:#111;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.25);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}' +
+      '.enc-fl a{display:flex;gap:10px;align-items:center;padding:8px 40px 8px 8px;color:inherit;text-decoration:none}' +
+      '.enc-fl img{width:96px;height:50px;object-fit:cover;border-radius:7px;flex:none}' +
+      '.enc-fl .enc-fl-l{display:block;font-size:11px;opacity:.65}.enc-fl .enc-fl-t{display:block;font-weight:700;font-size:14px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}' +
+      '.enc-fl .enc-ferme{position:absolute;top:4px;right:4px;width:32px;height:32px;border:0;border-radius:50%;background:rgba(0,0,0,.06);color:#111;font-size:18px;line-height:1;cursor:pointer}' +
+      '.enc-pe{position:fixed;inset:0;z-index:2147483001;background:rgba(0,0,0,.62);display:flex;align-items:center;justify-content:center;padding:16px}' +
+      '.enc-pe-c{width:100%;max-width:440px;background:#fff;color:#111;border-radius:14px;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}' +
+      '.enc-pe-h{display:flex;justify-content:flex-end;padding:8px}' +
+      '.enc-pe-h button{border:0;background:#111;color:#fff;border-radius:999px;padding:7px 14px;font:600 13px system-ui,sans-serif;cursor:pointer}' +
+      '.enc-pe .encarto{margin:0;border:0;border-radius:0;box-shadow:none;background:#fff}' +
       '@container (min-width:520px){.encarto a.enc-a{grid-template-columns:240px 1fr;align-items:center}.encarto .enc-i{margin:12px 0 12px 12px;border-radius:8px;overflow:hidden}}';
     document.head.appendChild(s);
   }
@@ -89,5 +102,46 @@
       });
     }).catch(function () {});
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+  // ---------- Formats en plus, activés par l'éditeur : flottant en bas, plein écran entre deux pages ----------
+  function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
+  var PAGES = (Number(ss('enc_pages')) || 0) + 1; ss('enc_pages', String(PAGES));
+  function une(f, cb) {
+    fetch(API + '?a=serve&f=' + f + '&l=' + LANG + '&h=' + encodeURIComponent(H)).then(function (r) { return r.json(); }).then(function (ads) { if (ads && ads[0]) { css(); cb(ads[0]); } }).catch(function () {});
+  }
+  function lien(ad) { var a = el('a'); a.href = API + '?a=c&id=' + ad.id + '&h=' + encodeURIComponent(H) + '&t=' + encodeURIComponent(ad.t || '') + MOI; a.rel = 'sponsored noopener'; a.target = '_blank'; return a; }
+  function plein(ad) {
+    var o = el('div', 'enc-pe'), c = el('div', 'enc-pe-c'), h = el('div', 'enc-pe-h'), x = el('button', '', LANG === 'en' ? 'Close  \u2715' : 'Fermer  \u2715');
+    o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', ad.label);
+    x.type = 'button'; h.appendChild(x); c.appendChild(h);
+    var box = carte(ad); c.appendChild(box); o.appendChild(c);
+    var ov = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden';
+    function fermer() { if (!o.parentNode) return; o.parentNode.removeChild(o); document.documentElement.style.overflow = ov; document.removeEventListener('keydown', esc); }
+    function esc(e) { if (e.key === 'Escape') fermer(); }
+    x.onclick = fermer; o.addEventListener('click', function (e) { if (e.target === o) fermer(); }); document.addEventListener('keydown', esc);
+    box.querySelector('a').addEventListener('click', function () { setTimeout(fermer, 100); });
+    document.body.appendChild(o); x.focus(); vu(box, ad.id, ad.t);
+  }
+  function flottant(ad) {
+    var w = el('aside', 'enc-fl'), a = lien(ad), x = el('button', 'enc-ferme', '\u2715');
+    w.setAttribute('aria-label', ad.label); x.type = 'button'; x.setAttribute('aria-label', LANG === 'en' ? 'Close' : 'Fermer');
+    if (ad.image) { var im = el('img'); im.src = ad.image; im.alt = ''; a.appendChild(im); }
+    var b = el('span'); b.appendChild(el('span', 'enc-fl-l', ad.label)); b.appendChild(el('span', 'enc-fl-t', ad.titre)); a.appendChild(b);
+    w.appendChild(a); w.appendChild(x); x.onclick = function () { ss('enc_fl_ferme', '1'); w.parentNode.removeChild(w); };
+    document.body.appendChild(w); vu(w, ad.id, ad.t);
+  }
+  function formats() {
+    fetch(API + '?a=fmt&h=' + encodeURIComponent(H)).then(function (r) { return r.json(); }).then(function (f) {
+      var pe = false;
+      if (f.pe && PAGES >= 2) { // jamais à la première page vue
+        pe = f.pf ? PAGES % f.pf === 0 : !ss('enc_pe_vu'); // une fois par visite, ou toutes les N pages
+        if (pe) { ss('enc_pe_vu', '1'); une('pe', plein); }
+      }
+      if (f.fl && !pe && !ss('enc_fl_ferme')) {
+        var onScroll = function () { if ((window.scrollY || 0) < 300) return; window.removeEventListener('scroll', onScroll); une('fl', flottant); };
+        window.addEventListener('scroll', onScroll, { passive: true });
+      }
+    }).catch(function () {});
+  }
+  function demarrer() { if (INLINE) go(); formats(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer); else demarrer();
 })();

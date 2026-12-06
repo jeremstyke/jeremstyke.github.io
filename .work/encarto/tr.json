@@ -355,5 +355,18 @@
 " le clic": " per click",
 "Choisir vous-même l'emplacement (facultatif)": "Choose the placement yourself (optional)",
 "Vous préférez décider où s'affiche l'annonce ? Collez cette ligne à l'endroit voulu : dans un article, dans la barre latérale, sous un outil, en bas de page... L'encart s'adapte à la largeur de l'emplacement. Vous pouvez en mettre jusqu'à 3 par page.": "Prefer to decide where the ad shows? Paste this line where you want it: in an article, in the sidebar, under a tool, at the bottom of the page... The ad adapts to the width of the slot. You can add up to 3 per page.",
-"Dès qu'une page contient au moins un emplacement, les encarts vont seulement à ces endroits.": "As soon as a page has at least one slot, ads only go to those places."
+"Dès qu'une page contient au moins un emplacement, les encarts vont seulement à ces endroits.": "As soon as a page has at least one slot, ads only go to those places.",
+"1 fois par visite": "once per visit",
+"toutes les 2 pages": "every 2 pages",
+"toutes les 3 pages": "every 3 pages",
+"toutes les 5 pages": "every 5 pages",
+"toutes les 10 pages": "every 10 pages",
+"Encart flottant en bas": "Floating ad at the bottom",
+"(petit, apparaît après un défilement, le visiteur peut le fermer)": "(small, shows after scrolling, visitors can close it)",
+"Plein écran entre deux pages": "Full screen between two pages",
+"(jamais à la première page, fermable tout de suite)": "(never on the first page, can be closed right away)",
+"Fréquence :": "Frequency:",
+"Ces deux formats sont plus visibles : chaque affichage compte double, et vous rapporte donc deux fois plus. Ils sont désactivés par défaut. Rien à changer sur votre site, le même code suffit.": "These two formats are more visible: each impression counts double, so it earns you twice as much. They are off by default. Nothing to change on your site, the same code is enough.",
+"Diffuser aussi en encart flottant et en plein écran": "Also show as a floating ad and full screen",
+"(sur les sites qui les acceptent : bien plus visible, chaque affichage compte double)": "(on websites that accept them: much more visible, each impression counts double)"
 }

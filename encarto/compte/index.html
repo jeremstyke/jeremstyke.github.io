@@ -136,6 +136,7 @@ footer{color:var(--muted);font-size:14px;margin-top:40px}
 </div>
 <div class="choix" id="themes" hidden></div>
 <div class="choix" id="cib-sites" hidden></div>
+<label style="display:flex;gap:8px;align-items:flex-start;margin:12px 0 0;font-size:15px"><input type="checkbox" name="grands" checked> <span>Diffuser aussi en encart flottant et en plein écran <small style="color:var(--muted)">(sur les sites qui les acceptent : bien plus visible, chaque affichage compte double)</small></span></label>
 <p style="font-size:14px;color:var(--muted);margin:6px 0 0" id="cib-aide" hidden>Cochez les sites où votre annonce doit apparaître. Seuls les sites dans la langue de l'annonce sont proposés.</p>
 </fieldset>
 <p style="font-size:14px;color:var(--muted);margin:0 0 14px">Votre annonce est relue à la main avant sa diffusion. Pas de titre trompeur, pas d'arnaque, pas de contenu pour adultes ni de jeux d'argent.</p>
@@ -290,7 +291,7 @@ function ouvrir(c){
   typePub();
   var th=c&&c.themes?c.themes.filter(function(x){return x!=='tous'}):[],ss=c&&c.sites?c.sites.filter(function(x){return x!=='*'}):[];
   Array.prototype.forEach.call(f.querySelectorAll('input[name=th]'),function(i){i.checked=th.indexOf(i.value)>-1});
-  f.cib.value=th.length?'themes':(ss.length&&!(c.themes||[]).length?'sites':'tous');majSites(ss);majCib();
+  f.grands.checked=!c||c.grands!==false;f.cib.value=th.length?'themes':(ss.length&&!(c.themes||[]).length?'sites':'tous');majSites(ss);majCib();
   msg('m-form','',true);$('v-form').hidden=false;$('nouvelle').hidden=true;apercu();
   if(c)msg('m-form','Une annonce modifiée repasse en validation avant d\'être diffusée.',true);
   $('form-titre').scrollIntoView({behavior:'smooth'});
@@ -325,7 +326,7 @@ $('f-annonce').addEventListener('submit',function(e){
   if(cv==='sites'&&!ss.length){msg('m-form','Cochez au moins un site.',false);return}
   var lien=(f.lien.value||'').trim();if(lien&&!/^https?:\/\//i.test(lien))lien='https://'+lien;
   b.disabled=true;msg('m-form','Envoi...',true);
-  api('campagne',{id:edit,titre:f.titre.value,texte:f.texte.value,cta:f.cta.value,lien:lien,image:image,modele:f.modele.value,gratuit:!$('fs-type').hidden&&f.gratuit.value==='1',lang:f.lang.value,prix:Math.round(parseFloat(String(f.prix.value).replace(',','.').replace(/[^0-9.]/g,''))*100),themes:th,sites:ss}).then(function(r){
+  api('campagne',{id:edit,titre:f.titre.value,texte:f.texte.value,cta:f.cta.value,lien:lien,image:image,modele:f.modele.value,gratuit:!$('fs-type').hidden&&f.gratuit.value==='1',lang:f.lang.value,prix:Math.round(parseFloat(String(f.prix.value).replace(',','.').replace(/[^0-9.]/g,''))*100),themes:th,sites:ss,grands:f.grands.checked}).then(function(r){
     b.disabled=false;
     if(r.ok){afficher(r.etat);$('v-form').hidden=true;$('nouvelle').hidden=false;msg('m-pay','Annonce envoyée. Elle sera diffusée dès qu\'elle sera validée'+(r.etat.credit_cents<20?' et que vous aurez ajouté du crédit.':'.'),true);$('liste').scrollIntoView({behavior:'smooth'})}
     else msg('m-form',err(r));
