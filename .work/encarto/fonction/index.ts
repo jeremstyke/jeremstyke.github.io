@@ -402,7 +402,7 @@ async function admin(url: URL) {
       }
       EXT.t = 0;
       const em = (si as any).enc_annonceurs?.email;
-      if (em) await envoyer(em, vs ? `Votre site ${si.domaine} est accepté sur Encarto` : `Votre site ${si.domaine} n'a pas été accepté`, gab(vs ? "Site accepté" : "Site non accepté", vs ? P(`${E(si.domaine)} peut maintenant afficher des encarts. Collez le code de votre espace éditeur sur votre site si ce n'est pas déjà fait.`) : P("Votre site ne correspond pas à nos critères (site en français, contenu original, vrais visiteurs)."), ["Ouvrir mon espace éditeur", PAGE + "editeur/"]));
+      if (em) await envoyer(em, vs ? `Votre site ${si.domaine} est accepté sur Encarto` : `Votre site ${si.domaine} n'a pas été accepté`, gab(vs ? "Site accepté" : "Site non accepté", vs ? P(`${E(si.domaine)} peut maintenant afficher des encarts. Collez le code de votre espace éditeur sur votre site si ce n'est pas déjà fait.`) + P("Vous gagnez de trois façons :<br>1. Annonces payantes : 50 % de ce que paie l'annonceur, soit au moins 0,50 € les 1000 affichages.<br>2. Annonces d'Encarto, quand aucun annonceur n'est disponible : 0,05 € les 1000 affichages" + (BONUS.sites ? ", ou 0,20 € pendant 3 mois si votre site fait partie des 10 premiers acceptés (5 € maximum par mois)" : "") + ".<br>3. Parrainage : 10 % de ce que dépensent ou rapportent les comptes qui s'inscrivent avec votre lien, pendant 12 mois. Les annonces d'Encarto sur votre site contiennent déjà votre lien.<br>Tout s'additionne dans votre solde, payé par PayPal dès 10 €.") : P("Votre site ne correspond pas à nos critères (site en français, contenu original, vrais visiteurs)."), ["Ouvrir mon espace éditeur", PAGE + "editeur/"]));
     }
     return back;
   }
