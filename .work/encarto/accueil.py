@@ -276,6 +276,7 @@ def page(i):
   }});
 }})();
 </script>
+<script src="/encarto/ia.js" defer></script>
 </body>
 </html>
 """
