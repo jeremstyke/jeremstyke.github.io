@@ -45,7 +45,7 @@
   function el(t, c, txt) { var e = document.createElement(t); if (c) e.className = c; if (txt) e.textContent = txt; return e; }
   function carte(ad) {
     var box = el('aside', 'encarto'); box.setAttribute('aria-label', ad.label);
-    var a = el('a', 'enc-a'); a.href = API + '?a=c&id=' + ad.id + '&h=' + encodeURIComponent(H) + MOI;
+    var a = el('a', 'enc-a'); a.href = API + '?a=c&id=' + ad.id + '&h=' + encodeURIComponent(H) + '&t=' + encodeURIComponent(ad.t || '') + MOI;
     a.rel = 'sponsored noopener'; a.target = '_blank';
     if (ad.image) { var fr = el('span', 'enc-i'), im = el('img'); im.src = ad.image; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; fr.appendChild(im); fr.appendChild(el('span', 'enc-o', ad.label || 'Sponsorisé')); a.appendChild(fr); }
     var b = el('div', 'enc-b');
@@ -56,10 +56,11 @@
     a.appendChild(b); box.appendChild(a);
     return box;
   }
-  function vu(box, id) {
-    var send = function () { try { fetch(API + '?a=v&id=' + id + '&h=' + encodeURIComponent(H) + MOI, { keepalive: true, mode: 'no-cors' }); } catch (e) {} };
+  function vu(box, id, t) {
+    var send = function () { try { fetch(API + '?a=v&id=' + id + '&h=' + encodeURIComponent(H) + '&t=' + encodeURIComponent(t || '') + MOI, { keepalive: true, mode: 'no-cors', referrerPolicy: 'strict-origin-when-cross-origin' }); } catch (e) {} };
+    var t0 = 0, minuteur = null; // compté seulement si l'encart reste visible au moins 1 seconde
     if (!('IntersectionObserver' in window)) return send();
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.disconnect(); send(); } }); }, { threshold: 0.5 });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { if (!minuteur) minuteur = setTimeout(function () { io.disconnect(); send(); }, 1100); } else if (minuteur) { clearTimeout(minuteur); minuteur = null; } }); }, { threshold: 0.5 });
     io.observe(box);
   }
   function go() {
@@ -67,7 +68,7 @@
       fetch(API + '?a=serve&n=' + Math.min(3, SLOTS.length) + '&l=' + LANG + '&h=' + encodeURIComponent(H)).then(function (r) { return r.json(); }).then(function (ads) {
         if (!ads || !ads.length) return;
         css();
-        ads.slice(0, SLOTS.length).forEach(function (ad, k) { var box = carte(ad); box.style.margin = '0'; SLOTS[k].appendChild(box); vu(box, ad.id); });
+        ads.slice(0, SLOTS.length).forEach(function (ad, k) { var box = carte(ad); box.style.margin = '0'; SLOTS[k].appendChild(box); vu(box, ad.id, ad.t); });
       }).catch(function () {});
       return;
     }
@@ -82,7 +83,7 @@
         var i = Math.max(1, Math.floor((k + 1) * L / (ads.length + 1)) - 1);
         var p = ps[Math.min(i, L - 1)], box = carte(ad);
         p.parentNode.insertBefore(box, p.nextSibling);
-        vu(box, ad.id);
+        vu(box, ad.id, ad.t);
       });
     }).catch(function () {});
   }

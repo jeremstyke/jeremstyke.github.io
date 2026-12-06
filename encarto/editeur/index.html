@@ -94,7 +94,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:7px 8px;b
 <section id="v-espace" hidden>
 <h1>Mon espace éditeur</h1>
 <div class="box credit">
-<div><small>Solde disponible</small><b id="solde">0,00 €</b><small>Payé par PayPal dès 10 €. Vous touchez <span id="part">50</span> % des annonces payantes.</small></div>
+<div><small>Solde disponible</small><b id="solde">0,00 €</b><small id="attente" style="font-weight:600"></small><small>Payé par PayPal dès 10 €. Vous touchez <span id="part">50</span> % des annonces payantes.</small></div>
 <button class="btn jaune" id="retrait">Demander mon paiement</button>
 </div>
 <p class="msg" id="m-ret" role="status" aria-live="polite"></p>
@@ -173,7 +173,7 @@ function choixNb(nb,envoi){var nl=el('label','nb');nl.style.cssText='display:fle
 var ST={actif:['Encarts actifs','active'],attente:['En cours de vérification','attente'],refuse:['Refusé','refusee']};
 var TH={};
 function afficher(ed){parrainage(ed.parrainage);
-  vue('espace');$('solde').textContent=eur(ed.solde_cents);$('part').textContent=ed.part;$('f-pp').paypal.value=ed.paypal||'';
+  vue('espace');$('solde').textContent=eur(ed.solde_cents);$('attente').textContent=ed.attente_cents?'+ '+eur(ed.attente_cents)+' en attente de validation (les gains deviennent retirables après '+ed.attente_jours+' jours, le temps de vérifier le trafic)':'';$('part').textContent=ed.part;$('f-pp').paypal.value=ed.paypal||'';
   $('retrait').disabled=ed.solde_cents<ed.seuil_cents;
   var LG=$('lang'),LN=ed.langs||{fr:'Français'};if(!LG.options.length){Object.keys(LN).forEach(function(k){var o=el('option','',LN[k]);o.value=k;LG.appendChild(o)});LG.value='fr'}LG.parentNode.hidden=LG.options.length<2;
   var S=$('theme');if(!S.options.length){ed.themes.forEach(function(t){TH[t.k]=t.nom;var o=el('option','',t.nom);o.value=t.k;S.appendChild(o)})}

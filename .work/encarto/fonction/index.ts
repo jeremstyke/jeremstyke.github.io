@@ -37,7 +37,37 @@ const POIDS = (c: any) => (c.annonceur_id == null || c.gratuit ? Math.max(1, c.p
 // Sites où Encarto est installé, avec leur nom dans vcs_hits (mesure d'audience)
 const MES_SITES: [string, string, string][] = [["pdfdemarches.fr", "PDF Démarches", "demarches"], ["qui-offre-a-qui.fr", "Qui offre à qui", "qoaq"], ["lesoiseauxdujardin.fr", "Les oiseaux du jardin", "oiseaux"], ["vieillir-chez-soi.fr", "Vieillir chez soi", "vieillir"], ["adresse-temporaire.fr", "Adresse temporaire", "tm"], ["malistebebe.fr", "Ma liste bébé", "bebe"], ["hoplien.fr", "Hoplien", "hop"], ["malistedemariage.fr", "Ma liste mariage", "mariage"], ["diagnostic-logement.fr", "Diagnostic Logement", "dl"]];
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type,authorization", "Access-Control-Allow-Methods": "GET,POST,OPTIONS" };
-const BOT = /bot|crawl|spider|slurp|lighthouse|headless|preview|facebookexternalhit/i;
+const BOT = /bot|crawl|spider|slurp|lighthouse|headless|preview|facebookexternalhit|curl|wget|python|java\/|go-http|okhttp|axios|node-fetch|undici|scrapy|phantom|selenium|puppeteer|playwright|httpclient|postman|insomnia|libwww|aiohttp|perl|ruby|php\//i;
+// ---------- Anti-fraude (6 déc 2026) ----------
+// 1. Jeton signé par annonce affichée : lié à l'annonce, au site et au visiteur (IP + navigateur), valable 30 min (vue) ou 2 h (clic).
+// 2. La vue n'est comptée qu'après 1 s minimum (encart vraiment vu, pas un script instantané).
+// 3. Navigateur réel exigé : langue, page d'origine du bon site, pas d'outil automatique.
+// 4. Limites par visiteur : 40 vues payées par jour sur tout le réseau, 15 par site.
+// 5. Gains des éditeurs bloqués 30 jours avant de pouvoir être retirés ; annulation possible pour fraude (remboursement des annonceurs).
+// 6. Parrainage refusé si le filleul s'inscrit depuis le même appareil que son parrain.
+const FRAUDE = { vueMin: 1000, vueMax: 30 * 60e3, clicMax: 2 * 3600e3, ipJour: 40, ipSite: 15, attente: 30 };
+let TOKK = "";
+async function tokKey() { if (!TOKK) TOKK = await cfg("tok_key"); return TOKK; }
+async function hmac(m: string) {
+  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(await tokKey()), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return Array.from(new Uint8Array(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode(m))), (b) => b.toString(16).padStart(2, "0")).join("").slice(0, 32);
+}
+async function jeton(cid: number, host: string, vis: string) { const ts = Date.now().toString(36); return ts + "." + await hmac(`${cid}|${host}|${vis}|${ts}`); }
+async function jetonOk(tk: string, cid: number, host: string, vis: string, min: number, max: number) {
+  const [ts, sig] = String(tk || "").split("."); if (!ts || !sig) return "jeton";
+  if (sig !== await hmac(`${cid}|${host}|${vis}|${ts}`)) return "jeton";
+  const age = Date.now() - parseInt(ts, 36); if (!(age >= min)) return "trop_vite"; if (age > max) return "expire";
+  return "";
+}
+const hostRef = (req: Request) => hostOf(req.headers.get("referer")) || hostOf(req.headers.get("origin"));
+function navigateur(req: Request, host: string, ua: string) {
+  if (!ua || ua.length < 25 || BOT.test(ua)) return "robot";
+  if (!req.headers.get("accept-language")) return "sans_langue";
+  const ref = hostRef(req); if (!ref) return "sans_origine";
+  if (ref !== host && ref.replace(/^www\./, "") !== host.replace(/^www\./, "")) return "mauvaise_origine";
+  return "";
+}
+async function rejet(host: string, motif: string) { try { await sb.rpc("enc_rejet", { p_host: host, p_motif: motif }); } catch { /* */ } }
 
 function hostOf(v: string | null): string {
   if (!v) return "";
@@ -205,11 +235,13 @@ async function annonceurs(req: Request, a: string, b: any, ip: string) {
     let { data: an } = await sb.from("enc_annonceurs").select("*").eq("email", email).maybeSingle();
     if (!an) {
       let par: any = null; const pc = t(b.p, 20).toLowerCase();
-      if (/^[a-z0-9]{4,12}$/.test(pc)) par = (await sb.from("enc_annonceurs").select("id,email").eq("code_parrain", pc).maybeSingle()).data;
+      if (/^[a-z0-9]{4,12}$/.test(pc)) par = (await sb.from("enc_annonceurs").select("id,email,iph").eq("code_parrain", pc).maybeSingle()).data;
+      if (par && par.iph && par.iph === (await sha("encl|" + ip)).slice(0, 24)) par = null; // même appareil que le parrain : pas de parrainage
       const fin = new Date(); fin.setMonth(fin.getMonth() + PARRAIN.mois);
       an = (await sb.from("enc_annonceurs").insert(par ? { email, parrain_id: par.id, parrain_jusqu: fin.toISOString().slice(0, 10) } : { email }).select("*").single()).data;
       await envoyer(ALERTE, `Encarto : nouveau compte (${email})`, gab("Nouveau compte", P(`${E(email)} vient de créer son compte.` + (par ? ` Parrainé par ${E(par.email)}.` : ""))));
     }
+    await sb.from("enc_annonceurs").update({ iph: (await sha("encl|" + ip)).slice(0, 24) }).eq("id", an.id);
     const tok = hex(32);
     await sb.from("enc_sessions").insert({ h: await sha("encs|" + tok), annonceur_id: an.id, exp: new Date(Date.now() + 60 * 864e5).toISOString() });
     return json({ ok: true, t: tok, etat: await etat(an) });
@@ -291,10 +323,14 @@ async function edEtat(an: any) {
   const part = an.part || 50;
   const pr = await parrainage(an);
   const gagne = Math.floor(Object.values(parH).reduce((t, o) => t + o.g, 0) * part / 100) + pr.total_cents;
+  const mur = new Date(Date.now() - FRAUDE.attente * 864e5).toISOString().slice(0, 10); // gains de plus de 30 jours : retirables
+  let murs = 0; if (doms.length) { const { data: vieux } = await sb.from("enc_stats").select("gains_cents").in("host", doms).lt("day", mur); murs = (vieux || []).reduce((t, x) => t + (x.gains_cents || 0), 0); }
+  const { data: cmv } = await sb.from("enc_commissions").select("cents").eq("parrain_id", an.id).lt("day", mur);
+  const dispo = Math.floor(murs * part / 100) + (cmv || []).reduce((t, x) => t + x.cents, 0);
   const { data: ret } = await sb.from("enc_retraits").select("id,cents,statut,created_at,paye_le").eq("compte_id", an.id).order("id", { ascending: false });
   const retire = (ret || []).filter((r) => r.statut !== "refuse").reduce((t, r) => t + r.cents, 0);
   return {
-    part, paypal: an.paypal || "", gagne_cents: gagne, solde_cents: Math.max(0, gagne - retire), seuil_cents: 1000,
+    part, paypal: an.paypal || "", gagne_cents: gagne, solde_cents: Math.max(0, dispo - retire), attente_cents: Math.max(0, gagne - Math.max(dispo, retire)), attente_jours: FRAUDE.attente, seuil_cents: 1000,
     themes: Object.entries(THEMES).map(([k, v]) => ({ k, nom: v.nom })), langs: LANGS,
     sites: (sites || []).map((x) => ({ id: x.id, domaine: x.domaine, theme: x.theme, lang: x.lang, nb: x.nb, bonus_jusqu: x.bonus_jusqu, statut: x.statut, motif: x.motif, vues: parH[x.domaine]?.v || 0, clics: parH[x.domaine]?.c || 0, gains_cents: Math.floor((parH[x.domaine]?.g || 0) * part / 100), gains30_cents: Math.floor((parH[x.domaine]?.g30 || 0) * part / 100) })),
     retraits: ret || [], parrainage: pr,
@@ -391,6 +427,31 @@ async function admin(url: URL) {
   if (!k || k !== await cfg("admin_key")) return new Response("Accès refusé", { status: 403 });
   const back = new Response(null, { status: 303, headers: { Location: `?a=admin&k=${k}` } });
   const vs = url.searchParams.get("valider_site"), rs = url.searchParams.get("refuser_site"), pr = url.searchParams.get("paye");
+  const fs = Number(url.searchParams.get("fraude_site")) || 0;
+  if (fs) { // fraude : site retiré, gains des 30 derniers jours annulés, annonceurs remboursés
+    const { data: si } = await sb.from("enc_sites").select("id,domaine,enc_annonceurs(email)").eq("id", fs).maybeSingle();
+    if (si) {
+      const depuis = new Date(Date.now() - FRAUDE.attente * 864e5).toISOString().slice(0, 10);
+      const { data: st } = await sb.from("enc_stats").select("day,cid,gains_cents").eq("host", si.domaine).gte("day", depuis).gt("gains_cents", 0);
+      const parC: Record<number, number> = {}; for (const x of st || []) parC[x.cid] = (parC[x.cid] || 0) + x.gains_cents;
+      let rendu = 0;
+      for (const [cid, cents] of Object.entries(parC)) {
+        const { data: c } = await sb.from("enc_campagnes").select("id,annonceur_id,gratuit,depense_cents").eq("id", Number(cid)).maybeSingle();
+        if (c && c.annonceur_id && !c.gratuit) {
+          const { data: an } = await sb.from("enc_annonceurs").select("credit_cents").eq("id", c.annonceur_id).maybeSingle();
+          if (an) { await sb.from("enc_annonceurs").update({ credit_cents: an.credit_cents + cents }).eq("id", c.annonceur_id); rendu += cents; }
+          await sb.from("enc_campagnes").update({ depense_cents: Math.max(0, (c.depense_cents || 0) - cents) }).eq("id", c.id);
+        }
+      }
+      await sb.from("enc_stats").update({ gains_cents: 0 }).eq("host", si.domaine).gte("day", depuis);
+      await sb.from("enc_sites").update({ statut: "refuse", motif: "Trafic non valide détecté : gains des 30 derniers jours annulés.", fraude_le: new Date().toISOString() }).eq("id", si.id);
+      EXT.t = 0;
+      const em = (si as any).enc_annonceurs?.email;
+      if (em) await envoyer(em, `Votre site ${si.domaine} a été retiré d'Encarto`, gab("Site retiré", P(`Nous avons détecté du trafic non valide sur ${E(si.domaine)} (visites automatiques, clics ou affichages artificiels). Le site est retiré du réseau et les gains des ${FRAUDE.attente} derniers jours sont annulés ; les annonceurs ont été remboursés.`)));
+      await envoyer(ALERTE, `Encarto : fraude traitée sur ${si.domaine}`, gab("Fraude traitée", P(`${E(si.domaine)} retiré. ${eur(rendu)} rendus aux annonceurs.`)));
+    }
+    return back;
+  }
   if (vs || rs) {
     const { data: si } = await sb.from("enc_sites").select("id,domaine,enc_annonceurs(email)").eq("id", Number(vs || rs)).maybeSingle();
     if (si) {
@@ -457,7 +518,7 @@ async function admin(url: URL) {
   const mes = MES_SITES.map(([h, nom, k]) => { const o = parSite[h]; return `<tr><td><b>${E(nom)}</b><br><small>${E(h)}</small></td><td>${vis(v1, k)}</td><td>${vis(v7, k)}</td><td>${o?.v || 0}</td><td>${o?.c || 0}</td><td>${taux(o)}</td><td>${eur(o?.g || 0)}</td></tr>`; }).join("");
   const L = (q: string, txt: string) => `<a href="?a=admin&k=${k}&${q}">${txt}</a>`;
   const STS: Record<string, string> = { actif: "Actif", attente: "À valider", refuse: "Refusé" };
-  const edl = (eds || []).map((x: any) => { const o = parSite[x.domaine]; return `<tr><td><b>${E(x.domaine)}</b><br><small>${E(x.enc_annonceurs?.email || "")} · ${E(THEMES[x.theme]?.nom || x.theme)} · ${E(LANGS[x.lang] || x.lang)}</small></td><td>${E(STS[x.statut] || x.statut)}</td><td>${o?.v || 0}</td><td>${o?.c || 0}</td><td>${eur(o?.g || 0)}</td><td>${x.statut === "attente" ? L("valider_site=" + x.id, "✅ Valider") + " " + L("refuser_site=" + x.id, "❌ Refuser") : x.statut === "actif" ? L("refuser_site=" + x.id, "Retirer") : L("valider_site=" + x.id, "Accepter")}</td></tr>`; }).join("");
+  const edl = (eds || []).map((x: any) => { const o = parSite[x.domaine]; return `<tr><td><b>${E(x.domaine)}</b><br><small>${E(x.enc_annonceurs?.email || "")} · ${E(THEMES[x.theme]?.nom || x.theme)} · ${E(LANGS[x.lang] || x.lang)}</small></td><td>${E(STS[x.statut] || x.statut)}</td><td>${o?.v || 0}</td><td>${o?.c || 0}</td><td>${eur(o?.g || 0)}</td><td>${x.statut === "attente" ? L("valider_site=" + x.id, "✅ Valider") + " " + L("refuser_site=" + x.id, "❌ Refuser") : x.statut === "actif" ? L("refuser_site=" + x.id, "Retirer") + " " + L("fraude_site=" + x.id, "🚫 Fraude (annule 30 j)") : L("valider_site=" + x.id, "Accepter")}</td></tr>`; }).join("");
   const rl = (rets || []).map((r) => `<tr><td>${E(String(r.created_at).slice(0, 10))}</td><td>${E(r.email)}<br><small>PayPal : ${E(r.paypal)}</small></td><td>${eur(r.cents)}</td><td>${r.statut === "demande" ? L("paye=" + r.id, "Marquer payé") : r.statut === "paye" ? "Payé le " + E(String(r.paye_le).slice(0, 10)) : E(r.statut)}</td></tr>`).join("");
   const attente = (camps || []).filter((c) => c.statut === "attente").map((c) => `<div class="att">${c.image ? `<img src="${E(c.image)}" alt="">` : ""}<p><b>${E(c.titre)}</b><br>${E(c.texte)}<br><small>${E(c.annonceur)} · ${c.modele === "cpm" ? "CPM " + eur(c.cpc_cents || 200) + " les 1000" : "CPC " + eur(c.cpc_cents || 20) + " le clic"} · bouton « ${E(c.cta)} » · <a href="${E(c.lien)}" target="_blank" rel="noopener">${E(c.lien)}</a> · thèmes : ${E((c.themes || []).join(", ") || "tous")} · langue : ${E(LANGS[c.lang] || c.lang)}</small></p><p>${L("valider=" + c.id, "✅ Valider")} &nbsp; ${L("refuser=" + c.id, "❌ Refuser")}</p></div>`).join("") || "<p>Rien à valider.</p>";
   const ST: Record<string, string> = { active: "Active", attente: "À valider", pause: "En pause", refusee: "Refusée" };
@@ -468,6 +529,10 @@ async function admin(url: URL) {
   const encaisse = (pay || []).filter((p) => !p.rembourse).reduce((s, p) => s + p.cents, 0);
   const pl = (pay || []).map((p) => `<tr><td>${E(String(p.created_at).slice(0, 10))}</td><td>${E(p.email)}</td><td>${eur(p.cents)}${p.rembourse ? " (remboursé)" : ""}</td></tr>`).join("");
   const dems = (dem || []).map((d) => `<li><b>${E(d.nom)}</b> (${E(d.email)}) ${E(d.site)}<br>${E(d.message)}<br><small>${E(String(d.created_at).slice(0, 16).replace("T", " "))}</small></li>`).join("") || "<li>Aucune pour l'instant.</li>";
+  const { data: frs } = await sb.from("enc_rejets").select("host,motif,n").gte("day", new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10));
+  const fra: Record<string, number> = {}; for (const x of frs || []) fra[x.host + "|" + x.motif] = (fra[x.host + "|" + x.motif] || 0) + x.n;
+  const MOT: Record<string, string> = { robot: "Robot ou outil automatique", sans_langue: "Navigateur sans langue", sans_origine: "Sans page d'origine", mauvaise_origine: "Appel depuis un autre site", jeton: "Jeton absent ou faux", trop_vite: "Vue trop rapide (moins d'1 s)", expire: "Jeton expiré", trop_de_vues_reseau: "Trop de vues du même visiteur (réseau)", trop_de_vues_site: "Trop de vues du même visiteur (site)" };
+  const frl = Object.entries(fra).sort((a, b) => b[1] - a[1]).slice(0, 40).map(([k, n]) => { const [h, m] = k.split("|"); return `<tr><td>${E(h || "?")}</td><td>${E(m.startsWith("clic_") ? "Clic : " + (MOT[m.slice(5)] || m.slice(5)) : MOT[m] || m)}</td><td>${n}</td></tr>`; }).join("");
   const vide = (n: number) => `<tr><td colspan=${n}>Pas encore de données.</td></tr>`;
   const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Encarto : tableau de bord</title>
 <style>body{font:15px/1.5 system-ui,sans-serif;margin:0;background:#EEF3F7;color:#10253F}main{max-width:900px;margin:auto;padding:16px}h1{font-size:22px}h2{font-size:17px;margin-top:28px}.t{overflow-x:auto;background:#fff;border-radius:12px;border:1px solid #D5DEE7}table{border-collapse:collapse;width:100%}td,th{padding:8px 10px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}th{font-size:13px;color:#4A5B70}small{color:#4A5B70}a{color:#10253F;font-weight:600}ul{background:#fff;border-radius:12px;padding:12px 28px;border:1px solid #D5DEE7}.att{background:#fff;border:2px solid #FFB703;border-radius:12px;padding:12px 14px;margin:0 0 10px}.att img{max-width:220px;border-radius:8px;display:block;margin:0 0 8px}.k{display:flex;gap:10px;flex-wrap:wrap}.k div{background:#fff;border:1px solid #D5DEE7;border-radius:12px;padding:10px 14px}.k b{font-size:20px;display:block}</style></head><body><main>
@@ -476,6 +541,7 @@ async function admin(url: URL) {
 <h2>Mes sites</h2><div class="t"><table><tr><th>Site</th><th>Visiteurs aujourd'hui</th><th>Visiteurs 7 jours</th><th>Affichages encart (30 j)</th><th>Clics</th><th>Taux</th><th>Gagné (30 j)</th></tr>${mes}</table></div>
 <h2 id="attente">Annonces à valider</h2>${attente}
 <h2 id="sites">Sites des éditeurs</h2><div class="t"><table><tr><th>Site</th><th>État</th><th>Affichages (30 j)</th><th>Clics</th><th>Généré (30 j)</th><th></th></tr>${edl || vide(6)}</table></div>
+<h2 id="fraude">Anti-fraude : refusés (7 jours)</h2><div class="t"><table><tr><th>Site</th><th>Motif</th><th>Nombre</th></tr>${frl || vide(3)}</table></div>
 <h2 id="retraits">Retraits des éditeurs</h2><div class="t"><table><tr><th>Date</th><th>Éditeur</th><th>Montant</th><th></th></tr>${rl || vide(4)}</table></div>
 <h2>Annonces (30 derniers jours)</h2><div class="t"><table><tr><th>Annonce</th><th>État</th><th>Vues</th><th>Clics</th><th>Taux</th><th>Dépensé</th><th></th></tr>${rows}</table></div>
 <h2>Annonceurs</h2><div class="t"><table><tr><th>E-mail</th><th>Nom</th><th>Crédit</th><th>Inscrit le</th></tr>${anl || vide(4)}</table></div>
@@ -499,12 +565,24 @@ Deno.serve(async (req) => {
       await sitesEditeurs(); const max = NB[host] ?? 3; if (max <= 0) return json([]);
       const n = Math.min(max, 3, Math.max(1, Number(url.searchParams.get("n")) || 1));
       const l = await serve(host, n, langDe(url.searchParams.get("l")) || "fr");
-      return json(l.map((c: any) => ({ id: c.id, titre: c.titre, texte: c.texte, image: c.image, cta: c.cta, label: c.label })));
+      const vis = (await sha("encv|" + ip + "|" + ua)).slice(0, 24);
+      return json(await Promise.all(l.map(async (c: any) => ({ id: c.id, titre: c.titre, texte: c.texte, image: c.image, cta: c.cta, label: c.label, t: await jeton(c.id, host, vis) }))));
     }
     if (a === "v" || a === "c") {
       const id = Number(url.searchParams.get("id")); const host = hostOf(url.searchParams.get("h"));
       const { data: c } = await sb.from("enc_campagnes").select("id,lien,annonceur_id,modele,cpc_cents,gratuit").eq("id", id).maybeSingle();
-      const compte = c && (await autorise(host)) && !BOT.test(ua) && url.searchParams.get("moi") !== "1";
+      let compte = !!c && (await autorise(host)) && url.searchParams.get("moi") !== "1";
+      if (compte) { // contrôles anti-fraude
+        const vis = (await sha("encv|" + ip + "|" + ua)).slice(0, 24);
+        let motif = a === "v" ? navigateur(req, host, ua) : (!ua || BOT.test(ua) ? "robot" : "");
+        if (!motif) motif = await jetonOk(url.searchParams.get("t") || "", c.id, host, vis, a === "v" ? FRAUDE.vueMin : 300, a === "v" ? FRAUDE.vueMax : FRAUDE.clicMax);
+        if (!motif && a === "v") {
+          const hip = (await sha("encip|" + ip)).slice(0, 24);
+          const nj = (await sb.rpc("enc_ipj_inc", { p_k: "i|" + hip })).data || 0, ns = (await sb.rpc("enc_ipj_inc", { p_k: "h|" + host + "|" + hip })).data || 0;
+          if (nj > FRAUDE.ipJour) motif = "trop_de_vues_reseau"; else if (ns > FRAUDE.ipSite) motif = "trop_de_vues_site";
+        }
+        if (motif) { compte = false; await rejet(host, (a === "c" ? "clic_" : "") + motif); }
+      }
       if (compte) {
         // un même visiteur n'est compté (et facturé) qu'une fois par jour et par annonce
         const iph = (await sha("enci|" + ip + "|" + ua)).slice(0, 32);
