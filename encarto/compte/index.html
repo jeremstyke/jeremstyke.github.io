@@ -116,6 +116,7 @@ footer{color:var(--muted);font-size:14px;margin-top:40px}
 <input type="hidden" name="modele" value="cpm">
 <label class="f"><span id="prix-lib">Prix pour 1000 affichages</span> <small>(en euros, de 0,01 € à 50 €)</small><input name="prix" inputmode="decimal" value="2,00" required style="max-width:160px"></label>
 <p style="font-size:14px;color:var(--muted);margin:-4px 0 0" id="prix-aide">Vous payez à l'affichage, au prix que vous choisissez. Plus il est élevé, plus votre annonce est affichée souvent. Prix conseillé : 2 € les 1000 affichages.</p>
+<p style="font-size:14px;margin:6px 0 0;font-weight:600" id="prix-cpc"></p>
 </fieldset>
 <fieldset><legend>Où diffuser</legend>
 <div class="choix" id="themes"></div>
@@ -214,7 +215,7 @@ function afficher(et){
     d.appendChild(carte(c));
     if(c.statut==='refusee'&&c.motif)d.appendChild(el('p','motif','Raison du refus : '+c.motif));
     var ch=el('div','chiffres');
-    [['Affichages',c.vues],['Clics',c.clics],['Taux',c.vues?(100*c.clics/c.vues).toFixed(1).replace('.',',')+' %':'-'],['Dépensé',eur(c.depense_cents)]].forEach(function(x){var s=el('span');s.appendChild(el('b','',String(x[1])));s.appendChild(document.createTextNode(x[0]));ch.appendChild(s)});
+    [['Affichages',c.vues],['Clics',c.clics],['Taux',c.vues?(100*c.clics/c.vues).toFixed(1).replace('.',',')+' %':'-'],['Dépensé',eur(c.depense_cents)],['Coût par clic',c.clics?eur(Math.round(c.depense_cents/c.clics)):'-']].forEach(function(x){var s=el('span');s.appendChild(el('b','',String(x[1])));s.appendChild(document.createTextNode(x[0]));ch.appendChild(s)});
     d.appendChild(ch);
     var ac=el('div','actions');
     var m=el('button','btn alt petit','Modifier');m.onclick=function(){ouvrir(c)};ac.appendChild(m);
@@ -245,10 +246,11 @@ function ouvrir(c){
   if(c)msg('m-form','Une annonce modifiée repasse en validation avant d\'être diffusée.',true);
   $('form-titre').scrollIntoView({behavior:'smooth'});
 }
-$('nouvelle').onclick=function(){ouvrir(null)};
+$('nouvelle').onclick=function(){ouvrir(null);majPrix()};
 $('annuler').onclick=function(){$('v-form').hidden=true;$('nouvelle').hidden=false};
 ['titre','texte','cta'].forEach(function(n){$('f-annonce')[n].addEventListener('input',apercu)});
-function majPrix(){}
+function majPrix(){var v=parseFloat(String($('f-annonce').prix.value).replace(',','.'));var o=$('prix-cpc');if(!(v>0)){o.textContent='';return}o.textContent='Soit environ '+(v/10).toFixed(2).replace('.',',')+' € par clic (si 1 lecteur sur 100 clique, une moyenne courante pour un encart dans un article).'}
+$('f-annonce').prix.addEventListener('input',majPrix);majPrix();
 document.querySelectorAll('input[name=modele]').forEach(function(r){r.addEventListener('change',function(){majPrix(true)})});
 $('themes').addEventListener('change',function(e){
   var f=$('f-annonce'),tous=f.querySelector('input[value=tous]');
