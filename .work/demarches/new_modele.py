@@ -20,10 +20,17 @@ for m in json.load(open(sys.argv[1], encoding="utf-8")):
     s = s.replace('data-form="recourscaf"', f'data-form="{m["form"]}"')
     faq = "".join(f"<details><summary>{E(q)}</summary><p>{E(r)}</p></details>" for q, r in m["faq"])
     content = m["content"] + '<div class="box box">Ce modèle vous aide à rédiger le document. Il ne remplace pas un conseil juridique : vérifiez toujours les règles et les pièces demandées dans votre situation.</div>\n<h2>Questions fréquentes</h2>' + faq + "\n"
-    a, b = s.index('<div class="content">\n') + len('<div class="content">\n'), s.index('<h2>Voir aussi</h2>')
+    # Le gabarit garde l'encart « Mon dossier » (mdcta) en tête du contenu (format du 3 déc 2026).
+    a = s.index('<div class="content">') + len('<div class="content">')
+    if s[a] == "\n": a += 1
+    if s.startswith('<div class="mdcta">', a): a = s.index('</a></div>', a) + len('</a></div>')
+    b = s.index('<h2>Voir aussi</h2>')
     s = s[:a] + content + s[b:]
     s = re.sub(r'<h2>Voir aussi</h2><div class="grid">.*?</div>', lambda x: '<h2>Voir aussi</h2><div class="grid">' + m["voir"] + "</div>", s, flags=re.S)
     if m.get("promo"): s = re.sub(r'<div class="promo">.*?</div>', lambda x: '<div class="promo">' + m["promo"] + "</div>", s, flags=re.S)
+    # Retire ce qui est propre au recours CAF dans le gabarit (lien calculateur, encart Mon dossier pointé sur le recours CAF).
+    s = s.replace('<p class="calc-lien">🧮 <a href="../../calculateurs/delai-recours-caf/">Calculer la date limite de votre recours</a></p>', '')
+    s = s.replace('href="/mon-dossier/?g=recours-caf#guides"', 'href="/mon-dossier/#suivi"').replace("cta-mon-dossier:modele-recours-caf", "cta-mon-dossier:modele-" + m["slug"])
     os.makedirs(f"{SITE}/modeles/{m['slug']}", exist_ok=True)
     open(f"{SITE}/modeles/{m['slug']}/index.html", "w", encoding="utf-8").write(s)
     sm = open(f"{SITE}/sitemap.xml", encoding="utf-8").read()
