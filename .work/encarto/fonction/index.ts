@@ -70,7 +70,9 @@ const NB: Record<string, number> = {}; // annonces maximum par page, choisi par 
 async function sitesEditeurs() {
   if (Date.now() - EXT.t < 60e3) return EXT.m;
   const { data } = await sb.from("enc_sites").select("domaine,theme,nb").eq("statut", "actif");
-  const m: Record<string, string> = {}; (data || []).forEach((x) => { m[x.domaine] = x.theme; NB[x.domaine] = x.nb || 3; });
+  const m: Record<string, string> = {}; (data || []).forEach((x) => { m[x.domaine] = x.theme; NB[x.domaine] = x.nb ?? 3; });
+  const { data: mes } = await sb.from("enc_cfg").select("k,v").like("k", "nb:%"); // mes sites : nombre d'annonces par page
+  (mes || []).forEach((x) => { NB[x.k.slice(3)] = Number(x.v); });
   EXT = { t: Date.now(), m }; return m;
 }
 async function autorise(host: string) { return HOSTS.includes(host) || !!(await sitesEditeurs())[host]; }
@@ -79,6 +81,7 @@ async function themesDe(host: string) {
   const e = (await sitesEditeurs())[host]; if (e) l.push(e);
   return l;
 }
+const nbDe = (v: unknown) => { const n = Math.round(Number(v)); return Number.isFinite(n) ? Math.min(3, Math.max(0, n)) : 3; };
 function domaineDe(v: string) { return hostOf(v).toLowerCase(); }
 
 function sitesDe(themes: string[]) {
@@ -248,12 +251,13 @@ async function mesSitesStats() {
   const { data } = await sb.from("enc_stats").select("host,day,vues,clics,gains_cents").in("host", doms);
   const o: Record<string, { v: number; c: number; g: number; g30: number }> = {};
   for (const s of data || []) { const x = (o[s.host] ||= { v: 0, c: 0, g: 0, g30: 0 }); x.v += s.vues; x.c += s.clics; x.g += s.gains_cents || 0; if (s.day >= depuis) x.g30 += s.gains_cents || 0; }
-  return MES_SITES.map(([d, nom]) => ({ domaine: d, nom, theme: Object.entries(THEMES).filter(([, v]) => v.sites.includes(d)).map(([, v]) => v.nom).join(", "), vues: o[d]?.v || 0, clics: o[d]?.c || 0, gains_cents: o[d]?.g || 0, gains30_cents: o[d]?.g30 || 0 }));
+  await sitesEditeurs();
+  return MES_SITES.map(([d, nom]) => ({ domaine: d, nom, nb: NB[d] ?? 3, theme: Object.entries(THEMES).filter(([, v]) => v.sites.includes(d)).map(([, v]) => v.nom).join(", "), vues: o[d]?.v || 0, clics: o[d]?.c || 0, gains_cents: o[d]?.g || 0, gains30_cents: o[d]?.g30 || 0 }));
 }
 async function editeur(a: string, b: any, an: any) {
   if (a === "ed_etat") return json({ ok: true, ed: await edEtat(an) });
   if (a === "ed_site") {
-    const dom = domaineDe(t(b.domaine, 200)), theme = t(b.theme, 30), lang = langDe(b.lang), nb = Math.min(3, Math.max(1, Number(b.nb) || 3));
+    const dom = domaineDe(t(b.domaine, 200)), theme = t(b.theme, 30), lang = langDe(b.lang), nb = nbDe(b.nb);
     if (!lang) return json({ ok: false, err: "langue" }, 400);
     if (!dom || !dom.includes(".") || HOSTS.includes(dom)) return json({ ok: false, err: "domaine" }, 400);
     if (!THEMES[theme]) return json({ ok: false, err: "theme" }, 400);
@@ -265,7 +269,11 @@ async function editeur(a: string, b: any, an: any) {
     await envoyer(ALERTE, `Encarto : site à valider (${dom})`, gab("Nouveau site éditeur", P(`${E(an.email)} veut afficher Encarto sur <b>${E(dom)}</b> (thème : ${E(THEMES[theme].nom)}, langue : ${E(LANGS[lang])}).`) + P("Vérifie que le site est bien dans cette langue, avec du vrai contenu, sans trafic acheté."), ["Ouvrir le tableau de bord", `https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/encarto?a=admin&k=${k}#sites`]));
     return json({ ok: true, ed: await edEtat(an) });
   }
-  if (a === "ed_nb") { await sb.from("enc_sites").update({ nb: Math.min(3, Math.max(1, Number(b.nb) || 3)) }).eq("id", Number(b.id) || 0).eq("compte_id", an.id); EXT.t = 0; return json({ ok: true, ed: await edEtat(an) }); }
+  if (a === "ed_nb") { await sb.from("enc_sites").update({ nb: nbDe(b.nb) }).eq("id", Number(b.id) || 0).eq("compte_id", an.id); EXT.t = 0; return json({ ok: true, ed: await edEtat(an) }); }
+  if (a === "ed_nb_mien") {
+    const d = t(b.domaine, 100); if (an.email !== ALERTE || !MES_SITES.some((x) => x[0] === d)) return json({ ok: false, err: "action" }, 403);
+    await sb.from("enc_cfg").upsert({ k: "nb:" + d, v: String(nbDe(b.nb)) }); EXT.t = 0; return json({ ok: true, ed: await edEtat(an) });
+  }
   if (a === "ed_suppr_site") { await sb.from("enc_sites").delete().eq("id", Number(b.id) || 0).eq("compte_id", an.id); EXT.t = 0; return json({ ok: true, ed: await edEtat(an) }); }
   if (a === "ed_paypal") {
     const pp = t(b.paypal, 160).toLowerCase();
@@ -426,7 +434,8 @@ Deno.serve(async (req) => {
     if (a === "serve") {
       const host = hostOf(url.searchParams.get("h")) || hostOf(req.headers.get("origin"));
       if (!(await autorise(host))) return json([]);
-      const n = Math.min(NB[host] || 3, 3, Math.max(1, Number(url.searchParams.get("n")) || 1));
+      await sitesEditeurs(); const max = NB[host] ?? 3; if (max <= 0) return json([]);
+      const n = Math.min(max, 3, Math.max(1, Number(url.searchParams.get("n")) || 1));
       const l = await serve(host, n, langDe(url.searchParams.get("l")) || "fr");
       return json(l.map((c: any) => ({ id: c.id, titre: c.titre, texte: c.texte, image: c.image, cta: c.cta, label: c.label })));
     }
