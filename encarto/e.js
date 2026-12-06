@@ -8,25 +8,59 @@
   var MOI = (ls('aff_moi') === '1' || ls('vcs_moi') === '1') ? '&moi=1' : '';
   var SLOTS = document.querySelectorAll('[data-encarto-place]'); // emplacements choisis par le site (ex. sous un outil)
   if (document.querySelector('[data-encarto="off"]')) return; // désactivé sur cette page
-  var INLINE = !!SLOTS.length || !document.querySelector('[data-tool]'); // pas d'encart dans le texte des pages outils
+  var INLINE = true; // 7 déc 2026 : aussi sur les pages outils, catégories et listes (jamais dans l'outil lui-même : voir EXCLU)
   var LANG = (document.documentElement.lang || 'fr').slice(0, 2).toLowerCase();
   if (LANG !== 'fr' && LANG !== 'en') return; // français et anglais
 
-  function zone() {
-    return document.querySelector('[data-encarto]') || document.querySelector('article') ||
-      document.querySelector('main .content') || document.querySelector('main') || null;
+  // ---------- Placement automatique (7 déc 2026) ----------
+  // 1. Trouver le vrai texte de l'article (balise prévue, conteneurs WordPress courants, sinon le bloc qui contient le plus de texte).
+  // 2. Ne garder que les paragraphes visibles, assez longs, hors menus, encadrés, listes, formulaires et barres latérales.
+  // 3. Répartir les encarts dans la hauteur du texte, jamais après le premier ni le dernier paragraphe, toujours à une fin de paragraphe
+  //    suivie d'un autre paragraphe ou d'un titre, et assez espacés.
+  var EXCLU = 'nav,header,footer,aside,table,details,form,figure,blockquote,li,dialog,[role=dialog],[aria-hidden=true],.tool,.encarto,[data-tool],.card,.box,.promo,.faq,.sidebar,.widget,.comments,#comments,.related,.share,.cookie,.app,.panel,[class*="preview"],[class*="editor"],[class*="outil"],[class*="tool"],[contenteditable]';
+  function bon(p) {
+    if (p.closest(EXCLU)) return false;
+    if ((p.textContent || '').trim().length < 60) return false;
+    if (!p.getClientRects().length) return false; // caché (écran de résultat, onglet fermé...)
+    if (p.getBoundingClientRect().width < Math.min(320, window.innerWidth * 0.8)) return false; // colonne trop étroite (barre latérale, carte)
+    var nx = p.nextElementSibling;
+    if (nx && (nx.matches('input,select,textarea,label,button,form,fieldset') || nx.querySelector('input,select,textarea'))) return false; // jamais juste avant un champ
+    return true;
   }
-  function paras(z) {
-    var out = [], ps = z.querySelectorAll('p');
-    for (var i = 0; i < ps.length; i++) {
-      var p = ps[i];
-      if (p.closest('nav,footer,aside,table,details,form,figure,blockquote,.tool,.encarto,[data-tool],.card,.box,.promo,.faq,li')) continue;
-      if ((p.textContent || '').trim().length < 60) continue;
-      if (!p.getClientRects().length) continue; // paragraphe caché (écran de résultat, onglet fermé...)
-      var nx = p.nextElementSibling; if (nx && (nx.matches('input,select,textarea,label,button,form,fieldset') || nx.querySelector('input,select,textarea'))) continue; // jamais juste avant un champ de formulaire
-      out.push(p);
+  function paras(z) { var out = [], ps = z.querySelectorAll('p'); for (var i = 0; i < ps.length; i++) if (bon(ps[i])) out.push(ps[i]); return out; }
+  function zone() {
+    var z = document.querySelector('[data-encarto]:not([data-encarto="off"])'); if (z) return z;
+    var sel = ['[itemprop="articleBody"]', '.entry-content', '.post-content', '.article-content', '.article-body', '.post-body', 'article', 'main .content', 'main', '#content', '.content'];
+    for (var i = 0; i < sel.length; i++) { var c = document.querySelector(sel[i]); if (c && paras(c).length >= 3) return c; }
+    var best = null, bestN = 0, par = new Map(), all = paras(document.body); // sinon : le bloc qui contient le plus de texte
+    all.forEach(function (p) { var k = p.parentElement, n = (par.get(k) || 0) + (p.textContent || '').length; par.set(k, n); if (n > bestN) { bestN = n; best = k; } });
+    return best;
+  }
+  function repli() {
+    var m = document.querySelector('main') || document.querySelector('[role=main]') || document.querySelector('#content') || document.body;
+    var hs = [].filter.call(m.querySelectorAll('h2'), function (h) { return !h.closest(EXCLU) && h.getClientRects().length && h.getBoundingClientRect().width >= 240; });
+    if (hs.length >= 2) return { avant: hs[Math.min(hs.length - 1, Math.max(1, Math.floor(hs.length / 2)))] }; // au milieu de la page, juste avant un titre
+    var kids = [].filter.call(m.children, function (e) { return e.getClientRects().length && !e.matches('script,style,nav,header,footer,aside'); });
+    if (kids.length >= 2 && (document.documentElement.scrollHeight > window.innerHeight * 1.5)) return { apres: kids[kids.length - 1] }; // sinon à la fin du contenu
+    return null;
+  }
+  function y(e) { return e.getBoundingClientRect().top + (window.scrollY || 0); }
+  function points(z, max) {
+    var ps = paras(z), L = ps.length; if (L < 3) return [];
+    var txt = ps.reduce(function (t, p) { return t + (p.textContent || '').length; }, 0);
+    var n = Math.min(max, 3, Math.max(1, Math.floor(txt / 1400))); // environ 1 encart tous les 1400 caractères de texte
+    var ok = ps.filter(function (p, i) { // fin de paragraphe naturelle : ni le premier, ni le dernier, suivi d'un paragraphe ou d'un titre
+      if (i === 0 || i === L - 1) return false;
+      var nx = p.nextElementSibling; return !nx || /^(H2|H3|H4|H5)$/.test(nx.tagName) || (nx.tagName === 'P' && bon(nx));
+    });
+    if (!ok.length) return [];
+    var y0 = y(ps[0]), y1 = y(ps[L - 1]), haut = Math.max(1, y1 - y0), ecart = Math.max(500, window.innerHeight * 0.9), pris = [];
+    for (var k = 1; k <= n; k++) {
+      var cible = y0 + haut * k / (n + 1), meilleur = null, d = 1e9;
+      ok.forEach(function (p) { var yy = y(p); if (pris.some(function (q) { return Math.abs(y(q) - yy) < ecart; })) return; var dd = Math.abs(yy - cible); if (dd < d) { d = dd; meilleur = p; } });
+      if (meilleur) pris.push(meilleur);
     }
-    return out;
+    return pris.sort(function (a, b) { return y(a) - y(b); });
   }
   var CSSOK = 0;
   function css() {
@@ -84,7 +118,7 @@
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { if (!minuteur) minuteur = setTimeout(function () { io.disconnect(); send(); }, 1100); } else if (minuteur) { clearTimeout(minuteur); minuteur = null; } }); }, { threshold: 0.5 });
     io.observe(box);
   }
-  function go(auto) {
+  function go(auto, nb) {
     if (SLOTS.length) {
       fetch(API + '?a=serve&n=' + Math.min(3, SLOTS.length) + '&l=' + LANG + '&h=' + encodeURIComponent(H)).then(function (r) { return r.json(); }).then(function (ads) {
         if (!ads || !ads.length) return;
@@ -94,20 +128,33 @@
       return;
     }
     if (!auto) return; // mode manuel : seulement aux emplacements choisis
-    var z = zone(); if (!z) return;
-    var ps = paras(z), L = ps.length;
-    var n = L < 4 ? 0 : L < 10 ? 1 : L < 18 ? 2 : 3;
-    if (!n) return;
-    fetch(API + '?a=serve&n=' + n + '&l=' + LANG + '&h=' + encodeURIComponent(H)).then(function (r) { return r.json(); }).then(function (ads) {
-      if (!ads || !ads.length) return;
-      css();
-      ads.slice(0, 3).forEach(function (ad, k) {
-        var i = Math.max(1, Math.floor((k + 1) * L / (ads.length + 1)) - 1);
-        var p = ps[Math.min(i, L - 1)], box = carte(ad);
-        p.parentNode.insertBefore(box, p.nextSibling);
-        largeur(box); vu(box, ad.id, ad.t);
-      });
-    }).catch(function () {});
+    var essai = function (dernier) {
+      var z = zone(), pts = z ? points(z, nb == null ? 3 : nb) : [];
+      if (!pts.length && !dernier) { setTimeout(function () { essai(true); }, 1500); return; } // contenu chargé plus tard : un second essai
+      if (!pts.length) { // pages sans long texte (catégories, listes, accueil) : un seul encart, bien placé
+        var r = (nb == null || nb > 0) ? repli() : null; if (!r) return;
+        fetch(API + '?a=serve&n=1&l=' + LANG + '&h=' + encodeURIComponent(H)).then(function (x) { return x.json(); }).then(function (ads) {
+          if (!ads || !ads[0]) return; css();
+          var box = carte(ads[0]), ref = r.avant || r.apres;
+          if (r.avant) ref.parentNode.insertBefore(box, ref); else ref.parentNode.insertBefore(box, ref.nextSibling);
+          var cs = getComputedStyle(box.parentElement); if (cs.display.indexOf('grid') > -1) box.style.gridColumn = '1 / -1'; // dans une grille : toute la largeur
+          else if (cs.display.indexOf('flex') > -1 && cs.flexDirection.indexOf('row') === 0) box.style.flex = '1 1 100%';
+          largeur(box); vu(box, ads[0].id, ads[0].t);
+        }).catch(function () {});
+        return;
+      }
+      fetch(API + '?a=serve&n=' + pts.length + '&l=' + LANG + '&h=' + encodeURIComponent(H)).then(function (r) { return r.json(); }).then(function (ads) {
+        if (!ads || !ads.length) return;
+        css();
+        if (ads.length < pts.length) pts = points(z, ads.length); // moins d'annonces que prévu : on les répartit quand même
+        ads.slice(0, pts.length).forEach(function (ad, k) {
+          var p = pts[k], box = carte(ad);
+          p.parentNode.insertBefore(box, p.nextSibling);
+          largeur(box); vu(box, ad.id, ad.t);
+        });
+      }).catch(function () {});
+    };
+    essai(false);
   }
   // ---------- Formats en plus, activés par l'éditeur : flottant en bas, plein écran entre deux pages ----------
   function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
@@ -163,7 +210,7 @@
   // Réglages du site (cache 5 min) : nombre d'encarts, mode automatique ou manuel, formats en plus
   function demarrer() {
     fetch(API + '?a=fmt&h=' + encodeURIComponent(H)).then(function (r) { return r.json(); }).then(function (f) {
-      if ((f.nb == null || f.nb > 0) && (SLOTS.length || INLINE)) go(INLINE && !f.man);
+      if ((f.nb == null || f.nb > 0) && (SLOTS.length || INLINE)) go(INLINE && !f.man, f.nb);
       formats(f);
     }).catch(function () { if (INLINE) go(true); });
   }
