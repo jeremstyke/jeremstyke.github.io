@@ -368,5 +368,13 @@
 "Fréquence :": "Frequency:",
 "Ces deux formats sont plus visibles : chaque affichage compte double, et vous rapporte donc deux fois plus. Ils sont désactivés par défaut. Rien à changer sur votre site, le même code suffit.": "These two formats are more visible: each impression counts double, so it earns you twice as much. They are off by default. Nothing to change on your site, the same code is enough.",
 "Diffuser aussi en encart flottant et en plein écran": "Also show as a floating ad and full screen",
-"(sur les sites qui les acceptent : bien plus visible, chaque affichage compte double)": "(on websites that accept them: much more visible, each impression counts double)"
+"(sur les sites qui les acceptent : bien plus visible, chaque affichage compte double)": "(on websites that accept them: much more visible, each impression counts double)",
+"Placement des encarts dans la page :": "Placement of ads in the page:",
+"Automatique": "Automatic",
+"Manuel": "Manual",
+"(seulement là où vous collez <div data-encarto-place></div>)": "(only where you paste <div data-encarto-place></div>)",
+"Formats en plus :": "Extra formats:",
+"Encarts dans la page :": "Ads in the page:",
+"Le flottant et le plein écran sont plus visibles : chaque affichage compte double, et vous rapporte donc deux fois plus. Ils sont désactivés par défaut. Tout se règle ici à tout moment : le même code suffit sur votre site.": "Floating and full-screen ads are more visible: each impression counts double, so it earns you twice as much. They are off by default. Everything is set here at any time: the same code is enough on your site.",
+"(dans le texte de vos articles, ou dans vos emplacements s\\'il y en a sur la page)": "(in the text of your articles, or in your slots if the page has any)"
 }

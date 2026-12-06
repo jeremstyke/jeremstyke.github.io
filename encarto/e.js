@@ -78,7 +78,7 @@
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { if (!minuteur) minuteur = setTimeout(function () { io.disconnect(); send(); }, 1100); } else if (minuteur) { clearTimeout(minuteur); minuteur = null; } }); }, { threshold: 0.5 });
     io.observe(box);
   }
-  function go() {
+  function go(auto) {
     if (SLOTS.length) {
       fetch(API + '?a=serve&n=' + Math.min(3, SLOTS.length) + '&l=' + LANG + '&h=' + encodeURIComponent(H)).then(function (r) { return r.json(); }).then(function (ads) {
         if (!ads || !ads.length) return;
@@ -87,6 +87,7 @@
       }).catch(function () {});
       return;
     }
+    if (!auto) return; // mode manuel : seulement aux emplacements choisis
     var z = zone(); if (!z) return;
     var ps = paras(z), L = ps.length;
     var n = L < 4 ? 0 : L < 10 ? 1 : L < 18 ? 2 : 3;
@@ -129,8 +130,7 @@
     w.appendChild(a); w.appendChild(x); x.onclick = function () { ss('enc_fl_ferme', '1'); w.parentNode.removeChild(w); };
     document.body.appendChild(w); vu(w, ad.id, ad.t);
   }
-  function formats() {
-    fetch(API + '?a=fmt&h=' + encodeURIComponent(H)).then(function (r) { return r.json(); }).then(function (f) {
+  function formats(f) {
       var pe = false;
       if (f.pe && PAGES >= 2) { // jamais à la première page vue
         pe = f.pf ? PAGES % f.pf === 0 : !ss('enc_pe_vu'); // une fois par visite, ou toutes les N pages
@@ -140,8 +140,13 @@
         var onScroll = function () { if ((window.scrollY || 0) < 300) return; window.removeEventListener('scroll', onScroll); une('fl', flottant); };
         window.addEventListener('scroll', onScroll, { passive: true });
       }
-    }).catch(function () {});
   }
-  function demarrer() { if (INLINE) go(); formats(); }
+  // Réglages du site (cache 5 min) : nombre d'encarts, mode automatique ou manuel, formats en plus
+  function demarrer() {
+    fetch(API + '?a=fmt&h=' + encodeURIComponent(H)).then(function (r) { return r.json(); }).then(function (f) {
+      if ((f.nb == null || f.nb > 0) && (SLOTS.length || INLINE)) go(INLINE && !f.man);
+      formats(f);
+    }).catch(function () { if (INLINE) go(true); });
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer); else demarrer();
 })();
