@@ -523,6 +523,12 @@ Deno.serve(async (req) => {
       if (a === "v") return new Response(null, { status: 204, headers: CORS });
       if (!c) return new Response(null, { status: 302, headers: { Location: PAGE } });
       const dest = new URL(c.lien);
+      if (c.lien.startsWith(PAGE) && host) { // pub Encarto : on glisse le lien de parrainage du propriétaire du site
+        let pid: number | null = null;
+        if (HOSTS.includes(host)) pid = (await sb.from("enc_annonceurs").select("id").eq("email", ALERTE).maybeSingle()).data?.id ?? null;
+        else pid = (await sb.from("enc_sites").select("compte_id").eq("domaine", host).eq("statut", "actif").maybeSingle()).data?.compte_id ?? null;
+        if (pid) { const { data: pa } = await sb.from("enc_annonceurs").select("*").eq("id", pid).maybeSingle(); const code = pa ? await codeParrain(pa) : ""; if (code) dest.searchParams.set("p", code); }
+      }
       dest.searchParams.set("utm_source", "encarto"); dest.searchParams.set("utm_medium", host || "inconnu");
       return new Response(null, { status: 302, headers: { Location: dest.toString(), "Cache-Control": "no-store" } });
     }
