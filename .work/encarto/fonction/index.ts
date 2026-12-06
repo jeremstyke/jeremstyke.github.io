@@ -26,6 +26,7 @@ const langDe = (v: unknown) => { const l = String(v ?? "").slice(0, 2).toLowerCa
 const MAISON_CPM = 10; // 6 déc 2026 (Jeremy) : mes pubs gratuites rapportent quand même 0,10 € brut les 1000 affichages aux éditeurs, soit 0,05 € pour eux (part de 50 %), payé par Jeremy
 const BONUS = { sites: 10, mois: 3, cpm: 40, plafond: 1000 }; // 6 déc 2026 (Jeremy) : 10 premiers sites d'éditeurs acceptés, 0,40 € brut (0,20 € net) les 1000 affichages sur mes pubs pendant 3 mois, plafond 10 € brut (5 € net) par site et par mois
 const BON: Record<string, string> = {}; // domaine -> fin du bonus (AAAA-MM-JJ)
+const PARRAIN = { taux: 10, mois: 12 }; // 6 déc 2026 (Jeremy) : le parrain touche 10 % de l'argent que génèrent ses filleuls (dépenses des annonceurs, revenus des sites des éditeurs) pendant 12 mois, pris sur la part d'Encarto
 const PRIX: Record<string, number> = { cpc: 20, cpm: 200 }; // prix conseillés
 const BORNES: Record<string, [number, number]> = { cpc: [1, 5000], cpm: [100, 5000] }; // prix libre : CPM de 1 € (minimum, Jeremy 6 déc) à 50 €
 const prixDe = (c: any) => c.cpc_cents || PRIX[c.modele === "cpm" ? "cpm" : "cpc"];
@@ -106,6 +107,37 @@ async function gainMaison(cid: number, host: string) {
   await sb.rpc("enc_gain", { p_cid: cid, p_host: host, p_cents: 1 });
 }
 
+// Parrainage : 10 % de l'argent dépensé, versé au parrain de l'annonceur et au parrain de l'éditeur du site (arrondi au hasard au centime)
+async function commissions(annonceurId: number, host: string, cents: number) {
+  const part = (x: number) => { const v = x * PARRAIN.taux / 100; return Math.floor(v) + (Math.random() < v - Math.floor(v) ? 1 : 0); };
+  const verser = async (filleul: number | null | undefined) => {
+    if (!filleul) return;
+    const { data: f } = await sb.from("enc_annonceurs").select("id,parrain_id,parrain_jusqu").eq("id", filleul).maybeSingle();
+    if (!f?.parrain_id || !f.parrain_jusqu || f.parrain_jusqu < today() || f.parrain_id === f.id) return;
+    const c = part(cents); if (c > 0) await sb.rpc("enc_com", { p_parrain: f.parrain_id, p_filleul: f.id, p_cents: c });
+  };
+  await verser(annonceurId);
+  if (!HOSTS.includes(host)) { const { data: s } = await sb.from("enc_sites").select("compte_id").eq("domaine", host).eq("statut", "actif").maybeSingle(); await verser(s?.compte_id); }
+}
+async function codeParrain(an: any) {
+  if (an.code_parrain) return an.code_parrain;
+  for (let i = 0; i < 5; i++) {
+    const c = Array.from(crypto.getRandomValues(new Uint8Array(6)), (x) => "abcdefghjkmnpqrstuvwxyz23456789"[x % 31]).join("");
+    const { error } = await sb.from("enc_annonceurs").update({ code_parrain: c }).eq("id", an.id).is("code_parrain", null);
+    if (!error) { an.code_parrain = c; return c; }
+  }
+  return "";
+}
+async function parrainage(an: any) {
+  const code = await codeParrain(an);
+  const { data: fs } = await sb.from("enc_annonceurs").select("id,email,parrain_jusqu,created_at").eq("parrain_id", an.id).order("id", { ascending: false });
+  const { data: cm } = await sb.from("enc_commissions").select("filleul_id,cents").eq("parrain_id", an.id);
+  const par: Record<number, number> = {}; for (const x of cm || []) par[x.filleul_id] = (par[x.filleul_id] || 0) + x.cents;
+  const cache = (e: string) => e.replace(/^(.)[^@]*(@.*)$/, "$1***$2");
+  return { lien: code ? `${PAGE}?p=${code}` : "", taux: PARRAIN.taux, mois: PARRAIN.mois, total_cents: Object.values(par).reduce((t, x) => t + x, 0),
+    filleuls: (fs || []).map((f) => ({ email: cache(f.email), jusqu: f.parrain_jusqu, cents: par[f.id] || 0 })) };
+}
+
 // ---------- Diffusion ----------
 async function serve(host: string, n: number, lang: string) {
   const d = today(); const th = await themesDe(host);
@@ -145,7 +177,7 @@ async function etat(a: any) {
     for (const s of data || []) { (st[s.cid] ||= { v: 0, c: 0 }); st[s.cid].v += s.vues; st[s.cid].c += s.clics; }
   }
   return {
-    email: a.email, nom: a.nom || "", id: a.id, credit_cents: a.credit_cents, prix: PRIX, bornes: BORNES, langs: LANGS, admin: a.email === ALERTE,
+    email: a.email, nom: a.nom || "", id: a.id, credit_cents: a.credit_cents, prix: PRIX, bornes: BORNES, langs: LANGS, admin: a.email === ALERTE, parrainage: await parrainage(a),
     payer: `${GUMROAD}?wanted=true&annonceur=${a.id}&email=${encodeURIComponent(a.email)}`,
     themes: Object.entries(THEMES).map(([k, v]) => ({ k, nom: v.nom })),
     campagnes: (camps || []).map((c) => ({ ...c, vues: st[c.id]?.v || 0, clics: st[c.id]?.c || 0 })),
@@ -172,8 +204,11 @@ async function annonceurs(req: Request, a: string, b: any, ip: string) {
     await sb.from("enc_codes").delete().eq("email", email);
     let { data: an } = await sb.from("enc_annonceurs").select("*").eq("email", email).maybeSingle();
     if (!an) {
-      an = (await sb.from("enc_annonceurs").insert({ email }).select("*").single()).data;
-      await envoyer(ALERTE, `Encarto : nouvel annonceur (${email})`, gab("Nouvel annonceur", P(`${E(email)} vient de créer son compte.`)));
+      let par: any = null; const pc = t(b.p, 20).toLowerCase();
+      if (/^[a-z0-9]{4,12}$/.test(pc)) par = (await sb.from("enc_annonceurs").select("id,email").eq("code_parrain", pc).maybeSingle()).data;
+      const fin = new Date(); fin.setMonth(fin.getMonth() + PARRAIN.mois);
+      an = (await sb.from("enc_annonceurs").insert(par ? { email, parrain_id: par.id, parrain_jusqu: fin.toISOString().slice(0, 10) } : { email }).select("*").single()).data;
+      await envoyer(ALERTE, `Encarto : nouveau compte (${email})`, gab("Nouveau compte", P(`${E(email)} vient de créer son compte.` + (par ? ` Parrainé par ${E(par.email)}.` : ""))));
     }
     const tok = hex(32);
     await sb.from("enc_sessions").insert({ h: await sha("encs|" + tok), annonceur_id: an.id, exp: new Date(Date.now() + 60 * 864e5).toISOString() });
@@ -254,14 +289,15 @@ async function edEtat(an: any) {
     for (const s of data || []) { const o = (parH[s.host] ||= { v: 0, c: 0, g: 0, g30: 0 }); o.v += s.vues; o.c += s.clics; o.g += s.gains_cents || 0; if (s.day >= depuis) o.g30 += s.gains_cents || 0; }
   }
   const part = an.part || 50;
-  const gagne = Math.floor(Object.values(parH).reduce((t, o) => t + o.g, 0) * part / 100);
+  const pr = await parrainage(an);
+  const gagne = Math.floor(Object.values(parH).reduce((t, o) => t + o.g, 0) * part / 100) + pr.total_cents;
   const { data: ret } = await sb.from("enc_retraits").select("id,cents,statut,created_at,paye_le").eq("compte_id", an.id).order("id", { ascending: false });
   const retire = (ret || []).filter((r) => r.statut !== "refuse").reduce((t, r) => t + r.cents, 0);
   return {
     part, paypal: an.paypal || "", gagne_cents: gagne, solde_cents: Math.max(0, gagne - retire), seuil_cents: 1000,
     themes: Object.entries(THEMES).map(([k, v]) => ({ k, nom: v.nom })), langs: LANGS,
     sites: (sites || []).map((x) => ({ id: x.id, domaine: x.domaine, theme: x.theme, lang: x.lang, nb: x.nb, bonus_jusqu: x.bonus_jusqu, statut: x.statut, motif: x.motif, vues: parH[x.domaine]?.v || 0, clics: parH[x.domaine]?.c || 0, gains_cents: Math.floor((parH[x.domaine]?.g || 0) * part / 100), gains30_cents: Math.floor((parH[x.domaine]?.g30 || 0) * part / 100) })),
-    retraits: ret || [],
+    retraits: ret || [], parrainage: pr,
     mes_sites: an.email === ALERTE ? await mesSitesStats() : [],
   };
 }
@@ -480,7 +516,7 @@ Deno.serve(async (req) => {
           if (payant) {
             const cents = COUT(c);
             const { data: ok } = await sb.rpc("enc_debit", { p_cid: c.id, p_cents: cents });
-            if (ok) await sb.rpc("enc_gain", { p_cid: c.id, p_host: host, p_cents: cents });
+            if (ok) { await sb.rpc("enc_gain", { p_cid: c.id, p_host: host, p_cents: cents }); await commissions(c.annonceur_id, host, cents); }
           }
         }
       }

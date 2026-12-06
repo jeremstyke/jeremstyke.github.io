@@ -119,6 +119,15 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:7px 8px;b
 <p style="margin:10px 0 0"><button class="btn alt petit" id="copier">Copier le code</button> <span class="msg" id="m-copie" role="status" aria-live="polite"></span></p>
 </div>
 
+<h2 id="parrainage">Parrainage</h2>
+<div class="box">
+<p style="margin-top:0">Partagez votre lien : vous touchez <b id="pr-taux">10</b> % de ce que dépensent les annonceurs et de ce que rapportent les sites des éditeurs qui s'inscrivent avec, pendant <span id="pr-mois">12</span> mois. C'est ajouté à votre solde, payé par PayPal comme le reste, et ça ne leur coûte rien.</p>
+<code class="code" id="pr-lien"></code>
+<p style="margin:10px 0 0"><button class="btn alt petit" id="pr-copier" type="button">Copier mon lien</button> <span class="msg" id="m-pr" role="status" aria-live="polite"></span></p>
+<p style="margin:14px 0 0"><b id="pr-total">0,00 €</b> gagnés avec <span id="pr-nb">0</span> filleul(s)</p>
+<div id="pr-liste" style="font-size:15px;color:var(--muted)"></div>
+</div>
+
 <h2>Paiement</h2>
 <div class="box">
 <form id="f-pp" novalidate style="max-width:420px">
@@ -133,6 +142,9 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:7px 8px;b
 <footer>Encarto est édité par Jérémy Dacier-Jury. Questions : <a href="../#contact" style="color:inherit">formulaire de contact</a>.</footer>
 </div>
 <script>
+var _p=(function(){var p=new URLSearchParams(location.search).get('p');try{if(p)localStorage.setItem('enc_p',p);return p||localStorage.getItem('enc_p')||''}catch(e){return p||''}})();
+function parrainage(pr){if(!pr||!$('pr-lien'))return;$('pr-lien').textContent=pr.lien;$('pr-taux').textContent=pr.taux;$('pr-mois').textContent=pr.mois;if($('pr-total'))$('pr-total').textContent=eur(pr.total_cents);if($('pr-nb'))$('pr-nb').textContent=pr.filleuls.length;var L=$('pr-liste');if(L){L.textContent='';pr.filleuls.forEach(function(f){L.appendChild(el('p','',f.email+' : '+eur(f.cents)+(f.jusqu?' (jusqu\'au '+f.jusqu.split('-').reverse().join('/')+')':'')))})}
+  $('pr-copier').onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(pr.lien):Promise.reject()).then(function(){msg('m-pr','Lien copié.',true)}).catch(function(){msg('m-pr','Sélectionnez le lien pour le copier.',false)})}}
 (function(){
 var API='https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/encarto';
 var $=function(id){return document.getElementById(id)};
@@ -147,12 +159,12 @@ function vue(n){$('v-login').hidden=n!=='login';$('v-espace').hidden=n!=='espace
 function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
 $('f-mail').addEventListener('submit',function(e){e.preventDefault();email=(this.email.value||'').trim().toLowerCase();var b=this.querySelector('button');b.disabled=true;msg('m-login','Envoi du code...',true);api('code',{email:email}).then(function(r){b.disabled=false;if(r.ok){$('f-mail').hidden=true;$('f-code').hidden=false;$('mail-aff').textContent=email;msg('m-login','',true);$('f-code').code.focus()}else msg('m-login',err(r))})});
 $('autre').onclick=function(){$('f-code').hidden=true;$('f-mail').hidden=false;msg('m-login','',true)};
-$('f-code').addEventListener('submit',function(e){e.preventDefault();var b=this.querySelector('button');b.disabled=true;api('login',{email:email,code:(this.code.value||'').trim()}).then(function(r){b.disabled=false;if(r.ok){tok=r.t;try{localStorage.setItem('enc_t',tok)}catch(e){}charger()}else msg('m-login',err(r))})});
+$('f-code').addEventListener('submit',function(e){e.preventDefault();var b=this.querySelector('button');b.disabled=true;api('login',{email:email,code:(this.code.value||'').trim(),p:_p}).then(function(r){b.disabled=false;if(r.ok){tok=r.t;try{localStorage.setItem('enc_t',tok)}catch(e){}charger()}else msg('m-login',err(r))})});
 $('sortir').onclick=function(){api('logout');tok=null;try{localStorage.removeItem('enc_t')}catch(e){}vue('login')};
 function choixNb(nb,envoi){var nl=el('label','nb');nl.style.cssText='display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:15px';nl.appendChild(document.createTextNode('Annonces par page :'));var ns=el('select');[[0,'Aucune'],[1,'1'],[2,'2'],[3,'3']].forEach(function(v){var o=el('option','',v[1]);o.value=v[0];ns.appendChild(o)});ns.value=nb==null?3:nb;ns.onchange=function(){ns.disabled=true;envoi(ns.value).then(function(r){ns.disabled=false;if(r.ok)afficher(r.ed)})};nl.appendChild(ns);return nl}
 var ST={actif:['Encarts actifs','active'],attente:['En cours de vérification','attente'],refuse:['Refusé','refusee']};
 var TH={};
-function afficher(ed){
+function afficher(ed){parrainage(ed.parrainage);
   vue('espace');$('solde').textContent=eur(ed.solde_cents);$('part').textContent=ed.part;$('f-pp').paypal.value=ed.paypal||'';
   $('retrait').disabled=ed.solde_cents<ed.seuil_cents;
   var LG=$('lang'),LN=ed.langs||{fr:'Français'};if(!LG.options.length){Object.keys(LN).forEach(function(k){var o=el('option','',LN[k]);o.value=k;LG.appendChild(o)});LG.value='fr'}LG.parentNode.hidden=LG.options.length<2;
