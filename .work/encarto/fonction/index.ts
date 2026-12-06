@@ -23,6 +23,7 @@ const THEMES: Record<string, { nom: string; sites: string[] }> = {
 // Prix choisi par l'annonceur (colonne cpc_cents) : centimes par clic en CPC, centimes pour 1000 affichages en CPM
 const LANGS: Record<string, string> = { fr: "Français" }; // France uniquement pour l'instant (autres langues prêtes : en, es, de...)
 const langDe = (v: unknown) => { const l = String(v ?? "").slice(0, 2).toLowerCase(); return LANGS[l] ? l : ""; };
+const MAISON_CPM = 10; // 6 déc 2026 (Jeremy) : mes pubs gratuites rapportent quand même 0,10 € brut les 1000 affichages aux éditeurs, soit 0,05 € pour eux (part de 50 %), payé par Jeremy
 const PRIX: Record<string, number> = { cpc: 20, cpm: 200 }; // prix conseillés
 const BORNES: Record<string, [number, number]> = { cpc: [1, 5000], cpm: [1, 5000] }; // prix libre, de 0,01 € à 50 €
 const prixDe = (c: any) => c.cpc_cents || PRIX[c.modele === "cpm" ? "cpm" : "cpc"];
@@ -453,6 +454,7 @@ Deno.serve(async (req) => {
         if (!error) {
           await sb.rpc("enc_hit", { p_cid: c.id, p_host: host, p_kind: a });
           const payant = c.annonceur_id && !c.gratuit && ((a === "c" && c.modele !== "cpm") || (a === "v" && c.modele === "cpm" && (await sb.rpc("enc_vue_cpm", { p_cid: c.id })).data === true));
+          if (a === "v" && c.gratuit && !HOSTS.includes(host) && Math.random() < MAISON_CPM / 1000) await sb.rpc("enc_gain", { p_cid: c.id, p_host: host, p_cents: 1 }); // 1 centime en moyenne tous les 100 affichages
           if (payant) {
             const cents = COUT(c);
             const { data: ok } = await sb.rpc("enc_debit", { p_cid: c.id, p_cents: cents });
