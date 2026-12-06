@@ -150,7 +150,9 @@ g("quelles-graines-pour-les-oiseaux/",
 
 <h2>Le tournesol, la graine de base</h2>
 <p>Si vous ne deviez choisir qu'une graine, ce serait le tournesol. La LPO l'écrit simplement : la meilleure nourriture à distribuer est la graine de tournesol noire, mieux adaptée que le tournesol strié. La LPO Occitanie précise que les graines noires sont plus riches en lipides, donc en énergie, ce qui compte beaucoup quand il fait froid.</p>
-<p><a href="{AMZ:graines tournesol noir oiseaux}" """ + A + """>Voir sur Amazon</a></p>
+<p><a href="{AMZ:graines tournesol noir oiseaux}"
+<p class="sources"><strong>Sources</strong> : <a href="https://occitanie.lpo.fr/wp-content/uploads/2017/11/ficherefugeslpo_mangeoires_br.pdf" target="_blank" rel="noopener">LPO Occitanie, fiche Refuges LPO « Mangeoires pour oiseaux des jardins »</a>, <a href="https://www-old.lpo.fr/images/conseils/fm_nourrissage_2020_web.pdf" target="_blank" rel="noopener">LPO France, fiche sur le nourrissage des oiseaux</a>. Vérifié le 6 décembre 2026.</p>
+""" + A + """>Voir sur Amazon</a></p>
 
 <h3>Avec ou sans coque ?</h3>
 <p>Ici, les sources ne disent pas exactement la même chose. La LPO met en avant le tournesol noir classique, avec sa coque. Natagora, en Belgique, conseille plutôt le tournesol décortiqué, « même si plus onéreux » : les verdiers laissent les écorces au sol, et ces déchets peuvent devenir des foyers de maladies comme la trichomonose. Le décortiqué a donc l'avantage de laisser un sol plus propre sous la mangeoire. Si vous gardez le tournesol avec coque, balayez régulièrement les restes tombés au sol, comme le recommandent aussi bien Natagora que la Ligue royale belge pour la protection des oiseaux.</p>
@@ -277,7 +279,9 @@ g("comment-choisir-mangeoire-connectee/",
 <h2>Le matériel pour vous équiper</h2>
 <p>Pour comparer des modèles précis, consultez notre <a href="{R}meilleure-mangeoire-connectee/">sélection des meilleures mangeoires connectées</a>. Voici aussi des recherches par type d'équipement :</p>
 <ul>
-<li>Mangeoire avec caméra et panneau solaire : <a href="{AMZ:mangeoire oiseaux caméra panneau solaire}" """ + A + """>Voir sur Amazon</a></li>
+<li>Mangeoire avec caméra et panneau solaire : <a href="{AMZ:mangeoire oiseaux caméra panneau solaire}"
+<p class="sources"><strong>Sources</strong> : <a href="https://occitanie.lpo.fr/wp-content/uploads/2017/11/ficherefugeslpo_mangeoires_br.pdf" target="_blank" rel="noopener">LPO Occitanie, fiche Refuges LPO « Mangeoires pour oiseaux des jardins »</a> (emplacement et hygiène des mangeoires). Caractéristiques des modèles : pages des fabricants. Vérifié le 6 décembre 2026.</p>
+""" + A + """>Voir sur Amazon</a></li>
 <li>Mangeoire avec caméra et reconnaissance des espèces par IA : <a href="{AMZ:mangeoire oiseaux caméra IA reconnaissance espèces}" """ + A + """>Voir sur Amazon</a></li>
 <li>Carte microSD pour caméra extérieure : <a href="{AMZ:carte microSD caméra surveillance}" """ + A + """>Voir sur Amazon</a></li>
 <li>Répéteur wifi pour atteindre le fond du jardin : <a href="{AMZ:répéteur wifi extérieur}" """ + A + """>Voir sur Amazon</a></li>
@@ -477,7 +481,9 @@ g("installer-un-nichoir/",
 </ul>
 <p>La Ligue belge propose aussi des nichoirs en béton de bois, qui peuvent rester dehors toute l'année.</p>
 <ul>
-<li><a href="{AMZ:nichoir mésange bois brut trou 28 mm}" """ + A + """>Voir sur Amazon</a> : nichoir à petites mésanges en bois.</li>
+<li><a href="{AMZ:nichoir mésange bois brut trou 28 mm}"
+<p class="sources"><strong>Sources</strong> : <a href="https://auvergne-rhone-alpes.lpo.fr/wp-content/uploads/NEWFicheRefugesLPO_Nichoirs.pdf" target="_blank" rel="noopener">LPO Auvergne-Rhône-Alpes, fiche Refuges LPO « Nichoirs pour les passereaux »</a>, <a href="https://alsace.lpo.fr/images/stories/Articles/docLPO/nichoir-passereaux.pdf" target="_blank" rel="noopener">LPO Alsace, nichoirs pour passereaux</a>. Vérifié le 6 décembre 2026.</p>
+""" + A + """>Voir sur Amazon</a> : nichoir à petites mésanges en bois.</li>
 <li><a href="{AMZ:nichoir mésange charbonnière bois 32 mm}" """ + A + """>Voir sur Amazon</a> : nichoir en bois avec trou de 32 mm.</li>
 <li><a href="{AMZ:nichoir rouge-gorge semi-ouvert bois}" """ + A + """>Voir sur Amazon</a> : nichoir semi-ouvert pour rouge-gorge.</li>
 <li><a href="{AMZ:nichoir béton de bois mésange}" """ + A + """>Voir sur Amazon</a> : nichoir en béton de bois.</li>

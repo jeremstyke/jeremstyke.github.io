@@ -24,3 +24,7 @@ Remise à niveau des anciennes pages : aucune page publiée il y a plus de 3 sem
 ## Relecture du 30 nov 2026 (entretien du dimanche rattrapé à la main)
 Pages de la semaine du 23 au 27 nov relues (5) : longueur, bloc Sources présent, liens Amazon, aucune tournure interdite ni tiret long. Page Black Friday : ajout d'une mise à jour du 30 nov (Black Friday passé, Cyber Monday, liste valable jusqu'à Noël), adresse inchangée.
 Remise à niveau des anciennes pages : aucune page publiée il y a plus de 3 semaines (site lancé mi-novembre), rien à reprendre.
+
+## Relecture du 6 déc 2026 (entretien du dimanche)
+Pages relues (4, seules pages de la semaine) : verdier-d-europe/, sittelle-torchepot/, martin-pecheur/, mangeoire-connectee-cadeau-noel/. Bloc Sources présent, liens Amazon, FAQ, aucun tiret long : RAS.
+Remise à niveau des 3 pages de plus de 3 semaines avec impressions et peu de clics : quelles-graines-pour-les-oiseaux/ (237 impressions, 2 clics), installer-un-nichoir/ (40, 0), comment-choisir-mangeoire-connectee/ (36, 0) : faits recoupés avec les fiches LPO, bloc Sources ajouté (il manquait). Trace dans REFRESH.md.

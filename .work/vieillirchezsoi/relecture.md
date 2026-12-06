@@ -45,3 +45,7 @@ Remarque : service-public.gouv.fr, pour-les-personnes-agees.gouv.fr et les pages
 ## Relecture du 30 nov 2026 (entretien du dimanche rattrapé à la main)
 Pages de la semaine du 23 au 27 nov relues (5) : longueur, bloc Sources présent, liens Amazon, aucune tournure interdite ni tiret long. Page Black Friday : ajout d'une mise à jour du 30 nov (Black Friday passé, Cyber Monday, liste valable jusqu'à Noël), adresse inchangée.
 Remise à niveau des anciennes pages : aucune page publiée il y a plus de 3 semaines (site lancé mi-novembre), rien à reprendre.
+
+## Relecture du 6 déc 2026 (entretien du dimanche)
+Pages relues (5) : carte-mobilite-inclusion-senior/, planche-de-bain/, pince-de-prehension/, cadeau-personne-agee-qui-a-tout/, barre-d-appui-salle-de-bain/. Longueur, bloc Sources, liens Amazon, FAQ, aucun tiret long ni tournure creuse : RAS. Faits de la CMI cohérents avec monparcourshandicap.gouv.fr. Correction : description de cadeau-personne-agee-qui-a-tout/ ramenée à 156 caractères (164 avant).
+Remise à niveau : canne-de-marche/ (publiée le 15 nov, 40 impressions, 0 clic) : ajout du bloc Sources (Mon Parcours Handicap, prise en charge des aides techniques). Trace dans REFRESH.md.

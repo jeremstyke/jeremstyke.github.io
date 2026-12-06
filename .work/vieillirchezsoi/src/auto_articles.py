@@ -436,7 +436,9 @@ g("canne-de-marche/",
 <tr><td>Canne tripode ou quadripode</td><td>Équilibre plus fragile, marche lente</td><td>Plus stable, tient debout toute seule</td><td>Plus lourde, moins pratique dans les escaliers et dehors</td></tr>
 </tbody></table>
 <h2>La canne simple : le modèle de base</h2>
-<p>C'est la canne la plus courante. Elle convient à une personne qui marche seule mais qui a besoin d'un point d'appui pour se sentir plus stable, dans la rue comme à la maison. Choisissez de préférence un modèle <strong>réglable en hauteur</strong>, en aluminium : il est léger et s'adapte facilement à la taille de la personne. <a href="{AMZ:canne de marche reglable aluminium}" """ + A + """>Voir les cannes réglables</a>.</p>
+<p>C'est la canne la plus courante. Elle convient à une personne qui marche seule mais qui a besoin d'un point d'appui pour se sentir plus stable, dans la rue comme à la maison. Choisissez de préférence un modèle <strong>réglable en hauteur</strong>, en aluminium : il est léger et s'adapte facilement à la taille de la personne. <a href="{AMZ:canne de marche reglable aluminium}"
+<p class="sources"><strong>Sources</strong> : <a href="https://www.monparcourshandicap.gouv.fr/index.php/aides-techniques/quelle-prise-en-charge-des-aides-techniquesaides-materielles-par-lassurance" target="_blank" rel="noopener">Mon Parcours Handicap, prise en charge des aides techniques par l'Assurance maladie</a>. Vérifié le 6 décembre 2026.</p>
+""" + A + """>Voir les cannes réglables</a>.</p>
 <h2>La canne pliante : pratique pour sortir</h2>
 <p>La canne pliante se replie en plusieurs segments. Elle plaît aux personnes qui n'en ont besoin que de temps en temps : pour une longue promenade, un voyage, une sortie où l'on risque d'être fatigué. Une fois dépliée, assurez-vous qu'elle est bien verrouillée avant de prendre appui dessus. <a href="{AMZ:canne de marche pliante reglable}" """ + A + """>Voir les cannes pliantes</a>.</p>
 <h2>La canne anglaise : quand il faut soulager une jambe</h2>
@@ -4906,7 +4908,7 @@ AUTO_META['cadeau-personne-agee-qui-a-tout/'] = ('🎁', 'sable')
 g("cadeau-personne-agee-qui-a-tout/",
   "Cadeau pour personne âgée qui a tout : 12 idées qui servent",
   "Cadeau pour une personne âgée qui a tout : des idées qui ne finissent pas au placard",
-  "Votre parent répond « je n'ai besoin de rien » ? Moments partagés, services à domicile, souvenirs, petits plaisirs qui se consomment : nos idées pour toute l'année.",
+  "Votre parent dit « je n'ai besoin de rien » ? Moments partagés, services à domicile, souvenirs, petits plaisirs qui se consomment : nos idées toute l'année.",
   """
 <p><strong>En bref</strong> : pour une personne âgée qui a déjà tout, le bon cadeau ne prend pas de place. Offrez du temps (une sortie, une visite promise chaque mois), un service qui la soulage (ménage, jardinage, coiffeur à domicile), un souvenir de famille ou un petit plaisir qui se consomme. Nous avons classé 12 idées en 4 familles, avec ce qui convient selon son âge et son autonomie.</p>
 <p>« Surtout, ne m'achetez rien. » Pour un anniversaire, la fête des mères ou des pères, la phrase revient chaque année, et elle est souvent sincère : les placards sont pleins et un objet de plus ressemble à une corvée de rangement. Chez Vieillir chez soi, nous conseillons de prendre la phrase au mot, mais pas au pied de la lettre. Elle ne veut pas d'objet ; elle n'a rien dit contre un bon moment.</p>
