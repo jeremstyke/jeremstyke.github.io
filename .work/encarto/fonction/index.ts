@@ -301,6 +301,21 @@ async function annonceurs(req: Request, a: string, b: any, ip: string) {
     else if (c.statut === "active" || c.statut === "pause") await sb.from("enc_campagnes").update({ statut: c.statut === "active" ? "pause" : "active" }).eq("id", id);
     return json({ ok: true, etat: await etat(an) });
   }
+  if (a === "adm_liste" || a === "adm_action") { // validation depuis l'espace de Jeremy
+    if (an.email !== ALERTE) return json({ ok: false, err: "action" }, 403);
+    const k = await cfg("admin_key");
+    if (a === "adm_action") {
+      const quoi = t(b.quoi, 20), id = Number(b.id) || 0;
+      if (!["valider", "refuser", "valider_site", "refuser_site"].includes(quoi) || !id) return json({ ok: false, err: "action" }, 400);
+      const u = new URL(`https://x/?a=admin&k=${k}&${quoi}=${id}`); if (b.motif) u.searchParams.set("motif", t(b.motif, 300));
+      await admin(u);
+    }
+    const { data: ca } = await sb.from("enc_campagnes").select("id,titre,texte,image,lien,cta,annonceur,themes,cpc_cents,lang,created_at").eq("statut", "attente").order("id");
+    const { data: si } = await sb.from("enc_sites").select("id,domaine,theme,lang,nb,created_at,enc_annonceurs(email)").eq("statut", "attente").order("id");
+    return json({ ok: true, annonces: (ca || []).map((c) => ({ ...c, themes: (c.themes || []).map((x: string) => THEMES[x]?.nom || "Tous les sites") })),
+      sites: (si || []).map((x: any) => ({ id: x.id, domaine: x.domaine, theme: THEMES[x.theme]?.nom || x.theme, email: x.enc_annonceurs?.email || "" })),
+      tableau: `https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/encarto?a=admin&k=${k}` });
+  }
   if (a.startsWith("ed_")) return await editeur(a, b, an);
   if (a === "supprimer_compte") {
     await sb.from("enc_annonceurs").delete().eq("id", an.id);
@@ -333,7 +348,7 @@ async function edEtat(an: any) {
     part, paypal: an.paypal || "", gagne_cents: gagne, solde_cents: Math.max(0, dispo - retire), attente_cents: Math.max(0, gagne - Math.max(dispo, retire)), attente_jours: FRAUDE.attente, seuil_cents: 1000,
     themes: Object.entries(THEMES).map(([k, v]) => ({ k, nom: v.nom })), langs: LANGS,
     sites: (sites || []).map((x) => ({ id: x.id, domaine: x.domaine, theme: x.theme, lang: x.lang, nb: x.nb, bonus_jusqu: x.bonus_jusqu, statut: x.statut, motif: x.motif, vues: parH[x.domaine]?.v || 0, clics: parH[x.domaine]?.c || 0, gains_cents: Math.floor((parH[x.domaine]?.g || 0) * part / 100), gains30_cents: Math.floor((parH[x.domaine]?.g30 || 0) * part / 100) })),
-    retraits: ret || [], parrainage: pr,
+    retraits: ret || [], parrainage: pr, admin: an.email === ALERTE,
     mes_sites: an.email === ALERTE ? await mesSitesStats() : [],
   };
 }

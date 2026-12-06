@@ -91,6 +91,13 @@ footer{color:var(--muted);font-size:14px;margin-top:40px}
 <!-- Espace -->
 <section id="v-espace" hidden>
 <h1>Bonjour<span id="nom-aff"></span></h1>
+<div class="box" id="adm" hidden style="border:2px solid #0E7C6B">
+<p style="margin:0 0 4px;font-weight:800;font-size:19px">À valider <span id="adm-n" style="color:#0E7C6B"></span></p>
+<p style="margin:0 0 10px;font-size:14px;color:var(--muted)">Visible seulement par toi. Tu reçois aussi un e-mail sur juryjeremy@gmail.com à chaque nouvelle demande.</p>
+<div id="adm-l"></div>
+<p style="margin:10px 0 0"><a id="adm-tab" href="#" target="_blank" rel="noopener">Ouvrir le tableau de bord complet</a></p>
+</div>
+
 <div class="box credit">
 <div><small>Crédit disponible</small><b id="credit">0,00 €</b><small>Vous fixez vous-même votre prix.</small></div>
 <a class="btn jaune" id="payer" href="#" target="_blank" rel="noopener">Ajouter du crédit</a>
@@ -215,7 +222,17 @@ function carte(c){
 function typePub(){var f=$('f-annonce');$('fs-prix').hidden=!$('fs-type').hidden&&f.gratuit.value==='1'}
 function parrainage(pr){if(!pr||!$('pr-lien'))return;$('pr-lien').textContent=pr.lien;$('pr-taux').textContent=pr.taux;$('pr-mois').textContent=pr.mois;if($('pr-total'))$('pr-total').textContent=eur(pr.total_cents);if($('pr-nb'))$('pr-nb').textContent=pr.filleuls.length;var L=$('pr-liste');if(L){L.textContent='';pr.filleuls.forEach(function(f){L.appendChild(el('p','',f.email+' : '+eur(f.cents)+(f.jusqu?' (jusqu\'au '+f.jusqu.split('-').reverse().join('/')+')':'')))})}
   $('pr-copier').onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(pr.lien):Promise.reject()).then(function(){msg('m-pr','Lien copié.',true)}).catch(function(){msg('m-pr','Sélectionnez le lien pour le copier.',false)})}}
-function afficher(et){parrainage(et.parrainage);$('fs-type').hidden=!et.admin;
+function admListe(r){var go=function(x){if(!x||!x.ok)return;var L=$('adm-l');L.textContent='';var n=x.annonces.length+x.sites.length;$('adm-n').textContent=n?'('+n+')':'';$('adm-tab').href=x.tableau;
+  if(!n)L.appendChild(el('p','','Rien à valider pour l\'instant.'));
+  var bloc=function(titre,lignes,quoiOk,quoiNon,id,img){var d=el('div','');d.style.cssText='border-top:1px solid #E2E7EC;padding:12px 0';if(img){var im=el('img');im.src=img;im.alt='';im.style.cssText='width:100%;max-width:320px;border-radius:10px;display:block;margin:0 0 8px';d.appendChild(im)}d.appendChild(el('b','',titre));lignes.forEach(function(t){if(t)d.appendChild(el('p','',t))});Array.prototype.forEach.call(d.querySelectorAll('p'),function(p){p.style.cssText='margin:4px 0;font-size:15px'});
+    var mo=el('input');mo.placeholder='Motif du refus (facultatif)';mo.style.cssText='display:block;width:100%;margin:8px 0;padding:8px 10px;border:1px solid #C8D1DA;border-radius:8px;font:inherit';
+    var ok=el('button','btn petit','Valider'),no=el('button','btn alt petit','Refuser');ok.type=no.type='button';ok.style.marginRight='8px';
+    var act=function(q){ok.disabled=no.disabled=true;api('adm_action',{quoi:q,id:id,motif:mo.value}).then(go)};ok.onclick=function(){act(quoiOk)};no.onclick=function(){act(quoiNon)};
+    d.appendChild(mo);d.appendChild(ok);d.appendChild(no);L.appendChild(d)};
+  x.annonces.forEach(function(c){bloc('Annonce : '+c.titre,[c.texte,'Bouton : '+c.cta+' → '+c.lien,'Par '+c.annonceur+' · '+eur(c.cpc_cents||200)+' les 1000 affichages · '+(c.themes.join(', ')||'Tous les sites')],'valider','refuser',c.id,c.image)});
+  x.sites.forEach(function(s){var a=el('a','',s.domaine);bloc('Site : '+s.domaine,['Thème : '+s.theme,'Éditeur : '+s.email,'Vérifie : site en français, vrai contenu, vrais visiteurs.'],'valider_site','refuser_site',s.id,null)})};
+  if(r)return go(r);api('adm_liste').then(go)}
+function afficher(et){if(et.admin){$('adm').hidden=false;admListe()}parrainage(et.parrainage);$('fs-type').hidden=!et.admin;
   E=et;vue('espace');
   $('nom-aff').textContent=et.nom?' '+et.nom:'';$('credit').textContent=eur(et.credit_cents);$('credit-perdu').textContent=eur(et.credit_cents);
   $('payer').href=et.payer;$('mail-compte').textContent=et.email;$('f-profil').nom.value=et.nom||'';
