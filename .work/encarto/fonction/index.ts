@@ -27,6 +27,7 @@ const MAISON_CPM = 10; // 6 déc 2026 (Jeremy) : mes pubs gratuites rapportent q
 const BONUS = { sites: 10, mois: 3, cpm: 40, plafond: 1000 }; // 6 déc 2026 (Jeremy) : 10 premiers sites d'éditeurs acceptés, 0,40 € brut (0,20 € net) les 1000 affichages sur mes pubs pendant 3 mois, plafond 10 € brut (5 € net) par site et par mois
 const BON: Record<string, string> = {}; // domaine -> fin du bonus (AAAA-MM-JJ)
 const PARRAIN = { taux: 10, mois: 12 }; // 6 déc 2026 (Jeremy) : le parrain touche 10 % de l'argent que génèrent ses filleuls (dépenses des annonceurs, revenus des sites des éditeurs) pendant 12 mois, pris sur la part d'Encarto
+const OFFRE = { cents: 1000, fin: "2027-01-31", max: 100 }; // 6 déc 2026 (Jeremy) : 10 € de crédit offert aux nouveaux annonceurs jusqu'au 31 janvier 2027, à la validation de leur 1re annonce (100 comptes max, 1 par appareil)
 const PRIX: Record<string, number> = { cpc: 20, cpm: 200 }; // prix conseillés
 const BORNES: Record<string, [number, number]> = { cpc: [1, 5000], cpm: [100, 5000] }; // prix libre : CPM de 1 € (minimum, Jeremy 6 déc) à 50 €
 const prixDe = (c: any) => c.cpc_cents || PRIX[c.modele === "cpm" ? "cpm" : "cpc"];
@@ -207,7 +208,7 @@ async function etat(a: any) {
     for (const s of data || []) { (st[s.cid] ||= { v: 0, c: 0 }); st[s.cid].v += s.vues; st[s.cid].c += s.clics; }
   }
   return {
-    email: a.email, nom: a.nom || "", id: a.id, credit_cents: a.credit_cents, prix: PRIX, bornes: BORNES, langs: LANGS, admin: a.email === ALERTE, parrainage: await parrainage(a),
+    email: a.email, nom: a.nom || "", id: a.id, credit_cents: a.credit_cents, credit_offert_cents: a.credit_offert_cents || 0, offre: today() <= OFFRE.fin && !a.offert_le ? { cents: OFFRE.cents, fin: OFFRE.fin } : null, prix: PRIX, bornes: BORNES, langs: LANGS, admin: a.email === ALERTE, parrainage: await parrainage(a),
     payer: `${GUMROAD}?wanted=true&annonceur=${a.id}&email=${encodeURIComponent(a.email)}`,
     themes: Object.entries(THEMES).map(([k, v]) => ({ k, nom: v.nom, en: v.en })),
     campagnes: (camps || []).map((c) => ({ ...c, vues: st[c.id]?.v || 0, clics: st[c.id]?.c || 0 })),
@@ -506,6 +507,15 @@ async function admin(url: URL) {
     if (c) {
       const motif = t(url.searchParams.get("motif"), 300) || "L'annonce ne respecte pas nos règles de diffusion.";
       await sb.from("enc_campagnes").update(val ? { statut: "active", motif: null } : { statut: "refusee", motif }).eq("id", id);
+      if (val && c.annonceur_id && today() <= OFFRE.fin) { // crédit offert de lancement
+        const { data: an } = await sb.from("enc_annonceurs").select("id,email,iph,offert_le,credit_cents,credit_offert_cents").eq("id", c.annonceur_id).maybeSingle();
+        const { count } = await sb.from("enc_annonceurs").select("id", { count: "exact", head: true }).not("offert_le", "is", null);
+        const { count: meme } = an?.iph ? await sb.from("enc_annonceurs").select("id", { count: "exact", head: true }).eq("iph", an.iph).not("offert_le", "is", null) : { count: 0 };
+        if (an && !an.offert_le && an.email !== ALERTE && (count || 0) < OFFRE.max && !(meme || 0)) {
+          await sb.from("enc_annonceurs").update({ credit_cents: an.credit_cents + OFFRE.cents, credit_offert_cents: (an.credit_offert_cents || 0) + OFFRE.cents, offert_le: new Date().toISOString() }).eq("id", an.id);
+          (c as any).enc_annonceurs.credit_cents = an.credit_cents + OFFRE.cents;
+        }
+      }
       const em = (c as any).enc_annonceurs?.email;
       if (em) {
         if ((c as any).enc_annonceurs?.lang === "en") {
@@ -616,7 +626,13 @@ Deno.serve(async (req) => {
           if (payant) {
             const cents = COUT(c);
             const { data: ok } = await sb.rpc("enc_debit", { p_cid: c.id, p_cents: cents });
-            if (ok) { await sb.rpc("enc_gain", { p_cid: c.id, p_host: host, p_cents: cents }); await commissions(c.annonceur_id, host, cents); }
+            if (ok) {
+              await sb.rpc("enc_gain", { p_cid: c.id, p_host: host, p_cents: cents });
+              const { data: ao } = await sb.from("enc_annonceurs").select("credit_offert_cents").eq("id", c.annonceur_id).maybeSingle();
+              const offert = Math.min(cents, ao?.credit_offert_cents || 0);
+              if (offert > 0) await sb.from("enc_annonceurs").update({ credit_offert_cents: (ao!.credit_offert_cents || 0) - offert }).eq("id", c.annonceur_id);
+              if (cents - offert > 0) await commissions(c.annonceur_id, host, cents - offert); // pas de commission de parrainage sur le crédit offert
+            }
           }
         }
       }

@@ -99,7 +99,7 @@ footer{color:var(--muted);font-size:14px;margin-top:40px}
 </div>
 
 <div class="box credit">
-<div><small>Available credit</small><b id="credit">0,00 €</b><small>You set your own price.</small></div>
+<div><small>Available credit</small><b id="credit">0,00 €</b><small>You set your own price.</small><small id="offre" style="font-weight:700;color:#0B5F52"></small></div>
 <a class="btn jaune" id="payer" href="#" target="_blank" rel="noopener">Add credit</a>
 </div>
 <p class="msg" id="m-pay" role="status" aria-live="polite"></p>
@@ -235,7 +235,7 @@ function admListe(r){var go=function(x){if(!x||!x.ok)return;var L=$('adm-l');L.t
   if(r)return go(r);api('adm_liste').then(go)}
 function afficher(et){if(et.admin){$('adm').hidden=false;admListe()}parrainage(et.parrainage);$('fs-type').hidden=!et.admin;
   E=et;vue('espace');
-  $('nom-aff').textContent=et.nom?' '+et.nom:'';$('credit').textContent=eur(et.credit_cents);$('credit-perdu').textContent=eur(et.credit_cents);
+  $('nom-aff').textContent=et.nom?' '+et.nom:'';$('credit').textContent=eur(et.credit_cents);$('offre').textContent=et.offre?'€10 free: added to your credit as soon as your first ad is approved (until January 31).':(et.credit_offert_cents?'Including '+eur(et.credit_offert_cents)+' of free credit.':'');$('credit-perdu').textContent=eur(et.credit_cents);
   $('payer').href=et.payer;$('mail-compte').textContent=et.email;$('f-profil').nom.value=et.nom||'';
   var L=$('liste');L.textContent='';
   if(!et.campagnes.length)L.appendChild(el('p','vide-liste','No ads yet. Create your first one: it will run once approved, as soon as you have credit.'));
