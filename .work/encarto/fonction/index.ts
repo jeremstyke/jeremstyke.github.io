@@ -24,6 +24,8 @@ const THEMES: Record<string, { nom: string; sites: string[] }> = {
 const LANGS: Record<string, string> = { fr: "Français" }; // France uniquement pour l'instant (autres langues prêtes : en, es, de...)
 const langDe = (v: unknown) => { const l = String(v ?? "").slice(0, 2).toLowerCase(); return LANGS[l] ? l : ""; };
 const MAISON_CPM = 10; // 6 déc 2026 (Jeremy) : mes pubs gratuites rapportent quand même 0,10 € brut les 1000 affichages aux éditeurs, soit 0,05 € pour eux (part de 50 %), payé par Jeremy
+const BONUS = { sites: 10, mois: 3, cpm: 40, plafond: 1000 }; // 6 déc 2026 (Jeremy) : 10 premiers sites d'éditeurs acceptés, 0,40 € brut (0,20 € net) les 1000 affichages sur mes pubs pendant 3 mois, plafond 10 € brut (5 € net) par site et par mois
+const BON: Record<string, string> = {}; // domaine -> fin du bonus (AAAA-MM-JJ)
 const PRIX: Record<string, number> = { cpc: 20, cpm: 200 }; // prix conseillés
 const BORNES: Record<string, [number, number]> = { cpc: [1, 5000], cpm: [100, 5000] }; // prix libre : CPM de 1 € (minimum, Jeremy 6 déc) à 50 €
 const prixDe = (c: any) => c.cpc_cents || PRIX[c.modele === "cpm" ? "cpm" : "cpc"];
@@ -70,8 +72,8 @@ let EXT: { t: number; m: Record<string, string> } = { t: 0, m: {} };
 const NB: Record<string, number> = {}; // annonces maximum par page, choisi par l'éditeur
 async function sitesEditeurs() {
   if (Date.now() - EXT.t < 60e3) return EXT.m;
-  const { data } = await sb.from("enc_sites").select("domaine,theme,nb").eq("statut", "actif");
-  const m: Record<string, string> = {}; (data || []).forEach((x) => { m[x.domaine] = x.theme; NB[x.domaine] = x.nb ?? 3; });
+  const { data } = await sb.from("enc_sites").select("domaine,theme,nb,bonus_jusqu").eq("statut", "actif");
+  const m: Record<string, string> = {}; (data || []).forEach((x) => { m[x.domaine] = x.theme; NB[x.domaine] = x.nb ?? 3; if (x.bonus_jusqu) BON[x.domaine] = x.bonus_jusqu; });
   const { data: mes } = await sb.from("enc_cfg").select("k,v").like("k", "nb:%"); // mes sites : nombre d'annonces par page
   (mes || []).forEach((x) => { NB[x.k.slice(3)] = Number(x.v); });
   EXT = { t: Date.now(), m }; return m;
@@ -88,6 +90,20 @@ function domaineDe(v: string) { return hostOf(v).toLowerCase(); }
 function sitesDe(themes: string[]) {
   if (!themes.length || themes.includes("tous")) return ["*"];
   return [...new Set(themes.flatMap((k) => THEMES[k]?.sites || []))];
+}
+
+// Gains des pubs maison (gratuites) : 1 centime brut tiré au hasard selon le tarif, pour respecter le tarif en moyenne
+async function gainMaison(cid: number, host: string) {
+  await sitesEditeurs();
+  const bonus = !HOSTS.includes(host) && BON[host] && BON[host] >= today();
+  const cpm = HOSTS.includes(host) ? MAISON_CPM / 2 : bonus ? BONUS.cpm : MAISON_CPM;
+  if (Math.random() >= cpm / 1000) return;
+  if (bonus) { // plafond mensuel du bonus
+    const { data: g } = await sb.from("enc_campagnes").select("id").eq("gratuit", true);
+    const { data: st } = await sb.from("enc_stats").select("gains_cents").eq("host", host).gte("day", today().slice(0, 8) + "01").in("cid", (g || []).map((x) => x.id));
+    if ((st || []).reduce((t, x) => t + (x.gains_cents || 0), 0) >= BONUS.plafond) { if (Math.random() >= MAISON_CPM / BONUS.cpm) return; }
+  }
+  await sb.rpc("enc_gain", { p_cid: cid, p_host: host, p_cents: 1 });
 }
 
 // ---------- Diffusion ----------
@@ -244,7 +260,7 @@ async function edEtat(an: any) {
   return {
     part, paypal: an.paypal || "", gagne_cents: gagne, solde_cents: Math.max(0, gagne - retire), seuil_cents: 1000,
     themes: Object.entries(THEMES).map(([k, v]) => ({ k, nom: v.nom })), langs: LANGS,
-    sites: (sites || []).map((x) => ({ id: x.id, domaine: x.domaine, theme: x.theme, lang: x.lang, nb: x.nb, statut: x.statut, motif: x.motif, vues: parH[x.domaine]?.v || 0, clics: parH[x.domaine]?.c || 0, gains_cents: Math.floor((parH[x.domaine]?.g || 0) * part / 100), gains30_cents: Math.floor((parH[x.domaine]?.g30 || 0) * part / 100) })),
+    sites: (sites || []).map((x) => ({ id: x.id, domaine: x.domaine, theme: x.theme, lang: x.lang, nb: x.nb, bonus_jusqu: x.bonus_jusqu, statut: x.statut, motif: x.motif, vues: parH[x.domaine]?.v || 0, clics: parH[x.domaine]?.c || 0, gains_cents: Math.floor((parH[x.domaine]?.g || 0) * part / 100), gains30_cents: Math.floor((parH[x.domaine]?.g30 || 0) * part / 100) })),
     retraits: ret || [],
     mes_sites: an.email === ALERTE ? await mesSitesStats() : [],
   };
@@ -343,6 +359,11 @@ async function admin(url: URL) {
     const { data: si } = await sb.from("enc_sites").select("id,domaine,enc_annonceurs(email)").eq("id", Number(vs || rs)).maybeSingle();
     if (si) {
       await sb.from("enc_sites").update(vs ? { statut: "actif", motif: null } : { statut: "refuse", motif: "Le site ne correspond pas à nos critères (site en français, contenu original, vrais visiteurs)." }).eq("id", si.id);
+      if (vs) { // bonus de lancement pour les 10 premiers sites acceptés
+        const { count } = await sb.from("enc_sites").select("id", { count: "exact", head: true }).not("bonus_jusqu", "is", null);
+        if ((count || 0) < BONUS.sites) { const f = new Date(); f.setMonth(f.getMonth() + BONUS.mois); await sb.from("enc_sites").update({ bonus_jusqu: f.toISOString().slice(0, 10) }).eq("id", si.id).is("bonus_jusqu", null); }
+        EXT.t = 0;
+      }
       EXT.t = 0;
       const em = (si as any).enc_annonceurs?.email;
       if (em) await envoyer(em, vs ? `Votre site ${si.domaine} est accepté sur Encarto` : `Votre site ${si.domaine} n'a pas été accepté`, gab(vs ? "Site accepté" : "Site non accepté", vs ? P(`${E(si.domaine)} peut maintenant afficher des encarts. Collez le code de votre espace éditeur sur votre site si ce n'est pas déjà fait.`) : P("Votre site ne correspond pas à nos critères (site en français, contenu original, vrais visiteurs)."), ["Ouvrir mon espace éditeur", PAGE + "editeur/"]));
@@ -455,7 +476,7 @@ Deno.serve(async (req) => {
         if (!error) {
           await sb.rpc("enc_hit", { p_cid: c.id, p_host: host, p_kind: a });
           const payant = c.annonceur_id && !c.gratuit && ((a === "c" && c.modele !== "cpm") || (a === "v" && c.modele === "cpm" && (await sb.rpc("enc_vue_cpm", { p_cid: c.id })).data === true));
-          if (a === "v" && c.gratuit && Math.random() < (HOSTS.includes(host) ? MAISON_CPM / 2 : MAISON_CPM) / 1000) await sb.rpc("enc_gain", { p_cid: c.id, p_host: host, p_cents: 1 }); // éditeurs : 1 centime brut en moyenne tous les 100 affichages (0,05 € net les 1000) ; mes sites : 0,05 € les 1000 affichés pour info, sans paiement
+          if (a === "v" && c.gratuit) await gainMaison(c.id, host); // éditeurs : 1 centime brut en moyenne tous les 100 affichages (0,05 € net les 1000) ; mes sites : 0,05 € les 1000 affichés pour info, sans paiement
           if (payant) {
             const cents = COUT(c);
             const { data: ok } = await sb.rpc("enc_debit", { p_cid: c.id, p_cents: cents });
