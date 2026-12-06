@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mon espace annonceur : Encarto</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='6' width='28' height='20' rx='5' fill='%23FFB703'/%3E%3Crect x='5.5' y='9.5' width='21' height='13' rx='2' fill='none' stroke='%2310253F' stroke-width='2' stroke-dasharray='3 2.5'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#10253F;--muted:#4A5B70;--bg:#EEF3F7;--card:#fff;--acc:#FFB703;--line:#D5DEE7;--ok:#1E7A4C;--err:#B3261E}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px 40px}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.02em;text-decoration:none;color:var(--ink)}
+.logo i{width:32px;height:22px;border-radius:6px;background:var(--acc);position:relative;display:inline-block}
+.logo i:after{content:"";position:absolute;inset:4px;border:2px dashed var(--ink);border-radius:3px}
+h1{font-size:26px;letter-spacing:-.02em;margin:6px 0 14px}
+h2{font-size:20px;letter-spacing:-.01em;margin:30px 0 12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.btn{display:inline-block;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.jaune{background:var(--acc);color:var(--ink)}
+.btn.petit{padding:6px 12px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+.lien{background:none;border:0;padding:0;font:inherit;color:var(--ink);text-decoration:underline;cursor:pointer}
+.btn:focus-visible,.lien:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+label.f{display:block;font-weight:600;margin:0 0 14px}
+label.f input,label.f textarea{display:block;width:100%;margin-top:5px;font:inherit;padding:10px 12px;border:1.5px solid #B9C5D1;border-radius:10px;background:#fff;color:var(--ink)}
+label.f small{font-weight:400;color:var(--muted)}
+.msg{margin:10px 0 0;font-weight:600}.msg.ok{color:var(--ok)}.msg.err{color:var(--err)}
+.credit{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.credit b{font-size:34px;letter-spacing:-.02em;display:block;line-height:1.1}
+.credit small{color:var(--muted)}
+.grille{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:860px){.grille{grid-template-columns:1.1fr .9fr}}
+fieldset{border:0;margin:0 0 14px;padding:0}
+legend{font-weight:700;margin:0 0 8px}
+.choix{display:flex;flex-wrap:wrap;gap:8px}
+.choix label{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer;font-weight:600;font-size:15px;background:#fff}
+.choix input{accent-color:var(--ink)}
+.prev-wrap{position:sticky;top:12px}
+.prev-wrap p.t{font-weight:700;margin:0 0 8px}
+.faux{height:9px;background:#DCE3EA;border-radius:5px;margin:0 0 8px}.faux.c{width:70%}
+/* même rendu que l'encart publié */
+.encarto{margin:14px 0}
+.encarto .enc-a{position:relative;display:flex;gap:14px;align-items:center;padding:14px 16px 14px 14px;border:1px solid rgba(127,127,127,.25);border-left:5px solid #FFB703;border-radius:12px;background:rgba(127,127,127,.04);color:inherit;text-decoration:none}
+.encarto img,.encarto .vide{flex:0 0 auto;width:84px;height:84px;object-fit:cover;border-radius:10px;background:rgba(127,127,127,.12)}
+.encarto .enc-b{flex:1;min-width:0}
+.encarto .enc-l{display:inline-block;font-size:.7em;font-weight:600;padding:1px 8px;border-radius:999px;background:rgba(127,127,127,.14);margin:0 0 6px}
+.encarto .enc-t{font-weight:700;font-size:1.02em;line-height:1.3;margin:0 0 3px;overflow-wrap:anywhere}
+.encarto .enc-x{font-size:.9em;line-height:1.45;margin:0 0 6px;opacity:.8;overflow-wrap:anywhere}
+.encarto .enc-c{font-weight:700;font-size:.9em;text-decoration:underline;text-underline-offset:3px}
+.annonce{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 12px}
+.annonce .haut{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.statut{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:#E6ECF2}
+.statut.active{background:#DDF1E6;color:var(--ok)}.statut.refusee{background:#F8E1DF;color:var(--err)}.statut.attente{background:#FFF1CC}
+.chiffres{display:flex;flex-wrap:wrap;gap:18px;margin:8px 0;font-size:14px;color:var(--muted)}
+.chiffres b{color:var(--ink);font-size:17px;display:block}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.motif{color:var(--err);font-size:14px;margin:6px 0 0}
+.vide-liste{color:var(--muted)}
+footer{color:var(--muted);font-size:14px;margin-top:40px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="logo" href="../"><i aria-hidden="true"></i>encarto</a><button class="lien" id="sortir" hidden>Se déconnecter</button></header>
+
+<!-- Connexion -->
+<section id="v-login" hidden>
+<h1>Mon espace annonceur</h1>
+<div class="box" style="max-width:460px">
+<p style="margin-top:0">Recevez un code par e-mail pour ouvrir votre espace. Pas de mot de passe à retenir.</p>
+<form id="f-mail" novalidate>
+<label class="f">Votre e-mail<input type="email" name="email" autocomplete="email" required></label>
+<button class="btn" type="submit">Recevoir mon code</button>
+</form>
+<form id="f-code" hidden novalidate>
+<p>Code envoyé à <b id="mail-aff"></b>. Pensez à regarder dans les spams.</p>
+<label class="f">Code reçu<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></label>
+<button class="btn" type="submit">Ouvrir mon espace</button>
+<button class="lien" type="button" id="autre" style="margin-left:12px">Changer d'e-mail</button>
+</form>
+<p class="msg" id="m-login" role="status" aria-live="polite"></p>
+</div>
+</section>
+
+<!-- Espace -->
+<section id="v-espace" hidden>
+<h1>Bonjour<span id="nom-aff"></span></h1>
+<div class="box credit">
+<div><small>Crédit disponible</small><b id="credit">0,00 €</b><small>0,20 € par clic, ou 2 € les 1000 affichages.</small></div>
+<a class="btn jaune" id="payer" href="#" target="_blank" rel="noopener">Ajouter du crédit</a>
+</div>
+<p class="msg" id="m-pay" role="status" aria-live="polite"></p>
+
+<h2>Mes annonces</h2>
+<div id="liste"></div>
+<button class="btn" id="nouvelle">Créer une annonce</button>
+
+<div id="v-form" hidden>
+<h2 id="form-titre">Nouvelle annonce</h2>
+<div class="grille">
+<form class="box" id="f-annonce" novalidate>
+<label class="f">Titre <small>(70 caractères maximum)</small><input name="titre" maxlength="70" required></label>
+<label class="f">Texte <small>(140 caractères maximum)</small><textarea name="texte" maxlength="140" rows="3" required></textarea></label>
+<label class="f">Texte du lien <small>(ex. : Découvrir, Voir l'offre)</small><input name="cta" maxlength="24" value="Découvrir"></label>
+<label class="f">Adresse de votre page <small>(https://...)</small><input name="lien" type="url" inputmode="url" placeholder="https://" required></label>
+<label class="f">Image <small>(facultative, carrée de préférence, JPG, PNG ou WebP)</small><input name="fichier" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<p style="margin:-6px 0 14px" id="img-act" hidden><button class="lien" type="button" id="img-suppr">Retirer l'image</button></p>
+<fieldset><legend>Vous payez</legend>
+<div class="choix">
+<label><input type="radio" name="modele" value="cpc" checked> Au clic : 0,20 €</label>
+<label><input type="radio" name="modele" value="cpm"> Aux 1000 affichages : 2 €</label>
+</div></fieldset>
+<fieldset><legend>Où diffuser</legend>
+<div class="choix" id="themes"></div>
+</fieldset>
+<p style="font-size:14px;color:var(--muted);margin:0 0 14px">Votre annonce est relue à la main avant sa diffusion. Pas de titre trompeur, pas d'arnaque, pas de contenu pour adultes ni de jeux d'argent.</p>
+<button class="btn" type="submit">Envoyer pour validation</button>
+<button class="lien" type="button" id="annuler" style="margin-left:12px">Annuler</button>
+<p class="msg" id="m-form" role="status" aria-live="polite"></p>
+</form>
+<div class="prev-wrap"><div class="box">
+<p class="t">Aperçu dans un article</p>
+<div class="faux"></div><div class="faux"></div><div class="faux c"></div>
+<div class="encarto"><div class="enc-a"><span class="vide" id="p-img"></span><div class="enc-b"><p class="enc-l">Sponsorisé</p><p class="enc-t" id="p-t">Votre titre</p><p class="enc-x" id="p-x">Votre texte, en une ou deux phrases.</p><span class="enc-c" id="p-c">Découvrir</span></div></div></div>
+<div class="faux"></div><div class="faux c"></div>
+</div></div>
+</div>
+</div>
+
+<h2>Mon compte</h2>
+<div class="box">
+<form id="f-profil" novalidate style="max-width:420px">
+<label class="f">Nom ou entreprise<input name="nom" maxlength="120"></label>
+<button class="btn alt petit" type="submit">Enregistrer</button>
+<span class="msg" id="m-profil" role="status" aria-live="polite"></span>
+</form>
+<p style="margin:18px 0 0;font-size:14px;color:var(--muted)">Connecté avec <b id="mail-compte"></b>.</p>
+<p style="margin:12px 0 0"><button class="lien" id="suppr-compte" style="color:var(--err)">Supprimer mon compte</button></p>
+<div id="suppr-conf" hidden style="margin-top:10px;border:1.5px solid var(--err);border-radius:12px;padding:12px">
+<p style="margin:0 0 10px">Vos annonces et vos statistiques seront effacées. Le crédit restant (<b id="credit-perdu"></b>) sera perdu et ne pourra pas être remboursé. Continuer ?</p>
+<button class="btn petit" id="suppr-oui" style="background:var(--err)">Oui, supprimer mon compte</button>
+<button class="lien" id="suppr-non" style="margin-left:12px">Non, garder mon compte</button>
+</div>
+</div>
+</section>
+
+<footer>Encarto est édité par Jérémy Dacier-Jury. Questions : <a href="../#contact" style="color:inherit">formulaire de contact</a>.</footer>
+</div>
+<script>
+(function(){
+var API='https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/encarto';
+var $=function(id){return document.getElementById(id)};
+var tok=null,E=null,edit=0,image='',email='';
+try{tok=localStorage.getItem('enc_t')}catch(e){}
+function eur(c){return (c/100).toFixed(2).replace('.',',')+' €'}
+function msg(id,t,ok){var m=$(id);m.className='msg '+(ok?'ok':'err');m.textContent=t}
+function api(a,b){
+  return fetch(API+'?a='+a,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+(tok||'')},body:JSON.stringify(b||{})})
+    .then(function(r){return r.json()}).catch(function(){return {ok:false,err:'reseau'}});
+}
+var ERR={email:'Cette adresse e-mail ne semble pas valide.',limite:'Trop de codes demandés aujourd\'hui. Réessayez demain.',expire:'Ce code a expiré. Demandez-en un nouveau.',essais:'Trop d\'essais. Demandez un nouveau code.',code:'Ce code n\'est pas le bon.',lien:'L\'adresse de votre page doit commencer par https://',texte:'Le titre (5 caractères minimum) et le texte (10 caractères minimum) sont obligatoires.',image:'L\'image n\'a pas pu être utilisée.',format:'Format d\'image non accepté (JPG, PNG ou WebP).',taille:'Image trop lourde.',max:'Vous avez déjà 10 annonces : supprimez-en une pour en créer une autre.',reseau:'Connexion impossible. Vérifiez votre réseau et réessayez.'};
+function err(r){return ERR[r&&r.err]||'Une erreur est survenue. Réessayez dans un instant.'}
+
+function vue(n){$('v-login').hidden=n!=='login';$('v-espace').hidden=n!=='espace';$('sortir').hidden=n!=='espace'}
+
+// ---------- Connexion ----------
+$('f-mail').addEventListener('submit',function(e){
+  e.preventDefault();email=(this.email.value||'').trim().toLowerCase();
+  var b=this.querySelector('button');b.disabled=true;msg('m-login','Envoi du code...',true);
+  api('code',{email:email}).then(function(r){
+    b.disabled=false;
+    if(r.ok){$('f-mail').hidden=true;$('f-code').hidden=false;$('mail-aff').textContent=email;msg('m-login','',true);$('f-code').code.focus()}
+    else msg('m-login',err(r));
+  });
+});
+$('autre').onclick=function(){$('f-code').hidden=true;$('f-mail').hidden=false;msg('m-login','',true)};
+$('f-code').addEventListener('submit',function(e){
+  e.preventDefault();var b=this.querySelector('button');b.disabled=true;
+  api('login',{email:email,code:(this.code.value||'').trim()}).then(function(r){
+    b.disabled=false;
+    if(r.ok){tok=r.t;try{localStorage.setItem('enc_t',tok)}catch(e){}afficher(r.etat)}
+    else msg('m-login',err(r));
+  });
+});
+$('sortir').onclick=function(){api('logout');tok=null;try{localStorage.removeItem('enc_t')}catch(e){}vue('login')};
+
+// ---------- Espace ----------
+var ST={active:['Diffusée','active'],attente:['En cours de validation','attente'],pause:['En pause',''],refusee:['Refusée','refusee']};
+function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
+function carte(c){
+  var w=el('div','encarto'),a=el('div','enc-a');
+  if(c.image){var i=el('img');i.src=c.image;i.alt='';a.appendChild(i)}else a.appendChild(el('span','vide'));
+  var b=el('div','enc-b');b.appendChild(el('p','enc-l','Sponsorisé'));b.appendChild(el('p','enc-t',c.titre));b.appendChild(el('p','enc-x',c.texte));b.appendChild(el('span','enc-c',c.cta));
+  a.appendChild(b);w.appendChild(a);return w;
+}
+function afficher(et){
+  E=et;vue('espace');
+  $('nom-aff').textContent=et.nom?' '+et.nom:'';$('credit').textContent=eur(et.credit_cents);$('credit-perdu').textContent=eur(et.credit_cents);
+  $('payer').href=et.payer;$('mail-compte').textContent=et.email;$('f-profil').nom.value=et.nom||'';
+  var L=$('liste');L.textContent='';
+  if(!et.campagnes.length)L.appendChild(el('p','vide-liste','Aucune annonce pour l\'instant. Créez la première : elle sera diffusée après validation, dès que vous aurez du crédit.'));
+  et.campagnes.forEach(function(c){
+    var d=el('div','annonce'),h=el('div','haut'),s=ST[c.statut]||[c.statut,''];
+    var st=el('span','statut '+s[1],s[0]);
+    if(c.statut==='active'&&et.credit_cents<(c.modele==='cpm'?2:20)){st.textContent='En attente de crédit';st.className='statut attente'}
+    h.appendChild(st);h.appendChild(el('small','',c.modele==='cpm'?'Payé aux 1000 affichages':'Payé au clic'));d.appendChild(h);
+    d.appendChild(carte(c));
+    if(c.statut==='refusee'&&c.motif)d.appendChild(el('p','motif','Raison du refus : '+c.motif));
+    var ch=el('div','chiffres');
+    [['Affichages',c.vues],['Clics',c.clics],['Taux',c.vues?(100*c.clics/c.vues).toFixed(1).replace('.',',')+' %':'-'],['Dépensé',eur(c.depense_cents)]].forEach(function(x){var s=el('span');s.appendChild(el('b','',String(x[1])));s.appendChild(document.createTextNode(x[0]));ch.appendChild(s)});
+    d.appendChild(ch);
+    var ac=el('div','actions');
+    var m=el('button','btn alt petit','Modifier');m.onclick=function(){ouvrir(c)};ac.appendChild(m);
+    if(c.statut==='active'||c.statut==='pause'){var p=el('button','btn alt petit',c.statut==='active'?'Mettre en pause':'Reprendre');p.onclick=function(){p.disabled=true;api('pause',{id:c.id}).then(function(r){if(r.ok)afficher(r.etat)})};ac.appendChild(p)}
+    var sp=el('button','lien','Supprimer');sp.style.marginLeft='6px';
+    sp.onclick=function(){if(sp.dataset.c){api('suppr',{id:c.id}).then(function(r){if(r.ok)afficher(r.etat)})}else{sp.dataset.c=1;sp.textContent='Confirmer la suppression'}};
+    ac.appendChild(sp);d.appendChild(ac);L.appendChild(d);
+  });
+  var T=$('themes');T.textContent='';
+  [{k:'tous',nom:'Tous les sites'}].concat(et.themes).forEach(function(t){var l=el('label'),i=el('input');i.type='checkbox';i.name='th';i.value=t.k;l.appendChild(i);l.appendChild(document.createTextNode(' '+t.nom));T.appendChild(l)});
+}
+function apercu(){
+  var f=$('f-annonce');
+  $('p-t').textContent=f.titre.value.trim()||'Votre titre';$('p-x').textContent=f.texte.value.trim()||'Votre texte, en une ou deux phrases.';$('p-c').textContent=f.cta.value.trim()||'Découvrir';
+  var p=$('p-img');
+  if(image){if(p.tagName!=='IMG'){var i=el('img');i.id='p-img';i.alt='';p.replaceWith(i);p=i}p.src=image}
+  else if(p.tagName==='IMG'){var s=el('span','vide');s.id='p-img';p.replaceWith(s)}
+  $('img-act').hidden=!image;
+}
+function ouvrir(c){
+  edit=c?c.id:0;image=c&&c.image||'';var f=$('f-annonce');f.reset();
+  $('form-titre').textContent=c?'Modifier l\'annonce':'Nouvelle annonce';
+  if(c){f.titre.value=c.titre;f.texte.value=c.texte;f.cta.value=c.cta;f.lien.value=c.lien;f.modele.value=c.modele||'cpc'}
+  var th=c&&c.themes&&c.themes.length?c.themes:['tous'];
+  Array.prototype.forEach.call(f.querySelectorAll('input[name=th]'),function(i){i.checked=th.indexOf(i.value)>-1});
+  msg('m-form','',true);$('v-form').hidden=false;$('nouvelle').hidden=true;apercu();
+  if(c)msg('m-form','Une annonce modifiée repasse en validation avant d\'être diffusée.',true);
+  $('form-titre').scrollIntoView({behavior:'smooth'});
+}
+$('nouvelle').onclick=function(){ouvrir(null)};
+$('annuler').onclick=function(){$('v-form').hidden=true;$('nouvelle').hidden=false};
+['titre','texte','cta'].forEach(function(n){$('f-annonce')[n].addEventListener('input',apercu)});
+$('themes').addEventListener('change',function(e){
+  var f=$('f-annonce'),tous=f.querySelector('input[value=tous]');
+  if(e.target.value==='tous'&&e.target.checked)Array.prototype.forEach.call(f.querySelectorAll('input[name=th]'),function(i){if(i!==tous)i.checked=false});
+  else if(e.target.checked)tous.checked=false;
+});
+$('img-suppr').onclick=function(){image='';$('f-annonce').fichier.value='';apercu()};
+$('f-annonce').fichier.addEventListener('change',function(){
+  var f=this.files&&this.files[0];if(!f)return;
+  msg('m-form','Préparation de l\'image...',true);
+  var im=new Image(),u=URL.createObjectURL(f);
+  im.onload=function(){
+    var max=600,w=im.width,h=im.height,r=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas');
+    c.width=Math.round(w*r);c.height=Math.round(h*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
+    var d=c.toDataURL('image/jpeg',.85);
+    api('image',{type:'image/jpeg',data:d.split(',')[1]}).then(function(r){if(r.ok){image=r.url;apercu();msg('m-form','',true)}else msg('m-form',err(r))});
+  };
+  im.onerror=function(){msg('m-form',ERR.format)};im.src=u;
+});
+$('f-annonce').addEventListener('submit',function(e){
+  e.preventDefault();var f=this,b=f.querySelector('button[type=submit]');
+  var th=Array.prototype.filter.call(f.querySelectorAll('input[name=th]'),function(i){return i.checked}).map(function(i){return i.value});
+  var lien=(f.lien.value||'').trim();if(lien&&!/^https?:\/\//i.test(lien))lien='https://'+lien;
+  b.disabled=true;msg('m-form','Envoi...',true);
+  api('campagne',{id:edit,titre:f.titre.value,texte:f.texte.value,cta:f.cta.value,lien:lien,image:image,modele:f.modele.value,themes:th}).then(function(r){
+    b.disabled=false;
+    if(r.ok){afficher(r.etat);$('v-form').hidden=true;$('nouvelle').hidden=false;msg('m-pay','Annonce envoyée. Elle sera diffusée dès qu\'elle sera validée'+(r.etat.credit_cents<20?' et que vous aurez ajouté du crédit.':'.'),true);$('liste').scrollIntoView({behavior:'smooth'})}
+    else msg('m-form',err(r));
+  });
+});
+$('f-profil').addEventListener('submit',function(e){e.preventDefault();api('profil',{nom:this.nom.value}).then(function(r){msg('m-profil',r.ok?'Enregistré.':err(r),r.ok);if(r.ok)$('nom-aff').textContent=' '+e.target.nom.value.trim()})});
+$('suppr-compte').onclick=function(){$('suppr-conf').hidden=false};
+$('suppr-non').onclick=function(){$('suppr-conf').hidden=true};
+$('suppr-oui').onclick=function(){api('supprimer_compte').then(function(r){if(r.ok){tok=null;try{localStorage.removeItem('enc_t')}catch(e){}vue('login');msg('m-login','Votre compte a été supprimé.',true)}})};
+
+// ---------- Démarrage ----------
+function charger(){return api('moi').then(function(r){if(r.ok)afficher(r.etat);else{tok=null;vue('login')}return r})}
+if(tok)charger();else vue('login');
+if(/[?&]paye=1/.test(location.search)&&tok){
+  msg('m-pay','Merci ! Votre crédit apparaît ici en moins d\'une minute.',true);
+  var n=0,c0=null,iv=setInterval(function(){charger().then(function(r){if(r.ok){if(c0===null)c0=r.etat.credit_cents;else if(r.etat.credit_cents>c0){msg('m-pay','Crédit ajouté. Merci !',true);clearInterval(iv)}}});if(++n>8)clearInterval(iv)},8000);
+}
+})();
+</script>
+</body>
+</html>
