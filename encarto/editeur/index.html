@@ -105,6 +105,8 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:7px 8px;b
 <p style="margin:0 0 12px;font-weight:700">Ajouter un site</p>
 <label class="f">Adresse du site <small>(ex. : monblog.fr)</small><input name="domaine" inputmode="url" required></label>
 <label class="f">Thème principal<select name="theme" id="theme"></select></label>
+<label class="f">Langue du site<select name="lang" id="lang"></select></label>
+<label class="f">Annonces par page <small>(au maximum)</small><select name="nb"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option></select></label>
 <p style="font-size:14px;color:var(--muted);margin:0 0 14px">Chaque site est vérifié à la main : site en français, contenu original, vrais visiteurs. Pas de trafic acheté ni d'échange de visites.</p>
 <button class="btn" type="submit">Proposer ce site</button>
 <p class="msg" id="m-site" role="status" aria-live="polite"></p>
@@ -139,7 +141,7 @@ try{tok=localStorage.getItem('enc_t')}catch(e){}
 function eur(c){return (c/100).toFixed(2).replace('.',',')+' €'}
 function msg(id,t,ok){var m=$(id);m.className='msg '+(ok?'ok':'err');m.textContent=t}
 function api(a,b){return fetch(API+'?a='+a,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+(tok||'')},body:JSON.stringify(b||{})}).then(function(r){return r.json()}).catch(function(){return {ok:false,err:'reseau'}})}
-var ERR={email:'Cette adresse e-mail ne semble pas valide.',limite:'Trop de codes demandés aujourd\'hui. Réessayez demain.',expire:'Ce code a expiré. Demandez-en un nouveau.',essais:'Trop d\'essais. Demandez un nouveau code.',code:'Ce code n\'est pas le bon.',domaine:'Cette adresse de site n\'est pas valide.',theme:'Choisissez un thème.',deja:'Ce site est déjà inscrit sur Encarto.',max:'Vous avez déjà 10 sites.',paypal:'Indiquez d\'abord votre adresse PayPal.',seuil:'Le paiement est possible à partir de 10 €.',reseau:'Connexion impossible. Vérifiez votre réseau et réessayez.'};
+var ERR={langue:'Choisissez la langue du site.',email:'Cette adresse e-mail ne semble pas valide.',limite:'Trop de codes demandés aujourd\'hui. Réessayez demain.',expire:'Ce code a expiré. Demandez-en un nouveau.',essais:'Trop d\'essais. Demandez un nouveau code.',code:'Ce code n\'est pas le bon.',domaine:'Cette adresse de site n\'est pas valide.',theme:'Choisissez un thème.',deja:'Ce site est déjà inscrit sur Encarto.',max:'Vous avez déjà 10 sites.',paypal:'Indiquez d\'abord votre adresse PayPal.',seuil:'Le paiement est possible à partir de 10 €.',reseau:'Connexion impossible. Vérifiez votre réseau et réessayez.'};
 function err(r){return ERR[r&&r.err]||'Une erreur est survenue. Réessayez dans un instant.'}
 function vue(n){$('v-login').hidden=n!=='login';$('v-espace').hidden=n!=='espace';$('sortir').hidden=n!=='espace'}
 function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
@@ -152,6 +154,7 @@ var TH={};
 function afficher(ed){
   vue('espace');$('solde').textContent=eur(ed.solde_cents);$('part').textContent=ed.part;$('f-pp').paypal.value=ed.paypal||'';
   $('retrait').disabled=ed.solde_cents<ed.seuil_cents;
+  var LG=$('lang'),LN=ed.langs||{fr:'Français'};if(!LG.options.length){Object.keys(LN).forEach(function(k){var o=el('option','',LN[k]);o.value=k;LG.appendChild(o)});LG.value='fr'}
   var S=$('theme');if(!S.options.length){ed.themes.forEach(function(t){TH[t.k]=t.nom;var o=el('option','',t.nom);o.value=t.k;S.appendChild(o)})}
   var L=$('sites');L.textContent='';
   (ed.mes_sites||[]).forEach(function(s){
@@ -168,7 +171,8 @@ function afficher(ed){
     var d=el('div','site'),h=el('div','haut'),st=ST[s.statut]||[s.statut,''];
     h.style.cssText='display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between';
     var t=el('b','',s.domaine);h.appendChild(t);h.appendChild(el('span','statut '+st[1],st[0]));d.appendChild(h);
-    d.appendChild(el('small','',TH[s.theme]||s.theme));
+    d.appendChild(el('small','',(TH[s.theme]||s.theme)+' · '+(LN[s.lang]||s.lang)));
+    var nl=el('label','nb');nl.style.cssText='display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:15px';nl.appendChild(document.createTextNode('Annonces par page :'));var ns=el('select');[1,2,3].forEach(function(v){var o=el('option','',String(v));o.value=v;ns.appendChild(o)});ns.value=s.nb||3;ns.onchange=function(){api('ed_nb',{id:s.id,nb:ns.value}).then(function(r){if(r.ok)afficher(r.ed)})};nl.appendChild(ns);d.appendChild(nl);
     if(s.statut==='refuse'&&s.motif)d.appendChild(el('p','motif',s.motif));
     var ch=el('div','chiffres');
     [['Affichages',s.vues],['Clics',s.clics],['Gagné (30 jours)',eur(s.gains30_cents)],['Gagné au total',eur(s.gains_cents)]].forEach(function(x){var sp=el('span');sp.appendChild(el('b','',String(x[1])));sp.appendChild(document.createTextNode(x[0]));ch.appendChild(sp)});
@@ -181,7 +185,7 @@ function afficher(ed){
     ed.retraits.forEach(function(r){var tr=el('tr');tr.appendChild(el('td','',String(r.created_at).slice(0,10).split('-').reverse().join('/')));tr.appendChild(el('td','',eur(r.cents)));tr.appendChild(el('td','',r.statut==='paye'?'Payé':r.statut==='demande'?'En cours':'Refusé'));tb.appendChild(tr)});R.appendChild(tb)}
 }
 function charger(){return api('ed_etat').then(function(r){if(r.ok)afficher(r.ed);else{tok=null;vue('login')}})}
-$('f-site').addEventListener('submit',function(e){e.preventDefault();var f=this,b=f.querySelector('button');b.disabled=true;api('ed_site',{domaine:f.domaine.value,theme:f.theme.value}).then(function(r){b.disabled=false;if(r.ok){f.domaine.value='';afficher(r.ed);msg('m-site','Site envoyé. On le vérifie et on vous prévient par e-mail.',true)}else msg('m-site',err(r))})});
+$('f-site').addEventListener('submit',function(e){e.preventDefault();var f=this,b=f.querySelector('button');b.disabled=true;api('ed_site',{domaine:f.domaine.value,theme:f.theme.value,lang:f.lang.value,nb:f.nb.value}).then(function(r){b.disabled=false;if(r.ok){f.domaine.value='';afficher(r.ed);msg('m-site','Site envoyé. On le vérifie et on vous prévient par e-mail.',true)}else msg('m-site',err(r))})});
 $('f-pp').addEventListener('submit',function(e){e.preventDefault();api('ed_paypal',{paypal:this.paypal.value}).then(function(r){msg('m-pp',r.ok?'Enregistré.':err(r),r.ok);if(r.ok)afficher(r.ed)})});
 $('retrait').onclick=function(){var b=this;b.disabled=true;api('ed_retrait').then(function(r){if(r.ok){afficher(r.ed);msg('m-ret','Demande envoyée. Le paiement arrive sur votre PayPal sous quelques jours.',true)}else{b.disabled=false;msg('m-ret',err(r))}})};
 $('copier').onclick=function(){var t='<script async src="https://jeremstyke.github.io/encarto/e.js"></'+'script>';(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){msg('m-copie','Copié.',true)},function(){msg('m-copie','Sélectionnez le code et copiez-le à la main.')})};

@@ -6,7 +6,7 @@
   function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   var MOI = (ls('aff_moi') === '1' || ls('vcs_moi') === '1') ? '&moi=1' : '';
   if (document.querySelector('[data-encarto="off"],[data-tool]')) return; // pas sur les pages outils
-  if (!/^fr/i.test(document.documentElement.lang || 'fr')) return; // annonces en français uniquement
+  var LANG = (document.documentElement.lang || 'fr').slice(0, 2).toLowerCase(); // annonces dans la langue de la page
 
   function zone() {
     return document.querySelector('[data-encarto]') || document.querySelector('article') ||
@@ -65,7 +65,7 @@
     var ps = paras(z), L = ps.length;
     var n = L < 4 ? 0 : L < 10 ? 1 : L < 18 ? 2 : 3;
     if (!n) return;
-    fetch(API + '?a=serve&n=' + n + '&h=' + encodeURIComponent(H)).then(function (r) { return r.json(); }).then(function (ads) {
+    fetch(API + '?a=serve&n=' + n + '&l=' + LANG + '&h=' + encodeURIComponent(H)).then(function (r) { return r.json(); }).then(function (ads) {
       if (!ads || !ads.length) return;
       css();
       ads.slice(0, 3).forEach(function (ad, k) {

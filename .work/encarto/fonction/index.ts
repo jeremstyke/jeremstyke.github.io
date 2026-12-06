@@ -20,8 +20,16 @@ const THEMES: Record<string, { nom: string; sites: string[] }> = {
   "loisirs": { nom: "Loisirs, sport et voyages", sites: [] },
   "shopping": { nom: "Shopping et bons plans", sites: ["qui-offre-a-qui.fr", "malistebebe.fr", "malistedemariage.fr"] },
 };
-const PRIX: Record<string, number> = { cpc: 20, cpm: 200 }; // 0,20 € le clic, 2 € les 1000 affichages
-const UNITE = (m: string) => (m === "cpm" ? PRIX.cpm / 100 : PRIX.cpc); // coût débité d'un coup : 1 clic, ou 10 affichages en CPM
+// Prix choisi par l'annonceur (colonne cpc_cents) : centimes par clic en CPC, centimes pour 1000 affichages en CPM
+const LANGS: Record<string, string> = { fr: "Français", en: "Anglais", es: "Espagnol", de: "Allemand", it: "Italien", pt: "Portugais", nl: "Néerlandais" };
+const langDe = (v: unknown) => { const l = String(v ?? "").slice(0, 2).toLowerCase(); return LANGS[l] ? l : ""; };
+const PRIX: Record<string, number> = { cpc: 20, cpm: 200 }; // prix conseillés
+const BORNES: Record<string, [number, number]> = { cpc: [1, 5000], cpm: [1, 5000] }; // prix libre, de 0,01 € à 50 €
+const prixDe = (c: any) => c.cpc_cents || PRIX[c.modele === "cpm" ? "cpm" : "cpc"];
+const UNITE = (c: any) => (c.modele === "cpm" ? Math.ceil(prixDe(c) / 100) : prixDe(c)); // crédit minimum pour diffuser
+// Coût débité : 1 clic, ou 10 affichages en CPM (arrondi aléatoire au centime pour respecter le prix exact en moyenne)
+const COUT = (c: any) => { if (c.modele !== "cpm") return prixDe(c); const x = prixDe(c) / 100; return Math.floor(x) + (Math.random() < x - Math.floor(x) ? 1 : 0); };
+const POIDS = (c: any) => (c.annonceur_id == null ? Math.max(1, c.poids) : Math.max(1, c.modele === "cpm" ? prixDe(c) : prixDe(c) * 10)); // plus le prix est haut, plus l'annonce passe
 // Sites où Encarto est installé, avec leur nom dans vcs_hits (mesure d'audience)
 const MES_SITES: [string, string, string][] = [["pdfdemarches.fr", "PDF Démarches", "demarches"], ["qui-offre-a-qui.fr", "Qui offre à qui", "qoaq"], ["lesoiseauxdujardin.fr", "Les oiseaux du jardin", "oiseaux"], ["vieillir-chez-soi.fr", "Vieillir chez soi", "vieillir"], ["adresse-temporaire.fr", "Adresse temporaire", "tm"], ["malistebebe.fr", "Ma liste bébé", "bebe"], ["hoplien.fr", "Hoplien", "hop"], ["malistedemariage.fr", "Ma liste mariage", "mariage"], ["diagnostic-logement.fr", "Diagnostic Logement", "dl"]];
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type,authorization", "Access-Control-Allow-Methods": "GET,POST,OPTIONS" };
@@ -58,10 +66,11 @@ const ALERTE = "juryjeremy@gmail.com";
 
 // Sites d'éditeurs validés (cache 60 s)
 let EXT: { t: number; m: Record<string, string> } = { t: 0, m: {} };
+const NB: Record<string, number> = {}; // annonces maximum par page, choisi par l'éditeur
 async function sitesEditeurs() {
   if (Date.now() - EXT.t < 60e3) return EXT.m;
-  const { data } = await sb.from("enc_sites").select("domaine,theme").eq("statut", "actif");
-  const m: Record<string, string> = {}; (data || []).forEach((x) => { m[x.domaine] = x.theme; });
+  const { data } = await sb.from("enc_sites").select("domaine,theme,nb").eq("statut", "actif");
+  const m: Record<string, string> = {}; (data || []).forEach((x) => { m[x.domaine] = x.theme; NB[x.domaine] = x.nb || 3; });
   EXT = { t: Date.now(), m }; return m;
 }
 async function autorise(host: string) { return HOSTS.includes(host) || !!(await sitesEditeurs())[host]; }
@@ -78,17 +87,17 @@ function sitesDe(themes: string[]) {
 }
 
 // ---------- Diffusion ----------
-async function serve(host: string, n: number) {
+async function serve(host: string, n: number, lang: string) {
   const d = today(); const th = await themesDe(host);
-  const { data } = await sb.from("enc_campagnes").select("id,titre,texte,image,cta,label,sites,themes,exclure,poids,debut,fin,annonceur_id,modele,statut,enc_annonceurs(credit_cents)").eq("actif", true);
+  const { data } = await sb.from("enc_campagnes").select("id,titre,texte,image,cta,label,sites,themes,exclure,poids,cpc_cents,lang,debut,fin,annonceur_id,modele,statut,enc_annonceurs(credit_cents)").eq("actif", true).eq("lang", lang);
   const ok = (data || []).filter((c: any) =>
     (c.sites.includes("*") || c.sites.includes(host) || (c.themes || []).some((k: string) => th.includes(k))) && !c.exclure.includes(host) &&
     (!c.debut || c.debut <= d) && (!c.fin || c.fin >= d) &&
-    (c.annonceur_id == null || (c.statut === "active" && (c.enc_annonceurs?.credit_cents || 0) >= UNITE(c.modele))));
+    (c.annonceur_id == null || (c.statut === "active" && (c.enc_annonceurs?.credit_cents || 0) >= UNITE(c))));
   const pick = (l: any[], k: number, out: any[]) => {
     while (l.length && out.length < k) {
-      let r = l.reduce((s, c) => s + Math.max(1, c.poids), 0) * Math.random(), i = 0;
-      for (; i < l.length - 1; i++) { r -= Math.max(1, l[i].poids); if (r <= 0) break; }
+      let r = l.reduce((s, c) => s + POIDS(c), 0) * Math.random(), i = 0;
+      for (; i < l.length - 1; i++) { r -= POIDS(l[i]); if (r <= 0) break; }
       out.push(l.splice(i, 1)[0]);
     }
     return out;
@@ -107,7 +116,7 @@ async function session(req: Request, b: any) {
   return a;
 }
 async function etat(a: any) {
-  const { data: camps } = await sb.from("enc_campagnes").select("id,titre,texte,image,lien,cta,themes,statut,motif,modele,depense_cents,created_at").eq("annonceur_id", a.id).order("id", { ascending: false });
+  const { data: camps } = await sb.from("enc_campagnes").select("id,titre,texte,image,lien,cta,themes,statut,motif,modele,cpc_cents,lang,depense_cents,created_at").eq("annonceur_id", a.id).order("id", { ascending: false });
   const ids = (camps || []).map((c) => c.id);
   const st: Record<number, { v: number; c: number }> = {};
   if (ids.length) {
@@ -115,7 +124,7 @@ async function etat(a: any) {
     for (const s of data || []) { (st[s.cid] ||= { v: 0, c: 0 }); st[s.cid].v += s.vues; st[s.cid].c += s.clics; }
   }
   return {
-    email: a.email, nom: a.nom || "", id: a.id, credit_cents: a.credit_cents, prix: PRIX,
+    email: a.email, nom: a.nom || "", id: a.id, credit_cents: a.credit_cents, prix: PRIX, bornes: BORNES, langs: LANGS,
     payer: `${GUMROAD}?wanted=true&annonceur=${a.id}&email=${encodeURIComponent(a.email)}`,
     themes: Object.entries(THEMES).map(([k, v]) => ({ k, nom: v.nom })),
     campagnes: (camps || []).map((c) => ({ ...c, vues: st[c.id]?.v || 0, clics: st[c.id]?.c || 0 })),
@@ -173,7 +182,10 @@ async function annonceurs(req: Request, a: string, b: any, ip: string) {
     if (titre.length < 5 || texte.length < 10) return json({ ok: false, err: "texte" }, 400);
     if (image && !/^https:\/\//.test(image)) return json({ ok: false, err: "image" }, 400);
     const modele = b.modele === "cpm" ? "cpm" : "cpc";
-    const row = { modele, titre, texte, cta, image: image || null, lien: url.toString(), themes, sites: sitesDe(themes), statut: "attente", motif: null, actif: true, label: "Sponsorisé", annonceur: an.email, nom: `${an.nom || an.email} : ${titre}`.slice(0, 120), cpc_cents: PRIX.cpc, poids: 3 };
+    const lang = langDe(b.lang); if (!lang) return json({ ok: false, err: "langue" }, 400);
+    let prix = Math.round(Number(b.prix) || PRIX[modele]);
+    if (prix < BORNES[modele][0] || prix > BORNES[modele][1]) return json({ ok: false, err: "prix" }, 400);
+    const row = { modele, titre, texte, cta, image: image || null, lien: url.toString(), themes, sites: sitesDe(themes), statut: "attente", motif: null, actif: true, label: "Sponsorisé", annonceur: an.email, nom: `${an.nom || an.email} : ${titre}`.slice(0, 120), cpc_cents: prix, lang, poids: 3 };
     let id = Number(b.id) || 0;
     if (id) {
       const { data: c } = await sb.from("enc_campagnes").select("id").eq("id", id).eq("annonceur_id", an.id).maybeSingle();
@@ -186,7 +198,7 @@ async function annonceurs(req: Request, a: string, b: any, ip: string) {
     }
     const k = await cfg("admin_key"), base = `https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/encarto?a=admin&k=${k}`;
     await envoyer(ALERTE, `Encarto : annonce à valider (${an.email})`, gab("Annonce à valider",
-      P(`<b>${E(titre)}</b><br>${E(texte)}`) + P(`Bouton : ${E(cta)}<br>Lien : ${E(url.toString())}<br>Thèmes : ${E(themes.join(", ") || "tous")}<br>Facturation : ${modele === "cpm" ? "aux 1000 affichages" : "au clic"}<br>Crédit du compte : ${eur(an.credit_cents)}`) + (image ? `<p><img src="${E(image)}" alt="" style="max-width:100%;border-radius:8px"></p>` : ""),
+      P(`<b>${E(titre)}</b><br>${E(texte)}`) + P(`Bouton : ${E(cta)}<br>Lien : ${E(url.toString())}<br>Thèmes : ${E(themes.join(", ") || "tous")}<br>Langue : ${E(LANGS[lang])}<br>Facturation : ${eur(prix)} ${modele === "cpm" ? "les 1000 affichages" : "le clic"}<br>Crédit du compte : ${eur(an.credit_cents)}`) + (image ? `<p><img src="${E(image)}" alt="" style="max-width:100%;border-radius:8px"></p>` : ""),
       ["Ouvrir le tableau de bord", `${base}#attente`]));
     return json({ ok: true, id, etat: await etat(an) });
   }
@@ -223,8 +235,8 @@ async function edEtat(an: any) {
   const retire = (ret || []).filter((r) => r.statut !== "refuse").reduce((t, r) => t + r.cents, 0);
   return {
     part, paypal: an.paypal || "", gagne_cents: gagne, solde_cents: Math.max(0, gagne - retire), seuil_cents: 1000,
-    themes: Object.entries(THEMES).map(([k, v]) => ({ k, nom: v.nom })),
-    sites: (sites || []).map((x) => ({ id: x.id, domaine: x.domaine, theme: x.theme, statut: x.statut, motif: x.motif, vues: parH[x.domaine]?.v || 0, clics: parH[x.domaine]?.c || 0, gains_cents: Math.floor((parH[x.domaine]?.g || 0) * part / 100), gains30_cents: Math.floor((parH[x.domaine]?.g30 || 0) * part / 100) })),
+    themes: Object.entries(THEMES).map(([k, v]) => ({ k, nom: v.nom })), langs: LANGS,
+    sites: (sites || []).map((x) => ({ id: x.id, domaine: x.domaine, theme: x.theme, lang: x.lang, nb: x.nb, statut: x.statut, motif: x.motif, vues: parH[x.domaine]?.v || 0, clics: parH[x.domaine]?.c || 0, gains_cents: Math.floor((parH[x.domaine]?.g || 0) * part / 100), gains30_cents: Math.floor((parH[x.domaine]?.g30 || 0) * part / 100) })),
     retraits: ret || [],
     mes_sites: an.email === ALERTE ? await mesSitesStats() : [],
   };
@@ -241,17 +253,19 @@ async function mesSitesStats() {
 async function editeur(a: string, b: any, an: any) {
   if (a === "ed_etat") return json({ ok: true, ed: await edEtat(an) });
   if (a === "ed_site") {
-    const dom = domaineDe(t(b.domaine, 200)), theme = t(b.theme, 30);
+    const dom = domaineDe(t(b.domaine, 200)), theme = t(b.theme, 30), lang = langDe(b.lang), nb = Math.min(3, Math.max(1, Number(b.nb) || 3));
+    if (!lang) return json({ ok: false, err: "langue" }, 400);
     if (!dom || !dom.includes(".") || HOSTS.includes(dom)) return json({ ok: false, err: "domaine" }, 400);
     if (!THEMES[theme]) return json({ ok: false, err: "theme" }, 400);
     const { count } = await sb.from("enc_sites").select("id", { count: "exact", head: true }).eq("compte_id", an.id);
     if ((count || 0) >= 10) return json({ ok: false, err: "max" }, 400);
-    const { error } = await sb.from("enc_sites").insert({ compte_id: an.id, domaine: dom, theme });
+    const { error } = await sb.from("enc_sites").insert({ compte_id: an.id, domaine: dom, theme, lang, nb });
     if (error) return json({ ok: false, err: "deja" }, 400);
     const k = await cfg("admin_key");
-    await envoyer(ALERTE, `Encarto : site à valider (${dom})`, gab("Nouveau site éditeur", P(`${E(an.email)} veut afficher Encarto sur <b>${E(dom)}</b> (thème : ${E(THEMES[theme].nom)}).`) + P("Vérifie que le site est en français, avec du vrai contenu, sans trafic acheté."), ["Ouvrir le tableau de bord", `https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/encarto?a=admin&k=${k}#sites`]));
+    await envoyer(ALERTE, `Encarto : site à valider (${dom})`, gab("Nouveau site éditeur", P(`${E(an.email)} veut afficher Encarto sur <b>${E(dom)}</b> (thème : ${E(THEMES[theme].nom)}, langue : ${E(LANGS[lang])}).`) + P("Vérifie que le site est bien dans cette langue, avec du vrai contenu, sans trafic acheté."), ["Ouvrir le tableau de bord", `https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/encarto?a=admin&k=${k}#sites`]));
     return json({ ok: true, ed: await edEtat(an) });
   }
+  if (a === "ed_nb") { await sb.from("enc_sites").update({ nb: Math.min(3, Math.max(1, Number(b.nb) || 3)) }).eq("id", Number(b.id) || 0).eq("compte_id", an.id); EXT.t = 0; return json({ ok: true, ed: await edEtat(an) }); }
   if (a === "ed_suppr_site") { await sb.from("enc_sites").delete().eq("id", Number(b.id) || 0).eq("compte_id", an.id); EXT.t = 0; return json({ ok: true, ed: await edEtat(an) }); }
   if (a === "ed_paypal") {
     const pp = t(b.paypal, 160).toLowerCase();
@@ -373,9 +387,9 @@ async function admin(url: URL) {
   const mes = MES_SITES.map(([h, nom, k]) => { const o = parSite[h]; return `<tr><td><b>${E(nom)}</b><br><small>${E(h)}</small></td><td>${vis(v1, k)}</td><td>${vis(v7, k)}</td><td>${o?.v || 0}</td><td>${o?.c || 0}</td><td>${taux(o)}</td><td>${eur(o?.g || 0)}</td></tr>`; }).join("");
   const L = (q: string, txt: string) => `<a href="?a=admin&k=${k}&${q}">${txt}</a>`;
   const STS: Record<string, string> = { actif: "Actif", attente: "À valider", refuse: "Refusé" };
-  const edl = (eds || []).map((x: any) => { const o = parSite[x.domaine]; return `<tr><td><b>${E(x.domaine)}</b><br><small>${E(x.enc_annonceurs?.email || "")} · ${E(THEMES[x.theme]?.nom || x.theme)}</small></td><td>${E(STS[x.statut] || x.statut)}</td><td>${o?.v || 0}</td><td>${o?.c || 0}</td><td>${eur(o?.g || 0)}</td><td>${x.statut === "attente" ? L("valider_site=" + x.id, "✅ Valider") + " " + L("refuser_site=" + x.id, "❌ Refuser") : x.statut === "actif" ? L("refuser_site=" + x.id, "Retirer") : L("valider_site=" + x.id, "Accepter")}</td></tr>`; }).join("");
+  const edl = (eds || []).map((x: any) => { const o = parSite[x.domaine]; return `<tr><td><b>${E(x.domaine)}</b><br><small>${E(x.enc_annonceurs?.email || "")} · ${E(THEMES[x.theme]?.nom || x.theme)} · ${E(LANGS[x.lang] || x.lang)}</small></td><td>${E(STS[x.statut] || x.statut)}</td><td>${o?.v || 0}</td><td>${o?.c || 0}</td><td>${eur(o?.g || 0)}</td><td>${x.statut === "attente" ? L("valider_site=" + x.id, "✅ Valider") + " " + L("refuser_site=" + x.id, "❌ Refuser") : x.statut === "actif" ? L("refuser_site=" + x.id, "Retirer") : L("valider_site=" + x.id, "Accepter")}</td></tr>`; }).join("");
   const rl = (rets || []).map((r) => `<tr><td>${E(String(r.created_at).slice(0, 10))}</td><td>${E(r.email)}<br><small>PayPal : ${E(r.paypal)}</small></td><td>${eur(r.cents)}</td><td>${r.statut === "demande" ? L("paye=" + r.id, "Marquer payé") : r.statut === "paye" ? "Payé le " + E(String(r.paye_le).slice(0, 10)) : E(r.statut)}</td></tr>`).join("");
-  const attente = (camps || []).filter((c) => c.statut === "attente").map((c) => `<div class="att">${c.image ? `<img src="${E(c.image)}" alt="">` : ""}<p><b>${E(c.titre)}</b><br>${E(c.texte)}<br><small>${E(c.annonceur)} · ${c.modele === "cpm" ? "CPM" : "CPC"} · bouton « ${E(c.cta)} » · <a href="${E(c.lien)}" target="_blank" rel="noopener">${E(c.lien)}</a> · thèmes : ${E((c.themes || []).join(", ") || "tous")}</small></p><p>${L("valider=" + c.id, "✅ Valider")} &nbsp; ${L("refuser=" + c.id, "❌ Refuser")}</p></div>`).join("") || "<p>Rien à valider.</p>";
+  const attente = (camps || []).filter((c) => c.statut === "attente").map((c) => `<div class="att">${c.image ? `<img src="${E(c.image)}" alt="">` : ""}<p><b>${E(c.titre)}</b><br>${E(c.texte)}<br><small>${E(c.annonceur)} · ${c.modele === "cpm" ? "CPM " + eur(c.cpc_cents || 200) + " les 1000" : "CPC " + eur(c.cpc_cents || 20) + " le clic"} · bouton « ${E(c.cta)} » · <a href="${E(c.lien)}" target="_blank" rel="noopener">${E(c.lien)}</a> · thèmes : ${E((c.themes || []).join(", ") || "tous")} · langue : ${E(LANGS[c.lang] || c.lang)}</small></p><p>${L("valider=" + c.id, "✅ Valider")} &nbsp; ${L("refuser=" + c.id, "❌ Refuser")}</p></div>`).join("") || "<p>Rien à valider.</p>";
   const ST: Record<string, string> = { active: "Active", attente: "À valider", pause: "En pause", refusee: "Refusée" };
   const rows = (camps || []).map((c) => `<tr><td><b>${E(c.titre)}</b><br><small>${E(c.annonceur)}</small></td><td>${c.actif ? E(ST[c.statut] || c.statut) : "Coupée"}</td><td>${tot[c.id]?.v || 0}</td><td>${tot[c.id]?.c || 0}</td><td>${taux(tot[c.id])}</td><td>${c.annonceur_id ? eur(c.depense_cents) : "-"}</td><td>${L("toggle=" + c.id, c.actif ? "Couper" : "Rallumer")}</td></tr>`).join("");
   const sites = Object.entries(parSite).filter(([h]) => !MES_SITES.some((m) => m[0] === h) && !(eds || []).some((x: any) => x.domaine === h)).sort((a, b) => b[1].v - a[1].v).map(([h, o]) => `<tr><td>${E(h)}</td><td>${o.v}</td><td>${o.c}</td><td>${taux(o)}</td></tr>`).join("");
@@ -412,13 +426,13 @@ Deno.serve(async (req) => {
     if (a === "serve") {
       const host = hostOf(url.searchParams.get("h")) || hostOf(req.headers.get("origin"));
       if (!(await autorise(host))) return json([]);
-      const n = Math.min(3, Math.max(1, Number(url.searchParams.get("n")) || 1));
-      const l = await serve(host, n);
+      const n = Math.min(NB[host] || 3, 3, Math.max(1, Number(url.searchParams.get("n")) || 1));
+      const l = await serve(host, n, langDe(url.searchParams.get("l")) || "fr");
       return json(l.map((c: any) => ({ id: c.id, titre: c.titre, texte: c.texte, image: c.image, cta: c.cta, label: c.label })));
     }
     if (a === "v" || a === "c") {
       const id = Number(url.searchParams.get("id")); const host = hostOf(url.searchParams.get("h"));
-      const { data: c } = await sb.from("enc_campagnes").select("id,lien,annonceur_id,modele").eq("id", id).maybeSingle();
+      const { data: c } = await sb.from("enc_campagnes").select("id,lien,annonceur_id,modele,cpc_cents").eq("id", id).maybeSingle();
       const compte = c && (await autorise(host)) && !BOT.test(ua) && url.searchParams.get("moi") !== "1";
       if (compte) {
         // un même visiteur n'est compté (et facturé) qu'une fois par jour et par annonce
@@ -428,7 +442,7 @@ Deno.serve(async (req) => {
           await sb.rpc("enc_hit", { p_cid: c.id, p_host: host, p_kind: a });
           const payant = c.annonceur_id && ((a === "c" && c.modele !== "cpm") || (a === "v" && c.modele === "cpm" && (await sb.rpc("enc_vue_cpm", { p_cid: c.id })).data === true));
           if (payant) {
-            const cents = UNITE(c.modele);
+            const cents = COUT(c);
             const { data: ok } = await sb.rpc("enc_debit", { p_cid: c.id, p_cents: cents });
             if (ok) await sb.rpc("enc_gain", { p_cid: c.id, p_host: host, p_cents: cents });
           }

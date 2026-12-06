@@ -92,7 +92,7 @@ footer{color:var(--muted);font-size:14px;margin-top:40px}
 <section id="v-espace" hidden>
 <h1>Bonjour<span id="nom-aff"></span></h1>
 <div class="box credit">
-<div><small>Crédit disponible</small><b id="credit">0,00 €</b><small>0,20 € par clic, ou 2 € les 1000 affichages.</small></div>
+<div><small>Crédit disponible</small><b id="credit">0,00 €</b><small>Vous fixez vous-même votre prix.</small></div>
 <a class="btn jaune" id="payer" href="#" target="_blank" rel="noopener">Ajouter du crédit</a>
 </div>
 <p class="msg" id="m-pay" role="status" aria-live="polite"></p>
@@ -111,11 +111,15 @@ footer{color:var(--muted);font-size:14px;margin-top:40px}
 <label class="f">Adresse de votre page <small>(https://...)</small><input name="lien" type="url" inputmode="url" placeholder="https://" required></label>
 <label class="f">Image <small>(facultative, format paysage de préférence, JPG, PNG ou WebP)</small><input name="fichier" type="file" accept="image/jpeg,image/png,image/webp"></label>
 <p style="margin:-6px 0 14px" id="img-act" hidden><button class="lien" type="button" id="img-suppr">Retirer l'image</button></p>
+<label class="f">Langue de l'annonce <small>(elle ne s'affiche que sur les sites dans cette langue)</small><select name="lang" required style="display:block;margin-top:5px;font:inherit;padding:10px 12px;border:1.5px solid #B9C5D1;border-radius:10px;background:#fff;max-width:260px"></select></label>
 <fieldset><legend>Vous payez</legend>
 <div class="choix">
-<label><input type="radio" name="modele" value="cpc" checked> Au clic : 0,20 €</label>
-<label><input type="radio" name="modele" value="cpm"> Aux 1000 affichages : 2 €</label>
-</div></fieldset>
+<label><input type="radio" name="modele" value="cpc" checked> Au clic</label>
+<label><input type="radio" name="modele" value="cpm"> Aux 1000 affichages</label>
+</div>
+<label class="f" style="margin-top:12px"><span id="prix-lib">Votre prix par clic</span> <small>(en euros, de 0,01 € à 50 €)</small><input name="prix" inputmode="decimal" value="0,20" required style="max-width:160px"></label>
+<p style="font-size:14px;color:var(--muted);margin:-4px 0 0" id="prix-aide">Vous choisissez votre prix. Plus il est élevé, plus votre annonce est affichée souvent. Prix conseillé : 0,20 € par clic.</p>
+</fieldset>
 <fieldset><legend>Où diffuser</legend>
 <div class="choix" id="themes"></div>
 </fieldset>
@@ -164,7 +168,7 @@ function api(a,b){
   return fetch(API+'?a='+a,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+(tok||'')},body:JSON.stringify(b||{})})
     .then(function(r){return r.json()}).catch(function(){return {ok:false,err:'reseau'}});
 }
-var ERR={email:'Cette adresse e-mail ne semble pas valide.',limite:'Trop de codes demandés aujourd\'hui. Réessayez demain.',expire:'Ce code a expiré. Demandez-en un nouveau.',essais:'Trop d\'essais. Demandez un nouveau code.',code:'Ce code n\'est pas le bon.',lien:'L\'adresse de votre page doit commencer par https://',texte:'Le titre (5 caractères minimum) et le texte (10 caractères minimum) sont obligatoires.',image:'L\'image n\'a pas pu être utilisée.',format:'Format d\'image non accepté (JPG, PNG ou WebP).',taille:'Image trop lourde.',max:'Vous avez déjà 10 annonces : supprimez-en une pour en créer une autre.',reseau:'Connexion impossible. Vérifiez votre réseau et réessayez.'};
+var ERR={prix:'Indiquez un prix entre 0,01 € et 50 €.',langue:'Choisissez la langue de l\'annonce.',email:'Cette adresse e-mail ne semble pas valide.',limite:'Trop de codes demandés aujourd\'hui. Réessayez demain.',expire:'Ce code a expiré. Demandez-en un nouveau.',essais:'Trop d\'essais. Demandez un nouveau code.',code:'Ce code n\'est pas le bon.',lien:'L\'adresse de votre page doit commencer par https://',texte:'Le titre (5 caractères minimum) et le texte (10 caractères minimum) sont obligatoires.',image:'L\'image n\'a pas pu être utilisée.',format:'Format d\'image non accepté (JPG, PNG ou WebP).',taille:'Image trop lourde.',max:'Vous avez déjà 10 annonces : supprimez-en une pour en créer une autre.',reseau:'Connexion impossible. Vérifiez votre réseau et réessayez.'};
 function err(r){return ERR[r&&r.err]||'Une erreur est survenue. Réessayez dans un instant.'}
 
 function vue(n){$('v-login').hidden=n!=='login';$('v-espace').hidden=n!=='espace';$('sortir').hidden=n!=='espace'}
@@ -208,8 +212,8 @@ function afficher(et){
   et.campagnes.forEach(function(c){
     var d=el('div','annonce'),h=el('div','haut'),s=ST[c.statut]||[c.statut,''];
     var st=el('span','statut '+s[1],s[0]);
-    if(c.statut==='active'&&et.credit_cents<(c.modele==='cpm'?2:20)){st.textContent='En attente de crédit';st.className='statut attente'}
-    h.appendChild(st);h.appendChild(el('small','',c.modele==='cpm'?'Payé aux 1000 affichages':'Payé au clic'));d.appendChild(h);
+    if(c.statut==='active'&&et.credit_cents<(c.modele==='cpm'?Math.ceil((c.cpc_cents||200)/100):(c.cpc_cents||20))){st.textContent='En attente de crédit';st.className='statut attente'}
+    h.appendChild(st);h.appendChild(el('small','',c.modele==='cpm'?eur(c.cpc_cents||200)+' les 1000 affichages':eur(c.cpc_cents||20)+' le clic'));d.appendChild(h);
     d.appendChild(carte(c));
     if(c.statut==='refusee'&&c.motif)d.appendChild(el('p','motif','Raison du refus : '+c.motif));
     var ch=el('div','chiffres');
@@ -222,6 +226,7 @@ function afficher(et){
     sp.onclick=function(){if(sp.dataset.c){api('suppr',{id:c.id}).then(function(r){if(r.ok)afficher(r.etat)})}else{sp.dataset.c=1;sp.textContent='Confirmer la suppression'}};
     ac.appendChild(sp);d.appendChild(ac);L.appendChild(d);
   });
+  var LS=$('f-annonce').lang;if(!LS.options.length){Object.keys(et.langs||{fr:'Français'}).forEach(function(k){var o=el('option','',et.langs[k]);o.value=k;LS.appendChild(o)});LS.value='fr'}
   var T=$('themes');T.textContent='';
   [{k:'tous',nom:'Tous les sites'}].concat(et.themes).forEach(function(t){var l=el('label'),i=el('input');i.type='checkbox';i.name='th';i.value=t.k;l.appendChild(i);l.appendChild(document.createTextNode(' '+t.nom));T.appendChild(l)});
 }
@@ -236,7 +241,7 @@ function apercu(){
 function ouvrir(c){
   edit=c?c.id:0;image=c&&c.image||'';var f=$('f-annonce');f.reset();
   $('form-titre').textContent=c?'Modifier l\'annonce':'Nouvelle annonce';
-  if(c){f.titre.value=c.titre;f.texte.value=c.texte;f.cta.value=c.cta;f.lien.value=c.lien;f.modele.value=c.modele||'cpc'}
+  if(c){f.titre.value=c.titre;f.texte.value=c.texte;f.cta.value=c.cta;f.lien.value=c.lien;f.modele.value=c.modele||'cpc';f.lang.value=c.lang||'fr';f.prix.value=((c.cpc_cents||(c.modele==='cpm'?200:20))/100).toFixed(2).replace('.',',');majPrix(false)}
   var th=c&&c.themes&&c.themes.length?c.themes:['tous'];
   Array.prototype.forEach.call(f.querySelectorAll('input[name=th]'),function(i){i.checked=th.indexOf(i.value)>-1});
   msg('m-form','',true);$('v-form').hidden=false;$('nouvelle').hidden=true;apercu();
@@ -246,6 +251,8 @@ function ouvrir(c){
 $('nouvelle').onclick=function(){ouvrir(null)};
 $('annuler').onclick=function(){$('v-form').hidden=true;$('nouvelle').hidden=false};
 ['titre','texte','cta'].forEach(function(n){$('f-annonce')[n].addEventListener('input',apercu)});
+function majPrix(defaut){var f=$('f-annonce'),m=f.modele.value;$('prix-lib').textContent=m==='cpm'?'Votre prix pour 1000 affichages':'Votre prix par clic';$('prix-aide').textContent='Vous choisissez votre prix. Plus il est élevé, plus votre annonce est affichée souvent. Prix conseillé : '+(m==='cpm'?'2 € les 1000 affichages.':'0,20 € par clic.');if(defaut)f.prix.value=m==='cpm'?'2,00':'0,20'}
+document.querySelectorAll('input[name=modele]').forEach(function(r){r.addEventListener('change',function(){majPrix(true)})});
 $('themes').addEventListener('change',function(e){
   var f=$('f-annonce'),tous=f.querySelector('input[value=tous]');
   if(e.target.value==='tous'&&e.target.checked)Array.prototype.forEach.call(f.querySelectorAll('input[name=th]'),function(i){if(i!==tous)i.checked=false});
@@ -269,7 +276,7 @@ $('f-annonce').addEventListener('submit',function(e){
   var th=Array.prototype.filter.call(f.querySelectorAll('input[name=th]'),function(i){return i.checked}).map(function(i){return i.value});
   var lien=(f.lien.value||'').trim();if(lien&&!/^https?:\/\//i.test(lien))lien='https://'+lien;
   b.disabled=true;msg('m-form','Envoi...',true);
-  api('campagne',{id:edit,titre:f.titre.value,texte:f.texte.value,cta:f.cta.value,lien:lien,image:image,modele:f.modele.value,themes:th}).then(function(r){
+  api('campagne',{id:edit,titre:f.titre.value,texte:f.texte.value,cta:f.cta.value,lien:lien,image:image,modele:f.modele.value,lang:f.lang.value,prix:Math.round(parseFloat(String(f.prix.value).replace(',','.').replace(/[^0-9.]/g,''))*100),themes:th}).then(function(r){
     b.disabled=false;
     if(r.ok){afficher(r.etat);$('v-form').hidden=true;$('nouvelle').hidden=false;msg('m-pay','Annonce envoyée. Elle sera diffusée dès qu\'elle sera validée'+(r.etat.credit_cents<20?' et que vous aurez ajouté du crédit.':'.'),true);$('liste').scrollIntoView({behavior:'smooth'})}
     else msg('m-form',err(r));
