@@ -9,16 +9,16 @@
     bonjour: 'Hello! Ask me anything about advertising on Encarto or earning money with your website.',
     sug: ['How much does an ad cost?', 'How do I add Encarto to my website?', 'How much can I earn?'],
     note: 'Answers written by an AI, please double-check. Do not share personal data.',
-    limite: 'You have reached today\'s question limit. You can [write to us](https://jeremstyke.github.io/encarto/en/#contact).',
-    panne: 'The assistant is unavailable right now. You can [write to us](https://jeremstyke.github.io/encarto/en/#contact).',
+    limite: 'You have reached today\'s question limit. You can [write to us](https://encartoads.com/en/#contact).',
+    panne: 'The assistant is unavailable right now. You can [write to us](https://encartoads.com/en/#contact).',
     reseau: 'Connection failed, please try again.'
   } : {
     bt: 'Une question ?', titre: 'Assistant Encarto', ferme: 'Fermer', place: 'Votre question', envoi: 'Envoyer',
     bonjour: 'Bonjour ! Posez-moi vos questions pour annoncer sur Encarto ou gagner de l\'argent avec votre site.',
     sug: ['Combien coûte une annonce ?', 'Comment installer Encarto sur mon site ?', 'Combien je peux gagner ?'],
     note: 'Réponses écrites par une IA, à vérifier. N\'écrivez pas de données personnelles.',
-    limite: 'Vous avez atteint la limite de questions pour aujourd\'hui. Vous pouvez [nous écrire](https://jeremstyke.github.io/encarto/#contact).',
-    panne: 'L\'assistant est indisponible pour le moment. Vous pouvez [nous écrire](https://jeremstyke.github.io/encarto/#contact).',
+    limite: 'Vous avez atteint la limite de questions pour aujourd\'hui. Vous pouvez [nous écrire](https://encartoads.com/#contact).',
+    panne: 'L\'assistant est indisponible pour le moment. Vous pouvez [nous écrire](https://encartoads.com/#contact).',
     reseau: 'Connexion impossible, réessayez dans un instant.'
   };
   var hist = [];
@@ -27,7 +27,7 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function rendu(t) {
     return esc(t).replace(/\[([^\]]{1,120})\]\((https:\/\/[^)\s]{1,300})\)/g, function (m, txt, url) {
-      if (!/^https:\/\/(jeremstyke\.github\.io\/encarto|encarto\.fr|www\.encarto\.fr|gumroad\.com|[a-z]+\.gumroad\.com)(\/|$|#)/.test(url)) return txt;
+      if (!/^https:\/\/(encartoads\.com|www\.encartoads\.com|jeremstyke\.github\.io\/encarto|gumroad\.com|[a-z]+\.gumroad\.com)(\/|$|#)/.test(url)) return txt;
       return '<a href="' + url + '">' + txt + '</a>';
     }).replace(/`([^`]{1,200})`/g, '<code>$1</code>').replace(/\n/g, '<br>');
   }
