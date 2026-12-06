@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/* Encarto : langue du visiteur (FR si navigateur en français, sinon EN), choix mémorisé */(function(){var k='enc_lang',m=location.pathname.match(/^(.*?\/encarto\/)(en\/)?(.*)$/);if(!m)return;var en=!!m[2],fr=m[1]+m[3],enu=m[1]+'en/'+m[3],q=location.search+location.hash;function lier(){document.querySelectorAll('a[data-l]').forEach(function(a){var e=a.getAttribute('data-l')==='en';a.href=(e?enu:fr)+q;if(e===en)a.className='on'})}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[hreflang]');if(a)try{localStorage.setItem(k,a.getAttribute('hreflang'))}catch(x){}},true);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',lier);else lier();try{if(localStorage.getItem(k)||/bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent))return}catch(x){return}var l=((navigator.languages&&navigator.languages[0])||navigator.language||'fr').slice(0,2).toLowerCase();if(l!=='fr'&&!en)location.replace(enu+q);else if(l==='fr'&&en)location.replace(fr+q)})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Our ad formats: in-article, slot, floating, full screen | Encarto</title>
 <meta name="description" content="Encarto&#x27;s 4 formats in pictures: in-article ad, chosen slot (sidebar), floating ad and full screen. Prices, frequency and settings.">
