@@ -25,11 +25,11 @@ Règle du 2 déc 2026 (Jeremy veut plus de trafic sur Hoplien et adresse-tempora
 
 | Jour | Sites affiliés | Autres sites |
 |---|---|---|
-| Lundi | Les oiseaux du jardin : 1 fiche (premier « - [ ] » de especes.md) ; Vieillir chez soi : 1 article utile ; Ma liste bébé : 1 article ; Ma liste mariage : 1 article | PDF Démarches : 1 guide (sauf pause indiquée dans sa section) ; adresse-temporaire.fr : 1 guide ; Qui offre à qui : 1 guide (voir le paragraphe Qui offre à qui sous ce tableau) ; Diagnostic Logement : 1 guide |
-| Mardi | Les oiseaux du jardin : 1 top ; Vieillir chez soi : 1 top ; Ma liste bébé : 1 top ; Ma liste mariage : 1 article | PDF Démarches : 1 guide (sauf pause indiquée dans sa section) ; adresse-temporaire.fr : 1 guide ; Qui offre à qui : 1 guide ; Hoplien : 1 guide (voir le paragraphe Hoplien sous ce tableau) ; Diagnostic Logement : 1 guide |
-| Mercredi | Les oiseaux du jardin : 1 fiche (premier « - [ ] » de especes.md) ; Vieillir chez soi : 1 article utile ; Ma liste bébé : 1 article ; Ma liste mariage : 1 top | PDF Démarches : 1 guide (sauf pause indiquée dans sa section) ; adresse-temporaire.fr : 1 guide ; Qui offre à qui : 1 guide ; Diagnostic Logement : 1 guide |
-| Jeudi | Les oiseaux du jardin : 1 article (premier « - [ ] » de sujets.md) ; Vieillir chez soi : 1 article utile ; Ma liste bébé : 1 article ; Ma liste mariage : 1 article | PDF Démarches : 1 guide (sauf pause indiquée dans sa section) ; Qui offre à qui : 1 guide ; adresse-temporaire.fr : 1 guide ; Diagnostic Logement : 1 guide |
-| Vendredi | Les oiseaux du jardin : 1 top | PDF Démarches : 1 modèle de courrier (sauf pause indiquée dans sa section) ; adresse-temporaire.fr : 1 guide ; Qui offre à qui : 1 guide ; Diagnostic Logement : 1 guide |
+| Lundi | Les oiseaux du jardin : 1 fiche (premier « - [ ] » de especes.md) ; Vieillir chez soi : 1 article utile ; Ma liste bébé : 1 article ; Ma liste mariage : 1 article | PDF Démarches : 1 guide (sauf pause indiquée dans sa section) ; adresse-temporaire.fr : 1 guide ; Qui offre à qui : 1 guide (voir le paragraphe Qui offre à qui sous ce tableau) |
+| Mardi | Les oiseaux du jardin : 1 top ; Vieillir chez soi : 1 top ; Ma liste bébé : 1 top ; Ma liste mariage : 1 article | PDF Démarches : 1 guide (sauf pause indiquée dans sa section) ; adresse-temporaire.fr : 1 guide ; Qui offre à qui : 1 guide ; Hoplien : 1 guide (voir le paragraphe Hoplien sous ce tableau) |
+| Mercredi | Les oiseaux du jardin : 1 fiche (premier « - [ ] » de especes.md) ; Vieillir chez soi : 1 article utile ; Ma liste bébé : 1 article ; Ma liste mariage : 1 top | PDF Démarches : 1 guide (sauf pause indiquée dans sa section) ; adresse-temporaire.fr : 1 guide ; Qui offre à qui : 1 guide |
+| Jeudi | Les oiseaux du jardin : 1 article (premier « - [ ] » de sujets.md) ; Vieillir chez soi : 1 article utile ; Ma liste bébé : 1 article ; Ma liste mariage : 1 article | PDF Démarches : 1 guide (sauf pause indiquée dans sa section) ; Qui offre à qui : 1 guide ; adresse-temporaire.fr : 1 guide |
+| Vendredi | Les oiseaux du jardin : 1 top | PDF Démarches : 1 modèle de courrier (sauf pause indiquée dans sa section) ; adresse-temporaire.fr : 1 guide ; Qui offre à qui : 1 guide |
 
 Les oiseaux du jardin, du 3 au 16 décembre 2026 : 10 fiches ont été écrites à l'avance le 2 déc (src/fiches_dec2026.py, champ pub=) et se mettent en ligne toutes seules, une par jour ouvré (3, 4, 7, 8, 9, 10, 11, 14, 15 et 16 déc), grâce à la synchronisation horaire. Ces jours-là, la tâche « Sites affiliés » ne publie RIEN sur Les oiseaux du jardin (une seule page par jour sur ce site). Elle reprend le planning normal le jeudi 17 décembre. Pour une nouvelle page écrite à l'avance, même méthode : g(..., pub="AAAA-MM-JJ"), puis `OISEAUX_TODAY=<date de publication> python3 .work/lesoiseauxdujardin/src/build.py` pour créer son image og, et commiter og/.
 
@@ -130,7 +130,10 @@ Sources : jeremstyke/jeremstyke.github.io, dossier .work/demarches/site/ (pages 
 - Guide : premier « - [ ] » de .work/demarches/guides-sujets.md (règles en tête). Copie la structure d'un guide existant (ex. guides/pdf-trop-lourd/), infos lues sur le site officiel de l'organisme ou service-public.fr avec « Vérifié le <date> » et les liens, 800 à 1 200 mots, FAQ 3, liens vers la page de l'organisme et l'outil utile du site. Carte en tête de guides/index.html, ligne dans sitemap.xml, lien depuis une page proche. L'encart NordVPN est ajouté par assets/track.js : ne l'écris pas.
 - Commit, push, mise en ligne via `gh api -X POST repos/jeremstyke/demarches/actions/workflows/sync.yml/dispatches -f ref=main` (vérifie le run), puis IndexNow OBLIGATOIRE : avant le message final, vérifie que la nouvelle page répond 200 sur pdfdemarches.fr (le 4 déc, la synchro avait été oubliée et le modèle est resté en 404 pendant 5 heures).
 
-### Diagnostic Logement (jeremstyke.github.io/diagnostic-logement), vouvoiement (règle du 5 déc 2026)
+### Diagnostic Logement : FERMÉ le 7 déc 2026 (demande de Jeremy), ne plus rien publier
+Le site redirige vers pdfdemarches.fr. Section gardée pour mémoire :
+
+#### (ancien) Diagnostic Logement (jeremstyke.github.io/diagnostic-logement), vouvoiement (règle du 5 déc 2026)
 Dépôt jeremstyke/diagnostic-logement (add_repo access push). 1 guide par jour du lundi au vendredi. Suis EXACTEMENT son fichier AUTOMATION.md (sujets dans src/guides-sujets.md, guides dans src/guides.py, build, vérification en ligne). Pas d'IndexNow tant que le site est sur github.io.
 
 ### adresse-temporaire.fr (français), vouvoiement (3 articles par semaine : lundi, mercredi, vendredi ; règle du 30 nov 2026)
