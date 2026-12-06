@@ -184,7 +184,7 @@ function admListe(r){var go=function(x){if(!x||!x.ok)return;var L=$('adm-l');L.t
   if(!n)L.appendChild(el('p','','Nothing to review for now.'));
   var bloc=function(titre,lignes,quoiOk,quoiNon,id,img){var d=el('div','');d.style.cssText='border-top:1px solid #E2E7EC;padding:12px 0';if(img){var im=el('img');im.src=img;im.alt='';im.style.cssText='width:100%;max-width:320px;border-radius:10px;display:block;margin:0 0 8px';d.appendChild(im)}d.appendChild(el('b','',titre));lignes.forEach(function(t){if(t)d.appendChild(el('p','',t))});Array.prototype.forEach.call(d.querySelectorAll('p'),function(p){p.style.cssText='margin:4px 0;font-size:15px'});
     var mo=el('input');mo.placeholder='Reason for rejection (optional)';mo.style.cssText='display:block;width:100%;margin:8px 0;padding:8px 10px;border:1px solid #C8D1DA;border-radius:8px;font:inherit';
-    var ok=el('button','btn petit','Valider'),no=el('button','btn alt petit','Refuser');ok.type=no.type='button';ok.style.marginRight='8px';
+    var ok=el('button','btn petit','Approve'),no=el('button','btn alt petit','Reject');ok.type=no.type='button';ok.style.marginRight='8px';
     var act=function(q){ok.disabled=no.disabled=true;api('adm_action',{quoi:q,id:id,motif:mo.value}).then(go)};ok.onclick=function(){act(quoiOk)};no.onclick=function(){act(quoiNon)};
     d.appendChild(mo);d.appendChild(ok);d.appendChild(no);L.appendChild(d)};
   x.annonces.forEach(function(c){bloc('Annonce : '+c.titre,[c.texte,'Bouton : '+c.cta+' → '+c.lien,'Par '+c.annonceur+' · '+eur(c.cpc_cents||200)+' les 1000 affichages · '+(c.themes.join(', ')||'All websites')],'valider','refuser',c.id,c.image)});
@@ -203,7 +203,7 @@ function afficher(ed){if(ed.admin){$('adm').hidden=false;admListe()}parrainage(e
     d.appendChild(el('small','',s.theme||'All topics'));
     d.appendChild(choixNb(s.nb,function(v){return api('ed_nb_mien',{domaine:s.domaine,nb:v})}));
     var ch=el('div','chiffres');
-    [['Affichages',s.vues],['Clics',s.clics],['Earned (30 days)',eur(s.gains30_cents)],['Earned in total',eur(s.gains_cents)]].forEach(function(x){var sp=el('span');sp.appendChild(el('b','',String(x[1])));sp.appendChild(document.createTextNode(x[0]));ch.appendChild(sp)});
+    [['Impressions',s.vues],['Clicks',s.clics],['Earned (30 days)',eur(s.gains30_cents)],['Earned in total',eur(s.gains_cents)]].forEach(function(x){var sp=el('span');sp.appendChild(el('b','',String(x[1])));sp.appendChild(document.createTextNode(x[0]));ch.appendChild(sp)});
     d.appendChild(ch);L.appendChild(d);
   });
   if(!ed.sites.length&&!(ed.mes_sites||[]).length)L.appendChild(el('p','vide-liste','No websites yet. Add yours below, then paste the code.'));
@@ -216,7 +216,7 @@ function afficher(ed){if(ed.admin){$('adm').hidden=false;admListe()}parrainage(e
     d.appendChild(choixNb(s.nb,function(v){return api('ed_nb',{id:s.id,nb:v})}));
     if(s.statut==='refuse'&&s.motif)d.appendChild(el('p','motif',s.motif));
     var ch=el('div','chiffres');
-    [['Affichages',s.vues],['Clics',s.clics],['Earned (30 days)',eur(s.gains30_cents)],['Earned in total',eur(s.gains_cents)]].forEach(function(x){var sp=el('span');sp.appendChild(el('b','',String(x[1])));sp.appendChild(document.createTextNode(x[0]));ch.appendChild(sp)});
+    [['Impressions',s.vues],['Clicks',s.clics],['Earned (30 days)',eur(s.gains30_cents)],['Earned in total',eur(s.gains_cents)]].forEach(function(x){var sp=el('span');sp.appendChild(el('b','',String(x[1])));sp.appendChild(document.createTextNode(x[0]));ch.appendChild(sp)});
     d.appendChild(ch);
     var sp=el('button','lien','Remove this website');sp.onclick=function(){if(sp.dataset.c){api('ed_suppr_site',{id:s.id}).then(function(r){if(r.ok)afficher(r.ed)})}else{sp.dataset.c=1;sp.textContent='Confirm: remove this website'}};d.appendChild(sp);
     L.appendChild(d);

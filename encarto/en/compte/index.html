@@ -129,7 +129,14 @@ footer{color:var(--muted);font-size:14px;margin-top:40px}
 <p style="font-size:14px;margin:6px 0 0;font-weight:600" id="prix-cpc"></p>
 </fieldset>
 <fieldset><legend>Where to show it</legend>
-<div class="choix" id="themes"></div>
+<div class="choix" id="cib">
+<label><input type="radio" name="cib" value="tous" checked> Across the whole network</label>
+<label><input type="radio" name="cib" value="themes"> On some topics</label>
+<label><input type="radio" name="cib" value="sites"> On specific websites</label>
+</div>
+<div class="choix" id="themes" hidden></div>
+<div class="choix" id="cib-sites" hidden></div>
+<p style="font-size:14px;color:var(--muted);margin:6px 0 0" id="cib-aide" hidden>Tick the websites where your ad should appear. Only websites in the ad's language are listed.</p>
 </fieldset>
 <p style="font-size:14px;color:var(--muted);margin:0 0 14px">Your ad is reviewed by hand before it runs. No misleading titles, no scams, no adult content and no gambling.</p>
 <button class="btn" type="submit">Submit for review</button>
@@ -185,7 +192,7 @@ function api(a,b){
   return fetch(API+'?a='+a,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+(tok||'')},body:JSON.stringify(b||{})})
     .then(function(r){return r.json()}).catch(function(){return {ok:false,err:'reseau'}});
 }
-var ERR={prix:'The minimum price is €1 per 1,000 impressions (€50 maximum).',langue:'Choose the ad language.',email:'This email address does not look valid.',limite:'Too many codes requested today. Please try again tomorrow.',expire:'This code has expired. Ask for a new one.',essais:'Too many attempts. Ask for a new code.',code:'This code is not correct.',lien:'Your page address must start with https://',texte:'The title (5 characters minimum) and the text (10 characters minimum) are required.',image:'The image could not be used.',format:'Image format not accepted (JPG, PNG or WebP).',taille:'Image too large.',max:'You already have 10 ads: delete one to create another.',reseau:'Connection failed. Check your network and try again.'};
+var ERR={prix:'The minimum price is €1 per 1,000 impressions (€50 maximum).',langue:'Choose the ad language.',email:'This email address does not look valid.',limite:'Too many codes requested today. Please try again tomorrow.',expire:'This code has expired. Ask for a new one.',essais:'Too many attempts. Ask for a new code.',code:'This code is not correct.',lien:'Your page address must start with https://',texte:'The title (5 characters minimum) and the text (10 characters minimum) are required.',image:'The image could not be used.',format:'Image format not accepted (JPG, PNG or WebP).',taille:'Image too large.',sites:'Choose at least one website in the ad\'s language.',max:'You already have 10 ads: delete one to create another.',reseau:'Connection failed. Check your network and try again.'};
 function err(r){return ERR[r&&r.err]||'Something went wrong. Please try again in a moment.'}
 
 function vue(n){$('v-login').hidden=n!=='login';$('v-espace').hidden=n!=='espace';$('sortir').hidden=n!=='espace'}
@@ -212,7 +219,7 @@ $('f-code').addEventListener('submit',function(e){
 $('sortir').onclick=function(){api('logout');tok=null;try{localStorage.removeItem('enc_t')}catch(e){}vue('login')};
 
 // ---------- Espace ----------
-var ST={active:['Running','active'],attente:['Under review','attente'],pause:['En pause',''],refusee:['Rejected','refusee']};
+var ST={active:['Running','active'],attente:['Under review','attente'],pause:['Paused',''],refusee:['Rejected','refusee']};
 function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
 function carte(c){
   var w=el('div','encarto'),a=el('div','enc-a');
@@ -227,7 +234,7 @@ function admListe(r){var go=function(x){if(!x||!x.ok)return;var L=$('adm-l');L.t
   if(!n)L.appendChild(el('p','','Nothing to review for now.'));
   var bloc=function(titre,lignes,quoiOk,quoiNon,id,img){var d=el('div','');d.style.cssText='border-top:1px solid #E2E7EC;padding:12px 0';if(img){var im=el('img');im.src=img;im.alt='';im.style.cssText='width:100%;max-width:320px;border-radius:10px;display:block;margin:0 0 8px';d.appendChild(im)}d.appendChild(el('b','',titre));lignes.forEach(function(t){if(t)d.appendChild(el('p','',t))});Array.prototype.forEach.call(d.querySelectorAll('p'),function(p){p.style.cssText='margin:4px 0;font-size:15px'});
     var mo=el('input');mo.placeholder='Reason for rejection (optional)';mo.style.cssText='display:block;width:100%;margin:8px 0;padding:8px 10px;border:1px solid #C8D1DA;border-radius:8px;font:inherit';
-    var ok=el('button','btn petit','Valider'),no=el('button','btn alt petit','Refuser');ok.type=no.type='button';ok.style.marginRight='8px';
+    var ok=el('button','btn petit','Approve'),no=el('button','btn alt petit','Reject');ok.type=no.type='button';ok.style.marginRight='8px';
     var act=function(q){ok.disabled=no.disabled=true;api('adm_action',{quoi:q,id:id,motif:mo.value}).then(go)};ok.onclick=function(){act(quoiOk)};no.onclick=function(){act(quoiNon)};
     d.appendChild(mo);d.appendChild(ok);d.appendChild(no);L.appendChild(d)};
   x.annonces.forEach(function(c){bloc('Annonce : '+c.titre,[c.texte,'Bouton : '+c.cta+' → '+c.lien,'Par '+c.annonceur+' · '+eur(c.cpc_cents||200)+' les 1000 affichages · '+(c.themes.join(', ')||'All websites')],'valider','refuser',c.id,c.image)});
@@ -243,23 +250,32 @@ function afficher(et){if(et.admin){$('adm').hidden=false;admListe()}parrainage(e
     var d=el('div','annonce'),h=el('div','haut'),s=ST[c.statut]||[c.statut,''];
     var st=el('span','statut '+s[1],s[0]);
     if(c.statut==='active'&&!c.gratuit&&et.credit_cents<(c.modele==='cpm'?Math.ceil((c.cpc_cents||200)/100):(c.cpc_cents||20))){st.textContent='Waiting for credit';st.className='statut attente'}
-    h.appendChild(st);h.appendChild(el('small','',c.gratuit?'Gratuite':c.modele==='cpm'?eur(c.cpc_cents||200)+' les 1000 affichages':eur(c.cpc_cents||20)+' le clic'));d.appendChild(h);
+    h.appendChild(st);h.appendChild(el('small','',c.gratuit?'Free':c.modele==='cpm'?eur(c.cpc_cents||200)+' per 1,000 impressions':eur(c.cpc_cents||20)+' per click'));d.appendChild(h);
     d.appendChild(carte(c));
     if(c.statut==='refusee'&&c.motif)d.appendChild(el('p','motif','Reason for rejection: '+c.motif));
     var ch=el('div','chiffres');
-    [['Affichages',c.vues],['Clics',c.clics],['Taux',c.vues?(100*c.clics/c.vues).toFixed(1).replace('.',',')+' %':'-'],['Spent',eur(c.depense_cents)],['Cost per click',c.clics?eur(Math.round(c.depense_cents/c.clics)):'-']].forEach(function(x){var s=el('span');s.appendChild(el('b','',String(x[1])));s.appendChild(document.createTextNode(x[0]));ch.appendChild(s)});
+    [['Impressions',c.vues],['Clicks',c.clics],['Rate',c.vues?(100*c.clics/c.vues).toFixed(1).replace('.',',')+' %':'-'],['Spent',eur(c.depense_cents)],['Cost per click',c.clics?eur(Math.round(c.depense_cents/c.clics)):'-']].forEach(function(x){var s=el('span');s.appendChild(el('b','',String(x[1])));s.appendChild(document.createTextNode(x[0]));ch.appendChild(s)});
     d.appendChild(ch);
     var ac=el('div','actions');
-    var m=el('button','btn alt petit','Modifier');m.onclick=function(){ouvrir(c)};ac.appendChild(m);
-    if(c.statut==='active'||c.statut==='pause'){var p=el('button','btn alt petit',c.statut==='active'?'Pause':'Reprendre');p.onclick=function(){p.disabled=true;api('pause',{id:c.id}).then(function(r){if(r.ok)afficher(r.etat)})};ac.appendChild(p)}
-    var sp=el('button','lien','Supprimer');sp.style.marginLeft='6px';
+    var m=el('button','btn alt petit','Edit');m.onclick=function(){ouvrir(c)};ac.appendChild(m);
+    if(c.statut==='active'||c.statut==='pause'){var p=el('button','btn alt petit',c.statut==='active'?'Pause':'Resume');p.onclick=function(){p.disabled=true;api('pause',{id:c.id}).then(function(r){if(r.ok)afficher(r.etat)})};ac.appendChild(p)}
+    var sp=el('button','lien','Delete');sp.style.marginLeft='6px';
     sp.onclick=function(){if(sp.dataset.c){api('suppr',{id:c.id}).then(function(r){if(r.ok)afficher(r.etat)})}else{sp.dataset.c=1;sp.textContent='Confirm deletion'}};
     ac.appendChild(sp);d.appendChild(ac);L.appendChild(d);
   });
   var LS=$('f-annonce').lang;if(!LS.options.length){Object.keys(et.langs||{fr:'French'}).forEach(function(k){var o=el('option','',LANGN[k]||et.langs[k]);o.value=k;LS.appendChild(o)});LS.value='en'}LS.parentNode.hidden=LS.options.length<2;
   var T=$('themes');T.textContent='';
-  [{k:'tous',nom:'All websites'}].concat(et.themes).forEach(function(t){var l=el('label'),i=el('input');i.type='checkbox';i.name='th';i.value=t.k;l.appendChild(i);l.appendChild(document.createTextNode(' '+(t.en||t.nom)));T.appendChild(l)});
+  et.themes.forEach(function(t){var l=el('label'),i=el('input');i.type='checkbox';i.name='th';i.value=t.k;l.appendChild(i);l.appendChild(document.createTextNode(' '+(t.en||t.nom)));T.appendChild(l)});
+  RESEAU=et.reseau||[];majSites();
 }
+var RESEAU=[];
+function majSites(coches){
+  var S=$('cib-sites'),f=$('f-annonce'),lg=f.lang.value||'fr';
+  if(!coches)coches=Array.prototype.filter.call(S.querySelectorAll('input'),function(i){return i.checked}).map(function(i){return i.value});
+  S.textContent='';
+  RESEAU.filter(function(x){return x.lang===lg}).forEach(function(x){var l=el('label'),i=el('input');i.type='checkbox';i.name='site';i.value=x.d;i.checked=coches.indexOf(x.d)>-1;l.appendChild(i);l.appendChild(document.createTextNode(' '+x.nom+(x.nom!==x.d?' ('+x.d+')':'')));S.appendChild(l)});
+}
+function majCib(){var v=$('f-annonce').cib.value;$('themes').hidden=v!=='themes';$('cib-sites').hidden=v!=='sites';$('cib-aide').hidden=v!=='sites'}
 function apercu(){
   var f=$('f-annonce');
   $('p-t').textContent=f.titre.value.trim()||'Your title';$('p-x').textContent=f.texte.value.trim()||'Your text, in one or two sentences.';$('p-c').textContent=f.cta.value.trim()||'Learn more';
@@ -273,8 +289,9 @@ function ouvrir(c){
   $('form-titre').textContent=c?'Edit ad':'New ad';
   if(c){f.titre.value=c.titre;f.texte.value=c.texte;f.cta.value=c.cta;f.lien.value=c.lien;f.modele.value='cpm';f.lang.value=c.lang||'en';f.prix.value=((c.modele==='cpm'&&c.cpc_cents?c.cpc_cents:200)/100).toFixed(2).replace('.',',');f.gratuit.value=c.gratuit?'1':'0';majPrix(false)}
   typePub();
-  var th=c&&c.themes&&c.themes.length?c.themes:['tous'];
+  var th=c&&c.themes?c.themes.filter(function(x){return x!=='tous'}):[],ss=c&&c.sites?c.sites.filter(function(x){return x!=='*'}):[];
   Array.prototype.forEach.call(f.querySelectorAll('input[name=th]'),function(i){i.checked=th.indexOf(i.value)>-1});
+  f.cib.value=th.length?'themes':(ss.length&&!(c.themes||[]).length?'sites':'tous');majSites(ss);majCib();
   msg('m-form','',true);$('v-form').hidden=false;$('nouvelle').hidden=true;apercu();
   if(c)msg('m-form','An edited ad goes back to review before it runs.',true);
   $('form-titre').scrollIntoView({behavior:'smooth'});
@@ -286,11 +303,8 @@ $('annuler').onclick=function(){$('v-form').hidden=true;$('nouvelle').hidden=fal
 function majPrix(){var v=parseFloat(String($('f-annonce').prix.value).replace(',','.'));var o=$('prix-cpc');if(!(v>0)){o.textContent='';return}o.textContent='Roughly '+(v/10).toFixed(2).replace('.',',')+' € per click (if 1 reader in 100 clicks, a common average for an in-article ad).'}
 $('f-annonce').prix.addEventListener('input',majPrix);majPrix();
 document.querySelectorAll('input[name=modele]').forEach(function(r){r.addEventListener('change',function(){majPrix(true)})});
-$('themes').addEventListener('change',function(e){
-  var f=$('f-annonce'),tous=f.querySelector('input[value=tous]');
-  if(e.target.value==='tous'&&e.target.checked)Array.prototype.forEach.call(f.querySelectorAll('input[name=th]'),function(i){if(i!==tous)i.checked=false});
-  else if(e.target.checked)tous.checked=false;
-});
+document.querySelectorAll('input[name=cib]').forEach(function(r){r.addEventListener('change',majCib)});
+$('f-annonce').lang.addEventListener('change',function(){majSites()});
 $('img-suppr').onclick=function(){image='';$('f-annonce').fichier.value='';apercu()};
 $('f-annonce').fichier.addEventListener('change',function(){
   var f=this.files&&this.files[0];if(!f)return;
@@ -306,10 +320,13 @@ $('f-annonce').fichier.addEventListener('change',function(){
 });
 $('f-annonce').addEventListener('submit',function(e){
   e.preventDefault();var f=this,b=f.querySelector('button[type=submit]');
-  var th=Array.prototype.filter.call(f.querySelectorAll('input[name=th]'),function(i){return i.checked}).map(function(i){return i.value});
+  var coche=function(n){return Array.prototype.filter.call(f.querySelectorAll('input[name='+n+']'),function(i){return i.checked}).map(function(i){return i.value})};
+  var cv=f.cib.value,th=cv==='themes'?coche('th'):['tous'],ss=cv==='sites'?coche('site'):[];
+  if(cv==='themes'&&!th.length){msg('m-form','Tick at least one topic.',false);return}
+  if(cv==='sites'&&!ss.length){msg('m-form','Tick at least one website.',false);return}
   var lien=(f.lien.value||'').trim();if(lien&&!/^https?:\/\//i.test(lien))lien='https://'+lien;
   b.disabled=true;msg('m-form','Envoi...',true);
-  api('campagne',{id:edit,titre:f.titre.value,texte:f.texte.value,cta:f.cta.value,lien:lien,image:image,modele:f.modele.value,gratuit:!$('fs-type').hidden&&f.gratuit.value==='1',lang:f.lang.value,prix:Math.round(parseFloat(String(f.prix.value).replace(',','.').replace(/[^0-9.]/g,''))*100),themes:th}).then(function(r){
+  api('campagne',{id:edit,titre:f.titre.value,texte:f.texte.value,cta:f.cta.value,lien:lien,image:image,modele:f.modele.value,gratuit:!$('fs-type').hidden&&f.gratuit.value==='1',lang:f.lang.value,prix:Math.round(parseFloat(String(f.prix.value).replace(',','.').replace(/[^0-9.]/g,''))*100),themes:th,sites:ss}).then(function(r){
     b.disabled=false;
     if(r.ok){afficher(r.etat);$('v-form').hidden=true;$('nouvelle').hidden=false;msg('m-pay','Ad submitted. It will run as soon as it is approved'+(r.etat.credit_cents<20?' and you have added credit.':'.'),true);$('liste').scrollIntoView({behavior:'smooth'})}
     else msg('m-form',err(r));
