@@ -6,7 +6,8 @@
   function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   var MOI = (ls('aff_moi') === '1' || ls('vcs_moi') === '1') ? '&moi=1' : '';
   if (document.querySelector('[data-encarto="off"],[data-tool]')) return; // pas sur les pages outils
-  var LANG = (document.documentElement.lang || 'fr').slice(0, 2).toLowerCase(); // annonces dans la langue de la page
+  var LANG = (document.documentElement.lang || 'fr').slice(0, 2).toLowerCase();
+  if (LANG !== 'fr') return; // France uniquement pour l'instant
 
   function zone() {
     return document.querySelector('[data-encarto]') || document.querySelector('article') ||

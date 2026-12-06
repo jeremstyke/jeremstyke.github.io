@@ -21,7 +21,7 @@ const THEMES: Record<string, { nom: string; sites: string[] }> = {
   "shopping": { nom: "Shopping et bons plans", sites: ["qui-offre-a-qui.fr", "malistebebe.fr", "malistedemariage.fr"] },
 };
 // Prix choisi par l'annonceur (colonne cpc_cents) : centimes par clic en CPC, centimes pour 1000 affichages en CPM
-const LANGS: Record<string, string> = { fr: "Français", en: "Anglais", es: "Espagnol", de: "Allemand", it: "Italien", pt: "Portugais", nl: "Néerlandais" };
+const LANGS: Record<string, string> = { fr: "Français" }; // France uniquement pour l'instant (autres langues prêtes : en, es, de...)
 const langDe = (v: unknown) => { const l = String(v ?? "").slice(0, 2).toLowerCase(); return LANGS[l] ? l : ""; };
 const PRIX: Record<string, number> = { cpc: 20, cpm: 200 }; // prix conseillés
 const BORNES: Record<string, [number, number]> = { cpc: [1, 5000], cpm: [1, 5000] }; // prix libre, de 0,01 € à 50 €

@@ -154,7 +154,7 @@ var TH={};
 function afficher(ed){
   vue('espace');$('solde').textContent=eur(ed.solde_cents);$('part').textContent=ed.part;$('f-pp').paypal.value=ed.paypal||'';
   $('retrait').disabled=ed.solde_cents<ed.seuil_cents;
-  var LG=$('lang'),LN=ed.langs||{fr:'Français'};if(!LG.options.length){Object.keys(LN).forEach(function(k){var o=el('option','',LN[k]);o.value=k;LG.appendChild(o)});LG.value='fr'}
+  var LG=$('lang'),LN=ed.langs||{fr:'Français'};if(!LG.options.length){Object.keys(LN).forEach(function(k){var o=el('option','',LN[k]);o.value=k;LG.appendChild(o)});LG.value='fr'}LG.parentNode.hidden=LG.options.length<2;
   var S=$('theme');if(!S.options.length){ed.themes.forEach(function(t){TH[t.k]=t.nom;var o=el('option','',t.nom);o.value=t.k;S.appendChild(o)})}
   var L=$('sites');L.textContent='';
   (ed.mes_sites||[]).forEach(function(s){

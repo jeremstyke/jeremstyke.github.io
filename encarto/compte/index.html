@@ -226,7 +226,7 @@ function afficher(et){
     sp.onclick=function(){if(sp.dataset.c){api('suppr',{id:c.id}).then(function(r){if(r.ok)afficher(r.etat)})}else{sp.dataset.c=1;sp.textContent='Confirmer la suppression'}};
     ac.appendChild(sp);d.appendChild(ac);L.appendChild(d);
   });
-  var LS=$('f-annonce').lang;if(!LS.options.length){Object.keys(et.langs||{fr:'Français'}).forEach(function(k){var o=el('option','',et.langs[k]);o.value=k;LS.appendChild(o)});LS.value='fr'}
+  var LS=$('f-annonce').lang;if(!LS.options.length){Object.keys(et.langs||{fr:'Français'}).forEach(function(k){var o=el('option','',et.langs[k]);o.value=k;LS.appendChild(o)});LS.value='fr'}LS.parentNode.hidden=LS.options.length<2;
   var T=$('themes');T.textContent='';
   [{k:'tous',nom:'Tous les sites'}].concat(et.themes).forEach(function(t){var l=el('label'),i=el('input');i.type='checkbox';i.name='th';i.value=t.k;l.appendChild(i);l.appendChild(document.createTextNode(' '+t.nom));T.appendChild(l)});
 }
