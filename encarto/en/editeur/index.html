@@ -194,18 +194,20 @@ function codes(deja){
 function choixFmt(x,envoi){
   var w=el('div','fmts');w.style.cssText='margin:10px 0 0;font-size:15px';
   var nom='pl'+Math.random().toString(36).slice(2,8),au=el('input'),ma=el('input');au.type=ma.type='radio';au.name=ma.name=nom;au.checked=!x.manuel;ma.checked=!!x.manuel;
-  var fl=el('input'),pe=el('input'),fr=el('select');fl.type=pe.type='checkbox';fl.checked=!!x.flottant;pe.checked=!!x.plein;
+  var fl=el('input'),pe=el('input'),fr=el('select'),fp=el('select');
+  [[0,'at the bottom of the screen'],[1,'at the top of the screen']].forEach(function(v){var o=el('option','',v[1]);o.value=v[0];fp.appendChild(o)});fp.value=x.fl_haut?1:0;fl.type=pe.type='checkbox';fl.checked=!!x.flottant;pe.checked=!!x.plein;
   [[0,'once per visit'],[2,'every 2 pages'],[3,'every 3 pages'],[5,'every 5 pages'],[10,'every 10 pages']].forEach(function(v){var o=el('option','',v[1]);o.value=v[0];fr.appendChild(o)});fr.value=x.pe_freq||0;fr.disabled=!pe.checked;
   function ligne(i,txt,aide){var l=el('label');l.style.cssText='display:flex;gap:8px;align-items:flex-start;margin:6px 0 0';l.appendChild(i);var t=el('span','',txt);t.appendChild(el('small','',' '+aide));l.appendChild(t);return l}
   var tp=el('p','','Placement of ads in the page:');tp.style.cssText='margin:4px 0 0;font-weight:600';w.appendChild(tp);
   w.appendChild(ligne(au,'Automatic','(in the text of your articles, or in your slots if the page has any)'));
   w.appendChild(ligne(ma,'Manual','(only where you paste <div data-encarto-place></div>)'));
   var tf=el('p','','Extra formats:');tf.style.cssText='margin:10px 0 0;font-weight:600';w.appendChild(tf);
-  w.appendChild(ligne(fl,'Floating ad at the bottom','(small, shows after scrolling, visitors can close it)'));
+  w.appendChild(ligne(fl,'Floating ad','(small, shows after scrolling, visitors can close it)'));
+  var fpl=el('label','fq');fpl.style.cssText='display:flex;align-items:center;gap:8px;margin:6px 0 0 26px';fpl.appendChild(document.createTextNode('Position:'));fpl.appendChild(fp);w.appendChild(fpl);fp.disabled=!fl.checked;
   w.appendChild(ligne(pe,'Full screen between two pages','(never on the first page, can be closed right away)'));
   var fl2=el('label','fq');fl2.style.cssText='display:flex;align-items:center;gap:8px;margin:6px 0 0 26px';fl2.appendChild(document.createTextNode('Frequency:'));fl2.appendChild(fr);w.appendChild(fl2);
-  function go(){au.disabled=ma.disabled=fl.disabled=pe.disabled=fr.disabled=true;envoi({manuel:ma.checked,flottant:fl.checked,plein:pe.checked,pe_freq:Number(fr.value)}).then(function(r){if(r.ok)afficher(r.ed);else{au.disabled=ma.disabled=fl.disabled=pe.disabled=false;fr.disabled=!pe.checked}})}
-  au.onchange=ma.onchange=fl.onchange=pe.onchange=fr.onchange=go;
+  function go(){au.disabled=ma.disabled=fl.disabled=pe.disabled=fr.disabled=fp.disabled=true;envoi({manuel:ma.checked,flottant:fl.checked,fl_haut:fp.value==='1',plein:pe.checked,pe_freq:Number(fr.value)}).then(function(r){if(r.ok)afficher(r.ed);else{au.disabled=ma.disabled=fl.disabled=pe.disabled=false;fr.disabled=!pe.checked;fp.disabled=!fl.checked}})}
+  au.onchange=ma.onchange=fl.onchange=pe.onchange=fr.onchange=fp.onchange=go;
   w.appendChild(el('p','',''));var n=w.lastChild;n.style.cssText='margin:6px 0 0;font-size:13px;color:var(--muted)';n.textContent='Floating and full-screen ads are more visible: each impression counts double, so it earns you twice as much. They are off by default. Everything is set here at any time: the same code is enough on your site.';
   return w}
 function choixNb(nb,envoi){var nl=el('label','nb');nl.style.cssText='display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:15px';nl.appendChild(document.createTextNode('Ads in the page:'));var ns=el('select');[[0,'None'],[1,'1'],[2,'2'],[3,'3']].forEach(function(v){var o=el('option','',v[1]);o.value=v[0];ns.appendChild(o)});ns.value=nb==null?3:nb;ns.onchange=function(){ns.disabled=true;envoi(ns.value).then(function(r){ns.disabled=false;if(r.ok)afficher(r.ed)})};nl.appendChild(ns);return nl}

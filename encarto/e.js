@@ -126,25 +126,25 @@
     box.querySelector('a').addEventListener('click', function () { setTimeout(fermer, 100); });
     document.body.appendChild(o); x.focus(); vu(box, ad.id, ad.t);
   }
-  function flottant(ad) {
+  function flottant(ad, haut) {
     var w = el('aside', 'enc-fl'), a = lien(ad), x = el('button', 'enc-ferme', '\u2715');
-    w.setAttribute('aria-label', ad.label); x.type = 'button'; x.setAttribute('aria-label', LANG === 'en' ? 'Close' : 'Fermer');
+    w.setAttribute('aria-label', ad.label); if (haut) { w.style.bottom = 'auto'; w.style.top = '8px'; } x.type = 'button'; x.setAttribute('aria-label', LANG === 'en' ? 'Close' : 'Fermer');
     if (ad.image) { var im = el('img'); im.src = ad.image; im.alt = ''; a.appendChild(im); }
     var b = el('span'); b.appendChild(el('span', 'enc-fl-l', ad.label)); b.appendChild(el('span', 'enc-fl-t', ad.titre)); a.appendChild(b);
     w.appendChild(a); w.appendChild(x); x.onclick = function () { ss('enc_fl_ferme', '1'); w.parentNode.removeChild(w); };
-    document.body.appendChild(w); decale(w); vu(w, ad.id, ad.t);
+    document.body.appendChild(w); decale(w, haut); vu(w, ad.id, ad.t);
   }
-  function decale(w) { // au-dessus des boutons fixés en bas (cookies, chat...)
+  function decale(w, enHaut) { // au-dessus des boutons fixés en bas (cookies, chat...), ou sous un menu fixé en haut
     try {
-      var r = w.getBoundingClientRect(), y = r.bottom - 6, haut = 0;
+      var r = w.getBoundingClientRect(), y = enHaut ? r.top + 6 : r.bottom - 6, haut = 0;
       [r.left + 12, r.left + r.width / 2, r.right - 12].forEach(function (x) {
         document.elementsFromPoint(x, y).forEach(function (e) {
           if (w.contains(e) || e === document.body || e === document.documentElement) return;
           var cs = getComputedStyle(e); if (cs.position !== 'fixed' && cs.position !== 'sticky') return;
-          var h = window.innerHeight - e.getBoundingClientRect().top; if (h > haut && h < 220) haut = h;
+          var b = e.getBoundingClientRect(), h = enHaut ? b.bottom : window.innerHeight - b.top; if (h > haut && h < 220) haut = h;
         });
       });
-      if (haut) w.style.bottom = (haut + 8) + 'px';
+      if (haut) { if (enHaut) w.style.top = (haut + 8) + 'px'; else w.style.bottom = (haut + 8) + 'px'; }
     } catch (e) {}
   }
   function formats(f) {
@@ -154,7 +154,7 @@
         if (pe) { ss('enc_pe_vu', '1'); une('pe', plein); }
       }
       if (f.fl && !pe && !ss('enc_fl_ferme')) {
-        var onScroll = function () { if ((window.scrollY || 0) < 300) return; window.removeEventListener('scroll', onScroll); une('fl', flottant); };
+        var onScroll = function () { if ((window.scrollY || 0) < 300) return; window.removeEventListener('scroll', onScroll); une('fl', function (ad) { flottant(ad, !!f.fh); }); };
         window.addEventListener('scroll', onScroll, { passive: true });
       }
   }

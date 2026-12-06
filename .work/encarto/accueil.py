@@ -100,7 +100,7 @@ T = {
  "nav_fmt": ("Formats", "Formats"), "fm_h": ("Nos formats", "Our formats"),
  "fm1t": ("Dans l'article", "In the article"), "fm1": ("Entre deux paragraphes, placé automatiquement.", "Between two paragraphs, placed automatically."),
  "fm2t": ("À l'emplacement choisi", "In a chosen slot"), "fm2": ("Barre latérale, sous un outil, bas de page.", "Sidebar, under a tool, bottom of the page."),
- "fm3t": ("Flottant en bas", "Floating at the bottom"), "fm3": ("Petite barre après un défilement, fermable.", "Small bar after scrolling, closable."),
+ "fm3t": ("Flottant", "Floating"), "fm3": ("Petite barre en bas ou en haut, fermable.", "Small bar at the bottom or top, closable."),
  "fm4t": ("Plein écran", "Full screen"), "fm4": ("Entre deux pages, fermable tout de suite.", "Between two pages, closable right away."),
  "fm_all": ("Voir tous les formats en détail", "See all formats in detail"),
  "nbfmt": ("fr-FR", "en-GB"),

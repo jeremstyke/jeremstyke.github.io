@@ -193,18 +193,20 @@ function codes(deja){
 function choixFmt(x,envoi){
   var w=el('div','fmts');w.style.cssText='margin:10px 0 0;font-size:15px';
   var nom='pl'+Math.random().toString(36).slice(2,8),au=el('input'),ma=el('input');au.type=ma.type='radio';au.name=ma.name=nom;au.checked=!x.manuel;ma.checked=!!x.manuel;
-  var fl=el('input'),pe=el('input'),fr=el('select');fl.type=pe.type='checkbox';fl.checked=!!x.flottant;pe.checked=!!x.plein;
+  var fl=el('input'),pe=el('input'),fr=el('select'),fp=el('select');
+  [[0,'en bas de l\'écran'],[1,'en haut de l\'écran']].forEach(function(v){var o=el('option','',v[1]);o.value=v[0];fp.appendChild(o)});fp.value=x.fl_haut?1:0;fl.type=pe.type='checkbox';fl.checked=!!x.flottant;pe.checked=!!x.plein;
   [[0,'1 fois par visite'],[2,'toutes les 2 pages'],[3,'toutes les 3 pages'],[5,'toutes les 5 pages'],[10,'toutes les 10 pages']].forEach(function(v){var o=el('option','',v[1]);o.value=v[0];fr.appendChild(o)});fr.value=x.pe_freq||0;fr.disabled=!pe.checked;
   function ligne(i,txt,aide){var l=el('label');l.style.cssText='display:flex;gap:8px;align-items:flex-start;margin:6px 0 0';l.appendChild(i);var t=el('span','',txt);t.appendChild(el('small','',' '+aide));l.appendChild(t);return l}
   var tp=el('p','','Placement des encarts dans la page :');tp.style.cssText='margin:4px 0 0;font-weight:600';w.appendChild(tp);
   w.appendChild(ligne(au,'Automatique','(dans le texte de vos articles, ou dans vos emplacements s\'il y en a sur la page)'));
   w.appendChild(ligne(ma,'Manuel','(seulement là où vous collez <div data-encarto-place></div>)'));
   var tf=el('p','','Formats en plus :');tf.style.cssText='margin:10px 0 0;font-weight:600';w.appendChild(tf);
-  w.appendChild(ligne(fl,'Encart flottant en bas','(petit, apparaît après un défilement, le visiteur peut le fermer)'));
+  w.appendChild(ligne(fl,'Encart flottant','(petit, apparaît après un défilement, le visiteur peut le fermer)'));
+  var fpl=el('label','fq');fpl.style.cssText='display:flex;align-items:center;gap:8px;margin:6px 0 0 26px';fpl.appendChild(document.createTextNode('Position :'));fpl.appendChild(fp);w.appendChild(fpl);fp.disabled=!fl.checked;
   w.appendChild(ligne(pe,'Plein écran entre deux pages','(jamais à la première page, fermable tout de suite)'));
   var fl2=el('label','fq');fl2.style.cssText='display:flex;align-items:center;gap:8px;margin:6px 0 0 26px';fl2.appendChild(document.createTextNode('Fréquence :'));fl2.appendChild(fr);w.appendChild(fl2);
-  function go(){au.disabled=ma.disabled=fl.disabled=pe.disabled=fr.disabled=true;envoi({manuel:ma.checked,flottant:fl.checked,plein:pe.checked,pe_freq:Number(fr.value)}).then(function(r){if(r.ok)afficher(r.ed);else{au.disabled=ma.disabled=fl.disabled=pe.disabled=false;fr.disabled=!pe.checked}})}
-  au.onchange=ma.onchange=fl.onchange=pe.onchange=fr.onchange=go;
+  function go(){au.disabled=ma.disabled=fl.disabled=pe.disabled=fr.disabled=fp.disabled=true;envoi({manuel:ma.checked,flottant:fl.checked,fl_haut:fp.value==='1',plein:pe.checked,pe_freq:Number(fr.value)}).then(function(r){if(r.ok)afficher(r.ed);else{au.disabled=ma.disabled=fl.disabled=pe.disabled=false;fr.disabled=!pe.checked;fp.disabled=!fl.checked}})}
+  au.onchange=ma.onchange=fl.onchange=pe.onchange=fr.onchange=fp.onchange=go;
   w.appendChild(el('p','',''));var n=w.lastChild;n.style.cssText='margin:6px 0 0;font-size:13px;color:var(--muted)';n.textContent='Le flottant et le plein écran sont plus visibles : chaque affichage compte double, et vous rapporte donc deux fois plus. Ils sont désactivés par défaut. Tout se règle ici à tout moment : le même code suffit sur votre site.';
   return w}
 function choixNb(nb,envoi){var nl=el('label','nb');nl.style.cssText='display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:15px';nl.appendChild(document.createTextNode('Encarts dans la page :'));var ns=el('select');[[0,'Aucune'],[1,'1'],[2,'2'],[3,'3']].forEach(function(v){var o=el('option','',v[1]);o.value=v[0];ns.appendChild(o)});ns.value=nb==null?3:nb;ns.onchange=function(){ns.disabled=true;envoi(ns.value).then(function(r){ns.disabled=false;if(r.ok)afficher(r.ed)})};nl.appendChild(ns);return nl}
