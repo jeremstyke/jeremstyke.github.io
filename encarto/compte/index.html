@@ -117,7 +117,7 @@ footer{color:var(--muted);font-size:14px;margin-top:40px}
 </fieldset>
 <fieldset id="fs-prix"><legend>Votre prix</legend>
 <input type="hidden" name="modele" value="cpm">
-<label class="f"><span id="prix-lib">Prix pour 1000 affichages</span> <small>(en euros, de 0,01 € à 50 €)</small><input name="prix" inputmode="decimal" value="2,00" required style="max-width:160px"></label>
+<label class="f"><span id="prix-lib">Prix pour 1000 affichages</span> <small>(en euros, 1 € minimum)</small><input name="prix" inputmode="decimal" value="2,00" required style="max-width:160px"></label>
 <p style="font-size:14px;color:var(--muted);margin:-4px 0 0" id="prix-aide">Vous payez à l'affichage, au prix que vous choisissez. Plus il est élevé, plus votre annonce est affichée souvent. Prix conseillé : 2 € les 1000 affichages.</p>
 <p style="font-size:14px;margin:6px 0 0;font-weight:600" id="prix-cpc"></p>
 </fieldset>
@@ -169,7 +169,7 @@ function api(a,b){
   return fetch(API+'?a='+a,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+(tok||'')},body:JSON.stringify(b||{})})
     .then(function(r){return r.json()}).catch(function(){return {ok:false,err:'reseau'}});
 }
-var ERR={prix:'Indiquez un prix entre 0,01 € et 50 €.',langue:'Choisissez la langue de l\'annonce.',email:'Cette adresse e-mail ne semble pas valide.',limite:'Trop de codes demandés aujourd\'hui. Réessayez demain.',expire:'Ce code a expiré. Demandez-en un nouveau.',essais:'Trop d\'essais. Demandez un nouveau code.',code:'Ce code n\'est pas le bon.',lien:'L\'adresse de votre page doit commencer par https://',texte:'Le titre (5 caractères minimum) et le texte (10 caractères minimum) sont obligatoires.',image:'L\'image n\'a pas pu être utilisée.',format:'Format d\'image non accepté (JPG, PNG ou WebP).',taille:'Image trop lourde.',max:'Vous avez déjà 10 annonces : supprimez-en une pour en créer une autre.',reseau:'Connexion impossible. Vérifiez votre réseau et réessayez.'};
+var ERR={prix:'Le prix minimum est de 1 € pour 1000 affichages (50 € maximum).',langue:'Choisissez la langue de l\'annonce.',email:'Cette adresse e-mail ne semble pas valide.',limite:'Trop de codes demandés aujourd\'hui. Réessayez demain.',expire:'Ce code a expiré. Demandez-en un nouveau.',essais:'Trop d\'essais. Demandez un nouveau code.',code:'Ce code n\'est pas le bon.',lien:'L\'adresse de votre page doit commencer par https://',texte:'Le titre (5 caractères minimum) et le texte (10 caractères minimum) sont obligatoires.',image:'L\'image n\'a pas pu être utilisée.',format:'Format d\'image non accepté (JPG, PNG ou WebP).',taille:'Image trop lourde.',max:'Vous avez déjà 10 annonces : supprimez-en une pour en créer une autre.',reseau:'Connexion impossible. Vérifiez votre réseau et réessayez.'};
 function err(r){return ERR[r&&r.err]||'Une erreur est survenue. Réessayez dans un instant.'}
 
 function vue(n){$('v-login').hidden=n!=='login';$('v-espace').hidden=n!=='espace';$('sortir').hidden=n!=='espace'}

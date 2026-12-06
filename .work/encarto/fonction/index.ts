@@ -25,7 +25,7 @@ const LANGS: Record<string, string> = { fr: "Français" }; // France uniquement 
 const langDe = (v: unknown) => { const l = String(v ?? "").slice(0, 2).toLowerCase(); return LANGS[l] ? l : ""; };
 const MAISON_CPM = 10; // 6 déc 2026 (Jeremy) : mes pubs gratuites rapportent quand même 0,10 € brut les 1000 affichages aux éditeurs, soit 0,05 € pour eux (part de 50 %), payé par Jeremy
 const PRIX: Record<string, number> = { cpc: 20, cpm: 200 }; // prix conseillés
-const BORNES: Record<string, [number, number]> = { cpc: [1, 5000], cpm: [1, 5000] }; // prix libre, de 0,01 € à 50 €
+const BORNES: Record<string, [number, number]> = { cpc: [1, 5000], cpm: [100, 5000] }; // prix libre : CPM de 1 € (minimum, Jeremy 6 déc) à 50 €
 const prixDe = (c: any) => c.cpc_cents || PRIX[c.modele === "cpm" ? "cpm" : "cpc"];
 const UNITE = (c: any) => (c.modele === "cpm" ? Math.ceil(prixDe(c) / 100) : prixDe(c)); // crédit minimum pour diffuser
 // Coût débité : 1 clic, ou 10 affichages en CPM (arrondi aléatoire au centime pour respecter le prix exact en moyenne)
@@ -190,7 +190,8 @@ async function annonceurs(req: Request, a: string, b: any, ip: string) {
     const lang = langDe(b.lang); if (!lang) return json({ ok: false, err: "langue" }, 400);
     const gratuit = an.email === ALERTE && b.gratuit === true; // Jeremy seulement : pub gratuite, sans validation ni débit
     let prix = Math.round(Number(b.prix) || PRIX[modele]);
-    if (prix < BORNES[modele][0] || prix > BORNES[modele][1]) return json({ ok: false, err: "prix" }, 400);
+    if (gratuit) prix = PRIX.cpm;
+    else if (prix < BORNES[modele][0] || prix > BORNES[modele][1]) return json({ ok: false, err: "prix" }, 400);
     const row = { modele, titre, texte, cta, image: image || null, lien: url.toString(), themes, sites: sitesDe(themes), statut: gratuit ? "active" : "attente", motif: null, actif: true, gratuit, label: "Sponsorisé", annonceur: an.email, nom: `${an.nom || an.email} : ${titre}`.slice(0, 120), cpc_cents: prix, lang, poids: 3 };
     let id = Number(b.id) || 0;
     if (id) {
