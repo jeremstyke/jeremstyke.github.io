@@ -163,8 +163,57 @@ async def pdfdemarches_reduire_caf(t, base):
     await t.cap("C'est fini : votre PDF est prêt pour la CAF", "pdfdemarches.fr")
     await t.wait(3.5)
 
+
+async def pdfdemarches_fusionner(t, base):
+    # 6 déc 2026 : réunir plusieurs justificatifs en un seul PDF (outil 100 % local, rien n'est simulé ; PDF fictifs « DOCUMENT D'EXEMPLE »)
+    p = t.p
+    d = "/home/claude/videos/demo/"
+    fichiers = [d + "1-justificatif-domicile.pdf", d + "3-attestation-employeur.pdf", d + "2-avis-imposition.pdf"]
+    await p.goto(base + "/"); await t.wait(1.2)
+    await t.chapitre("1. Le problème")
+    await t.cap("Le site vous demande UN seul fichier ?", "Mais vous avez plusieurs justificatifs à envoyer")
+    await t.move(800, 420); await t.wait(3.5)
+    await t.cap("Réunissez-les en un seul PDF sur pdfdemarches.fr", "Gratuit, sans inscription : vos fichiers restent sur votre appareil")
+    await t.wait(3.5)
+    await t.chapitre("2. Ouvrir l'outil Fusionner")
+    await p.goto(base + "/guides/fusionner-justificatifs-un-seul-pdf/"); await p.wait_for_load_state("networkidle"); await t.wait(1.2)
+    await t.to(".tool-tabs"); await t.wait(.5)
+    await t.cap("L'onglet « Fusionner » est déjà choisi")
+    await t.click(".tool-tabs [data-m=merge]"); await t.wait(2.5)
+    await t.chapitre("3. Ajouter vos fichiers")
+    await t.cap("Cliquez sur « Choisir des fichiers »", "Sélectionnez tous vos PDF ou photos en même temps")
+    await t.to(".tool label.drop"); await t.wait(1)
+    async with p.expect_file_chooser() as fc:
+        await p.mouse.down(); await t.wait(.08); await p.mouse.up()
+    await (await fc.value).set_files(fichiers); await t.wait(1.5)
+    await t.scroll(260); await t.wait(1)
+    await t.cap("Vos 3 justificatifs sont dans la liste", "Des PDF ou des photos, ça marche aussi")
+    await t.wait(3)
+    await t.chapitre("4. Mettre dans le bon ordre")
+    await t.cap("Remettez-les dans l'ordre avec la flèche ↑", "L'avis d'impôt passe en deuxième position")
+    await t.click(".tool ul.files li:nth-child(3) button[title=Monter]", pause=.8); await t.wait(2.5)
+    await t.cap("L'ordre de la liste sera celui des pages")
+    await t.wait(2.5)
+    await t.chapitre("5. Choisir la taille")
+    await t.cap("Choisissez l'organisme : la bonne taille est réglée", "Ici la MDPH : 2 Mo maximum")
+    await t.to(".tool select"); await t.wait(1)
+    await p.locator(".tool select").first.select_option(label="MDPH (2 Mo max)"); await t.wait(2.5)
+    await t.chapitre("6. Fusionner et télécharger")
+    await t.cap("Cliquez sur le bouton pour créer votre PDF")
+    await t.click(".tool button.go", pause=.8); await t.wait(1)
+    await p.locator(".tool a.dl").first.wait_for(state="visible", timeout=60000); await t.wait(1)
+    await t.scroll(300); await t.wait(.6)
+    await t.to(".tool a.dl"); await t.wait(.5)
+    await t.cap("Un seul PDF avec tous vos justificatifs", "Téléchargez-le, puis envoyez-le sur le site de l'organisme")
+    await t.wait(4.5)
+    await t.cap("Votre PDF est trop lourd ? L'onglet « Réduire un PDF » le compresse", "Dans le même outil, gratuitement")
+    await t.to(".tool-tabs [data-m=compress]"); await t.wait(4)
+    await t.cap("C'est fini : un seul fichier, prêt à envoyer", "pdfdemarches.fr")
+    await t.wait(3.5)
+
 SCEN = {"cvlibre_cv_ia": (cvlibre_cv_ia, {"cvlibre.consent": json.dumps({"t": 9e12, "v": "no"})}),
-        "pdfdemarches_reduire_caf": (pdfdemarches_reduire_caf, {"pdfdem.consent": json.dumps({"t": 9e12, "v": "no"})})}
+        "pdfdemarches_reduire_caf": (pdfdemarches_reduire_caf, {"pdfdem.consent": json.dumps({"t": 9e12, "v": "no"})}),
+        "pdfdemarches_fusionner": (pdfdemarches_fusionner, {"pdfdem.consent": json.dumps({"t": 9e12, "v": "no"})})}
 
 async def main(name, port, out):
     os.makedirs(out, exist_ok=True)
