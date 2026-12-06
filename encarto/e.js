@@ -5,7 +5,8 @@
   var H = location.hostname.replace(/^www\./, '');
   function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   var MOI = (ls('aff_moi') === '1' || ls('vcs_moi') === '1') ? '&moi=1' : '';
-  if (document.querySelector('[data-encarto="off"],[data-tool]')) return; // pas sur les pages outils
+  var SLOTS = document.querySelectorAll('[data-encarto-place]'); // emplacements choisis par le site (ex. sous un outil)
+  if (!SLOTS.length && document.querySelector('[data-encarto="off"],[data-tool]')) return; // pas sur les pages outils
   var LANG = (document.documentElement.lang || 'fr').slice(0, 2).toLowerCase();
   if (LANG !== 'fr') return; // France uniquement pour l'instant
 
@@ -62,6 +63,14 @@
     io.observe(box);
   }
   function go() {
+    if (SLOTS.length) {
+      fetch(API + '?a=serve&n=' + Math.min(3, SLOTS.length) + '&l=' + LANG + '&h=' + encodeURIComponent(H)).then(function (r) { return r.json(); }).then(function (ads) {
+        if (!ads || !ads.length) return;
+        css();
+        ads.slice(0, SLOTS.length).forEach(function (ad, k) { var box = carte(ad); box.style.margin = '0'; SLOTS[k].appendChild(box); vu(box, ad.id); });
+      }).catch(function () {});
+      return;
+    }
     var z = zone(); if (!z) return;
     var ps = paras(z), L = ps.length;
     var n = L < 4 ? 0 : L < 10 ? 1 : L < 18 ? 2 : 3;
