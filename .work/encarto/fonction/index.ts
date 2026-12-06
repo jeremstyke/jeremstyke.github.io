@@ -181,7 +181,7 @@ async function annonceurs(req: Request, a: string, b: any, ip: string) {
     if (url.protocol !== "https:") return json({ ok: false, err: "lien" }, 400);
     if (titre.length < 5 || texte.length < 10) return json({ ok: false, err: "texte" }, 400);
     if (image && !/^https:\/\//.test(image)) return json({ ok: false, err: "image" }, 400);
-    const modele = b.modele === "cpm" ? "cpm" : "cpc";
+    const modele = "cpm"; // 6 déc 2026 (Jeremy) : tout en CPM
     const lang = langDe(b.lang); if (!lang) return json({ ok: false, err: "langue" }, 400);
     let prix = Math.round(Number(b.prix) || PRIX[modele]);
     if (prix < BORNES[modele][0] || prix > BORNES[modele][1]) return json({ ok: false, err: "prix" }, 400);

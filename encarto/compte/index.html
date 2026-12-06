@@ -112,13 +112,10 @@ footer{color:var(--muted);font-size:14px;margin-top:40px}
 <label class="f">Image <small>(facultative, format paysage de préférence, JPG, PNG ou WebP)</small><input name="fichier" type="file" accept="image/jpeg,image/png,image/webp"></label>
 <p style="margin:-6px 0 14px" id="img-act" hidden><button class="lien" type="button" id="img-suppr">Retirer l'image</button></p>
 <label class="f">Langue de l'annonce <small>(elle ne s'affiche que sur les sites dans cette langue)</small><select name="lang" required style="display:block;margin-top:5px;font:inherit;padding:10px 12px;border:1.5px solid #B9C5D1;border-radius:10px;background:#fff;max-width:260px"></select></label>
-<fieldset><legend>Vous payez</legend>
-<div class="choix">
-<label><input type="radio" name="modele" value="cpc" checked> Au clic</label>
-<label><input type="radio" name="modele" value="cpm"> Aux 1000 affichages</label>
-</div>
-<label class="f" style="margin-top:12px"><span id="prix-lib">Votre prix par clic</span> <small>(en euros, de 0,01 € à 50 €)</small><input name="prix" inputmode="decimal" value="0,20" required style="max-width:160px"></label>
-<p style="font-size:14px;color:var(--muted);margin:-4px 0 0" id="prix-aide">Vous choisissez votre prix. Plus il est élevé, plus votre annonce est affichée souvent. Prix conseillé : 0,20 € par clic.</p>
+<fieldset><legend>Votre prix</legend>
+<input type="hidden" name="modele" value="cpm">
+<label class="f"><span id="prix-lib">Prix pour 1000 affichages</span> <small>(en euros, de 0,01 € à 50 €)</small><input name="prix" inputmode="decimal" value="2,00" required style="max-width:160px"></label>
+<p style="font-size:14px;color:var(--muted);margin:-4px 0 0" id="prix-aide">Vous payez à l'affichage, au prix que vous choisissez. Plus il est élevé, plus votre annonce est affichée souvent. Prix conseillé : 2 € les 1000 affichages.</p>
 </fieldset>
 <fieldset><legend>Où diffuser</legend>
 <div class="choix" id="themes"></div>
@@ -241,7 +238,7 @@ function apercu(){
 function ouvrir(c){
   edit=c?c.id:0;image=c&&c.image||'';var f=$('f-annonce');f.reset();
   $('form-titre').textContent=c?'Modifier l\'annonce':'Nouvelle annonce';
-  if(c){f.titre.value=c.titre;f.texte.value=c.texte;f.cta.value=c.cta;f.lien.value=c.lien;f.modele.value=c.modele||'cpc';f.lang.value=c.lang||'fr';f.prix.value=((c.cpc_cents||(c.modele==='cpm'?200:20))/100).toFixed(2).replace('.',',');majPrix(false)}
+  if(c){f.titre.value=c.titre;f.texte.value=c.texte;f.cta.value=c.cta;f.lien.value=c.lien;f.modele.value='cpm';f.lang.value=c.lang||'fr';f.prix.value=((c.modele==='cpm'&&c.cpc_cents?c.cpc_cents:200)/100).toFixed(2).replace('.',',');majPrix(false)}
   var th=c&&c.themes&&c.themes.length?c.themes:['tous'];
   Array.prototype.forEach.call(f.querySelectorAll('input[name=th]'),function(i){i.checked=th.indexOf(i.value)>-1});
   msg('m-form','',true);$('v-form').hidden=false;$('nouvelle').hidden=true;apercu();
@@ -251,7 +248,7 @@ function ouvrir(c){
 $('nouvelle').onclick=function(){ouvrir(null)};
 $('annuler').onclick=function(){$('v-form').hidden=true;$('nouvelle').hidden=false};
 ['titre','texte','cta'].forEach(function(n){$('f-annonce')[n].addEventListener('input',apercu)});
-function majPrix(defaut){var f=$('f-annonce'),m=f.modele.value;$('prix-lib').textContent=m==='cpm'?'Votre prix pour 1000 affichages':'Votre prix par clic';$('prix-aide').textContent='Vous choisissez votre prix. Plus il est élevé, plus votre annonce est affichée souvent. Prix conseillé : '+(m==='cpm'?'2 € les 1000 affichages.':'0,20 € par clic.');if(defaut)f.prix.value=m==='cpm'?'2,00':'0,20'}
+function majPrix(){}
 document.querySelectorAll('input[name=modele]').forEach(function(r){r.addEventListener('change',function(){majPrix(true)})});
 $('themes').addEventListener('change',function(e){
   var f=$('f-annonce'),tous=f.querySelector('input[value=tous]');
