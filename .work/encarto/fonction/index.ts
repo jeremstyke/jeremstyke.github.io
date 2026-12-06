@@ -650,6 +650,12 @@ Deno.serve(async (req) => {
       dest.searchParams.set("utm_source", "encarto"); dest.searchParams.set("utm_medium", host || "inconnu");
       return new Response(null, { status: 302, headers: { Location: dest.toString(), "Cache-Control": "no-store" } });
     }
+    if (a === "reseau") { // chiffres publics du réseau pour la page d'accueil
+      const { count } = await sb.from("enc_sites").select("id", { count: "exact", head: true }).eq("statut", "actif");
+      const depuis = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
+      const { data: st } = await sb.from("enc_stats").select("vues").gte("day", depuis);
+      return new Response(JSON.stringify({ sites: MES_SITES.length + (count || 0), vues30: (st || []).reduce((t, x) => t + (x.vues || 0), 0), langues: 2 }), { headers: { ...CORS, "Content-Type": "application/json", "Cache-Control": "public, max-age=600" } });
+    }
     if (a === "ping" && req.method === "POST") return await ping(url.searchParams.get("k") || "", await req.text());
     if (a === "demande" && req.method === "POST") {
       const b = await req.json().catch(() => ({}));
