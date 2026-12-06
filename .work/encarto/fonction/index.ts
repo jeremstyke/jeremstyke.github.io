@@ -8,13 +8,13 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 const PAGE = "https://jeremstyke.github.io/encarto/";
 const GUMROAD = "https://jeremstyke.gumroad.com/l/vxxirw";
-const HOSTS = ["pdfdemarches.fr", "lesoiseauxdujardin.fr", "vieillir-chez-soi.fr", "malistebebe.fr", "malistedemariage.fr", "qui-offre-a-qui.fr", "diagnostic-logement.fr", "hoplien.fr", "adresse-temporaire.fr", "encarto.fr", "jeremstyke.github.io"];
+const HOSTS = ["pdfdemarches.fr", "lesoiseauxdujardin.fr", "vieillir-chez-soi.fr", "malistebebe.fr", "malistedemariage.fr", "qui-offre-a-qui.fr", "diagnostic-logement.fr", "hoplien.fr", "adresse-temporaire.fr", "jetboxmail.com", "encarto.fr", "jeremstyke.github.io"];
 // Thèmes proposés aux annonceurs et sites correspondants
 const THEMES: Record<string, { nom: string; en?: string; sites: string[] }> = {
   "maison": { nom: "Maison, jardin et logement", en: "Home, garden and housing", sites: ["vieillir-chez-soi.fr", "lesoiseauxdujardin.fr", "diagnostic-logement.fr"] },
   "famille": { nom: "Famille, enfants et fêtes", en: "Family, kids and celebrations", sites: ["malistebebe.fr", "malistedemariage.fr", "qui-offre-a-qui.fr"] },
   "pratique": { nom: "Vie pratique et démarches", en: "Everyday life and paperwork", sites: ["pdfdemarches.fr", "diagnostic-logement.fr", "vieillir-chez-soi.fr"] },
-  "internet": { nom: "Internet et high-tech", en: "Internet and tech", sites: ["adresse-temporaire.fr", "hoplien.fr"] },
+  "internet": { nom: "Internet et high-tech", en: "Internet and tech", sites: ["adresse-temporaire.fr", "hoplien.fr", "jetboxmail.com"] },
   "sante": { nom: "Santé et bien-être", en: "Health and wellbeing", sites: ["vieillir-chez-soi.fr"] },
   "argent": { nom: "Argent, emploi et entreprise", en: "Money, jobs and business", sites: ["pdfdemarches.fr"] },
   "loisirs": { nom: "Loisirs, sport et voyages", en: "Leisure, sport and travel", sites: [] },
@@ -36,7 +36,7 @@ const UNITE = (c: any) => (c.modele === "cpm" ? Math.ceil(prixDe(c) / 100) : pri
 const COUT = (c: any) => { if (c.modele !== "cpm") return prixDe(c); const x = prixDe(c) / 100; return Math.floor(x) + (Math.random() < x - Math.floor(x) ? 1 : 0); };
 const POIDS = (c: any) => (c.annonceur_id == null || c.gratuit ? Math.max(1, c.poids) : Math.max(1, c.modele === "cpm" ? prixDe(c) : prixDe(c) * 10)); // plus le prix est haut, plus l'annonce passe
 // Sites où Encarto est installé, avec leur nom dans vcs_hits (mesure d'audience)
-const MES_SITES: [string, string, string][] = [["pdfdemarches.fr", "PDF Démarches", "demarches"], ["qui-offre-a-qui.fr", "Qui offre à qui", "qoaq"], ["lesoiseauxdujardin.fr", "Les oiseaux du jardin", "oiseaux"], ["vieillir-chez-soi.fr", "Vieillir chez soi", "vieillir"], ["adresse-temporaire.fr", "Adresse temporaire", "tm"], ["malistebebe.fr", "Ma liste bébé", "bebe"], ["hoplien.fr", "Hoplien", "hop"], ["malistedemariage.fr", "Ma liste mariage", "mariage"], ["diagnostic-logement.fr", "Diagnostic Logement", "dl"]];
+const MES_SITES: [string, string, string][] = [["jetboxmail.com", "Jetbox Mail", "jet"], ["pdfdemarches.fr", "PDF Démarches", "demarches"], ["qui-offre-a-qui.fr", "Qui offre à qui", "qoaq"], ["lesoiseauxdujardin.fr", "Les oiseaux du jardin", "oiseaux"], ["vieillir-chez-soi.fr", "Vieillir chez soi", "vieillir"], ["adresse-temporaire.fr", "Adresse temporaire", "tm"], ["malistebebe.fr", "Ma liste bébé", "bebe"], ["hoplien.fr", "Hoplien", "hop"], ["malistedemariage.fr", "Ma liste mariage", "mariage"], ["diagnostic-logement.fr", "Diagnostic Logement", "dl"]];
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type,authorization", "Access-Control-Allow-Methods": "GET,POST,OPTIONS" };
 const BOT = /bot|crawl|spider|slurp|lighthouse|headless|preview|facebookexternalhit|curl|wget|python|java\/|go-http|okhttp|axios|node-fetch|undici|scrapy|phantom|selenium|puppeteer|playwright|httpclient|postman|insomnia|libwww|aiohttp|perl|ruby|php\//i;
 // ---------- Anti-fraude (6 déc 2026) ----------
