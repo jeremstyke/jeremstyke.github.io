@@ -22,6 +22,7 @@
       var p = ps[i];
       if (p.closest('nav,footer,aside,table,details,form,figure,blockquote,.tool,.encarto,[data-tool],.card,.box,.promo,.faq,li')) continue;
       if ((p.textContent || '').trim().length < 60) continue;
+      var nx = p.nextElementSibling; if (nx && (nx.matches('input,select,textarea,label,button,form,fieldset') || nx.querySelector('input,select,textarea'))) continue; // jamais juste avant un champ de formulaire
       out.push(p);
     }
     return out;
