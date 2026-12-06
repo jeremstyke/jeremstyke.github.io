@@ -28,6 +28,7 @@ T = {
  "ad_label": ("Sponsorisé", "Sponsored"), "ad_title": ("Graines bio pour oiseaux, livrées chez vous", "Organic bird seed, delivered to your door"),
  "ad_text": ("Mélanges de saison préparés en France. -15 % sur la première commande.", "Seasonal mixes made in France. 15% off your first order."), "ad_cta": ("Voir l'offre", "See the offer"),
  "st_sites": ("sites dans le réseau", "websites in the network"), "st_vues": ("affichages vérifiés sur 30 jours", "verified impressions in 30 days"),
+ "st_val": ("des annonces validées à la main", "of ads reviewed by hand"),
  "st_lang": ("langues : français et anglais", "languages: English and French"), "st_min": ("pour lancer une campagne", "to start a campaign"),
  "adv_kick": ("Pour les annonceurs", "For advertisers"),
  "adv_h": ("Votre annonce devant des lecteurs, pas à côté.", "Your ad in front of readers, not beside them."),
@@ -109,7 +110,11 @@ a{color:var(--br)}h1,h2,h3{color:var(--ink);margin:0;letter-spacing:-.02em}
 .logo i{width:26px;height:18px;border-radius:5px;background:var(--br);position:relative;display:inline-block}
 .logo i:after{content:"";position:absolute;left:5px;right:5px;top:5px;height:2px;background:#fff;border-radius:2px;box-shadow:0 5px 0 #fff}
 nav.m{display:none;gap:26px}nav.m a{color:var(--txt);text-decoration:none;font-weight:600;font-size:15px}nav.m a:hover{color:var(--ink)}
-.r{display:flex;align-items:center;gap:14px}.r .lg{font-weight:600;font-size:14px;color:var(--mut);text-decoration:none}
+.r{display:flex;align-items:center;gap:12px}
+.lang{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang a{font-weight:700;font-size:13px;letter-spacing:.02em;color:var(--mut);text-decoration:none;padding:5px 11px;border-radius:999px;line-height:1.2}
+.lang a:hover{color:var(--ink)}
+.lang a[aria-current]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(15,27,42,.12)}
 .bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;font-size:15.5px;text-decoration:none;border-radius:11px;padding:12px 20px;border:1.5px solid transparent;cursor:pointer;transition:background .15s,border-color .15s}
 .bt.p{background:var(--br);color:#fff}.bt.p:hover{background:var(--brd)}
 .bt.o{border-color:#C9D2DC;color:var(--ink);background:#fff}.bt.o:hover{border-color:var(--ink)}
@@ -184,6 +189,10 @@ def page(i):
     t = lambda k: T[k][i]
     root = t("root")
     li = lambda arr: "".join(f"<li>{ICON['check']}<span>{x}</span></li>" for x in arr)
+    fr_href, en_href = ("./", "en/") if i == 0 else ("../", "./")
+    switch = (f'<div class="lang" role="group" aria-label="Langue / Language">'
+              f'<a href="{fr_href}" hreflang="fr" lang="fr"{" aria-current=\"true\"" if i == 0 else ""}>FR</a>'
+              f'<a href="{en_href}" hreflang="en" lang="en"{" aria-current=\"true\"" if i == 1 else ""}>EN</a></div>')
     faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in t("faq")[:4])
     return f"""<!doctype html>
 <html lang="{t('lang')}">
@@ -208,7 +217,7 @@ def page(i):
 <header class="top"><div class="w">
 <a class="logo" href="{t('here')}"><i aria-hidden="true"></i>encarto</a>
 <nav class="m" aria-label="Menu"><a href="compte/">{t('nav_adv')}</a><a href="editeur/">{t('nav_pub')}</a><a href="parrainage/">{t('nav_ref')}</a><a href="#faq">{t('nav_faq')}</a></nav>
-<div class="r"><a class="lg" href="{t('other_href')}" hreflang="{t('other_lang')}" lang="{t('other_lang')}">{t('other')}</a><a class="bt o s" href="compte/">{t('login')}</a></div>
+<div class="r">{switch}<a class="bt o s" href="compte/">{t('login')}</a></div>
 </div></header>
 <main>
 <section class="hero"><div class="w">
@@ -227,7 +236,7 @@ def page(i):
 
 <div class="stats"><div class="w">
 <div class="st"><b id="n-sites">10</b><span>{t('st_sites')}</span></div>
-<div class="st"><b id="n-vues">&nbsp;</b><span>{t('st_vues')}</span></div>
+<div class="st" id="st-vues"><b id="n-vues">100 %</b><span id="l-vues">{t('st_val')}</span></div>
 <div class="st"><b>2</b><span>{t('st_lang')}</span></div>
 <div class="st"><b>{'5 €' if i == 0 else '€5'}</b><span>{t('st_min')}</span></div>
 </div></div>
@@ -279,7 +288,7 @@ def page(i):
   var API='https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/encarto';
   fetch(API+'?a=reseau').then(function(r){{return r.json()}}).then(function(j){{
     if(j.sites)document.getElementById('n-sites').textContent=j.sites;
-    document.getElementById('n-vues').textContent=(j.vues30||0).toLocaleString('{t('nbfmt')}');
+    if((j.vues30||0)>=1000){{document.getElementById('n-vues').textContent=j.vues30.toLocaleString('{t('nbfmt')}');document.getElementById('l-vues').textContent={t('st_vues')!r};}}
   }}).catch(function(){{}});
   var f=document.getElementById('f'),m=document.getElementById('m');
   f.addEventListener('submit',function(e){{
