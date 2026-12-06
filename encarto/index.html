@@ -39,15 +39,21 @@ h1{font-size:clamp(30px,5vw,46px);line-height:1.12;font-weight:700;max-width:16e
 .lead{font-size:17px;margin:16px 0 26px;max-width:36em}
 .ctas{display:flex;flex-wrap:wrap;gap:10px}
 .offer{margin:20px 0 0;font-size:14px;color:var(--mut)}.offer b{color:var(--br);font-weight:600}
-.demo{margin:48px 0 0;max-width:520px}
+.demo{margin:48px 0 0}
 .ln{height:9px;border-radius:5px;background:#EEF0F3;margin:0 0 10px}
-.ad{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:12px;margin:20px 0;background:#fff}
-.ad .ic{width:52px;height:52px;border-radius:10px;background:var(--br);flex:none;display:flex;align-items:center;justify-content:center}
-.ad .ic i{width:24px;height:16px;border-radius:3px;border:2px solid #fff;position:relative}
-.ad .ic i:after{content:"";position:absolute;left:4px;right:4px;top:4px;height:2px;background:#fff;box-shadow:0 4px 0 #fff}
-.ad small{display:block;font-size:11px;color:var(--mut)}.ad b{display:block;color:var(--ink);font-size:15px;line-height:1.3}
-.ad div{min-width:0}
-.ad span:not(.ic){display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.demo{display:grid;gap:28px;align-items:start}
+.dl{font-size:12px;font-weight:600;color:var(--mut);margin:0 0 10px}
+.encarto{margin:18px 0;border:1px solid rgba(127,127,127,.28);border-radius:12px;overflow:hidden;background:rgba(127,127,127,.05);box-shadow:0 4px 16px rgba(0,0,0,.08);container-type:inline-size;color:var(--ink)}
+.side .encarto{margin:0}
+.enc-a{display:grid;grid-template-columns:1fr}
+.enc-i{position:relative;display:block}.enc-i:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.28))}
+.enc-o{position:absolute;right:10px;top:9px;z-index:1;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px}
+.encarto img{display:block;width:100%;aspect-ratio:1200/630;object-fit:cover}
+.enc-b{display:block;padding:12px 14px 14px}
+.enc-t{display:block;font-weight:700;font-size:16px;line-height:1.3;margin:0 0 4px}
+.enc-x{display:block;font-size:14px;line-height:1.45;margin:0 0 10px;color:var(--txt)}
+.enc-c{display:inline-block;padding:6px 13px;border:1.5px solid currentColor;border-radius:999px;font-weight:600;font-size:13px}
+@container (min-width:520px){.enc-a{grid-template-columns:240px 1fr;align-items:center}.enc-i{margin:12px 0 12px 12px;border-radius:8px;overflow:hidden}}
 .cap{font-size:13px;color:var(--mut);margin:6px 0 0}
 .sc{padding:56px 0;border-top:1px solid var(--line)}
 h2{font-size:clamp(22px,3vw,28px);font-weight:700;margin:0 0 24px}
@@ -72,7 +78,7 @@ textarea{min-height:100px;resize:vertical}
 footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--mut)}
 footer .w{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
 footer nav{display:flex;flex-wrap:wrap;gap:8px 18px}footer a{color:var(--mut);text-decoration:none}footer a:hover{color:var(--ink)}
-@media(min-width:720px){.two{grid-template-columns:1fr 1fr}.q{grid-template-columns:1fr 1fr}.hero{padding:96px 0 64px}}
+@media(min-width:720px){.demo{grid-template-columns:1fr 240px}.two{grid-template-columns:1fr 1fr}.q{grid-template-columns:1fr 1fr}.hero{padding:96px 0 64px}}
 </style>
 </head>
 <body>
@@ -87,16 +93,18 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 18px}footer a{color:var(--mut);te
 <div class="ctas"><a class="bt p" href="compte/">Créer une annonce</a><a class="bt o" href="editeur/">Monétiser mon site</a></div>
 <p class="offer"><b>Offre de lancement : 10 € de crédit offerts aux nouveaux annonceurs jusqu'au 31 janvier.</b></p>
 <div class="demo" aria-hidden="true">
+<div class="art"><p class="dl">Dans un article</p>
 <div class="ln" style="width:92%"></div><div class="ln" style="width:100%"></div><div class="ln" style="width:70%"></div>
-<div class="ad"><span class="ic"><i></i></span><div><small>Sponsorisé</small><b>Gagnez de l'argent avec votre site</b><span>Un encart Encarto, au milieu d'un article.</span></div></div>
-<div class="ln" style="width:96%"></div><div class="ln" style="width:58%"></div>
-<p class="cap">Un seul encart par emplacement, entre deux paragraphes. Pas de pop-up.</p>
+<aside class="encarto"><span class="enc-a"><span class="enc-i"><img src="pub-annoncer.png" alt="" loading="lazy"><span class="enc-o">Sponsorisé</span></span><span class="enc-b"><span class="enc-t">Faites connaître votre activité</span><span class="enc-x">Une annonce au milieu des articles, comme celle-ci. Vous payez à l'affichage, au prix que vous fixez.</span><span class="enc-c">Créer mon annonce</span></span></span></aside>
+<div class="ln" style="width:96%"></div><div class="ln" style="width:58%"></div></div>
+<div class="side"><p class="dl">Dans la barre latérale</p><aside class="encarto"><span class="enc-a"><span class="enc-i"><img src="pub-gagner.png" alt="" loading="lazy"><span class="enc-o">Sponsorisé</span></span><span class="enc-b"><span class="enc-t">Gagnez de l'argent avec votre site</span><span class="enc-x">Une ligne de code et vous touchez 50 % des revenus des annonces.</span><span class="enc-c">Inscrire mon site</span></span></span></aside></div>
 </div>
+<p class="cap">L'encart se place tout seul dans vos articles, ou là où vous voulez : barre latérale, sous un outil, en bas de page. Il s'adapte à la largeur. Pas de pop-up.</p></div>
 </div></section>
 
 <section class="sc" id="tarifs"><div class="w two">
 <div class="col"><h3>Pour les annonceurs</h3><span class="big">dès 1 €</span><span class="u">les 1000 affichages</span><ul><li>Vous fixez votre prix, annonce validée à la main</li><li>Crédit dès 5 €, sans abonnement, clics gratuits</li><li>Statistiques en direct : affichages, clics, coût par clic</li><li>10 € offerts jusqu'au 31 janvier</li></ul><a class="bt p" href="compte/">Créer une annonce</a></div>
-<div class="col"><h3>Pour les éditeurs</h3><span class="big">50 %</span><span class="u">des revenus publicitaires</span><ul><li>Une ligne de code, aucun minimum de visites</li><li>1 à 3 encarts par page, sans pop-up</li><li>10 % sur les comptes que vous parrainez</li><li>Paiement PayPal dès 10 €</li></ul><a class="bt o" href="editeur/">Monétiser mon site</a></div>
+<div class="col"><h3>Pour les éditeurs</h3><span class="big">50 %</span><span class="u">des revenus publicitaires</span><ul><li>Une ligne de code, aucun minimum de visites</li><li>1 à 3 encarts par page, où vous voulez</li><li>10 % sur les comptes que vous parrainez</li><li>Paiement PayPal dès 10 €</li></ul><a class="bt o" href="editeur/">Monétiser mon site</a></div>
 </div></section>
 
 <section class="sc"><div class="w">
@@ -111,7 +119,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 18px}footer a{color:var(--mut);te
 
 <section class="sc" id="faq"><div class="w">
 <h2>Questions fréquentes</h2>
-<div class="faq"><details><summary>Combien coûte une annonce ?</summary><p>Vous payez à l'affichage, au prix que vous fixez pour 1000 affichages, à partir de 1 € (conseillé : 2 €, soit environ 0,20 € par clic). Vous ajoutez le montant que vous voulez à partir de 5 €, et la diffusion s'arrête toute seule quand le crédit est épuisé. Les nouveaux annonceurs reçoivent 10 € offerts jusqu'au 31 janvier, dès que leur première annonce est validée.</p></details><details><summary>Quels sites peuvent rejoindre Encarto ?</summary><p>Tous les sites avec du vrai contenu, en français ou en anglais, lus par de vrais visiteurs. Il n'y a aucun minimum de taille ni de visites. Pas de trafic acheté, pas de pages remplies de liens.</p></details><details><summary>Combien je gagne avec mon site ?</summary><p>50 % de ce que paient les annonceurs (au moins 0,50 € les 1000 affichages), 0,05 € les 1000 affichages sur les annonces d'Encarto quand aucun annonceur n'est disponible (0,20 € pendant 3 mois pour les 10 premiers sites), et 10 % sur les comptes que vous parrainez pendant 12 mois. Les gains deviennent retirables après 30 jours, le temps de vérifier le trafic.</p></details><details><summary>Comment s'installe Encarto ?</summary><p>Une seule ligne de code à coller sur votre site. L'encart se place tout seul dans vos articles et ne s'affiche que s'il y a une annonce. Vous choisissez de 1 à 3 annonces par page, ou aucune, à tout moment.</p></details><p style="margin:18px 0 0;font-size:15px"><a href="parrainage/">Tout savoir sur le parrainage</a></p></div>
+<div class="faq"><details><summary>Combien coûte une annonce ?</summary><p>Vous payez à l'affichage, au prix que vous fixez pour 1000 affichages, à partir de 1 € (conseillé : 2 €, soit environ 0,20 € par clic). Vous ajoutez le montant que vous voulez à partir de 5 €, et la diffusion s'arrête toute seule quand le crédit est épuisé. Les nouveaux annonceurs reçoivent 10 € offerts jusqu'au 31 janvier, dès que leur première annonce est validée.</p></details><details><summary>Quels sites peuvent rejoindre Encarto ?</summary><p>Tous les sites avec du vrai contenu, en français ou en anglais, lus par de vrais visiteurs. Il n'y a aucun minimum de taille ni de visites. Pas de trafic acheté, pas de pages remplies de liens.</p></details><details><summary>Combien je gagne avec mon site ?</summary><p>50 % de ce que paient les annonceurs (au moins 0,50 € les 1000 affichages), 0,05 € les 1000 affichages sur les annonces d'Encarto quand aucun annonceur n'est disponible (0,20 € pendant 3 mois pour les 10 premiers sites), et 10 % sur les comptes que vous parrainez pendant 12 mois. Les gains deviennent retirables après 30 jours, le temps de vérifier le trafic.</p></details><details><summary>Comment s'installe Encarto ?</summary><p>Une seule ligne de code à coller sur votre site. L'encart se place tout seul dans vos articles, ou exactement où vous voulez (barre latérale, sous un outil...) en collant <code>&lt;div data-encarto-place&gt;&lt;/div&gt;</code>. Il ne s'affiche que s'il y a une annonce. Vous choisissez de 1 à 3 annonces par page, ou aucune, à tout moment.</p></details><p style="margin:18px 0 0;font-size:15px"><a href="parrainage/">Tout savoir sur le parrainage</a></p></div>
 </div></section>
 
 <section class="sc" id="contact"><div class="w">

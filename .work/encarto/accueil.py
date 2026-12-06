@@ -49,8 +49,8 @@ T = {
  "p1l": (["Vous fixez votre prix, annonce validée à la main", "Crédit dès 5 €, sans abonnement, clics gratuits", "Statistiques en direct : affichages, clics, coût par clic", "10 € offerts jusqu'au 31 janvier"],
          ["You set your price, ads reviewed by hand", "Credit from €5, no subscription, clicks free", "Live stats: impressions, clicks, cost per click", "€10 free until January 31"]),
  "p2t": ("Éditeurs", "Publishers"), "p2big": ("50 %", "50%"), "p2unit": ("des revenus publicitaires", "of the ad revenue"),
- "p2l": (["Une ligne de code, aucun minimum de visites", "1 à 3 encarts par page, sans pop-up", "10 % sur les comptes que vous parrainez", "Paiement PayPal dès 10 €"],
-         ["One line of code, no minimum traffic", "1 to 3 ads per page, no pop-ups", "10% on the accounts you refer", "PayPal payout from €10"]),
+ "p2l": (["Une ligne de code, aucun minimum de visites", "1 à 3 encarts par page, où vous voulez", "10 % sur les comptes que vous parrainez", "Paiement PayPal dès 10 €"],
+         ["One line of code, no minimum traffic", "1 to 3 ads per page, wherever you want", "10% on the accounts you refer", "PayPal payout from €10"]),
  "q_kick": ("Qualité", "Quality"), "q_h": ("Des affichages réels, des annonces propres.", "Real impressions, clean ads."),
  "q1t": ("Validation humaine", "Human review"), "q1": ("Chaque annonce et chaque site sont vérifiés à la main avant toute diffusion.", "Every ad and every website is checked by hand before anything runs."),
  "q2t": ("Anti-fraude", "Anti-fraud"), "q2": ("Navigateur réel, annonce visible au moins une seconde, un lecteur compté une fois par jour. Robots écartés.", "Real browser, ad visible for at least one second, each reader counted once a day. Bots filtered out."),
@@ -61,14 +61,14 @@ T = {
    ("Combien coûte une annonce ?", "Vous payez à l'affichage, au prix que vous fixez pour 1000 affichages, à partir de 1 € (conseillé : 2 €, soit environ 0,20 € par clic). Vous ajoutez le montant que vous voulez à partir de 5 €, et la diffusion s'arrête toute seule quand le crédit est épuisé. Les nouveaux annonceurs reçoivent 10 € offerts jusqu'au 31 janvier, dès que leur première annonce est validée."),
    ("Quels sites peuvent rejoindre Encarto ?", "Tous les sites avec du vrai contenu, en français ou en anglais, lus par de vrais visiteurs. Il n'y a aucun minimum de taille ni de visites. Pas de trafic acheté, pas de pages remplies de liens."),
    ("Combien je gagne avec mon site ?", "50 % de ce que paient les annonceurs (au moins 0,50 € les 1000 affichages), 0,05 € les 1000 affichages sur les annonces d'Encarto quand aucun annonceur n'est disponible (0,20 € pendant 3 mois pour les 10 premiers sites), et 10 % sur les comptes que vous parrainez pendant 12 mois. Les gains deviennent retirables après 30 jours, le temps de vérifier le trafic."),
-   ("Comment s'installe Encarto ?", "Une seule ligne de code à coller sur votre site. L'encart se place tout seul dans vos articles et ne s'affiche que s'il y a une annonce. Vous choisissez de 1 à 3 annonces par page, ou aucune, à tout moment."),
+   ("Comment s'installe Encarto ?", "Une seule ligne de code à coller sur votre site. L'encart se place tout seul dans vos articles, ou exactement où vous voulez (barre latérale, sous un outil...) en collant <code>&lt;div data-encarto-place&gt;&lt;/div&gt;</code>. Il ne s'affiche que s'il y a une annonce. Vous choisissez de 1 à 3 annonces par page, ou aucune, à tout moment."),
    ("Comment Encarto lutte contre la fraude ?", "Chaque affichage est vérifié : navigateur réel, annonce visible au moins une seconde, venue du bon site, un même lecteur compté une fois par jour et par annonce, avec un plafond par lecteur. Si un site triche, il est retiré, ses gains sont annulés et les annonceurs remboursés."),
    ("Y a-t-il un programme de parrainage ?", "Oui : 10 % de ce que dépensent ou rapportent les comptes inscrits avec votre lien, pendant 12 mois. Les annonces d'Encarto affichées sur un site contiennent déjà le lien de son éditeur."),
   ], [
    ("How much does an ad cost?", "You pay per impression, at the price you set per 1,000 impressions, from €1 (suggested: €2, roughly €0.20 per click). You add any amount from €5, and your ad stops on its own when the credit runs out. New advertisers get €10 of free credit until January 31, as soon as their first ad is approved."),
    ("Which websites can join Encarto?", "Any website with real content, in English or French, read by real visitors. There is no minimum size or traffic. No bought traffic, no pages stuffed with links."),
    ("How much can I earn with my website?", "50% of what advertisers pay (at least €0.50 per 1,000 impressions), €0.05 per 1,000 impressions on Encarto's own ads when no advertiser is available (€0.20 for 3 months for the first 10 websites), and 10% on the accounts you refer for 12 months. Earnings can be withdrawn after 30 days, the time needed to check the traffic."),
-   ("How do I install Encarto?", "Just one line of code to paste on your website. The ad places itself in your articles and only shows when there is an ad. You choose 1 to 3 ads per page, or none, at any time."),
+   ("How do I install Encarto?", "Just one line of code to paste on your website. The ad places itself in your articles, or exactly where you want (sidebar, under a tool...) by pasting <code>&lt;div data-encarto-place&gt;&lt;/div&gt;</code>. It only shows when there is an ad. You choose 1 to 3 ads per page, or none, at any time."),
    ("How does Encarto fight fraud?", "Every impression is checked: real browser, ad visible for at least one second, coming from the right website, each reader counted once per day and per ad, with a cap per reader. If a website cheats, it is removed, its earnings are cancelled and advertisers are refunded."),
    ("Is there a referral program?", "Yes: 10% of what the accounts that sign up with your link spend or earn, for 12 months. Encarto's own ads shown on a website already carry its publisher's link."),
   ]),
@@ -89,7 +89,14 @@ T = {
  "ft_ref": ("Parrainage", "Referrals"), "ft_legal": ("Mentions légales", "Legal notice"), "ft_contact": ("Contact", "Contact"),
  "ex_title": ("Gagnez de l'argent avec votre site", "Earn money with your website"),
  "ex_text": ("Un encart Encarto, au milieu d'un article.", "An Encarto ad, in the middle of an article."),
- "cap": ("Un seul encart par emplacement, entre deux paragraphes. Pas de pop-up.", "One ad per slot, between two paragraphs. No pop-ups."),
+ "cap": ("L'encart se place tout seul dans vos articles, ou là où vous voulez : barre latérale, sous un outil, en bas de page. Il s'adapte à la largeur. Pas de pop-up.", "The ad places itself in your articles, or wherever you want: sidebar, under a tool, bottom of the page. It adapts to the width. No pop-ups."),
+ "d_art": ("Dans un article", "Inside an article"), "d_side": ("Dans la barre latérale", "In the sidebar"),
+ "ad1t": ("Faites connaître votre activité", "Get your business seen"),
+ "ad1x": ("Une annonce au milieu des articles, comme celle-ci. Vous payez à l'affichage, au prix que vous fixez.", "An ad in the middle of articles, like this one. You pay per impression, at the price you set."),
+ "ad1c": ("Créer mon annonce", "Create my ad"),
+ "ad2t": ("Gagnez de l'argent avec votre site", "Earn money with your website"),
+ "ad2x": ("Une ligne de code et vous touchez 50 % des revenus des annonces.", "One line of code and you earn 50% of the ad revenue."),
+ "ad2c": ("Inscrire mon site", "Add my website"),
  "nbfmt": ("fr-FR", "en-GB"),
 }
 
@@ -118,15 +125,21 @@ h1{font-size:clamp(30px,5vw,46px);line-height:1.12;font-weight:700;max-width:16e
 .lead{font-size:17px;margin:16px 0 26px;max-width:36em}
 .ctas{display:flex;flex-wrap:wrap;gap:10px}
 .offer{margin:20px 0 0;font-size:14px;color:var(--mut)}.offer b{color:var(--br);font-weight:600}
-.demo{margin:48px 0 0;max-width:520px}
+.demo{margin:48px 0 0}
 .ln{height:9px;border-radius:5px;background:#EEF0F3;margin:0 0 10px}
-.ad{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:12px;margin:20px 0;background:#fff}
-.ad .ic{width:52px;height:52px;border-radius:10px;background:var(--br);flex:none;display:flex;align-items:center;justify-content:center}
-.ad .ic i{width:24px;height:16px;border-radius:3px;border:2px solid #fff;position:relative}
-.ad .ic i:after{content:"";position:absolute;left:4px;right:4px;top:4px;height:2px;background:#fff;box-shadow:0 4px 0 #fff}
-.ad small{display:block;font-size:11px;color:var(--mut)}.ad b{display:block;color:var(--ink);font-size:15px;line-height:1.3}
-.ad div{min-width:0}
-.ad span:not(.ic){display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.demo{display:grid;gap:28px;align-items:start}
+.dl{font-size:12px;font-weight:600;color:var(--mut);margin:0 0 10px}
+.encarto{margin:18px 0;border:1px solid rgba(127,127,127,.28);border-radius:12px;overflow:hidden;background:rgba(127,127,127,.05);box-shadow:0 4px 16px rgba(0,0,0,.08);container-type:inline-size;color:var(--ink)}
+.side .encarto{margin:0}
+.enc-a{display:grid;grid-template-columns:1fr}
+.enc-i{position:relative;display:block}.enc-i:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.28))}
+.enc-o{position:absolute;right:10px;top:9px;z-index:1;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px}
+.encarto img{display:block;width:100%;aspect-ratio:1200/630;object-fit:cover}
+.enc-b{display:block;padding:12px 14px 14px}
+.enc-t{display:block;font-weight:700;font-size:16px;line-height:1.3;margin:0 0 4px}
+.enc-x{display:block;font-size:14px;line-height:1.45;margin:0 0 10px;color:var(--txt)}
+.enc-c{display:inline-block;padding:6px 13px;border:1.5px solid currentColor;border-radius:999px;font-weight:600;font-size:13px}
+@container (min-width:520px){.enc-a{grid-template-columns:240px 1fr;align-items:center}.enc-i{margin:12px 0 12px 12px;border-radius:8px;overflow:hidden}}
 .cap{font-size:13px;color:var(--mut);margin:6px 0 0}
 .sc{padding:56px 0;border-top:1px solid var(--line)}
 h2{font-size:clamp(22px,3vw,28px);font-weight:700;margin:0 0 24px}
@@ -151,13 +164,19 @@ textarea{min-height:100px;resize:vertical}
 footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--mut)}
 footer .w{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
 footer nav{display:flex;flex-wrap:wrap;gap:8px 18px}footer a{color:var(--mut);text-decoration:none}footer a:hover{color:var(--ink)}
-@media(min-width:720px){.two{grid-template-columns:1fr 1fr}.q{grid-template-columns:1fr 1fr}.hero{padding:96px 0 64px}}
+@media(min-width:720px){.demo{grid-template-columns:1fr 240px}.two{grid-template-columns:1fr 1fr}.q{grid-template-columns:1fr 1fr}.hero{padding:96px 0 64px}}
 """
 
 def page(i):
     t = lambda k: T[k][i]
     fr_href, en_href = ("./", "en/") if i == 0 else ("../", "./")
     img = t("root") + ("pub-gagner.png" if i == 0 else "pub-gagner-en.png")
+    A = [(t("ad1t"), t("ad1x"), t("ad1c"), t("root") + ("pub-annoncer.png" if i == 0 else "pub-annoncer-en.png")),
+         (t("ad2t"), t("ad2x"), t("ad2c"), t("root") + ("pub-gagner.png" if i == 0 else "pub-gagner-en.png"))]
+    def ad(k):
+        ti, tx, c, im = A[k]
+        return (f'<aside class="encarto"><span class="enc-a"><span class="enc-i"><img src="{im}" alt="" loading="lazy"><span class="enc-o">{t("ad_label")}</span></span>'
+                f'<span class="enc-b"><span class="enc-t">{ti}</span><span class="enc-x">{tx}</span><span class="enc-c">{c}</span></span></span></aside>')
     li = lambda arr: "".join(f"<li>{x}</li>" for x in arr)
     faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in t("faq")[:4])
     lang = (f'<a href="{fr_href}" hreflang="fr" lang="fr"{" class=on" if i == 0 else ""}>FR</a><span class="sep">|</span>'
@@ -193,11 +212,13 @@ def page(i):
 <div class="ctas"><a class="bt p" href="compte/">{t('cta_adv')}</a><a class="bt o" href="editeur/">{t('cta_pub')}</a></div>
 <p class="offer"><b>{t('offer')}</b></p>
 <div class="demo" aria-hidden="true">
+<div class="art"><p class="dl">{t('d_art')}</p>
 <div class="ln" style="width:92%"></div><div class="ln" style="width:100%"></div><div class="ln" style="width:70%"></div>
-<div class="ad"><span class="ic"><i></i></span><div><small>{t('ad_label')}</small><b>{t('ex_title')}</b><span>{t('ex_text')}</span></div></div>
-<div class="ln" style="width:96%"></div><div class="ln" style="width:58%"></div>
-<p class="cap">{t('cap')}</p>
+{ad(0)}
+<div class="ln" style="width:96%"></div><div class="ln" style="width:58%"></div></div>
+<div class="side"><p class="dl">{t('d_side')}</p>{ad(1)}</div>
 </div>
+<p class="cap">{t('cap')}</p></div>
 </div></section>
 
 <section class="sc" id="tarifs"><div class="w two">

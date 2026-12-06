@@ -1,4 +1,5 @@
-/* Encarto : encarts sponsorisés dans le contenu (1 à 3 par page selon la longueur). */
+/* Encarto : encarts sponsorisés dans le contenu (1 à 3 par page selon la longueur),
+   ou dans les emplacements <div data-encarto-place></div> choisis par le site (article, barre latérale...). */
 (function () {
   if (window.__encarto) return; window.__encarto = 1;
   var API = 'https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/encarto';
@@ -39,7 +40,8 @@
       '.encarto .enc-c{display:inline-block;padding:7px 14px;border:1.5px solid currentColor;border-radius:999px;font-weight:600;font-size:.9em}' +
       '.encarto a.enc-a:hover .enc-c{background:rgba(127,127,127,.12)}' +
       '.encarto a.enc-a:focus-visible{outline:3px solid currentColor;outline-offset:2px}' +
-      '@media(min-width:600px){.encarto a.enc-a{grid-template-columns:200px 1fr}.encarto .enc-i,.encarto img{height:100%}.encarto img{aspect-ratio:auto;min-height:120px}}';
+      '.encarto{container-type:inline-size}' +
+      '@container (min-width:520px){.encarto a.enc-a{grid-template-columns:240px 1fr;align-items:center}.encarto .enc-i{margin:12px 0 12px 12px;border-radius:8px;overflow:hidden}}';
     document.head.appendChild(s);
   }
   function el(t, c, txt) { var e = document.createElement(t); if (c) e.className = c; if (txt) e.textContent = txt; return e; }

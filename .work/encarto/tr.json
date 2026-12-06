@@ -352,5 +352,8 @@
 "Clics": "Clicks",
 "Taux": "Rate",
 " les 1000 affichages": " per 1,000 impressions",
-" le clic": " per click"
+" le clic": " per click",
+"Choisir vous-même l'emplacement (facultatif)": "Choose the placement yourself (optional)",
+"Vous préférez décider où s'affiche l'annonce ? Collez cette ligne à l'endroit voulu : dans un article, dans la barre latérale, sous un outil, en bas de page... L'encart s'adapte à la largeur de l'emplacement. Vous pouvez en mettre jusqu'à 3 par page.": "Prefer to decide where the ad shows? Paste this line where you want it: in an article, in the sidebar, under a tool, at the bottom of the page... The ad adapts to the width of the slot. You can add up to 3 per page.",
+"Dès qu'une page contient au moins un emplacement, les encarts vont seulement à ces endroits.": "As soon as a page has at least one slot, ads only go to those places."
 }
