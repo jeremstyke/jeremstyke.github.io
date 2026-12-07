@@ -42,7 +42,7 @@ def head(path, title, desc, fr, og, ld, extra_head=''):
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/style.css?v={V['css']}">
-<script src="/assets/consent.js?v={V['consent']}" defer></script><script defer src="/assets/track.js?v=4"></script>{ADS}
+<script src="/assets/consent.js?v={V['consent']}" defer></script><script defer src="/assets/track.js?v=5"></script>{ADS}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 {extra_head}</head>
 <body>
