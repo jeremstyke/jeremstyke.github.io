@@ -11,6 +11,17 @@ E = lambda s: html.escape(s, quote=False).replace('"', "&quot;")
 def jour(d):
     a, m, j = d.split("-"); return f"{int(j)}{'er' if j == '01' else ''} {MOIS[int(m) - 1]} {a}"
 
+# 7 déc 2026 (Jeremy : « les actus, faut faire plus joli avec images et date ») : une vignette illustrée par rubrique.
+VIGN = {"CAF": ("👨‍👩‍👧", "#dcebff"), "Aides": ("🎁", "#ffe9d6"), "Banque": ("🏦", "#e3f4ea"), "Emploi": ("💼", "#ece6ff"),
+        "Handicap": ("♿", "#dff3f7"), "Impôts": ("💶", "#fff3c9"), "Logement": ("🏠", "#ffe3e3"), "Santé": ("🩺", "#e2f6ef"),
+        "Retraite": ("🧓", "#f1e9df"), "Papiers": ("🪪", "#e8ecf4"), "Énergie": ("💡", "#fff1cc"), "Famille": ("👶", "#fde7f1"), "Transport": ("🚗", "#e6eefc")}
+def vignette(cat):
+    i, c = VIGN.get(cat, ("📰", "#e8ecf4"))
+    return f'<span class="actu-img" style="background:{c}" aria-hidden="true">{i}</span>'
+def carte(x, pre="", sous=True):
+    return (f'<li><a href="{pre}{x["slug"]}/">{vignette(x["cat"])}<span class="actu-txt"><span class="actu-haut"><span class="actu-cat">{E(x["cat"])}</span>'
+            f'<time datetime="{x["date"]}">{jour(x["date"])}</time></span><b>{E(x["card_t"])}</b>' + (f'<span class="actu-sous">{E(x["card_s"])}</span>' if sous else "") + '</span></a></li>')
+
 def page(g):
     T = open(ROOT + "guides/taille-max-fichier-france-travail/index.html").read()
     URL = f"https://pdfdemarches.fr/actus/{g['slug']}/"
@@ -56,10 +67,11 @@ def index(items):
     s = s.replace("<span>Guides</span></nav>", "<span>Actus</span></nav>")
     s = re.sub(r"<h1>.*?</h1>", "<h1>Actus des démarches</h1>", s, count=1)
     s = re.sub(r'<p class="lead">.*?</p>', '<p class="lead">Ce qui change pour vos démarches, expliqué simplement : dates de versement, aides, nouvelles règles de la CAF, de France Travail, des impôts ou de l\'ANTS. Chaque actu renvoie vers le guide, le modèle ou l\'outil qui vous fait gagner du temps.</p>', s, count=1, flags=re.S)
-    lignes = "".join(f'<li><a href="{x["slug"]}/"><span class="actu-cat">{E(x["cat"])}</span><b>{E(x["card_t"])}</b><span>{E(x["card_s"])}</span><time datetime="{x["date"]}">{jour(x["date"])}</time></a></li>' for x in items)
+    lignes = "".join(carte(x) for x in items)
     a = s.index('<div class="content">'); b = s.index('<div class="promo">')
     s = s[:a] + f'<div class="content">\n<ul class="actus">{lignes}</ul>\n<p>Vous cherchez une explication plus complète ? Voir aussi nos <a href="../guides/">guides pratiques</a> et les <a href="../guides/dates-versement-caf/">dates de versement</a>.</p>\n</div>\n' + s[b:]
-    s = s.replace('<ul class="actus">', '<p class="actu-plus"><a href="/la-redaction/">Comment nous écrivons nos actus</a> · <a href="/actus/feed.xml">Flux RSS</a></p>\n<ul class="actus">', 1)
+    s = re.sub(r'<p id="g-plus".*?</p>\n?', '', s, count=1, flags=re.S)
+    s = s.replace('<ul class="actus">' + lignes + '</ul>', '<ul class="actus">' + lignes + '</ul>\n<p class="actu-plus" style="font-size:14px"><a href="/la-redaction/">Comment nous écrivons nos actus</a> · <a href="/actus/feed.xml">Flux RSS</a></p>', 1)
     if "application/rss+xml" not in s: s = s.replace("</head>", '<link rel="alternate" type="application/rss+xml" title="Actus des démarches" href="/actus/feed.xml">\n</head>', 1)
     os.makedirs(ROOT + "actus", exist_ok=True)
     open(ROOT + "actus/index.html", "w").write(s)
@@ -67,7 +79,7 @@ def index(items):
 def accueil(items):
     p = ROOT + "index.html"; s = open(p).read()
     bloc = '<!--actus--><h2>Actus des démarches</h2><ul class="actus court">' + "".join(
-        f'<li><a href="actus/{x["slug"]}/"><span class="actu-cat">{E(x["cat"])}</span><b>{E(x["card_t"])}</b><time datetime="{x["date"]}">{jour(x["date"])}</time></a></li>' for x in items[:3]) + '</ul><p><a href="actus/">Toutes les actus</a></p><!--/actus-->\n'
+        carte(x, "actus/") for x in items[:3]) + '</ul><p><a href="actus/">Toutes les actus</a></p><!--/actus-->\n'
     if "<!--actus-->" in s:
         s = re.sub(r"<!--actus-->.*?<!--/actus-->\n?", lambda m: bloc, s, flags=re.S)
     else:
@@ -83,6 +95,8 @@ def sitemap(url, d):
         sm = sm.replace("</urlset>", f"<url><loc>https://pdfdemarches.fr/actus/</loc><lastmod>{d}</lastmod><priority>0.7</priority></url></urlset>")
     open(ROOT + "sitemap.xml", "w").write(sm)
 
+if __name__ == "__main__" and sys.argv[1:] == ["--listes"]:
+    items = json.load(open(ROOT + "actus/actus.json")); index(items); accueil(items); print("listes refaites"); sys.exit()
 if __name__ == "__main__":
     g = json.load(open(sys.argv[1]))
     url, n = page(g)
