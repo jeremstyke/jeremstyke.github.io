@@ -84,7 +84,7 @@ def main():
     os.makedirs(P("agences"), exist_ok=True)
     open(P("agences", "index.html"), "w", encoding="utf-8").write(gabarit(
         "Trouver mon agence Caf, CPAM, France Travail, impôts : adresse et avis", "Adresse, horaires, téléphone et avis des usagers sur les accueils Caf, CPAM, France Travail, centres des impôts et préfectures, partout en France.",
-        "agences/", "Trouver mon agence", "Adresse, horaires, téléphone et avis des usagers, pour chaque accueil près de chez vous.", liste(AGENCES), "Agences"))
+        "agences/", "Trouver mon agence", "Adresse, horaires, téléphone et avis des usagers, pour chaque accueil près de chez vous.", '<div id="dm-loc"></div>\n<h2>Toutes les agences par administration</h2>' + liste(AGENCES), "Agences"))
     os.makedirs(P("outils"), exist_ok=True)
     corps = "".join(f"<h2>{t}</h2>{liste(it)}" for t, it in OUTILS)
     open(P("outils", "index.html"), "w", encoding="utf-8").write(gabarit(
