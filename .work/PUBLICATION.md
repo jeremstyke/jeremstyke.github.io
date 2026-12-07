@@ -2,7 +2,7 @@
 
 ## PUBS (7 déc 2026, Jeremy)
 - Une seule bannière AdSense par page pour l'instant (gérée par consent.js). Plus tard : rail latéral, interstitiel, ancre en haut.
-- Aucune pub sur les pages avec des liens affiliés : tout lien affilié ajouté doit porter rel="sponsored" (consent.js bloque alors la pub).
+- La pub reste aussi sur les pages avec des liens affiliés (décision du 7 déc, 23h16). Les liens affiliés portent rel="sponsored".
 
 Réorganisé le 22 nov 2026 à la demande de Jeremy : une seule source de règles pour toutes les tâches programmées.
 Ce fichier est lu par 4 tâches : « Publication : sites affiliés », « Publication : autres sites », « Entretien du samedi », « Entretien du dimanche ».
