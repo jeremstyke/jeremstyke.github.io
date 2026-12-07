@@ -23,6 +23,28 @@
 - [x] logement-passoire-thermique-droits-locataire/ | Locataire d'une passoire thermique (DPE F ou G) : quels sont vos droits ? | « passoire thermique locataire » 70/mois ; interdiction de location (G depuis 2025, F en 2028), décence, demande de travaux (modèle demande-travaux-proprietaire), gel du loyer, ADIL
 - [x] diagnostics-vente-documents-notaire/ | Vendre son logement : les documents et diagnostics à donner au notaire | dossier de diagnostic technique, copropriété, délais, lien vers le test des diagnostics de Diagnostic Logement
 
+# CV PAR MÉTIER (7 déc 2026, demande de Jeremy : le CV est l'outil le plus utilisé du site). Au passage de 19h30 SEULEMENT, la page PDF Démarches du jour est le premier « - [ ] » de cette section (les 2 autres passages suivent l'ordre normal). Même format que les guides cv-* existants (cv-aide-soignant, cv-cariste...) : vrais intitulés de poste, compétences et qualités recherchées lues dans les fiches métier de France Travail, exemple de titre et d'accroche, 2 ou 3 exemples d'expériences rédigées, formations ou permis utiles, erreurs à éviter, bouton vers /creer-un-cv/ en haut et en bas, lien vers /lettre-de-motivation/. Jamais de salaire inventé.
+- [ ] cv-aide-a-domicile/ | CV aide à domicile | missions, qualités, sans diplôme possible, lien auxiliaire de vie
+- [ ] cv-assistante-maternelle/ | CV assistante maternelle | agrément PMI, expérience avec enfants
+- [ ] cv-atsem/ | CV ATSEM | concours, CAP AEPE
+- [ ] cv-secretaire/ | CV secrétaire | logiciels, accueil, standard
+- [ ] cv-comptable/ | CV comptable | logiciels comptables, BTS CG, DCG
+- [ ] cv-agent-accueil/ | CV agent d'accueil | accueil physique et téléphonique, langues
+- [ ] cv-employe-libre-service/ | CV employé libre-service (mise en rayon) | grande distribution, horaires
+- [ ] cv-boulanger/ | CV boulanger | CAP, horaires de nuit
+- [ ] cv-electricien/ | CV électricien | habilitations électriques, CAP/BP
+- [ ] cv-macon/ | CV maçon | chantier, CAP, permis
+- [ ] cv-plombier/ | CV plombier chauffagiste | dépannage, certifications
+- [ ] cv-coiffeuse/ | CV coiffeur ou coiffeuse | CAP, BP, techniques
+- [ ] cv-estheticienne/ | CV esthéticienne | CAP, BTS, soins
+- [ ] cv-educateur-specialise/ | CV éducateur spécialisé | DEES, public accompagné
+- [ ] cv-animateur/ | CV animateur (BAFA) | BAFA, BPJEPS, périscolaire
+- [ ] cv-chauffeur-poids-lourd/ | CV chauffeur poids lourd | permis C, CE, FIMO, FCO
+- [ ] cv-mecanicien-auto/ | CV mécanicien automobile | CAP, diagnostic
+- [ ] cv-jardinier-paysagiste/ | CV jardinier paysagiste | CAPA, entretien espaces verts
+- [ ] cv-assistante-dentaire/ | CV assistante dentaire | titre d'assistant dentaire
+- [ ] cv-agent-de-production/ | CV agent de production | industrie, intérim, travail en équipe
+
 # MOMENTS DE VIE (demande de Jeremy du 7 déc 2026 : « ajouter toutes les démarches pour un bébé, un mariage, un PACS, la vieillesse, etc. »). PRIORITÉ : ces guides passent juste après les pages saisonnières dont la date est venue, dans l'ordre, un par jour. Chaque guide : liste claire des démarches dans l'ordre chronologique (avec délais), pièces à fournir, où le faire (lien officiel), ce qui se fait en ligne, et les outils utiles de PDF Démarches (scanner, réduire un PDF, modèles de courrier, Comprendre un courrier). Montants et délais lus uniquement sur service-public.fr, caf.fr, ameli.fr, lassuranceretraite.fr, impots.gouv.fr, legifrance. Maillage : chaque guide d'une famille (bébé, couple, retraite, décès) renvoie vers les autres guides de la même famille déjà publiés, et le dernier publié de chaque famille devient la page « tout savoir » de la famille (une liste de liens en tête). Quand les 4 familles ont au moins 3 guides, crée une page /demarches-moments-de-vie/ qui les regroupe, avec un lien depuis l'accueil et le hub des guides.
 - [x] demarches-naissance-bebe/ | Naissance d'un bébé : toutes les démarches, dans l'ordre | déclaration en mairie (délai), livret de famille, sécurité sociale et mutuelle, CAF (prime de naissance, PAJE), congés, mode de garde ; page « tout savoir » de la famille bébé
 - [x] declaration-de-naissance/ | Déclarer la naissance d'un enfant : délai, pièces et où | mairie du lieu de naissance, délai légal, déclaration par la maternité, nom de famille
