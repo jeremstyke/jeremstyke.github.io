@@ -5,7 +5,7 @@ SITE = D + "/site/"
 DATE = "2026-11-29"
 AD_IN = ''  # 29 nov 2026 : blocs AdSense manuels retirés
 AD_MX = ''
-CV = '<a class="card" href="https://cvlibre.com/creer-un-cv/?utm_source=demarches"><b>Créer un CV gratuit</b><span>PDF léger, prêt à envoyer</span></a>'
+CV = '<a class="card" href="/creer-un-cv/"><b>Créer un CV gratuit</b><span>PDF léger, prêt à envoyer</span></a>'
 
 def card(h, t, s): return f'<a class="card" href="{h}"><b>{t}</b><span>{s}</span></a>'
 def liens(items): return '<div class="box liens-utiles"><b>Sur le même sujet</b><ul>' + "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in items) + "</ul></div>"
