@@ -1,5 +1,5 @@
 # Guides à venir pour Démarches (pdfdemarches.fr), un par jour
-# Lien avec Vieillir chez soi (site frère de Jeremy, https://vieillir-chez-soi.fr) : dans un guide qui concerne les seniors, la retraite, la MDPH, l'APA ou l'adaptation du logement, ajoute 1 lien utile vers la page la plus proche de Vieillir chez soi (ex. https://vieillir-chez-soi.fr/aides-adapter-logement-senior/, https://vieillir-chez-soi.fr/teleassistance-comment-ca-marche/ ; vérifie que la page existe dans .work/vieillirchezsoi/src/). Pas de lien forcé dans les autres guides.
+# Vieillir chez soi est FERMÉ depuis le 7 déc 2026 : plus aucun lien vers vieillir-chez-soi.fr ni vers les autres sites fermés de Jeremy. Seul site frère : Qui offre à qui (https://qui-offre-a-qui.fr), à lier seulement quand c'est vraiment utile (cadeau de naissance, de mariage, fête de famille).
 # Format : - [ ] slug/ | question visée | angle et organismes concernés
 # Priorité : failles (messages d'erreur et limites précises, très peu de bonnes réponses en ligne). Une donnée (taille max, format) seulement si elle est lue sur le site officiel ou sur service-public.fr ; sinon dis qu'elle n'est pas publiée et donne la marche à suivre.
 # Quand il reste moins de 10 lignes « - [ ] », ajoute 20 nouvelles questions précises (messages d'erreur, tailles max, formats, pièces par démarche) en évitant tout doublon avec guides/.
@@ -22,6 +22,34 @@
 - [x] modèle : refus-augmentation-loyer-dpe-f-g/ | lettre au propriétaire pour refuser une hausse de loyer dans un logement classé F ou G | gel des loyers des passoires depuis 2022, révision annuelle et renouvellement
 - [x] logement-passoire-thermique-droits-locataire/ | Locataire d'une passoire thermique (DPE F ou G) : quels sont vos droits ? | « passoire thermique locataire » 70/mois ; interdiction de location (G depuis 2025, F en 2028), décence, demande de travaux (modèle demande-travaux-proprietaire), gel du loyer, ADIL
 - [x] diagnostics-vente-documents-notaire/ | Vendre son logement : les documents et diagnostics à donner au notaire | dossier de diagnostic technique, copropriété, délais, lien vers le test des diagnostics de Diagnostic Logement
+
+# MOMENTS DE VIE (demande de Jeremy du 7 déc 2026 : « ajouter toutes les démarches pour un bébé, un mariage, un PACS, la vieillesse, etc. »). PRIORITÉ : ces guides passent juste après les pages saisonnières dont la date est venue, dans l'ordre, un par jour. Chaque guide : liste claire des démarches dans l'ordre chronologique (avec délais), pièces à fournir, où le faire (lien officiel), ce qui se fait en ligne, et les outils utiles de PDF Démarches (scanner, réduire un PDF, modèles de courrier, Comprendre un courrier). Montants et délais lus uniquement sur service-public.fr, caf.fr, ameli.fr, lassuranceretraite.fr, impots.gouv.fr, legifrance. Maillage : chaque guide d'une famille (bébé, couple, retraite, décès) renvoie vers les autres guides de la même famille déjà publiés, et le dernier publié de chaque famille devient la page « tout savoir » de la famille (une liste de liens en tête). Quand les 4 familles ont au moins 3 guides, crée une page /demarches-moments-de-vie/ qui les regroupe, avec un lien depuis l'accueil et le hub des guides.
+- [ ] demarches-naissance-bebe/ | Naissance d'un bébé : toutes les démarches, dans l'ordre | déclaration en mairie (délai), livret de famille, sécurité sociale et mutuelle, CAF (prime de naissance, PAJE), congés, mode de garde ; page « tout savoir » de la famille bébé
+- [ ] declaration-de-naissance/ | Déclarer la naissance d'un enfant : délai, pièces et où | mairie du lieu de naissance, délai légal, déclaration par la maternité, nom de famille
+- [ ] reconnaissance-anticipee-enfant/ | Reconnaissance anticipée d'un enfant : comment faire | parents non mariés, mairie, pièces, après la naissance
+- [ ] prime-naissance-caf/ | Prime de naissance CAF : montant, conditions et demande | déclaration de grossesse, ressources, date de versement, PAJE
+- [ ] conge-paternite/ | Congé paternité et d'accueil de l'enfant : durée et démarches | prévenir l'employeur, indemnités ameli, indépendants
+- [ ] conge-maternite-demarches/ | Congé maternité : durée, indemnités et démarches | déclaration de grossesse, ameli, employeur
+- [ ] rattacher-enfant-securite-sociale/ | Rattacher son bébé à la Sécurité sociale et à la mutuelle | ameli, carte Vitale des parents, mutuelle
+- [ ] aide-mode-de-garde-cmg/ | Aide pour faire garder son enfant (CMG) : assistante maternelle, crèche | complément de libre choix du mode de garde, Pajemploi, crédit d'impôt
+- [ ] carte-identite-passeport-bebe/ | Carte d'identité ou passeport pour un bébé : démarches | ANTS, présence de l'enfant, photo d'un bébé (lien photo identité)
+- [ ] demarches-mariage/ | Se marier : toutes les démarches à la mairie | dossier de mariage, pièces, publication des bans, témoins, délais ; page « tout savoir » de la famille couple
+- [ ] changer-de-nom-apres-mariage/ | Changer de nom après le mariage : papiers et organismes à prévenir | nom d'usage, carte d'identité, banque, CAF, impôts, employeur (lien modèle de courrier)
+- [ ] se-pacser-demarches/ | Se pacser : démarches en mairie ou chez le notaire | convention, pièces, rendez-vous, coût, effets
+- [ ] pacs-ou-mariage-differences/ | PACS ou mariage : les différences pour les papiers, les impôts et l'héritage | impôts, succession, nom, logement
+- [ ] rompre-un-pacs/ | Rompre un PACS : comment faire | déclaration conjointe ou signification, mairie ou notaire, conséquences
+- [ ] mariage-pacs-impots-caf/ | Mariage ou PACS : prévenir les impôts et la CAF | déclaration commune, changement de situation en ligne, délais
+- [ ] separation-demarches/ | Séparation : les démarches CAF, impôts, logement et banque | changement de situation, pension alimentaire (ARIPA), compte joint
+- [ ] demarches-retraite/ | Partir à la retraite : toutes les démarches, dans l'ordre | demande unique en ligne, quand la faire, pièces, retraite complémentaire ; page « tout savoir » de la famille retraite
+- [ ] demander-sa-retraite-en-ligne/ | Demander sa retraite en ligne : pas à pas | info-retraite.fr, délai, pièces à numériser (lien scanner et réduire un PDF)
+- [ ] minimum-vieillesse-aspa/ | Minimum vieillesse (ASPA) : montant, conditions et demande | ressources, récupération sur succession, formulaire
+- [ ] demande-apa/ | Demander l'APA : aide pour une personne âgée dépendante | département, grille AGGIR, à domicile ou en établissement, dossier
+- [ ] entree-ehpad-dossier/ | Entrer en EHPAD : dossier, aides et démarches | dossier unique, APL, aide sociale à l'hébergement, réduction d'impôt
+- [ ] tutelle-curatelle-demarches/ | Tutelle ou curatelle : comment protéger un proche | juge des contentieux de la protection, certificat médical, habilitation familiale
+- [ ] demarches-deces/ | Décès d'un proche : les démarches dans l'ordre | déclaration, organismes à prévenir, délais, banque ; page « tout savoir » de la famille décès
+- [ ] pension-de-reversion/ | Pension de réversion : conditions et demande | demande en ligne, régimes, ressources
+- [ ] capital-deces/ | Capital décès : qui y a droit et comment le demander | ameli, délais, pièces
+- [ ] demarches-demenagement/ | Déménagement : tous les organismes à prévenir | service en ligne de changement d'adresse, CAF, impôts, énergie, carte grise (lien guide carte grise)
 
 # PRIORITÉ (règle du 29 nov 2026, plan de Jeremy) : ces sujets passent avant tous les autres, dans l'ordre. Chaque guide relie son outil, sa page d'organisme et un modèle ou un calculateur utile, dans un encart <div class="box liens-utiles"> comme les pages existantes.
 # PAGES SAISONNIÈRES (règle du 1er déc 2026, Jeremy) : pages pratiques liées à un moment de l'année, mises à jour chaque année à la MÊME adresse (slug sans année, année dans le titre). Elles passent en tête, dans cet ordre, chacune à sa date : si la date indiquée sur une ligne n'est pas encore venue, saute-la et prends la ligne « - [ ] » suivante. Montants et dates uniquement lus sur caf.fr, service-public.fr, impots.gouv.fr ou legifrance ; si une date n'est pas encore officielle, dis-le et donne la date habituelle de façon prudente. Chaque page relie l'outil ou le modèle utile.
