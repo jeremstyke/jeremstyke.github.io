@@ -138,7 +138,7 @@ def habiller(base, titre, desc, url, main, ld, prof):
     if prof == 2:
         s = s.replace('"../', '"../../')
     s = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>", s, count=1, flags=re.S)
-    s = re.sub(r'<script src="[^"]*questions\.js[^"]*" defer></script>', '<script src="/assets/avis.js?v=1" defer></script>', s)
+    s = re.sub(r'<script src="[^"]*questions\.js[^"]*" defer></script>', '<script src="/assets/avis.js?v=2" defer></script>', s)
     s = re.sub(r'<main class="wrap">.*?</main>', lambda m: main, s, flags=re.S)
     return s
 
