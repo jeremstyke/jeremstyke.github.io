@@ -1,3 +1,5 @@
+EN PAUSE (7 déc 2026, 14h, Jeremy) : aucune nouvelle page, site laissé en ligne tel quel. Voir RECENTRAGE SUR 3 SITES dans .work/PUBLICATION.md.
+
 RÉOUVERTURE DU 7 DÉC 2026 (Jeremy, 12h58, PRIORITAIRE sur tout ce qui suit) : Vieillir chez soi avait été fermé le matin du 7 déc puis rouvert. Hoplien, Adresse temporaire, Encarto et CVLibre sont FERMÉS : aucun lien vers eux, aucun script Encarto, jamais de lien hoplien.fr. Sites frères ouverts : Ma liste bébé, Ma liste mariage, Les oiseaux du jardin et Qui offre à qui. Rythme : 1 page par jour du lundi au samedi, faite par la tâche de publication de 9h30 (procédure ci-dessous) ; le dépôt jeremstyke/viellirchezsoi se synchronise depuis .work/vieillirchezsoi à chaque heure ; le dimanche contrôles.
 
 IMPORTANT : le site est en ligne sur https://vieillir-chez-soi.fr. Il est construit automatiquement (toutes les heures) dans le dépôt jeremstyke/viellirchezsoi à partir des sources de ce dossier. Le build lancé ici écrit seulement des renvois dans vieillirchezsoi/ (ancienne adresse) : c'est normal.
