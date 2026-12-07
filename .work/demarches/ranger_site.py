@@ -54,6 +54,7 @@ OUTILS = [
         ("/compresser-photo/", "Compresser une photo", "JPG ou PNG trop lourd"), ("/modifier-pdf/", "Modifier un PDF", "Écrire, remplir et signer"),
         ("/remplir-un-pdf/", "Remplir un PDF", "Formulaire ou Cerfa"), ("/signer-un-pdf/", "Signer un PDF", "Sans imprimer"),
         ("/scanner-un-document/", "Scanner un document", "Avec votre téléphone, sans appli"), ("/heic-en-jpg/", "Convertir HEIC en JPG", "Photos d'iPhone refusées")]),
+    ("Réduire un PDF à une taille précise", [(f"/compresser-pdf-{t}/", f"PDF de {t.replace('-', ' ').replace('ko', 'Ko').replace('mo', 'Mo')}", "Pour un site qui limite le poids des fichiers") for t in ("100-ko", "200-ko", "300-ko", "500-ko", "1-mo", "2-mo", "5-mo")]),
     ("Emploi", [("/creer-un-cv/", "Créer mon CV", "Gratuit, avec l'IA"), ("/lettre-de-motivation/", "Lettre de motivation", "Gratuite, avec l'IA")]),
     ("Courriers et dossiers", [("/comprendre-un-courrier/", "Comprendre un courrier", "L'IA vous explique un courrier de la CAF, des impôts..."),
         ("/pack/", "Préparer mon dossier", "Tous les justificatifs au bon format"), ("/envoyer-des-documents/", "Envoyer des documents", "Par lien sécurisé, avec accusé de lecture"),

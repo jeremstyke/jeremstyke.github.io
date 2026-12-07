@@ -124,6 +124,36 @@ def maj(a):
     return f"{int(m.group(1))}/{m.group(2)}/{m.group(3)}" if m else ""
 
 
+def slugifier(t):
+    import unicodedata
+    t = unicodedata.normalize("NFD", t or "").encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+
+
+def url_dep(T, dep):
+    return f"/{T['dir']}/departement/{slugifier(dep)}/"
+
+
+def resume_horaires(hs):
+    """« du lundi au vendredi de 8h30 à 12h et de 13h30 à 16h30 » pour les réponses de FAQ."""
+    out = []
+    for p in hs or []:
+        j1, j2 = (p.get("nom_jour_debut") or "").lower(), (p.get("nom_jour_fin") or "").lower()
+        jours = f"le {j1}" if (not j2 or j1 == j2) else f"du {j1} au {j2}"
+        pl = [f"de {heure(p.get('valeur_heure_debut_' + k))} à {heure(p.get('valeur_heure_fin_' + k))}" for k in ("1", "2") if p.get("valeur_heure_debut_" + k) and p.get("valeur_heure_fin_" + k)]
+        out.append(jours + (" " + " et ".join(pl) if pl else ""))
+    return "; ".join(out)
+
+
+def faq(qr):
+    """qr : [(question, réponse texte)] -> (html, objet FAQPage)."""
+    qr = [x for x in qr if x[1]]
+    if not qr:
+        return "", None
+    h = "<h2>Questions fréquentes</h2>" + "".join(f"<details><summary>{e(q)}</summary><p>{e(r)}</p></details>" for q, r in qr)
+    return h, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in qr]}
+
+
 def base_page(root):
     return open(os.path.join(root, "questions", "index.html"), encoding="utf-8").read()
 
@@ -135,8 +165,8 @@ def habiller(base, titre, desc, url, main, ld, prof):
     s = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m.group(1) + e(desc), s)
     s = re.sub(r'(<meta property="og:(?:title|image:alt)" content=")[^"]*', lambda m: m.group(1) + e(titre), s)
     s = s.replace(f"{SITE}/questions/", url)
-    if prof == 2:
-        s = s.replace('"../', '"../../')
+    if prof > 1:
+        s = s.replace('"../', '"' + "../" * prof)
     s = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>", s, count=1, flags=re.S)
     s = re.sub(r'<script src="[^"]*questions\.js[^"]*" defer></script>', '<script src="/assets/avis.js?v=2" defer></script>', s)
     s = re.sub(r'<main class="wrap">.*?</main>', lambda m: main, s, flags=re.S)
@@ -170,9 +200,22 @@ def page_agence(base, a, voisins, T):
     delai = '<label class="ff">Délai de traitement de votre dernier dossier (facultatif)<select name="delai"><option value="">Choisir</option><option>moins d\'une semaine</option><option>1 à 2 semaines</option><option>2 à 4 semaines</option><option>1 à 2 mois</option><option>plus de 2 mois</option><option>je ne sais pas</option></select></label>' if T["dossier"] or a.get("type") == "prefecture" else ""
     autres = "".join(f'<li><a href="../{e(v["slug"])}/">{e(nom_court(v, T))}</a></li>' for v in voisins if v["slug"] != slug)
     lieu_txt = lieu_de(nom)
+    # 7 déc 2026 (Jeremy : « boost le SEO ») : questions fréquentes tirées des données officielles (rien d'inventé).
+    hs = a.get("horaires") or []
+    rdv = any(re.search(r"rendez-vous", p.get("commentaire") or "", re.I) for p in hs)
+    tels = a.get("telephone") or []
+    jours_ouv = {p.get("nom_jour_debut") for p in hs} | {p.get("nom_jour_fin") for p in hs}
+    samedi = any(p.get("nom_jour_debut") == "Samedi" or p.get("nom_jour_fin") == "Samedi" for p in hs)
+    fq_html, fq_ld = faq([
+        (f"Quels sont les horaires de {court} ?", (f"L'accueil est ouvert {resume_horaires(hs)}." + (" Uniquement sur rendez-vous." if rdv else "")) if hs else ""),
+        (f"Quelle est l'adresse de {court} ?", f"L'accueil se trouve à cette adresse : {adr}." if adr else ""),
+        (f"Comment joindre {court} par téléphone ?", ("Appelez le " + tels[0].get("valeur", "") + ((" (" + tels[0]["description"].rstrip(".") + ")") if tels[0].get("description") else "") + ".") if tels and tels[0].get("valeur") else ""),
+        (f"Faut-il un rendez-vous à {court} ?", "Oui, d'après l'annuaire officiel, cet accueil reçoit uniquement sur rendez-vous. Prenez rendez-vous avant de vous déplacer." if rdv else ""),
+        (f"L'accueil {court} est-il ouvert le samedi ?", ("Oui, l'accueil est ouvert le samedi." if samedi else "Non, d'après l'annuaire officiel, l'accueil n'est pas ouvert le samedi.") if hs else ""),
+    ])
     liens = "".join(f'<li><a href="{u}">{e(t)}</a></li>' for u, t in T["liens"])
     main = f'''<main class="wrap">
-<nav class="crumbs" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <a href="/{D}/">Avis {e(T["court"])}</a> › {e(ville)}</nav>
+<nav class="crumbs" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <a href="/{D}/">Avis {e(T["court"])}</a> › {('<a href="' + url_dep(T, dep) + '">' + e(dep) + '</a> › ') if (dep and a.get('type') != 'prefecture') else ''}{e(ville)}</nav>
 <h1>{e(court)}{(' (' + e(dep) + ')') if dep and a.get('type') != 'prefecture' else ''} : avis et infos pratiques</h1>
 <p class="lead">{e(nom)}. Adresse, horaires, téléphone, et ce qu'en disent les usagers.</p>
 {note}
@@ -184,6 +227,7 @@ def page_agence(base, a, voisins, T):
 <p class="note">Beaucoup d'accueils reçoivent seulement sur rendez-vous : vérifiez les horaires ci-dessus et prenez rendez-vous avant de vous déplacer.</p>
 <h2>Téléphone</h2>
 {tel_html(a.get("telephone"))}
+{fq_html}
 <h2>Les démarches les plus fréquentes</h2>
 <ul>{liens}</ul>
 <h2 id="avis">Avis des usagers</h2>
@@ -200,6 +244,7 @@ def page_agence(base, a, voisins, T):
 <p class="status" role="status" aria-live="polite"></p>
 </form>
 {('<h2>Les autres accueils ' + ((' : ' + e(dep)) if dep else '') + '</h2><ul class="av-autres">' + autres + '</ul>') if autres else ''}
+{('<p><a href="' + url_dep(T, dep) + '">Tous les accueils ' + e(T["court"]) + ' ' + e(dep) + ' : adresses et horaires</a></p>') if (dep and a.get('type') != 'prefecture') else ''}
 <p class="note">Adresse, horaires et téléphone : Annuaire de l'administration (Direction de l'information légale et administrative), licence ouverte{(', mis à jour le ' + maj(a)) if maj(a) else ''}. Les avis sont ceux des membres de PDF Démarches. Ce site n'est pas affilié à cette administration.</p>
 </div>
 </main>'''
@@ -215,8 +260,9 @@ def page_agence(base, a, voisins, T):
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Accueil", "item": SITE + "/"},
             {"@type": "ListItem", "position": 2, "name": f"Avis {T['court']}", "item": f"{SITE}/{D}/"},
-            {"@type": "ListItem", "position": 3, "name": court, "item": url}]},
-        office]}
+            *([{"@type": "ListItem", "position": 3, "name": dep, "item": SITE + url_dep(T, dep)}] if (dep and a.get("type") != "prefecture") else []),
+            {"@type": "ListItem", "position": 4 if (dep and a.get("type") != "prefecture") else 3, "name": court, "item": url}]},
+        office] + ([fq_ld] if fq_ld else [])}
     return habiller(base, titre, desc, url, main, ld, 2), url
 
 
@@ -232,7 +278,8 @@ def page_hub(base, ags, T):
             moy, n = stats(a.get("avis") or [])
             info = f" <small>{moy:.1f}/5 ({n} avis)</small>" if n >= MIN_NOTE else (f" <small>{n} avis</small>" if n else "")
             lis += f'<li><a href="{e(a["slug"])}/">{e(ville_de(a))}</a>{info}</li>'
-        blocs += f'<section class="av-dep" data-dep="{e(d.lower())}"><h2>{e(d)}</h2><ul class="av-autres">{lis}</ul></section>'
+        titre_d = f'<a href="departement/{slugifier(d)}/">{e(d)}</a>' if (d != "Autres" and T["dir"] != "avis-prefecture") else e(d)
+        blocs += f'<section class="av-dep" data-dep="{e(d.lower())}"><h2>{titre_d}</h2><ul class="av-autres">{lis}</ul></section>'
     url = f"{SITE}/{D}/"
     autres_types = " · ".join(f'<a href="/{t["dir"]}/">{e(t["court"])}</a>' for k, t in TYPES.items() if t["dir"] != D)
     main = f'''<main class="wrap">
@@ -249,6 +296,57 @@ def page_hub(base, ags, T):
         {"@type": "ListItem", "position": 1, "name": "Accueil", "item": SITE + "/"},
         {"@type": "ListItem", "position": 2, "name": f"Avis {T['court']}", "item": url}]}]}
     return habiller(base, T["hub"], desc, url, main, ld, 1)
+
+
+def page_dep(base, dep, ags, T):
+    """7 déc 2026 : une page par département (« CAF Isère : adresses, horaires »), recherches très fréquentes."""
+    D, court = T["dir"], T["court"]
+    url = SITE + url_dep(T, dep)
+    ags = sorted(ags, key=lambda x: ville_de(x))
+    cartes = ""
+    for a in ags:
+        moy, n = stats(a.get("avis") or [])
+        adr = ", ".join(x for x in [a.get("adresse"), " ".join(x for x in [a.get("code_postal"), re.sub(r"\s+Cedex.*$", "", a.get("commune") or "", flags=re.I)] if x)] if x)
+        tel = ((a.get("telephone") or [{}])[0] or {}).get("valeur")
+        hr = resume_horaires(a.get("horaires"))
+        cartes += (f'<a class="card" href="../../{e(a["slug"])}/"><b>{e(nom_court(a, T))}</b><span>{e(adr)}</span>'
+                   + (f'<span>Ouvert {e(hr)}</span>' if hr else "") + (f'<span>Téléphone : {e(tel)}</span>' if tel else "")
+                   + (f'<span>{etoiles(moy)} {moy:.1f}/5 ({n} avis)</span>' if n >= MIN_NOTE else "") + "</a>")
+    tel0 = next((((a.get("telephone") or [{}])[0] or {}).get("valeur") for a in ags if a.get("telephone")), None)
+    villes = ", ".join(ville_de(a) for a in ags[:12]) + ("..." if len(ags) > 12 else "")
+    fq_html, fq_ld = faq([
+        (f"Combien y a-t-il d'accueils {court} en {dep} ?", f"Il y a {len(ags)} accueil{'s' if len(ags) > 1 else ''} {court} en {dep} : {villes}."),
+        (f"Comment joindre {T['org']} en {dep} ?", f"Par téléphone au {tel0}, ou en vous rendant dans l'un des {len(ags)} accueils listés sur cette page (vérifiez les horaires et si un rendez-vous est nécessaire)." if tel0 else ""),
+        (f"Comment trouver l'accueil {court} le plus proche de chez moi ?", "Tapez votre code postal ou appuyez sur « Me localiser » en haut de cette page : le site affiche l'accueil le plus proche, ses horaires du jour et la distance."),
+    ])
+    titre = f"{court} {dep} : adresses, horaires et avis"
+    if len(titre) > 65:
+        titre = f"{court} {dep} : adresses et horaires"
+    desc = f"Les {len(ags)} accueils {court} en {dep} ({villes[:80]}) : adresse, horaires d'ouverture, téléphone et avis des usagers."
+    typ = next(k for k, v in TYPES.items() if v is T)
+    main = f'''<main class="wrap">
+<nav class="crumbs" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <a href="/{D}/">Avis {e(court)}</a> › {e(dep)}</nav>
+<h1>{e(court)} {e(dep)} : adresses, horaires et avis</h1>
+<p class="lead">Les {len(ags)} accueil{"s" if len(ags) > 1 else ""} {e(court)} en {e(dep)}, avec leur adresse, leurs horaires d'ouverture, leur téléphone et l'avis des usagers.</p>
+<div id="dm-loc" data-type="{e(typ)}"></div>
+<div class="content">
+<h2>Les accueils {e(court)} en {e(dep)}</h2>
+<div class="grid">{cartes}</div>
+{fq_html}
+<h2>Les démarches les plus fréquentes</h2>
+<ul>{"".join(f'<li><a href="{u}">{e(t)}</a></li>' for u, t in T["liens"])}</ul>
+<p><a href="/{D}/">Tous les accueils {e(court)} de France</a></p>
+<p class="note">Adresses, horaires et téléphones : Annuaire de l'administration (DILA), licence ouverte. Ce site n'est pas affilié à cette administration.</p>
+</div>
+</main>'''
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Accueil", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": f"Avis {court}", "item": f"{SITE}/{D}/"},
+            {"@type": "ListItem", "position": 3, "name": dep, "item": url}]},
+        {"@type": "ItemList", "name": f"{court} {dep}", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/{D}/{a['slug']}/", "name": nom_court(a, T)} for i, a in enumerate(ags)]}]
+        + ([fq_ld] if fq_ld else [])}
+    return habiller(base, titre, desc, url, main, ld, 3), url
 
 
 def main():
@@ -271,6 +369,15 @@ def main():
             os.makedirs(d, exist_ok=True)
             open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(s)
             urls.append(url)
+        if typ != "prefecture":
+            for dep, lst in par_dep.items():
+                if not dep:
+                    continue
+                s_, url = page_dep(base, dep, lst, T)
+                d = os.path.join(root, T["dir"], "departement", slugifier(dep))
+                os.makedirs(d, exist_ok=True)
+                open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(s_)
+                urls.append(url)
         open(os.path.join(root, T["dir"], "index.html"), "w", encoding="utf-8").write(page_hub(base, ags, T))
         urls.append(f"{SITE}/{T['dir']}/")
         total += len(ags)
