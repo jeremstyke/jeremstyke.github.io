@@ -22,6 +22,15 @@ def menu(s):
         return m.group(1) + MENU + (lang.group(0) if lang else "") + "</nav>"
     return re.sub(r'(<nav class="main"[^>]*>)(.*?)</nav>', rep, s, count=1, flags=re.S)
 
+PIED = ('<nav class="pied-portes" aria-label="Rubriques">' + "".join(f'<a href="{u}">{t}</a>' for u, _, t, _ in PORTES) + '</nav>\n'
+        '<nav class="pied-site" aria-label="Le site"><a href="/a-propos/">À propos</a><a href="mailto:contact@pdfdemarches.fr" rel="noopener">Contact</a>'
+        '<a href="/mentions-legales/">Mentions légales</a><a href="/confidentialite/">Confidentialité</a><a href="/conditions-de-vente/">Conditions de vente</a>'
+        '<a href="#" onclick="if(window.cvlCookies)cvlCookies();return false">Cookies</a></nav>')
+
+def pied(s):
+    # 7 déc 2026 (Jeremy : « le pied de page est horrible, trop de trucs ») : 5 portes + liens légaux, au lieu de 6 colonnes de liens.
+    return re.sub(r'<div class="cols">.*?</div></div>', lambda m: PIED, s, count=1, flags=re.S)
+
 def gabarit(titre, desc, url, h1, lead, corps, crumb):
     s = open(P("questions", "index.html"), encoding="utf-8").read()
     s = re.sub(r"<title>.*?</title>", f"<title>{titre}</title>", s, count=1)
@@ -60,7 +69,7 @@ def main():
             if not f.endswith(".html"): continue
             p = os.path.join(d, f); s = open(p, encoding="utf-8").read()
             if 'http-equiv="refresh"' in s or '<nav class="main"' not in s: continue
-            t = menu(s)
+            t = pied(menu(s))
             if t != s: open(p, "w", encoding="utf-8").write(t); n += 1
     # Accueil : 5 tuiles
     h = open(P("index.html"), encoding="utf-8").read()
