@@ -135,3 +135,16 @@
 - [ ] recours-france-travail/ | modèle de recours auprès de France Travail | contester une décision, médiateur régional, délai
 - [ ] demande-remboursement-trop-percu/ | lettre pour demander un remboursement | trop-perçu, prélèvement en double, produit non livré
 - [ ] signalement-logement-indecent/ | lettre au propriétaire pour un logement indécent | critères de décence, demande de travaux, CAF et ADIL
+
+## CRÉER SON ENTREPRISE (7 déc 2026, rub "entreprise", à publier en priorité, 1 par jour dans les 3 guides PDF)
+Taux 2026 vérifiés : cotisations 12,3 / 21,2 / 25,6 (BNC) / 23,2 (Cipav) ; ACRE 50 % avant le 1/7/2026, 25 % ensuite, demande sous 60 jours ; plafonds CA 203 100 / 83 600 ; franchise TVA 85 000 / 37 500.
+Chaque guide renvoie vers /creer-mon-entreprise/ et /calculateurs/charges-micro-entrepreneur/. Pas de lien affilié tant que Jeremy n'est pas accepté (Shine, Qonto sur Affilae/Awin).
+- [ ] creer-micro-entreprise-etape-par-etape (guichet unique INPI, gratuit)
+- [ ] acre-micro-entrepreneur-2026 (conditions, demande, nouveaux taux)
+- [ ] declarer-chiffre-affaires-urssaf (mensuel ou trimestriel, même à 0 €, pénalités)
+- [ ] plafond-micro-entreprise-tva-2026 (plafonds et franchise de TVA)
+- [ ] facture-auto-entrepreneur-mentions-obligatoires
+- [ ] versement-liberatoire-ou-bareme (quand c'est intéressant)
+- [ ] micro-entreprise-et-chomage-are (cumul ARE, ARCE)
+- [ ] cfe-micro-entrepreneur (exonération sous 5 000 €)
+- [ ] fermer-sa-micro-entreprise
