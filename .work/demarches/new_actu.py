@@ -37,6 +37,7 @@ def page(g):
     assert "—" not in s and "–" not in s, "tiret long interdit"
     os.makedirs(ROOT + "actus/" + g["slug"], exist_ok=True)
     open(ROOT + "actus/" + g["slug"] + "/index.html", "w").write(s)
+    import subprocess; subprocess.run(["python3", __file__.rsplit("/", 1)[0] + "/fix_hero_img.py", ROOT + "actus/" + g["slug"] + "/index.html"])  # image en tête = image de la page
     return URL, len(re.sub(r"<[^>]+>", " ", g["lead"] + g["content"]).split())
 
 def index(items):

@@ -37,6 +37,7 @@ assert "—" not in s and "–" not in s, "tiret long interdit"
 import os
 os.makedirs(ROOT + "guides/" + g["slug"], exist_ok=True)
 open(ROOT + "guides/" + g["slug"] + "/index.html", "w").write(s)
+import subprocess; subprocess.run(["python3", __file__.rsplit("/", 1)[0] + "/fix_hero_img.py", ROOT + "guides/" + g["slug"] + "/index.html"])  # image en tête = image de la page
 # carte en tête de l'index des guides
 ix = open(ROOT + "guides/index.html").read()
 card = f'<a class="card" href="../guides/{g["slug"]}/"><b>{E(g["card_t"])}</b><span>{E(g["card_s"])}</span></a>'
