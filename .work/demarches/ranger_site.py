@@ -75,6 +75,18 @@ def main():
     # Accueil : 5 tuiles
     h = open(P("index.html"), encoding="utf-8").read()
     h = re.sub(r'<nav class="cats".*?</nav>', TUILES, h, count=1, flags=re.S)
+    # 7 déc 2026 (Jeremy) : on choisit d'abord son administration, l'outil (réglé pour elle) vient ensuite.
+    if h.index('id="organismes"') > h.index('<div class="tool" id="outils"'):
+        j = h.index('<h2 id="organismes">'); g = h.index('<div class="grid">', j); k = h.index("</div>", g) + 6
+        intro, grille = h[j:g], h[g:k]
+        cartes = re.findall(r'<a class="card".*?</a>', grille)
+        bloc = (intro.replace("<h2 ", '<h2 style="margin-top:6px" ') + '<div class="grid">' + "".join(cartes[:8]) + "</div>"
+                + (f'<details class="repli"><summary>Voir les {len(cartes) - 8} autres administrations</summary><div class="grid">' + "".join(cartes[8:]) + "</div></details>" if len(cartes) > 8 else "")
+                + '\n<h2 id="reduire" style="margin-top:22px">Ou réduisez directement votre fichier</h2>\n')
+        h = h[:j] + h[k:]
+        t = h.index('<div class="tool" id="outils"')
+        h = h[:t] + bloc + h[t:]
+    h = h.replace('<p class="mdh-tool">Réduire ou convertir un fichier :</p>', "")
     open(P("index.html"), "w", encoding="utf-8").write(h)
     # Démarches (/guides/) : accès aux questions, actus et organismes
     g = open(P("guides", "index.html"), encoding="utf-8").read()
