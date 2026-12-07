@@ -34,6 +34,10 @@ Tout le site est gratuit : outils PDF, modèles de lettres à remplir, calculate
 - [Convertir HEIC en JPG](https://pdfdemarches.fr/heic-en-jpg/): Convertissez les photos HEIC de votre iPhone en JPG accepté partout, avec la taille de votre choix. Gratuit, sans installation, sans envoi.
 - [Compresser une photo ou une image](https://pdfdemarches.fr/compresser-photo/): Réduisez le poids d'une photo ou d'une image à la taille voulue (100 Ko, 200 Ko, 1 Mo...). JPG, PNG et HEIC acceptés. Gratuit, sans inscription, sans envoi.
 
+## Questions-réponses sur les démarches
+Rubrique https://pdfdemarches.fr/questions/ : questions sur la CAF, les impôts, France Travail, la retraite, les papiers, avec une réponse vérifiée sur les sites officiels et les réponses de membres.
+<!--questions--><!--/questions-->
+
 ## Comprendre un courrier reçu
 - [Comprendre un courrier administratif](https://pdfdemarches.fr/comprendre-un-courrier/): gratuit (2 explications par jour et par appareil, sans limite avec le compte) : la personne colle le texte d'un courrier reçu (CAF, impôts, France Travail...) ou le prend en photo (jusqu'à 5 photos, ou un PDF) et l'IA explique ce qu'il veut dire, la date limite, quoi faire, et prépare la réponse.
 

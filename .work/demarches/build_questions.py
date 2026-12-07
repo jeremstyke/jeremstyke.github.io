@@ -154,6 +154,13 @@ def main():
             liste += f"<h3>{e(CATS.get(c, 'Autres démarches'))}</h3><ul class=\"q-list\">" + "".join(f'<li><a href="{e(q["slug"])}/">{e(q["titre"])}</a><small>{e(resume(q.get("reponse") or q["question"], 110))}</small></li>' for q in par[c]) + "</ul>"
         base = re.sub(r"<!--qliste-->.*?<!--/qliste-->", lambda m: "<!--qliste-->" + liste + "<!--/qliste-->", base, flags=re.S)
         open(idx_path, "w", encoding="utf-8").write(base)
+    # 7 déc 2026 : liste des questions dans llms.txt (pour que les IA les trouvent et les citent)
+    lt = os.path.join(root, "llms.txt")
+    if os.path.exists(lt) and qs:
+        x = open(lt, encoding="utf-8").read()
+        lignes = "\n".join(f"- [{q['titre']}]({SITE}/questions/{q['slug']}/): {resume(q.get('reponse') or q['question'], 150)}" for q in qs[:300])
+        x = re.sub(r"<!--questions-->.*?<!--/questions-->", lambda m: "<!--questions-->\n" + lignes + "\n<!--/questions-->", x, flags=re.S)
+        open(lt, "w", encoding="utf-8").write(x)
     # sitemap
     sm = os.path.join(root, "sitemap.xml")
     if os.path.exists(sm) and urls:
