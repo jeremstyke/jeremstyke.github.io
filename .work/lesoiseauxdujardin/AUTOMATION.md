@@ -1,3 +1,5 @@
+RÉOUVERTURE DU 7 DÉC 2026 (Jeremy, PRIORITAIRE sur tout ce qui suit) : le site avait été fermé le matin du 7 déc puis rouvert à 12h37, car c'est le meilleur site d'affiliation (53 visiteurs Google et 33 clics Amazon sur 30 jours). Vieillir chez soi, Ma liste bébé, Ma liste mariage, Hoplien, Adresse temporaire et Encarto sont FERMÉS : aucun lien vers eux, aucun script Encarto. Seul site frère : Qui offre à qui (pied de page, et l'assistant cadeaux https://qui-offre-a-qui.fr/trouver-un-cadeau/?src=oiseaux quand on parle d'un cadeau). Rythme : 1 page par jour du lundi au samedi (tâche de publication de 9h30), le dimanche contrôles.
+
 # Les oiseaux du jardin (https://lesoiseauxdujardin.fr)
 
 IMPORTANT (2 déc 2026) : le rythme de publication est fixé UNIQUEMENT par le planning de .work/PUBLICATION.md (1 page par jour ouvré au maximum). Les anciens rythmes ci-dessous (2 ou 3 pages par jour, 2e publication à 10h37) ne s'appliquent plus. Du 3 au 16 décembre 2026, les pages sont des fiches programmées (src/fiches_dec2026.py) : ne rien publier d'autre sur ce site ces jours-là.
