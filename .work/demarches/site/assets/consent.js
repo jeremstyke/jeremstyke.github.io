@@ -194,7 +194,7 @@
         var dom = location.hostname.replace(/^www\./, "");
         var d = document.createElement("div"); d.id = "dm-partage";
         d.style.cssText = "margin:30px 0 10px;border:1px solid #dfe3ea;border-radius:18px;background:#fff;box-shadow:0 6px 24px rgba(16,32,74,.08);overflow:hidden;display:flex;flex-wrap:wrap";
-        var h = (og ? '<div style="flex:1 1 240px;max-width:100%;min-height:140px;background:#eef2f6 url(\'' + og.replace(/'/g, "%27") + '\') center/cover no-repeat" role="img" aria-label="Aperçu du partage"></div>' : '') +
+        var h = (og ? '<div style="flex:1 1 240px;max-width:100%;aspect-ratio:1200/630;background:#eef2f6 url(\'' + og.replace(/'/g, "%27") + '\') center/cover no-repeat" role="img" aria-label="Aperçu du partage"></div>' : '') +
           '<div style="flex:999 1 300px;padding:16px 18px;min-width:0"><p style="margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.02em;color:#17784A">Cette page peut aider quelqu\'un ? Partagez-la</p>' +
           '<p style="margin:0 0 2px;font-weight:800;font-size:17px;line-height:1.3;color:#172033">' + titre.trim().replace(/</g, "&lt;") + '</p>' +
           '<p style="margin:0 0 12px;font-size:13px;color:#6b7385">' + dom + '</p><div style="display:flex;flex-wrap:wrap;gap:8px">';
