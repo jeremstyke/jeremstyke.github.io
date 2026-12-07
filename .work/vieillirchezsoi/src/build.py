@@ -294,7 +294,7 @@ def page(path, title, desc, body, schema=None, crumbs=None, prio='0.6', og=None,
 <p class="disc">{DISCLOSURE} Les informations de ce site sont générales et ne remplacent pas l'avis d'un médecin, d'un ergothérapeute ou d'un pharmacien. Les prix et les offres peuvent changer : vérifiez-les avant d'acheter. © {YEAR} {SITE}</p>
 </div></footer>
 <script>try{{if(localStorage.getItem("vcs_big")==="1")document.documentElement.classList.add("big")}}catch(e){{}}</script>
-<script src="{R}assets/app.js?v=3" defer></script>
+<script src="{R}assets/app.js?v=4" defer></script>
 </body>
 </html>
 '''
