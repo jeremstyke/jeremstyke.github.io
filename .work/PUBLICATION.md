@@ -9,6 +9,7 @@ RYTHME DES 6 SITES (7 déc 2026, 14h07, Jeremy, PRIORITAIRE sur TOUTES les autre
 - Ma liste bébé, Ma liste mariage et Vieillir chez soi : 1 page par jour chacun du lundi au samedi, au passage de 9h30 (Jeremy, 7 déc 2026, 14h07 : « ajoute leur une page par jour », remplace la pause décidée à 14h).
 - Fin février 2027 : le bilan compare les visiteurs Google de Ma liste bébé, Ma liste mariage et Vieillir chez soi, pour décider avec Jeremy lesquels garder.
 - Restent FERMÉS : Hoplien, Adresse temporaire, Jetbox Mail, Encarto, CVLibre, Diagnostic Logement.
+- MISE EN LIGNE OBLIGATOIRE (7 déc 2026) : la synchronisation automatique de GitHub (cron) saute souvent des heures. Après chaque push dans .work, déclenche toi-même la synchro du site concerné : `gh api -X POST repos/jeremstyke/<dépôt>/actions/workflows/sync.yml/dispatches -f ref=main` (demarches pour PDF Démarches, lesoiseauxdujardin, viellirchezsoi), attends la fin du déploiement Pages, puis vérifie la page en 200 AVANT IndexNow. Une page en 404 n'est pas publiée : dis-le.
 
 ## Règles communes (toutes les tâches)
 - Français, tutoie Jeremy dans le message final, sois très concis (il lit sur mobile).
