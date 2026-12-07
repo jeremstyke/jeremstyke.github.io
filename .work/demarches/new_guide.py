@@ -1,6 +1,6 @@
 # Crée un guide PDF Démarches à partir du gabarit guides/taille-max-fichier-france-travail/ (en-tête, outil, pied de page).
 # Usage : python3 new_guide.py <fichier_guide.json>
-# JSON : slug, title, desc, crumb, h1, lead, tool_mode, tool_size, tool_label, content (HTML entre l'outil et la FAQ),
+# JSON : slug, title, desc, crumb, h1, lead, tool_mode, tool_size, tool_label, tool_full (true = outil complet, sinon simple lien), content (HTML entre l'outil et la FAQ),
 #        rub (rubrique de l'index : fichiers, dossiers, dates, contact, logement, cv ; défaut fichiers),
 #        faq [[q, r], ...], sources (HTML du paragraphe « Vérifié le »), voir (HTML des cartes), card_t, card_s, date
 import html, json, re, sys
@@ -24,6 +24,10 @@ s = re.sub(r"<span>Taille maximum France Travail</span>", f"<span>{E(g['crumb'])
 s = re.sub(r"<h1>.*?</h1>", f"<h1>{E(g['h1'])}</h1>", s)
 s = re.sub(r'<p class="lead">.*?</p>', f'<p class="lead">{g["lead"]}</p>', s, flags=re.S)
 s = re.sub(r'data-mode="[^"]*" data-size="[^"]*" data-label="[^"]*"', f'data-mode="{g["tool_mode"]}" data-size="{g["tool_size"]}" data-label="{E(g["tool_label"])}"', s)
+# 7 déc 2026 (Jeremy) : l'outil complet seulement sur les guides de fichiers ("tool_full": true), sinon un simple lien
+if not g.get("tool_full"):
+    _u, _t = {"compress": ("/compresser-pdf/", "📄 Un fichier trop lourd pour le site ? <a href=\"{u}\">Réduisez votre PDF en ligne</a>, gratuit et sans envoi de vos fichiers."), "topdf": ("/photo-en-pdf/", "📷 Des papiers à envoyer en ligne ? <a href=\"{u}\">Transformez vos photos en PDF</a>, gratuit et sans envoi de vos fichiers."), "merge": ("/fusionner-pdf/", "📎 Plusieurs documents à envoyer ? <a href=\"{u}\">Rassemblez-les en un seul PDF</a>, gratuit et sans envoi de vos fichiers.")}.get(g.get("tool_mode"), ("/compresser-pdf/", "📄 Un fichier trop lourd pour le site ? <a href=\"{u}\">Réduisez votre PDF en ligne</a>, gratuit et sans envoi de vos fichiers."))
+    s = re.sub(r'<div class="tool" data-tool[^>]*>.*?</div>', lambda m: '<p class="outil-lien" style="margin:14px 0;padding:10px 14px;background:#f3f7f5;border-radius:10px;font-size:15px">' + _t.format(u="../.." + _u) + "</p>", s, count=1, flags=re.S)
 faq = "".join(f"<details><summary>{E(q)}</summary><p>{E(r)}</p></details>" for q, r in g["faq"])
 a = s.index('<div class="content">'); b = s.index('<div class="promo">')
 body = ('<div class="content">\n' + g["content"] + '\n<h2>Questions fréquentes</h2>' + faq + "\n" + g["sources"] + "\n"
