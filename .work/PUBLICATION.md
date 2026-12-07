@@ -4,10 +4,10 @@ Réorganisé le 22 nov 2026 à la demande de Jeremy : une seule source de règle
 Ce fichier est lu par 4 tâches : « Publication : sites affiliés », « Publication : autres sites », « Entretien du samedi », « Entretien du dimanche ».
 Les règles détaillées de chaque site restent dans son AUTOMATION.md (ou fichier indiqué) : lis-le TOUJOURS avant de travailler sur le site.
 
-RECENTRAGE SUR 3 SITES (7 déc 2026, 14h, Jeremy, PRIORITAIRE sur TOUTES les autres règles de rythme de ce fichier, y compris « TOUS LES SITES D'AFFILIATION ROUVERTS ») :
-- On publie sur 3 sites seulement, du lundi au samedi : PDF Démarches (priorité numéro un, 3 pages par jour), Les oiseaux du jardin (1 page par jour), Qui offre à qui (3 pages par jour du lundi au samedi TOUTE L'ANNÉE : Jeremy, 7 déc 2026, « il ne faut jamais ralentir », objectif Noël 2027 ; après le 31 décembre, sujets de l'année et outils de tirage). Cette règle remplace tout rythme plus lent de Qui offre à qui écrit plus bas (4 guides par semaine, etc.).
-- EN PAUSE (pas fermés) : Ma liste bébé, Ma liste mariage, Vieillir chez soi. Ils restent en ligne tels quels, avec leurs liens Amazon et leurs liens entre sites. AUCUNE nouvelle page, aucune refonte, aucune redirection. Seuls les contrôles du dimanche (pages en 200, liens cassés) les concernent encore.
-- Fin février 2027 : le bilan compare leurs visiteurs Google ; celui qui monte peut être relancé, à décider avec Jeremy.
+RYTHME DES 6 SITES (7 déc 2026, 14h07, Jeremy, PRIORITAIRE sur TOUTES les autres règles de rythme de ce fichier, y compris « TOUS LES SITES D'AFFILIATION ROUVERTS ») :
+- Du lundi au samedi : PDF Démarches (priorité numéro un, 3 pages par jour), Les oiseaux du jardin (1 page par jour), Qui offre à qui (3 pages par jour du lundi au samedi TOUTE L'ANNÉE : Jeremy, 7 déc 2026, « il ne faut jamais ralentir », objectif Noël 2027 ; après le 31 décembre, sujets de l'année et outils de tirage). Cette règle remplace tout rythme plus lent de Qui offre à qui écrit plus bas (4 guides par semaine, etc.).
+- Ma liste bébé, Ma liste mariage et Vieillir chez soi : 1 page par jour chacun du lundi au samedi, au passage de 9h30 (Jeremy, 7 déc 2026, 14h07 : « ajoute leur une page par jour », remplace la pause décidée à 14h).
+- Fin février 2027 : le bilan compare les visiteurs Google de Ma liste bébé, Ma liste mariage et Vieillir chez soi, pour décider avec Jeremy lesquels garder.
 - Restent FERMÉS : Hoplien, Adresse temporaire, Jetbox Mail, Encarto, CVLibre, Diagnostic Logement.
 
 ## Règles communes (toutes les tâches)
