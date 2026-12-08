@@ -49,7 +49,7 @@
 - [x] demarches-naissance-bebe/ | Naissance d'un bébé : toutes les démarches, dans l'ordre | déclaration en mairie (délai), livret de famille, sécurité sociale et mutuelle, CAF (prime de naissance, PAJE), congés, mode de garde ; page « tout savoir » de la famille bébé
 - [x] declaration-de-naissance/ | Déclarer la naissance d'un enfant : délai, pièces et où | mairie du lieu de naissance, délai légal, déclaration par la maternité, nom de famille
 - [x] reconnaissance-anticipee-enfant/ | Reconnaissance anticipée d'un enfant : comment faire | parents non mariés, mairie, pièces, après la naissance
-- [ ] prime-naissance-caf/ | Prime de naissance CAF : montant, conditions et demande | déclaration de grossesse, ressources, date de versement, PAJE
+- [x] prime-naissance-caf/ | Prime de naissance CAF : montant, conditions et demande | déclaration de grossesse, ressources, date de versement, PAJE
 - [ ] conge-paternite/ | Congé paternité et d'accueil de l'enfant : durée et démarches | prévenir l'employeur, indemnités ameli, indépendants
 - [ ] conge-maternite-demarches/ | Congé maternité : durée, indemnités et démarches | déclaration de grossesse, ameli, employeur
 - [ ] rattacher-enfant-securite-sociale/ | Rattacher son bébé à la Sécurité sociale et à la mutuelle | ameli, carte Vitale des parents, mutuelle
