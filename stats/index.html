@@ -118,6 +118,7 @@ const NOMS = {qrcode:'QR Code Gratuit', qoaq:'Qui offre à qui', vieillir:'Vieil
 const OCC = {noel:'Noël', nouvelan:'Nouvel An', stnicolas:'Saint-Nicolas', anniv:'Anniversaire', collegues:'Collègues', amis:'Amis', classe:'Classe, club', autre:'Autre'};
 let code = '', jours = 7, site = 'qoaq', minuteur = null;
 try { code = localStorage.getItem('stats_code') || ''; site = localStorage.getItem('stats_site') || 'qoaq'; } catch (e) {}
+{ const ps = new URLSearchParams(location.search).get('site'); if (ps) site = ps; }
 if (!['tous','qrcode','demarches','qoaq','oiseaux','vieillir','bebe','mariage'].includes(site)) site = 'tous';
 const q = new URLSearchParams(location.search).get('k');
 if (q) { code = q; try { localStorage.setItem('stats_code', q); } catch (e) {} history.replaceState(null, '', location.pathname); }
