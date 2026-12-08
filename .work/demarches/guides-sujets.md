@@ -136,31 +136,31 @@
 - [ ] demande-remboursement-trop-percu/ | lettre pour demander un remboursement | trop-perçu, prélèvement en double, produit non livré
 - [ ] signalement-logement-indecent/ | lettre au propriétaire pour un logement indécent | critères de décence, demande de travaux, CAF et ADIL
 
-## CRÉER SON ENTREPRISE (7 déc 2026, rub "entreprise", 2 par jour sur les 3 guides PDF, Jeremy 23h38)
+## CRÉER SON ENTREPRISE (7 déc 2026 ; les 25 guides publiés d'un coup le 8 déc 2026 à la demande de Jeremy : « fait toutes les pages entreprises »)
 Taux 2026 vérifiés : cotisations 12,3 / 21,2 / 25,6 (BNC) / 23,2 (Cipav) ; ACRE 50 % avant le 1/7/2026, 25 % ensuite, demande sous 60 jours ; plafonds CA 203 100 / 83 600 ; franchise TVA 85 000 / 37 500.
 Chaque guide renvoie vers /creer-mon-entreprise/ et /calculateurs/charges-micro-entrepreneur/. Pas de lien affilié tant que Jeremy n'est pas accepté (Shine, Qonto sur Affilae/Awin).
-- [ ] quel-statut-juridique-choisir (comparatif de toutes les formes : EI et micro, EURL, SARL, SASU, SAS, SNC, SA, SCI, association, SCOP ; tableau responsabilité, capital, régime social, impôt, coût de création)
-- [ ] entreprise-individuelle-ei-2026 (EI unique depuis 2022, patrimoine protégé, fin de l'EIRL, régime micro ou réel)
-- [ ] sasu-creation-avantages-inconvenients (président assimilé salarié, dividendes, coût)
-- [ ] eurl-creation-avantages-inconvenients (gérant TNS, IR ou IS)
-- [ ] sas-creation-statuts (plusieurs associés, liberté des statuts)
-- [ ] sarl-creation-statuts (2 à 100 associés, SARL de famille)
-- [ ] sasu-ou-eurl (comparatif détaillé, exemples chiffrés)
-- [ ] micro-entreprise-ou-sasu (quand passer en société)
-- [ ] sci-creer-societe-civile-immobiliere
-- [ ] association-loi-1901-creer (déclaration en préfecture, JOAFE)
-- [ ] snc-societe-en-nom-collectif
-- [ ] scop-cooperative
-- [ ] capital-social-depot-montant-minimum
-- [ ] annonce-legale-creation-societe (obligation, prix)
-- [ ] statuts-societe-rediger (mentions obligatoires)
-- [ ] tns-ou-assimile-salarie (protection sociale comparée)
-- [ ] creer-micro-entreprise-etape-par-etape (guichet unique INPI, gratuit)
-- [ ] acre-micro-entrepreneur-2026 (conditions, demande, nouveaux taux)
-- [ ] declarer-chiffre-affaires-urssaf (mensuel ou trimestriel, même à 0 €, pénalités)
-- [ ] plafond-micro-entreprise-tva-2026 (plafonds et franchise de TVA)
-- [ ] facture-auto-entrepreneur-mentions-obligatoires
-- [ ] versement-liberatoire-ou-bareme (quand c'est intéressant)
-- [ ] micro-entreprise-et-chomage-are (cumul ARE, ARCE)
-- [ ] cfe-micro-entrepreneur (exonération sous 5 000 €)
-- [ ] fermer-sa-micro-entreprise
+- [x] quel-statut-juridique-choisir (comparatif de toutes les formes : EI et micro, EURL, SARL, SASU, SAS, SNC, SA, SCI, association, SCOP ; tableau responsabilité, capital, régime social, impôt, coût de création)
+- [x] entreprise-individuelle-ei-2026 (EI unique depuis 2022, patrimoine protégé, fin de l'EIRL, régime micro ou réel)
+- [x] sasu-creation-avantages-inconvenients (président assimilé salarié, dividendes, coût)
+- [x] eurl-creation-avantages-inconvenients (gérant TNS, IR ou IS)
+- [x] sas-creation-statuts (plusieurs associés, liberté des statuts)
+- [x] sarl-creation-statuts (2 à 100 associés, SARL de famille)
+- [x] sasu-ou-eurl (comparatif détaillé, exemples chiffrés)
+- [x] micro-entreprise-ou-sasu (quand passer en société)
+- [x] sci-creer-societe-civile-immobiliere
+- [x] association-loi-1901-creer (déclaration en préfecture, JOAFE)
+- [x] snc-societe-en-nom-collectif
+- [x] scop-cooperative
+- [x] capital-social-depot-montant-minimum
+- [x] annonce-legale-creation-societe (obligation, prix)
+- [x] statuts-societe-rediger (mentions obligatoires)
+- [x] tns-ou-assimile-salarie (protection sociale comparée)
+- [x] creer-micro-entreprise-etape-par-etape (guichet unique INPI, gratuit)
+- [x] acre-micro-entrepreneur-2026 (conditions, demande, nouveaux taux)
+- [x] declarer-chiffre-affaires-urssaf (mensuel ou trimestriel, même à 0 €, pénalités)
+- [x] plafond-micro-entreprise-tva-2026 (plafonds et franchise de TVA)
+- [x] facture-auto-entrepreneur-mentions-obligatoires
+- [x] versement-liberatoire-ou-bareme (quand c'est intéressant)
+- [x] micro-entreprise-et-chomage-are (cumul ARE, ARCE)
+- [x] cfe-micro-entrepreneur (exonération sous 5 000 €)
+- [x] fermer-sa-micro-entreprise

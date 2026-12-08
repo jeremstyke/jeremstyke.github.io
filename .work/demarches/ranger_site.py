@@ -63,6 +63,21 @@ OUTILS = [
         ("/verifier-iban/", "Vérifier un IBAN", "Validité, clé RIB et BIC")]),
 ]
 
+def guides_entreprise():
+    # 8 déc 2026 : les 25 guides Créer son entreprise (entreprise_data1/2/3.py), rangés par thème sur /creer-mon-entreprise/
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from entreprise_data1 import G1
+        from entreprise_data2 import G2
+        from entreprise_data3 import G3
+    except ImportError:
+        return ""
+    g = {x["slug"]: x for x in G1 + G2 + G3}
+    it = lambda sl: liste([(f"/guides/{s}/", g[s]["card_t"], g[s]["card_s"]) for s in sl if s in g])
+    return ("<h2>Choisir son statut</h2>" + it([x["slug"] for x in G1]) +
+            "<h2>Autres formes et formalités de société</h2>" + it([x["slug"] for x in G2 if x["slug"] not in ("creer-micro-entreprise-etape-par-etape", "acre-micro-entrepreneur-2026")]) +
+            "<h2>Créer et gérer sa micro-entreprise</h2>" + it(["creer-micro-entreprise-etape-par-etape", "acre-micro-entrepreneur-2026"] + [x["slug"] for x in G3] + ["compte-bancaire-micro-entreprise"]))
+
 def main():
     n = 0
     for d, _, fs in os.walk(root):
@@ -115,6 +130,7 @@ def main():
         '<h2>Les outils</h2>' + liste([("/calculateurs/charges-micro-entrepreneur/", "Calculer mes charges", "Cotisations URSSAF 2026 et ce qu\'il vous reste"),
             ("/guides/compte-bancaire-micro-entreprise/", "Compte bancaire pour sa micro-entreprise", "Obligatoire ou pas, et lequel choisir"),
             ("/urssaf/", "Démarches URSSAF", "Déclarer et payer ses cotisations"), ("/modeles/", "Modèles de lettres", "Courriers à l\'URSSAF, aux impôts...")])
+        + guides_entreprise()
         + '<h2>Questions fréquentes</h2>'
         '<details><summary>Combien coûte la création d\'une micro-entreprise ?</summary><p>Rien : la déclaration sur le guichet unique de l\'INPI est gratuite. Méfiez-vous des sites qui font payer cette démarche sans le dire clairement.</p></details>'
         '<details><summary>Peut-on être salarié et micro-entrepreneur ?</summary><p>Oui, en général, si votre contrat de travail ne l\'interdit pas (clause d\'exclusivité) et sans concurrencer votre employeur.</p></details>'
