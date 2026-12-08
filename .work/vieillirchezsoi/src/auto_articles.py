@@ -5026,3 +5026,53 @@ g("carte-mobilite-inclusion-senior/",
        ("La carte de stationnement peut-elle servir dans la voiture d'un proche ?", "Oui. La CMI stationnement est attribuée à une personne, pas à un véhicule. Elle s'utilise dans n'importe quelle voiture qui transporte son titulaire, posée derrière le pare-brise."),
        ("Combien de temps faut-il pour recevoir la CMI ?", "Après l'accord, l'Imprimerie nationale demande une photo d'identité. La carte arrive environ 10 jours après la réception de la photo. Le délai d'instruction du dossier, lui, varie selon les départements.")],
   short="Carte mobilité inclusion senior", cat="Conseils pour les proches")
+
+AUTO_META['tricycle-ou-scooter-electrique-senior/'] = ('🛵', 'ciel')
+g("tricycle-ou-scooter-electrique-senior/",
+  "Tricycle ou scooter électrique senior : lequel choisir ?",
+  "Tricycle électrique ou scooter électrique pour senior : comment choisir selon vos jambes et vos trajets",
+  "Tricycle électrique ou scooter PMR pour un senior : pédalage ou pas, équilibre, trottoir ou route, rangement, règles et assurance. Le bon choix selon votre cas.",
+  """
+<p><strong>En bref</strong> : le tricycle électrique est un vélo à trois roues : il faut pédaler, le moteur ne dépasse pas 250 W et l'assistance s'arrête à 25 km/h, selon service-public.fr. Le scooter électrique pour personne à mobilité réduite (PMR) se conduit assis, sans aucun effort, en général entre 6 et 10 km/h. Si vous pouvez encore pédaler et cherchez à garder la forme, prenez le tricycle ; si la marche ou les genoux limitent vraiment vos sorties, le scooter PMR est plus adapté.</p>
+<p>La question revient souvent dans les familles : votre mère ne tient plus sur son vélo, votre père fatigue au bout de 200 mètres pour aller à la boulangerie. Les deux engins semblent proches, ils ne servent pourtant pas les mêmes personnes. Voici comment trancher sans vous tromper, et sans acheter un engin qui finira au garage.</p>
+{CTA}
+<h2>Deux engins, deux façons de se déplacer</h2>
+<table><thead><tr><th>Critère</th><th>Tricycle électrique</th><th>Scooter électrique PMR</th></tr></thead><tbody>
+<tr><td>Effort</td><td>Il faut pédaler, le moteur aide</td><td>Aucun effort, une manette suffit</td></tr>
+<tr><td>Vitesse</td><td>Assistance coupée à 25 km/h</td><td>Le plus souvent 6 à 10 km/h selon les modèles</td></tr>
+<tr><td>Où rouler</td><td>Chaussée et pistes cyclables, comme un vélo</td><td>Surtout trottoirs et lieux piétons, à allure réduite</td></tr>
+<tr><td>Équilibre</td><td>Stable à l'arrêt, mais demande de monter et de pédaler</td><td>Assis comme dans un fauteuil, se monte de côté</td></tr>
+<tr><td>Rangement</td><td>Encombrant, souvent plus de 40 kg</td><td>Démontable ou pliable selon les modèles</td></tr>
+<tr><td>Pour qui</td><td>Senior encore actif qui veut bouger</td><td>Personne dont la marche est limitée</td></tr>
+</tbody></table>
+<h2>Le bon choix selon votre situation</h2>
+<p><strong>Vous faisiez du vélo et l'équilibre vous inquiète.</strong> Le tricycle est fait pour vous. Il tient debout seul, vous n'avez plus à poser le pied au feu rouge et vous gardez l'exercice des jambes. Choisissez un cadre bas pour enjamber facilement. Notre <a href="{R}meilleur-tricycle-electrique-senior/">comparatif des tricycles électriques pour senior</a> détaille six modèles vendus en France.</p>
+<p><a href="{AMZ:tricycle electrique adulte cadre bas}" """ + A + """>Voir les tricycles électriques à cadre bas</a></p>
+<p><strong>Vous marchez avec une canne ou un rollator.</strong> Le scooter PMR est plus raisonnable. Pédaler demande de la force dans les jambes et de la coordination, et un tricycle reste un vélo : il faut savoir freiner, tourner sans se pencher, gérer la circulation. Avec un scooter, vous gardez vos sorties au marché ou chez des amis sans fatigue. Notre <a href="{R}meilleur-scooter-electrique-senior/">sélection de scooters électriques pour senior</a> compare dix modèles à trois ou quatre roues.</p>
+<p><a href="{AMZ:scooter electrique pmr 4 roues}" """ + A + """>Voir les scooters PMR à 4 roues</a></p>
+<p><strong>Vos trajets dépassent quelques kilomètres ou montent beaucoup.</strong> Le tricycle va plus vite et plus loin, mais l'autonomie annoncée baisse dans les côtes. Un scooter PMR à 6 ou 10 km/h mettra longtemps sur 5 km. Si vous devez traverser une route départementale, ni l'un ni l'autre n'est idéal : parlez-en avec vos proches.</p>
+<p><strong>Vous vivez en appartement sans garage.</strong> Regardez d'abord le rangement. Un tricycle de plus de 40 kg ne monte pas dans un ascenseur étroit. Certains scooters se démontent en pièces légères, d'autres se plient comme une valise : vérifiez le poids de la pièce la plus lourde, pas le poids total.</p>
+<h2>Les règles à connaître avant d'acheter</h2>
+<p><strong>Pour le tricycle à assistance électrique</strong>, service-public.fr est clair : moteur de 250 W au plus, assistance qui ne fonctionne que si vous pédalez et qui s'arrête à 25 km/h. Dans ce cadre, pas d'immatriculation et pas d'assurance obligatoire, même si une responsabilité civile reste vivement conseillée. Attention aux modèles plus puissants : au-delà de 250 W, ou avec une assistance jusqu'à 45 km/h, l'engin devient un cyclomoteur, qui doit être immatriculé et assuré. Un tricycle « débridé » n'a pas le droit de rouler sur la voie publique.</p>
+<p><strong>Si vous pensez à un vrai scooter à moteur</strong>, type 50 cm³ ou équivalent électrique, c'est un cyclomoteur. Bonne nouvelle pour beaucoup de retraités : selon service-public.fr, une personne née avant 1988 n'a pas besoin de titre de conduite pour un cyclomoteur, et le permis B dispense aussi du BSR. Mais l'engin doit être immatriculé et assuré, et il roule sur la chaussée avec les voitures. Pour une personne dont les réflexes ont baissé, c'est rarement le bon choix.</p>
+<p><strong>Pour le scooter PMR</strong>, le code de la route (article R412-34) assimile aux piétons les personnes qui se déplacent dans une chaise roulante circulant à l'allure du pas. Le texte ne donne pas de vitesse chiffrée. Notre conseil : sur le trottoir, roulez toujours au pas, et demandez à votre assureur habitation si votre responsabilité civile couvre l'usage du scooter.</p>
+<h2>Le financement n'est pas le même</h2>
+<p>Pour le tricycle, il n'existe plus d'aide nationale à l'achat : certaines communes ou régions aident encore, parfois pour les vélos adaptés. Tout est expliqué dans notre guide des <a href="{R}aide-achat-velo-tricycle-electrique-senior/">aides pour acheter un tricycle électrique</a>. Le scooter PMR, lui, relève du matériel médical : certains modèles sont inscrits sur la liste des produits remboursables, sur prescription. Notre page <a href="{R}fauteuil-roulant-rembourse-100/">fauteuil roulant remboursé à 100 %</a> explique la démarche, qui concerne aussi ces véhicules.</p>
+<h2>Les erreurs que nous voyons souvent</h2>
+<ul>
+<li><strong>Acheter un tricycle pour quelqu'un qui n'a plus fait de vélo depuis 20 ans.</strong> Un tricycle ne se conduit pas comme un vélo : il ne se penche pas dans les virages. Prévoyez des essais sur un parking avant de partir en ville.</li>
+<li><strong>Choisir sur l'autonomie seule.</strong> Les chiffres annoncés sont mesurés dans de bonnes conditions. Le froid, les côtes et le poids les réduisent.</li>
+<li><strong>Oublier la recharge.</strong> Il faut une prise accessible là où l'engin dort. Pour un tricycle, une batterie amovible se recharge dans l'appartement.</li>
+<li><strong>Négliger la visibilité.</strong> Fanion, gilet et éclairage rendent service dès que le jour baisse.</li>
+</ul>
+<p><a href="{AMZ:gilet haute visibilite reflechissant adulte}" """ + A + """>Voir les gilets réfléchissants</a></p>
+<p>Avant tout achat, un avis du médecin traitant ou d'un ergothérapeute est précieux : il évalue l'équilibre, la vue et les réflexes mieux qu'un vendeur. Chez Vieillir chez soi, nous conseillons aussi un essai chez un distributeur, surtout pour un scooter PMR. Et si l'engin doit rester dehors, prévoyez une housse de protection.</p>
+<p><a href="{AMZ:housse protection scooter pmr}" """ + A + """>Voir les housses pour scooter PMR</a></p>
+<p>Pour la maison, l'autonomie se joue aussi à l'intérieur : notre guide pour <a href="{R}amenager-logement-personne-agee/">aménager le logement pièce par pièce</a> reprend les gestes qui évitent les chutes.</p>
+<p class="sources"><strong>Sources</strong> : <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F32294" target="_blank" rel="noopener">Service-Public, Faut-il immatriculer un vélo électrique ?</a>, <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2697" target="_blank" rel="noopener">Service-Public, Doit-on s'assurer à vélo ou en trottinette électrique ?</a>, <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2890" target="_blank" rel="noopener">Service-Public, BSR, catégorie AM du permis de conduire</a>, <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051526001" target="_blank" rel="noopener">Légifrance, article R412-34 du code de la route</a> (vérifié le 8 décembre 2026)</p>
+""",
+  faq=[("Faut-il un permis pour un tricycle électrique ?", "Non, si c'est un vrai tricycle à assistance électrique : moteur de 250 W au plus, assistance seulement quand on pédale et coupée à 25 km/h. Il n'a besoin ni de permis, ni d'immatriculation, ni d'assurance obligatoire, même si une responsabilité civile est conseillée."),
+       ("Un scooter PMR peut-il rouler sur le trottoir ?", "Le code de la route assimile aux piétons les personnes qui se déplacent dans une chaise roulante circulant à l'allure du pas. Sur le trottoir, roulez donc au pas, en laissant la priorité aux piétons."),
+       ("Tricycle ou scooter électrique : lequel est le plus sûr pour une personne âgée ?", "Cela dépend de la personne. Le tricycle convient à quelqu'un qui pédale encore avec aisance. Le scooter PMR est plus sûr quand la marche, l'équilibre ou la force des jambes sont limités. Un médecin ou un ergothérapeute peut aider à trancher."),
+       ("Un retraité peut-il conduire un scooter 50 cm³ sans permis ?", "Selon service-public.fr, une personne née avant 1988 n'a pas besoin de titre de conduite pour un cyclomoteur. L'engin doit cependant être immatriculé et assuré, et il roule sur la chaussée.")],
+  short="Tricycle ou scooter électrique", cat="Se déplacer")
