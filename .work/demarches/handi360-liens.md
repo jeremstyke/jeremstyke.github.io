@@ -18,4 +18,4 @@ Quand la liste est finie : la tâche propose 5 nouveaux liens (articles RQTH, AE
 
 - Fiche annuaire Handi360 (handi360.fr/annuaire/) vers https://pdfdemarches.fr/ : fait le 29 nov 2026
 
-Dernier envoi : Handi360 (5 déc 2026, article MDPH guide complet ; prochain forum ou Quora : forum)
+Dernier envoi : forum (8 déc 2026, info.fr question CAF « sans se faire recaler » ; prochain : Handi360, puis Quora au prochain tour forum ou Quora)
