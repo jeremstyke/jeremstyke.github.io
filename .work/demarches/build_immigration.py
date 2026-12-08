@@ -7,6 +7,9 @@ B = "https://pdfdemarches.fr"
 sys.path.insert(0, D)
 from immigration_data import FR, DATE
 from immigration_data_en import EN
+from immigration_plus import PLUS_FR, PLUS_EN
+for g in FR: g['content'] += '\n' + PLUS_FR[g['slug']]
+for g in EN: g['content'] += '\n' + PLUS_EN[g['slug']]
 E = lambda s: html.escape(s, quote=False)
 
 # ---------- Français : guides ----------
