@@ -7,7 +7,7 @@
 <meta name="description" content="Tous les sites de Jeremstyke : PDF Démarches, QR Code Gratuit, Qui offre à qui, Ma liste bébé, Ma liste mariage, Vieillir chez soi et Les oiseaux du jardin.">
 <link rel="canonical" href="https://jeremstyke.github.io/sites/">
 <link rel="icon" href="favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#0F1B2D">
+<meta name="theme-color" content="#E7EEFF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0F1B2D" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Nos sites | Jeremstyke">
 <meta property="og:description" content="7 petits sites utiles, faits en France par une seule personne."><meta property="og:image" content="https://jeremstyke.github.io/sites/og.png?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://jeremstyke.github.io/sites/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://jeremstyke.github.io/sites/og.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,13 +19,14 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-header.hero{background:#0F1B2D;color:#fff;padding:44px 0 64px;margin-bottom:-28px}
-.who{font:500 15px/1 Unbounded,system-ui,sans-serif;color:#9FB0C8;margin:0 0 34px;display:flex;align-items:center;gap:10px}
+header.hero{background:linear-gradient(135deg,#E7EEFF 0%,#EAF6F0 100%);color:var(--ink);padding:44px 0 64px;margin-bottom:-28px}
+@media (prefers-color-scheme:dark){header.hero{background:#0F1B2D;color:#fff}.who{color:#9FB0C8!important}.lead{color:#B9C6D8!important}.stack img{border-color:#0F1B2D!important}}
+.who{font:500 15px/1 Unbounded,system-ui,sans-serif;color:#4A5A72;margin:0 0 34px;display:flex;align-items:center;gap:10px}
 .who i{width:10px;height:10px;border-radius:3px;background:#E8B04B;display:inline-block}
 h1{font:700 clamp(30px,5.4vw,56px)/1.08 Unbounded,system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 18px;max-width:880px}
-.lead{color:#B9C6D8;font-size:19px;max-width:600px;margin:0 0 30px}
+.lead{color:#3D4A5E;font-size:19px;max-width:600px;margin:0 0 30px}
 .stack{display:flex;flex-wrap:wrap;gap:0;padding-left:8px}
-.stack img{width:46px;height:46px;border-radius:14px;background:#fff;margin-left:-8px;border:3px solid #0F1B2D;object-fit:contain;padding:5px;transition:transform .2s}
+.stack img{width:46px;height:46px;border-radius:14px;background:#fff;margin-left:-8px;border:3px solid #fff;object-fit:contain;box-shadow:0 2px 6px rgba(15,27,45,.12);padding:5px;transition:transform .2s}
 .stack img:hover{transform:translateY(-6px) rotate(-4deg)}
 main{position:relative}
 section{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 22px 22px;margin-bottom:22px}
@@ -78,7 +79,8 @@ if((navigator.language||"").toLowerCase().indexOf("fr")===0)return;
 var T={
 "Nos sites":"Our websites",
 "7 petits sites utiles, faits en France par une seule personne.":"7 small, useful websites, made in France by one person.",
-"Des outils gratuits pour les démarches, les QR codes et les cadeaux, et des guides d'achat simples. Sans inscription, sans blabla.":"Free tools for paperwork, resumes and email, plus simple buying guides. No sign-up, no fluff.",
+"Des outils gratuits pour les démarches, les QR codes et les cadeaux, et des guides d'achat simples. Sans inscription, sans blabla.":"Free tools for paperwork, QR codes and gifts, plus simple buying guides. No sign-up, no fluff.",
+"Créer un QR code gratuit qui n'expire jamais, avec couleurs, logo et logo créé par IA. QR codes dynamiques avec statistiques, et vérificateur de QR code contre les arnaques.":"Create a free QR code that never expires, with colors, a logo or an AI-made logo. Dynamic QR codes with statistics, and a QR code checker against scams.",
 "Outils gratuits":"Free tools",
 "Tirage au sort gratuit pour le Père Noël secret (Secret Santa) : chacun reçoit son nom par e-mail, sans compte. Avec des idées cadeaux par budget.":"Free Secret Santa draw: everyone gets their name by email, no account needed. With gift ideas by budget. In French.",
 "Guides d'achat":"Buying guides (in French)",

@@ -1,3 +1,14 @@
 # Jeremstyke
 
-> Projects by a French independent developer.
+> Petits sites utiles faits en France par un développeur indépendant.
+
+## Outils gratuits
+- [PDF Démarches](https://pdfdemarches.fr/): compresser, convertir et scanner des documents pour les démarches administratives, lettres et CV.
+- [QR Code Gratuit](https://qrcodegratuit.org/): QR codes gratuits qui n'expirent jamais, QR codes dynamiques, vérificateur de QR code. Version anglaise : https://qrcodegratuit.org/en/
+- [Qui offre à qui](https://qui-offre-a-qui.fr/): tirage au sort du Père Noël secret par e-mail.
+
+## Guides d'achat
+- [Ma liste bébé](https://malistebebe.fr/)
+- [Ma liste mariage](https://malistedemariage.fr/)
+- [Vieillir chez soi](https://vieillir-chez-soi.fr/)
+- [Les oiseaux du jardin](https://lesoiseauxdujardin.fr/)
