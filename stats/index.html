@@ -149,6 +149,11 @@ function afficher(d) {
     ['Clics Amazon', d.amz, d.visiteurs ? `${(d.amz / d.visiteurs * 100).toFixed(1).replace('.', ',')} % des visiteurs` : ''],
   ];
   if (site === 'qoaq' || site === 'tous') tiles.push(['Tirages faits', d.tirages, jours > 1 ? `aujourd'hui : ${nb(a.tirages)}` : '']);
+  if (site === 'qrcode' || site === 'tous') {
+    tiles.push(['QR codes statiques', d.qr_statiques, 'téléchargés ou copiés']);
+    tiles.push(['QR codes dynamiques', d.qr_dyn, `créés · ${nb(d.qr_dyn_total)} au total, ${nb(d.qr_comptes)} comptes`]);
+    tiles.push(['Designs IA', d.qr_ia, 'créés par l\'IA']);
+  }
   if (!cv) tiles.push(['En ligne maintenant', d.en_ligne, '5 dernières minutes', null, 'live']);
   $('kpis').innerHTML = tiles.map(([l, v, s, txt, c]) => `<div class="kpi ${c || ''}"><b>${esc(txt ?? nb(v))}</b><span>${esc(l)}</span>${s ? `<small>${esc(s)}</small>` : ''}</div>`).join('');
 
