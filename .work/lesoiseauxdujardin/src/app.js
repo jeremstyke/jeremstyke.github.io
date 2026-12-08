@@ -5,7 +5,7 @@
   function ls(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e){ return null; } }
   if (/[?&]moi=1/.test(location.search)) ls('loj_moi', '1');
   if (/[?&]moi=0/.test(location.search)) ls('loj_moi', '0');
-  var bot = /bot|crawl|spider|slurp|lighthouse|headless|preview|google-site-verification/i.test(navigator.userAgent);
+  var bot = (navigator.webdriver || /bot|crawl|spider|slurp|lighthouse|headless|preview|google-|googleother|inspection|mediapartners|pagespeed|gtmetrix/i.test(navigator.userAgent));
   var vid = ls('loj_vid'); if (!vid) { vid = Math.random().toString(36).slice(2, 12); ls('loj_vid', vid); }
   var dev = /Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'mobile' : 'desktop';
   var ref = document.referrer ? (document.referrer.indexOf(location.host) > -1 ? 'interne' : document.referrer.split('/')[2] || '') : '';
