@@ -6,6 +6,18 @@ B = 'https://pdfdemarches.fr'
 PAIRES = {'/': '/en/', '/mon-dossier/': '/en/my-file/', '/comprendre-un-courrier/': '/en/understand-a-letter/', '/pack/': '/en/prepare-my-file/',
           '/envoyer-des-documents/': '/en/send-documents/', '/scanner-un-document/': '/en/scan-a-document/', '/compresser-photo/': '/en/compress-photo/',
           '/heic-en-jpg/': '/en/heic-to-jpg/'}
+
+# 8 déc 2026 : rubrique Immigration
+PAIRES['/immigration/'] = '/en/immigration/'
+PAIRES['/guides/titre-de-sejour-premiere-demande/'] = '/en/immigration/first-residence-permit/'
+PAIRES['/guides/renouvellement-titre-de-sejour/'] = '/en/immigration/renew-residence-permit/'
+PAIRES['/guides/valider-visa-long-sejour-vls-ts/'] = '/en/immigration/validate-long-stay-visa-vls-ts/'
+PAIRES['/guides/examen-civique-titre-de-sejour/'] = '/en/immigration/civic-exam-french-level/'
+PAIRES['/guides/naturalisation-francaise-dossier/'] = '/en/immigration/french-naturalisation/'
+PAIRES['/guides/regroupement-familial/'] = '/en/immigration/family-reunification/'
+PAIRES['/guides/etudiant-etranger-apres-diplome/'] = '/en/immigration/international-student-after-graduation/'
+PAIRES['/guides/carte-de-resident-10-ans/'] = '/en/immigration/10-year-resident-card/'
+PAIRES['/guides/prix-titre-de-sejour-2026/'] = '/en/immigration/residence-permit-fees-2026/'
 n = 0
 for f in glob.glob(S + '**/index.html', recursive=True):
     rel = '/' + os.path.relpath(f, S)[:-len('index.html')].replace(os.sep, '/')
