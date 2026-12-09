@@ -26,7 +26,7 @@
 # CV PAR MÉTIER (7 déc 2026, demande de Jeremy : le CV est l'outil le plus utilisé du site). Au passage de 19h30 SEULEMENT, la page PDF Démarches du jour est le premier « - [ ] » de cette section (les 2 autres passages suivent l'ordre normal). Même format que les guides cv-* existants (cv-aide-soignant, cv-cariste...) : vrais intitulés de poste, compétences et qualités recherchées lues dans les fiches métier de France Travail, exemple de titre et d'accroche, 2 ou 3 exemples d'expériences rédigées, formations ou permis utiles, erreurs à éviter, bouton vers /creer-un-cv/ en haut et en bas, lien vers /lettre-de-motivation/. Jamais de salaire inventé.
 - [x] cv-aide-a-domicile/ | CV aide à domicile | missions, qualités, sans diplôme possible, lien auxiliaire de vie
 - [x] cv-assistante-maternelle/ | CV assistante maternelle | agrément PMI, expérience avec enfants
-- [ ] cv-atsem/ | CV ATSEM | concours, CAP AEPE
+- [x] cv-atsem/ | CV ATSEM | concours, CAP AEPE
 - [ ] cv-secretaire/ | CV secrétaire | logiciels, accueil, standard
 - [ ] cv-comptable/ | CV comptable | logiciels comptables, BTS CG, DCG
 - [ ] cv-agent-accueil/ | CV agent d'accueil | accueil physique et téléphonique, langues
