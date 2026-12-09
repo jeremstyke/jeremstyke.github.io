@@ -146,3 +146,4 @@ main()
 # 9 déc 2026 : encart Lundi Entrepreneur sur les guides entreprise (après la régénération du hub)
 import subprocess as _sp
 _sp.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lundi_form.py")], check=False)
+_sp.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lundi_pages.py")], check=False)
