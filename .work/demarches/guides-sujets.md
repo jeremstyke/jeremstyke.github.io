@@ -51,7 +51,7 @@
 - [x] reconnaissance-anticipee-enfant/ | Reconnaissance anticipée d'un enfant : comment faire | parents non mariés, mairie, pièces, après la naissance
 - [x] prime-naissance-caf/ | Prime de naissance CAF : montant, conditions et demande | déclaration de grossesse, ressources, date de versement, PAJE
 - [x] conge-paternite/ | Congé paternité et d'accueil de l'enfant : durée et démarches | prévenir l'employeur, indemnités ameli, indépendants
-- [ ] conge-maternite-demarches/ | Congé maternité : durée, indemnités et démarches | déclaration de grossesse, ameli, employeur
+- [x] conge-maternite-demarches/ | Congé maternité : durée, indemnités et démarches | déclaration de grossesse, ameli, employeur
 - [ ] rattacher-enfant-securite-sociale/ | Rattacher son bébé à la Sécurité sociale et à la mutuelle | ameli, carte Vitale des parents, mutuelle
 - [ ] aide-mode-de-garde-cmg/ | Aide pour faire garder son enfant (CMG) : assistante maternelle, crèche | complément de libre choix du mode de garde, Pajemploi, crédit d'impôt
 - [ ] carte-identite-passeport-bebe/ | Carte d'identité ou passeport pour un bébé : démarches | ANTS, présence de l'enfant, photo d'un bébé (lien photo identité)
