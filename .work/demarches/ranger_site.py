@@ -70,12 +70,14 @@ def guides_entreprise():
         from entreprise_data1 import G1
         from entreprise_data2 import G2
         from entreprise_data3 import G3
+        from entreprise_data4 import G4  # 9 déc 2026 : SA, SEL, sociétés agricoles, SCIC, portage salarial
     except ImportError:
         return ""
-    g = {x["slug"]: x for x in G1 + G2 + G3}
+    g = {x["slug"]: x for x in G1 + G2 + G3 + G4}
     it = lambda sl: liste([(f"/guides/{s}/", g[s]["card_t"], g[s]["card_s"]) for s in sl if s in g])
     return ("<h2>Choisir son statut</h2>" + it([x["slug"] for x in G1]) +
             "<h2>Autres formes et formalités de société</h2>" + it([x["slug"] for x in G2 if x["slug"] not in ("creer-micro-entreprise-etape-par-etape", "acre-micro-entrepreneur-2026")]) +
+            "<h2>Formes plus rares et alternatives</h2>" + it([x["slug"] for x in G4]) +
             "<h2>Créer et gérer sa micro-entreprise</h2>" + it(["creer-micro-entreprise-etape-par-etape", "acre-micro-entrepreneur-2026"] + [x["slug"] for x in G3] + ["compte-bancaire-micro-entreprise"]))
 
 def main():
