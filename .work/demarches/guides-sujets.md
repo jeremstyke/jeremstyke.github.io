@@ -53,7 +53,7 @@
 - [x] conge-paternite/ | Congé paternité et d'accueil de l'enfant : durée et démarches | prévenir l'employeur, indemnités ameli, indépendants
 - [x] conge-maternite-demarches/ | Congé maternité : durée, indemnités et démarches | déclaration de grossesse, ameli, employeur
 - [ ] rattacher-enfant-securite-sociale/ | Rattacher son bébé à la Sécurité sociale et à la mutuelle | ameli, carte Vitale des parents, mutuelle
-- [ ] aide-mode-de-garde-cmg/ | Aide pour faire garder son enfant (CMG) : assistante maternelle, crèche | complément de libre choix du mode de garde, Pajemploi, crédit d'impôt
+- [x] aide-mode-de-garde-cmg/ | Aide pour faire garder son enfant (CMG) : assistante maternelle, crèche | complément de libre choix du mode de garde, Pajemploi, crédit d'impôt
 - [ ] carte-identite-passeport-bebe/ | Carte d'identité ou passeport pour un bébé : démarches | ANTS, présence de l'enfant, photo d'un bébé (lien photo identité)
 - [ ] demarches-mariage/ | Se marier : toutes les démarches à la mairie | dossier de mariage, pièces, publication des bans, témoins, délais ; page « tout savoir » de la famille couple
 - [ ] changer-de-nom-apres-mariage/ | Changer de nom après le mariage : papiers et organismes à prévenir | nom d'usage, carte d'identité, banque, CAF, impôts, employeur (lien modèle de courrier)
