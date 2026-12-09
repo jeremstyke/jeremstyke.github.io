@@ -5,7 +5,7 @@
   // ?moi=1 une fois sur ses appareils : plus compté dans les stats
   if (/[?&]moi=1/.test(location.search)) ls('vcs_moi', '1');
   if (/[?&]moi=0/.test(location.search)) ls('vcs_moi', '0');
-  var bot = /bot|crawl|spider|slurp|lighthouse|headless|preview/i.test(navigator.userAgent);
+  var bot = (navigator.webdriver || /bot|crawl|spider|slurp|lighthouse|headless|preview|google-|googleother|inspection|mediapartners|pagespeed|gtmetrix/i.test(navigator.userAgent));
   var vid = ls('vcs_vid'); if (!vid) { vid = Math.random().toString(36).slice(2, 12); ls('vcs_vid', vid); }
   var dev = /Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'mobile' : 'desktop';
   var ref = document.referrer ? (document.referrer.indexOf(location.host) > -1 ? 'interne' : document.referrer.split('/')[2] || '') : '';

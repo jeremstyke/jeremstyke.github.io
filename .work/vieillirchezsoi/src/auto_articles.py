@@ -5034,7 +5034,7 @@ g("tricycle-ou-scooter-electrique-senior/",
   "Tricycle électrique ou scooter PMR pour un senior : pédalage ou pas, équilibre, trottoir ou route, rangement, règles et assurance. Le bon choix selon votre cas.",
   """
 <p><strong>En bref</strong> : le tricycle électrique est un vélo à trois roues : il faut pédaler, le moteur ne dépasse pas 250 W et l'assistance s'arrête à 25 km/h, selon service-public.fr. Le scooter électrique pour personne à mobilité réduite (PMR) se conduit assis, sans aucun effort, en général entre 6 et 10 km/h. Si vous pouvez encore pédaler et cherchez à garder la forme, prenez le tricycle ; si la marche ou les genoux limitent vraiment vos sorties, le scooter PMR est plus adapté.</p>
-<p>La question revient souvent dans les familles : votre mère ne tient plus sur son vélo, votre père fatigue au bout de 200 mètres pour aller à la boulangerie. Les deux engins semblent proches, ils ne servent pourtant pas les mêmes personnes. Voici comment trancher sans vous tromper, et sans acheter un engin qui finira au garage.</p>
+<p>La question revient souvent dans les familles : votre mère ne tient plus sur son vélo, votre père fatigue au bout de 200 mètres pour aller à la boulangerie. Les deux engins semblent proches, ils ne servent pourtant pas les mêmes personnes. Voici comment trancher sans vous tromper, et sans acheter un engin qui finira au garage. Si la question est plutôt de lâcher la voiture, lisez notre guide pour <a href="{R}arreter-de-conduire-personne-agee/">convaincre un parent âgé d'arrêter de conduire</a>.</p>
 {CTA}
 <h2>Deux engins, deux façons de se déplacer</h2>
 <table><thead><tr><th>Critère</th><th>Tricycle électrique</th><th>Scooter électrique PMR</th></tr></thead><tbody>
@@ -5076,3 +5076,57 @@ g("tricycle-ou-scooter-electrique-senior/",
        ("Tricycle ou scooter électrique : lequel est le plus sûr pour une personne âgée ?", "Cela dépend de la personne. Le tricycle convient à quelqu'un qui pédale encore avec aisance. Le scooter PMR est plus sûr quand la marche, l'équilibre ou la force des jambes sont limités. Un médecin ou un ergothérapeute peut aider à trancher."),
        ("Un retraité peut-il conduire un scooter 50 cm³ sans permis ?", "Selon service-public.fr, une personne née avant 1988 n'a pas besoin de titre de conduite pour un cyclomoteur. L'engin doit cependant être immatriculé et assuré, et il roule sur la chaussée.")],
   short="Tricycle ou scooter électrique", cat="Se déplacer")
+
+AUTO_META['arreter-de-conduire-personne-agee/'] = ('🚗', 'ciel')
+g("arreter-de-conduire-personne-agee/",
+  "Convaincre un parent âgé d'arrêter de conduire : comment faire",
+  "Convaincre un parent âgé d'arrêter de conduire, sans le braquer",
+  "Votre parent âgé conduit encore et vous inquiète ? Signes d'alerte, rôle du médecin agréé, stages, façon d'en parler et solutions pour garder ses sorties.",
+  """
+<p><strong>En bref</strong> : en France, il n'existe pas d'âge limite pour conduire ni de visite médicale automatique liée à l'âge. Ce qui compte, c'est l'état de santé : selon sante.fr, une personne dont une maladie est incompatible avec la conduite doit s'arrêter, et c'est un médecin agréé par la préfecture qui juge l'aptitude. Le plus efficace pour une famille est d'en parler tôt, avec des faits précis, d'impliquer le médecin traitant et de préparer avant tout les solutions pour continuer à sortir.</p>
+<p>Une rayure de plus sur la portière, un trajet habituel qui devient compliqué, un rond-point pris à l'envers : beaucoup d'enfants découvrent ainsi que leur père ou leur mère n'est plus tout à fait à l'aise au volant. La voiture, pourtant, c'est la liberté, les courses, les amis, le marché du samedi. Voici comment aborder le sujet sans humilier, et sans laisser la situation devenir dangereuse.</p>
+{CTA}
+<h2>Les signes qui doivent vous alerter</h2>
+<p>Vieillir ne rend pas mauvais conducteur. Ce sont certaines difficultés, souvent progressives, qui posent problème. Sante.fr cite en particulier la baisse de la vue et de l'audition, les raideurs qui gênent pour tourner la tête ou faire un geste d'urgence, un temps de réaction plus long pour freiner, et certains médicaments incompatibles avec la conduite (ceux qui portent un pictogramme sur la boîte, comme certains somnifères et anxiolytiques).</p>
+<table><thead><tr><th>Ce que vous remarquez</th><th>Ce que cela peut indiquer</th><th>Que faire</th></tr></thead><tbody>
+<tr><td>Rayures, rétroviseur cassé, chocs inexpliqués</td><td>Gabarit mal évalué, raideur du cou</td><td>Monter en voiture avec lui sur un trajet habituel</td></tr>
+<tr><td>Hésitations aux intersections, panneaux non vus</td><td>Baisse de la vue ou de l'attention</td><td>Contrôle chez l'ophtalmologiste</td></tr>
+<tr><td>Se perd sur un trajet connu</td><td>Troubles de la mémoire possibles</td><td>En parler rapidement au médecin traitant</td></tr>
+<tr><td>Somnolence après le déjeuner, nouveau traitement</td><td>Effet d'un médicament</td><td>Demander au pharmacien ou au médecin</td></tr>
+<tr><td>Évite la nuit, la pluie, les grands axes</td><td>Il sent lui-même ses limites</td><td>Une bonne porte d'entrée pour la discussion</td></tr>
+</tbody></table>
+<p>Ce dernier point est précieux : beaucoup de seniors adaptent déjà leur conduite. Partir de ce qu'il a lui-même remarqué rend la conversation bien plus facile.</p>
+<h2>Ce que dit la règle</h2>
+<p>Le permis français reste valable sans limite d'âge. En revanche, il existe une liste officielle des affections médicales incompatibles avec la conduite ou qui demandent un véhicule aménagé (arrêté du 28 mars 2022). Sante.fr donne un exemple concret : une acuité visuelle des deux yeux inférieure à 5/10 avec les lunettes, ou un champ visuel horizontal inférieur à 120°, empêche de conduire.</p>
+<p>Quand le médecin traitant constate un problème, il oriente vers un <strong>médecin agréé par la préfecture</strong>, qui se prononce sur l'aptitude. La démarche est payante et à la charge du conducteur ; la liste des médecins agréés est publiée sur le site de chaque préfecture. Votre médecin traitant ne peut pas faire ce contrôle lui-même, même s'il est agréé. Point important à rappeler à votre parent : selon sante.fr, en cas d'accident lié à une maladie incompatible avec la conduite, un conducteur qui ne s'est pas soumis au contrôle risque de ne pas être couvert par son assurance.</p>
+<p>Une réforme européenne adoptée en octobre 2025 prévoit à terme une durée de validité du permis et un contrôle médical au renouvellement, mais les pays ont plusieurs années pour l'appliquer : rien ne change pour l'instant en France.</p>
+<h2>Comment en parler sans le braquer</h2>
+<ul>
+<li><strong>Choisissez le bon moment</strong> : jamais juste après un incident, ni devant toute la famille réunie. Un tête-à-tête au calme vaut mieux.</li>
+<li><strong>Parlez de faits, pas d'âge</strong> : « la semaine dernière, tu n'as pas vu le cédez-le-passage » plutôt que « à ton âge, ce n'est plus raisonnable ».</li>
+<li><strong>Proposez des étapes</strong> plutôt qu'un arrêt brutal : ne plus conduire la nuit, éviter l'autoroute, se limiter aux trajets connus. Sante.fr conseille d'ailleurs d'éviter les heures de pointe et la nuit.</li>
+<li><strong>Passez par un tiers</strong> : un avis du médecin traitant, de l'ophtalmologiste ou d'un moniteur d'auto-école est souvent mieux reçu que celui d'un enfant.</li>
+<li><strong>Préparez la suite</strong> : la vraie peur, c'est l'isolement. Arrivez avec des solutions concrètes pour les courses et les visites.</li>
+</ul>
+<p>La Sécurité routière publie aussi des conseils pour les proches de conducteurs seniors, utiles pour préparer la discussion.</p>
+<h2>Un stage pour faire le point</h2>
+<p>Avant d'arrêter, un bilan peut rassurer tout le monde. La plupart des auto-écoles proposent des remises à niveau payantes pour les seniors, et les collectivités, associations, mutuelles ou assureurs organisent des ateliers. Sante.fr cite aussi Mobisenior, un accompagnement gratuit en ligne. Un moniteur qui monte à côté de votre parent donnera un avis neutre, et parfois des astuces simples : régler le siège, passer à une boîte automatique, utiliser le régulateur de vitesse.</p>
+<h2>Garder ses sorties sans voiture</h2>
+<p>Renoncer au volant ne doit pas vouloir dire rester chez soi. Sante.fr liste plusieurs pistes : transports en commun, covoiturage, services de transport à la demande proposés par de nombreuses communes, et aides techniques comme le tricycle ou le scooter électrique. Le CCAS de la mairie connaît les services locaux : notre page sur les <a href="{R}ccas-aides-personnes-agees/">aides du CCAS pour les personnes âgées</a> explique comment le contacter.</p>
+<p>Pour les petits trajets du quotidien, un tricycle électrique convient à ceux qui pédalent encore, un scooter PMR à ceux dont la marche est limitée. Notre comparatif <a href="{R}tricycle-ou-scooter-electrique-senior/">tricycle ou scooter électrique</a> aide à choisir.</p>
+<p><a href="{AMZ:tricycle electrique adulte senior}" """ + A + """>Voir les tricycles électriques</a></p>
+<p><a href="{AMZ:scooter electrique pmr senior}" """ + A + """>Voir les scooters électriques PMR</a></p>
+<p>Si la marche devient difficile, la <a href="{R}carte-mobilite-inclusion-senior/">carte mobilité inclusion</a> donne accès aux places de stationnement réservées quand un proche conduit. Pour aller au marché à pied, un chariot de courses à roulettes évite de porter des sacs lourds.</p>
+<p><a href="{AMZ:chariot de courses senior roulettes}" """ + A + """>Voir les chariots de courses</a></p>
+<p>Enfin, une montre ou un téléphone avec localisation rassure la famille quand votre parent sort seul : comparez les modèles dans notre sélection de <a href="{R}meilleure-montre-gps-senior/">montres GPS pour senior</a>.</p>
+<p><a href="{AMZ:montre gps senior appel urgence}" """ + A + """>Voir les montres GPS pour senior</a></p>
+<h2>Et si votre parent refuse ?</h2>
+<p>Chez Vieillir chez soi, nous conseillons de ne pas tout jouer sur une seule conversation. Revenez sur le sujet, appuyez-vous sur le médecin traitant, et notez les incidents avec leurs dates. Si un danger réel est constaté, le médecin peut orienter vers le contrôle d'aptitude. Gardez en tête que votre parent reste un adulte qui décide : l'objectif est qu'il choisisse lui-même d'arrêter, en sachant comment il continuera à vivre sa vie.</p>
+<p>Le domicile aussi peut s'adapter pour faciliter les sorties : notre guide pour <a href="{R}amenager-logement-personne-agee/">aménager le logement pièce par pièce</a> donne les bons réflexes, de l'entrée au garage.</p>
+<p class="sources"><strong>Sources</strong> : <a href="https://www.sante.fr/conduire" target="_blank" rel="noopener">Sante.fr, Conduire</a>, <a href="https://www.pour-les-personnes-agees.gouv.fr/vivre-domicile/se-deplacer-lexterieur/conduire" target="_blank" rel="noopener">Pour les personnes âgées, Conduire</a> (vérifié le 9 décembre 2026)</p>
+""",
+  faq=[("Y a-t-il un âge limite pour conduire en France ?", "Non. Il n'existe ni âge limite ni visite médicale obligatoire liée à l'âge. Ce sont certaines maladies, listées par un arrêté du 28 mars 2022, qui obligent à arrêter ou à aménager son véhicule, après avis d'un médecin agréé par la préfecture."),
+       ("Qui décide qu'une personne âgée ne peut plus conduire ?", "Le médecin agréé par la préfecture se prononce sur l'aptitude médicale à la conduite. Le médecin traitant oriente vers lui quand il constate un problème de santé incompatible avec la conduite."),
+       ("Le contrôle chez le médecin agréé est-il remboursé ?", "Non. Selon sante.fr, ce contrôle médical est payant et à la charge du conducteur. La liste des médecins agréés est publiée sur le site de chaque préfecture."),
+       ("Comment aider un parent qui ne conduit plus à rester autonome ?", "Renseignez-vous auprès du CCAS sur le transport à la demande, organisez les courses en ligne ou à plusieurs, et pensez aux aides à la mobilité comme le tricycle ou le scooter électrique selon sa forme.")],
+  short="Arrêter de conduire", cat="Conseils pour les proches")
