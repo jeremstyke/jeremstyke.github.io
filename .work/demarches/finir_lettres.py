@@ -2,6 +2,10 @@
 import os, re, datetime
 SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
 os.chdir(SITE)
+# 10 déc 2026 (Jeremy) : le CV et la lettre de motivation sont repartis sur cvlibre.com ; leurs pages ici sont des redirections, on ne les réécrit plus.
+def W(p, s):
+    if os.path.exists(p) and 'http-equiv="refresh"' in open(p, encoding="utf-8").read(): return
+    W(p, s)
 
 # 1. CV et lettre de motivation : même en-tête, pied de page, couleurs et police que le reste du site (assets/dm-site.css)
 idx = open("index.html", encoding="utf-8").read()
@@ -14,7 +18,7 @@ for p in ["creer-un-cv/index.html", "lettre-de-motivation/index.html"]:
     s = re.sub(r'(?:<div class="dm-site">)*<footer class="(?:foot|)">.*?</footer>(?:</div>)*', lambda m: '<div class="dm-site">' + F + "</div>", s, count=1, flags=re.S)
     s = re.sub(r"<style>#acc-btn,#after-acc.*?</style>", "<style>#acc-btn,#after-acc,#nav-acc,#nav-out,.mode-sw,#cty,.after-box:has(#after-don),[data-pass]{display:none!important}</style>", s, flags=re.S)
     if "dm-site.css" not in s: s = s.replace("</head>", '<link rel="stylesheet" href="/assets/dm-site.css?v=1">\n</head>', 1)
-    open(p, "w", encoding="utf-8").write(s)
+    W(p, s)
 
 # 2. Plus de bulle d'assistant, de questions, d'avis d'agences ni de lettre des démarches
 c = open("assets/consent.js", encoding="utf-8").read()
@@ -33,7 +37,7 @@ for r, _, fs in os.walk("."):
         if not f.endswith(".html"): continue
         p = os.path.join(r, f); s = open(p, encoding="utf-8").read(); o = s
         s = s.replace("consent.js?v=20261210a", "consent.js?v=20261210s").replace("consent.js?v=20261210m", "consent.js?v=20261210s").replace("consent.js?v=20261210q", "consent.js?v=20261210s").replace("consent.js?v=20261210r", "consent.js?v=20261210s").replace("app.js?v=13e", "app.js?v=13f")
-        if s != o: open(p, "w", encoding="utf-8").write(s)
+        if s != o: W(p, s)
         if f == "index.html" and 'http-equiv="refresh"' not in s and not re.search(r'name="robots" content="[^"]*noindex', s):
             u = "/" + r[2:] + "/" if r != "." else "/"
             if not re.match(r"^/(compte|mes-documents|envoyer|courrier-ia)/", u): pages.append(u)
@@ -41,7 +45,7 @@ pages.sort(key=lambda u: (u != "/", not u.startswith("/modeles/"), u))
 d = datetime.date.today().isoformat()
 open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>https://pdfdemarches.fr{u}</loc><lastmod>{d}</lastmod></url>\n" for u in pages) + "</urlset>\n")
 mod = [u for u in pages if u.startswith("/modeles/") and u != "/modeles/"]
-open("llms.txt", "w").write("# PDF Démarches\n\n> Modèles de lettres et de courriers gratuits, à remplir en ligne et à télécharger en PDF, sans inscription : résiliation, attestation sur l'honneur, autorisation parentale, procuration, préavis de logement, réclamation, recours CAF et CPAM. Aussi un créateur de CV et une lettre de motivation gratuits.\n\n## Modèles de lettres\n" + "".join(f"- https://pdfdemarches.fr{u}\n" for u in mod) + "\n## Emploi\n- https://pdfdemarches.fr/creer-un-cv/\n- https://pdfdemarches.fr/lettre-de-motivation/\n\n## Résilier un abonnement, par marque\n" + "".join(f"- https://pdfdemarches.fr{u}\n" for u in pages if u.startswith("/resilier/")))
+open("llms.txt", "w").write("# PDF Démarches\n\n> Modèles de lettres et de courriers gratuits, à remplir en ligne et à télécharger en PDF, sans inscription : résiliation, attestation sur l'honneur, autorisation parentale, procuration, préavis de logement, réclamation, recours CAF et CPAM. Le CV et la lettre de motivation sont sur cvlibre.com.\n\n## Modèles de lettres\n" + "".join(f"- https://pdfdemarches.fr{u}\n" for u in mod) + "\n## Emploi (sur CVLibre, site partenaire)\n- https://cvlibre.com/creer-un-cv/\n- https://cvlibre.com/lettre-de-motivation/\n\n## Résilier un abonnement, par marque\n" + "".join(f"- https://pdfdemarches.fr{u}\n" for u in pages if u.startswith("/resilier/")))
 rb = open("robots.txt").read(); open("robots.txt", "w").write("\n".join(l for l in rb.split("\n") if "sitemap-news" not in l))
 print(len(pages), "pages dans le sitemap")
 
@@ -53,13 +57,13 @@ p = "creer-un-cv/index.html"; s = open(p, encoding="utf-8").read()
 s = re.sub(r'<script src="/cv-app/aibar\.js[^"]*" defer></script>\s*', "", s)
 s = s.replace("[data-pass]{display:none!important}", "[data-pass],#tailor-open,.ai-actions,.ai-budget,details.fs:has(#ai-text),details:has(#tailor),#tailor{display:none!important}")
 s = s.replace("Créer mon CV gratuit avec l'IA", "Créer mon CV gratuit en ligne").replace("avec l'IA", "en ligne")
-open(p, "w", encoding="utf-8").write(s)
+W(p, s)
 p = "lettre-de-motivation/index.html"; s = open(p, encoding="utf-8").read()
 s = s.replace("Lettre de motivation gratuite avec l'IA", "Lettre de motivation gratuite").replace("<h1>Lettre de motivation avec l'IA</h1>", "<h1>Lettre de motivation gratuite</h1>")
 s = s.replace("[data-pass]{display:none!important}", "[data-pass],.lt-card:has(#lt-ad),.lt-card:has(#lt-gen){display:none!important}")
 s = re.sub(r'(<p class="lead">).*?(</p>)', r"\1Remplissez vos coordonnées, celles du recruteur et le texte de votre lettre, puis téléchargez-la en PDF, prête à envoyer.\2", s, count=1, flags=re.S)
 s = s.replace('<textarea id="lt-body" rows="14" maxlength="6000"></textarea>', '<textarea id="lt-body" rows="14" maxlength="6000" placeholder="Madame, Monsieur,&#10;&#10;Votre annonce pour le poste de ... a retenu toute mon attention : ...&#10;&#10;Fort de ... ans d\'expérience en ..., j\'ai ...&#10;&#10;Rejoindre votre entreprise me permettrait de ...&#10;&#10;Je me tiens à votre disposition pour un entretien.&#10;&#10;Je vous prie d\'agréer, Madame, Monsieur, mes salutations distinguées."></textarea>')
-open(p, "w", encoding="utf-8").write(s)
+W(p, s)
 m = open("modeles/index.html", encoding="utf-8").read()
 m = re.sub(r'<div class="box"><b>Option IA :</b>.*?</div>\s*', "", m, flags=re.S)
 open("modeles/index.html", "w", encoding="utf-8").write(m)
@@ -76,10 +80,10 @@ for r, _, fs in os.walk("."):
         p = os.path.join(r, f); s = open(p, encoding="utf-8").read(); o = s
         if "/assets/consent.js" in s and "googlesyndication.com/pagead/js/adsbygoogle.js" not in s and 'http-equiv="refresh"' not in s:
             s = re.sub(r'(<script defer src="/assets/track\.js[^"]*"></script>)', lambda m: m.group(1) + ADS, s, count=1)
-        if s != o: open(p, "w", encoding="utf-8").write(s)
+        if s != o: W(p, s)
 p = "creer-un-cv/index.html"; s = open(p, encoding="utf-8").read()
 s = re.sub(r"<script>/\* 8 déc 2026 : sur iPhone[^<]*googlesyndication[^<]*</script>", "<script>window.dmNoAds=1</script>", s)
-open(p, "w", encoding="utf-8").write(s)
+W(p, s)
 
 # 6. Demande d'avis Trustpilot à chaque document téléchargé (Jeremy, 10 déc 2026 19h30), sans jamais bloquer le téléchargement
 c = open("assets/consent.js", encoding="utf-8").read()
@@ -100,8 +104,8 @@ body[data-tab="edit"] .preview-col>*:not(.preview-outer){display:none!important}
 body[data-tab="edit"] .preview-col::after{content:"Aperçu";position:absolute;left:0;right:0;bottom:0;background:rgba(23,32,51,.85);color:#fff;font:700 12px/1.9 var(--body);text-align:center}}</style>
 <script>/* cv-mini : aperçu en direct en miniature pendant la saisie sur téléphone ; un appui ouvre l'aperçu complet */(function(){var c=document.querySelector(".preview-col");if(!c)return;c.addEventListener("click",function(e){if(document.body.getAttribute("data-tab")!=="edit")return;e.preventDefault();var t=document.getElementById("tab-view");if(t)t.click();window.scrollTo(0,0)},true);function r(){try{window.dispatchEvent(new Event("resize"))}catch(x){}}setTimeout(r,300);setTimeout(r,1200);document.addEventListener("click",function(e){if(e.target&&e.target.closest&&e.target.closest("#tab-edit,#tab-view"))setTimeout(r,60)})})();</script>
 </body>''', 1)
-open(p, "w", encoding="utf-8").write(s)
+W(p, s)
 p = "creer-un-cv/index.html"; s = open(p, encoding="utf-8").read()
 s = s.replace('<small style="display:block;margin-top:4px;font-size:12px;color:#5b6472">Lien trop long ? Raccourcissez-le gratuitement avec Hoplien</small>', "")
 s = s.replace("details:has(#tailor),#tailor{display:none!important}", "details:has(#tailor),#tailor,.rw{display:none!important}")
-open(p, "w", encoding="utf-8").write(s)
+W(p, s)
