@@ -153,7 +153,7 @@ def initiale(s):
     i = sum(map(ord, s["slug"])) % len(TEINTES)
     return f'<span class="ini" style="background:{TEINTES[i]}" aria-hidden="true">{e(s["nom"][0].upper())}</span>'
 
-LOGO = '<svg width="26" height="24" viewBox="0 0 66 60" aria-hidden="true"><path d="M14 6 44 2 62 20 58 46 34 58 8 50 2 26Z" fill="#f5b700"/><path d="M14 6 44 2 30 20Z" fill="#fff" fill-opacity=".4"/></svg>'
+LOGO = '<svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1d2433"/><g transform="translate(-6.4 -4.2) scale(1.2)"><path d="M15 38c-3-7 2-15 9-18 6-3 10 1 15-1 6-2 12 3 11 10 0 6-3 12-10 14-7 2-12 0-17 0-4 0-6-2-8-5z" fill="#f2b51c"/><path d="M21 30c2-4 6-6 10-5" fill="none" stroke="#ffe08a" stroke-width="3" stroke-linecap="round"/></g><path d="M49 8l1.8 4.2L55 14l-4.2 1.8L49 20l-1.8-4.2L43 14l4.2-1.8z" fill="#fff"/></svg>'
 
 TRACK = f"""<script>(function(){{var SB='{SB}/vcs_hits',K='{ANON}';
 function ls(k,v){{try{{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}}catch(e){{return null}}}}
@@ -185,7 +185,7 @@ def page(chemin, titre, desc, corps, ld=None, image=None, noindex=False, fil=Non
     return f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(titre)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{canon}">{'<meta name="robots" content="noindex,follow">' if noindex else ''}
 <meta property="og:type" content="website"><meta property="og:site_name" content="{NOM}"><meta property="og:title" content="{e(titre)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}"><meta property="og:locale" content="fr_FR">{og_img}
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 66 60'%3E%3Cpath d='M14 6 44 2 62 20 58 46 34 58 8 50 2 26Z' fill='%23f5b700'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%231d2433%22%2F%3E%3Cg%20transform%3D%22translate%28-6.4%20-4.2%29%20scale%281.2%29%22%3E%3Cpath%20d%3D%22M15%2038c-3-7%202-15%209-18%206-3%2010%201%2015-1%206-2%2012%203%2011%2010%200%206-3%2012-10%2014-7%202-12%200-17%200-4%200-6-2-8-5z%22%20fill%3D%22%23f2b51c%22%2F%3E%3Cpath%20d%3D%22M21%2030c2-4%206-6%2010-5%22%20fill%3D%22none%22%20stroke%3D%22%23ffe08a%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M49%208l1.8%204.2L55%2014l-4.2%201.8L49%2020l-1.8-4.2L43%2014l4.2-1.8z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>{CSS}</style>{lds}</head><body>
@@ -256,6 +256,7 @@ def build():
     if os.path.isdir(OUT): shutil.rmtree(OUT)
     os.makedirs(OUT)
     for d, t in gardes.items(): shutil.copytree(t, d)
+    shutil.copytree(os.path.join(ICI, "..", "logos"), os.path.join(OUT, "img", "logos"))
     sites = sorted(SITES, key=lambda s: -(score(s) or 0))
     par_cat = {k: [s for s in sites if SLUG_CAT[s["cat"]] == k] for k in CATEGORIES}
     lib = json.dumps([[g, k, l, p, f] for g, k, l, p, f in CHECKS], ensure_ascii=False)
@@ -416,19 +417,22 @@ PW.pret.then(function(ok){{PW.s()?formAvis():connexionAvis()}});
 <p style="font-size:18px">L'inscription est <b>gratuite</b>. Votre fiche présente votre site avec <b>un lien dofollow</b>, une capture d'écran, les outils qui vous ont aidé, son analyse technique sur 17 points et les avis de membres vérifiés. Chaque site est vérifié avant publication.</p>
 <div id="zone-ins" style="margin:22px 0"></div>
 <template id="tpl-ins"><form id="fi" novalidate><label for="url">Adresse du site</label><input id="url" name="url" type="text" inputmode="url" placeholder="https://" maxlength="300" required>{champs}
+<label for="logo">Logo du site (obligatoire)<small>Carré de préférence, PNG, JPEG ou WebP, 300 Ko maximum. Il s'affiche sur votre fiche et dans l'annuaire.</small></label><input id="logo" type="file" accept="image/png,image/jpeg,image/webp" required>
 <p><button class="btn" type="submit" style="margin-top:18px">Inscrire mon site</button></p><p class="msg" id="mi" role="status" aria-live="polite"></p>
-<p style="font-size:14px;color:var(--doux)">Votre logo s'ajoute ensuite depuis <a href="{BASE}/compte/">votre espace</a>. Voir la <a href="{BASE}/confidentialite/">politique de confidentialité</a>.</p></form></template>
+<p style="font-size:14px;color:var(--doux)">Vous pourrez changer votre logo depuis <a href="{BASE}/compte/">votre espace</a>. Voir la <a href="{BASE}/confidentialite/">politique de confidentialité</a>.</p></form></template>
 <h2 style="font-size:24px;margin:40px 0 10px">Ce que vous obtenez</h2><ul><li>Une fiche détaillée avec un <b>lien dofollow</b> vers votre site</li><li>Une capture d'écran de votre site, faite par nos soins</li><li>Votre note technique sur 100 et la liste des corrections à faire</li><li>Les avis de membres vérifiés</li><li>Un badge de note à afficher sur votre site</li><li>Votre site cité sur la page de chaque outil que vous remerciez</li></ul>
 <h2 style="font-size:24px;margin:30px 0 10px">Et ensuite ?</h2><p style="margin-bottom:60px">Votre site est analysé tout de suite. Nous vérifions ensuite qu'il est sérieux et en ligne, puis nous publions sa fiche et vous envoyons le lien. Vous pouvez modifier votre fiche et ajouter votre logo à tout moment depuis votre espace.</p></div>
 <script>(function(){{var Z=document.getElementById('zone-ins');
 function form(){{Z.innerHTML=document.getElementById('tpl-ins').innerHTML;var q=new URLSearchParams(location.search).get('url');if(q)document.getElementById('url').value=q;
 document.getElementById('fi').addEventListener('submit',function(ev){{ev.preventDefault();var f=ev.target,m=document.getElementById('mi'),d={{action:'inscrire'}};new FormData(f).forEach(function(v,k){{d[k]=v}});
 if((d.description||'').length<150){{m.textContent='Présentez votre site en 150 caractères minimum.';return}}
+var lf=document.getElementById('logo').files[0];if(!lf){{m.textContent='Ajoutez le logo de votre site.';return}}if(lf.size>300*1024){{m.textContent='Le logo doit peser moins de 300 Ko.';return}}if(!/^image.(png|jpeg|webp)$/.test(lf.type)){{m.textContent='Logo : PNG, JPEG ou WebP.';return}}
 var b=f.querySelector('button');b.disabled=true;m.textContent='Inscription et analyse en cours, une dizaine de secondes...';
+var rd=new FileReader();rd.onload=function(){{
 PW.post(d).then(function(j){{b.disabled=false;
-if(j.ok){{Z.innerHTML='<div class="note" style="font-size:16px;color:var(--encre)"><b>Merci, votre site est inscrit'+(j.score!=null?' et a obtenu '+j.score+'/100 à sa première analyse':'')+'.</b><br>Vous recevrez le lien de votre fiche par e-mail dès sa publication. <a href="{BASE}/compte/">Voir mon espace</a></div>';window.pwHit&&pwHit('inscription','ok')}}
+if(j.ok){{PW.post({{action:'logo',id:j.id,image:rd.result}});Z.innerHTML='<div class="note" style="font-size:16px;color:var(--encre)"><b>Merci, votre site est inscrit'+(j.score!=null?' et a obtenu '+j.score+'/100 à sa première analyse':'')+'.</b><br>Vous recevrez le lien de votre fiche par e-mail dès sa publication. <a href="{BASE}/compte/">Voir mon espace</a></div>';window.pwHit&&pwHit('inscription','ok')}}
 else if(j.raison==='session'){{PW.s(null);login()}}
-else m.textContent={{url:'Vérifiez l\\'adresse du site.',court:'Indiquez le nom du site et une présentation de 150 caractères minimum.',deja:'Ce site est déjà inscrit.',limite:'Trop d\\'inscriptions aujourd\\'hui. Revenez demain.'}}[j.raison]||'Une erreur est survenue. Réessayez.'}}).catch(function(){{b.disabled=false;m.textContent='Connexion impossible. Réessayez.'}})}})}}
+else m.textContent={{url:'Vérifiez l\\'adresse du site.',court:'Indiquez le nom du site et une présentation de 150 caractères minimum.',deja:'Ce site est déjà inscrit.',limite:'Trop d\\'inscriptions aujourd\\'hui. Revenez demain.'}}[j.raison]||'Une erreur est survenue. Réessayez.'}}).catch(function(){{b.disabled=false;m.textContent='Connexion impossible. Réessayez.'}})}};rd.readAsDataURL(lf)}})}}
 function login(){{PW.boite(Z,'<b>Étape 1 : connectez-vous.</b> Un compte gratuit vous permet d\\'inscrire votre site puis de gérer votre fiche.')}}
 PW.pret.then(function(){{PW.s()?form():login()}})}})();</script>"""
     ecrire("/inscrire/", page("/inscrire/", f"Inscrire mon site gratuitement : fiche et lien dofollow | {NOM}", f"Inscrivez votre site gratuitement sur {NOM} : fiche détaillée avec lien dofollow, capture d'écran, analyse technique sur 17 points, avis vérifiés et badge de note.", corps, fil=[("Accueil", "/"), ("Inscrire mon site", "/inscrire/")]))
@@ -447,7 +451,7 @@ h+='<div class="site-c" data-id="'+s.id+'"><div style="display:flex;gap:14px;ali
 '<span class="statut '+s.statut+'">'+(s.statut==='valide'?'Publiée':'En attente de validation')+'</span></div>'+
 (s.modif?'<p class="note" style="margin:12px 0 0">Une modification attend notre validation.</p>':'')+
 '<p style="margin:12px 0 0">Note technique : <b>'+(s.score==null?'?':s.score)+'/100</b>'+(ko.length?'. À corriger : '+ko.map(function(k){{return LIB[k].toLowerCase()}}).join(', ')+'.':'. Tout est bon.')+'</p>'+
-'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">'+(s.statut==='valide'?'<a class="btn clair" href="{BASE}/site/'+s.slug+'/">Voir ma fiche</a>':'')+'<button class="btn clair modif" type="button">Modifier la fiche</button><label class="btn clair" style="margin:0;font-weight:700">Ajouter mon logo<input type="file" accept="image/png,image/jpeg,image/webp" class="logo-f" hidden></label></div><div class="zone-m"></div><p class="msg m-logo" role="status" aria-live="polite"></p></div>'}});
+'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">'+(s.statut==='valide'?'<a class="btn clair" href="{BASE}/site/'+s.slug+'/">Voir ma fiche</a>':'')+'<button class="btn clair modif" type="button">Modifier la fiche</button><label class="btn clair" style="margin:0;font-weight:700">'+(s.logo_url?'Changer mon logo':'Ajouter mon logo')+'<input type="file" accept="image/png,image/jpeg,image/webp" class="logo-f" hidden></label></div><div class="zone-m"></div><p class="msg m-logo" role="status" aria-live="polite"></p></div>'}});
 h+='<h2 style="font-size:20px;margin:40px 0 10px">Mon compte</h2><p style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn clair" id="dec" type="button">Me déconnecter</button><button class="btn clair" id="sup" type="button" style="color:var(--rouge)">Supprimer mon compte</button></p>';
 Z.innerHTML=h;
 j.sites.forEach(function(s){{var c=Z.querySelector('[data-id="'+s.id+'"]');
