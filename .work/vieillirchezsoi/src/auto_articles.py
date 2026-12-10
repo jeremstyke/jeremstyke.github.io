@@ -5130,3 +5130,59 @@ g("arreter-de-conduire-personne-agee/",
        ("Le contrôle chez le médecin agréé est-il remboursé ?", "Non. Selon sante.fr, ce contrôle médical est payant et à la charge du conducteur. La liste des médecins agréés est publiée sur le site de chaque préfecture."),
        ("Comment aider un parent qui ne conduit plus à rester autonome ?", "Renseignez-vous auprès du CCAS sur le transport à la demande, organisez les courses en ligne ou à plusieurs, et pensez aux aides à la mobilité comme le tricycle ou le scooter électrique selon sa forme.")],
   short="Arrêter de conduire", cat="Conseils pour les proches")
+
+AUTO_META['quel-deambulateur-apres-une-chute/'] = ('🦯', 'menthe')
+g("quel-deambulateur-apres-une-chute/",
+  "Quel déambulateur après une chute ? Bien choisir",
+  "Quel déambulateur choisir après une chute",
+  "Après une chute, cadre fixe, déambulateur 2 roues ou rollator ? Comment choisir selon l'équilibre et le logement, qui prescrit, remboursement et erreurs à éviter.",
+  """
+<p><strong>En bref</strong> : après une chute, le bon déambulateur dépend surtout de l'équilibre de la personne. Si elle est très instable, un cadre de marche fixe ou un déambulateur à 2 roues avant donne le plus d'appui. Si elle marche encore bien mais se fatigue vite, un rollator à 4 roues avec freins et siège convient mieux. Dans tous les cas, faites valider le choix par le médecin ou le kinésithérapeute : une ordonnance permet aussi une prise en charge par l'Assurance Maladie quand le modèle prescrit est remboursable.</p>
+<p>Une chute laisse souvent deux traces : une blessure parfois, et presque toujours une peur de retomber. Beaucoup de personnes âgées se mettent alors à moins bouger, ce qui affaiblit les muscles et rend la chute suivante plus probable. Une aide à la marche bien choisie casse ce cercle : elle redonne de l'assurance et permet de continuer à marcher chez soi. Encore faut-il prendre la bonne.</p>
+{CTA}
+<h2>Les trois familles, selon l'état après la chute</h2>
+<table><thead><tr><th>Type</th><th>Pour quelle situation</th><th>Avantages</th><th>Limites</th></tr></thead><tbody>
+<tr><td>Cadre de marche fixe (sans roues)</td><td>Équilibre très fragile, reprise de la marche après une hospitalisation</td><td>Le plus stable : il ne roule pas</td><td>Il faut le soulever à chaque pas, marche lente et fatigante</td></tr>
+<tr><td>Déambulateur 2 roues avant</td><td>Équilibre encore incertain, mais assez de force pour pousser</td><td>Se pousse sans le soulever, reste stable grâce aux patins arrière</td><td>Moins à l'aise dehors et sur les sols irréguliers</td></tr>
+<tr><td>Rollator 4 roues</td><td>Bonne marche, fatigue rapide, sorties à l'extérieur</td><td>Roule facilement, freins, siège pour se reposer, panier</td><td>Peut partir en avant si on s'appuie trop : demande de savoir utiliser les freins</td></tr>
+</tbody></table>
+<p>La différence entre ces modèles est détaillée dans notre comparatif <a href="{R}deambulateur-ou-rollator/">déambulateur ou rollator</a>. Retenez l'idée principale : plus l'équilibre est fragile, moins l'aide doit rouler.</p>
+<h2>Juste après la chute : la stabilité d'abord</h2>
+<p>Dans les premières semaines, surtout après une hospitalisation ou une fracture, la personne a besoin d'un appui qui ne bouge pas. Le cadre de marche fixe est fait pour ça : on le pose devant soi, on avance, on le repose. C'est lent, mais très sûr. C'est souvent ce que proposent l'hôpital ou le kinésithérapeute pour réapprendre à marcher.</p>
+<p><a href="{AMZ:cadre de marche fixe pliable}" """ + A + """>Voir les cadres de marche</a></p>
+<p>Quand la marche reprend un peu de rythme, le déambulateur à 2 roues avant est l'étape suivante. Les roues avant évitent de soulever le cadre, et les patins arrière freinent naturellement dès qu'on s'appuie. Il convient bien à l'intérieur : couloir, séjour, trajet vers la salle de bains.</p>
+<p><a href="{AMZ:deambulateur 2 roues pliable}" """ + A + """>Voir les déambulateurs à 2 roues</a></p>
+<h2>Plus tard : le rollator pour rester actif</h2>
+<p>Le rollator à 4 roues est le plus agréable à utiliser, mais ce n'est pas le meilleur choix juste après une chute. Il roule librement : une personne qui s'appuie fort ou qui part en avant peut être entraînée. Il devient intéressant quand l'équilibre est revenu et que le problème principal est la fatigue : le siège permet de s'asseoir en route, le panier de porter les courses, et les freins de s'arrêter en sécurité.</p>
+<p>Notre guide pour <a href="{R}comment-choisir-rollator/">choisir un rollator</a> détaille les critères : poids, largeur, type de freins, hauteur des poignées.</p>
+<p><a href="{AMZ:rollator 4 roues siege freins}" """ + A + """>Voir les rollators</a></p>
+<h2>Les réglages qui comptent vraiment</h2>
+<ul>
+<li><strong>La hauteur des poignées</strong> : bras le long du corps, les poignées arrivent à peu près au niveau du poignet. Trop hautes, on se penche en arrière ; trop basses, on se voûte et on perd l'équilibre vers l'avant.</li>
+<li><strong>La largeur</strong> : mesurez les portes et le couloir avant d'acheter, surtout la porte de la salle de bains et des toilettes.</li>
+<li><strong>Le poids</strong> : un modèle léger se manie mieux, mais doit rester stable.</li>
+<li><strong>Les freins</strong> (rollator) : la personne doit pouvoir les serrer facilement et savoir bloquer les roues avant de s'asseoir.</li>
+</ul>
+<p>Ces réglages se font idéalement avec le kinésithérapeute ou un ergothérapeute, qui regardent la personne marcher. Un mauvais réglage peut faire chuter, même avec une bonne aide.</p>
+<h2>Qui prescrit, et est-ce remboursé ?</h2>
+<p>Le déambulateur peut être pris en charge par l'Assurance Maladie sur prescription médicale, à condition que le modèle soit inscrit sur la liste des produits remboursables (LPP). Les conseillers de l'Assurance Maladie le rappellent sur leur forum : la prise en charge dépend du dispositif prescrit, et c'est le fournisseur (pharmacie, magasin de matériel médical) qui vous indique le code, la base de remboursement et ce qui reste à payer. Votre complémentaire santé peut compléter.</p>
+<p>Concrètement : demandez l'ordonnance avant d'acheter, en précisant le type d'aide adapté (cadre fixe, 2 roues, 4 roues). Un modèle acheté seul, sans passer par ce circuit, ne sera en général pas remboursé. Si la perte d'autonomie est plus large, l'allocation personnalisée d'autonomie peut aussi aider à financer des aides techniques : parlez-en au service autonomie de votre département ou au CCAS.</p>
+<h2>Le déambulateur ne suffit pas : sécuriser le logement</h2>
+<p>Une aide à la marche protège pendant les déplacements, mais beaucoup de chutes viennent du logement lui-même : tapis qui glisse, fil électrique, éclairage faible la nuit, salle de bains glissante. Profitez de ce moment pour faire le tour de la maison. Notre guide pour <a href="{R}prevenir-les-chutes-a-la-maison/">prévenir les chutes à la maison</a> donne les points à vérifier, et celui pour <a href="{R}amenager-logement-personne-agee/">aménager le logement pièce par pièce</a> va plus loin.</p>
+<p><a href="{AMZ:veilleuse detecteur mouvement}" """ + A + """>Voir les veilleuses à détecteur de mouvement</a></p>
+<p>Enfin, si la personne vit seule, pensez à un moyen d'appeler à l'aide en cas de nouvelle chute : notre page sur le <a href="{R}detecteur-de-chute/">détecteur de chute</a> compare les solutions.</p>
+<h2>Les erreurs fréquentes</h2>
+<ul>
+<li><strong>Prendre un rollator trop tôt</strong>, parce qu'il est plus pratique, alors que l'équilibre est encore fragile.</li>
+<li><strong>Récupérer le déambulateur d'un voisin</strong> sans le régler à la bonne hauteur.</li>
+<li><strong>Le laisser dans un coin</strong> : une aide qui n'est pas à portée de main au lever, la nuit, ne sert à rien. C'est souvent à ce moment-là qu'on tombe.</li>
+<li><strong>Ne pas en reparler</strong> : les besoins changent. Une aide adaptée le premier mois peut devenir trop ou pas assez soutenante trois mois plus tard.</li>
+</ul>
+<p>Chez Vieillir chez soi, nous conseillons de voir l'aide à la marche comme un outil de reprise, pas comme un renoncement : c'est elle qui permet de continuer à marcher, et donc de garder ses forces. Et si votre proche reste inquiet ou ne se relève pas seul après une chute, parlez-en à son médecin traitant.</p>
+<p class="sources"><strong>Sources</strong> : <a href="https://forum-assures.ameli.fr/questions/2068741-prise-charge-rollator" target="_blank" rel="noopener">Forum ameli, prise en charge d'un rollator</a>, <a href="https://forum-assures.ameli.fr/questions/3078453-montant-remboursement-deambulateur" target="_blank" rel="noopener">Forum ameli, remboursement d'un déambulateur</a> (vérifié le 10 décembre 2026)</p>
+""",
+  faq=[("Quel déambulateur choisir juste après une chute ?", "Si l'équilibre est très fragile, un cadre de marche fixe ou un déambulateur à 2 roues avant, plus stables. Le rollator à 4 roues vient plutôt ensuite, quand l'équilibre est revenu et que la fatigue est le principal problème."),
+       ("Le déambulateur est-il remboursé par la Sécurité sociale ?", "Il peut être pris en charge sur prescription médicale si le modèle est inscrit sur la liste des produits remboursables (LPP). Le fournisseur vous indique la base de remboursement et le reste à charge, que la mutuelle peut compléter."),
+       ("Un rollator est-il dangereux pour une personne âgée qui a chuté ?", "Il peut l'être si l'équilibre est encore fragile, car il roule librement. Bien réglé, avec des freins que la personne sait utiliser, il est sûr pour quelqu'un qui marche correctement mais se fatigue vite."),
+       ("À quelle hauteur régler les poignées d'un déambulateur ?", "Bras le long du corps, les poignées arrivent à peu près au niveau du poignet. Faites vérifier le réglage par le kinésithérapeute, car une mauvaise hauteur déséquilibre.")],
+  short="Déambulateur après une chute", cat="Se déplacer")

@@ -166,7 +166,7 @@ g("deambulateur-ou-rollator/",
 </tbody></table>
 <h2>Le déambulateur : le plus stable</h2>
 <p>Le déambulateur est un cadre que l'on tient à deux mains. Le modèle fixe se soulève à chaque pas : il offre l'appui le plus stable, mais demande de la force dans les bras. Le modèle à deux roues avant se pousse plus facilement. Les déambulateurs pliants se rangent dans un coffre de voiture. <a href="{AMZ:deambulateur pliant}" """ + A + """>Voir les déambulateurs</a>.</p>
-<p>Il convient bien à une personne qui a besoin de s'appuyer franchement, qui marche lentement, surtout à l'intérieur.</p>
+<p>Il convient bien à une personne qui a besoin de s'appuyer franchement, qui marche lentement, surtout à l'intérieur. C'est aussi souvent le bon choix pour reprendre la marche : voir notre guide <a href="{R}quel-deambulateur-apres-une-chute/">quel déambulateur après une chute</a>.</p>
 <h2>Le rollator : plus de liberté</h2>
 <p>Le rollator roule sur trois ou quatre roues et se dirige avec des poignées équipées de freins. Il demande de savoir freiner et de garder un minimum d'équilibre, car il avance tout seul si l'on ne le retient pas.</p>
 <ul>
