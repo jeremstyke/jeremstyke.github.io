@@ -32,7 +32,7 @@ for r, _, fs in os.walk("."):
     for f in fs:
         if not f.endswith(".html"): continue
         p = os.path.join(r, f); s = open(p, encoding="utf-8").read(); o = s
-        s = s.replace("consent.js?v=20261210a", "consent.js?v=20261210p").replace("consent.js?v=20261210m", "consent.js?v=20261210p").replace("app.js?v=13e", "app.js?v=13f")
+        s = s.replace("consent.js?v=20261210a", "consent.js?v=20261210q").replace("consent.js?v=20261210m", "consent.js?v=20261210q").replace("app.js?v=13e", "app.js?v=13f")
         if s != o: open(p, "w", encoding="utf-8").write(s)
         if f == "index.html" and 'http-equiv="refresh"' not in s and not re.search(r'name="robots" content="[^"]*noindex', s):
             u = "/" + r[2:] + "/" if r != "." else "/"
@@ -92,7 +92,7 @@ p = "creer-un-cv/index.html"; s = open(p, encoding="utf-8").read()
 if 'class="crumbs"' not in s:
     s = s.replace('<h1 class="sr-only" style="position:absolute;left:-9999px">Créer mon CV</h1>',
         '<nav class="crumbs cv-crumbs" aria-label="Fil d\'Ariane"><a href="/">Accueil</a> › <span>Créer mon CV</span></nav>'
-        '<h1 class="cv-h1">Créer mon CV gratuit</h1><p class="cv-lead">Remplissez vos informations, votre CV se met en page en direct. Téléchargez-le en PDF, sans inscription et sans filigrane.</p>', 1)
+        '<h1 class="cv-h1">Créer mon CV gratuit</h1><p class="cv-lead">Remplissez vos informations, votre CV se met en page en direct. Téléchargez-le en PDF, sans inscription et sans filigrane.</p><p id="dm-compteur" class="cv-lead" style="color:#17633C;font-weight:600;font-size:1rem" hidden></p>', 1)
 if "cv-mini" not in s:
     s = s.replace("</body>", '''<style>.cv-crumbs{font-size:15px;color:var(--ink-2);margin:16px 0 6px}.cv-crumbs a{color:var(--ink-2)}.cv-h1{font-family:var(--head);font-size:2rem;line-height:1.15;margin:4px 0 8px}.cv-lead{font-size:1.1rem;color:var(--ink-2);margin:0 0 14px}
 @media (max-width:960px){body[data-tab="edit"] .preview-col{display:block!important;position:fixed;right:10px;bottom:92px;width:118px;height:190px;z-index:45;background:#fff;border-radius:8px;box-shadow:0 6px 24px rgba(23,32,51,.28);overflow:hidden;cursor:pointer}

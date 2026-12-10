@@ -42,6 +42,7 @@ n = len(modeles)
 MAIN = f'''<main class="wrap">
 <h1>Modèles de lettres gratuits, prêts à envoyer</h1>
 <p class="lead">Résiliation, attestation, réclamation, préavis, recours : choisissez un modèle, remplissez vos informations et téléchargez votre lettre en PDF. Gratuit, sans inscription.</p>
+<p id="dm-compteur" class="dm-compteur" hidden></p>
 <form class="lt-search" role="search" onsubmit="return false"><label for="lt-q" class="sr">Chercher un modèle de lettre</label><input id="lt-q" type="search" placeholder="Rechercher une lettre : résiliation, attestation, préavis…" autocomplete="off"></form>
 <p class="lt-none" id="lt-none" hidden>Aucun modèle ne correspond. Essayez un autre mot, ou utilisez la <a href="/modeles/lettre-reclamation/">lettre de réclamation</a>, qui s'adapte à la plupart des situations.</p>
 <section class="lt-cat lt-pop"><h2>Les plus demandés</h2><div class="grid">{"".join(carte(m) for m in POPULAIRES if m in titres)}</div></section>
@@ -54,7 +55,7 @@ MAIN = f'''<main class="wrap">
 <details><summary>Faut-il envoyer la lettre en recommandé ?</summary><p>Pour une résiliation, un préavis, une mise en demeure ou un recours, le recommandé avec accusé de réception est conseillé : il prouve la date d'envoi et de réception. Pour une simple demande, un e-mail ou une lettre simple suffit souvent.</p></details>
 <details><summary>Un modèle remplace-t-il un avocat ?</summary><p>Non. Un modèle vous aide à rédiger un courrier clair et complet. Il ne remplace pas un conseil juridique : en cas de doute, renseignez-vous auprès d'un professionnel ou d'une association de consommateurs.</p></details>
 </main>
-<style>.lt-search{{margin:0 0 18px}}.lt-search input{{width:100%;font-size:18px;padding:14px 16px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}}.lt-search input:focus{{outline:none;border-color:var(--brand)}}.sr{{position:absolute;left:-9999px}}.lt-cat h2{{margin-top:22px}}.lt-steps{{padding-left:22px}}.lt-steps li{{margin:6px 0}}</style>
+<style>.lt-search{{margin:0 0 18px}}.lt-search input{{width:100%;font-size:18px;padding:14px 16px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}}.lt-search input:focus{{outline:none;border-color:var(--brand)}}.sr{{position:absolute;left:-9999px}}.lt-cat h2{{margin-top:22px}}.lt-steps{{padding-left:22px}}.lt-steps li{{margin:6px 0}}.dm-compteur{{margin:-4px 0 14px;color:#17633C;font-weight:600}}</style>
 <script>(function(){{var q=document.getElementById("lt-q"),no=document.getElementById("lt-none");if(!q)return;q.addEventListener("input",function(){{var v=q.value.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").trim(),tot=0;document.querySelectorAll(".lt-cat").forEach(function(c){{var vis=0;c.querySelectorAll(".card").forEach(function(a){{var ok=!v||(a.getAttribute("data-q")||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").indexOf(v)>-1;a.hidden=!ok;if(ok)vis++}});c.hidden=v&&(!vis||c.classList.contains("lt-pop"));tot+=vis}});no.hidden=!v||tot>0}})}})();</script>'''
 
 s = open("index.html", encoding="utf-8").read()
