@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HitLoop: free traffic exchange, get real visits to your site</title>
+<meta name="description" content="HitLoop is a free traffic exchange. View other members' sites for 15 seconds, earn credits, and get visits to your own website, offer or blog in return.">
+<link rel="canonical" href="https://jeremstyke.github.io/hitloop/">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/app.css?v=1">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="./"><img src="assets/logo.svg" alt="" width="30" height="30">HitLoop</a>
+  <nav class="nav"><a class="btn small ghost" id="nav-login" href="#join">Log in</a><button class="btn small ghost" id="nav-out" hidden>Log out</button></nav>
+</div></header>
+
+<main id="landing">
+  <section class="hero"><div class="wrap">
+    <h1>Show your site. Get visits back.</h1>
+    <p>HitLoop is a free traffic exchange. Look at other members' sites for a few seconds, earn credits, and spend them to send visitors to your own website, offer or blog.</p>
+    <a class="btn" href="#join">Create my free account</a>
+    <div class="loopline"><span>Free to join</span><span>10 credits to start</span><span>No software to install</span></div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step"><b>Add your site</b>Paste the address of your page or offer. You can add up to 3 sites.</div>
+      <div class="step"><b>Surf and earn</b>Open the viewer. Each site stays on screen for at least 15 seconds, then you click the matching picture to prove you are human. You earn credits.</div>
+      <div class="step"><b>Get visits</b>Your credits pay for visits to your own site. Every member who surfs can land on it.</div>
+      <div class="step"><b>Invite friends</b>Share your invite link. You earn 1 credit every time someone you invited views 10 sites.</div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0"><div class="wrap">
+    <h2>What a visit costs</h2>
+    <table class="cost">
+      <tr><th>Your setting</th><th>Credits per visit you receive</th></tr>
+      <tr><td>15 seconds (default)</td><td>1 credit</td></tr>
+      <tr><td>30 seconds</td><td>2 credits</td></tr>
+      <tr><td>45 seconds</td><td>3 credits</td></tr>
+      <tr><td>60 seconds</td><td>4 credits</td></tr>
+      <tr><td>Unique visits only (each member sees your site once)</td><td>× 2</td></tr>
+    </table>
+    <p class="muted">When you surf, you earn 1 credit for every 15 seconds a site stays on your screen. Longer sites pay you more.</p>
+  </div></section>
+
+  <section class="block" id="join" style="padding-top:0"><div class="wrap">
+    <div class="card auth">
+      <div class="tabs" role="tablist">
+        <button role="tab" id="t-reg" aria-selected="true">Sign up</button>
+        <button role="tab" id="t-log" aria-selected="false">Log in</button>
+      </div>
+      <form id="f-auth" novalidate>
+        <label for="a-email">Email</label>
+        <input type="email" id="a-email" autocomplete="email" required>
+        <label for="a-pass">Password</label>
+        <input type="password" id="a-pass" autocomplete="new-password" minlength="8" required>
+        <label class="check" id="a-rules-l"><input type="checkbox" id="a-rules"> <span>I accept the <a href="rules.html">rules and privacy policy</a>.</span></label>
+        <button class="btn" id="a-go" type="submit" style="width:100%">Create my free account</button>
+        <p class="msg err" id="a-msg" role="alert" hidden></p>
+      </form>
+    </div>
+  </div></section>
+</main>
+
+<main id="dash" class="wrap" hidden style="padding-top:28px">
+  <div class="stats">
+    <div class="stat"><div class="n" id="d-credits">0</div><div class="l">credits</div></div>
+    <div class="stat"><div class="n" id="d-today">0</div><div class="l">sites viewed today</div></div>
+    <div class="stat"><div class="n" id="d-received">0</div><div class="l">visits your sites received</div></div>
+  </div>
+  <div class="surfcta"><div><b style="font-size:1.15rem">Ready to earn credits?</b><p>Each site stays 15 seconds or more, then click the matching picture.</p></div><a class="btn" href="surf.html">Start surfing</a></div>
+
+  <div class="card">
+    <h2 style="margin-top:0">My sites</h2>
+    <div id="d-sites"></div>
+    <p class="muted" id="d-none">You have not added a site yet. Add one below to start getting visits.</p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">Add a site</h2>
+    <form id="f-add" novalidate>
+      <label for="s-url">Address (starting with https://)</label>
+      <input type="url" id="s-url" placeholder="https://yoursite.com/offer" required>
+      <label for="s-sec">Time on screen</label>
+      <select id="s-sec"><option value="15">15 seconds</option><option value="30">30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option></select>
+      <label class="check"><input type="checkbox" id="s-uq"> <span>Unique visits only: each member sees my site once (costs twice as much)</span></label>
+      <p class="muted" id="s-cost">Each visit will cost you 1 credit.</p>
+      <button class="btn" type="submit" id="s-go">Add my site</button>
+      <p class="msg" id="s-msg" role="status" hidden></p>
+    </form>
+    <p class="muted">We check that your site can be shown in the viewer. Some sites (Google, YouTube, Facebook...) refuse it. Adult, gambling and illegal content is not allowed.</p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">My account</h2>
+    <p class="muted" id="d-email"></p>
+    <p><b>Invite friends:</b> you earn 1 credit every time someone you invited views 10 sites. <span class="muted" id="d-refs"></span></p>
+    <input type="url" id="d-ref" readonly aria-label="Your invite link" onclick="this.select()">
+    <details><summary>Delete my account</summary>
+      <p class="muted">This deletes your account, your sites and your credits for good.</p>
+      <label for="x-pass">Your password</label>
+      <input type="password" id="x-pass" autocomplete="current-password">
+      <p><button class="btn light" id="x-go" type="button">Delete my account</button></p>
+      <p class="msg err" id="x-msg" hidden></p>
+    </details>
+  </div>
+</main>
+
+<footer class="foot"><div class="wrap"><a href="rules.html">Rules and privacy</a></div></footer>
+
+<script src="assets/api.js?v=1"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var mode = "reg";
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function setMode(m) {
+    mode = m;
+    $("t-reg").setAttribute("aria-selected", m === "reg"); $("t-log").setAttribute("aria-selected", m === "log");
+    $("a-rules-l").hidden = m !== "reg";
+    $("a-go").textContent = m === "reg" ? "Create my free account" : "Log in";
+    $("a-pass").setAttribute("autocomplete", m === "reg" ? "new-password" : "current-password");
+    $("a-msg").hidden = true;
+  }
+  $("t-reg").onclick = function () { setMode("reg"); };
+  $("t-log").onclick = function () { setMode("log"); };
+  $("nav-login").onclick = function () { setMode("log"); };
+  $("f-auth").onsubmit = function (e) {
+    e.preventDefault();
+    var m = $("a-msg"); m.hidden = true;
+    if (mode === "reg" && !$("a-rules").checked) { m.textContent = "Please accept the rules to create your account."; m.hidden = false; return; }
+    $("a-go").disabled = true;
+    var ref = new URLSearchParams(location.search).get("ref") || undefined;
+    HL.call(mode === "reg" ? "register" : "login", { email: $("a-email").value, password: $("a-pass").value, ref: ref }).then(function (j) {
+      $("a-go").disabled = false;
+      if (j.token) { HL.setTok(j.token); load(); window.scrollTo(0, 0); }
+      else { m.textContent = j.error || "Something went wrong. Try again."; m.hidden = false; }
+    });
+  };
+  function costOf(sec, uq) { return (sec / 15) * (uq ? 2 : 1); }
+  function plural(n) { return n + " credit" + (n > 1 ? "s" : ""); }
+  function updCost() { $("s-cost").textContent = "Each visit will cost you " + plural(costOf(+$("s-sec").value, $("s-uq").checked)) + "."; }
+  $("s-sec").onchange = updCost; $("s-uq").onchange = updCost;
+  function render(me) {
+    $("landing").hidden = true; $("dash").hidden = false; $("nav-login").hidden = true; $("nav-out").hidden = false;
+    $("d-credits").textContent = (+me.credits).toLocaleString("en-US");
+    $("d-today").textContent = me.views_today + " / " + me.cap;
+    var rec = 0; (me.sites || []).forEach(function (s) { rec += s.views_received; });
+    $("d-received").textContent = rec;
+    $("d-email").textContent = "Logged in as " + me.email;
+    $("d-ref").value = "https://jeremstyke.github.io/hitloop/?ref=" + me.id;
+    $("d-refs").textContent = (me.referrals || 0) + " joined so far.";
+    $("d-none").hidden = (me.sites || []).length > 0;
+    $("d-sites").innerHTML = (me.sites || []).map(function (s) {
+      var st = s.status === "active" ? "" : s.status;
+      return '<div class="site" data-id="' + esc(s.id) + '"><div class="row"><span class="t">' + esc(s.title || s.url) + '</span><span class="pill ' + st + '">' + (s.status === "active" ? "Showing" : s.status === "paused" ? "Paused" : "Blocked") + '</span></div>' +
+        '<div class="u">' + esc(s.url) + '</div><div class="muted">' + s.views_received + ' visits received' + (s.reports ? ' · ' + s.reports + ' reports' : '') + ' · ' + plural(costOf(s.seconds, s.unique_only)) + ' per visit</div>' +
+        (s.status === "banned" ? '' : '<div class="row"><select class="o-sec" aria-label="Time on screen">' + [15, 30, 45, 60].map(function (n) { return '<option value="' + n + '"' + (n === s.seconds ? " selected" : "") + '>' + n + ' s</option>'; }).join("") + '</select>' +
+        '<label class="check" style="margin:0"><input type="checkbox" class="o-uq"' + (s.unique_only ? " checked" : "") + '> <span>Unique visits</span></label>' +
+        '<button class="btn small light o-st" type="button">' + (s.status === "active" ? "Pause" : "Resume") + '</button><button class="btn small light o-del" type="button">Remove</button></div>') + '</div>';
+    }).join("");
+    [].forEach.call(document.querySelectorAll("#d-sites .site"), function (el) {
+      var id = el.dataset.id, sec = el.querySelector(".o-sec"), uq = el.querySelector(".o-uq");
+      if (!sec) return;
+      var save = function () { HL.call("site_options", { id: id, seconds: +sec.value, unique: uq.checked }).then(load); };
+      sec.onchange = save; uq.onchange = save;
+      el.querySelector(".o-st").onclick = function () { HL.call("site_status", { id: id, status: this.textContent === "Pause" ? "paused" : "active" }).then(load); };
+      el.querySelector(".o-del").onclick = function () { if (confirm("Remove this site from HitLoop?")) HL.call("delete_site", { id: id }).then(load); };
+    });
+  }
+  function load() {
+    if (!HL.tok()) return;
+    HL.call("me").then(function (j) { if (j.email) render(j); });
+  }
+  $("f-add").onsubmit = function (e) {
+    e.preventDefault();
+    var m = $("s-msg"); m.hidden = false; m.className = "msg"; m.textContent = "Checking your site...";
+    $("s-go").disabled = true;
+    HL.call("add_site", { url: $("s-url").value, seconds: +$("s-sec").value, unique: $("s-uq").checked }).then(function (j) {
+      $("s-go").disabled = false;
+      if (j.ok) { m.className = "msg ok"; m.textContent = "Your site is added. Members will start seeing it."; $("s-url").value = ""; load(); }
+      else { m.className = "msg err"; m.textContent = j.error || "Could not add the site."; }
+    });
+  };
+  $("nav-out").onclick = function () { HL.call("logout").then(function () { HL.setTok(""); location.href = "./"; }); };
+  $("x-go").onclick = function () {
+    if (!confirm("Delete your account for good?")) return;
+    HL.call("delete_account", { password: $("x-pass").value }).then(function (j) {
+      if (j.ok) { HL.setTok(""); location.href = "./"; } else { $("x-msg").textContent = j.error || "Could not delete the account."; $("x-msg").hidden = false; }
+    });
+  };
+  if (new URLSearchParams(location.search).has("login")) setMode("log");
+  load();
+})();
+</script>
+</body>
+</html>

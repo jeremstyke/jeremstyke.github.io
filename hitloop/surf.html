@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surf - HitLoop</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/app.css?v=1">
+</head>
+<body class="surf">
+<div class="bar">
+  <a class="logo" href="./"><img src="assets/logo.svg" alt="" width="24" height="24">HitLoop</a>
+  <div class="ring" aria-hidden="true"><svg viewBox="0 0 44 44" width="44" height="44"><circle cx="22" cy="22" r="19" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="4"/><circle id="arc" cx="22" cy="22" r="19" fill="none" stroke="#ff6a3d" stroke-width="4" stroke-linecap="round" stroke-dasharray="119.4" stroke-dashoffset="119.4"/></svg><b id="left">15</b></div>
+  <div class="challenge" id="ch" hidden><span id="ch-q">Click the</span></div>
+  <div class="info" id="info"><b id="ttl">Loading...</b><span id="sub">Wait for the timer, then click the matching picture.</span></div>
+  <span class="cr" id="cr">0 credits</span>
+  <a id="open" href="#" target="_blank" rel="noopener nofollow">Open</a>
+  <button class="lnk" id="rep" type="button">Report</button>
+</div>
+<iframe id="view" title="Member site" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer-when-downgrade"></iframe>
+<div class="toast" id="toast" hidden></div>
+<script src="assets/api.js?v=1"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  if (!HL.tok()) { location.href = "./?login=1#join"; return; }
+  var cur = null, left = 0, total = 15, timer = null, busy = false;
+  function toast(t, bad) { var el = $("toast"); el.textContent = t; el.className = "toast" + (bad ? " bad" : ""); el.hidden = false; clearTimeout(el._t); el._t = setTimeout(function () { el.hidden = true; }, 2200); }
+  function credits(n) { $("cr").textContent = (+n).toLocaleString("en-US") + " credit" + (n == 1 ? "" : "s"); }
+  function arc() { $("arc").style.strokeDashoffset = String(119.4 * (left / total)); $("left").textContent = left > 0 ? left : "✓"; }
+  function showChallenge() {
+    var ch = $("ch"); ch.innerHTML = '<span>Click the</span><span style="font-size:1.5rem">' + cur.target + '</span>';
+    cur.choices.forEach(function (e) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = e; b.setAttribute("aria-label", "Pick " + e);
+      b.onclick = function () { pick(e); }; ch.appendChild(b);
+    });
+    ch.hidden = false; $("info").hidden = true;
+  }
+  function tick() {
+    if (document.hidden) return; // le temps ne compte que si la page est visible
+    left--; arc();
+    if (left <= 0) { clearInterval(timer); showChallenge(); }
+  }
+  function next() {
+    busy = true; $("ch").hidden = true; $("info").hidden = false; $("ttl").textContent = "Loading the next site..."; $("sub").textContent = "";
+    HL.call("next").then(function (j) {
+      busy = false;
+      if (!j.view) {
+        if (j.relogin) { location.href = "./?login=1#join"; return; }
+        $("ttl").textContent = j.error || "No site to show right now."; $("sub").textContent = j.cap ? "" : "Retrying in a moment..."; if (!j.cap) setTimeout(next, 8000); return;
+      }
+      cur = j; total = left = j.seconds || 15; arc();
+      $("view").src = j.url; $("open").href = j.url;
+      $("ttl").textContent = j.title || j.url;
+      $("sub").textContent = "Earn " + j.reward + " credit" + (j.reward > 1 ? "s" : "") + " after " + j.seconds + " seconds.";
+      clearInterval(timer); timer = setInterval(tick, 1000);
+    });
+  }
+  function pick(e) {
+    if (busy || !cur) return; busy = true;
+    HL.call("done", { view: cur.view, pick: e }).then(function (j) {
+      busy = false;
+      if (j.ok) { credits(j.credits); toast("+" + j.earned + " credit" + (j.earned > 1 ? "s" : "")); }
+      else if (j.error === "wrong") toast("Wrong picture, no credit this time.", true);
+      else if (j.error === "too_fast") { toast("Too fast. Wait for the full time.", true); }
+      else toast("This view was not counted.", true);
+      next();
+    });
+  }
+  $("rep").onclick = function () {
+    if (!cur || !confirm("Report this site as broken, misleading or not allowed?")) return;
+    HL.call("report", { site: cur.site }).then(function () { toast("Thanks, the site was reported."); next(); });
+  };
+  HL.call("me").then(function (j) { if (j.relogin) { location.href = "./?login=1#join"; return; } credits(j.credits || 0); next(); });
+})();
+</script>
+</body>
+</html>

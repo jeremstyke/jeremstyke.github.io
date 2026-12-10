@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin HitLoop</title>
+<link rel="stylesheet" href="assets/app.css?v=1">
+</head>
+<body>
+<main class="wrap" style="padding:20px">
+<h1>Admin HitLoop</h1>
+<p class="muted" id="sum">Chargement...</p>
+<div class="card" id="list"></div>
+</main>
+<script>
+(function () {
+  var API = "https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/hitloop";
+  var k = (location.hash.match(/k=([0-9a-f]+)/) || [])[1] || "";
+  function call(op, d) { return fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(Object.assign({ action: "admin", k: k, op: op }, d || {})) }).then(function (r) { return r.json(); }); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function load() {
+    call("list").then(function (j) {
+      if (!j.sites) { document.getElementById("sum").textContent = "Clé manquante ou fausse (ajoute #k=... à l'adresse)."; return; }
+      document.getElementById("sum").textContent = j.users + " membres, " + j.views24h + " vues sur 24 h, " + j.sites.length + " sites.";
+      document.getElementById("list").innerHTML = j.sites.map(function (s) {
+        return '<div class="site"><div class="row"><span class="t">' + esc(s.title || s.url) + (s.house ? " (maison)" : "") + '</span><span class="pill ' + (s.status === "active" ? "" : s.status) + '">' + s.status + '</span></div><div class="u"><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.url) + '</a></div><div class="muted">' + s.views_received + ' vues, ' + s.reports + ' signalements, ' + s.seconds + ' s' + (s.unique_only ? ', uniques' : '') + '</div>' +
+          (s.house ? '' : '<div class="row"><button class="btn small light" data-id="' + s.id + '" data-st="active">Activer</button><button class="btn small light" data-id="' + s.id + '" data-st="paused">Pause</button><button class="btn small light" data-id="' + s.id + '" data-st="banned">Bloquer</button><button class="btn small light" data-user="' + s.user_id + '">Bannir le membre</button></div>') + '</div>';
+      }).join("");
+      [].forEach.call(document.querySelectorAll("[data-st]"), function (b) { b.onclick = function () { call("site", { id: b.dataset.id, status: b.dataset.st }).then(load); }; });
+      [].forEach.call(document.querySelectorAll("[data-user]"), function (b) { b.onclick = function () { if (confirm("Bannir ce membre et bloquer tous ses sites ?")) call("ban_user", { id: b.dataset.user }).then(load); }; });
+    });
+  }
+  load();
+})();
+</script>
+</body>
+</html>
