@@ -1,0 +1,19 @@
+name: Pepite web captures
+on:
+  push:
+    paths: ['.work/pepiteweb/src/donnees.py', '.work/pepiteweb/tools/captures.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  captures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright pillow && python -m playwright install --with-deps chromium
+      - run: python3 .work/pepiteweb/tools/captures.py
+      - run: |
+          git config user.name "captures-bot"
+          git config user.email "captures-bot@users.noreply.github.com"
+          git add pepiteweb/img/captures
+          git diff --cached --quiet || (git commit -m "Pepite web : captures des sites" && git pull --rebase && git push)
