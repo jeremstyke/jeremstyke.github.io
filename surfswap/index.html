@@ -7,7 +7,7 @@
 <meta name="description" content="SurfSwap is a free traffic exchange. View other members' sites for 15 seconds, earn credits, and get visits to your own website, offer or blog in return.">
 <link rel="canonical" href="https://jeremstyke.github.io/surfswap/">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/app.css?v=1">
+<link rel="stylesheet" href="assets/app.css?v=2">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -60,6 +60,14 @@
         <label class="check" id="a-rules-l"><input type="checkbox" id="a-rules"> <span>I accept the <a href="rules.html">rules and privacy policy</a>.</span></label>
         <button class="btn" id="a-go" type="submit" style="width:100%">Create my free account</button>
         <p class="msg err" id="a-msg" role="alert" hidden></p>
+        <p id="a-forgot-l" hidden><button class="lnk2" type="button" id="a-forgot">Forgot your password?</button></p>
+      </form>
+      <form id="f-reset" hidden novalidate>
+        <h2 style="margin-top:0">Choose a new password</h2>
+        <label for="r-pass">New password (8 characters or more)</label>
+        <input type="password" id="r-pass" autocomplete="new-password" minlength="8" required>
+        <button class="btn" type="submit" style="width:100%;margin-top:14px">Save my new password</button>
+        <p class="msg err" id="r-msg" role="alert" hidden></p>
       </form>
     </div>
   </div></section>
@@ -124,6 +132,24 @@
     $("a-go").textContent = m === "reg" ? "Create my free account" : "Log in";
     $("a-pass").setAttribute("autocomplete", m === "reg" ? "new-password" : "current-password");
     $("a-msg").hidden = true;
+    $("a-forgot-l").hidden = m !== "log";
+  }
+  $("a-forgot").onclick = function () {
+    var m = $("a-msg"), e = $("a-email").value.trim();
+    if (!e) { m.className = "msg err"; m.textContent = "Enter your email above, then click again."; m.hidden = false; return; }
+    HL.call("forgot", { email: e }).then(function () { m.className = "msg ok"; m.textContent = "If an account uses this email, we sent a link to choose a new password. Check your spam folder too."; m.hidden = false; });
+  };
+  var rtok = new URLSearchParams(location.search).get("reset");
+  if (rtok) {
+    $("f-auth").hidden = true; document.querySelector(".tabs").hidden = true; $("f-reset").hidden = false;
+    setTimeout(function () { $("join").scrollIntoView(); }, 0);
+    $("f-reset").onsubmit = function (e) {
+      e.preventDefault();
+      HL.call("reset", { token: rtok, password: $("r-pass").value }).then(function (j) {
+        if (j.token) { HL.setTok(j.token); history.replaceState(null, "", "./"); location.reload(); }
+        else { $("r-msg").textContent = j.error || "Something went wrong."; $("r-msg").hidden = false; }
+      });
+    };
   }
   $("t-reg").onclick = function () { setMode("reg"); };
   $("t-log").onclick = function () { setMode("log"); };
@@ -193,7 +219,7 @@
     });
   };
   if (new URLSearchParams(location.search).has("login")) setMode("log");
-  load();
+  if (!rtok) load();
 })();
 </script>
 </body>

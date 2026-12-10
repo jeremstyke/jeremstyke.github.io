@@ -78,3 +78,4 @@ iframe#view{flex:1;width:100%;border:0;background:#fff}
 .toast.bad{background:var(--bad)}
 @media (max-width:600px){.bar{gap:8px}.challenge button{width:42px;height:42px;font-size:1.35rem}.hero{padding:40px 0 48px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.lnk2{background:none;border:0;padding:0;color:var(--acc2);text-decoration:underline;cursor:pointer;font:inherit}
