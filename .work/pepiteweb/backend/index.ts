@@ -55,6 +55,11 @@ async function session(t: unknown) {
   if (!data || new Date(data.expire) < new Date()) return null;
   return data.email as string;
 }
+async function abonner(email: string, source: string) {
+  const { data } = await db.from("ms_newsletter").select("email,desinscrit_at").eq("email", email).maybeSingle();
+  if (!data) await db.from("ms_newsletter").insert({ email, source });
+  else if (source === "membre" && data.desinscrit_at) await db.from("ms_newsletter").update({ desinscrit_at: null }).eq("email", email);
+}
 const CHAMPS = "id,slug,nom,url,categorie,description,outils,merci,statut,score,checks,checked_at,modif,created_at,logo_url";
 
 // ---------- Analyse technique : 17 vérifications, note sur 100 ----------
@@ -118,6 +123,10 @@ Deno.serve(async (req) => {
   const u = new URL(req.url);
 
   // Badge à afficher sur son site : SVG avec la note
+  if (req.method === "GET" && u.searchParams.get("desabo")) {
+    await db.from("ms_newsletter").update({ desinscrit_at: new Date().toISOString() }).eq("jeton", u.searchParams.get("desabo")!.slice(0, 64));
+    return new Response(`<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Désinscription</title><body style="font-family:system-ui,sans-serif;max-width:520px;margin:60px auto;padding:0 20px;color:#1d2433"><h1 style="font-size:1.4rem">Vous êtes désinscrit</h1><p>Vous ne recevrez plus la lettre de Pépite web.</p><p><a href="${SITE}/">Retour à Pépite web</a></p></body></html>`, { headers: { "Content-Type": "text/html; charset=utf-8" } });
+  }
   if (req.method === "GET" && u.searchParams.get("badge")) {
     const { data } = await db.from("ms_sites").select("score").eq("slug", u.searchParams.get("badge")!.slice(0, 80)).eq("statut", "valide").maybeSingle();
     const n = data?.score; const t = n == null ? "analysé" : `${n}/100`;
@@ -163,7 +172,7 @@ Deno.serve(async (req) => {
     const { count } = await db.from("ms_jetons").select("jeton", { count: "exact", head: true }).eq("type", "lien").eq("ip_h", ip_h).gte("created_at", new Date(Date.now() - 86400000).toISOString());
     if ((count || 0) >= 8) return J({ ok: false, raison: "limite" }, 429);
     const jeton = jetonAleatoire();
-    await db.from("ms_jetons").insert({ jeton, email, type: "lien", expire: new Date(Date.now() + 30 * 60000).toISOString(), ip_h });
+    await db.from("ms_jetons").insert({ jeton, email, type: "lien", expire: new Date(Date.now() + 30 * 60000).toISOString(), ip_h, newsletter: b.newsletter === true });
     const suite = /^\/[a-z0-9/-]*$/.test(String(b.suite || "")) ? String(b.suite) : "/compte/";
     const ok = await mail(email, "Votre lien de connexion à Pépite web",
       `<p>Bonjour,</p><p>Cliquez sur ce bouton pour vous connecter à votre espace Pépite web. Le lien est valable 30 minutes.</p>
@@ -172,8 +181,9 @@ Deno.serve(async (req) => {
   }
   if (b.action === "valider_lien") {
     const lien = propre(b.lien, 80);
-    const { data } = await db.from("ms_jetons").select("email,expire").eq("jeton", lien).eq("type", "lien").maybeSingle();
+    const { data } = await db.from("ms_jetons").select("email,expire,newsletter").eq("jeton", lien).eq("type", "lien").maybeSingle();
     if (!data || new Date(data.expire) < new Date()) return J({ ok: false, raison: "lien" }, 400);
+    if (data.newsletter) await abonner(data.email, "membre");
     await db.from("ms_jetons").delete().eq("jeton", lien);
     await db.from("ms_comptes").upsert({ email: data.email, last_login: new Date().toISOString() });
     const s = jetonAleatoire();
@@ -183,7 +193,8 @@ Deno.serve(async (req) => {
   if (b.action === "moi") {
     const moi = await session(b.session); if (!moi) return J({ ok: false, raison: "session" }, 401);
     const { data } = await db.from("ms_sites").select(CHAMPS).eq("email", moi).neq("statut", "refuse").order("id");
-    return J({ ok: true, email: moi, sites: data || [] });
+    const { data: nl } = await db.from("ms_newsletter").select("desinscrit_at").eq("email", moi).maybeSingle();
+    return J({ ok: true, email: moi, sites: data || [], newsletter: !!nl && !nl.desinscrit_at });
   }
   if (b.action === "modifier") {
     const moi = await session(b.session); if (!moi) return J({ ok: false, raison: "session" }, 401);
@@ -216,6 +227,12 @@ Deno.serve(async (req) => {
     await mail(MOI, `Pépite web : nouveau logo à valider n°${s.id} (${s.nom})`, `<p>Le propriétaire de <b>${esc(s.nom)}</b> a envoyé un nouveau logo :</p><p><img src="${url}" alt="" style="max-width:160px;border:1px solid #ddd;border-radius:12px"></p><p>Pour le publier, dis à Claude : « valide la modification du site ${s.id} ».</p>`);
     return J({ ok: true, url });
   }
+  if (b.action === "newsletter") {
+    const moi = await session(b.session); if (!moi) return J({ ok: false, raison: "session" }, 401);
+    if (b.abonne === true) await abonner(moi, "membre");
+    else await db.from("ms_newsletter").update({ desinscrit_at: new Date().toISOString() }).eq("email", moi);
+    return J({ ok: true });
+  }
   if (b.action === "deconnexion") {
     await db.from("ms_jetons").delete().eq("jeton", propre(b.session, 80)).eq("type", "session");
     return J({ ok: true });
@@ -227,6 +244,7 @@ Deno.serve(async (req) => {
     await db.from("ms_avis").update({ email: null }).eq("email", moi);
     await db.from("ms_jetons").delete().eq("email", moi);
     await db.from("ms_comptes").delete().eq("email", moi);
+    await db.from("ms_newsletter").delete().eq("email", moi);
     const publies = (sites || []).filter((x: any) => x.statut === "valide");
     if (publies.length) await mail(MOI, "Pépite web : un compte a été supprimé", `<p>Un propriétaire a supprimé son compte. Fiches à retirer du site : ${publies.map((x: any) => `${esc(x.nom)} (n°${x.id})`).join(", ")}. Dis à Claude : « reconstruis Pépite web ».</p>`);
     return J({ ok: true });
@@ -251,11 +269,12 @@ Deno.serve(async (req) => {
     const a = await analyser(x.href);
     const { data, error } = await db.from("ms_sites").insert({ ...p, url: x.origin + (x.pathname === "/" ? "" : x.pathname), slug, ip_h, score: a.score, checks: a.checks, checked_at: new Date().toISOString() }).select("id").single();
     if (error) return J({ ok: false, raison: "base" }, 500);
+    await abonner(moi, "proprietaire");
     await mail(MOI, `Pépite web : nouveau site à valider n°${data.id} (${p.nom})`,
       `<p>Nouveau site inscrit dans l'annuaire. Pour le publier, dis à Claude : « valide le site ${data.id} ».</p>
 <p><b>${esc(p.nom)}</b> : <a href="${esc(x.href)}">${esc(x.href)}</a><br>Catégorie : ${esc(p.categorie)}<br>Fait avec : ${esc(outils.join(", ") || "rien d'indiqué")}<br>Compte : ${esc(p.email)}<br>Note technique : ${a.score ?? "non vérifiée"}/100</p><div style="white-space:pre-wrap">${esc(p.description)}</div>${p.merci ? `<p style="margin-top:12px"><b>Remerciements</b></p><div style="white-space:pre-wrap">${esc(p.merci)}</div>` : ""}`, p.email);
     await mail(p.email, "Pépite web : votre site est bien inscrit",
-      `<p>Bonjour,</p><p>Merci d'avoir inscrit <b>${esc(p.nom)}</b> dans l'annuaire Pépite web. Nous vérifions chaque site avant de publier sa fiche, et vous recevrez le lien dès qu'elle sera en ligne. Vous pouvez suivre et modifier votre fiche, et ajouter votre logo, depuis votre espace : <a href="${SITE}/compte/">${SITE}/compte/</a>.</p><p>Première analyse technique de votre site : <b>${a.score ?? "non vérifiée"}/100</b>. Le détail sera affiché sur votre fiche, avec ce qu'il faut corriger pour améliorer la note.</p><p>L'inscription est gratuite.</p><p>Pépite web</p>`);
+      `<p>Bonjour,</p><p>Merci d'avoir inscrit <b>${esc(p.nom)}</b> dans l'annuaire Pépite web. Nous vérifions chaque site avant de publier sa fiche, et vous recevrez le lien dès qu'elle sera en ligne. Vous pouvez suivre et modifier votre fiche, et ajouter votre logo, depuis votre espace : <a href="${SITE}/compte/">${SITE}/compte/</a>.</p><p>Première analyse technique de votre site : <b>${a.score ?? "non vérifiée"}/100</b>. Le détail sera affiché sur votre fiche, avec ce qu'il faut corriger pour améliorer la note.</p><p>L'inscription est gratuite. Vous recevrez aussi la lettre de Pépite web, avec un lien de désinscription dans chaque e-mail et dans votre espace.</p><p>Pépite web</p>`);
     return J({ ok: true, id: data.id, score: a.score });
   }
 
