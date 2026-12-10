@@ -1,0 +1,79 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mon QR code ne marche plus au bout de 14 jours : pourquoi, et comment l&#x27;éviter | Ma solution</title><meta name="description" content="Beaucoup de générateurs « gratuits » coupent votre QR code après un essai. Pourquoi ça arrive, comment le réparer, et la solution qui ne s&#x27;arrête jamais."><link rel="canonical" href="https://jeremstyke.github.io/masolution/qr-code-qui-arrete-de-marcher/">
+<meta property="og:title" content="Mon QR code ne marche plus au bout de 14 jours : pourquoi, et comment l&#x27;éviter | Ma solution"><meta property="og:description" content="Beaucoup de générateurs « gratuits » coupent votre QR code après un essai. Pourquoi ça arrive, comment le réparer, et la solution qui ne s&#x27;arrête jamais."><meta property="og:url" content="https://jeremstyke.github.io/masolution/qr-code-qui-arrete-de-marcher/"><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101828'/%3E%3Cpath d='M18 34l10 10 18-22' stroke='%23fde68a' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fond:#f3f5f9;--encre:#101828;--doux:#475467;--ligne:#dde3ec;--carte:#fff;--pb:#b42318;--pb-f:#fef3f2;--so:#0f766e;--so-f:#ecfdf8;--mark:#fde68a}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.65 "Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--so)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}.lect{max-width:720px}
+header.h{border-bottom:1px solid var(--ligne);background:#fff}
+header.h .w{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font:800 22px/1 "Bricolage Grotesque",system-ui,sans-serif;color:var(--encre);text-decoration:none;letter-spacing:-.5px}
+.logo b{background:var(--mark);padding:0 4px;border-radius:4px}
+nav.n a{color:var(--encre);text-decoration:none;font-weight:600;margin-left:18px}
+nav.n a.cta{background:var(--encre);color:#fff;padding:9px 14px;border-radius:10px;white-space:nowrap}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.6px;line-height:1.15}
+.hero{padding:56px 0 30px}.hero h1{font-size:clamp(34px,6vw,58px);margin:0 0 14px;max-width:820px}
+.hero p{font-size:20px;color:var(--doux);max-width:640px;margin:0}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:16px;overflow:hidden;border:1px solid var(--ligne);margin:22px 0}
+.duo>div{padding:18px 20px}.duo .p{background:var(--pb-f)}.duo .s{background:var(--so-f)}
+.tag{display:inline-block;font:700 13px/1 system-ui,sans-serif;letter-spacing:.2px;padding:6px 9px;border-radius:7px;margin-bottom:8px}
+.p .tag{background:var(--pb);color:#fff}.s .tag{background:var(--so);color:#fff}
+.liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px;padding:10px 0 40px}
+.c{background:var(--carte);border:1px solid var(--ligne);border-radius:16px;padding:20px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:10px}
+.c:hover{border-color:var(--so)}.c h2{font-size:21px;margin:0}.c .m{font-size:14px;color:var(--doux)}
+.c .pb{font-size:15px;color:var(--doux);border-left:3px solid var(--pb);padding-left:10px}
+.c .sv{font-size:14px;font-weight:700;color:var(--so);margin-top:auto}
+article h1{font-size:clamp(30px,5vw,44px);margin:34px 0 8px}article h2{font-size:26px;margin:34px 0 8px}
+.meta{color:var(--doux);font-size:15px}
+.site{background:#fff;border:2px solid var(--encre);border-radius:16px;padding:20px;margin:30px 0;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.site strong{font:800 20px/1.2 "Bricolage Grotesque",system-ui,sans-serif}.btn{background:var(--encre);color:#fff;text-decoration:none;font-weight:700;padding:12px 16px;border-radius:11px;display:inline-block}
+.note{font-size:14px;color:var(--doux);background:#fff;border:1px dashed var(--ligne);border-radius:12px;padding:12px 14px}
+.bande{background:var(--encre);color:#fff;border-radius:18px;padding:28px;margin:10px 0 50px}.bande h2{margin:0 0 8px;font-size:28px}.bande p{color:#d0d5dd;margin:0 0 16px}
+.bande .btn{background:var(--mark);color:var(--encre)}
+form label{display:block;font-weight:700;margin:16px 0 6px}form small{display:block;color:var(--doux);font-weight:400;font-size:14px}
+input,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid #c5ccd8;border-radius:10px;background:#fff}textarea{min-height:140px}
+button.go{margin-top:20px;background:var(--encre);color:#fff;border:0;border-radius:11px;padding:14px 18px;font:700 17px/1 inherit;cursor:pointer}
+.hp{position:absolute;left:-5000px}.msg{margin-top:14px;font-weight:700}
+footer.f{border-top:1px solid var(--ligne);padding:26px 0 40px;color:var(--doux);font-size:15px}footer.f a{color:var(--doux);margin-right:14px}
+@media (max-width:640px){nav.n a.cta{padding:8px 11px;font-size:15px}.duo{grid-template-columns:1fr}nav.n a:not(.cta){display:none}.hero{padding:36px 0 20px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Mon QR code ne marche plus au bout de 14 jours : pourquoi, et comment l'éviter", "description": "Beaucoup de générateurs « gratuits » coupent votre QR code après un essai. Pourquoi ça arrive, comment le réparer, et la solution qui ne s'arrête jamais.", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "inLanguage": "fr", "author": {"@type": "Organization", "name": "Ma solution"}, "publisher": {"@type": "Organization", "name": "Ma solution"}, "mainEntityOfPage": "https://jeremstyke.github.io/masolution/qr-code-qui-arrete-de-marcher/"}</script></head><body>
+<header class="h"><div class="w"><a class="logo" href="/masolution/">Ma <b>solution</b></a><nav class="n"><a href="/masolution/">Articles</a><a href="/masolution/a-propos/">À propos</a><a class="cta" href="/masolution/proposer/">Proposer ma solution</a></nav></div></header>
+<main><article class="w lect"><p class="meta">Outils web · publié le 10 décembre 2026</p><h1>Mon QR code ne marche plus au bout de 14 jours : pourquoi, et comment l&#x27;éviter</h1>
+<div class="duo"><div class="p"><span class="tag">Le problème</span><p style="margin:0">Vous avez créé un QR code gratuit, imprimé vos flyers ou votre menu, et deux semaines plus tard le code ouvre une page qui vous demande de payer un abonnement.</p></div><div class="s"><span class="tag">La solution</span><p style="margin:0">Utiliser un QR code statique, qui contient directement votre lien : il ne dépend d&#x27;aucun service et ne peut pas être coupé. C&#x27;est ce que propose QR Code Gratuit, sans inscription.</p></div></div>
+<h2>Ce qui se passe vraiment</h2>
+<p>Il existe deux sortes de QR codes. Le <b>QR code statique</b> contient votre lien directement dans son dessin : quand on le scanne, le téléphone va droit sur votre site. Le <b>QR code dynamique</b> contient un lien vers le service qui l'a créé, et ce service redirige ensuite vers votre site.</p>
+<p>Le dynamique a un avantage réel : on peut changer la destination après l'impression et compter les scans. Mais il a aussi un point faible : si le service arrête la redirection, votre code imprimé ne mène plus nulle part. C'est exactement ce que font certains générateurs : ils créent par défaut un code dynamique « gratuit », puis coupent la redirection à la fin d'une période d'essai et demandent un abonnement pour la rétablir.</p>
+<h2>Comment savoir quel QR code vous avez</h2>
+<p>Scannez votre code et regardez l'adresse qui s'affiche avant d'ouvrir la page. Si c'est l'adresse de votre site, le code est statique : il ne peut pas être coupé. Si c'est l'adresse du générateur, avec une suite de lettres et de chiffres, le code est dynamique : il dépend de ce service.</p>
+<h2>Que faire si votre code est déjà coupé</h2>
+<ul><li><b>Ne payez pas dans la précipitation.</b> Lisez les conditions : souvent, l'abonnement se renouvelle tout seul et coûte bien plus cher que prévu.</li>
+<li><b>Créez un nouveau code statique</b> vers votre vrai lien, et collez-le par-dessus l'ancien sur vos supports : une étiquette autocollante suffit pour un menu ou une vitrine.</li>
+<li><b>Si vous avez payé sans le vouloir</b>, résiliez par écrit, et voyez avec votre banque pour un prélèvement non autorisé. Vous pouvez aussi signaler la pratique sur SignalConso, le site de la DGCCRF.</li></ul>
+<h2>La solution : un QR code qui ne dépend de personne</h2>
+<p>Pour un lien qui ne changera pas (votre site, votre page Instagram, votre menu en ligne), un code statique suffit et ne s'arrêtera jamais. C'est le choix par défaut sur <b>QR Code Gratuit</b> : le code est créé dans votre navigateur, il contient votre lien, et rien ne passe par les serveurs du site. Même si le site disparaissait un jour, votre code continuerait de marcher.</p>
+<p>Le site permet aussi de personnaliser le code sans payer : couleurs, forme des points, logo au centre, texte en dessous. Il fait aussi les QR codes Wi-Fi, carte de contact, SMS ou e-mail, et la génération en masse depuis une liste ou un fichier Excel.</p>
+<h2>Et si vous avez vraiment besoin de changer le lien plus tard ?</h2>
+<p>Le code dynamique reste utile, par exemple pour un menu qui change souvent d'adresse. L'important est de savoir chez qui il est hébergé, et à quelles conditions. Sur QR Code Gratuit, les codes dynamiques sont gratuits avec un compte gratuit, avec les statistiques de scans, sans période d'essai.</p>
+<h2>Les bons réflexes avant d'imprimer</h2>
+<ul><li>Scannez le code avec deux téléphones différents.</li>
+<li>Vérifiez l'adresse qui s'affiche au scan.</li>
+<li>Gardez des points foncés sur un fond clair, et une marge blanche autour.</li>
+<li>Imprimez une épreuve à la taille réelle avant une grande série.</li></ul>
+<div class="site"><div><span class="meta">Le site qui apporte la solution</span><br><strong>QR Code Gratuit</strong></div><a class="btn" href="https://qrcodegratuit.org/?utm_source=masolution" rel="noopener" target="_blank" data-sortie="qr-code-qui-arrete-de-marcher">Voir QR Code Gratuit</a></div><p class="note">Transparence : ce site est édité par la même équipe que Ma solution.</p>
+<div class="bande" style="margin-top:30px"><h2>Votre site résout un problème ?</h2><p>Présentez-le gratuitement sur Ma solution.</p><a class="btn" href="/masolution/proposer/">Proposer ma solution</a></div></article></main>
+<footer class="f"><div class="w"><p><a href="/masolution/proposer/">Proposer ma solution</a><a href="/masolution/a-propos/">À propos</a><a href="/masolution/mentions-legales/">Mentions légales</a><a href="/masolution/confidentialite/">Confidentialité</a></p>
+<p>Ma solution : des problèmes concrets, les solutions qui marchent, et les sites qui les apportent.</p></div></footer><script>(function(){var SB='https://txvrlvcxfnylnrpdrxtt.supabase.co/rest/v1/vcs_hits',K='sb_publishable_7aA-njoU5fU2ialO0ExwQQ_REHjAEIe';
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+if(/[?&]moi=1/.test(location.search))ls('aff_moi','1');
+var bot=navigator.webdriver||/bot|crawl|spider|slurp|lighthouse|headless|preview|google-|inspection|pagespeed/i.test(navigator.userAgent);
+var vid=ls('aff_vid');if(!vid){vid=Math.random().toString(36).slice(2,12);ls('aff_vid',vid)}
+var ref=document.referrer?(document.referrer.indexOf(location.host)>-1?'interne':document.referrer.split('/')[2]||''):'';
+function hit(k,t){if(bot||ls('aff_moi')==='1')return;try{fetch(SB,{method:'POST',keepalive:true,headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({site:'masolution',kind:k,path:location.pathname.slice(0,290),ref:ref.slice(0,290),dev:/Mobi|Android|iPhone/i.test(navigator.userAgent)?'mobile':'desktop',vid:vid,target:(t||'').slice(0,290)})})}catch(e){}}
+hit('view');window.msHit=hit;
+document.addEventListener('click',function(ev){var a=ev.target.closest('a[data-sortie]');if(a)hit('sortie',a.getAttribute('data-sortie'))});})();</script></body></html>

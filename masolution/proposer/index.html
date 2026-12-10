@@ -1,0 +1,75 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proposer ma solution | Ma solution</title><meta name="description" content="Présentez gratuitement le problème que votre site résout et votre solution. Si votre proposition aide nos lecteurs, nous en faisons un article."><link rel="canonical" href="https://jeremstyke.github.io/masolution/proposer/">
+<meta property="og:title" content="Proposer ma solution | Ma solution"><meta property="og:description" content="Présentez gratuitement le problème que votre site résout et votre solution. Si votre proposition aide nos lecteurs, nous en faisons un article."><meta property="og:url" content="https://jeremstyke.github.io/masolution/proposer/"><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101828'/%3E%3Cpath d='M18 34l10 10 18-22' stroke='%23fde68a' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fond:#f3f5f9;--encre:#101828;--doux:#475467;--ligne:#dde3ec;--carte:#fff;--pb:#b42318;--pb-f:#fef3f2;--so:#0f766e;--so-f:#ecfdf8;--mark:#fde68a}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.65 "Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--so)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}.lect{max-width:720px}
+header.h{border-bottom:1px solid var(--ligne);background:#fff}
+header.h .w{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font:800 22px/1 "Bricolage Grotesque",system-ui,sans-serif;color:var(--encre);text-decoration:none;letter-spacing:-.5px}
+.logo b{background:var(--mark);padding:0 4px;border-radius:4px}
+nav.n a{color:var(--encre);text-decoration:none;font-weight:600;margin-left:18px}
+nav.n a.cta{background:var(--encre);color:#fff;padding:9px 14px;border-radius:10px;white-space:nowrap}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.6px;line-height:1.15}
+.hero{padding:56px 0 30px}.hero h1{font-size:clamp(34px,6vw,58px);margin:0 0 14px;max-width:820px}
+.hero p{font-size:20px;color:var(--doux);max-width:640px;margin:0}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:16px;overflow:hidden;border:1px solid var(--ligne);margin:22px 0}
+.duo>div{padding:18px 20px}.duo .p{background:var(--pb-f)}.duo .s{background:var(--so-f)}
+.tag{display:inline-block;font:700 13px/1 system-ui,sans-serif;letter-spacing:.2px;padding:6px 9px;border-radius:7px;margin-bottom:8px}
+.p .tag{background:var(--pb);color:#fff}.s .tag{background:var(--so);color:#fff}
+.liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px;padding:10px 0 40px}
+.c{background:var(--carte);border:1px solid var(--ligne);border-radius:16px;padding:20px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:10px}
+.c:hover{border-color:var(--so)}.c h2{font-size:21px;margin:0}.c .m{font-size:14px;color:var(--doux)}
+.c .pb{font-size:15px;color:var(--doux);border-left:3px solid var(--pb);padding-left:10px}
+.c .sv{font-size:14px;font-weight:700;color:var(--so);margin-top:auto}
+article h1{font-size:clamp(30px,5vw,44px);margin:34px 0 8px}article h2{font-size:26px;margin:34px 0 8px}
+.meta{color:var(--doux);font-size:15px}
+.site{background:#fff;border:2px solid var(--encre);border-radius:16px;padding:20px;margin:30px 0;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.site strong{font:800 20px/1.2 "Bricolage Grotesque",system-ui,sans-serif}.btn{background:var(--encre);color:#fff;text-decoration:none;font-weight:700;padding:12px 16px;border-radius:11px;display:inline-block}
+.note{font-size:14px;color:var(--doux);background:#fff;border:1px dashed var(--ligne);border-radius:12px;padding:12px 14px}
+.bande{background:var(--encre);color:#fff;border-radius:18px;padding:28px;margin:10px 0 50px}.bande h2{margin:0 0 8px;font-size:28px}.bande p{color:#d0d5dd;margin:0 0 16px}
+.bande .btn{background:var(--mark);color:var(--encre)}
+form label{display:block;font-weight:700;margin:16px 0 6px}form small{display:block;color:var(--doux);font-weight:400;font-size:14px}
+input,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid #c5ccd8;border-radius:10px;background:#fff}textarea{min-height:140px}
+button.go{margin-top:20px;background:var(--encre);color:#fff;border:0;border-radius:11px;padding:14px 18px;font:700 17px/1 inherit;cursor:pointer}
+.hp{position:absolute;left:-5000px}.msg{margin-top:14px;font-weight:700}
+footer.f{border-top:1px solid var(--ligne);padding:26px 0 40px;color:var(--doux);font-size:15px}footer.f a{color:var(--doux);margin-right:14px}
+@media (max-width:640px){nav.n a.cta{padding:8px 11px;font-size:15px}.duo{grid-template-columns:1fr}nav.n a:not(.cta){display:none}.hero{padding:36px 0 20px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header class="h"><div class="w"><a class="logo" href="/masolution/">Ma <b>solution</b></a><nav class="n"><a href="/masolution/">Articles</a><a href="/masolution/a-propos/">À propos</a><a class="cta" href="/masolution/proposer/">Proposer ma solution</a></nav></div></header>
+<main><section class="w lect"><h1 style="font-size:clamp(30px,5vw,44px);margin:34px 0 8px">Proposer ma solution</h1>
+<p>Vous avez rencontré un problème, et votre site, votre outil ou votre service l'a réglé ? Racontez-le. Si votre proposition aide vraiment nos lecteurs, nous en tirons un article qui présente le problème, votre solution et votre site, avec un lien vers lui. <b>C'est gratuit.</b></p>
+<p class="note">Chaque proposition est lue avant publication. Nous écrivons l'article à partir de vos réponses et pouvons les reformuler. Toutes les propositions ne sont pas retenues.</p>
+<form id="f" novalidate><div class="hp"><label>Ne pas remplir <input name="hp" tabindex="-1" autocomplete="off"></label></div>
+<label for="titre">Le titre de votre solution<small>Par exemple : « Mon site était trop lent, voici comment je l'ai rendu deux fois plus rapide »</small></label><input id="titre" name="titre" maxlength="140" required>
+<label for="probleme">Le problème<small>Qui le rencontre, à quel moment, ce que ça coûte. 80 caractères minimum.</small></label><textarea id="probleme" name="probleme" maxlength="3000" required></textarea>
+<label for="solution">Votre solution<small>Comment vous l'avez réglé, étape par étape, et ce que fait votre site ou votre outil. 120 caractères minimum.</small></label><textarea id="solution" name="solution" maxlength="4000" required></textarea>
+<label for="resultat">Le résultat (facultatif)<small>Ce qui a changé après : temps gagné, chiffres, retours de clients.</small></label><textarea id="resultat" name="resultat" maxlength="1500" style="min-height:90px"></textarea>
+<label for="site">L'adresse de votre site</label><input id="site" name="site" type="url" placeholder="https://" maxlength="300" required>
+<label for="prenom">Votre prénom</label><input id="prenom" name="prenom" maxlength="60" autocomplete="given-name" required>
+<label for="email">Votre e-mail<small>Pour vous prévenir de la publication. Il n'est jamais affiché.</small></label><input id="email" name="email" type="email" maxlength="160" autocomplete="email" required>
+<button class="go" type="submit">Envoyer ma proposition</button><p class="msg" id="msg" role="status" aria-live="polite"></p>
+<p class="meta">En envoyant ce formulaire, vous acceptez que vos réponses soient utilisées pour écrire l'article. Voir la <a href="/masolution/confidentialite/">politique de confidentialité</a>.</p></form></section>
+<script>document.getElementById('f').addEventListener('submit',function(ev){ev.preventDefault();var f=ev.target,m=document.getElementById('msg'),b=f.querySelector('button');
+var d={};new FormData(f).forEach(function(v,k){d[k]=v});if(d.site&&!/^https?:\/\//i.test(d.site))d.site='https://'+d.site;
+if((d.probleme||'').length<80||(d.solution||'').length<120||(d.titre||'').length<10){m.textContent='Développez un peu plus le titre, le problème et la solution.';return}
+b.disabled=true;m.textContent='Envoi...';fetch('https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/masolution',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(j){
+if(j.ok){f.reset();m.textContent='Merci ! Votre proposition est bien arrivée. Vous recevrez un e-mail de confirmation.';window.msHit&&msHit('proposition','ok');}
+else{b.disabled=false;m.textContent={contact:'Vérifiez votre prénom et votre e-mail.',site:'Vérifiez l\'adresse de votre site.',court:'Développez un peu plus le titre, le problème et la solution.',limite:'Vous avez déjà envoyé plusieurs propositions aujourd\'hui. Revenez demain.'}[j.raison]||'Une erreur est survenue. Réessayez dans un instant.'}}).catch(function(){b.disabled=false;m.textContent='Connexion impossible. Réessayez dans un instant.'})});</script></main>
+<footer class="f"><div class="w"><p><a href="/masolution/proposer/">Proposer ma solution</a><a href="/masolution/a-propos/">À propos</a><a href="/masolution/mentions-legales/">Mentions légales</a><a href="/masolution/confidentialite/">Confidentialité</a></p>
+<p>Ma solution : des problèmes concrets, les solutions qui marchent, et les sites qui les apportent.</p></div></footer><script>(function(){var SB='https://txvrlvcxfnylnrpdrxtt.supabase.co/rest/v1/vcs_hits',K='sb_publishable_7aA-njoU5fU2ialO0ExwQQ_REHjAEIe';
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+if(/[?&]moi=1/.test(location.search))ls('aff_moi','1');
+var bot=navigator.webdriver||/bot|crawl|spider|slurp|lighthouse|headless|preview|google-|inspection|pagespeed/i.test(navigator.userAgent);
+var vid=ls('aff_vid');if(!vid){vid=Math.random().toString(36).slice(2,12);ls('aff_vid',vid)}
+var ref=document.referrer?(document.referrer.indexOf(location.host)>-1?'interne':document.referrer.split('/')[2]||''):'';
+function hit(k,t){if(bot||ls('aff_moi')==='1')return;try{fetch(SB,{method:'POST',keepalive:true,headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({site:'masolution',kind:k,path:location.pathname.slice(0,290),ref:ref.slice(0,290),dev:/Mobi|Android|iPhone/i.test(navigator.userAgent)?'mobile':'desktop',vid:vid,target:(t||'').slice(0,290)})})}catch(e){}}
+hit('view');window.msHit=hit;
+document.addEventListener('click',function(ev){var a=ev.target.closest('a[data-sortie]');if(a)hit('sortie',a.getAttribute('data-sortie'))});})();</script></body></html>
