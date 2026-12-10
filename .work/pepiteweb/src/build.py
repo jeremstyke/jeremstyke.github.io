@@ -83,6 +83,10 @@ a.chip:hover{border-color:var(--or);background:var(--or-f)}
 .hero .ou{margin-top:18px;font-size:15px;color:var(--doux)}.hero .ou a{font-weight:600}
 @media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr);margin:-20px 0 0}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--ligne)}.etapes{grid-template-columns:1fr 1fr}.pro{grid-template-columns:1fr;padding:24px}}
 @media (max-width:420px){.etapes{grid-template-columns:1fr}}
+.barre{display:none}
+@media (max-width:760px){body{padding-bottom:92px}.barre{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;background:rgba(29,36,51,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:20px;padding:7px;box-shadow:0 12px 30px -8px rgba(17,22,34,.5);justify-content:space-between}
+.barre a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;color:#c8cedb;text-decoration:none;font-size:11px;font-weight:600;padding:7px 2px;border-radius:14px}
+.barre a svg{width:22px;height:22px}.barre a.on{color:#fff;background:rgba(255,255,255,.1)}.barre a.plus{color:var(--encre);background:var(--or)}}
 /* note : anneau */
 .note-r{--v:0;--c:var(--vert);flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--v)*1%),#eceef2 0);position:relative}
 .note-r::before{content:"";position:absolute;inset:5px;border-radius:50%;background:#fff}
@@ -168,8 +172,21 @@ def page(chemin, titre, desc, corps, ld=None, image=None, noindex=False, fil=Non
 <style>{CSS}</style>{lds}</head><body>
 <header class="h"><div class="w"><a class="logo" href="{BASE}/">{LOGO}{NOM}</a><nav class="n"><a class="lien" href="{BASE}/#categories">Catégories</a><a class="lien" href="{BASE}/blog/">Blog</a><a class="lien" href="{BASE}/methode/">Méthode</a><a class="cta" href="{BASE}/inscrire/">Inscrire mon site</a></nav></div></header>
 <main>{corps}</main>
+<nav class="barre" aria-label="Navigation rapide">{barre(chemin)}</nav>
 <footer class="f"><div class="w"><p><a href="{BASE}/">Accueil</a><a href="{BASE}/#categories">Catégories</a><a href="{BASE}/blog/">Blog</a><a href="{BASE}/methode/">Notre méthode</a><a href="{BASE}/inscrire/">Inscrire mon site</a><a href="{BASE}/a-propos/">À propos</a><a href="{BASE}/mentions-legales/">Mentions légales</a><a href="{BASE}/confidentialite/">Confidentialité</a></p>
 <p>{NOM} : l'annuaire des sites français analysés sur 17 points, avec les avis vérifiés de leurs visiteurs.</p></div></footer>{TRACK}</body></html>"""
+
+IC = {
+ "acc": '<path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+ "cat": '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+ "ana": '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+ "blog": '<path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+ "plus": '<path d="M12 5v14M5 12h14"/>',
+}
+def barre(chemin):
+    items = [("acc", "Accueil", "/", chemin == "/"), ("cat", "Catégories", "/#categories", chemin.startswith("/categorie")),
+             ("ana", "Analyser", "/#u", False), ("blog", "Blog", "/blog/", chemin.startswith("/blog")), ("plus", "Inscrire", "/inscrire/", chemin == "/inscrire/")]
+    return "".join(f'<a href="{BASE}{u}" class="{"plus" if k == "plus" else "on" if on else ""}"{" aria-current=page" if on else ""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{IC[k]}</svg>{t}</a>' for k, t, u, on in items)
 
 def ecrire(chemin, contenu):
     d = os.path.join(OUT, chemin.strip("/")); os.makedirs(d, exist_ok=True)
@@ -190,6 +207,8 @@ JS_ANA = """<script>
 var LIB=__LIB__;
 function pep(s){var c=s>=80?'var(--vert)':s>=50?'var(--ambre)':'var(--rouge)';return '<span class="note-r grand" style="--v:'+(s||0)+';--c:'+c+'"><b>'+(s==null?'?':s)+'<i>sur 100</i></b></span>'}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+if(location.hash==='#u')setTimeout(function(){document.getElementById('u').focus()},300);
+window.addEventListener('hashchange',function(){if(location.hash==='#u')document.getElementById('u').focus()});
 document.getElementById('fa').addEventListener('submit',function(ev){ev.preventDefault();var u=document.getElementById('u').value.trim(),r=document.getElementById('res'),b=this.querySelector('button');if(!u)return;
 b.disabled=true;r.innerHTML='<div class="res">Analyse en cours, une dizaine de secondes...</div>';
 fetch('__FN__',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'analyser',url:u})}).then(function(x){return x.json()}).then(function(j){b.disabled=false;
