@@ -2,12 +2,12 @@
 # Push = GitHub Actions télécharge dans pepiteweb/img/photos/ (jpg 1600, webp 1600 et webp 800).
 outils-en-ligne | laptop desk working | 0
 demarches-et-administration | paperwork documents desk | 0
-vie-pratique | family home kitchen table | 0
-shopping | shopping bags | 0
+vie-pratique | family dinner table | 0
+shopping | paper shopping bags | 0
 voyage-et-transport | train station travel | 0
 cuisine | cooking kitchen vegetables | 0
 emploi-et-formation | office meeting work | 0
-sante-et-bien-etre | elderly woman smiling | 0
+sante-et-bien-etre | senior woman home | 0
 loisirs-et-culture | reading books library | 0
 creer-et-gerer-un-site | web designer computer | 0
 finances | coins money savings | 0
