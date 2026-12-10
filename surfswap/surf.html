@@ -6,7 +6,7 @@
 <title>Surf - SurfSwap</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/app.css?v=2">
+<link rel="stylesheet" href="assets/app.css?v=3">
 </head>
 <body class="surf">
 <div class="bar">
@@ -20,11 +20,11 @@
 </div>
 <iframe id="view" title="Member site" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer-when-downgrade"></iframe>
 <div class="toast" id="toast" hidden></div>
-<script src="assets/api.js?v=1"></script>
+<script src="assets/api.js?v=2"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  if (!HL.tok()) { location.href = "./?login=1#join"; return; }
+  if (!HL.tok()) { location.href = "./#join"; return; }
   var cur = null, left = 0, total = 15, timer = null, busy = false;
   function toast(t, bad) { var el = $("toast"); el.textContent = t; el.className = "toast" + (bad ? " bad" : ""); el.hidden = false; clearTimeout(el._t); el._t = setTimeout(function () { el.hidden = true; }, 2200); }
   function credits(n) { $("cr").textContent = (+n).toLocaleString("en-US") + " credit" + (n == 1 ? "" : "s"); }
@@ -47,7 +47,7 @@
     HL.call("next").then(function (j) {
       busy = false;
       if (!j.view) {
-        if (j.relogin) { location.href = "./?login=1#join"; return; }
+        if (j.relogin) { location.href = "./#join"; return; }
         $("ttl").textContent = j.error || "No site to show right now."; $("sub").textContent = j.cap ? "" : "Retrying in a moment..."; if (!j.cap) setTimeout(next, 8000); return;
       }
       cur = j; total = left = j.seconds || 15; arc();
@@ -72,7 +72,7 @@
     if (!cur || !confirm("Report this site as broken, misleading or not allowed?")) return;
     HL.call("report", { site: cur.site }).then(function () { toast("Thanks, the site was reported."); next(); });
   };
-  HL.call("me").then(function (j) { if (j.relogin) { location.href = "./?login=1#join"; return; } credits(j.credits || 0); next(); });
+  HL.call("me").then(function (j) { if (j.relogin) { location.href = "./#join"; return; } credits(j.credits || 0); next(); });
 })();
 </script>
 </body>

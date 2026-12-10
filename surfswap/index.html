@@ -7,7 +7,7 @@
 <meta name="description" content="SurfSwap is a free traffic exchange. View other members' sites for 15 seconds, earn credits, and get visits to your own website, offer or blog in return.">
 <link rel="canonical" href="https://jeremstyke.github.io/surfswap/">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/app.css?v=2">
+<link rel="stylesheet" href="assets/app.css?v=3">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -48,27 +48,21 @@
 
   <section class="block" id="join" style="padding-top:0"><div class="wrap">
     <div class="card auth">
-      <div class="tabs" role="tablist">
-        <button role="tab" id="t-reg" aria-selected="true">Sign up</button>
-        <button role="tab" id="t-log" aria-selected="false">Log in</button>
-      </div>
+      <h2 style="margin-top:0">Join or log in</h2>
       <form id="f-auth" novalidate>
-        <label for="a-email">Email</label>
+        <label for="a-email">Your email</label>
         <input type="email" id="a-email" autocomplete="email" required>
-        <label for="a-pass">Password</label>
-        <input type="password" id="a-pass" autocomplete="new-password" minlength="8" required>
-        <label class="check" id="a-rules-l"><input type="checkbox" id="a-rules"> <span>I accept the <a href="rules.html">rules and privacy policy</a>.</span></label>
-        <button class="btn" id="a-go" type="submit" style="width:100%">Create my free account</button>
+        <label class="check"><input type="checkbox" id="a-rules"> <span>I accept the <a href="rules.html">rules and privacy policy</a>.</span></label>
+        <button class="btn" id="a-go" type="submit" style="width:100%">Email me a login link</button>
+        <p class="muted" style="margin-bottom:0">No password. We send you a link, you click it, you are in. New here? The same link creates your free account.</p>
         <p class="msg err" id="a-msg" role="alert" hidden></p>
-        <p id="a-forgot-l" hidden><button class="lnk2" type="button" id="a-forgot">Forgot your password?</button></p>
       </form>
-      <form id="f-reset" hidden novalidate>
-        <h2 style="margin-top:0">Choose a new password</h2>
-        <label for="r-pass">New password (8 characters or more)</label>
-        <input type="password" id="r-pass" autocomplete="new-password" minlength="8" required>
-        <button class="btn" type="submit" style="width:100%;margin-top:14px">Save my new password</button>
-        <p class="msg err" id="r-msg" role="alert" hidden></p>
-      </form>
+      <div id="a-sent" hidden>
+        <h2 style="margin-top:0">Check your email</h2>
+        <p>We sent a login link to <b id="a-to"></b>. Click it to continue. It works for 30 minutes.</p>
+        <p class="muted">Nothing after a few minutes? Look in your spam folder, or <button class="lnk2" type="button" id="a-again">use another email</button>.</p>
+      </div>
+      <p class="msg" id="l-msg" role="status" hidden></p>
     </div>
   </div></section>
 </main>
@@ -109,8 +103,8 @@
     <input type="url" id="d-ref" readonly aria-label="Your invite link" onclick="this.select()">
     <details><summary>Delete my account</summary>
       <p class="muted">This deletes your account, your sites and your credits for good.</p>
-      <label for="x-pass">Your password</label>
-      <input type="password" id="x-pass" autocomplete="current-password">
+      <label for="x-conf">Type DELETE to confirm</label>
+      <input type="text" id="x-conf" autocomplete="off" style="width:100%;padding:12px;border:1px solid #c3cbdb;border-radius:10px;font:inherit">
       <p><button class="btn light" id="x-go" type="button">Delete my account</button></p>
       <p class="msg err" id="x-msg" hidden></p>
     </details>
@@ -119,53 +113,35 @@
 
 <footer class="foot"><div class="wrap"><a href="rules.html">Rules and privacy</a></div></footer>
 
-<script src="assets/api.js?v=1"></script>
+<script src="assets/api.js?v=2"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var mode = "reg";
-  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function setMode(m) {
-    mode = m;
-    $("t-reg").setAttribute("aria-selected", m === "reg"); $("t-log").setAttribute("aria-selected", m === "log");
-    $("a-rules-l").hidden = m !== "reg";
-    $("a-go").textContent = m === "reg" ? "Create my free account" : "Log in";
-    $("a-pass").setAttribute("autocomplete", m === "reg" ? "new-password" : "current-password");
-    $("a-msg").hidden = true;
-    $("a-forgot-l").hidden = m !== "log";
-  }
-  $("a-forgot").onclick = function () {
-    var m = $("a-msg"), e = $("a-email").value.trim();
-    if (!e) { m.className = "msg err"; m.textContent = "Enter your email above, then click again."; m.hidden = false; return; }
-    HL.call("forgot", { email: e }).then(function () { m.className = "msg ok"; m.textContent = "If an account uses this email, we sent a link to choose a new password. Check your spam folder too."; m.hidden = false; });
-  };
-  var rtok = new URLSearchParams(location.search).get("reset");
-  if (rtok) {
-    $("f-auth").hidden = true; document.querySelector(".tabs").hidden = true; $("f-reset").hidden = false;
-    setTimeout(function () { $("join").scrollIntoView(); }, 0);
-    $("f-reset").onsubmit = function (e) {
-      e.preventDefault();
-      HL.call("reset", { token: rtok, password: $("r-pass").value }).then(function (j) {
-        if (j.token) { HL.setTok(j.token); history.replaceState(null, "", "./"); location.reload(); }
-        else { $("r-msg").textContent = j.error || "Something went wrong."; $("r-msg").hidden = false; }
-      });
-    };
-  }
-  $("t-reg").onclick = function () { setMode("reg"); };
-  $("t-log").onclick = function () { setMode("log"); };
-  $("nav-login").onclick = function () { setMode("log"); };
+  var q = new URLSearchParams(location.search);
+  try { if (q.get("ref")) localStorage.setItem("surfswap.ref", q.get("ref")); } catch (e) {}
   $("f-auth").onsubmit = function (e) {
     e.preventDefault();
     var m = $("a-msg"); m.hidden = true;
-    if (mode === "reg" && !$("a-rules").checked) { m.textContent = "Please accept the rules to create your account."; m.hidden = false; return; }
+    if (!$("a-rules").checked) { m.textContent = "Please accept the rules to continue."; m.hidden = false; return; }
+    var ref; try { ref = localStorage.getItem("surfswap.ref") || undefined; } catch (e2) {}
     $("a-go").disabled = true;
-    var ref = new URLSearchParams(location.search).get("ref") || undefined;
-    HL.call(mode === "reg" ? "register" : "login", { email: $("a-email").value, password: $("a-pass").value, ref: ref }).then(function (j) {
+    HL.call("send_link", { email: $("a-email").value, ref: ref }).then(function (j) {
       $("a-go").disabled = false;
-      if (j.token) { HL.setTok(j.token); load(); window.scrollTo(0, 0); }
+      if (j.ok) { $("a-to").textContent = $("a-email").value.trim(); $("f-auth").hidden = true; $("a-sent").hidden = false; }
       else { m.textContent = j.error || "Something went wrong. Try again."; m.hidden = false; }
     });
   };
+  $("a-again").onclick = function () { $("a-sent").hidden = true; $("f-auth").hidden = false; $("a-email").focus(); };
+  var ltok = q.get("login");
+  if (ltok && /^[0-9a-f]{20,}$/.test(ltok)) {
+    var lm = $("l-msg"); lm.className = "msg"; lm.textContent = "Logging you in..."; lm.hidden = false; $("f-auth").hidden = true;
+    setTimeout(function () { $("join").scrollIntoView(); }, 0);
+    HL.call("use_link", { token: ltok }).then(function (j) {
+      history.replaceState(null, "", "./");
+      if (j.token) { HL.setTok(j.token); try { localStorage.removeItem("surfswap.ref"); } catch (e) {} lm.hidden = true; load(); window.scrollTo(0, 0); }
+      else { lm.className = "msg err"; lm.textContent = j.error || "This link did not work. Ask for a new one."; $("f-auth").hidden = false; }
+    });
+  }
   function costOf(sec, uq) { return (sec / 15) * (uq ? 2 : 1); }
   function plural(n) { return n + " credit" + (n > 1 ? "s" : ""); }
   function updCost() { $("s-cost").textContent = "Each visit will cost you " + plural(costOf(+$("s-sec").value, $("s-uq").checked)) + "."; }
@@ -214,12 +190,11 @@
   $("nav-out").onclick = function () { HL.call("logout").then(function () { HL.setTok(""); location.href = "./"; }); };
   $("x-go").onclick = function () {
     if (!confirm("Delete your account for good?")) return;
-    HL.call("delete_account", { password: $("x-pass").value }).then(function (j) {
+    HL.call("delete_account", { confirm: $("x-conf").value.trim() }).then(function (j) {
       if (j.ok) { HL.setTok(""); location.href = "./"; } else { $("x-msg").textContent = j.error || "Could not delete the account."; $("x-msg").hidden = false; }
     });
   };
-  if (new URLSearchParams(location.search).has("login")) setMode("log");
-  if (!rtok) load();
+  if (!ltok) load();
 })();
 </script>
 </body>
