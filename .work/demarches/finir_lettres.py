@@ -31,7 +31,7 @@ for r, _, fs in os.walk("."):
     for f in fs:
         if not f.endswith(".html"): continue
         p = os.path.join(r, f); s = open(p, encoding="utf-8").read(); o = s
-        s = s.replace("consent.js?v=20261210a", "consent.js?v=20261210l").replace("app.js?v=13e", "app.js?v=13f")
+        s = s.replace("consent.js?v=20261210a", "consent.js?v=20261210m").replace("app.js?v=13e", "app.js?v=13f")
         if s != o: open(p, "w", encoding="utf-8").write(s)
         if f == "index.html" and 'http-equiv="refresh"' not in s and not re.search(r'name="robots" content="[^"]*noindex', s):
             u = "/" + r[2:] + "/" if r != "." else "/"
@@ -79,3 +79,9 @@ for r, _, fs in os.walk("."):
 p = "creer-un-cv/index.html"; s = open(p, encoding="utf-8").read()
 s = re.sub(r"<script>/\* 8 déc 2026 : sur iPhone[^<]*googlesyndication[^<]*</script>", "<script>window.dmNoAds=1</script>", s)
 open(p, "w", encoding="utf-8").write(s)
+
+# 6. Demande d'avis Trustpilot à chaque document téléchargé (Jeremy, 10 déc 2026 19h30), sans jamais bloquer le téléchargement
+c = open("assets/consent.js", encoding="utf-8").read()
+c = c.replace('if (Date.now() - t < 60 * 864e5 || document.getElementById("dm-avis")) return;', 'if (document.getElementById("dm-avis")) return; // 10 déc 2026 : à chaque document')
+c = c.replace("if (window.dmAvis && Date.now() - dejaAvis >= 60 * 864e5) window.dmAvis(2500);", "if (window.dmAvis) window.dmAvis(2500);")
+open("assets/consent.js", "w", encoding="utf-8").write(c)
