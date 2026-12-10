@@ -37,10 +37,10 @@ export default function Reglages() {
   }
 
   return (
-    <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 50 }}>
+    <ScrollView style={{ backgroundColor: C.fond }} contentContainerStyle={{ padding: 16, paddingBottom: 50 }}>
       <Text style={s.titreSection}>RAPPELS</Text>
       <View style={s.carte}>
-        <Text style={{ fontSize: 16, color: C.encre, lineHeight: 22 }}>
+        <Text style={{ fontSize: 16, color: C.blanc, lineHeight: 22 }}>
           {rappels ? "Activés. Vous êtes prévenu 3 jours avant la fin d'un délai de retour, puis 1 mois et 1 semaine avant la fin d'une garantie." : "Les rappels vous préviennent avant la fin d'un délai de retour ou d'une garantie."}
         </Text>
         {rappels === false ? <Bouton titre="Activer les rappels" onPress={activer} style={{ marginTop: 12 }} /> : null}
@@ -49,17 +49,17 @@ export default function Reglages() {
       <Text style={s.titreSection}>LECTURES PAR L'IA CE MOIS-CI</Text>
       <View style={s.carte}>
         {q ? (
-          <Text style={{ fontSize: 16, color: C.encre, lineHeight: 22 }}>
+          <Text style={{ fontSize: 16, color: C.blanc, lineHeight: 22 }}>
             Tickets : <Text style={{ fontWeight: "700" }}>{q.lectures} sur {q.max_lectures}</Text> restants{"\n"}
             Lettres : <Text style={{ fontWeight: "700" }}>{q.lettres} sur {q.max_lettres}</Text> restantes
           </Text>
-        ) : <Text style={{ fontSize: 15, color: C.doux }}>Connectez-vous à Internet pour voir ce qu'il vous reste.</Text>}
+        ) : <Text style={{ fontSize: 15, color: C.pale }}>Connectez-vous à Internet pour voir ce qu'il vous reste.</Text>}
         <Text style={[s.aide, { marginTop: 8 }]}>Le compteur repart le 1er de chaque mois. Vous pouvez toujours ajouter un achat à la main, sans limite.</Text>
       </View>
 
       <Text style={s.titreSection}>VOS DONNÉES</Text>
       <View style={s.carte}>
-        <Text style={{ fontSize: 15, color: C.encre, lineHeight: 22 }}>
+        <Text style={{ fontSize: 15, color: C.blanc, lineHeight: 22 }}>
           Pas de compte. Vos achats, photos et lettres restent sur ce téléphone. Seule la photo d'un ticket que vous faites lire, ou les informations d'une lettre que vous demandez, sont envoyées à notre serveur et à notre fournisseur d'IA le temps de la lecture ; nous ne les gardons pas. Pensez à la sauvegarde iCloud de votre iPhone pour ne rien perdre.
         </Text>
       </View>

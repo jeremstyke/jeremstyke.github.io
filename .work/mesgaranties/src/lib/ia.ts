@@ -62,6 +62,7 @@ export type Lecture = {
   en_ligne: boolean | null;
   garantie_mois: number | null;
   categorie: string;
+  articles: { produit: string; marque: string | null; modele: string | null; prix: number | null; categorie: string }[];
   reste: number;
 };
 

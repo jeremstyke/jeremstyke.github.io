@@ -216,3 +216,15 @@ export const CATEGORIES: Record<string, string> = {
   mode: "Mode",
   autre: "Autre",
 };
+
+// Part du temps de garantie qui reste (1 = tout juste acheté, 0 = terminé)
+export function partRestante(d: Droits) {
+  const total = d.fin.getTime() - d.achat.getTime();
+  if (total <= 0) return 0;
+  return Math.max(0, Math.min(1, (d.fin.getTime() - aujourdhui().getTime()) / total));
+}
+
+// Valeur des achats encore garantis
+export function valeurProtegee(l: Achat[]) {
+  return l.reduce((t, a) => (droits(a).statut !== "finie" && a.prix ? t + a.prix : t), 0);
+}

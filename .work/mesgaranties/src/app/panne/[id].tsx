@@ -46,11 +46,11 @@ export default function Panne() {
 
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
-      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 60 }} keyboardShouldPersistTaps="handled">
-        <Text style={{ fontSize: 22, fontWeight: "800", color: C.encre, marginBottom: 12 }}>{a.produit}</Text>
+      <ScrollView style={{ backgroundColor: C.fond }} contentContainerStyle={{ padding: 16, paddingBottom: 60 }} keyboardShouldPersistTaps="handled">
+        <Text style={{ fontSize: 22, fontWeight: "800", color: C.blanc, marginBottom: 12 }}>{a.produit}</Text>
 
-        <View style={[s.carte, { backgroundColor: legale || commerciale ? C.vertClair : C.ambreClair, borderColor: "transparent" }]}>
-          <Text style={{ fontSize: 17, fontWeight: "800", color: legale || commerciale ? C.vert : C.ambre, marginBottom: 6 }}>
+        <View style={[s.carte, { backgroundColor: legale || commerciale ? C.mentheClair : C.ambreClair, borderColor: "transparent" }]}>
+          <Text style={{ fontSize: 17, fontWeight: "800", color: legale || commerciale ? C.mentheTexte : C.ambreTexte, marginBottom: 6 }}>
             {legale ? "Vous avez droit à une réparation ou un remplacement gratuit" : commerciale ? "La garantie du fabricant vous couvre encore" : "La garantie légale est terminée"}
           </Text>
           <Text style={{ fontSize: 15, color: C.encre, lineHeight: 22 }}>
@@ -76,7 +76,7 @@ export default function Panne() {
         ) : (
           <View style={{ marginTop: 20 }}>
             <Text style={s.titreSection}>VOTRE LETTRE</Text>
-            <View style={s.carte}><Text selectable style={{ fontSize: 15, color: C.encre, lineHeight: 22 }}>{lettre}</Text></View>
+            <View style={s.carte}><Text selectable style={{ fontSize: 15, color: C.blanc, lineHeight: 22 }}>{lettre}</Text></View>
             <Text style={[s.aide, { marginBottom: 14 }]}>Complétez ce qui est entre crochets. Envoyez-la par e-mail ou en lettre recommandée, avec la preuve d'achat.</Text>
             <View style={{ gap: 10 }}>
               <Bouton titre="Copier la lettre" onPress={async () => { await Clipboard.setStringAsync(lettre); alerte("Copiée", "Collez-la dans un e-mail au vendeur."); }} />
