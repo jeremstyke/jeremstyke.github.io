@@ -3,11 +3,13 @@ import html, json, re, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from resilier_sport import PAGES as P1
 from resilier_telecom import PAGES as P2
+from resilier_lot2 import PAGES as P3
 import resilier_extra as X
 from resilier_envoi import ENVOI
-PAGES = P1 + P2
+PAGES = P1 + P2 + P3
 for _p in PAGES:
-    _p['body'] += {'sport': X.sport, 'telecom': X.tel, 'tv': X.tv}[_p['cat']](_p['nom'])
+    _p['body'] += {'sport': X.sport, 'telecom': X.tel, 'tv': X.tv, 'streaming': (lambda n: '')}[_p['cat']](_p['nom'])
+    if _p in P3: _p['body'] += {'sport': X.sport2, 'telecom': X.tel2, 'streaming': X.stream2}[_p['cat']](_p['nom'])
 S = os.path.join(os.path.dirname(__file__), 'site')
 T = open(os.path.join(S, 'modeles/lettre-resiliation/index.html')).read()
 BASE = 'https://pdfdemarches.fr'
@@ -50,7 +52,7 @@ def autres(slug):
     out = []
     for p in PAGES:
         if p['slug'] == slug: continue
-        out.append('<a class="card" href="/resilier/%s/"><b>Résilier %s</b><span>%s</span></a>' % (p['slug'], e(p['nom']), {'sport': 'Salle de sport', 'telecom': 'Box et mobile', 'tv': 'Télévision'}[p['cat']]))
+        out.append('<a class="card" href="/resilier/%s/"><b>Résilier %s</b><span>%s</span></a>' % (p['slug'], e(p['nom']), {'sport': 'Salle de sport', 'telecom': 'Box et mobile', 'tv': 'Télévision', 'streaming': 'Streaming et musique'}[p['cat']]))
     return '<div class="grid">' + ''.join(out) + '</div>'
 
 def envoi(p, court=False):
@@ -82,10 +84,10 @@ def page(p):
 def index():
     url = BASE + '/resilier/'
     title = "Résilier un abonnement : démarches et lettres par marque"
-    desc = "Résilier Basic-Fit, Fitness Park, Neoness, Keep Cool, L'Orange Bleue, Free, SFR, Bouygues Telecom, Orange ou Canal+ : préavis, adresse et lettre gratuite."
+    desc = "Résilier Basic-Fit, Fitness Park, Free, SFR, Orange, Sosh, Canal+, Netflix, Disney+, Spotify et d'autres : préavis, adresse et lettre gratuite."
     crumbs = [("Accueil", "/"), ("Résilier un abonnement", "/resilier/")]
     h = head(title, desc, url, crumbs)
-    groupes = [("Salles de sport", 'sport'), ("Box internet et forfaits mobiles", 'telecom'), ("Télévision", 'tv')]
+    groupes = [("Salles de sport", 'sport'), ("Box internet et forfaits mobiles", 'telecom'), ("Télévision", 'tv'), ("Streaming et musique", 'streaming')]
     blocs = ''
     for t, c in groupes:
         cards = ''.join('<a class="card" href="/resilier/%s/"><b>Résilier %s</b><span>%s</span></a>' % (p['slug'], e(p['nom']), e(p['bref'][0][1] if p['bref'][0][0] == 'Préavis' else p['bref'][0][0] + ' : ' + p['bref'][0][1])) for p in PAGES if p['cat'] == c)

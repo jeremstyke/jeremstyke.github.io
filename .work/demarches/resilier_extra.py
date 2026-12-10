@@ -51,3 +51,45 @@ def tv(nom):
 <h2>Prélèvements après la résiliation</h2>
 <p>Ne bloquez pas les prélèvements à la place de résilier : l'abonnement continuerait, avec un risque de frais de recouvrement. En revanche, si {nom} prélève encore après la date de fin, demandez le remboursement avec votre preuve de résiliation. Pour un prélèvement SEPA autorisé, la banque rembourse sans discussion pendant 8 semaines après le débit ; pour un prélèvement non autorisé, le délai va jusqu'à 13 mois.</p>
 """
+
+def sport2(nom):
+    return f"""
+<h2>Avant d'envoyer : trois vérifications</h2>
+<ol>
+<li><b>La date de fin d'engagement.</b> Elle figure sur le contrat signé ou dans l'espace adhérent. Si elle approche, calculez le préavis à rebours pour que votre lettre arrive à temps.</li>
+<li><b>Les options.</b> Coaching, cours, boissons, accès multi-clubs : certaines options se résilient à part. Demandez au club si votre lettre les arrête toutes, et écrivez-le dans la lettre (« ainsi que toutes les options associées »).</li>
+<li><b>Le mode de paiement.</b> Payé d'avance, prélevé toutes les 4 semaines, prélevé chaque mois : ce rythme décide de la date de votre dernier prélèvement.</li>
+</ol>
+
+<h2>Résilier l'abonnement d'un proche décédé</h2>
+<p>Le décès du titulaire met fin au contrat. Un proche peut écrire au club {nom} avec une copie de l'acte de décès, en demandant l'arrêt immédiat des prélèvements et le remboursement des sommes prélevées après la date du décès. La lettre de cette page convient : indiquez le nom du titulaire, votre lien avec lui, et écrivez le motif dans la case prévue.</p>
+
+<h2>Suspendre plutôt que résilier ?</h2>
+<p>Si vous arrêtez seulement pour quelques semaines (blessure, grossesse, déplacement professionnel), une suspension coûte souvent moins cher qu'une résiliation suivie d'une nouvelle inscription, avec de nouveaux frais d'adhésion. Les conditions de suspension de {nom} sont détaillées plus haut ou dans votre contrat.</p>
+"""
+
+def tel2(nom):
+    return f"""
+<h2>Avant de résilier : trois vérifications</h2>
+<ol>
+<li><b>La date de fin d'engagement</b> et le simulateur de frais : ils sont dans votre espace client {nom}. Quelques jours d'attente peuvent parfois faire disparaître des frais.</li>
+<li><b>Les services liés à la ligne</b> : adresse e-mail de l'opérateur, numéro de fixe, options TV ou musique, assurance du téléphone, téléphone payé en plusieurs fois. Certains s'arrêtent avec la ligne, d'autres non. Sauvegardez vos e-mails avant la fermeture.</li>
+<li><b>La nouvelle offre</b> : si vous changez d'opérateur, souscrivez d'abord la nouvelle offre avec votre RIO. Sinon, vous risquez quelques jours sans internet ni téléphone, et la perte de votre numéro.</li>
+</ol>
+
+<h2>Résilier la ligne d'un proche décédé</h2>
+<p>Le décès du titulaire est un motif de résiliation reconnu par les opérateurs, sans frais d'engagement. Un proche peut faire la demande au service client {nom} ou par courrier, avec une copie de l'acte de décès et, si possible, le numéro client ou une facture. La lettre de cette page convient : indiquez le nom du titulaire, votre lien avec lui et le motif. Demandez aussi le remboursement du dépôt de garantie éventuel, une fois le matériel rendu.</p>
+
+<h2>Déménagement : résilier ou transférer ?</h2>
+<p>Un déménagement n'oblige pas à résilier : la plupart des offres internet se transfèrent à la nouvelle adresse si elle est éligible. Si elle ne l'est pas, c'est en général un motif légitime de résiliation sans frais d'engagement, sur justificatif. Faites le test d'éligibilité de la nouvelle adresse sur le site de {nom} avant de décider.</p>
+"""
+
+def stream2(nom):
+    return f"""
+<h2>Avant de résilier : moins cher plutôt qu'arrêté ?</h2>
+<p>Si c'est le prix qui vous pousse à partir, regardez d'abord les formules de {nom} : beaucoup de services de streaming proposent une formule moins chère (avec publicité, en qualité réduite, ou partagée en famille), ou une pause. Changer de formule se fait au même endroit que la résiliation, et vous gardez votre historique et vos listes.</p>
+<p>À l'inverse, si vous avez plusieurs services, faites le compte une fois par an : les abonnements à quelques euros par mois s'additionnent vite, et beaucoup de gens paient un service qu'ils n'utilisent plus.</p>
+
+<h2>Résilier l'abonnement d'un proche décédé</h2>
+<p>Si vous avez accès au compte, la résiliation en ligne reste le plus simple. Sinon, contactez le service client de {nom} avec une copie de l'acte de décès, ou faites opposition aux prélèvements auprès de la banque du défunt, qui gère la succession. La lettre de cette page peut accompagner la demande : indiquez le nom du titulaire, l'adresse e-mail du compte si vous la connaissez, et le motif.</p>
+"""
