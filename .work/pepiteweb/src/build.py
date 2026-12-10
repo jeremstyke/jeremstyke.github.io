@@ -94,7 +94,7 @@ a.chip:hover{border-color:var(--or);background:var(--or-f)}
 .ft .ini{width:64px;height:64px;font-size:28px;border-radius:16px}
 .ft h1{font-size:clamp(26px,4.2vw,42px)}.ft .cat{color:var(--doux);font-size:14.5px;margin-top:4px}
 .ft-bas{margin-top:18px;max-width:760px}.ft-bas .acc{font-size:clamp(16.5px,2vw,19px);color:var(--doux);margin:0 0 18px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.actions .btn{white-space:nowrap;padding:13px 14px}
 .grille{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;padding:36px 28px 70px}
 .grille h2{font-size:24px;margin:40px 0 12px}.grille>div>h2:first-child{margin-top:0}
 aside .boite{border:1px solid var(--ligne);border-radius:var(--r);padding:18px;margin-bottom:14px;font-size:15px}
