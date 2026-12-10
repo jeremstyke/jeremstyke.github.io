@@ -1,41 +1,8 @@
 # Pages « Résilier [marque] » à publier (2 par jour, du lundi au samedi)
-Prendre les deux premiers « - [ ] », publier, puis cocher « - [x] ». Catégorie entre parenthèses.
+Prendre les deux premiers « - [ ] », publier, puis cocher « - [x] ».
+RÈGLE (Jeremy, 10 déc 2026) : seulement des marques où l'on résilie encore par COURRIER (souvent en recommandé). Jamais de page pour un abonnement qui se résilie seulement en ligne (streaming, jeux vidéo, applis, logiciels, livraison...). Avant chaque page, vérifie qu'il existe une vraie adresse postale de résiliation ; sinon passe à la marque suivante et supprime-la de la liste.
 
-## Box, mobile et TV
-- [ ] B&You (telecom)
-- [ ] Free Mobile (telecom)
-- [ ] Prixtel (telecom)
-- [ ] La Poste Mobile (telecom)
-- [ ] NRJ Mobile (telecom)
-- [ ] Syma Mobile (telecom)
-- [ ] Coriolis Telecom (telecom)
-- [ ] YouPrice (telecom)
-- [ ] beIN Sports (tv)
-- [ ] DAZN (streaming)
-- [ ] Molotov (streaming)
-- [ ] Apple TV+ (streaming)
-- [ ] YouTube Premium (streaming)
-- [ ] Apple Music (streaming)
-- [ ] Audible (streaming)
-- [ ] Paramount+ (streaming)
-- [ ] Crunchyroll (streaming)
-
-## Salles de sport
-- [ ] Magic Form (sport)
-- [ ] Club Med Gym (sport)
-- [ ] CMG Sports Club (sport)
-- [ ] Amazonia (sport)
-- [ ] GigaFit (sport)
-- [ ] Fitlane (sport)
-- [ ] Wellness Sport Club (sport)
-- [ ] Episod (sport)
-- [ ] Urban Soccer (sport)
-- [ ] Moving (sport)
-
-## Énergie, assurances, mutuelles, banques, presse (nouvelle catégorie à créer : cat "autre" avec une fonction d'ajout dans resilier_extra.py si besoin)
-- [ ] EDF
-- [ ] Engie
-- [ ] TotalEnergies
+## Assurances et mutuelles (catégorie à créer : "assurance")
 - [ ] MAIF
 - [ ] MACIF
 - [ ] MAAF
@@ -47,20 +14,32 @@ Prendre les deux premiers « - [ ] », publier, puis cocher « - [x] ». Catégo
 - [ ] Direct Assurance
 - [ ] Harmonie Mutuelle
 - [ ] MGEN
-- [ ] Alan
-- [ ] Le Monde (abonnement)
-- [ ] L'Équipe (abonnement)
-- [ ] Le Figaro (abonnement)
-- [ ] Fnac+ (abonnement)
-- [ ] Cdiscount à volonté
-- [ ] Veepee / Showroomprivé (abonnements)
-- [ ] Uber One
-- [ ] Deliveroo Plus
-- [ ] Nintendo Switch Online
-- [ ] PlayStation Plus
-- [ ] Xbox Game Pass
-- [ ] Microsoft 365
-- [ ] iCloud+
-- [ ] Google One
-- [ ] Canva Pro
-- [ ] Adobe (Creative Cloud)
+- [ ] Malakoff Humanis
+- [ ] AG2R La Mondiale
+
+## Salles de sport
+- [ ] Magic Form (sport)
+- [ ] Club Med Gym (sport)
+- [ ] CMG Sports Club (sport)
+- [ ] Amazonia (sport)
+- [ ] GigaFit (sport)
+- [ ] Wellness Sport Club (sport)
+- [ ] Moving (sport)
+
+## Énergie (catégorie à créer : "energie")
+- [ ] EDF
+- [ ] Engie
+- [ ] TotalEnergies
+
+## Box, mobile et TV
+- [ ] B&You (telecom)
+- [ ] La Poste Mobile (telecom)
+- [ ] Prixtel (telecom)
+- [ ] NRJ Mobile (telecom)
+- [ ] Coriolis Telecom (telecom)
+- [ ] beIN Sports (tv)
+
+## Presse (catégorie à créer : "presse")
+- [ ] Le Monde
+- [ ] Le Figaro
+- [ ] L'Équipe
