@@ -4,12 +4,13 @@ sys.path.insert(0, os.path.dirname(__file__))
 from resilier_sport import PAGES as P1
 from resilier_telecom import PAGES as P2
 from resilier_lot2 import PAGES as P3
+from resilier_auto import PAGES as P4
 import resilier_extra as X
 from resilier_envoi import ENVOI
-PAGES = P1 + P2 + P3
+PAGES = P1 + P2 + P3 + P4
 for _p in PAGES:
     _p['body'] += {'sport': X.sport, 'telecom': X.tel, 'tv': X.tv, 'streaming': (lambda n: '')}[_p['cat']](_p['nom'])
-    if _p in P3: _p['body'] += {'sport': X.sport2, 'telecom': X.tel2, 'streaming': X.stream2}[_p['cat']](_p['nom'])
+    if _p in P3 or _p in P4: _p['body'] += {'sport': X.sport2, 'telecom': X.tel2, 'streaming': X.stream2}[_p['cat']](_p['nom'])
 S = os.path.join(os.path.dirname(__file__), 'site')
 T = open(os.path.join(S, 'modeles/lettre-resiliation/index.html')).read()
 BASE = 'https://pdfdemarches.fr'
