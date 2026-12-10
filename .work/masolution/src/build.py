@@ -1,6 +1,8 @@
 # Ma solution : site statique. python3 build.py -> écrit dans /masolution/ de jeremstyke.github.io (BASE) en attendant le domaine.
 import os, html, json, datetime, shutil
 from articles import ARTICLES
+import re
+from extras import EXTRA, LIENS, LIRE
 ICI = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.abspath(os.path.join(ICI, "..", "..", "..", "masolution"))
 BASE = "/masolution"            # mettre "" le jour où le site passe sur son domaine
@@ -40,7 +42,7 @@ article h1{font-size:clamp(30px,5vw,44px);margin:34px 0 8px}article h2{font-size
 .site{background:#fff;border:2px solid var(--encre);border-radius:16px;padding:20px;margin:30px 0;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .site strong{font:800 20px/1.2 "Bricolage Grotesque",system-ui,sans-serif}.btn{background:var(--encre);color:#fff;text-decoration:none;font-weight:700;padding:12px 16px;border-radius:11px;display:inline-block}
 .note{font-size:14px;color:var(--doux);background:#fff;border:1px dashed var(--ligne);border-radius:12px;padding:12px 14px}
-.bande{background:var(--encre);color:#fff;border-radius:18px;padding:28px;margin:10px 0 50px}.bande h2{margin:0 0 8px;font-size:28px}.bande p{color:#d0d5dd;margin:0 0 16px}
+.lire{display:grid;gap:14px;margin:34px 0}.lire h2{margin:0}.bande{background:var(--encre);color:#fff;border-radius:18px;padding:28px;margin:10px 0 50px}.bande h2{margin:0 0 8px;font-size:28px}.bande p{color:#d0d5dd;margin:0 0 16px}
 .bande .btn{background:var(--mark);color:var(--encre)}
 form label{display:block;font-weight:700;margin:16px 0 6px}form small{display:block;color:var(--doux);font-weight:400;font-size:14px}
 input,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid #c5ccd8;border-radius:10px;background:#fff}textarea{min-height:140px}
@@ -92,6 +94,15 @@ def build():
     if os.path.isdir(OUT): shutil.rmtree(OUT)
     os.makedirs(OUT)
     arts = sorted(ARTICLES, key=lambda a: a["date"], reverse=True)
+    par = {a["slug"]: a for a in arts}
+    def lier(h):
+        def r(m):
+            assert m.group(1) in par, m.group(1)
+            return f'<a href="{BASE}/{m.group(1)}/">{m.group(2)}</a>'
+        return re.sub(r"\[\[([a-z0-9-]+)\|([^\]]+)\]\]", r, h)
+    for a in arts:
+        if "_ok" not in a:
+            a["corps"] = lier(a["corps"] + "\n" + EXTRA.get(a["slug"], "") + "\n" + LIENS.get(a["slug"], "")); a["_ok"] = 1
     accueil = f"""<section class="hero w"><h1>Un problème, une solution qui marche, et le site qui l'apporte.</h1>
 <p>Chaque article part d'un vrai problème du web ou du quotidien, explique comment le régler, et présente l'outil ou le site qui a trouvé la solution.</p></section>
 <section class="w"><div class="liste">{''.join(carte(a) for a in arts)}</div>
@@ -105,6 +116,7 @@ def build():
 <div class="duo"><div class="p"><span class="tag">Le problème</span><p style="margin:0">{e(a['probleme'])}</p></div><div class="s"><span class="tag">La solution</span><p style="margin:0">{e(a['solution'])}</p></div></div>
 {a['corps']}
 <div class="site"><div><span class="meta">Le site qui apporte la solution</span><br><strong>{e(a['site'])}</strong></div>{lien_site(a)}</div>{note}
+<section class="lire"><h2>À lire aussi</h2>{''.join(carte(par[x]) for x in LIRE.get(a['slug'], []))}</section>
 <div class="bande" style="margin-top:30px"><h2>Votre site résout un problème ?</h2><p>Présentez-le gratuitement sur Ma solution.</p><a class="btn" href="{BASE}/proposer/">Proposer ma solution</a></div></article>"""
         ld = {"@context":"https://schema.org","@type":"Article","headline":a["titre"],"description":a["desc"],"datePublished":a["date"],"dateModified":a["date"],"inLanguage":"fr","author":{"@type":"Organization","name":"Ma solution"},"publisher":{"@type":"Organization","name":"Ma solution"},"mainEntityOfPage":f"{DOMAIN}{BASE}/{a['slug']}/"}
         ecrire(f"/{a['slug']}/", page(f"/{a['slug']}/", a["titre"] + " | Ma solution", a["desc"], corps, ld))

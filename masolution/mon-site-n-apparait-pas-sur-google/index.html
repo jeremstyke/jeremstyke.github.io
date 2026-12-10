@@ -33,7 +33,7 @@ article h1{font-size:clamp(30px,5vw,44px);margin:34px 0 8px}article h2{font-size
 .site{background:#fff;border:2px solid var(--encre);border-radius:16px;padding:20px;margin:30px 0;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .site strong{font:800 20px/1.2 "Bricolage Grotesque",system-ui,sans-serif}.btn{background:var(--encre);color:#fff;text-decoration:none;font-weight:700;padding:12px 16px;border-radius:11px;display:inline-block}
 .note{font-size:14px;color:var(--doux);background:#fff;border:1px dashed var(--ligne);border-radius:12px;padding:12px 14px}
-.bande{background:var(--encre);color:#fff;border-radius:18px;padding:28px;margin:10px 0 50px}.bande h2{margin:0 0 8px;font-size:28px}.bande p{color:#d0d5dd;margin:0 0 16px}
+.lire{display:grid;gap:14px;margin:34px 0}.lire h2{margin:0}.bande{background:var(--encre);color:#fff;border-radius:18px;padding:28px;margin:10px 0 50px}.bande h2{margin:0 0 8px;font-size:28px}.bande p{color:#d0d5dd;margin:0 0 16px}
 .bande .btn{background:var(--mark);color:var(--encre)}
 form label{display:block;font-weight:700;margin:16px 0 6px}form small{display:block;color:var(--doux);font-weight:400;font-size:14px}
 input,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid #c5ccd8;border-radius:10px;background:#fff}textarea{min-height:140px}
@@ -66,7 +66,34 @@ footer.f{border-top:1px solid var(--ligne);padding:26px 0 40px;color:var(--doux)
 <li><b>Une page trop pauvre</b> : une page presque vide ou très proche d'une autre a moins de chances d'être indexée.</li></ul>
 <h2>Bon à savoir</h2>
 <p>La Search Console est gratuite et ne nécessite aucune compétence technique pour l'inspection d'URL. Elle ne fait pas monter un site dans les résultats à elle seule : elle vous dit ce qui bloque, et c'est à vous de corriger. Bing propose un outil équivalent, Bing Webmaster Tools, utile pour être aussi visible sur Bing.</p>
+<h2>Vérifier votre site dans la Search Console</h2>
+<p>Pour accéder aux données, Google doit d'abord savoir que le site est à vous. Deux types de propriété existent. La <b>propriété de domaine</b> couvre tout le domaine, avec et sans www, en http et en https, et se vérifie avec un enregistrement DNS ajouté chez votre registraire. La <b>propriété préfixe d'URL</b> couvre une seule adresse de départ, et peut se vérifier plus simplement : un fichier HTML à déposer sur le site, une balise à ajouter dans le code de la page d'accueil, ou un compte Google Analytics ou Google Tag Manager déjà relié au site.</p>
+<p>Si vous avez la main sur votre nom de domaine, la propriété de domaine est la plus complète. Sinon, le préfixe d'URL avec une balise HTML est souvent le plus rapide, notamment sur WordPress où beaucoup d'extensions de référencement proposent un champ prévu pour ça.</p>
+<h2>Robots.txt et noindex : la confusion qui coûte cher</h2>
+<p>Deux réglages bloquent souvent des pages sans que le propriétaire s'en rende compte, et ils ne font pas la même chose :</p>
+<ul><li><b>Le fichier robots.txt</b> dit aux robots quelles pages ils peuvent explorer. Bloquer une page dans ce fichier empêche Google de la lire, mais ne garantit pas qu'elle disparaisse des résultats si d'autres sites pointent vers elle.</li>
+<li><b>La balise noindex</b>, placée dans la page, demande de ne pas l'afficher dans les résultats. Pour être prise en compte, Google doit pouvoir lire la page : la bloquer en plus dans le robots.txt l'empêche de voir la balise.</li></ul>
+<p>Sur WordPress, vérifiez aussi l'option qui demande aux moteurs de recherche de ne pas indexer le site, dans les réglages de lecture. Elle est souvent cochée pendant la création du site, puis oubliée au lancement.</p>
+<h2>Une vérification rapide sans outil</h2>
+<p>Tapez <code>site:votresite.fr</code> dans Google. Les pages qui apparaissent sont connues de Google. Cette commande donne une idée, pas un chiffre exact : pour l'état réel d'une page, l'outil d'inspection d'URL reste la référence.</p>
+<h2>Aider Google à découvrir vos pages</h2>
+<ul><li><b>Les liens internes</b> : chaque nouvelle page devrait être reliée depuis au moins une page existante, par exemple l'accueil ou un article proche.</li>
+<li><b>Le sitemap</b> : la plupart des outils de création de site le génèrent tout seuls. Envoyez son adresse une fois dans la Search Console.</li>
+<li><b>Des liens venant d'autres sites</b> : une mention sur un annuaire sérieux, un partenaire ou un article de presse aide Google à trouver votre site plus vite.</li></ul>
+<h2>Et les autres moteurs ?</h2>
+<p>Bing Webmaster Tools permet d'importer directement les sites déjà vérifiés dans la Search Console. Bing, comme d'autres moteurs, accepte aussi le protocole IndexNow, qui permet de signaler instantanément une page nouvelle ou modifiée.</p>
+<h2>Questions fréquentes</h2>
+<h3>Combien de temps faut-il pour qu'une nouvelle page soit indexée ?</h3>
+<p>Il n'y a pas de délai garanti. Cela peut aller de quelques jours à plusieurs semaines pour un site récent. Demander l'indexation peut accélérer l'exploration, mais Google décide seul d'ajouter ou non la page.</p>
+<h3>Faut-il payer pour apparaître sur Google ?</h3>
+<p>Non. Les résultats naturels sont gratuits. Seules les annonces, marquées comme sponsorisées, sont payantes, et elles n'ont aucun effet sur les résultats naturels.</p>
+<h2>Pour aller plus loin</h2>
+<p>Une fois vos pages indexées, deux réglages comptent pour les visiteurs que Google vous envoie. D'abord la sécurité : <a href="/masolution/site-non-securise-https-gratuit/">passez votre site en HTTPS gratuitement</a>, pour que le navigateur n'affiche plus « Non sécurisé ». Ensuite la vitesse : <a href="/masolution/site-trop-lent-mesurer-gratuitement/">mesurez-la avec l'outil gratuit de Google</a> et corrigez les points les plus lents.</p>
 <div class="site"><div><span class="meta">Le site qui apporte la solution</span><br><strong>Google Search Console</strong></div><a class="btn" href="https://search.google.com/search-console" rel="noopener" target="_blank" data-sortie="mon-site-n-apparait-pas-sur-google">Voir Google Search Console</a></div>
+<section class="lire"><h2>À lire aussi</h2><a class="c" href="/masolution/site-non-securise-https-gratuit/"><span class="m">Sécurité · 10 décembre 2026</span><h2>Mon site affiche « Non sécurisé » : obtenir un certificat HTTPS gratuit</h2>
+<p class="pb">Quand on ouvre votre site, le navigateur affiche « Non sécurisé » à côté de l&#x27;adresse. Vos visiteurs hésitent, surtout sur une page avec un formulaire, et vous pensez qu&#x27;un certificat coûte cher.</p><span class="sv">La solution : Let&#x27;s Encrypt</span></a><a class="c" href="/masolution/site-trop-lent-mesurer-gratuitement/"><span class="m">Performance · 10 décembre 2026</span><h2>Mon site est trop lent : le mesurer gratuitement et savoir quoi corriger</h2>
+<p class="pb">Votre site met plusieurs secondes à s&#x27;afficher, surtout sur téléphone. Des visiteurs repartent avant la fin du chargement, mais vous ne savez pas ce qui ralentit la page.</p><span class="sv">La solution : PageSpeed Insights</span></a><a class="c" href="/masolution/vendre-en-ligne-sans-payer-cinq-outils/"><span class="m">Vendre en ligne · 10 décembre 2026</span><h2>Vendre en ligne sans payer cinq abonnements : la solution tout-en-un</h2>
+<p class="pb">Vous voulez vendre un produit, une formation ou un service en ligne. Il vous faut une page de vente, un outil d&#x27;e-mails, un paiement, parfois un espace membre : autant d&#x27;abonnements qui s&#x27;additionnent avant même votre première vente.</p><span class="sv">La solution : Systeme.io</span></a></section>
 <div class="bande" style="margin-top:30px"><h2>Votre site résout un problème ?</h2><p>Présentez-le gratuitement sur Ma solution.</p><a class="btn" href="/masolution/proposer/">Proposer ma solution</a></div></article></main>
 <footer class="f"><div class="w"><p><a href="/masolution/proposer/">Proposer ma solution</a><a href="/masolution/a-propos/">À propos</a><a href="/masolution/mentions-legales/">Mentions légales</a><a href="/masolution/confidentialite/">Confidentialité</a></p>
 <p>Ma solution : des problèmes concrets, les solutions qui marchent, et les sites qui les apportent.</p></div></footer><script>(function(){var SB='https://txvrlvcxfnylnrpdrxtt.supabase.co/rest/v1/vcs_hits',K='sb_publishable_7aA-njoU5fU2ialO0ExwQQ_REHjAEIe';

@@ -33,7 +33,7 @@ article h1{font-size:clamp(30px,5vw,44px);margin:34px 0 8px}article h2{font-size
 .site{background:#fff;border:2px solid var(--encre);border-radius:16px;padding:20px;margin:30px 0;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .site strong{font:800 20px/1.2 "Bricolage Grotesque",system-ui,sans-serif}.btn{background:var(--encre);color:#fff;text-decoration:none;font-weight:700;padding:12px 16px;border-radius:11px;display:inline-block}
 .note{font-size:14px;color:var(--doux);background:#fff;border:1px dashed var(--ligne);border-radius:12px;padding:12px 14px}
-.bande{background:var(--encre);color:#fff;border-radius:18px;padding:28px;margin:10px 0 50px}.bande h2{margin:0 0 8px;font-size:28px}.bande p{color:#d0d5dd;margin:0 0 16px}
+.lire{display:grid;gap:14px;margin:34px 0}.lire h2{margin:0}.bande{background:var(--encre);color:#fff;border-radius:18px;padding:28px;margin:10px 0 50px}.bande h2{margin:0 0 8px;font-size:28px}.bande p{color:#d0d5dd;margin:0 0 16px}
 .bande .btn{background:var(--mark);color:var(--encre)}
 form label{display:block;font-weight:700;margin:16px 0 6px}form small{display:block;color:var(--doux);font-weight:400;font-size:14px}
 input,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid #c5ccd8;border-radius:10px;background:#fff}textarea{min-height:140px}
@@ -65,7 +65,34 @@ footer.f{border-top:1px solid var(--ligne);padding:26px 0 40px;color:var(--doux)
 <li>Vérifiez l'adresse qui s'affiche au scan.</li>
 <li>Gardez des points foncés sur un fond clair, et une marge blanche autour.</li>
 <li>Imprimez une épreuve à la taille réelle avant une grande série.</li></ul>
+<h2>Comment fonctionne un QR code, en deux mots</h2>
+<p>Le QR code a été inventé en 1994 par Denso Wave, une filiale du groupe Toyota, pour suivre des pièces automobiles. Son principe est simple : un carré de petits modules noirs et blancs encode une suite de caractères. Le téléphone lit ces modules et retrouve le texte, le plus souvent une adresse web. Un QR code ne contient aucun programme et ne peut pas « expirer » de lui-même : seul ce qu'il contient compte. C'est pour cela qu'un code statique, qui contient directement votre adresse, ne peut tomber en panne que si votre propre site disparaît.</p>
+<p>Le code contient aussi une part de redondance, appelée correction d'erreur. Selon le niveau choisi, il reste lisible même si une partie du dessin est abîmée ou cachée, par exemple par un logo au centre. Plus le niveau de correction est élevé, plus le code est dense, mais plus il résiste aux taches, aux pliures et aux reflets.</p>
+<h2>Les arnaques au QR code : un autre risque à connaître</h2>
+<p>Le problème des codes coupés après un essai n'est pas le seul. Des escrocs collent parfois de faux QR codes par-dessus les vrais, sur des horodateurs, des bornes de recharge ou des affiches, pour mener vers une fausse page de paiement. Pour protéger vos clients :</p>
+<ul><li>Vérifiez régulièrement que vos codes affichés n'ont pas été recouverts par un autocollant.</li>
+<li>Utilisez une adresse courte et reconnaissable, à votre nom, pour que les gens voient où ils vont au moment du scan.</li>
+<li>Imprimez votre adresse web en clair sous le code : un client méfiant peut la taper lui-même.</li></ul>
+<h2>Quelle taille et quel support choisir</h2>
+<p>Un code trop petit ou trop chargé se lit mal. Quelques repères simples :</p>
+<ul><li><b>Taille</b> : au moins 2 à 3 cm de côté pour un flyer ou une carte de visite, scanné de près. Pour une affiche lue à distance, une règle courante est de prévoir environ un dixième de la distance de lecture : 30 cm de côté pour un scan à 3 mètres.</li>
+<li><b>Contenu</b> : plus le lien est long, plus le code a de modules et plus il doit être grand. Un lien court donne un code plus lisible.</li>
+<li><b>Contraste</b> : des modules foncés sur fond clair. Les codes inversés, clairs sur fond foncé, ne passent pas sur tous les lecteurs.</li>
+<li><b>Support</b> : évitez les surfaces brillantes qui font des reflets, et les plis au milieu du code.</li></ul>
+<h2>Questions fréquentes</h2>
+<h3>Un QR code statique a-t-il une date limite ?</h3>
+<p>Non. Il contient votre lien et fonctionnera tant que ce lien fonctionne. Si vous changez l'adresse de votre site, pensez à rediriger l'ancienne adresse vers la nouvelle : vos codes imprimés continueront de marcher.</p>
+<h3>Peut-on compter les scans d'un code statique ?</h3>
+<p>Pas directement, puisque le scan ne passe par aucun service. Une astuce consiste à ajouter un paramètre de suivi à votre lien, par exemple <code>?utm_source=flyer</code>, et à regarder les visites correspondantes dans votre outil de statistiques.</p>
+<h3>Faut-il mettre un logo au centre ?</h3>
+<p>Ce n'est pas obligatoire, mais cela rend le code plus reconnaissable. Gardez le logo petit et testez toujours le code avec plusieurs téléphones avant d'imprimer.</p>
+<h2>Pour aller plus loin</h2>
+<p>Un QR code mène presque toujours vers un site. Si ce site affiche « Non sécurisé », vos clients risquent de repartir aussitôt après le scan : voyez <a href="/masolution/site-non-securise-https-gratuit/">comment obtenir un certificat HTTPS gratuit</a>. Et si la page met plusieurs secondes à s'ouvrir sur téléphone, <a href="/masolution/site-trop-lent-mesurer-gratuitement/">mesurez sa vitesse gratuitement</a> avant d'imprimer vos supports.</p>
 <div class="site"><div><span class="meta">Le site qui apporte la solution</span><br><strong>QR Code Gratuit</strong></div><a class="btn" href="https://qrcodegratuit.org/?utm_source=masolution" rel="noopener" target="_blank" data-sortie="qr-code-qui-arrete-de-marcher">Voir QR Code Gratuit</a></div><p class="note">Transparence : ce site est édité par la même équipe que Ma solution.</p>
+<section class="lire"><h2>À lire aussi</h2><a class="c" href="/masolution/site-non-securise-https-gratuit/"><span class="m">Sécurité · 10 décembre 2026</span><h2>Mon site affiche « Non sécurisé » : obtenir un certificat HTTPS gratuit</h2>
+<p class="pb">Quand on ouvre votre site, le navigateur affiche « Non sécurisé » à côté de l&#x27;adresse. Vos visiteurs hésitent, surtout sur une page avec un formulaire, et vous pensez qu&#x27;un certificat coûte cher.</p><span class="sv">La solution : Let&#x27;s Encrypt</span></a><a class="c" href="/masolution/site-trop-lent-mesurer-gratuitement/"><span class="m">Performance · 10 décembre 2026</span><h2>Mon site est trop lent : le mesurer gratuitement et savoir quoi corriger</h2>
+<p class="pb">Votre site met plusieurs secondes à s&#x27;afficher, surtout sur téléphone. Des visiteurs repartent avant la fin du chargement, mais vous ne savez pas ce qui ralentit la page.</p><span class="sv">La solution : PageSpeed Insights</span></a><a class="c" href="/masolution/vendre-en-ligne-sans-payer-cinq-outils/"><span class="m">Vendre en ligne · 10 décembre 2026</span><h2>Vendre en ligne sans payer cinq abonnements : la solution tout-en-un</h2>
+<p class="pb">Vous voulez vendre un produit, une formation ou un service en ligne. Il vous faut une page de vente, un outil d&#x27;e-mails, un paiement, parfois un espace membre : autant d&#x27;abonnements qui s&#x27;additionnent avant même votre première vente.</p><span class="sv">La solution : Systeme.io</span></a></section>
 <div class="bande" style="margin-top:30px"><h2>Votre site résout un problème ?</h2><p>Présentez-le gratuitement sur Ma solution.</p><a class="btn" href="/masolution/proposer/">Proposer ma solution</a></div></article></main>
 <footer class="f"><div class="w"><p><a href="/masolution/proposer/">Proposer ma solution</a><a href="/masolution/a-propos/">À propos</a><a href="/masolution/mentions-legales/">Mentions légales</a><a href="/masolution/confidentialite/">Confidentialité</a></p>
 <p>Ma solution : des problèmes concrets, les solutions qui marchent, et les sites qui les apportent.</p></div></footer><script>(function(){var SB='https://txvrlvcxfnylnrpdrxtt.supabase.co/rest/v1/vcs_hits',K='sb_publishable_7aA-njoU5fU2ialO0ExwQQ_REHjAEIe';

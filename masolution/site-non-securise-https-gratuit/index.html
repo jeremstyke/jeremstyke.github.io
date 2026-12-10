@@ -33,7 +33,7 @@ article h1{font-size:clamp(30px,5vw,44px);margin:34px 0 8px}article h2{font-size
 .site{background:#fff;border:2px solid var(--encre);border-radius:16px;padding:20px;margin:30px 0;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .site strong{font:800 20px/1.2 "Bricolage Grotesque",system-ui,sans-serif}.btn{background:var(--encre);color:#fff;text-decoration:none;font-weight:700;padding:12px 16px;border-radius:11px;display:inline-block}
 .note{font-size:14px;color:var(--doux);background:#fff;border:1px dashed var(--ligne);border-radius:12px;padding:12px 14px}
-.bande{background:var(--encre);color:#fff;border-radius:18px;padding:28px;margin:10px 0 50px}.bande h2{margin:0 0 8px;font-size:28px}.bande p{color:#d0d5dd;margin:0 0 16px}
+.lire{display:grid;gap:14px;margin:34px 0}.lire h2{margin:0}.bande{background:var(--encre);color:#fff;border-radius:18px;padding:28px;margin:10px 0 50px}.bande h2{margin:0 0 8px;font-size:28px}.bande p{color:#d0d5dd;margin:0 0 16px}
 .bande .btn{background:var(--mark);color:var(--encre)}
 form label{display:block;font-weight:700;margin:16px 0 6px}form small{display:block;color:var(--doux);font-weight:400;font-size:14px}
 input,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid #c5ccd8;border-radius:10px;background:#fff}textarea{min-height:140px}
@@ -62,7 +62,34 @@ footer.f{border-top:1px solid var(--ligne);padding:26px 0 40px;color:var(--doux)
 <ul><li><b>Un renouvellement manuel</b> : avec des certificats de quelques semaines, un oubli coupe votre site. Automatisez.</li>
 <li><b>Payer un certificat inutile</b> : pour un site vitrine ou un blog, un certificat gratuit chiffre la connexion aussi bien qu'un certificat payant classique.</li>
 <li><b>Oublier les sous-domaines</b> : www et la version sans www doivent tous les deux être couverts.</li></ul>
+<h2>Pourquoi les navigateurs sont devenus si stricts</h2>
+<p>Depuis 2018 et la version 68 de Chrome, Google affiche « Non sécurisé » sur toutes les pages en HTTP, et les autres navigateurs ont suivi. Sur une connexion sans chiffrement, quelqu'un sur le même réseau, par exemple un Wi-Fi public, peut lire ou modifier ce qui circule entre le visiteur et votre site : un mot de passe, un message de contact, ou même le contenu de la page. Le HTTPS empêche cela, et il garantit au visiteur qu'il parle bien à votre site et pas à un imposteur.</p>
+<h2>Comment fonctionne la vérification de Let's Encrypt</h2>
+<p>Avant de délivrer un certificat, Let's Encrypt doit vérifier que vous contrôlez bien le nom de domaine. Cela se fait automatiquement par le protocole ACME, avec deux méthodes principales :</p>
+<ul><li><b>Le défi HTTP</b> : le client dépose un fichier à une adresse précise du site, que Let's Encrypt vient lire. C'est la méthode la plus simple quand le site est déjà en ligne.</li>
+<li><b>Le défi DNS</b> : le client ajoute un enregistrement dans la zone DNS du domaine. C'est la seule méthode possible pour un certificat « joker », qui couvre tous les sous-domaines d'un coup.</li></ul>
+<p>Certbot, le client le plus connu, est développé par l'Electronic Frontier Foundation. Il sait obtenir le certificat, configurer les serveurs web les plus courants comme Apache et Nginx, et programmer le renouvellement.</p>
+<h2>Vérifier que tout est bien configuré</h2>
+<ul><li><b>Le cadenas</b> : cliquez dessus dans la barre d'adresse pour voir la date d'expiration et le nom de l'émetteur du certificat.</li>
+<li><b>Le test SSL Labs</b> : l'outil gratuit de Qualys, sur ssllabs.com, analyse la configuration du serveur et donne une note.</li>
+<li><b>Les alertes d'expiration</b> : surveillez la date d'expiration, par un rappel ou un outil de surveillance, pour être prévenu si le renouvellement automatique échoue.</li></ul>
+<h2>Aller plus loin : HSTS</h2>
+<p>Une fois que tout votre site fonctionne en HTTPS, vous pouvez activer HSTS, un en-tête qui demande au navigateur de toujours utiliser HTTPS pour votre domaine, même si quelqu'un tape l'adresse en http. Activez-le seulement quand vous êtes sûr que tout marche en HTTPS, sous-domaines compris : le navigateur s'en souvient pendant la durée que vous fixez, et revenir en arrière n'est pas immédiat.</p>
+<h2>Questions fréquentes</h2>
+<h3>Un certificat gratuit est-il moins sûr qu'un certificat payant ?</h3>
+<p>Le chiffrement est le même. Les certificats payants peuvent apporter d'autres choses, comme une vérification de l'identité de l'entreprise ou une assistance, mais pour chiffrer la connexion d'un site vitrine ou d'un blog, un certificat gratuit fait le même travail.</p>
+<h3>Le HTTPS aide-t-il le référencement ?</h3>
+<p>Google a annoncé dès 2014 utiliser le HTTPS comme signal de classement, avec un poids léger. Son vrai intérêt est ailleurs : un visiteur qui voit « Non sécurisé » a plus de chances de repartir.</p>
+<h3>Mon hébergeur ne propose pas Let's Encrypt, que faire ?</h3>
+<p>Demandez-le au support, beaucoup l'ajoutent sur demande. Sinon, un service placé devant votre site, comme un CDN, peut gérer le HTTPS à votre place, ou il est peut-être temps de changer d'hébergeur.</p>
+<h2>Après le HTTPS, la suite logique</h2>
+<p>Changer d'adresse, même de http à https, demande quelques vérifications côté référencement. Dans la Search Console, ajoutez la version HTTPS si vous utilisez une propriété préfixe d'URL, renvoyez votre sitemap avec les nouvelles adresses, et contrôlez que les anciennes pages redirigent bien. Tout est expliqué dans <a href="/masolution/mon-site-n-apparait-pas-sur-google/">notre article sur la Search Console</a>.</p>
+<p>Profitez-en aussi pour vérifier la vitesse de votre site : une mauvaise configuration de redirection, par exemple une chaîne de plusieurs redirections avant d'arriver sur la page, ralentit chaque visite. <a href="/masolution/site-trop-lent-mesurer-gratuitement/">PageSpeed Insights le repère en quelques secondes</a>. Et si vos clients arrivent par un QR code imprimé, pensez à vérifier qu'il mène bien vers l'adresse en https : <a href="/masolution/qr-code-qui-arrete-de-marcher/">voici les bons réflexes avant d'imprimer un QR code</a>.</p>
 <div class="site"><div><span class="meta">Le site qui apporte la solution</span><br><strong>Let&#x27;s Encrypt</strong></div><a class="btn" href="https://letsencrypt.org/fr/" rel="noopener" target="_blank" data-sortie="site-non-securise-https-gratuit">Voir Let&#x27;s Encrypt</a></div>
+<section class="lire"><h2>À lire aussi</h2><a class="c" href="/masolution/mon-site-n-apparait-pas-sur-google/"><span class="m">Référencement · 10 décembre 2026</span><h2>Mon site n&#x27;apparaît pas sur Google : comment trouver pourquoi, gratuitement</h2>
+<p class="pb">Votre site est en ligne depuis des semaines, mais quand vous tapez son nom ou le titre d&#x27;une page dans Google, rien n&#x27;apparaît. Vous ne savez pas si Google le connaît, s&#x27;il est bloqué ou s&#x27;il faut juste attendre.</p><span class="sv">La solution : Google Search Console</span></a><a class="c" href="/masolution/site-trop-lent-mesurer-gratuitement/"><span class="m">Performance · 10 décembre 2026</span><h2>Mon site est trop lent : le mesurer gratuitement et savoir quoi corriger</h2>
+<p class="pb">Votre site met plusieurs secondes à s&#x27;afficher, surtout sur téléphone. Des visiteurs repartent avant la fin du chargement, mais vous ne savez pas ce qui ralentit la page.</p><span class="sv">La solution : PageSpeed Insights</span></a><a class="c" href="/masolution/qr-code-qui-arrete-de-marcher/"><span class="m">Outils web · 10 décembre 2026</span><h2>Mon QR code ne marche plus au bout de 14 jours : pourquoi, et comment l&#x27;éviter</h2>
+<p class="pb">Vous avez créé un QR code gratuit, imprimé vos flyers ou votre menu, et deux semaines plus tard le code ouvre une page qui vous demande de payer un abonnement.</p><span class="sv">La solution : QR Code Gratuit</span></a></section>
 <div class="bande" style="margin-top:30px"><h2>Votre site résout un problème ?</h2><p>Présentez-le gratuitement sur Ma solution.</p><a class="btn" href="/masolution/proposer/">Proposer ma solution</a></div></article></main>
 <footer class="f"><div class="w"><p><a href="/masolution/proposer/">Proposer ma solution</a><a href="/masolution/a-propos/">À propos</a><a href="/masolution/mentions-legales/">Mentions légales</a><a href="/masolution/confidentialite/">Confidentialité</a></p>
 <p>Ma solution : des problèmes concrets, les solutions qui marchent, et les sites qui les apportent.</p></div></footer><script>(function(){var SB='https://txvrlvcxfnylnrpdrxtt.supabase.co/rest/v1/vcs_hits',K='sb_publishable_7aA-njoU5fU2ialO0ExwQQ_REHjAEIe';
