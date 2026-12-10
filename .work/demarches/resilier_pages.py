@@ -37,6 +37,9 @@ def head(title, desc, url, crumbs, faq=None):
     h = re.sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="' + e(desc) + '">', h)
     h = re.sub(r'<meta property="og:url" content="[^"]*">', '<meta property="og:url" content="' + url + '">', h)
     h = h.replace('og:type" content="website"', 'og:type" content="article"')
+    _og = BASE + '/og/' + url.replace(BASE, '').strip('/').replace('/', '-') + '.png'
+    h = re.sub(r'<meta property="og:image" content="[^"]*">', '<meta property="og:image" content="' + _og + '">', h)
+    h = re.sub(r'<meta name="twitter:image" content="[^"]*">', '<meta name="twitter:image" content="' + _og + '">', h)
     h = re.sub(r'<meta property="og:image:alt" content="[^"]*">', '<meta property="og:image:alt" content="' + e(title) + '">', h)
     h = h.replace('href="../../assets/', 'href="/assets/').replace('href="../../manifest', 'href="/manifest')
     graph = [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": BASE + u} for i, (n, u) in enumerate(crumbs)]}]
