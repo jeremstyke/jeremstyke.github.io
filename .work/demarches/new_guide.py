@@ -18,7 +18,7 @@ s = s.replace("https://pdfdemarches.fr/guides/taille-max-fichier-france-travail/
 ld = {"@context": "https://schema.org", "@graph": [
     {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://pdfdemarches.fr/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://pdfdemarches.fr/guides/"}, {"@type": "ListItem", "position": 3, "name": g["crumb"], "item": URL}]},
     {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in g["faq"]]},
-    {"@type": "Article", "headline": g["h1"], "description": g["desc"], "inLanguage": "fr-FR", "datePublished": g["date"], "dateModified": g["date"], "author": {"@type": "Person", "name": "Jérémy Dacier-Jury"}, "publisher": {"@type": "Organization", "name": "PDF Démarches France"}, "mainEntityOfPage": URL}]}
+    {"@type": "Article", "headline": g["h1"], "description": g["desc"], "inLanguage": "fr-FR", "datePublished": g["date"], "dateModified": g["date"], "author": {"@type": "Organization", "name": "PDF Démarches"}, "publisher": {"@type": "Organization", "name": "PDF Démarches France"}, "mainEntityOfPage": URL}]}
 s = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>", s, flags=re.S)
 s = re.sub(r"<span>Taille maximum France Travail</span>", f"<span>{E(g['crumb'])}</span>", s)
 s = re.sub(r"<h1>.*?</h1>", f"<h1>{E(g['h1'])}</h1>", s)

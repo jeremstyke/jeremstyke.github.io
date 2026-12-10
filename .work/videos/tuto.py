@@ -40,7 +40,8 @@ class T:
         await s.p.mouse.move(x, y, steps=steps); s.x, s.y = x, y
     async def to(s, sel):
         el = s.p.locator(sel).first
-        await el.scroll_into_view_if_needed(); await s.wait(.3)
+        if getattr(s, "centre", False): await el.evaluate("e=>e.scrollIntoView({block:'center',behavior:'smooth'})"); await s.wait(.7)
+        else: await el.scroll_into_view_if_needed(); await s.wait(.3)
         b = await el.bounding_box()
         await s.move(b["x"] + min(b["width"] / 2, 60), b["y"] + b["height"] / 2)
         return el
@@ -211,9 +212,124 @@ async def pdfdemarches_fusionner(t, base):
     await t.cap("C'est fini : un seul fichier, prêt à envoyer", "pdfdemarches.fr")
     await t.wait(3.5)
 
+
+# ---------- QR Code Gratuit (10 déc 2026) : vrai site servi en local, rien n'est envoyé ----------
+async def qr_prep(t, base, chemin):
+    p = t.p; t.centre = True
+    async def total(route): await route.fulfill(status=200, content_type="application/json", body='[{"n":29}]')
+    await p.route("**/rest/v1/qrd_total*", total)
+    await p.add_init_script("document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='.pub-man,.pub-mini{display:none!important}';document.head.appendChild(s)})")
+    await p.goto(base + chemin); await p.wait_for_load_state("networkidle"); await t.wait(1.2)
+
+async def ouvrir(t, sel):
+    if not await t.p.locator(sel).evaluate("e=>e.open"): await t.click(sel + " > summary", pause=.5); await t.wait(1)
+
+async def qr_logo(t, base):
+    p = t.p
+    await qr_prep(t, base, "/")
+    await t.chapitre("1. Le piège des QR codes « gratuits »")
+    await t.cap("Beaucoup de sites coupent votre QR code au bout de 14 jours", "Puis demandent un abonnement pour le réactiver")
+    await t.move(800, 300); await t.wait(4)
+    await t.cap("Sur qrcodegratuit.org, il ne s'arrête jamais", "Gratuit, sans inscription : le lien est dans le dessin du code")
+    await t.to("ul.promesse"); await t.wait(4)
+    await t.chapitre("2. Entrer votre lien")
+    await t.cap("Tapez l'adresse de votre site", "Le QR code apparaît tout de suite à droite")
+    await t.typ("#f-url", "lapizzeriadumarche.fr", delay=60); await t.wait(3)
+    await t.chapitre("3. Choisir les couleurs")
+    await t.cap("Ouvrez « Couleurs » et choisissez un style")
+    await ouvrir(t, "#plus")
+    await t.click('[data-preset^="#7a1f3d"]', pause=.6); await t.wait(1.5)
+    await t.click('[data-preset^="#b45309"]', pause=.6); await t.wait(2.5)
+    await t.chapitre("4. Ajouter un logo")
+    await t.cap("Ajoutez votre logo, ou une des icônes offertes", "Ici une pizza pour une pizzeria")
+    await ouvrir(t, "#sec-logo")
+    await t.to("#galerie"); await t.wait(1.5)
+    await t.click('#galerie button[data-f="ic-pizza.svg"]', pause=.8); await t.wait(2.5)
+    await t.chapitre("5. Formes et légende")
+    await t.cap("Changez la forme des points et des coins")
+    await ouvrir(t, "#sec-formes")
+    await t.to("#s-dots"); await p.select_option("#s-dots", "dots"); await t.wait(1.5)
+    await t.to("#s-eye"); await p.select_option("#s-eye", "dot"); await t.wait(2)
+    await t.cap("Ajoutez un petit texte sous le code", "Par exemple « Scannez notre carte »")
+    await ouvrir(t, "#sec-leg")
+    if not await p.locator("#t-on").is_checked(): await t.click("#t-on"); await t.wait(.5)
+    await t.click("#t-cap"); await p.keyboard.press("Control+A"); await p.keyboard.type("Scannez notre carte", delay=50); await t.wait(2.5)
+    await t.chapitre("6. Télécharger")
+    await t.cap("Téléchargez en PNG haute qualité ou en SVG pour l'imprimeur")
+    await t.to("#dl-png"); await t.wait(3)
+    await t.cap("Testez-le avec l'appareil photo de votre téléphone avant d'imprimer", "Il marchera pour toujours, même si le site disparaît")
+    await t.wait(4.5)
+    await t.cap("C'est fini : un QR code à vos couleurs, gratuit pour toujours", "qrcodegratuit.org")
+    await t.wait(3.5)
+
+async def qr_wifi(t, base):
+    p = t.p
+    await qr_prep(t, base, "/qr-code-wifi/")
+    await t.chapitre("1. Le Wi-Fi sans dicter le mot de passe")
+    await t.cap("Marre de dicter le mot de passe du Wi-Fi ?", "Vos invités scannent, et ils sont connectés")
+    await t.move(800, 300); await t.wait(4)
+    await t.cap("Allez sur qrcodegratuit.org, onglet « Wi-Fi »", "Gratuit, sans inscription")
+    await t.to('[data-type="wifi"]'); await t.wait(2.5)
+    await t.chapitre("2. Nom et mot de passe")
+    await t.cap("Tapez le nom de votre réseau Wi-Fi", "Il est écrit sous votre box, souvent « SSID »")
+    await t.typ("#f-ssid", "Livebox-Maison", delay=60); await t.wait(1.5)
+    await t.cap("Puis le mot de passe, exactement comme sur la box", "Attention aux majuscules")
+    await t.typ("#f-pass", "Soleil2026!", delay=70); await t.wait(1.5)
+    await t.cap("Laissez la sécurité sur WPA, c'est le cas de presque toutes les box")
+    await t.to("#f-sec"); await t.wait(3)
+    await t.chapitre("3. Le personnaliser")
+    await t.cap("Ajoutez l'icône Wi-Fi au centre")
+    await ouvrir(t, "#sec-logo")
+    await t.click('#galerie button[data-f="ic-wifi.svg"]', pause=.8); await t.wait(2)
+    await t.cap("Et un texte sous le code")
+    await ouvrir(t, "#sec-leg")
+    if not await p.locator("#t-on").is_checked(): await t.click("#t-on"); await t.wait(.5)
+    await t.click("#t-cap"); await p.keyboard.press("Control+A"); await p.keyboard.type("Wi-Fi invités", delay=50); await t.wait(2.5)
+    await t.chapitre("4. Imprimer et afficher")
+    await t.cap("Téléchargez-le et imprimez-le", "Sur le frigo, dans l'entrée, dans une chambre d'hôtes")
+    await t.to("#dl-png"); await t.wait(3.5)
+    await t.cap("Le mot de passe reste sur votre appareil", "Rien n'est envoyé : le QR code est créé dans votre navigateur")
+    await t.wait(4)
+    await t.cap("Vous changez le mot de passe de la box ?", "Refaites simplement un nouveau QR code, en 30 secondes")
+    await t.wait(4)
+    await t.cap("C'est fini : le Wi-Fi en un scan", "qrcodegratuit.org")
+    await t.wait(3.5)
+
+async def qr_masse(t, base):
+    p = t.p
+    await qr_prep(t, base, "/qr-code-en-masse/")
+    await t.chapitre("1. Des dizaines de QR codes d'un coup")
+    await t.cap("Un QR code par table, par produit ou par invité ?", "Créez-les tous d'un coup, gratuitement")
+    await t.move(800, 300); await t.wait(4)
+    await t.cap("Jusqu'à 1000 QR codes, depuis une liste ou un fichier Excel", "qrcodegratuit.org/qr-code-en-masse")
+    await t.to("ul.promesse"); await t.wait(3.5)
+    await t.chapitre("2. Coller votre liste")
+    await t.cap("Une ligne par QR code", "Pour lui donner un nom : Nom;lien")
+    lignes = "\n".join(f"Table {i};https://lapizzeriadumarche.fr/menu?table={i}" for i in range(1, 13))
+    await t.click("#m-liste"); await p.keyboard.insert_text(lignes); await p.locator("#m-liste").dispatch_event("input"); await t.wait(3)
+    await t.cap("Vous avez un fichier Excel ou CSV ?", "Onglet « Importer un fichier », puis choisissez la colonne")
+    await t.to("#m-mode-f"); await t.wait(3)
+    await t.chapitre("3. Le style")
+    await t.cap("Choisissez la forme et le texte sous chaque code", "Ici le nom : Table 1, Table 2...")
+    await t.to("#m-forme"); await p.select_option("#m-forme", "dots"); await t.wait(2)
+    await t.to("#m-apercu"); await t.wait(3.5)
+    await t.chapitre("4. Télécharger")
+    await t.cap("Un fichier par QR code dans un ZIP", "En PNG jusqu'à 2048 px, ou en SVG pour l'imprimeur")
+    await t.to("#m-zip"); await t.wait(3.5)
+    await t.cap("Ou des planches A4 prêtes à imprimer, avec traits de coupe", "6, 12 ou 20 codes par page")
+    await t.to("#m-grille"); await t.wait(1); await p.select_option("#m-grille", "2x3"); await t.wait(1.5)
+    await t.click("#m-pdf", pause=.8); await t.wait(4)
+    await t.cap("Tout est créé dans votre navigateur", "Votre liste n'est envoyée nulle part")
+    await t.wait(4)
+    await t.cap("Besoin de changer les liens après l'impression ?", "Choisissez « Dynamiques » : compte gratuit, avec les statistiques de scans")
+    await t.to("#m-type-d"); await t.wait(4.5)
+    await t.cap("C'est fini : tous vos QR codes en une minute", "qrcodegratuit.org")
+    await t.wait(3.5)
+
 SCEN = {"cvlibre_cv_ia": (cvlibre_cv_ia, {"cvlibre.consent": json.dumps({"t": 9e12, "v": "no"})}),
         "pdfdemarches_reduire_caf": (pdfdemarches_reduire_caf, {"pdfdem.consent": json.dumps({"t": 9e12, "v": "no"})}),
-        "pdfdemarches_fusionner": (pdfdemarches_fusionner, {"pdfdem.consent": json.dumps({"t": 9e12, "v": "no"})})}
+        "pdfdemarches_fusionner": (pdfdemarches_fusionner, {"pdfdem.consent": json.dumps({"t": 9e12, "v": "no"})}),
+        "qr_logo": (qr_logo, {}), "qr_wifi": (qr_wifi, {}), "qr_masse": (qr_masse, {})}
 
 async def main(name, port, out):
     os.makedirs(out, exist_ok=True)

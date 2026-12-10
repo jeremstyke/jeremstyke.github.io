@@ -20,7 +20,7 @@ else:
     OUT = os.path.join(os.path.abspath(os.path.join(HERE, '..', '..', '..')), 'vieillirchezsoi')
     BASE = os.environ.get('VCS_BASE', 'https://jeremstyke.github.io/vieillirchezsoi')
 SITE = 'Vieillir chez soi'
-AUTHOR_NAME = 'Jérémy Dacier-Jury'
+AUTHOR_NAME = 'La rédaction'
 LLMS_INTRO = "Vieillir chez soi aide les seniors et leurs proches aidants à rester à la maison en sécurité : guides pratiques pour adapter le logement pièce par pièce, comparatifs de matériel (aides à la marche, salle de bain, fauteuils releveurs, téléassistance), explications sur les aides (APA, aides des caisses de retraite, crédit d'impôt) et sur la retraite. Les informations sur les aides et la retraite sont vérifiées sur les sites officiels (service-public.fr, info-retraite.fr, lassuranceretraite.fr). Les liens vers Amazon sont des liens d'affiliation."
 TAG = 'viellirchezsoi-21'   # identifiant Amazon Partenaires (orthographe exacte du compte)
 CONTACT = 'contact@vieillir-chez-soi.fr'
@@ -477,8 +477,8 @@ def build():
     # Pages légales
     page('a-propos/', 'À propos de Vieillir chez soi', "Qui sommes-nous, comment nous choisissons nos conseils et comment le site est financé.",
          f'''<div class="wrap art-wrap"><article class="prose"><h1>À propos</h1>
-<p>Vieillir chez soi aide les seniors et leurs proches à choisir l'équipement utile pour rester à la maison en sécurité. Le site est édité par Jérémy Dacier-Jury.</p>
-<h2>Qui écrit</h2><p>Les articles sont rédigés et relus par Jérémy Dacier-Jury, éditeur du site, avec l'aide d'outils de rédaction. Chaque page indique sa date de mise à jour.</p>
+<p>Vieillir chez soi aide les seniors et leurs proches à choisir l'équipement utile pour rester à la maison en sécurité. Le site est édité par un particulier.</p>
+<h2>Qui écrit</h2><p>Les articles sont rédigés et relus par l'éditeur du site, avec l'aide d'outils de rédaction. Chaque page indique sa date de mise à jour.</p>
 <h2>Notre méthode</h2><ul><li><strong>Des sources officielles</strong> pour les aides, les droits et les démarches : service-public.fr, pour-les-personnes-agees.gouv.fr, l'Anah, l'Assurance retraite, l'Assurance maladie. Les liens figurent en bas des articles.</li>
 <li><strong>Des critères de choix expliqués</strong> pour chaque équipement : sécurité, normes, facilité d'usage, entretien. Nous ne testons pas nous-mêmes tous les produits : les comparatifs s'appuient sur les fiches des fabricants, les normes et les retours d'utilisateurs.</li>
 <li><strong>Aucun prix ni caractéristique non vérifiés.</strong> Les montants des aides sont datés et revérifiés lors des mises à jour.</li>
@@ -514,7 +514,7 @@ def build():
 <p>Envoyez-nous un message à <a href="mailto:{CONTACT}?subject=Partenariat"><strong>{CONTACT}</strong></a> en présentant votre entreprise, votre produit ou service et le type de collaboration envisagé. Nous vous répondrons avec nos conditions.</p></article></div>''', crumbs=[('Publicité et partenariats', 'publicite-partenariats/')], prio='0.3')
     page('mentions-legales/', 'Mentions légales', 'Mentions légales du site Vieillir chez soi.',
          f'''<div class="wrap art-wrap"><article class="prose"><h1>Mentions légales</h1>
-<h2>Éditeur</h2><p>Jérémy Dacier-Jury, 9 passage des Tisserands, 38790 Charantonnay, France. Contact : <a href="mailto:{CONTACT}">{CONTACT}</a>.</p>
+<h2>Éditeur</h2><p>Particulier, site édité à titre non professionnel. Conformément à l'article 6, III, 2 de la loi n° 2004-575 du 21 juin 2004 (LCEN), l'éditeur a choisi de rester anonyme : son identité a été communiquée à l'hébergeur. Contact : <a href="mailto:{CONTACT}">{CONTACT}</a>.</p>
 <h2>Hébergement</h2><p>GitHub Pages, GitHub Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, États-Unis.</p>
 <h2>Affiliation</h2><p>{DISCLOSURE} Les liens vers Amazon.fr sont des liens d'affiliation : si vous achetez après avoir cliqué, nous touchons une commission, sans surcoût pour vous.</p>
 <h2>Responsabilité</h2><p>Les informations de ce site sont données à titre indicatif. Elles ne remplacent pas l'avis d'un professionnel de santé. Suivez toujours la notice des fabricants pour l'installation et l'utilisation du matériel.</p></article></div>''',

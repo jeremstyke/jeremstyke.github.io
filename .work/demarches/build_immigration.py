@@ -80,7 +80,7 @@ for i, g in enumerate(EN):
             {"@type": "ListItem", "position": 3, "name": g["card_t"], "item": B + path}]},
         tpl.faq_ld(g["faq"]),
         {"@type": "Article", "headline": g["h1"], "description": g["desc"], "inLanguage": "en", "datePublished": DATE, "dateModified": DATE,
-         "author": {"@type": "Person", "name": "Jérémy Dacier-Jury"}, "publisher": {"@type": "Organization", "name": "PDF Démarches"}, "mainEntityOfPage": B + path}]}
+         "author": {"@type": "Organization", "name": "PDF Démarches"}, "publisher": {"@type": "Organization", "name": "PDF Démarches"}, "mainEntityOfPage": B + path}]}
     main = (f'<main class="wrap">\n<nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">Home</a> › <a href="/en/immigration/">Immigration</a> › <span>{E(g["card_t"])}</span></nav>\n'
             f'<h1>{E(g["h1"])}</h1>\n<p class="lead">{E(g["lead"])}</p>\n'
             '<p class="outil-lien" style="margin:14px 0;padding:10px 14px;background:#f3f7f5;border-radius:10px;font-size:15px">📎 Documents to upload to ANEF? <a href="/en/prepare-my-file/">Put them in the right format</a>, free and on your device.</p>\n'

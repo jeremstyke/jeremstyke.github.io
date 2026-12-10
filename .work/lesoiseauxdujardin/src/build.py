@@ -13,7 +13,7 @@ OUT = os.path.join(ROOT, 'docs')
 DOMAIN = 'lesoiseauxdujardin.fr'
 BASE = os.environ.get('LOJ_BASE', 'https://' + DOMAIN)
 SITE = 'Les oiseaux du jardin'
-AUTHOR_NAME = 'Jérémy Dacier-Jury'
+AUTHOR_NAME = 'La rédaction'
 LLMS_INTRO = "Les oiseaux du jardin aide à reconnaître, nourrir et accueillir les oiseaux du jardin en France : fiches espèces, pages d'identification (par couleur, taille, chant), conseils pour nourrir les oiseaux et installer un nichoir, comparatifs de mangeoires, nichoirs avec caméra et jumelles. Les faits sur les oiseaux viennent de sources sérieuses (LPO, oiseaux.net, INPN). Les liens vers Amazon sont des liens d'affiliation."
 TAG = 'lesoiseauxdujardin-21'   # identifiant Amazon Partenaires
 CONTACT = 'contact@cvlibre.com'
@@ -401,14 +401,14 @@ def build():
 
     page('a-propos/', 'À propos des Oiseaux du jardin', "Qui sommes-nous, d'où viennent nos conseils et comment le site est financé.",
          f'''<div class="wrap art-wrap"><article class="prose"><h1>À propos</h1>
-<p>Les oiseaux du jardin aide chacun à nourrir, loger et observer les oiseaux près de chez soi, en respectant leurs besoins. Le site est édité par Jérémy Dacier-Jury.</p>
-<h2>Qui écrit</h2><p>Les articles sont rédigés et relus par Jérémy Dacier-Jury, éditeur du site, avec l'aide d'outils de rédaction. Chaque page indique sa date de mise à jour, et les sources (LPO, oiseaux.net, INPN) figurent en bas des articles. Une erreur ? <a href="mailto:{CONTACT}">Écrivez-nous</a>, nous corrigeons.</p>
+<p>Les oiseaux du jardin aide chacun à nourrir, loger et observer les oiseaux près de chez soi, en respectant leurs besoins. Le site est édité par un particulier.</p>
+<h2>Qui écrit</h2><p>Les articles sont rédigés et relus par l'éditeur du site, avec l'aide d'outils de rédaction. Chaque page indique sa date de mise à jour, et les sources (LPO, oiseaux.net, INPN) figurent en bas des articles. Une erreur ? <a href="mailto:{CONTACT}">Écrivez-nous</a>, nous corrigeons.</p>
 <h2>Nos conseils</h2><p>Nos conseils sur le nourrissage et les nichoirs s'appuient sur les recommandations publiées par les associations de protection des oiseaux, comme la LPO. Nous ne citons pas de prix ni de caractéristiques que nous n'avons pas vérifiés, et nous n'avons pas testé les produits présentés dans nos comparatifs : ils sont choisis d'après les fiches des fabricants et des revendeurs.</p>
 <h2>Comment le site est financé</h2><p>{DISCLOSURE} Quand vous achetez après avoir cliqué sur un lien vers Amazon, nous touchons une commission, sans surcoût pour vous.</p>
 <h2>Contact</h2><p><a href="mailto:{CONTACT}">{CONTACT}</a></p></article></div>''', crumbs=[('À propos', 'a-propos/')], prio='0.3')
     page('mentions-legales/', 'Mentions légales', 'Mentions légales du site Les oiseaux du jardin.',
          f'''<div class="wrap art-wrap"><article class="prose"><h1>Mentions légales</h1>
-<h2>Éditeur</h2><p>Jérémy Dacier-Jury, 9 passage des Tisserands, 38790 Charantonnay, France. Contact : <a href="mailto:{CONTACT}">{CONTACT}</a>.</p>
+<h2>Éditeur</h2><p>Particulier, site édité à titre non professionnel. Conformément à l'article 6, III, 2 de la loi n° 2004-575 du 21 juin 2004 (LCEN), l'éditeur a choisi de rester anonyme : son identité a été communiquée à l'hébergeur. Contact : <a href="mailto:{CONTACT}">{CONTACT}</a>.</p>
 <h2>Hébergement</h2><p>GitHub Pages, GitHub Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, États-Unis.</p>
 <h2>Affiliation</h2><p>{DISCLOSURE} Les liens vers Amazon.fr sont des liens d'affiliation.</p></article></div>''', crumbs=[('Mentions légales', 'mentions-legales/')], prio='0.1')
     page('confidentialite/', 'Confidentialité', 'Données collectées par le site Les oiseaux du jardin.',
