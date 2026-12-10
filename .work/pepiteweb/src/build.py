@@ -74,7 +74,7 @@ a.chip:hover{background:var(--or-f)}
 .fiche-tete{background:var(--fond);padding:10px 0 34px;border-bottom:1px solid var(--ligne)}
 .ft{display:flex;gap:26px;align-items:center;flex-wrap:wrap;margin-top:18px}
 .ft h1{font-size:clamp(34px,5vw,52px)}.ft .acc{font-size:19px;color:var(--doux);margin:8px 0 14px;max-width:640px}
-.grille{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:40px;padding:34px 0 60px}
+.grille{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:40px;padding:34px 20px 60px}
 .grille h2{font-size:28px;margin:34px 0 10px}.grille h2:first-child{margin-top:0}
 aside .boite{border:1px solid var(--ligne);border-radius:16px;padding:18px;margin-bottom:16px}
 aside h3{font-size:18px;margin-bottom:8px}
@@ -98,7 +98,7 @@ code.emb{display:block;background:var(--fond);border-radius:10px;padding:10px;fo
 .art .meta{color:var(--doux);font-size:15px}.art figure{margin:22px 0}.art figcaption{font-size:13px;color:var(--doux);margin-top:6px}
 .sponso{display:inline-block;background:var(--or-f);border:1px solid var(--or);border-radius:8px;padding:2px 8px;font-size:13px;font-weight:700}
 footer.f{background:var(--encre);color:#c9d1e3;padding:34px 0 46px;font-size:15px}footer.f a{color:#fff;margin-right:16px;display:inline-block;margin-bottom:6px}
-@media (max-width:860px){.grille{grid-template-columns:1fr}nav.n a.lien{display:none}}
+@media (max-width:860px){.grille{grid-template-columns:1fr;gap:10px}.pep.grand{width:104px;height:93px}.pep.grand b{font-size:30px}.ft{gap:16px}nav.n a.lien{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 """
 
