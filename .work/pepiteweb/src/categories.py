@@ -1,7 +1,7 @@
 # Catégories de Pépite web : nom, titre SEO, description, texte d'introduction, texte alternatif de la photo.
 CATEGORIES = {
 "outils-en-ligne": ("Outils en ligne",
-  "Outils en ligne gratuits : les meilleurs sites français analysés",
+  "Outils en ligne gratuits : les meilleurs sites francophones analysés",
   "Générateurs, convertisseurs, outils pratiques : les sites d'outils en ligne gratuits, analysés et notés sur 100 par Pépite web.",
   "Un bon outil en ligne règle un problème en quelques secondes, sans logiciel à installer et sans compte à créer. Cette catégorie réunit les sites qui font une chose et la font bien : créer un QR code, convertir un fichier, calculer, générer. Chaque site est analysé sur 17 points techniques, de la sécurité à la vitesse, pour vous aider à choisir un outil fiable.",
   "Ordinateur portable ouvert sur un bureau, symbole des outils en ligne"),

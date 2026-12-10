@@ -87,6 +87,12 @@ a.chip:hover{border-color:var(--or);background:var(--or-f)}
 @media (max-width:760px){body{padding-bottom:92px}.barre{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;background:rgba(29,36,51,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:20px;padding:7px;box-shadow:0 12px 30px -8px rgba(17,22,34,.5);justify-content:space-between}
 .barre a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;color:#c8cedb;text-decoration:none;font-size:11px;font-weight:600;padding:7px 2px;border-radius:14px}
 .barre a svg{width:22px;height:22px}.barre a.on{color:#fff;background:rgba(255,255,255,.1)}.barre a.plus{color:var(--encre);background:var(--or)}}
+.connexion{background:var(--fond);border-radius:var(--r);padding:18px}@media (max-width:560px){.connexion .ana{flex-direction:column}.connexion .ana button{width:100%}}
+.dofollow{display:inline-flex;align-items:center;gap:6px;background:#e8f5ef;color:var(--vert);border-radius:8px;padding:3px 9px;font-size:13px;font-weight:700}
+.site-c{border:1px solid var(--ligne);border-radius:var(--r);padding:18px;margin:14px 0}
+.statut{display:inline-block;border-radius:8px;padding:2px 9px;font-size:13px;font-weight:700}
+.statut.valide{background:#e8f5ef;color:var(--vert)}.statut.nouveau{background:var(--or-f);color:#8a5a00}
+.ini.logo{background:#fff;border:1px solid var(--ligne);overflow:hidden}.ini.logo img{width:100%;height:100%;object-fit:contain}
 /* note : anneau */
 .note-r{--v:0;--c:var(--vert);flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--v)*1%),#eceef2 0);position:relative}
 .note-r::before{content:"";position:absolute;inset:5px;border-radius:50%;background:#fff}
@@ -111,6 +117,8 @@ aside h3{font-size:16px;margin-bottom:8px}
 .ck .i.ok{background:var(--vert)}.ck .i.ko{background:var(--rouge)}.ck .i.na{background:#98a2b3}
 .ck b{font-weight:600}.ck p{margin:2px 0 0;font-size:14.5px;color:var(--doux);line-height:1.5}.ck .fix{color:var(--rouge)}
 .mesures{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.mesures div{background:var(--fond);border-radius:12px;padding:12px 14px;font-size:13.5px;color:var(--doux)}.mesures b{display:block;font-size:20px;color:var(--encre)}
+.cap{margin:22px 0 0;max-width:760px}.cap img{width:100%;border:1px solid var(--ligne);border-radius:14px;box-shadow:0 14px 34px -16px rgba(29,36,51,.35)}
+@media (max-width:600px){.cap{max-width:260px;margin:20px auto 0}}
 .note{font-size:14px;color:var(--doux);background:var(--fond);border-radius:12px;padding:12px 14px;margin:18px 0}
 textarea,input,select{font:inherit;width:100%;padding:11px 12px;border:1px solid #d5d9e2;border-radius:10px;background:#fff}
 label{display:block;font-weight:600;margin:16px 0 6px}label small{display:block;font-weight:400;color:var(--doux);font-size:14px}
@@ -141,6 +149,7 @@ def pepite(score, grand=False):
 
 TEINTES = ["#2f6fdb", "#12805c", "#c2410c", "#7c3aed", "#0e7490", "#b45309", "#be185d", "#4d7c0f"]
 def initiale(s):
+    if s.get("logo"): return f'<span class="ini logo"><img src="{e(s["logo"])}" alt="Logo de {e(s["nom"])}" width="64" height="64" loading="lazy"></span>'
     i = sum(map(ord, s["slug"])) % len(TEINTES)
     return f'<span class="ini" style="background:{TEINTES[i]}" aria-hidden="true">{e(s["nom"][0].upper())}</span>'
 
@@ -156,6 +165,16 @@ function hit(k,t){{if(bot||ls('aff_moi')==='1')return;try{{fetch(SB,{{method:'PO
 hit('view');window.pwHit=hit;
 document.addEventListener('click',function(ev){{var a=ev.target.closest('a[data-sortie]');if(a)hit('sortie',a.getAttribute('data-sortie'))}});}})();</script>"""
 
+AUTH = f"""<script>(function(){{var FN='{FN}';window.PW={{FN:FN,
+s:function(v){{try{{if(v===undefined)return localStorage.getItem('pw_session');if(v===null)localStorage.removeItem('pw_session');else localStorage.setItem('pw_session',v)}}catch(e){{return null}}}},
+post:function(d){{if(this.s())d.session=this.s();return fetch(FN,{{method:'POST',headers:{{'Content-Type':'application/json'}},body:JSON.stringify(d)}}).then(function(r){{return r.json()}})}},
+boite:function(el,texte){{el.innerHTML='<div class="connexion"><p style="margin:0 0 10px">'+texte+'</p><form class="fc"><label for="ce" class="hp">Votre e-mail</label><div class="ana" style="margin:0;box-shadow:none"><input id="ce" type="email" placeholder="votre@email.fr" autocomplete="email" required><button type="submit">Recevoir mon lien</button></div><p class="msg" role="status" aria-live="polite"></p><p style="font-size:13.5px;color:var(--doux);margin:6px 0 0">Pas de mot de passe : vous recevez un lien de connexion par e-mail. Le compte se crée tout seul à la première connexion.</p></form></div>';
+el.querySelector('form').addEventListener('submit',function(ev){{ev.preventDefault();var m=el.querySelector('.msg'),b=el.querySelector('button');b.disabled=true;m.textContent='Envoi...';
+PW.post({{action:'connexion',email:el.querySelector('input').value,suite:location.pathname.replace('{BASE}','')}}).then(function(j){{b.disabled=false;m.textContent=j.ok?'C\\'est envoyé : ouvrez l\\'e-mail et cliquez sur « Me connecter ».':({{email:'Vérifiez votre e-mail.',limite:'Trop de demandes aujourd\\'hui. Revenez demain.'}}[j.raison]||'Envoi impossible. Réessayez.')}}).catch(function(){{b.disabled=false;m.textContent='Connexion impossible. Réessayez.'}})}})}}}};
+var q=new URLSearchParams(location.search),l=q.get('lien');
+PW.pret=l?PW.post({{action:'valider_lien',lien:l}}).then(function(j){{if(j.ok)PW.s(j.session);history.replaceState(null,'',location.pathname+location.hash);return j.ok}}).catch(function(){{return false}}):Promise.resolve(!!PW.s());
+PW.pret.then(function(ok){{document.querySelectorAll('[data-espace]').forEach(function(a){{a.textContent=PW.s()?'Mon espace':'Se connecter'}})}});}})();</script>"""
+
 def page(chemin, titre, desc, corps, ld=None, image=None, noindex=False, fil=None):
     canon = f"{DOMAIN}{BASE}{chemin}"
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
@@ -170,11 +189,11 @@ def page(chemin, titre, desc, corps, ld=None, image=None, noindex=False, fil=Non
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>{CSS}</style>{lds}</head><body>
-<header class="h"><div class="w"><a class="logo" href="{BASE}/">{LOGO}{NOM}</a><nav class="n"><a class="lien" href="{BASE}/#categories">Catégories</a><a class="lien" href="{BASE}/blog/">Blog</a><a class="lien" href="{BASE}/methode/">Méthode</a><a class="cta" href="{BASE}/inscrire/">Inscrire mon site</a></nav></div></header>
-<main>{corps}</main>
+<header class="h"><div class="w"><a class="logo" href="{BASE}/">{LOGO}{NOM}</a><nav class="n"><a class="lien" href="{BASE}/#categories">Catégories</a><a class="lien" href="{BASE}/blog/">Blog</a><a class="lien" href="{BASE}/methode/">Méthode</a><a class="lien" href="{BASE}/compte/" data-espace>Mon espace</a><a class="cta" href="{BASE}/inscrire/">Inscrire mon site</a></nav></div></header>
+{AUTH}<main>{corps}</main>
 <nav class="barre" aria-label="Navigation rapide">{barre(chemin)}</nav>
-<footer class="f"><div class="w"><p><a href="{BASE}/">Accueil</a><a href="{BASE}/#categories">Catégories</a><a href="{BASE}/blog/">Blog</a><a href="{BASE}/methode/">Notre méthode</a><a href="{BASE}/inscrire/">Inscrire mon site</a><a href="{BASE}/a-propos/">À propos</a><a href="{BASE}/mentions-legales/">Mentions légales</a><a href="{BASE}/confidentialite/">Confidentialité</a></p>
-<p>{NOM} : l'annuaire des sites français analysés sur 17 points, avec les avis vérifiés de leurs visiteurs.</p></div></footer>{TRACK}</body></html>"""
+<footer class="f"><div class="w"><p><a href="{BASE}/">Accueil</a><a href="{BASE}/#categories">Catégories</a><a href="{BASE}/blog/">Blog</a><a href="{BASE}/methode/">Notre méthode</a><a href="{BASE}/inscrire/">Inscrire mon site</a><a href="{BASE}/compte/">Mon espace</a><a href="{BASE}/contact/">Contact</a><a href="{BASE}/a-propos/">À propos</a><a href="{BASE}/mentions-legales/">Mentions légales</a><a href="{BASE}/confidentialite/">Confidentialité</a></p>
+<p>{NOM} : l'annuaire des sites francophones analysés sur 17 points, avec les avis vérifiés de leurs visiteurs.</p></div></footer>{TRACK}</body></html>"""
 
 IC = {
  "acc": '<path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
@@ -191,6 +210,13 @@ def barre(chemin):
 def ecrire(chemin, contenu):
     d = os.path.join(OUT, chemin.strip("/")); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(contenu)
+
+def capture(s):
+    d = os.path.join(OUT, "img", "captures")
+    if not os.path.exists(os.path.join(d, s["slug"] + ".webp")): return ""
+    b = f'{BASE}/img/captures/{s["slug"]}'
+    m = f'<source media="(max-width:600px)" srcset="{b}-m.webp" width="390" height="760">' if os.path.exists(os.path.join(d, s["slug"] + "-m.webp")) else ""
+    return f'<figure class="cap"><picture>{m}<img src="{b}.webp" alt="Capture d’écran de la page d’accueil de {e(s["nom"])}" width="1280" height="800" fetchpriority="high"></picture></figure>'
 
 def score(s): return ANALYSES.get(s["slug"], {}).get("score")
 def lien_outil(o): return f'<a class="chip" href="{BASE}/fait-avec/{OUTILS[o][0]}/">{e(o)}</a>' if o in OUTILS else f'<span class="chip">{e(o)}</span>'
@@ -222,12 +248,14 @@ r.innerHTML='<div class="res"><div class="tete">'+pep(j.score)+'<div><h3 style="
 
 def build():
     # garde les photos (téléchargées par l'Action), efface le reste
-    garde = None
-    if os.path.isdir(PHOTOS):
-        garde = "/tmp/pw_photos"; shutil.rmtree(garde, ignore_errors=True); shutil.copytree(PHOTOS, garde)
+    gardes = {}
+    for sous in ("photos", "captures"):
+        d = os.path.join(OUT, "img", sous)
+        if os.path.isdir(d):
+            t = "/tmp/pw_" + sous; shutil.rmtree(t, ignore_errors=True); shutil.copytree(d, t); gardes[d] = t
     if os.path.isdir(OUT): shutil.rmtree(OUT)
     os.makedirs(OUT)
-    if garde: shutil.copytree(garde, PHOTOS)
+    for d, t in gardes.items(): shutil.copytree(t, d)
     sites = sorted(SITES, key=lambda s: -(score(s) or 0))
     par_cat = {k: [s for s in sites if SLUG_CAT[s["cat"]] == k] for k in CATEGORIES}
     lib = json.dumps([[g, k, l, p, f] for g, k, l, p, f in CHECKS], ensure_ascii=False)
@@ -236,23 +264,23 @@ def build():
     # ---------- accueil ----------
     cats_html = "".join(carte_cat(k, len(v)) for k, v in sorted(par_cat.items(), key=lambda kv: -len(kv[1])))
     outils_html = "".join(lien_outil(o) for o in OUTILS)
-    acc = f"""<section class="hero"><div class="w"><h1>Les meilleurs sites français, vérifiés et notés.</h1>
-<p class="sous">Chaque site est analysé sur 17 points et commenté par de vrais visiteurs. Testez aussi le vôtre, gratuitement et sans inscription.</p>
+    acc = f"""<section class="hero"><div class="w"><h1>Les meilleurs sites francophones, vérifiés et notés.</h1>
+<p class="sous">Chaque site est analysé sur 17 points et noté par des membres vérifiés. Testez aussi le vôtre, gratuitement et sans inscription.</p>
 <form class="ana" id="fa"><label for="u" class="hp">Adresse du site à analyser</label><input id="u" type="text" inputmode="url" placeholder="monsite.fr" autocomplete="url" required><button type="submit">Analyser</button></form>
 <small>Sécurité, vitesse, mobile, référencement, mentions légales : le résultat en une dizaine de secondes.</small><div id="res" aria-live="polite"></div>
 <p class="ou">ou <a href="#annuaire">parcourez l'annuaire</a></p></div></section>
-<div class="w"><div class="stats"><div><b>{len(sites)}</b>sites vérifiés</div><div><b>17</b>points analysés par site</div><div><b>100 %</b>des avis confirmés par e-mail</div><div><b>0 €</b>pour inscrire son site</div></div></div>
+<div class="w"><div class="stats"><div><b>{len(sites)}</b>sites vérifiés</div><div><b>17</b>points analysés par site</div><div><b>100 %</b>des avis par des membres vérifiés</div><div><b>0 €</b>fiche avec lien dofollow</div></div></div>
 <section class="bloc" id="annuaire"><div class="w"><h2>Les pépites de l'annuaire</h2><p class="intro">Des sites vérifiés un par un avant publication, puis analysés automatiquement.</p>
 <div class="cartes">{''.join(carte(s) for s in sites)}</div></div></section>
 <section class="bloc" id="categories" style="background:var(--fond)"><div class="w"><h2>Parcourir par catégorie</h2><p class="intro">De l'outil en ligne gratuit aux démarches administratives, trouvez le bon site en deux clics.</p><div class="cats">{cats_html}</div></div></section>
 <section class="bloc"><div class="w"><h2>Comment ça marche</h2><p class="intro">Pépite web ne se contente pas de lister des sites : il les vérifie, les mesure et laisse la parole aux vrais visiteurs.</p>
-<div class="etapes"><div><b>Le site est inscrit</b><p>Son propriétaire le présente gratuitement, avec les outils qui l'ont aidé à le construire.</p></div><div><b>Nous le vérifions</b><p>Chaque site est contrôlé avant publication : en ligne, sérieux, utile.</p></div><div><b>Il est analysé</b><p>17 vérifications automatiques donnent une note sur 100, refaite régulièrement.</p></div><div><b>Les visiteurs donnent leur avis</b><p>Chaque avis est confirmé par e-mail avant d'être publié.</p></div></div></div></section>
-<section class="bloc" style="padding-top:10px"><div class="w"><div class="pro"><div><h2>Vous avez un site ? Faites-le connaître.</h2><p>Inscrivez-le gratuitement : il gagne une fiche complète, un lien vers votre site, et un audit qui vous dit exactement quoi améliorer.</p><p style="margin-bottom:0"><a class="btn or" href="{BASE}/inscrire/">Inscrire mon site gratuitement</a></p></div>
-<ul><li>Une fiche détaillée avec un lien vers votre site</li><li>Votre note sur 100 et la liste des corrections à faire</li><li>Des avis vérifiés de vos visiteurs</li><li>Un badge à afficher sur votre site</li><li>Votre site dans la page de chaque outil cité</li></ul></div></div></section>
+<div class="etapes"><div><b>Le site est inscrit</b><p>Son propriétaire le présente gratuitement, avec les outils qui l'ont aidé à le construire.</p></div><div><b>Nous le vérifions</b><p>Chaque site est contrôlé avant publication : en ligne, sérieux, utile.</p></div><div><b>Il est analysé</b><p>17 vérifications automatiques donnent une note sur 100, refaite régulièrement.</p></div><div><b>Les membres donnent leur avis</b><p>Il faut un compte, à l'e-mail vérifié, pour noter un site.</p></div></div></div></section>
+<section class="bloc" style="padding-top:10px"><div class="w"><div class="pro"><div><h2>Vous avez un site ? Faites-le connaître.</h2><p>Inscrivez-le gratuitement : il gagne une fiche complète, un lien dofollow vers votre site, et un audit qui vous dit exactement quoi améliorer.</p><p style="margin-bottom:0"><a class="btn or" href="{BASE}/inscrire/">Inscrire mon site gratuitement</a></p></div>
+<ul><li>Une fiche détaillée avec un <b style="color:#fff">lien dofollow</b> vers votre site</li><li>Une capture d'écran de votre site, faite par nos soins</li><li>Votre note sur 100 et la liste des corrections à faire</li><li>Des avis vérifiés de vos visiteurs</li><li>Un badge à afficher sur votre site</li><li>Votre site dans la page de chaque outil cité</li></ul></div></div></section>
 <section class="bloc" style="padding-top:10px"><div class="w lect"><h2>Ils ont été faits avec</h2><p class="intro">Les propriétaires citent et remercient les outils qui les ont aidés. Découvrez les sites faits avec chacun.</p><div class="chips">{outils_html}</div></div></section>
 {JS_ANA.replace('__LIB__', lib).replace('__FN__', FN).replace('__BASE__', BASE)}"""
     hp = photo("accueil")
-    ecrire("/", page("/", "Pépite web : annuaire de sites français analysés et notés sur 100", "Pépite web : l'annuaire des meilleurs sites français, analysés sur 17 points, notés sur 100 et commentés par de vrais visiteurs. Analysez votre site gratuitement.", acc,
+    ecrire("/", page("/", "Pépite web : annuaire de sites francophones analysés et notés sur 100", "Pépite web : l'annuaire des meilleurs sites francophones, analysés sur 17 points, notés sur 100 et commentés par de vrais visiteurs. Analysez votre site gratuitement.", acc,
         [{"@context":"https://schema.org","@type":"WebSite","name":NOM,"url":f"{DOMAIN}{BASE}/"},{"@context":"https://schema.org","@type":"Organization","name":NOM,"url":f"{DOMAIN}{BASE}/"}],
         image=(hp["base"] + ".jpg") if hp else None)); urls.append("/")
 
@@ -284,8 +312,8 @@ def build():
         badge = f'<a href="{DOMAIN}{BASE}/site/{s["slug"]}/"><img src="{FN}?badge={s["slug"]}" alt="Note {NOM}" width="168" height="28"></a>'
         corps = f"""<section class="fiche-tete"><div class="w"><p class="fil"><a href="{BASE}/">Accueil</a> › <a href="{BASE}/categorie/{cat_slug}/">{e(s['cat'])}</a> › {e(s['nom'])}</p>
 <div class="ft">{initiale(s)}<div><h1>{e(s['nom'])}</h1><div class="cat">{e(s['cat'])} · {e(s['url'].split('//')[1])}</div></div>{pepite(sc, True)}</div>
-<div class="ft-bas"><div class="ft-mob">{pepite(sc)}<span>Note technique sur 100, sur 17 points vérifiés</span></div><p class="acc" style="margin-top:14px">{e(s['accroche'])}</p>
-<div class="actions"><a class="btn" href="{s['url']}/?utm_source=pepiteweb" target="_blank" rel="noopener" data-sortie="{s['slug']}">Visiter le site</a><a class="btn clair" href="#avis">Donner mon avis</a><span id="moy" style="color:var(--doux);font-size:15px"></span></div></div></div></section>
+{capture(s)}<div class="ft-bas"><div class="ft-mob">{pepite(sc)}<span>Note technique sur 100, sur 17 points vérifiés</span></div><p class="acc" style="margin-top:14px">{e(s['accroche'])}</p>
+<div class="actions"><a class="btn" href="{s['url']}/?utm_source=pepiteweb" target="_blank" rel="noopener" data-sortie="{s['slug']}">Visiter le site</a><a class="btn clair" href="#avis">Donner mon avis</a><span class="dofollow" title="Le lien vers ce site transmet sa popularité aux moteurs de recherche">✓ Lien dofollow</span><span id="moy" style="color:var(--doux);font-size:15px"></span></div></div></div></section>
 <div class="w grille"><div>
 <h2>Présentation de {e(s['nom'])}</h2>{s['texte']}
 {"<p class=note>" + " ".join(transp) + "</p>" if transp else ""}
@@ -293,16 +321,12 @@ def build():
 <h2>Analyse technique : {sc if sc is not None else "?"}/100</h2><p>{resume}</p>
 <div class="mesures"><div><b>{ch.get('temps_ms', '?')} ms</b>réponse du serveur</div><div><b>{ch.get('poids_ko', '?')} Ko</b>page d'accueil</div><div><b>{nb_ok}/{nb_ok + nb_ko}</b>points réussis</div></div>
 {det}<p class="note">L'analyse porte sur la page d'accueil et se refait régulièrement. <a href="{BASE}/methode/">Comment nous calculons la note</a>.</p>
-<h2 id="avis">Avis des visiteurs</h2><div id="liste-avis"><p>Chargement des avis...</p></div>
-<h3 style="margin-top:26px;font-size:22px">Donner votre avis sur {e(s['nom'])}</h3>
-<form id="fav" novalidate><div class="hp"><input name="hp" tabindex="-1" autocomplete="off"></div>
-<label>Votre note</label><div class="etoiles">{''.join(f'<input type="radio" name="note" id="n{i}" value="{i}"><label for="n{i}" title="{i} sur 5">★</label>' for i in range(5, 0, -1))}</div>
-<label for="t">Votre avis<small>Ce que le site vous a apporté, ce qui pourrait être mieux. 40 caractères minimum.</small></label><textarea id="t" name="texte" maxlength="2000" rows="5" required></textarea>
-<label for="p">Votre prénom</label><input id="p" name="prenom" maxlength="40" autocomplete="given-name" required>
-<label for="m">Votre e-mail<small>Pour confirmer que l'avis vient bien de vous. Il n'est jamais affiché.</small></label><input id="m" name="email" type="email" maxlength="160" autocomplete="email" required>
-<p><button class="btn" type="submit" style="margin-top:16px">Envoyer mon avis</button></p><p class="msg" id="mav" role="status" aria-live="polite"></p></form>
+<h2 id="avis">Avis des membres</h2><div id="liste-avis"><p>Chargement des avis...</p></div>
+<h3 style="margin-top:26px;font-size:20px">Donner votre avis sur {e(s['nom'])}</h3><p style="color:var(--doux);font-size:15px;margin:4px 0 12px">Réservé aux membres : chaque avis est lié à un compte dont l'e-mail est vérifié.</p>
+<div id="zone-avis"></div>
 </div><aside>
 <div class="boite"><h3>En bref</h3><p style="margin:0">Catégorie : <a href="{BASE}/categorie/{cat_slug}/">{e(s['cat'])}</a><br>Note technique : {sc if sc is not None else "?"}/100<br>Dernière analyse : {date_fr(a['checked_at']) if a else "à venir"}</p></div>
+<div class="boite"><h3>Lien dofollow</h3><p style="margin:0;font-size:14.5px">Le lien vers {e(s['nom'])} est un lien <b>dofollow</b> : il transmet de la popularité au site pour son référencement sur Google.</p></div>
 <div class="boite"><h3>Vous êtes le propriétaire ?</h3><p style="margin:0 0 6px;font-size:15px">Affichez votre note sur votre site :</p>{badge}<code class="emb">{e(badge)}</code></div>
 <div class="boite"><h3>À découvrir aussi</h3>{''.join(f'<p style="margin:8px 0"><a href="{BASE}/site/{v["slug"]}/">{e(v["nom"])}</a> <span style="color:var(--doux)">({score(v)}/100)</span></p>' for v in voisins)}</div>
 </aside></div>
@@ -311,18 +335,23 @@ var M=['janvier','février','mars','avril','mai','juin','juillet','août','septe
 fetch('{SB}/ms_avis_publics?site_slug=eq.'+S+'&order=created_at.desc',{{headers:{{apikey:K,Authorization:'Bearer '+K}}}}).then(function(r){{return r.json()}}).then(function(a){{var l=document.getElementById('liste-avis');
 if(!a.length){{l.innerHTML='<p>Pas encore d\\'avis. Vous connaissez ce site ? Soyez le premier à donner le vôtre.</p>';return}}
 var m=a.reduce(function(t,x){{return t+x.note}},0)/a.length;document.getElementById('moy').textContent='★ '+m.toFixed(1).replace('.',',')+'/5 ('+a.length+' avis vérifié'+(a.length>1?'s':'')+')';
-l.innerHTML=a.map(function(x){{var d=new Date(x.created_at);return '<div class="avis"><span class="s">'+'★'.repeat(x.note)+'<span style="color:#cbd2de">'+'★'.repeat(5-x.note)+'</span></span> <b>'+esc(x.prenom)+'</b> <span style="color:#4a5568;font-size:14px">le '+d.getDate()+' '+M[d.getMonth()]+' '+d.getFullYear()+', avis vérifié</span><p style="margin:6px 0 0;white-space:pre-wrap">'+esc(x.texte)+'</p></div>'}}).join('')}}).catch(function(){{document.getElementById('liste-avis').innerHTML='<p>Les avis n\\'ont pas pu être chargés.</p>'}});
-if(/avis=publie/.test(location.search))document.getElementById('mav').textContent='Merci, votre avis est publié.';
+l.innerHTML=a.map(function(x){{var d=new Date(x.created_at);return '<div class="avis"><span class="s">'+'★'.repeat(x.note)+'<span style="color:#cbd2de">'+'★'.repeat(5-x.note)+'</span></span> <b>'+esc(x.prenom)+'</b> <span style="color:#5b6475;font-size:14px">le '+d.getDate()+' '+M[d.getMonth()]+' '+d.getFullYear()+', membre vérifié</span><p style="margin:6px 0 0;white-space:pre-wrap">'+esc(x.texte)+'</p></div>'}}).join('')}}).catch(function(){{document.getElementById('liste-avis').innerHTML='<p>Les avis n\\'ont pas pu être chargés.</p>'}});
+var Z=document.getElementById('zone-avis');
+function formAvis(){{Z.innerHTML='<form id="fav" novalidate><label>Votre note</label><div class="etoiles">{''.join(f'<input type="radio" name="note" id="n{i}" value="{i}"><label for="n{i}" title="{i} sur 5">★</label>' for i in range(5, 0, -1))}</div><label for="t">Votre avis<small>Ce que le site vous a apporté, ce qui pourrait être mieux. 40 caractères minimum.</small></label><textarea id="t" name="texte" maxlength="2000" rows="5" required></textarea><label for="p">Votre prénom<small>Il sera affiché avec votre avis.</small></label><input id="p" name="prenom" maxlength="40" autocomplete="given-name" required><p><button class="btn" type="submit" style="margin-top:16px">Publier mon avis</button></p><p class="msg" id="mav" role="status" aria-live="polite"></p></form>';
 document.getElementById('fav').addEventListener('submit',function(ev){{ev.preventDefault();var f=ev.target,m=document.getElementById('mav'),d={{action:'avis',slug:S}};new FormData(f).forEach(function(v,k){{d[k]=v}});
 if(!d.note){{m.textContent='Choisissez une note de 1 à 5 étoiles.';return}}if((d.texte||'').length<40){{m.textContent='Votre avis est un peu court : 40 caractères minimum.';return}}
 var b=f.querySelector('button');b.disabled=true;m.textContent='Envoi...';
-fetch('{FN}',{{method:'POST',headers:{{'Content-Type':'application/json'}},body:JSON.stringify(d)}}).then(function(r){{return r.json()}}).then(function(j){{b.disabled=false;
-if(j.ok){{f.reset();m.textContent='Presque fini : ouvrez l\\'e-mail que nous venons de vous envoyer et cliquez sur « Publier mon avis ».';window.pwHit&&pwHit('avis',S)}}
-else m.textContent={{contact:'Vérifiez votre prénom et votre e-mail.',court:'Votre avis est un peu court.',deja:'Vous avez déjà donné un avis sur ce site.',limite:'Trop d\\'avis envoyés aujourd\\'hui. Revenez demain.'}}[j.raison]||'Une erreur est survenue. Réessayez.'}}).catch(function(){{b.disabled=false;m.textContent='Connexion impossible. Réessayez.'}})}});}})();</script>"""
+PW.post(d).then(function(j){{b.disabled=false;
+if(j.ok){{Z.innerHTML='<p class="note">Merci, votre avis est publié.</p>';window.pwHit&&pwHit('avis',S);setTimeout(function(){{location.reload()}},1200)}}
+else if(j.raison==='session'){{PW.s(null);connexionAvis()}}
+else m.textContent={{contact:'Indiquez votre prénom.',court:'Votre avis est un peu court.',deja:'Vous avez déjà donné un avis sur ce site.',proprietaire:'Vous ne pouvez pas noter votre propre site.',limite:'Trop d\\'avis envoyés aujourd\\'hui. Revenez demain.'}}[j.raison]||'Une erreur est survenue. Réessayez.'}}).catch(function(){{b.disabled=false;m.textContent='Connexion impossible. Réessayez.'}})}})}}
+function connexionAvis(){{PW.boite(Z,'Pour garantir des avis authentiques, il faut un compte Pépite web pour noter un site. Entrez votre e-mail pour vous connecter ou créer votre compte en un clic.')}}
+PW.pret.then(function(ok){{PW.s()?formAvis():connexionAvis()}});
+}})();</script>"""
         ld = [{"@context":"https://schema.org","@type":"WebSite","name":s["nom"],"url":s["url"],"description":s["accroche"],"inLanguage":"fr"}]
         cp = photo(cat_slug)
         ecrire(f"/site/{s['slug']}/", page(f"/site/{s['slug']}/", f"{s['nom']} : avis et analyse ({sc}/100) | {NOM}", f"{s['nom']} : {s['accroche']} Note technique {sc}/100, analyse détaillée sur 17 points et avis vérifiés des visiteurs.", corps, ld,
-            image=(cp["base"] + ".jpg") if cp else None, fil=[("Accueil", "/"), (s["cat"], f"/categorie/{cat_slug}/"), (s["nom"], f"/site/{s['slug']}/")]))
+            image=(f"{BASE}/img/captures/{s['slug']}.jpg" if capture(s) else (cp["base"] + ".jpg") if cp else None), fil=[("Accueil", "/"), (s["cat"], f"/categorie/{cat_slug}/"), (s["nom"], f"/site/{s['slug']}/")]))
         urls.append(f"/site/{s['slug']}/")
 
     # ---------- catégories ----------
@@ -346,7 +375,7 @@ else m.textContent={{contact:'Vérifiez votre prénom et votre e-mail.',court:'V
         corps = f"""<div class="w lect"><p class="fil"><a href="{BASE}/">Accueil</a> › Fait avec {e(o)}</p><h1 style="font-size:clamp(32px,5vw,48px);margin:16px 0 12px">Les sites faits avec {e(o)}</h1>
 <p class="intro" style="font-size:18px"><a href="{url}" rel="noopener" target="_blank">{e(o)}</a> est {e(phrase)} Voici les sites de l'annuaire dont les propriétaires disent avoir utilisé {e(o)}, avec leur note technique et leurs avis.</p></div>
 <div class="w"><div class="cartes" style="margin-bottom:30px">{''.join(carte(s) for s in lst)}</div><p class="intro">Vous avez construit votre site avec {e(o)} ? Inscrivez-le et citez-le dans la partie « Fait avec » de votre fiche.</p><p style="margin-bottom:60px"><a class="btn" href="{BASE}/inscrire/">Inscrire mon site</a></p></div>"""
-        ecrire(f"/fait-avec/{slug}/", page(f"/fait-avec/{slug}/", f"Sites faits avec {o} : exemples et analyses | {NOM}", f"Découvrez des sites français construits avec {o}, analysés sur 17 points et notés sur 100 par {NOM}.", corps, fil=[("Accueil", "/"), (f"Fait avec {o}", f"/fait-avec/{slug}/")]))
+        ecrire(f"/fait-avec/{slug}/", page(f"/fait-avec/{slug}/", f"Sites faits avec {o} : exemples et analyses | {NOM}", f"Découvrez des sites francophones construits avec {o}, analysés sur 17 points et notés sur 100 par {NOM}.", corps, fil=[("Accueil", "/"), (f"Fait avec {o}", f"/fait-avec/{slug}/")]))
         urls.append(f"/fait-avec/{slug}/")
 
     # ---------- blog ----------
@@ -376,31 +405,82 @@ else m.textContent={{contact:'Vérifiez votre prénom et votre e-mail.',court:'V
         ecrire(f"/blog/{a['slug']}/", page(f"/blog/{a['slug']}/", f"{a['titre']} | {NOM}", a["desc"], corps, ld, image=(p["base"] + ".jpg") if p else None, fil=[("Accueil", "/"), ("Blog", "/blog/"), (a["titre"], f"/blog/{a['slug']}/")]))
         urls.append(f"/blog/{a['slug']}/")
 
-    # ---------- inscrire ----------
+    # ---------- inscrire / compte / contact ----------
     opts = "".join(f'<option>{e(v[0])}</option>' for v in CATEGORIES.values()) + "<option>Autre</option>"
-    corps = f"""<div class="w lect"><p class="fil"><a href="{BASE}/">Accueil</a> › Inscrire mon site</p><h1 style="font-size:clamp(32px,5vw,48px);margin:16px 0 12px">Inscrire mon site sur {NOM}</h1>
-<p style="font-size:18px">L'inscription est <b>gratuite</b>. Votre fiche présentera votre site, les outils qui vous ont aidé à le construire, son analyse technique détaillée sur 17 points et les avis vérifiés de vos visiteurs. Chaque site est vérifié avant publication.</p>
-<form id="fi" novalidate><div class="hp"><input name="hp" tabindex="-1" autocomplete="off"></div>
-<label for="url">Adresse du site</label><input id="url" name="url" type="text" inputmode="url" placeholder="https://" maxlength="300" required>
-<label for="nom">Nom du site</label><input id="nom" name="nom" maxlength="80" required>
+    champs = f"""<label for="nom">Nom du site</label><input id="nom" name="nom" maxlength="80" required>
 <label for="categorie">Catégorie</label><select id="categorie" name="categorie">{opts}</select>
 <label for="description">Présentez votre site<small>Ce qu'il fait, à qui il sert, ce qui le rend différent. 150 caractères minimum : c'est la base de votre fiche.</small></label><textarea id="description" name="description" rows="7" maxlength="2000" required></textarea>
 <label for="outils">Fait avec<small>Les outils qui vous ont aidé, séparés par des virgules : par exemple Claude, Supabase, WordPress, Canva.</small></label><input id="outils" name="outils" maxlength="400">
-<label for="merci">Un mot de remerciement (facultatif)<small>Pour remercier un outil, une personne ou une communauté qui vous a aidé. Il sera affiché sur votre fiche.</small></label><textarea id="merci" name="merci" rows="3" maxlength="600"></textarea>
-<label for="email">Votre e-mail<small>Pour vous prévenir de la publication. Il n'est jamais affiché.</small></label><input id="email" name="email" type="email" maxlength="160" autocomplete="email" required>
+<label for="merci">Un mot de remerciement (facultatif)<small>Pour remercier un outil, une personne ou une communauté qui vous a aidé. Il sera affiché sur votre fiche.</small></label><textarea id="merci" name="merci" rows="3" maxlength="600"></textarea>"""
+    corps = f"""<div class="w lect"><p class="fil"><a href="{BASE}/">Accueil</a> › Inscrire mon site</p><h1 style="font-size:clamp(28px,4.6vw,44px);margin:16px 0 12px">Inscrire mon site sur {NOM}</h1>
+<p style="font-size:18px">L'inscription est <b>gratuite</b>. Votre fiche présente votre site avec <b>un lien dofollow</b>, une capture d'écran, les outils qui vous ont aidé, son analyse technique sur 17 points et les avis de membres vérifiés. Chaque site est vérifié avant publication.</p>
+<div id="zone-ins" style="margin:22px 0"></div>
+<template id="tpl-ins"><form id="fi" novalidate><label for="url">Adresse du site</label><input id="url" name="url" type="text" inputmode="url" placeholder="https://" maxlength="300" required>{champs}
 <p><button class="btn" type="submit" style="margin-top:18px">Inscrire mon site</button></p><p class="msg" id="mi" role="status" aria-live="polite"></p>
-<p style="font-size:14px;color:var(--doux)">En envoyant ce formulaire, vous acceptez que ces informations soient utilisées pour créer votre fiche. Voir la <a href="{BASE}/confidentialite/">politique de confidentialité</a>.</p></form>
-<h2 style="font-size:26px;margin:40px 0 10px">Et ensuite ?</h2><p>Votre site est analysé tout de suite et vous recevez sa note par e-mail. Nous vérifions ensuite qu'il est sérieux et en ligne, puis nous publions sa fiche et vous envoyons le lien. Vous pourrez afficher votre note sur votre site grâce à un badge.</p>
-<p style="margin-bottom:60px">Bientôt : un article complet sur votre site dans notre blog, en option.</p></div>
-<script>(function(){{var q=new URLSearchParams(location.search).get('url');if(q)document.getElementById('url').value=q;
+<p style="font-size:14px;color:var(--doux)">Votre logo s'ajoute ensuite depuis <a href="{BASE}/compte/">votre espace</a>. Voir la <a href="{BASE}/confidentialite/">politique de confidentialité</a>.</p></form></template>
+<h2 style="font-size:24px;margin:40px 0 10px">Ce que vous obtenez</h2><ul><li>Une fiche détaillée avec un <b>lien dofollow</b> vers votre site</li><li>Une capture d'écran de votre site, faite par nos soins</li><li>Votre note technique sur 100 et la liste des corrections à faire</li><li>Les avis de membres vérifiés</li><li>Un badge de note à afficher sur votre site</li><li>Votre site cité sur la page de chaque outil que vous remerciez</li></ul>
+<h2 style="font-size:24px;margin:30px 0 10px">Et ensuite ?</h2><p style="margin-bottom:60px">Votre site est analysé tout de suite. Nous vérifions ensuite qu'il est sérieux et en ligne, puis nous publions sa fiche et vous envoyons le lien. Vous pouvez modifier votre fiche et ajouter votre logo à tout moment depuis votre espace.</p></div>
+<script>(function(){{var Z=document.getElementById('zone-ins');
+function form(){{Z.innerHTML=document.getElementById('tpl-ins').innerHTML;var q=new URLSearchParams(location.search).get('url');if(q)document.getElementById('url').value=q;
 document.getElementById('fi').addEventListener('submit',function(ev){{ev.preventDefault();var f=ev.target,m=document.getElementById('mi'),d={{action:'inscrire'}};new FormData(f).forEach(function(v,k){{d[k]=v}});
 if((d.description||'').length<150){{m.textContent='Présentez votre site en 150 caractères minimum.';return}}
 var b=f.querySelector('button');b.disabled=true;m.textContent='Inscription et analyse en cours, une dizaine de secondes...';
-fetch('{FN}',{{method:'POST',headers:{{'Content-Type':'application/json'}},body:JSON.stringify(d)}}).then(function(r){{return r.json()}}).then(function(j){{b.disabled=false;
-if(j.ok){{f.reset();m.textContent='Merci ! Votre site est inscrit'+(j.score!=null?' et a obtenu '+j.score+'/100 à sa première analyse':'')+'. Vous recevrez le lien de votre fiche par e-mail dès sa publication.';window.pwHit&&pwHit('inscription','ok')}}
-else m.textContent={{url:'Vérifiez l\\'adresse du site.',email:'Vérifiez votre e-mail.',court:'Indiquez le nom du site et une présentation de 150 caractères minimum.',deja:'Ce site est déjà inscrit.',limite:'Trop d\\'inscriptions aujourd\\'hui. Revenez demain.'}}[j.raison]||'Une erreur est survenue. Réessayez.'}}).catch(function(){{b.disabled=false;m.textContent='Connexion impossible. Réessayez.'}})}});}})();</script>"""
-    ecrire("/inscrire/", page("/inscrire/", f"Inscrire mon site gratuitement | {NOM}", f"Inscrivez votre site gratuitement sur {NOM} : fiche détaillée, analyse technique sur 17 points, avis vérifiés et badge de note.", corps, fil=[("Accueil", "/"), ("Inscrire mon site", "/inscrire/")]))
+PW.post(d).then(function(j){{b.disabled=false;
+if(j.ok){{Z.innerHTML='<div class="note" style="font-size:16px;color:var(--encre)"><b>Merci, votre site est inscrit'+(j.score!=null?' et a obtenu '+j.score+'/100 à sa première analyse':'')+'.</b><br>Vous recevrez le lien de votre fiche par e-mail dès sa publication. <a href="{BASE}/compte/">Voir mon espace</a></div>';window.pwHit&&pwHit('inscription','ok')}}
+else if(j.raison==='session'){{PW.s(null);login()}}
+else m.textContent={{url:'Vérifiez l\\'adresse du site.',court:'Indiquez le nom du site et une présentation de 150 caractères minimum.',deja:'Ce site est déjà inscrit.',limite:'Trop d\\'inscriptions aujourd\\'hui. Revenez demain.'}}[j.raison]||'Une erreur est survenue. Réessayez.'}}).catch(function(){{b.disabled=false;m.textContent='Connexion impossible. Réessayez.'}})}})}}
+function login(){{PW.boite(Z,'<b>Étape 1 : connectez-vous.</b> Un compte gratuit vous permet d\\'inscrire votre site puis de gérer votre fiche.')}}
+PW.pret.then(function(){{PW.s()?form():login()}})}})();</script>"""
+    ecrire("/inscrire/", page("/inscrire/", f"Inscrire mon site gratuitement : fiche et lien dofollow | {NOM}", f"Inscrivez votre site gratuitement sur {NOM} : fiche détaillée avec lien dofollow, capture d'écran, analyse technique sur 17 points, avis vérifiés et badge de note.", corps, fil=[("Accueil", "/"), ("Inscrire mon site", "/inscrire/")]))
     urls.append("/inscrire/")
+
+    LIB_CK = json.dumps({k: l for g, k, l, p, f in CHECKS}, ensure_ascii=False)
+    corps = f"""<div class="w lect"><p class="fil"><a href="{BASE}/">Accueil</a> › Mon espace</p><h1 style="font-size:clamp(28px,4.6vw,42px);margin:16px 0 18px">Mon espace</h1><div id="zone-compte"><p>Chargement...</p></div><div style="height:60px"></div></div>
+<template id="tpl-modif"><form class="fm" novalidate>{champs}<p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn" type="submit">Enregistrer</button><button class="btn clair annuler" type="button">Annuler</button></p><p class="msg" role="status" aria-live="polite"></p></form></template>
+<script>(function(){{var Z=document.getElementById('zone-compte'),LIB={LIB_CK},CATS=null;
+function esc(t){{return String(t==null?'':t).replace(/[&<>"]/g,function(c){{return{{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}}
+function charger(){{PW.post({{action:'moi'}}).then(function(j){{if(!j.ok){{PW.s(null);return login()}}
+var h='<p style="color:var(--doux);margin-top:0">Connecté avec <b>'+esc(j.email)+'</b></p><p><a class="btn" href="{BASE}/inscrire/">Inscrire un site</a></p>';
+if(!j.sites.length)h+='<p class="note">Vous n\\'avez pas encore de site inscrit. Vous pouvez aussi utiliser votre compte pour noter les sites de l\\'annuaire.</p>';
+j.sites.forEach(function(s){{var ko=Object.keys(LIB).filter(function(k){{return s.checks&&s.checks[k]===false}});
+h+='<div class="site-c" data-id="'+s.id+'"><div style="display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div style="display:flex;gap:12px;align-items:center">'+(s.logo_url?'<span class="ini logo"><img src="'+esc(s.logo_url)+'" alt=""></span>':'<span class="ini" style="background:#2f6fdb">'+esc((s.nom||'?')[0].toUpperCase())+'</span>')+'<div><b style="font-size:18px">'+esc(s.nom)+'</b><br><span style="color:var(--doux);font-size:14px">'+esc(s.url)+'</span></div></div>'+
+'<span class="statut '+s.statut+'">'+(s.statut==='valide'?'Publiée':'En attente de validation')+'</span></div>'+
+(s.modif?'<p class="note" style="margin:12px 0 0">Une modification attend notre validation.</p>':'')+
+'<p style="margin:12px 0 0">Note technique : <b>'+(s.score==null?'?':s.score)+'/100</b>'+(ko.length?'. À corriger : '+ko.map(function(k){{return LIB[k].toLowerCase()}}).join(', ')+'.':'. Tout est bon.')+'</p>'+
+'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">'+(s.statut==='valide'?'<a class="btn clair" href="{BASE}/site/'+s.slug+'/">Voir ma fiche</a>':'')+'<button class="btn clair modif" type="button">Modifier la fiche</button><label class="btn clair" style="margin:0;font-weight:700">Ajouter mon logo<input type="file" accept="image/png,image/jpeg,image/webp" class="logo-f" hidden></label></div><div class="zone-m"></div><p class="msg m-logo" role="status" aria-live="polite"></p></div>'}});
+h+='<h2 style="font-size:20px;margin:40px 0 10px">Mon compte</h2><p style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn clair" id="dec" type="button">Me déconnecter</button><button class="btn clair" id="sup" type="button" style="color:var(--rouge)">Supprimer mon compte</button></p>';
+Z.innerHTML=h;
+j.sites.forEach(function(s){{var c=Z.querySelector('[data-id="'+s.id+'"]');
+c.querySelector('.modif').addEventListener('click',function(){{var zm=c.querySelector('.zone-m');zm.innerHTML=document.getElementById('tpl-modif').innerHTML;var f=zm.querySelector('form');
+var v=s.modif&&s.modif.description?s.modif:s;f.nom.value=v.nom||'';f.categorie.value=v.categorie||'Autre';f.description.value=v.description||'';f.outils.value=(v.outils||[]).join(', ');f.merci.value=v.merci||'';
+f.querySelector('.annuler').addEventListener('click',function(){{zm.innerHTML=''}});
+f.addEventListener('submit',function(ev){{ev.preventDefault();var m=f.querySelector('.msg'),d={{action:'modifier',id:s.id}};new FormData(f).forEach(function(x,k){{d[k]=x}});
+if((d.description||'').length<150){{m.textContent='La présentation doit faire 150 caractères minimum.';return}}m.textContent='Enregistrement...';
+PW.post(d).then(function(r){{m.textContent=r.ok?(r.direct?'C\\'est enregistré.':'C\\'est enregistré. La modification sera visible après notre validation.'):'Enregistrement impossible.';if(r.ok)setTimeout(charger,1200)}})}})}});
+c.querySelector('.logo-f').addEventListener('change',function(ev){{var fi=ev.target.files[0],m=c.querySelector('.m-logo');if(!fi)return;
+if(fi.size>300*1024){{m.textContent='Le logo doit peser moins de 300 Ko.';return}}var rd=new FileReader();rd.onload=function(){{m.textContent='Envoi du logo...';
+PW.post({{action:'logo',id:s.id,image:rd.result}}).then(function(r){{m.textContent=r.ok?(r.direct?'Logo ajouté.':'Logo envoyé. Il sera visible après notre validation.'):({{format:'Format accepté : PNG, JPEG ou WebP.',lourd:'Le logo doit peser moins de 300 Ko.'}}[r.raison]||'Envoi impossible.');if(r.ok)setTimeout(charger,1200)}})}};rd.readAsDataURL(fi)}})}});
+document.getElementById('dec').addEventListener('click',function(){{PW.post({{action:'deconnexion'}}).then(function(){{PW.s(null);login()}})}});
+document.getElementById('sup').addEventListener('click',function(){{var b=this;if(b.dataset.ok!=='1'){{b.dataset.ok='1';b.textContent='Confirmer : supprimer définitivement mon compte et mes fiches';return}}
+PW.post({{action:'supprimer_compte'}}).then(function(r){{if(r.ok){{PW.s(null);Z.innerHTML='<p class="note">Votre compte et vos données ont été supprimés.</p>'}}}})}})}}).catch(function(){{Z.innerHTML='<p>Connexion impossible. Réessayez.</p>'}})}}
+function login(){{PW.boite(Z,'Connectez-vous pour gérer vos fiches, ajouter votre logo et noter les sites de l\\'annuaire.')}}
+PW.pret.then(function(){{PW.s()?charger():login()}})}})();</script>"""
+    ecrire("/compte/", page("/compte/", f"Mon espace | {NOM}", f"Gérez vos fiches {NOM}, ajoutez votre logo et suivez la note de votre site.", corps, noindex=True))
+
+    corps = f"""<div class="w lect"><p class="fil"><a href="{BASE}/">Accueil</a> › Contact</p><h1 style="font-size:clamp(28px,4.6vw,42px);margin:16px 0 12px">Nous contacter</h1>
+<p style="font-size:18px">Une question sur votre fiche, un avis à signaler, une idée pour l'annuaire, ou un article sponsorisé sur votre site ? Écrivez-nous, nous répondons par e-mail.</p>
+<form id="fct" novalidate><div class="hp"><input name="hp" tabindex="-1" autocomplete="off"></div>
+<label for="cn">Votre nom</label><input id="cn" name="nom" maxlength="80" autocomplete="name" required>
+<label for="cm">Votre e-mail</label><input id="cm" name="email" type="email" maxlength="160" autocomplete="email" required>
+<label for="cs">Sujet</label><select id="cs" name="sujet"><option>Question sur ma fiche</option><option>Signaler un avis</option><option>Article sponsorisé</option><option>Partenariat</option><option>Autre</option></select>
+<label for="cx">Votre message</label><textarea id="cx" name="message" rows="6" maxlength="4000" required></textarea>
+<p><button class="btn" type="submit" style="margin-top:16px">Envoyer le message</button></p><p class="msg" id="mct" role="status" aria-live="polite"></p></form><div style="height:60px"></div></div>
+<script>document.getElementById('fct').addEventListener('submit',function(ev){{ev.preventDefault();var f=ev.target,m=document.getElementById('mct'),d={{action:'contact'}};new FormData(f).forEach(function(v,k){{d[k]=v}});
+if((d.message||'').length<20){{m.textContent='Votre message est un peu court.';return}}var b=f.querySelector('button');b.disabled=true;m.textContent='Envoi...';
+fetch('{FN}',{{method:'POST',headers:{{'Content-Type':'application/json'}},body:JSON.stringify(d)}}).then(function(r){{return r.json()}}).then(function(j){{b.disabled=false;
+if(j.ok){{f.reset();m.textContent='Merci, votre message est envoyé. Nous vous répondons par e-mail.'}}else m.textContent={{contact:'Vérifiez votre nom et votre e-mail.',court:'Votre message est un peu court.',limite:'Trop de messages aujourd\\'hui. Revenez demain.'}}[j.raison]||'Envoi impossible. Réessayez.'}}).catch(function(){{b.disabled=false;m.textContent='Connexion impossible. Réessayez.'}})}});</script>"""
+    ecrire("/contact/", page("/contact/", f"Contact | {NOM}", f"Contactez {NOM} : question sur une fiche, signalement d'un avis, article sponsorisé ou partenariat.", corps, fil=[("Accueil", "/"), ("Contact", "/contact/")]))
+    urls.append("/contact/")
 
     # ---------- méthode ----------
     lignes = ""
@@ -410,7 +490,7 @@ else m.textContent={{url:'Vérifiez l\\'adresse du site.',email:'Vérifiez votre
 <p>Chaque site de l'annuaire reçoit une note technique sur 100. Elle est calculée automatiquement, avec les mêmes règles pour tout le monde, à partir de 17 vérifications faites sur la page d'accueil. La note correspond simplement à la part des points réussis : 16 points sur 17, par exemple, donnent 94/100.</p>
 <p>Cette note ne dit pas si un site est utile ou agréable : ce sont les avis des visiteurs qui le disent. Elle mesure ce qu'un robot peut vérifier objectivement : la sécurité, la rapidité, l'adaptation au mobile, les bases du référencement et la transparence. Un point qui n'a pas pu être vérifié, par exemple parce que le serveur ne répond pas à une demande, n'est pas compté.</p>
 {lignes}
-<h2>Les avis des visiteurs</h2><p>Un avis n'est publié qu'après un clic sur le lien de confirmation reçu par e-mail, pour s'assurer qu'il vient d'une vraie personne. Une même adresse ne peut laisser qu'un avis par site. Les avis qui ne respectent pas la loi ou visent une personne sont retirés.</p>
+<h2>Les avis des membres</h2><p>Pour noter un site, il faut un compte Pépite web, dont l'adresse e-mail est vérifiée par un lien de connexion. Chaque membre ne peut laisser qu'un avis par site, et un propriétaire ne peut pas noter son propre site. Les avis qui ne respectent pas la loi ou visent une personne sont retirés.</p>
 <h2>L'analyse gratuite</h2><p>Tout le monde peut analyser n'importe quel site depuis la page d'accueil, sans inscription. Le résultat s'affiche tout de suite, avec ce qu'il faut corriger. Rien n'est publié tant que le propriétaire n'inscrit pas son site.</p><p style="margin-bottom:60px"><a class="btn" href="{BASE}/">Analyser un site</a></p></article>"""
     ecrire("/methode/", page("/methode/", f"Notre méthode : 17 vérifications pour noter un site sur 100 | {NOM}", f"Comment {NOM} calcule la note technique des sites : 17 vérifications sur la sécurité, la vitesse, le mobile, le référencement et la confiance.", corps, fil=[("Accueil", "/"), ("Notre méthode", "/methode/")]))
     urls.append("/methode/")
@@ -419,11 +499,11 @@ else m.textContent={{url:'Vérifiez l\\'adresse du site.',email:'Vérifiez votre
     def simple(ch, t, d, h):
         ecrire(ch, page(ch, f"{t} | {NOM}", d, f'<article class="w lect art"><h1>{e(t)}</h1>{h}<div style="height:60px"></div></article>'))
     simple("/a-propos/", "À propos", f"Qui est derrière {NOM} et comment fonctionne l'annuaire.",
-        f"<p>{NOM} est un annuaire de sites français utiles. Chaque site est vérifié avant publication, analysé automatiquement sur 17 points techniques et commenté par des visiteurs dont l'avis est confirmé par e-mail.</p><p>L'inscription est gratuite. Plus tard, une option permettra aux propriétaires qui le souhaitent de faire publier un article complet sur leur site dans notre blog ; ces articles seront toujours marqués comme sponsorisés.</p><p>Certains sites de l'annuaire sont édités par la même équipe que {NOM} : leur fiche l'indique, et ils sont analysés avec exactement la même méthode.</p><p>Notre robot d'analyse s'identifie sous le nom PepiteWebBot. Il lit seulement la page d'accueil, le fichier robots.txt et le sitemap.</p><p>Contact : {CONTACT}.</p>")
+        f"<p>{NOM} est un annuaire de sites francophones utiles. Chaque site est vérifié avant publication, analysé automatiquement sur 17 points techniques et commenté par des visiteurs dont l'avis est confirmé par e-mail.</p><p>L'inscription est gratuite et le lien vers chaque site publié est un lien dofollow. Plus tard, une option permettra aux propriétaires qui le souhaitent de faire publier un article complet sur leur site dans notre blog ; ces articles seront toujours marqués comme sponsorisés.</p><p>Certains sites de l'annuaire sont édités par la même équipe que {NOM} : leur fiche l'indique, et ils sont analysés avec exactement la même méthode.</p><p>Notre robot d'analyse s'identifie sous le nom PepiteWebBot. Il lit seulement la page d'accueil, le fichier robots.txt et le sitemap.</p><p>Contact : {CONTACT}.</p>")
     simple("/mentions-legales/", "Mentions légales", f"Mentions légales de {NOM}.",
         f"<h2>Éditeur</h2><p>Particulier, site édité à titre non professionnel. Conformément à l'article 6, III, 2 de la loi n° 2004-575 du 21 juin 2004 (LCEN), l'éditeur a choisi de rester anonyme : son identité a été communiquée à l'hébergeur. Contact : {CONTACT}.</p><h2>Hébergement</h2><p>GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Formulaires, avis et mesure d'audience : Supabase.</p><h2>Avis des visiteurs</h2><p>Les avis expriment l'opinion de leurs auteurs. Pour signaler un avis, écrivez à {CONTACT}.</p><h2>Photos</h2><p>Les photos des catégories proviennent d'Openverse, sous licence CC0 ou domaine public.</p>")
     simple("/confidentialite/", "Politique de confidentialité", f"Données collectées par {NOM} et vos droits.",
-        f"<h2>Inscription d'un site</h2><p>Nous conservons l'adresse, le nom, la catégorie, la présentation, les outils cités, le mot de remerciement et l'e-mail. L'e-mail sert uniquement à vous prévenir et n'est jamais affiché.</p><h2>Avis</h2><p>Nous conservons le prénom, la note, le texte et l'e-mail. Le prénom, la note et le texte sont publiés après confirmation ; l'e-mail n'est jamais affiché ni transmis.</p><h2>Analyse gratuite</h2><p>Nous gardons le nom du site analysé, sa note et une empreinte de votre adresse IP, pour limiter les abus. Rien n'est publié.</p><h2>Mesure d'audience</h2><p>Comptage anonyme des pages vues, sans cookie publicitaire.</p><h2>Vos droits</h2><p>Accès, correction, suppression de vos données ou de votre avis : écrivez à {CONTACT}. Vous pouvez aussi saisir la CNIL.</p>")
+        f"<h2>Inscription d'un site</h2><p>Nous conservons l'adresse, le nom, la catégorie, la présentation, les outils cités, le mot de remerciement et l'e-mail. L'e-mail sert uniquement à vous prévenir et n'est jamais affiché.</p><h2>Compte</h2><p>Votre compte repose sur votre adresse e-mail, vérifiée par un lien de connexion. Pas de mot de passe. Vous pouvez supprimer votre compte et vos fiches vous-même depuis Mon espace.</p><h2>Avis</h2><p>Nous conservons le prénom, la note, le texte et l'e-mail du compte. Le prénom, la note et le texte sont publiés ; l'e-mail n'est jamais affiché ni transmis.</p><h2>Logos</h2><p>Les logos envoyés sont stockés chez Supabase et affichés sur la fiche du site.</p><h2>Contact</h2><p>Les messages envoyés depuis la page contact nous parviennent par e-mail et servent uniquement à vous répondre.</p><h2>Analyse gratuite</h2><p>Nous gardons le nom du site analysé, sa note et une empreinte de votre adresse IP, pour limiter les abus. Rien n'est publié.</p><h2>Mesure d'audience</h2><p>Comptage anonyme des pages vues, sans cookie publicitaire.</p><h2>Vos droits</h2><p>Accès, correction, suppression de vos données ou de votre avis : écrivez à {CONTACT}. Vous pouvez aussi saisir la CNIL.</p>")
 
     open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">' +
         "".join(f"<url><loc>{DOMAIN}{BASE}{u}</loc>" + (lambda p: f"<image:image><image:loc>{DOMAIN}{p['base']}.jpg</image:loc></image:image>" if p else "")(photo(u.split('/')[2]) if u.startswith('/categorie/') else None) + "</url>" for u in urls) + "</urlset>")
