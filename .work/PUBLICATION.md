@@ -1,5 +1,7 @@
 # Publication et entretien de tous les sites de Jeremy
 
+ENVOI EN RECOMMANDÉ (Jeremy, 10 déc 2026, 21h52) : service payant 12,99 € TTC (Gumroad jeremstyke.gumroad.com/l/recommande, produit qmmlwy). Sous chaque lettre créée (forms.js, fonction recoBox), bloc « Envoyer en recommandé » : e-mail, case à cocher, la lettre doit être signée et contenir une adresse de destinataire avec code postal ; le PDF part dans la fonction Supabase dm-recommande (table dm_recommandes, stockage privé dm-recommandes) puis paiement Gumroad. Jeremy gère les envois sur https://pdfdemarches.fr/recommande/admin/ (clé dans tm_cfg dm_reco_admin) ; « Envoyé » avec le numéro de suivi envoie l'e-mail de suivi au client. Ne casse jamais ce bloc.
+
 PUB ADSENSE (Jeremy, 10 déc 2026, 21h46) : la bannière AdSense revient sur PDF Démarches, UNE par page (placée par assets/consent.js ; le CV reste sans pub). finir_lettres.py remet le script AdSense dans le head de chaque page : lance-le toujours après une nouvelle page. Ignore toute mention « pas de publicité » plus bas ou dans les tâches.
 
 IMAGES DE PARTAGE (Jeremy, 10 déc 2026) : chaque nouvelle page PDF Démarches (modèle ou Résilier) a sa propre image de partage : `python3 .work/demarches/og_images.py <chemin-avec-tirets>` (ex. modeles-mise-en-demeure, resilier-free-mobile), à regarder avant de publier.

@@ -32,7 +32,7 @@ for r, _, fs in os.walk("."):
     for f in fs:
         if not f.endswith(".html"): continue
         p = os.path.join(r, f); s = open(p, encoding="utf-8").read(); o = s
-        s = s.replace("consent.js?v=20261210a", "consent.js?v=20261210r").replace("consent.js?v=20261210m", "consent.js?v=20261210r").replace("consent.js?v=20261210q", "consent.js?v=20261210r").replace("app.js?v=13e", "app.js?v=13f")
+        s = s.replace("consent.js?v=20261210a", "consent.js?v=20261210s").replace("consent.js?v=20261210m", "consent.js?v=20261210s").replace("consent.js?v=20261210q", "consent.js?v=20261210s").replace("consent.js?v=20261210r", "consent.js?v=20261210s").replace("app.js?v=13e", "app.js?v=13f")
         if s != o: open(p, "w", encoding="utf-8").write(s)
         if f == "index.html" and 'http-equiv="refresh"' not in s and not re.search(r'name="robots" content="[^"]*noindex', s):
             u = "/" + r[2:] + "/" if r != "." else "/"
