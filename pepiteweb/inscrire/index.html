@@ -10,7 +10,7 @@
 body{margin:0;background:var(--blanc);color:var(--encre);font:16.5px/1.65 "Onest",system-ui,-apple-system,"Segoe UI",sans-serif}
 a{color:var(--encre)}img{max-width:100%;height:auto;display:block}
 :focus-visible{outline:3px solid #2563eb;outline-offset:2px}
-.w{max-width:1100px;margin:0 auto;padding:0 20px}.lect{max-width:720px}
+.w{max-width:1100px;margin:0 auto;padding:0 28px}.lect{max-width:720px}
 h1,h2,h3{font-family:"Onest",system-ui,sans-serif;font-weight:800;line-height:1.15;letter-spacing:-.02em;margin:0}
 header.h{background:#fff;border-bottom:1px solid var(--ligne);position:sticky;top:0;z-index:5}
 header.h .w{display:flex;align-items:center;justify-content:space-between;gap:14px;height:62px}
@@ -34,7 +34,7 @@ nav.n a.cta{background:var(--encre);color:#fff;padding:8px 13px;border-radius:10
 section.bloc{padding:56px 0}section.bloc h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:6px}
 .intro{color:var(--doux);margin:0 0 24px;max-width:640px}
 .cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
-.c{border:1px solid var(--ligne);border-radius:var(--r);padding:16px;text-decoration:none;color:inherit;display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:start;background:#fff;transition:border-color .15s,box-shadow .15s}
+.c{border:1px solid var(--ligne);border-radius:var(--r);padding:18px 18px 18px 16px;text-decoration:none;color:inherit;display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:start;background:#fff;transition:border-color .15s,box-shadow .15s}
 .c:hover{border-color:#cfd4de;box-shadow:0 8px 24px -14px rgba(29,36,51,.35)}
 .c h3{font-size:17px;font-weight:700;letter-spacing:-.01em}.c p{margin:4px 0 0;color:var(--doux);font-size:14.5px;line-height:1.5}
 .c .cat{font-size:13px;color:var(--doux)}
@@ -59,7 +59,7 @@ a.chip:hover{border-color:var(--or);background:var(--or-f)}
 .pro li{background:rgba(255,255,255,.07);border-radius:12px;padding:11px 14px 11px 40px;position:relative;font-size:15px}
 .pro li::before{content:"✓";position:absolute;left:14px;top:10px;color:var(--or);font-weight:800}
 .hero .ou{margin-top:18px;font-size:15px;color:var(--doux)}.hero .ou a{font-weight:600}
-@media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr);margin:-20px 20px 0}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--ligne)}.etapes{grid-template-columns:1fr 1fr}.pro{grid-template-columns:1fr;padding:24px}}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr);margin:-20px 0 0}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--ligne)}.etapes{grid-template-columns:1fr 1fr}.pro{grid-template-columns:1fr;padding:24px}}
 @media (max-width:420px){.etapes{grid-template-columns:1fr}}
 /* note : anneau */
 .note-r{--v:0;--c:var(--vert);flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--v)*1%),#eceef2 0);position:relative}
@@ -73,11 +73,11 @@ a.chip:hover{border-color:var(--or);background:var(--or-f)}
 .ft h1{font-size:clamp(26px,4.2vw,42px)}.ft .cat{color:var(--doux);font-size:14.5px;margin-top:4px}
 .ft-bas{margin-top:18px;max-width:760px}.ft-bas .acc{font-size:clamp(16.5px,2vw,19px);color:var(--doux);margin:0 0 18px}
 .actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.grille{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;padding:36px 20px 70px}
+.grille{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;padding:36px 28px 70px}
 .grille h2{font-size:24px;margin:40px 0 12px}.grille>div>h2:first-child{margin-top:0}
 aside .boite{border:1px solid var(--ligne);border-radius:var(--r);padding:18px;margin-bottom:14px;font-size:15px}
 aside h3{font-size:16px;margin-bottom:8px}
-.groupe{border:1px solid var(--ligne);border-radius:var(--r);padding:4px 16px;margin:12px 0}
+.groupe{border:1px solid var(--ligne);border-radius:var(--r);padding:4px 18px;margin:12px 0}
 .groupe h3{font-size:15px;color:var(--doux);font-weight:700;padding:12px 0 4px}
 .ck{display:grid;grid-template-columns:22px 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--ligne)}
 .groupe h3+.ck{border-top:0}
