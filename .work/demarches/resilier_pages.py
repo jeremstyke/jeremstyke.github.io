@@ -15,7 +15,7 @@ for _p in PAGES:
 S = os.path.join(os.path.dirname(__file__), 'site')
 T = open(os.path.join(S, 'modeles/lettre-resiliation/index.html')).read()
 BASE = 'https://pdfdemarches.fr'
-FORMS_V = '28'
+FORMS_V = '29'
 
 head_end = T.index('</head>')
 top_start = T.index('<body>')
