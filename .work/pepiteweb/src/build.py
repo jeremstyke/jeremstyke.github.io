@@ -27,89 +27,120 @@ def photo(slug):
     m = json.load(open(f)); m["base"] = f"{BASE}/img/photos/{slug}"; return m
 
 CSS = """
-:root{--encre:#14213d;--or:#f5b700;--or-f:#fff6d6;--fond:#f1f3f8;--ligne:#dce1ea;--doux:#4a5568;--vert:#0f7b4f;--ambre:#b25e09;--rouge:#b42318;--blanc:#fff}
+:root{--encre:#1d2433;--doux:#5b6475;--ligne:#e6e8ee;--fond:#f6f7f9;--or:#e2a300;--or-f:#fff6dc;--vert:#12805c;--ambre:#b45f06;--rouge:#c0362c;--blanc:#fff;--r:14px}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--blanc);color:var(--encre);font:17px/1.65 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif}
+body{margin:0;background:var(--blanc);color:var(--encre);font:16.5px/1.65 "Onest",system-ui,-apple-system,"Segoe UI",sans-serif}
 a{color:var(--encre)}img{max-width:100%;height:auto;display:block}
 :focus-visible{outline:3px solid #2563eb;outline-offset:2px}
-.w{max-width:1120px;margin:0 auto;padding:0 20px}.lect{max-width:740px}
-h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;line-height:1.12;letter-spacing:-.4px;margin:0}
-header.h{background:var(--encre);color:#fff}
-header.h .w{display:flex;align-items:center;justify-content:space-between;gap:14px;height:66px}
-.logo{display:flex;align-items:center;gap:9px;color:#fff;text-decoration:none;font:700 22px/1 "Familjen Grotesk",system-ui,sans-serif}
-nav.n{display:flex;gap:18px;align-items:center}nav.n a{color:#fff;text-decoration:none;font-weight:700;font-size:16px}
-nav.n a.cta{background:var(--or);color:var(--encre);padding:9px 13px;border-radius:9px;white-space:nowrap}
-.fil{font-size:14px;color:var(--doux);margin:18px 0 0}.fil a{color:var(--doux)}
+.w{max-width:1100px;margin:0 auto;padding:0 20px}.lect{max-width:720px}
+h1,h2,h3{font-family:"Onest",system-ui,sans-serif;font-weight:800;line-height:1.15;letter-spacing:-.02em;margin:0}
+header.h{background:#fff;border-bottom:1px solid var(--ligne);position:sticky;top:0;z-index:5}
+header.h .w{display:flex;align-items:center;justify-content:space-between;gap:14px;height:62px}
+.logo{display:flex;align-items:center;gap:8px;color:var(--encre);text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.02em}
+nav.n{display:flex;gap:22px;align-items:center}nav.n a{color:var(--doux);text-decoration:none;font-weight:600;font-size:15px}nav.n a:hover{color:var(--encre)}
+nav.n a.cta{background:var(--encre);color:#fff;padding:8px 13px;border-radius:10px;white-space:nowrap}
+.fil{font-size:14px;color:var(--doux);margin:18px 0 0}.fil a{color:var(--doux);text-decoration:none}.fil a:hover{text-decoration:underline}
 /* accueil */
-.hero{background:var(--encre);color:#fff;padding:46px 0 56px}
-.hero h1{font-size:clamp(34px,6vw,60px);max-width:820px}
-.hero p.sous{color:#c9d1e3;font-size:20px;max-width:640px;margin:14px 0 26px}
-.ana{display:flex;gap:10px;max-width:680px;flex-wrap:wrap}
-.ana input{flex:1 1 300px;font:inherit;font-size:18px;padding:15px 16px;border-radius:12px;border:2px solid transparent}
-.ana button,.btn{background:var(--or);color:var(--encre);border:0;border-radius:12px;padding:15px 20px;font:700 18px/1 "Familjen Grotesk",system-ui,sans-serif;cursor:pointer;text-decoration:none;display:inline-block}
-.btn.sombre{background:var(--encre);color:#fff}
-.hero small{display:block;color:#9aa6c2;margin-top:10px;font-size:14px}
-#res{margin-top:22px}
-.res{background:#fff;color:var(--encre);border-radius:16px;padding:22px;max-width:860px}
-.res .tete{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-section.bloc{padding:44px 0}section.bloc h2{font-size:clamp(26px,4vw,36px);margin-bottom:6px}
-.intro{color:var(--doux);margin:0 0 22px;max-width:680px}
-.cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
-.c{border:1px solid var(--ligne);border-radius:16px;padding:18px;text-decoration:none;color:inherit;display:flex;gap:16px;align-items:flex-start;background:#fff}
-.c:hover{border-color:var(--encre)}.c h3{font-size:21px}.c p{margin:6px 0 0;color:var(--doux);font-size:15px}
-.c .cat{font-size:13px;font-weight:700;color:var(--doux)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chip{font-size:13px;background:var(--fond);border-radius:999px;padding:3px 10px;text-decoration:none;color:var(--encre)}
-a.chip:hover{background:var(--or-f)}
-.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
-.cc{position:relative;border-radius:16px;overflow:hidden;min-height:150px;background:var(--encre);color:#fff;text-decoration:none;display:flex;align-items:flex-end}
-.cc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62}
-.cc span{position:relative;padding:16px;font:700 21px/1.15 "Familjen Grotesk",system-ui,sans-serif;text-shadow:0 1px 8px rgba(0,0,0,.45)}
-.cc small{display:block;font:400 14px/1.3 "Atkinson Hyperlegible",sans-serif;margin-top:4px}
-.cc.vide{background:#2a3a5e}
-/* pépite (note) */
-.pep{flex:none;position:relative;width:64px;height:58px}.pep svg{position:absolute;inset:0}
-.pep b{position:absolute;inset:0;display:grid;place-items:center;font:700 19px/1 "Familjen Grotesk",sans-serif;color:var(--encre);padding-top:3px}
-.pep.grand{width:132px;height:118px}.pep.grand b{font-size:38px}.pep.grand b i{font-style:normal;font-size:14px;display:block;text-align:center}
+.hero{padding:64px 0 54px;background:radial-gradient(circle at 1px 1px,#e9ebf0 1px,transparent 0) 0 0/22px 22px}
+.hero .w{max-width:820px;text-align:center}
+.hero h1{font-size:clamp(32px,5.6vw,56px)}
+.hero p.sous{color:var(--doux);font-size:clamp(17px,2.2vw,20px);max-width:600px;margin:16px auto 28px}
+.ana{display:flex;gap:6px;max-width:620px;margin:0 auto;background:#fff;border:1px solid var(--ligne);border-radius:16px;padding:6px;box-shadow:0 12px 36px -12px rgba(29,36,51,.22)}
+.ana input{flex:1;min-width:0;font:inherit;font-size:17px;padding:12px 12px;border:0;outline:0;background:transparent}
+.ana button,.btn{background:var(--encre);color:#fff;border:0;border-radius:11px;padding:13px 18px;font:700 16px/1 "Onest",system-ui,sans-serif;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.btn.or{background:var(--or);color:var(--encre)}.btn.clair{background:#fff;color:var(--encre);border:1px solid var(--ligne)}
+.hero small{display:block;color:var(--doux);margin-top:14px;font-size:14px}
+#res{margin-top:24px;text-align:left}
+.res{background:#fff;border:1px solid var(--ligne);border-radius:var(--r);padding:20px;box-shadow:0 12px 36px -16px rgba(29,36,51,.2)}
+.res .tete{display:flex;gap:16px;align-items:center}
+section.bloc{padding:56px 0}section.bloc h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:6px}
+.intro{color:var(--doux);margin:0 0 24px;max-width:640px}
+.cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.c{border:1px solid var(--ligne);border-radius:var(--r);padding:16px;text-decoration:none;color:inherit;display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:start;background:#fff;transition:border-color .15s,box-shadow .15s}
+.c:hover{border-color:#cfd4de;box-shadow:0 8px 24px -14px rgba(29,36,51,.35)}
+.c h3{font-size:17px;font-weight:700;letter-spacing:-.01em}.c p{margin:4px 0 0;color:var(--doux);font-size:14.5px;line-height:1.5}
+.c .cat{font-size:13px;color:var(--doux)}
+.ini{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:19px;color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chip{font-size:13.5px;background:#fff;border:1px solid var(--ligne);border-radius:999px;padding:4px 11px;text-decoration:none;color:var(--encre);font-weight:600}
+a.chip:hover{border-color:var(--or);background:var(--or-f)}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.cc{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:16/10;background:#2c3446;color:#fff;text-decoration:none;display:flex;align-items:flex-end}
+.cc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.cc:hover img{transform:scale(1.04)}
+.cc::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(17,22,34,.82),rgba(17,22,34,.05) 60%)}
+.cc span{position:relative;z-index:1;padding:14px 16px;font-weight:700;font-size:18px;line-height:1.2}
+.cc small{display:block;font-weight:400;font-size:13.5px;opacity:.85;margin-top:3px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ligne);border-radius:var(--r);background:#fff;margin:-26px auto 0;position:relative;max-width:900px}
+.stats div{padding:16px 14px;text-align:center;border-left:1px solid var(--ligne);font-size:13.5px;color:var(--doux);line-height:1.35}.stats div:first-child{border-left:0}.stats b{display:block;font-size:22px;color:var(--encre)}
+.etapes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:e}
+.etapes div{border:1px solid var(--ligne);border-radius:var(--r);padding:18px;background:#fff}
+.etapes div::before{counter-increment:e;content:counter(e);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--or-f);color:#8a5a00;font-weight:800;margin-bottom:10px}
+.etapes b{display:block;margin-bottom:4px}.etapes p{margin:0;color:var(--doux);font-size:14.5px;line-height:1.5}
+.pro{background:var(--encre);color:#fff;border-radius:20px;padding:34px;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+.pro h2{color:#fff}.pro p{color:#c8cedb}.pro ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.pro li{background:rgba(255,255,255,.07);border-radius:12px;padding:11px 14px 11px 40px;position:relative;font-size:15px}
+.pro li::before{content:"✓";position:absolute;left:14px;top:10px;color:var(--or);font-weight:800}
+.hero .ou{margin-top:18px;font-size:15px;color:var(--doux)}.hero .ou a{font-weight:600}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr);margin:-20px 20px 0}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--ligne)}.etapes{grid-template-columns:1fr 1fr}.pro{grid-template-columns:1fr;padding:24px}}
+@media (max-width:420px){.etapes{grid-template-columns:1fr}}
+/* note : anneau */
+.note-r{--v:0;--c:var(--vert);flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--v)*1%),#eceef2 0);position:relative}
+.note-r::before{content:"";position:absolute;inset:5px;border-radius:50%;background:#fff}
+.note-r b{position:relative;font-weight:800;font-size:16px}
+.note-r.grand{width:96px;height:96px}.note-r.grand::before{inset:8px}.note-r.grand b{font-size:28px;line-height:1;text-align:center}.note-r.grand b i{display:block;font-style:normal;font-size:12px;font-weight:600;color:var(--doux);margin-top:3px}
 /* fiche */
-.fiche-tete{background:var(--fond);padding:10px 0 34px;border-bottom:1px solid var(--ligne)}
-.ft{display:flex;gap:26px;align-items:center;flex-wrap:wrap;margin-top:18px}
-.ft h1{font-size:clamp(34px,5vw,52px)}.ft .acc{font-size:19px;color:var(--doux);margin:8px 0 14px;max-width:640px}
-.grille{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:40px;padding:34px 20px 60px}
-.grille h2{font-size:28px;margin:34px 0 10px}.grille h2:first-child{margin-top:0}
-aside .boite{border:1px solid var(--ligne);border-radius:16px;padding:18px;margin-bottom:16px}
-aside h3{font-size:18px;margin-bottom:8px}
-.groupe{margin:18px 0}.groupe h3{font-size:19px;margin-bottom:6px}
-.ck{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--ligne)}
-.ck .i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;margin-top:2px}
+.fiche-tete{padding:6px 0 30px;border-bottom:1px solid var(--ligne)}
+.ft{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:center;margin-top:22px}
+.ft .ini{width:64px;height:64px;font-size:28px;border-radius:16px}
+.ft h1{font-size:clamp(26px,4.2vw,42px)}.ft .cat{color:var(--doux);font-size:14.5px;margin-top:4px}
+.ft-bas{margin-top:18px;max-width:760px}.ft-bas .acc{font-size:clamp(16.5px,2vw,19px);color:var(--doux);margin:0 0 18px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grille{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;padding:36px 20px 70px}
+.grille h2{font-size:24px;margin:40px 0 12px}.grille>div>h2:first-child{margin-top:0}
+aside .boite{border:1px solid var(--ligne);border-radius:var(--r);padding:18px;margin-bottom:14px;font-size:15px}
+aside h3{font-size:16px;margin-bottom:8px}
+.groupe{border:1px solid var(--ligne);border-radius:var(--r);padding:4px 16px;margin:12px 0}
+.groupe h3{font-size:15px;color:var(--doux);font-weight:700;padding:12px 0 4px}
+.ck{display:grid;grid-template-columns:22px 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--ligne)}
+.groupe h3+.ck{border-top:0}
+.ck .i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px;margin-top:2px}
 .ck .i.ok{background:var(--vert)}.ck .i.ko{background:var(--rouge)}.ck .i.na{background:#98a2b3}
-.ck p{margin:2px 0 0;font-size:15px;color:var(--doux)}.ck .fix{color:var(--rouge)}
-.mesures{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0}.mesures div{background:var(--fond);border-radius:12px;padding:10px 14px;font-size:15px}.mesures b{display:block;font-size:20px}
-.note{font-size:14px;color:var(--doux);border-left:3px solid var(--or);padding-left:12px;margin:18px 0}
-textarea,input,select{font:inherit;width:100%;padding:11px 12px;border:1px solid #c4ccd9;border-radius:10px;background:#fff}
-label{display:block;font-weight:700;margin:14px 0 6px}label small{display:block;font-weight:400;color:var(--doux);font-size:14px}
+.ck b{font-weight:600}.ck p{margin:2px 0 0;font-size:14.5px;color:var(--doux);line-height:1.5}.ck .fix{color:var(--rouge)}
+.mesures{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.mesures div{background:var(--fond);border-radius:12px;padding:12px 14px;font-size:13.5px;color:var(--doux)}.mesures b{display:block;font-size:20px;color:var(--encre)}
+.note{font-size:14px;color:var(--doux);background:var(--fond);border-radius:12px;padding:12px 14px;margin:18px 0}
+textarea,input,select{font:inherit;width:100%;padding:11px 12px;border:1px solid #d5d9e2;border-radius:10px;background:#fff}
+label{display:block;font-weight:600;margin:16px 0 6px}label small{display:block;font-weight:400;color:var(--doux);font-size:14px}
 .etoiles{display:flex;gap:4px;flex-direction:row-reverse;justify-content:flex-end}.etoiles input{display:none}
-.etoiles label{margin:0;font-size:32px;color:#cbd2de;cursor:pointer;line-height:1}
+.etoiles label{margin:0;font-size:30px;color:#d6dae2;cursor:pointer;line-height:1}
 .etoiles input:checked~label,.etoiles label:hover,.etoiles label:hover~label{color:var(--or)}
-.avis{border-top:1px solid var(--ligne);padding:14px 0}.avis .s{color:var(--or);letter-spacing:2px}
-.hp{position:absolute;left:-5000px}.msg{font-weight:700;margin-top:10px}
-code.emb{display:block;background:var(--fond);border-radius:10px;padding:10px;font-size:12px;word-break:break-all;margin-top:8px}
+.avis{border-top:1px solid var(--ligne);padding:14px 0}.avis .s{color:var(--or);letter-spacing:1px}
+.hp{position:absolute;left:-5000px}.msg{font-weight:600;margin-top:10px}
+code.emb{display:block;background:var(--fond);border-radius:10px;padding:10px;font-size:11.5px;word-break:break-all;margin-top:8px}
 /* blog */
-.art h1{font-size:clamp(32px,5vw,48px);margin:18px 0 10px}.art h2{font-size:28px;margin:36px 0 10px}
+.art h1{font-size:clamp(28px,4.6vw,44px);margin:18px 0 10px}.art h2{font-size:24px;margin:38px 0 10px}
 .art .meta{color:var(--doux);font-size:15px}.art figure{margin:22px 0}.art figcaption{font-size:13px;color:var(--doux);margin-top:6px}
-.sponso{display:inline-block;background:var(--or-f);border:1px solid var(--or);border-radius:8px;padding:2px 8px;font-size:13px;font-weight:700}
-footer.f{background:var(--encre);color:#c9d1e3;padding:34px 0 46px;font-size:15px}footer.f a{color:#fff;margin-right:16px;display:inline-block;margin-bottom:6px}
-@media (max-width:860px){.grille{grid-template-columns:1fr;gap:10px}.pep.grand{width:104px;height:93px}.pep.grand b{font-size:30px}.ft{gap:16px}nav.n a.lien{display:none}}
+.sponso{display:inline-block;background:var(--or-f);border-radius:6px;padding:1px 7px;font-size:12.5px;font-weight:700}
+footer.f{border-top:1px solid var(--ligne);background:var(--fond);color:var(--doux);padding:34px 0 46px;font-size:14.5px}footer.f a{color:var(--encre);margin-right:16px;display:inline-block;margin-bottom:6px;text-decoration:none}footer.f a:hover{text-decoration:underline}
+@media (max-width:860px){.grille{grid-template-columns:1fr;gap:6px;padding-top:26px}nav.n a.lien{display:none}}
+@media (max-width:560px){.ft{grid-template-columns:52px 1fr;gap:14px}.ft .ini{width:52px;height:52px;font-size:23px}.ft .note-r{grid-column:1/-1;justify-self:start;display:none}.ft-mob{display:flex!important}
+.c{grid-template-columns:40px 1fr auto;gap:12px}.ini{width:40px;height:40px}.hero{padding:44px 0 40px}.actions .btn{flex:1}.mesures div{padding:10px}.mesures b{font-size:17px}}
+.ft-mob{display:none;align-items:center;gap:12px;margin:16px 0 0;font-size:14.5px;color:var(--doux)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 """
 
 def pepite(score, grand=False):
-    """La pépite : un éclat d'or facetté, avec la note dedans."""
-    s = "?" if score is None else str(score)
-    coul = "#f5b700" if score is None or score >= 80 else "#f8c94a" if score >= 50 else "#f3d58b"
-    t = f'{s}<i>/100</i>' if grand else s
-    return f'''<span class="pep{' grand' if grand else ''}" role="img" aria-label="Note technique : {s} sur 100"><svg viewBox="0 0 66 60" aria-hidden="true"><path d="M14 6 44 2 62 20 58 46 34 58 8 50 2 26Z" fill="{coul}"/><path d="M14 6 30 20 44 2M30 20 62 20M30 20 34 58M30 20 2 26M30 20 8 50" stroke="#14213d" stroke-opacity=".14" stroke-width="1.5" fill="none"/><path d="M14 6 44 2 30 20Z" fill="#fff" fill-opacity=".35"/></svg><b>{t}</b></span>'''
+    """La note : un anneau qui se remplit, vert, ambre ou rouge."""
+    v = 0 if score is None else score
+    c = "var(--vert)" if v >= 80 else "var(--ambre)" if v >= 50 else "var(--rouge)"
+    t = ("?" if score is None else str(score)) + ("<i>sur 100</i>" if grand else "")
+    return f'<span class="note-r{" grand" if grand else ""}" style="--v:{v};--c:{c}" role="img" aria-label="Note technique : {"?" if score is None else score} sur 100"><b>{t}</b></span>'
 
-LOGO = '<svg width="30" height="27" viewBox="0 0 66 60" aria-hidden="true"><path d="M14 6 44 2 62 20 58 46 34 58 8 50 2 26Z" fill="#f5b700"/><path d="M14 6 44 2 30 20Z" fill="#fff" fill-opacity=".4"/></svg>'
+TEINTES = ["#2f6fdb", "#12805c", "#c2410c", "#7c3aed", "#0e7490", "#b45309", "#be185d", "#4d7c0f"]
+def initiale(s):
+    i = sum(map(ord, s["slug"])) % len(TEINTES)
+    return f'<span class="ini" style="background:{TEINTES[i]}" aria-hidden="true">{e(s["nom"][0].upper())}</span>'
+
+LOGO = '<svg width="26" height="24" viewBox="0 0 66 60" aria-hidden="true"><path d="M14 6 44 2 62 20 58 46 34 58 8 50 2 26Z" fill="#f5b700"/><path d="M14 6 44 2 30 20Z" fill="#fff" fill-opacity=".4"/></svg>'
 
 TRACK = f"""<script>(function(){{var SB='{SB}/vcs_hits',K='{ANON}';
 function ls(k,v){{try{{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}}catch(e){{return null}}}}
@@ -133,7 +164,7 @@ def page(chemin, titre, desc, corps, ld=None, image=None, noindex=False, fil=Non
 <meta property="og:type" content="website"><meta property="og:site_name" content="{NOM}"><meta property="og:title" content="{e(titre)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}"><meta property="og:locale" content="fr_FR">{og_img}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 66 60'%3E%3Cpath d='M14 6 44 2 62 20 58 46 34 58 8 50 2 26Z' fill='%23f5b700'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Familjen+Grotesk:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>{CSS}</style>{lds}</head><body>
 <header class="h"><div class="w"><a class="logo" href="{BASE}/">{LOGO}{NOM}</a><nav class="n"><a class="lien" href="{BASE}/#categories">Catégories</a><a class="lien" href="{BASE}/blog/">Blog</a><a class="lien" href="{BASE}/methode/">Méthode</a><a class="cta" href="{BASE}/inscrire/">Inscrire mon site</a></nav></div></header>
 <main>{corps}</main>
@@ -148,7 +179,7 @@ def score(s): return ANALYSES.get(s["slug"], {}).get("score")
 def lien_outil(o): return f'<a class="chip" href="{BASE}/fait-avec/{OUTILS[o][0]}/">{e(o)}</a>' if o in OUTILS else f'<span class="chip">{e(o)}</span>'
 
 def carte(s):
-    return f"""<a class="c" href="{BASE}/site/{s['slug']}/">{pepite(score(s))}<div><span class="cat">{e(s['cat'])}</span><h3>{e(s['nom'])}</h3><p>{e(s['accroche'])}</p></div></a>"""
+    return f"""<a class="c" href="{BASE}/site/{s['slug']}/">{initiale(s)}<div><h3>{e(s['nom'])}</h3><span class="cat">{e(s['cat'])}</span><p>{e(s['accroche'])}</p></div>{pepite(score(s))}</a>"""
 
 def carte_cat(slug, n):
     nom = CATEGORIES[slug][0]; p = photo(slug)
@@ -157,7 +188,7 @@ def carte_cat(slug, n):
 
 JS_ANA = """<script>
 var LIB=__LIB__;
-function pep(s){var c=s==null?'#f5b700':s>=80?'#f5b700':s>=50?'#f8c94a':'#f3d58b';return '<span class="pep grand"><svg viewBox="0 0 66 60" aria-hidden="true"><path d="M14 6 44 2 62 20 58 46 34 58 8 50 2 26Z" fill="'+c+'"/><path d="M14 6 44 2 30 20Z" fill="#fff" fill-opacity=".35"/></svg><b>'+(s==null?'?':s)+'<i>/100</i></b></span>'}
+function pep(s){var c=s>=80?'var(--vert)':s>=50?'var(--ambre)':'var(--rouge)';return '<span class="note-r grand" style="--v:'+(s||0)+';--c:'+c+'"><b>'+(s==null?'?':s)+'<i>sur 100</i></b></span>'}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 document.getElementById('fa').addEventListener('submit',function(ev){ev.preventDefault();var u=document.getElementById('u').value.trim(),r=document.getElementById('res'),b=this.querySelector('button');if(!u)return;
 b.disabled=true;r.innerHTML='<div class="res">Analyse en cours, une dizaine de secondes...</div>';
@@ -165,9 +196,9 @@ fetch('__FN__',{method:'POST',headers:{'Content-Type':'application/json'},body:J
 if(!j.ok){r.innerHTML='<div class="res">'+({url:'Cette adresse ne semble pas valide.',limite:'Vous avez fait beaucoup d\\'analyses aujourd\\'hui. Revenez demain.'}[j.raison]||'Analyse impossible pour le moment.')+'</div>';return}
 if(j.score==null){r.innerHTML='<div class="res">Nous n\\'avons pas pu lire ce site ('+esc(j.checks.erreur||'erreur')+'). Il bloque peut-être les robots, ou il est hors ligne.</div>';return}
 var ko=LIB.filter(function(l){return j.checks[l[1]]===false}),ok=LIB.filter(function(l){return j.checks[l[1]]===true});
-r.innerHTML='<div class="res"><div class="tete">'+pep(j.score)+'<div><h3 style="font-size:24px">'+esc(j.checks.titre_page||u)+'</h3><p style="margin:6px 0 0;color:#4a5568">'+ok.length+' points réussis sur '+(ok.length+ko.length)+'. Réponse du serveur : '+j.checks.temps_ms+' ms.</p></div></div>'+
+r.innerHTML='<div class="res"><div class="tete">'+pep(j.score)+'<div><h3 style="font-size:19px">'+esc(j.checks.titre_page||u)+'</h3><p style="margin:6px 0 0;color:#4a5568">'+ok.length+' points réussis sur '+(ok.length+ko.length)+'. Réponse du serveur : '+j.checks.temps_ms+' ms.</p></div></div>'+
 (ko.length?'<h3 style="margin-top:18px;font-size:20px">À corriger</h3>'+ko.map(function(l){return '<div class="ck"><span class="i ko">✕</span><div><b>'+l[2]+'</b><p>'+l[3]+'</p><p class="fix">'+esc(l[4])+'</p></div></div>'}).join(''):'<p><b>Bravo, tout est bon.</b></p>')+
-'<p style="margin-top:16px"><a class="btn sombre" href="__BASE__/inscrire/?url='+encodeURIComponent(u)+'">Inscrire ce site gratuitement</a></p></div>';window.pwHit&&pwHit('analyse',u)}).catch(function(){b.disabled=false;r.innerHTML='<div class="res">Connexion impossible. Réessayez.</div>'})});
+'<p style="margin-top:16px"><a class="btn" href="__BASE__/inscrire/?url='+encodeURIComponent(u)+'">Inscrire ce site gratuitement</a></p></div>';window.pwHit&&pwHit('analyse',u)}).catch(function(){b.disabled=false;r.innerHTML='<div class="res">Connexion impossible. Réessayez.</div>'})});
 </script>"""
 
 def build():
@@ -186,15 +217,20 @@ def build():
     # ---------- accueil ----------
     cats_html = "".join(carte_cat(k, len(v)) for k, v in sorted(par_cat.items(), key=lambda kv: -len(kv[1])))
     outils_html = "".join(lien_outil(o) for o in OUTILS)
-    acc = f"""<section class="hero"><div class="w"><h1>Les pépites du web français, analysées sur 17 points.</h1>
-<p class="sous">Des sites utiles, vérifiés un par un, notés sur 100 et commentés par de vrais visiteurs. Testez aussi le vôtre, gratuitement et sans inscription.</p>
-<form class="ana" id="fa"><label for="u" class="hp">Adresse du site à analyser</label><input id="u" type="text" inputmode="url" placeholder="Adresse de votre site, par exemple monsite.fr" autocomplete="url" required><button type="submit">Analyser</button></form>
-<small>Sécurité, vitesse, mobile, référencement, mentions légales : le résultat en une dizaine de secondes.</small><div id="res" aria-live="polite"></div></div></section>
-<section class="bloc"><div class="w"><h2>Les pépites de l'annuaire</h2><p class="intro">Chaque site est vérifié avant publication, puis analysé automatiquement. Les avis sont publiés seulement après confirmation par e-mail.</p>
+    acc = f"""<section class="hero"><div class="w"><h1>Les meilleurs sites français, vérifiés et notés.</h1>
+<p class="sous">Chaque site est analysé sur 17 points et commenté par de vrais visiteurs. Testez aussi le vôtre, gratuitement et sans inscription.</p>
+<form class="ana" id="fa"><label for="u" class="hp">Adresse du site à analyser</label><input id="u" type="text" inputmode="url" placeholder="monsite.fr" autocomplete="url" required><button type="submit">Analyser</button></form>
+<small>Sécurité, vitesse, mobile, référencement, mentions légales : le résultat en une dizaine de secondes.</small><div id="res" aria-live="polite"></div>
+<p class="ou">ou <a href="#annuaire">parcourez l'annuaire</a></p></div></section>
+<div class="w"><div class="stats"><div><b>{len(sites)}</b>sites vérifiés</div><div><b>17</b>points analysés par site</div><div><b>100 %</b>des avis confirmés par e-mail</div><div><b>0 €</b>pour inscrire son site</div></div></div>
+<section class="bloc" id="annuaire"><div class="w"><h2>Les pépites de l'annuaire</h2><p class="intro">Des sites vérifiés un par un avant publication, puis analysés automatiquement.</p>
 <div class="cartes">{''.join(carte(s) for s in sites)}</div></div></section>
-<section class="bloc" id="categories" style="background:var(--fond)"><div class="w"><h2>Parcourir par catégorie</h2><p class="intro">Douze catégories pour trouver le bon site, de l'outil en ligne gratuit aux démarches administratives.</p><div class="cats">{cats_html}</div></div></section>
-<section class="bloc"><div class="w lect"><h2>Ils ont été faits avec</h2><p class="intro">Chaque propriétaire peut citer et remercier les outils qui l'ont aidé à construire son site. Découvrez les sites faits avec chaque outil.</p><div class="chips">{outils_html}</div>
-<h2 style="margin-top:40px">Votre site mérite d'y être ?</h2><p>L'inscription est gratuite. Votre fiche présente votre site, ses points forts, les outils que vous avez utilisés, sa note technique avec les points à améliorer, et les avis de vos visiteurs.</p><p><a class="btn sombre" href="{BASE}/inscrire/">Inscrire mon site</a></p></div></section>
+<section class="bloc" id="categories" style="background:var(--fond)"><div class="w"><h2>Parcourir par catégorie</h2><p class="intro">De l'outil en ligne gratuit aux démarches administratives, trouvez le bon site en deux clics.</p><div class="cats">{cats_html}</div></div></section>
+<section class="bloc"><div class="w"><h2>Comment ça marche</h2><p class="intro">Pépite web ne se contente pas de lister des sites : il les vérifie, les mesure et laisse la parole aux vrais visiteurs.</p>
+<div class="etapes"><div><b>Le site est inscrit</b><p>Son propriétaire le présente gratuitement, avec les outils qui l'ont aidé à le construire.</p></div><div><b>Nous le vérifions</b><p>Chaque site est contrôlé avant publication : en ligne, sérieux, utile.</p></div><div><b>Il est analysé</b><p>17 vérifications automatiques donnent une note sur 100, refaite régulièrement.</p></div><div><b>Les visiteurs donnent leur avis</b><p>Chaque avis est confirmé par e-mail avant d'être publié.</p></div></div></div></section>
+<section class="bloc" style="padding-top:10px"><div class="w"><div class="pro"><div><h2>Vous avez un site ? Faites-le connaître.</h2><p>Inscrivez-le gratuitement : il gagne une fiche complète, un lien vers votre site, et un audit qui vous dit exactement quoi améliorer.</p><p style="margin-bottom:0"><a class="btn or" href="{BASE}/inscrire/">Inscrire mon site gratuitement</a></p></div>
+<ul><li>Une fiche détaillée avec un lien vers votre site</li><li>Votre note sur 100 et la liste des corrections à faire</li><li>Des avis vérifiés de vos visiteurs</li><li>Un badge à afficher sur votre site</li><li>Votre site dans la page de chaque outil cité</li></ul></div></div></section>
+<section class="bloc" style="padding-top:10px"><div class="w lect"><h2>Ils ont été faits avec</h2><p class="intro">Les propriétaires citent et remercient les outils qui les ont aidés. Découvrez les sites faits avec chacun.</p><div class="chips">{outils_html}</div></div></section>
 {JS_ANA.replace('__LIB__', lib).replace('__FN__', FN).replace('__BASE__', BASE)}"""
     hp = photo("accueil")
     ecrire("/", page("/", "Pépite web : annuaire de sites français analysés et notés sur 100", "Pépite web : l'annuaire des meilleurs sites français, analysés sur 17 points, notés sur 100 et commentés par de vrais visiteurs. Analysez votre site gratuitement.", acc,
@@ -228,8 +264,9 @@ def build():
         cat_slug = SLUG_CAT[s["cat"]]
         badge = f'<a href="{DOMAIN}{BASE}/site/{s["slug"]}/"><img src="{FN}?badge={s["slug"]}" alt="Note {NOM}" width="168" height="28"></a>'
         corps = f"""<section class="fiche-tete"><div class="w"><p class="fil"><a href="{BASE}/">Accueil</a> › <a href="{BASE}/categorie/{cat_slug}/">{e(s['cat'])}</a> › {e(s['nom'])}</p>
-<div class="ft">{pepite(sc, True)}<div><h1>{e(s['nom'])}</h1><p class="acc">{e(s['accroche'])}</p>
-<a class="btn" href="{s['url']}/?utm_source=pepiteweb" target="_blank" rel="noopener" data-sortie="{s['slug']}">Visiter {e(s['url'].split('//')[1])}</a> <span id="moy" style="margin-left:10px;color:var(--doux)"></span></div></div></div></section>
+<div class="ft">{initiale(s)}<div><h1>{e(s['nom'])}</h1><div class="cat">{e(s['cat'])} · {e(s['url'].split('//')[1])}</div></div>{pepite(sc, True)}</div>
+<div class="ft-bas"><div class="ft-mob">{pepite(sc)}<span>Note technique sur 100, sur 17 points vérifiés</span></div><p class="acc" style="margin-top:14px">{e(s['accroche'])}</p>
+<div class="actions"><a class="btn" href="{s['url']}/?utm_source=pepiteweb" target="_blank" rel="noopener" data-sortie="{s['slug']}">Visiter le site</a><a class="btn clair" href="#avis">Donner mon avis</a><span id="moy" style="color:var(--doux);font-size:15px"></span></div></div></div></section>
 <div class="w grille"><div>
 <h2>Présentation de {e(s['nom'])}</h2>{s['texte']}
 {"<p class=note>" + " ".join(transp) + "</p>" if transp else ""}
@@ -244,7 +281,7 @@ def build():
 <label for="t">Votre avis<small>Ce que le site vous a apporté, ce qui pourrait être mieux. 40 caractères minimum.</small></label><textarea id="t" name="texte" maxlength="2000" rows="5" required></textarea>
 <label for="p">Votre prénom</label><input id="p" name="prenom" maxlength="40" autocomplete="given-name" required>
 <label for="m">Votre e-mail<small>Pour confirmer que l'avis vient bien de vous. Il n'est jamais affiché.</small></label><input id="m" name="email" type="email" maxlength="160" autocomplete="email" required>
-<p><button class="btn sombre" type="submit" style="margin-top:16px">Envoyer mon avis</button></p><p class="msg" id="mav" role="status" aria-live="polite"></p></form>
+<p><button class="btn" type="submit" style="margin-top:16px">Envoyer mon avis</button></p><p class="msg" id="mav" role="status" aria-live="polite"></p></form>
 </div><aside>
 <div class="boite"><h3>En bref</h3><p style="margin:0">Catégorie : <a href="{BASE}/categorie/{cat_slug}/">{e(s['cat'])}</a><br>Note technique : {sc if sc is not None else "?"}/100<br>Dernière analyse : {date_fr(a['checked_at']) if a else "à venir"}</p></div>
 <div class="boite"><h3>Vous êtes le propriétaire ?</h3><p style="margin:0 0 6px;font-size:15px">Affichez votre note sur votre site :</p>{badge}<code class="emb">{e(badge)}</code></div>
@@ -276,7 +313,7 @@ else m.textContent={{contact:'Vérifiez votre prénom et votre e-mail.',court:'V
         autres = "".join(f'<a class="chip" href="{BASE}/categorie/{x}/">{e(CATEGORIES[x][0])}</a>' for x in CATEGORIES if x != k)
         corps = f"""<div class="w"><p class="fil"><a href="{BASE}/">Accueil</a> › {e(nom)}</p><h1 style="font-size:clamp(32px,5vw,50px);margin:16px 0 14px">{e(titre.split(' : ')[0])}</h1>
 {img}<p class="intro" style="font-size:18px">{e(intro)}</p>
-{('<div class="cartes">' + ''.join(carte(s) for s in lst) + '</div>') if lst else f'<p><b>Aucun site dans cette catégorie pour l\'instant.</b> Votre site a sa place ici ? L\'inscription est gratuite.</p><p><a class="btn sombre" href="{BASE}/inscrire/">Inscrire mon site</a></p>'}
+{('<div class="cartes">' + ''.join(carte(s) for s in lst) + '</div>') if lst else f'<p><b>Aucun site dans cette catégorie pour l\'instant.</b> Votre site a sa place ici ? L\'inscription est gratuite.</p><p><a class="btn" href="{BASE}/inscrire/">Inscrire mon site</a></p>'}
 <h2 style="font-size:26px;margin:44px 0 12px">Les autres catégories</h2><div class="chips" style="margin-bottom:60px">{autres}</div></div>"""
         ld = [{"@context":"https://schema.org","@type":"CollectionPage","name":titre,"description":desc,"url":f"{DOMAIN}{BASE}/categorie/{k}/",
                **({"image":{"@type":"ImageObject","url":f"{DOMAIN}{p['base']}.jpg","width":p["w"],"height":p["h"],"caption":alt}} if p else {}),
@@ -289,7 +326,7 @@ else m.textContent={{contact:'Vérifiez votre prénom et votre e-mail.',court:'V
         lst = [s for s in sites if o in s.get("outils", [])]
         corps = f"""<div class="w lect"><p class="fil"><a href="{BASE}/">Accueil</a> › Fait avec {e(o)}</p><h1 style="font-size:clamp(32px,5vw,48px);margin:16px 0 12px">Les sites faits avec {e(o)}</h1>
 <p class="intro" style="font-size:18px"><a href="{url}" rel="noopener" target="_blank">{e(o)}</a> est {e(phrase)} Voici les sites de l'annuaire dont les propriétaires disent avoir utilisé {e(o)}, avec leur note technique et leurs avis.</p></div>
-<div class="w"><div class="cartes" style="margin-bottom:30px">{''.join(carte(s) for s in lst)}</div><p class="intro">Vous avez construit votre site avec {e(o)} ? Inscrivez-le et citez-le dans la partie « Fait avec » de votre fiche.</p><p style="margin-bottom:60px"><a class="btn sombre" href="{BASE}/inscrire/">Inscrire mon site</a></p></div>"""
+<div class="w"><div class="cartes" style="margin-bottom:30px">{''.join(carte(s) for s in lst)}</div><p class="intro">Vous avez construit votre site avec {e(o)} ? Inscrivez-le et citez-le dans la partie « Fait avec » de votre fiche.</p><p style="margin-bottom:60px"><a class="btn" href="{BASE}/inscrire/">Inscrire mon site</a></p></div>"""
         ecrire(f"/fait-avec/{slug}/", page(f"/fait-avec/{slug}/", f"Sites faits avec {o} : exemples et analyses | {NOM}", f"Découvrez des sites français construits avec {o}, analysés sur 17 points et notés sur 100 par {NOM}.", corps, fil=[("Accueil", "/"), (f"Fait avec {o}", f"/fait-avec/{slug}/")]))
         urls.append(f"/fait-avec/{slug}/")
 
@@ -332,7 +369,7 @@ else m.textContent={{contact:'Vérifiez votre prénom et votre e-mail.',court:'V
 <label for="outils">Fait avec<small>Les outils qui vous ont aidé, séparés par des virgules : par exemple Claude, Supabase, WordPress, Canva.</small></label><input id="outils" name="outils" maxlength="400">
 <label for="merci">Un mot de remerciement (facultatif)<small>Pour remercier un outil, une personne ou une communauté qui vous a aidé. Il sera affiché sur votre fiche.</small></label><textarea id="merci" name="merci" rows="3" maxlength="600"></textarea>
 <label for="email">Votre e-mail<small>Pour vous prévenir de la publication. Il n'est jamais affiché.</small></label><input id="email" name="email" type="email" maxlength="160" autocomplete="email" required>
-<p><button class="btn sombre" type="submit" style="margin-top:18px">Inscrire mon site</button></p><p class="msg" id="mi" role="status" aria-live="polite"></p>
+<p><button class="btn" type="submit" style="margin-top:18px">Inscrire mon site</button></p><p class="msg" id="mi" role="status" aria-live="polite"></p>
 <p style="font-size:14px;color:var(--doux)">En envoyant ce formulaire, vous acceptez que ces informations soient utilisées pour créer votre fiche. Voir la <a href="{BASE}/confidentialite/">politique de confidentialité</a>.</p></form>
 <h2 style="font-size:26px;margin:40px 0 10px">Et ensuite ?</h2><p>Votre site est analysé tout de suite et vous recevez sa note par e-mail. Nous vérifions ensuite qu'il est sérieux et en ligne, puis nous publions sa fiche et vous envoyons le lien. Vous pourrez afficher votre note sur votre site grâce à un badge.</p>
 <p style="margin-bottom:60px">Bientôt : un article complet sur votre site dans notre blog, en option.</p></div>
@@ -355,7 +392,7 @@ else m.textContent={{url:'Vérifiez l\\'adresse du site.',email:'Vérifiez votre
 <p>Cette note ne dit pas si un site est utile ou agréable : ce sont les avis des visiteurs qui le disent. Elle mesure ce qu'un robot peut vérifier objectivement : la sécurité, la rapidité, l'adaptation au mobile, les bases du référencement et la transparence. Un point qui n'a pas pu être vérifié, par exemple parce que le serveur ne répond pas à une demande, n'est pas compté.</p>
 {lignes}
 <h2>Les avis des visiteurs</h2><p>Un avis n'est publié qu'après un clic sur le lien de confirmation reçu par e-mail, pour s'assurer qu'il vient d'une vraie personne. Une même adresse ne peut laisser qu'un avis par site. Les avis qui ne respectent pas la loi ou visent une personne sont retirés.</p>
-<h2>L'analyse gratuite</h2><p>Tout le monde peut analyser n'importe quel site depuis la page d'accueil, sans inscription. Le résultat s'affiche tout de suite, avec ce qu'il faut corriger. Rien n'est publié tant que le propriétaire n'inscrit pas son site.</p><p style="margin-bottom:60px"><a class="btn sombre" href="{BASE}/">Analyser un site</a></p></article>"""
+<h2>L'analyse gratuite</h2><p>Tout le monde peut analyser n'importe quel site depuis la page d'accueil, sans inscription. Le résultat s'affiche tout de suite, avec ce qu'il faut corriger. Rien n'est publié tant que le propriétaire n'inscrit pas son site.</p><p style="margin-bottom:60px"><a class="btn" href="{BASE}/">Analyser un site</a></p></article>"""
     ecrire("/methode/", page("/methode/", f"Notre méthode : 17 vérifications pour noter un site sur 100 | {NOM}", f"Comment {NOM} calcule la note technique des sites : 17 vérifications sur la sécurité, la vitesse, le mobile, le référencement et la confiance.", corps, fil=[("Accueil", "/"), ("Notre méthode", "/methode/")]))
     urls.append("/methode/")
 
