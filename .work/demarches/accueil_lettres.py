@@ -34,9 +34,6 @@ blocs = "".join(f'<section class="lt-cat"><h2>{E(n)}</h2><div class="grid">' + "
 # 10 déc 2026 (Jeremy) : pages « Résilier [marque] »
 RES = [("basic-fit", "Basic-Fit"), ("fitness-park", "Fitness Park"), ("neoness", "Neoness"), ("keep-cool", "Keep Cool"), ("l-orange-bleue", "L'Orange Bleue"), ("free", "Free"), ("sfr", "SFR"), ("bouygues-telecom", "Bouygues Telecom"), ("orange", "Orange"), ("canal-plus", "Canal+"), ("red-by-sfr", "RED by SFR"), ("sosh", "Sosh"), ("l-appart-fitness", "L'Appart Fitness"), ("on-air", "On Air"), ("vita-liberte", "Vita Liberté")]
 blocs += ('<section class="lt-cat"><h2>Résilier un abonnement, par marque</h2><div class="grid">' + "".join(f'<a class="card" href="/resilier/{sl}/" data-q="{E(("résilier résiliation abonnement " + nm).lower())}"><b>Résilier {E(nm)}</b><span>Préavis, adresse et lettre prête</span></a>' for sl, nm in RES) + '</div></section>')
-blocs += ('<section class="lt-cat"><h2>Emploi : CV et candidature</h2><div class="grid">'
-          '<a class="card" href="https://cvlibre.com/creer-un-cv/" data-q="cv curriculum vitae créer mon cv"><b>Créer mon CV</b><span>Gratuit, 33 modèles, en PDF</span></a>'
-          '<a class="card" href="https://cvlibre.com/lettre-de-motivation/" data-q="lettre de motivation candidature"><b>Lettre de motivation</b><span>Gratuite, prête à télécharger en PDF</span></a></div></section>')
 
 n = len(modeles)
 MAIN = f'''<main class="wrap">

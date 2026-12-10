@@ -2,7 +2,7 @@
 import os, re, datetime
 SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
 os.chdir(SITE)
-# 10 déc 2026 (Jeremy) : le CV et la lettre de motivation sont repartis sur cvlibre.com ; leurs pages ici sont des redirections, on ne les réécrit plus.
+# 10 déc 2026 (Jeremy, 23h55) : plus de CV ni de lettre de motivation (CVLibre fermé) ; leurs pages ici redirigent vers l'accueil, on ne les réécrit plus, et aucun lien vers cvlibre.com.
 def W(p, s):
     if os.path.exists(p) and 'http-equiv="refresh"' in open(p, encoding="utf-8").read(): return
     W(p, s)
@@ -45,7 +45,7 @@ pages.sort(key=lambda u: (u != "/", not u.startswith("/modeles/"), u))
 d = datetime.date.today().isoformat()
 open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>https://pdfdemarches.fr{u}</loc><lastmod>{d}</lastmod></url>\n" for u in pages) + "</urlset>\n")
 mod = [u for u in pages if u.startswith("/modeles/") and u != "/modeles/"]
-open("llms.txt", "w").write("# PDF Démarches\n\n> Modèles de lettres et de courriers gratuits, à remplir en ligne et à télécharger en PDF, sans inscription : résiliation, attestation sur l'honneur, autorisation parentale, procuration, préavis de logement, réclamation, recours CAF et CPAM. Le CV et la lettre de motivation sont sur cvlibre.com.\n\n## Modèles de lettres\n" + "".join(f"- https://pdfdemarches.fr{u}\n" for u in mod) + "\n## Emploi (sur CVLibre, site partenaire)\n- https://cvlibre.com/creer-un-cv/\n- https://cvlibre.com/lettre-de-motivation/\n\n## Résilier un abonnement, par marque\n" + "".join(f"- https://pdfdemarches.fr{u}\n" for u in pages if u.startswith("/resilier/")))
+open("llms.txt", "w").write("# PDF Démarches\n\n> Modèles de lettres et de courriers gratuits, à remplir en ligne et à télécharger en PDF, sans inscription : résiliation, attestation sur l'honneur, autorisation parentale, procuration, préavis de logement, réclamation, recours CAF et CPAM.\n\n## Modèles de lettres\n" + "".join(f"- https://pdfdemarches.fr{u}\n" for u in mod) + "\n## Résilier un abonnement, par marque\n" + "".join(f"- https://pdfdemarches.fr{u}\n" for u in pages if u.startswith("/resilier/")))
 rb = open("robots.txt").read(); open("robots.txt", "w").write("\n".join(l for l in rb.split("\n") if "sitemap-news" not in l))
 print(len(pages), "pages dans le sitemap")
 
