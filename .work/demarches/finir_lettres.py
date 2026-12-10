@@ -85,3 +85,22 @@ c = open("assets/consent.js", encoding="utf-8").read()
 c = c.replace('if (Date.now() - t < 60 * 864e5 || document.getElementById("dm-avis")) return;', 'if (document.getElementById("dm-avis")) return; // 10 déc 2026 : à chaque document')
 c = c.replace("if (window.dmAvis && Date.now() - dejaAvis >= 60 * 864e5) window.dmAvis(2500);", "if (window.dmAvis) window.dmAvis(2500);")
 open("assets/consent.js", "w", encoding="utf-8").write(c)
+
+# 7. CV présenté comme les modèles de lettres (fil d'Ariane, titre, introduction) et aperçu en direct sur téléphone (Jeremy, 10 déc 2026 19h32)
+p = "creer-un-cv/index.html"; s = open(p, encoding="utf-8").read()
+if 'class="crumbs"' not in s:
+    s = s.replace('<h1 class="sr-only" style="position:absolute;left:-9999px">Créer mon CV</h1>',
+        '<nav class="crumbs cv-crumbs" aria-label="Fil d\'Ariane"><a href="/">Accueil</a> › <span>Créer mon CV</span></nav>'
+        '<h1 class="cv-h1">Créer mon CV gratuit</h1><p class="cv-lead">Remplissez vos informations, votre CV se met en page en direct. Téléchargez-le en PDF, sans inscription et sans filigrane.</p>', 1)
+if "cv-mini" not in s:
+    s = s.replace("</body>", '''<style>.cv-crumbs{font-size:15px;color:var(--ink-2);margin:16px 0 6px}.cv-crumbs a{color:var(--ink-2)}.cv-h1{font-family:var(--head);font-size:2rem;line-height:1.15;margin:4px 0 8px}.cv-lead{font-size:1.1rem;color:var(--ink-2);margin:0 0 14px}
+@media (max-width:960px){body[data-tab="edit"] .preview-col{display:block!important;position:fixed;right:10px;bottom:92px;width:118px;height:190px;z-index:45;background:#fff;border-radius:8px;box-shadow:0 6px 24px rgba(23,32,51,.28);overflow:hidden;cursor:pointer}
+body[data-tab="edit"] .preview-col>*:not(.preview-outer){display:none!important}body[data-tab="edit"] .preview-outer{padding:0!important;border:0!important;border-radius:0!important;max-height:168px;overflow:hidden}
+body[data-tab="edit"] .preview-col::after{content:"Aperçu";position:absolute;left:0;right:0;bottom:0;background:rgba(23,32,51,.85);color:#fff;font:700 12px/1.9 var(--body);text-align:center}}</style>
+<script>/* cv-mini : aperçu en direct en miniature pendant la saisie sur téléphone ; un appui ouvre l'aperçu complet */(function(){var c=document.querySelector(".preview-col");if(!c)return;c.addEventListener("click",function(e){if(document.body.getAttribute("data-tab")!=="edit")return;e.preventDefault();var t=document.getElementById("tab-view");if(t)t.click();window.scrollTo(0,0)},true);function r(){try{window.dispatchEvent(new Event("resize"))}catch(x){}}setTimeout(r,300);setTimeout(r,1200);document.addEventListener("click",function(e){if(e.target&&e.target.closest&&e.target.closest("#tab-edit,#tab-view"))setTimeout(r,60)})})();</script>
+</body>''', 1)
+open(p, "w", encoding="utf-8").write(s)
+p = "creer-un-cv/index.html"; s = open(p, encoding="utf-8").read()
+s = s.replace('<small style="display:block;margin-top:4px;font-size:12px;color:#5b6472">Lien trop long ? Raccourcissez-le gratuitement avec Hoplien</small>', "")
+s = s.replace("details:has(#tailor),#tailor{display:none!important}", "details:has(#tailor),#tailor,.rw{display:none!important}")
+open(p, "w", encoding="utf-8").write(s)
