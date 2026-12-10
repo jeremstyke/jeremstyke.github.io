@@ -1,7 +1,7 @@
-/* HitLoop : appels au serveur et session */
+/* SurfSwap : appels au serveur et session */
 (function () {
   var API = "https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/hitloop";
-  var KEY = "hitloop.t";
+  var KEY = "surfswap.t";
   function tok() { try { return localStorage.getItem(KEY) || ""; } catch (e) { return ""; } }
   function setTok(t) { try { t ? localStorage.setItem(KEY, t) : localStorage.removeItem(KEY); } catch (e) {} }
   function call(action, data) {

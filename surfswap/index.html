@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HitLoop: free traffic exchange, get real visits to your site</title>
-<meta name="description" content="HitLoop is a free traffic exchange. View other members' sites for 15 seconds, earn credits, and get visits to your own website, offer or blog in return.">
-<link rel="canonical" href="https://jeremstyke.github.io/hitloop/">
+<title>SurfSwap: free traffic exchange, get real visits to your site</title>
+<meta name="description" content="SurfSwap is a free traffic exchange. View other members' sites for 15 seconds, earn credits, and get visits to your own website, offer or blog in return.">
+<link rel="canonical" href="https://jeremstyke.github.io/surfswap/">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/app.css?v=1">
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="logo" href="./"><img src="assets/logo.svg" alt="" width="30" height="30">HitLoop</a>
+  <a class="logo" href="./"><img src="assets/logo.svg" alt="" width="30" height="30">SurfSwap</a>
   <nav class="nav"><a class="btn small ghost" id="nav-login" href="#join">Log in</a><button class="btn small ghost" id="nav-out" hidden>Log out</button></nav>
 </div></header>
 
 <main id="landing">
   <section class="hero"><div class="wrap">
     <h1>Show your site. Get visits back.</h1>
-    <p>HitLoop is a free traffic exchange. Look at other members' sites for a few seconds, earn credits, and spend them to send visitors to your own website, offer or blog.</p>
+    <p>SurfSwap is a free traffic exchange. Look at other members' sites for a few seconds, earn credits, and spend them to send visitors to your own website, offer or blog.</p>
     <a class="btn" href="#join">Create my free account</a>
     <div class="loopline"><span>Free to join</span><span>10 credits to start</span><span>No software to install</span></div>
   </div></section>
@@ -151,7 +151,7 @@
     var rec = 0; (me.sites || []).forEach(function (s) { rec += s.views_received; });
     $("d-received").textContent = rec;
     $("d-email").textContent = "Logged in as " + me.email;
-    $("d-ref").value = "https://jeremstyke.github.io/hitloop/?ref=" + me.id;
+    $("d-ref").value = "https://jeremstyke.github.io/surfswap/?ref=" + me.id;
     $("d-refs").textContent = (me.referrals || 0) + " joined so far.";
     $("d-none").hidden = (me.sites || []).length > 0;
     $("d-sites").innerHTML = (me.sites || []).map(function (s) {
@@ -168,7 +168,7 @@
       var save = function () { HL.call("site_options", { id: id, seconds: +sec.value, unique: uq.checked }).then(load); };
       sec.onchange = save; uq.onchange = save;
       el.querySelector(".o-st").onclick = function () { HL.call("site_status", { id: id, status: this.textContent === "Pause" ? "paused" : "active" }).then(load); };
-      el.querySelector(".o-del").onclick = function () { if (confirm("Remove this site from HitLoop?")) HL.call("delete_site", { id: id }).then(load); };
+      el.querySelector(".o-del").onclick = function () { if (confirm("Remove this site from SurfSwap?")) HL.call("delete_site", { id: id }).then(load); };
     });
   }
   function load() {
