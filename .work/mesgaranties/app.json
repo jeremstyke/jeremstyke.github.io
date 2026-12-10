@@ -1,0 +1,52 @@
+{
+  "expo": {
+    "name": "Mes garanties",
+    "slug": "mesgaranties",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "mesgaranties",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F4F1EB"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "fr.mesgaranties.app",
+      "buildNumber": "1",
+      "infoPlist": {
+        "NSCameraUsageDescription": "L'appareil photo sert à photographier vos tickets de caisse et factures.",
+        "NSPhotoLibraryUsageDescription": "Vos photos servent à ajouter un ticket de caisse ou une facture déjà enregistré.",
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "web": {
+      "output": "single",
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "L'appareil photo sert à photographier vos tickets de caisse et factures.",
+          "photosPermission": "Vos photos servent à ajouter un ticket de caisse ou une facture déjà enregistré."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#1F5C4A"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": false,
+      "baseUrl": "/mesgaranties"
+    }
+  }
+}
