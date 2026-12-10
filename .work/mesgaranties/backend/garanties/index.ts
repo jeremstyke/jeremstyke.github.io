@@ -6,9 +6,8 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 const IA = "https://qr-logo-ia-production.up.railway.app";
-// CORS : seulement pour l'aperçu web de l'app (l'app iPhone n'en a pas besoin)
-const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type", "Access-Control-Allow-Methods": "POST,OPTIONS" };
-const J = (o: unknown, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { ...CORS, "Content-Type": "application/json" } });
+// Pas de CORS : seule l'app iPhone appelle cette fonction (les navigateurs sont refusés)
+const J = (o: unknown, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json" } });
 
 async function cfg(k: string) {
   const { data } = await db.from("tm_cfg").select("v").eq("k", k).maybeSingle();
@@ -21,7 +20,6 @@ async function hash(s: string) {
 const mois = () => new Date().toISOString().slice(0, 7);
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
   if (req.method === "GET") return J({ ok: true });
   if (req.method !== "POST") return J({ error: "inconnu" }, 404);
   let b: any; try { b = await req.json(); } catch { return J({ error: "format" }, 400); }
