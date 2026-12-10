@@ -32,7 +32,7 @@ for r, _, fs in os.walk("."):
     for f in fs:
         if not f.endswith(".html"): continue
         p = os.path.join(r, f); s = open(p, encoding="utf-8").read(); o = s
-        s = s.replace("consent.js?v=20261210a", "consent.js?v=20261210q").replace("consent.js?v=20261210m", "consent.js?v=20261210q").replace("app.js?v=13e", "app.js?v=13f")
+        s = s.replace("consent.js?v=20261210a", "consent.js?v=20261210r").replace("consent.js?v=20261210m", "consent.js?v=20261210r").replace("consent.js?v=20261210q", "consent.js?v=20261210r").replace("app.js?v=13e", "app.js?v=13f")
         if s != o: open(p, "w", encoding="utf-8").write(s)
         if f == "index.html" and 'http-equiv="refresh"' not in s and not re.search(r'name="robots" content="[^"]*noindex', s):
             u = "/" + r[2:] + "/" if r != "." else "/"
@@ -64,18 +64,18 @@ m = open("modeles/index.html", encoding="utf-8").read()
 m = re.sub(r'<div class="box"><b>Option IA :</b>.*?</div>\s*', "", m, flags=re.S)
 open("modeles/index.html", "w", encoding="utf-8").write(m)
 
-# 5. Pas de publicité pour l'instant (Jeremy, 10 déc 2026 19h10) : plus de script AdSense, ni de fenêtre cookies
+# 5. Publicité AdSense (Jeremy, 10 déc 2026 21h46 : « mets la bannière AdSense, 1 par page ») : script dans le head de chaque page qui charge consent.js
+#    (pas les redirections), une seule bannière par page placée par consent.js. Le CV reste sans pub (plantages sur iPhone, 8 déc).
 c = open("assets/consent.js", encoding="utf-8").read()
-if "SANS_PUB" not in c:
-    c = c.replace("    window.dmAbonne = abo;\n", "    window.dmAbonne = abo;\n    abo = true; // SANS_PUB : 10 déc 2026, pas de pub ni de fenêtre cookies pour l'instant (remettre pour relancer AdSense)\n")
+c = re.sub(r"    abo = true; // SANS_PUB[^\n]*\n", "", c)
 open("assets/consent.js", "w", encoding="utf-8").write(c)
+ADS = '<script>(window.adsbygoogle=window.adsbygoogle||[]).pauseAdRequests=1</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8638687738606649" crossorigin="anonymous"></script>'
 for r, _, fs in os.walk("."):
     for f in fs:
         if not f.endswith(".html"): continue
         p = os.path.join(r, f); s = open(p, encoding="utf-8").read(); o = s
-        s = s.replace("<script>(window.adsbygoogle=window.adsbygoogle||[]).pauseAdRequests=1</script>", "")
-        s = re.sub(r'<script async src="https://pagead2\.googlesyndication\.com/[^"]*" crossorigin="anonymous"></script>', "", s)
-        s = re.sub(r'<ins class="adsbygoogle".*?</ins>\s*(<script>\(adsbygoogle[^<]*</script>)?', "", s, flags=re.S)
+        if "/assets/consent.js" in s and "googlesyndication.com/pagead/js/adsbygoogle.js" not in s and 'http-equiv="refresh"' not in s:
+            s = re.sub(r'(<script defer src="/assets/track\.js[^"]*"></script>)', lambda m: m.group(1) + ADS, s, count=1)
         if s != o: open(p, "w", encoding="utf-8").write(s)
 p = "creer-un-cv/index.html"; s = open(p, encoding="utf-8").read()
 s = re.sub(r"<script>/\* 8 déc 2026 : sur iPhone[^<]*googlesyndication[^<]*</script>", "<script>window.dmNoAds=1</script>", s)
