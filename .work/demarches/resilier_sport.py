@@ -133,7 +133,7 @@ title="Résilier Neoness : préavis, adresse et lettre gratuite (2026)",
 desc="Résilier Neoness : par lettre, par e-mail au club ou au support, préavis de 4 semaines, motifs à 30 km, rétractation. Lettre de résiliation gratuite à remplir.",
 h1="Résilier son abonnement Neoness",
 lead="Les règles des conditions générales Neoness 2026, la date de fin à prévoir et une lettre de résiliation prête à remplir.",
-pre={"dest": "Neoness [nom de votre club]\nAdresse de votre club", "contrat": "d'abonnement Neoness", "ref": "", "motif": ""},
+pre={"dest": "Neoness\nService clients\nBP 75\n93103 Montreuil Cedex", "contrat": "d'abonnement Neoness", "ref": "", "motif": ""},
 bref=[("Préavis", "4 semaines à partir de la réception"),
       ("Engagement", "52 semaines (Access, Prime), 24 semaines (Platinium) ou aucun"),
       ("Comment", "Lettre, e-mail au club ou à support@neoness-forme.com"),
@@ -274,6 +274,9 @@ body="""
 <li>une <b>maladie</b> ou un arrêt médical qui empêche durablement la pratique du sport.</li>
 </ul>
 <p>Joignez toujours le justificatif (attestation de l'employeur, justificatif de domicile, certificat médical) et citez le motif dans la case « Motif » de la lettre. En cas de refus, la recommandation n° 87-03 de la Commission des clauses abusives sur les clubs de sport considère qu'un consommateur doit pouvoir résilier pour un motif sérieux et légitime : vous pouvez la citer dans un second courrier.</p>
+
+<h2>Exemple de motif à écrire</h2>
+<p>Dans la case « Motif » de la lettre, restez factuel et précis. Par exemple : « en raison de ma mutation professionnelle à Bordeaux à compter du 1er mars, ville où aucun club L'Orange Bleue n'est accessible ; vous trouverez ci-joint l'attestation de mon employeur ». Ou : « pour raison médicale m'interdisant la pratique sportive, certificat médical joint ». Sans motif, laissez la case vide : la lettre demande alors la résiliation à l'issue du préavis.</p>
 
 <h2>La rétractation</h2>
 <p>Si vous vous êtes inscrit <b>sur le site</b> de L'Orange Bleue ou par téléphone, vous avez 14 jours à partir de l'inscription pour renoncer. Une inscription signée au club n'ouvre pas ce droit.</p>

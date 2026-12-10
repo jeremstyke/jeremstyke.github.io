@@ -31,6 +31,9 @@ def carte(m):
     return f'<a class="card" href="/modeles/{m}/" data-q="{E((titres[m] + " " + cartes[m]).lower())}"><b>{E(titres[m])}</b><span>{E(cartes[m])}</span></a>'
 
 blocs = "".join(f'<section class="lt-cat"><h2>{E(n)}</h2><div class="grid">' + "".join(carte(m) for m in l if m in titres) + "</div></section>" for n, l in CATS)
+# 10 déc 2026 (Jeremy) : pages « Résilier [marque] »
+RES = [("basic-fit", "Basic-Fit"), ("fitness-park", "Fitness Park"), ("neoness", "Neoness"), ("keep-cool", "Keep Cool"), ("l-orange-bleue", "L'Orange Bleue"), ("free", "Free"), ("sfr", "SFR"), ("bouygues-telecom", "Bouygues Telecom"), ("orange", "Orange"), ("canal-plus", "Canal+")]
+blocs += ('<section class="lt-cat"><h2>Résilier un abonnement, par marque</h2><div class="grid">' + "".join(f'<a class="card" href="/resilier/{sl}/" data-q="{E(("résilier résiliation abonnement " + nm).lower())}"><b>Résilier {E(nm)}</b><span>Préavis, adresse et lettre prête</span></a>' for sl, nm in RES) + '</div></section>')
 blocs += ('<section class="lt-cat"><h2>Emploi : CV et candidature</h2><div class="grid">'
           '<a class="card" href="/creer-un-cv/" data-q="cv curriculum vitae créer mon cv"><b>Créer mon CV</b><span>Gratuit, 33 modèles, en PDF</span></a>'
           '<a class="card" href="/lettre-de-motivation/" data-q="lettre de motivation candidature"><b>Lettre de motivation</b><span>Gratuite, prête à télécharger en PDF</span></a></div></section>')
@@ -55,8 +58,8 @@ MAIN = f'''<main class="wrap">
 <script>(function(){{var q=document.getElementById("lt-q"),no=document.getElementById("lt-none");if(!q)return;q.addEventListener("input",function(){{var v=q.value.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").trim(),tot=0;document.querySelectorAll(".lt-cat").forEach(function(c){{var vis=0;c.querySelectorAll(".card").forEach(function(a){{var ok=!v||(a.getAttribute("data-q")||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").indexOf(v)>-1;a.hidden=!ok;if(ok)vis++}});c.hidden=v&&(!vis||c.classList.contains("lt-pop"));tot+=vis}});no.hidden=!v||tot>0}})}})();</script>'''
 
 s = open("index.html", encoding="utf-8").read()
-TITRE = "Modèles de lettres gratuits en PDF : résiliation, attestation, préavis | PDF Démarches"
-DESC = f"{n} modèles de lettres gratuits à remplir en ligne : résiliation, attestation sur l'honneur, autorisation parentale, préavis, réclamation, recours CAF. Téléchargez votre lettre en PDF, sans inscription."
+TITRE = "Modèles de lettres gratuits à remplir en PDF | PDF Démarches"  # 10 déc 2026 : titre de nettoyage_textes.py
+DESC = "Modèles de lettres gratuits : résiliation, attestation sur l'honneur, autorisation parentale, préavis, réclamation. Remplissez et téléchargez en PDF."
 s = re.sub(r"<title>.*?</title>", f"<title>{E(TITRE)}</title>", s)
 s = re.sub(r'(<meta (?:name="description"|property="og:description") content=")[^"]*"', lambda m: m.group(1) + E(DESC) + '"', s)
 s = re.sub(r'(<meta property="og:title" content=")[^"]*"', lambda m: m.group(1) + E(TITRE) + '"', s)
@@ -72,22 +75,13 @@ def ld(m):
     return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": g}, ensure_ascii=False) + "</script>"
 s = re.sub(r'<script type="application/ld\+json">(.*?)</script>', ld, s, count=1, flags=re.S)
 a = s.index('<main'); b = s.index('</main>') + len('</main>')
+# 10 déc 2026 : on remplace aussi le style et le script déjà ajoutés après </main> (sinon ils se répètent à chaque passage)
+while True:
+    m2 = re.match(r'\s*<style>\.lt-search.*?</style>\s*<script>\(function\(\)\{var q=.*?</script>', s[b:], re.S)
+    if not m2: break
+    b += m2.end()
 s = s[:a] + MAIN + s[b:]
 open("index.html", "w", encoding="utf-8").write(s)
 
-# /guides/ : seulement les guides gardés (CV, candidature, résiliations)
-gs = sorted(d for d in os.listdir("guides") if os.path.isdir("guides/" + d) and 'http-equiv="refresh"' not in open(f"guides/{d}/index.html", encoding="utf-8").read())
-def info(g):
-    t = open(f"guides/{g}/index.html", encoding="utf-8").read()
-    h = re.sub(r"<[^>]+>", "", re.search(r"<h1[^>]*>(.*?)</h1>", t, re.S).group(1)).strip()
-    d = re.search(r'<meta name="description" content="([^"]*)"', t)
-    return h, (d.group(1) if d else "")
-gr = open("guides/index.html", encoding="utf-8").read()
-grille = '<div class="grid">' + "".join(f'<a class="card" href="/guides/{g}/"><b>{E(info(g)[0])}</b><span>{E(info(g)[1][:110])}</span></a>' for g in gs) + "</div>"
-a = gr.index("<main"); b = gr.index("</main>") + len("</main>")
-gr = gr[:a] + ('<main class="wrap"><nav class="crumbs" aria-label="Fil d\'Ariane"><a href="/">Accueil</a> › <span>Guides</span></nav>'
-               '<h1>Guides : CV, candidature et résiliation</h1><p class="lead">Nos conseils pour réussir votre CV, votre lettre de motivation et résilier un abonnement.</p>'
-               + grille + "</main>") + gr[b:]
-gr = re.sub(r"<title>.*?</title>", "<title>Guides CV, lettre de motivation et résiliation | PDF Démarches</title>", gr)
-open("guides/index.html", "w", encoding="utf-8").write(gr)
-print(n, "modèles,", len(gs), "guides", manquants)
+# 10 déc 2026 (Jeremy) : plus de guides, /guides/ redirige vers l'accueil
+print(n, "modèles", manquants)
