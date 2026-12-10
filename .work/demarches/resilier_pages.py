@@ -7,7 +7,8 @@ from resilier_lot2 import PAGES as P3
 from resilier_auto import PAGES as P4
 import resilier_extra as X
 from resilier_envoi import ENVOI
-PAGES = P1 + P2 + P3 + P4
+# 10 déc 2026 (Jeremy) : pas de pages pour les abonnements qui se résilient seulement en ligne (streaming) : redirigées.
+PAGES = [p for p in P1 + P2 + P3 + P4 if p['cat'] != 'streaming']
 for _p in PAGES:
     _p['body'] += {'sport': X.sport, 'telecom': X.tel, 'tv': X.tv, 'streaming': (lambda n: '')}[_p['cat']](_p['nom'])
     if _p in P3 or _p in P4: _p['body'] += {'sport': X.sport2, 'telecom': X.tel2, 'streaming': X.stream2}[_p['cat']](_p['nom'])
@@ -88,14 +89,14 @@ def page(p):
 def index():
     url = BASE + '/resilier/'
     title = "Résilier un abonnement : démarches et lettres par marque"
-    desc = "Résilier Basic-Fit, Fitness Park, Free, SFR, Orange, Sosh, Canal+, Netflix, Disney+, Spotify et d'autres : préavis, adresse et lettre gratuite."
+    desc = "Résilier Basic-Fit, Fitness Park, Free, SFR, Orange, Sosh, Canal+ et d'autres : préavis, adresse et lettre gratuite."
     crumbs = [("Accueil", "/"), ("Résilier un abonnement", "/resilier/")]
     h = head(title, desc, url, crumbs)
     groupes = [("Salles de sport", 'sport'), ("Box internet et forfaits mobiles", 'telecom'), ("Télévision", 'tv'), ("Streaming et musique", 'streaming')]
     blocs = ''
     for t, c in groupes:
         cards = ''.join('<a class="card" href="/resilier/%s/"><b>Résilier %s</b><span>%s</span></a>' % (p['slug'], e(p['nom']), e(p['bref'][0][1] if p['bref'][0][0] == 'Préavis' else p['bref'][0][0] + ' : ' + p['bref'][0][1])) for p in PAGES if p['cat'] == c)
-        blocs += '<h2>%s</h2><div class="grid">%s</div>' % (t, cards)
+        if cards: blocs += '<h2>%s</h2><div class="grid">%s</div>' % (t, cards)
     m = ['<main class="wrap">',
          '<nav class="crumbs" aria-label="Fil d\'Ariane"><a href="/">Accueil</a> › <span>Résilier un abonnement</span></nav>',
          '<h1>Résilier un abonnement : les démarches par marque</h1>',
