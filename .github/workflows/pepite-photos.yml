@@ -1,0 +1,19 @@
+name: Pepite web photos
+on:
+  push:
+    paths: ['.work/pepiteweb/tools/photos.txt', '.work/pepiteweb/tools/photos.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - run: python3 .work/pepiteweb/tools/photos.py
+      - run: |
+          git config user.name "photos-bot"
+          git config user.email "photos-bot@users.noreply.github.com"
+          git add pepiteweb/img/photos
+          git diff --cached --quiet || (git commit -m "Pepite web : photos des categories" && git pull --rebase && git push)
