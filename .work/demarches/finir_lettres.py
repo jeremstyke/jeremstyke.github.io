@@ -46,6 +46,7 @@ print(len(pages), "pages dans le sitemap")
 
 # 4. Pas d'IA pour l'instant (Jeremy, 10 déc 2026 19h10) : ni dans les modèles, ni dans le CV, ni dans la lettre de motivation
 f = open("assets/forms.js", encoding="utf-8").read().replace("var IA_ON = true;", "var IA_ON = false; // 10 déc 2026 : IA retirée pour l'instant")
+f = f.replace("        box.appendChild(el('p', { class: 'note' }, 'Besoin de joindre une pièce d\\'identité dans le même fichier ? Utilisez <a href=\"/\">Fusionner des PDF</a>.'));\n", "")
 open("assets/forms.js", "w", encoding="utf-8").write(f)
 p = "creer-un-cv/index.html"; s = open(p, encoding="utf-8").read()
 s = re.sub(r'<script src="/cv-app/aibar\.js[^"]*" defer></script>\s*', "", s)
