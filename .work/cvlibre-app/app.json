@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "CVLibre",
+    "slug": "cvlibre",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "cvlibre",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": { "image": "./assets/splash-icon.png", "resizeMode": "contain", "backgroundColor": "#f3f5f8" },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.cvlibre.app",
+      "buildNumber": "1",
+      "infoPlist": {
+        "NSCameraUsageDescription": "L'appareil photo sert à photographier votre ancien CV pour remplir le formulaire.",
+        "NSPhotoLibraryUsageDescription": "Vos photos servent à ajouter votre photo de CV ou une image de votre ancien CV.",
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleDevelopmentRegion": "fr"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      ["expo-image-picker", { "cameraPermission": "L'appareil photo sert à photographier votre ancien CV pour remplir le formulaire.", "photosPermission": "Vos photos servent à ajouter votre photo de CV ou une image de votre ancien CV." }]
+    ],
+    "experiments": { "typedRoutes": false }
+  }
+}

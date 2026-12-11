@@ -1,0 +1,19 @@
+import { Stack } from "expo-router";
+import { StatusBar } from "expo-status-bar";
+import { SafeAreaProvider } from "react-native-safe-area-context";
+import { C } from "../lib/theme";
+
+export default function Layout() {
+  return (
+    <SafeAreaProvider>
+      <StatusBar style="dark" />
+      <Stack screenOptions={{ headerStyle: { backgroundColor: C.fond }, headerShadowVisible: false, headerTintColor: C.bleu, headerTitleStyle: { color: C.encre, fontWeight: "800" }, contentStyle: { backgroundColor: C.fond }, headerBackButtonDisplayMode: "minimal" }}>
+        <Stack.Screen name="index" options={{ headerShown: false }} />
+        <Stack.Screen name="cv" options={{ title: "Mon CV" }} />
+        <Stack.Screen name="apercu" options={{ title: "Aperçu" }} />
+        <Stack.Screen name="lettre" options={{ title: "Lettre de motivation" }} />
+        <Stack.Screen name="compte" options={{ title: "Mon compte" }} />
+      </Stack>
+    </SafeAreaProvider>
+  );
+}

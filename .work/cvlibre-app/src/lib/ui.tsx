@@ -1,0 +1,52 @@
+// Composants communs : boutons, champs, sections repliables
+import { useState, type ReactNode } from "react";
+import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View, type TextInputProps, type ViewStyle } from "react-native";
+import { C, R } from "./theme";
+
+export function Bouton({ titre, onPress, type = "plein", charge, desactive, style }: { titre: string; onPress: () => void; type?: "plein" | "contour" | "lien" | "danger"; charge?: boolean; desactive?: boolean; style?: ViewStyle }) {
+  const plein = type === "plein";
+  const couleur = plein ? C.blanc : type === "danger" ? C.rouge : C.bleu;
+  return (
+    <Pressable accessibilityRole="button" onPress={onPress} disabled={desactive || charge}
+      style={({ pressed }) => [s.bouton, plein && { backgroundColor: C.bleu }, type === "contour" && { borderWidth: 2, borderColor: C.bleu, backgroundColor: C.blanc }, type === "danger" && { borderWidth: 1.5, borderColor: C.rouge }, type === "lien" && { minHeight: 40, paddingHorizontal: 4 }, (desactive || charge) && { opacity: 0.5 }, pressed && { opacity: 0.8 }, style]}>
+      {charge ? <ActivityIndicator color={couleur} /> : <Text style={[s.boutonT, { color: couleur }, type === "lien" && { textDecorationLine: "underline", fontWeight: "600" }]}>{titre}</Text>}
+    </Pressable>
+  );
+}
+
+export function Champ({ label, aide, ...p }: { label: string; aide?: string } & TextInputProps) {
+  return (
+    <View style={{ marginBottom: 14 }}>
+      <Text style={s.label}>{label}</Text>
+      <TextInput placeholderTextColor="#8a94a6" {...p} style={[s.input, p.multiline && { minHeight: 96, textAlignVertical: "top", paddingTop: 12 }, p.style as any]} />
+      {aide ? <Text style={s.aide}>{aide}</Text> : null}
+    </View>
+  );
+}
+
+export function Section({ titre, ouvert = false, children }: { titre: string; ouvert?: boolean; children: ReactNode }) {
+  const [o, setO] = useState(ouvert);
+  return (
+    <View style={s.carte}>
+      <Pressable accessibilityRole="button" accessibilityState={{ expanded: o }} onPress={() => setO(!o)} style={s.sectionH}>
+        <Text style={s.sectionT}>{titre}</Text><Text style={s.sectionI}>{o ? "−" : "+"}</Text>
+      </Pressable>
+      {o ? <View style={{ paddingTop: 6 }}>{children}</View> : null}
+    </View>
+  );
+}
+
+export function Carte({ children, style }: { children: ReactNode; style?: ViewStyle }) { return <View style={[s.carte, style]}>{children}</View>; }
+export function Aide({ children, style }: { children: ReactNode; style?: any }) { return <Text style={[s.aide, style]}>{children}</Text>; }
+
+export const s = StyleSheet.create({
+  bouton: { minHeight: 50, borderRadius: R, alignItems: "center", justifyContent: "center", paddingHorizontal: 18 },
+  boutonT: { fontSize: 17, fontWeight: "700" },
+  label: { fontSize: 15, fontWeight: "700", color: C.encre, marginBottom: 6 },
+  input: { borderWidth: 1, borderColor: C.trait, borderRadius: 10, backgroundColor: "#eef1f6", paddingHorizontal: 14, minHeight: 50, fontSize: 17, color: C.encre },
+  aide: { fontSize: 14, color: C.encre2, marginTop: 6, lineHeight: 20 },
+  carte: { backgroundColor: C.blanc, borderRadius: R, borderWidth: 1, borderColor: C.trait, padding: 16, marginBottom: 14 },
+  sectionH: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", minHeight: 32 },
+  sectionT: { fontSize: 19, fontWeight: "800", color: C.encre, flex: 1 },
+  sectionI: { fontSize: 26, color: C.bleu, fontWeight: "700", marginLeft: 10 },
+});
