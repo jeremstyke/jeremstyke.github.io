@@ -93,3 +93,34 @@ def stream2(nom):
 <h2>Résilier l'abonnement d'un proche décédé</h2>
 <p>Si vous avez accès au compte, la résiliation en ligne reste le plus simple. Sinon, contactez le service client de {nom} avec une copie de l'acte de décès, ou faites opposition aux prélèvements auprès de la banque du défunt, qui gère la succession. La lettre de cette page peut accompagner la demande : indiquez le nom du titulaire, l'adresse e-mail du compte si vous la connaissez, et le motif.</p>
 """
+
+# Catégorie assurance (11 déc 2026)
+def assu(nom):
+    return f"""
+<h2>Bien remplir votre lettre de résiliation {nom}</h2>
+<ul>
+<li><b>Le numéro de sociétaire</b> ou de contrat : il figure sur l'avis d'échéance, les conditions particulières et l'espace personnel.</li>
+<li><b>Le contrat visé</b> : auto, habitation, santé... Si vous avez plusieurs contrats chez {nom}, nommez celui que vous arrêtez, sinon l'assureur peut vous demander de préciser et vous perdez du temps.</li>
+<li><b>Le fondement</b> : « à l'échéance », « après la première année » (loi Hamon), « suite à mon déménagement » ou autre changement de situation, avec la date de l'événement.</li>
+<li><b>Le véhicule ou le logement</b> : immatriculation pour une assurance auto, adresse du logement pour une assurance habitation.</li>
+<li><b>Votre signature</b>, et la date d'envoi : c'est elle, ou la date de réception, qui fait courir les délais.</li>
+</ul>
+<p>Gardez une copie de la lettre et une preuve d'envoi. Le recommandé avec avis de réception n'est plus obligatoire pour résilier une assurance, mais il reste la preuve la plus solide en cas de désaccord sur la date.</p>
+
+<h2>Les règles qui s'appliquent à toutes les assurances</h2>
+<p><b>À l'échéance annuelle.</b> Le contrat se renouvelle tacitement chaque année. L'assureur doit vous rappeler, avec l'avis d'échéance, la date limite pour résilier (loi Chatel, article L113-15-1 du Code des assurances). Si cet avis arrive moins de 15 jours avant la date limite, ou après, vous disposez de 20 jours à partir de son envoi pour résilier. S'il ne vous informe pas, vous pouvez résilier à tout moment après le renouvellement.</p>
+<p><b>Après un an de contrat.</b> Pour l'assurance auto, l'assurance habitation et les assurances affinitaires, vous pouvez résilier à tout moment après la première année, sans frais ni motif (loi Hamon, article L113-15-2). La résiliation prend effet un mois après que l'assureur a reçu votre demande. Pour une complémentaire santé, la même possibilité existe depuis le 1er décembre 2020.</p>
+<p><b>Comment notifier.</b> L'article L113-14 du Code des assurances permet de résilier par lettre ou tout autre support durable, par déclaration dans un point d'accueil de l'assureur, ou en ligne quand le contrat a été souscrit ou peut être souscrit en ligne : depuis le 1er juin 2023, l'assureur doit alors proposer une fonctionnalité de résiliation en quelques clics.</p>
+"""
+
+def assu2(nom):
+    return f"""
+<h2>Assurance obligatoire : attention à la coupure</h2>
+<p>L'assurance auto (au minimum la responsabilité civile) est obligatoire pour tout véhicule terrestre à moteur, même s'il ne roule pas. L'assurance habitation est obligatoire pour un locataire, et pour un copropriétaire au titre de sa responsabilité civile. Avant d'arrêter un contrat {nom} de ce type, souscrivez le nouveau : pour l'auto et l'habitation d'un locataire, c'est d'ailleurs le nouvel assureur qui envoie la résiliation à votre place quand vous utilisez la loi Hamon, ce qui évite tout trou de garantie.</p>
+
+<h2>Remboursement de la cotisation</h2>
+<p>Quand le contrat prend fin en cours d'année, la part de cotisation correspondant à la période non couverte doit vous être remboursée. Si vous payez par prélèvement mensuel, les prélèvements doivent s'arrêter à la date d'effet. Vérifiez vos relevés les deux mois suivants, et réclamez par écrit tout prélèvement postérieur, avec la copie de votre lettre de résiliation.</p>
+
+<h2>En cas de désaccord</h2>
+<p>Écrivez d'abord au service réclamations de l'assureur. Si sa réponse ne vous convient pas, ou sans réponse dans un délai de deux mois, vous pouvez saisir gratuitement La Médiation de l'Assurance (TSA 50110, 75441 Paris Cedex 09, ou en ligne sur mediation-assurance.org).</p>
+"""

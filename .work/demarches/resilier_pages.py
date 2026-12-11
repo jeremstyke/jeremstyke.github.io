@@ -10,12 +10,12 @@ from resilier_envoi import ENVOI
 # 10 déc 2026 (Jeremy) : pas de pages pour les abonnements qui se résilient seulement en ligne (streaming) : redirigées.
 PAGES = [p for p in P1 + P2 + P3 + P4 if p['cat'] != 'streaming']
 for _p in PAGES:
-    _p['body'] += {'sport': X.sport, 'telecom': X.tel, 'tv': X.tv, 'streaming': (lambda n: '')}[_p['cat']](_p['nom'])
-    if _p in P3 or _p in P4: _p['body'] += {'sport': X.sport2, 'telecom': X.tel2, 'streaming': X.stream2}[_p['cat']](_p['nom'])
+    _p['body'] += {'sport': X.sport, 'telecom': X.tel, 'tv': X.tv, 'assurance': X.assu, 'streaming': (lambda n: '')}[_p['cat']](_p['nom'])
+    if _p in P3 or _p in P4: _p['body'] += {'sport': X.sport2, 'telecom': X.tel2, 'assurance': X.assu2, 'streaming': X.stream2}[_p['cat']](_p['nom'])
 S = os.path.join(os.path.dirname(__file__), 'site')
 T = open(os.path.join(S, 'modeles/lettre-resiliation/index.html')).read()
 BASE = 'https://pdfdemarches.fr'
-FORMS_V = '29'
+FORMS_V = '30'
 
 head_end = T.index('</head>')
 top_start = T.index('<body>')
@@ -57,7 +57,7 @@ def autres(slug):
     out = []
     for p in PAGES:
         if p['slug'] == slug: continue
-        out.append('<a class="card" href="/resilier/%s/"><b>Résilier %s</b><span>%s</span></a>' % (p['slug'], e(p['nom']), {'sport': 'Salle de sport', 'telecom': 'Box et mobile', 'tv': 'Télévision', 'streaming': 'Streaming et musique'}[p['cat']]))
+        out.append('<a class="card" href="/resilier/%s/"><b>Résilier %s</b><span>%s</span></a>' % (p['slug'], e(p['nom']), {'sport': 'Salle de sport', 'telecom': 'Box et mobile', 'tv': 'Télévision', 'assurance': 'Assurance et mutuelle', 'streaming': 'Streaming et musique'}[p['cat']]))
     return '<div class="grid">' + ''.join(out) + '</div>'
 
 def envoi(p, court=False):
@@ -80,7 +80,7 @@ def page(p):
          '<div class="formbox" data-form="resiliation" data-pre="%s"><p>Chargement du formulaire...</p></div><script src="/assets/forms.js?v=%s" defer></script>' % (e(json.dumps(p['pre'], ensure_ascii=False)), FORMS_V),
          '<div class="content">',
          '<h2>Questions fréquentes</h2>' + ''.join('<details><summary>%s</summary><p>%s</p></details>' % (e(q), e(a)) for q, a in p['faq']),
-         '<h2>Sources</h2><p>Informations vérifiées le 10 décembre 2026. Les conditions peuvent changer : en cas de doute, votre contrat fait foi.</p><ul class="src">' + ''.join('<li><a href="%s" rel="noopener" target="_blank">%s</a></li>' % (e(u), e(t)) for t, u in p['sources']) + '</ul>',
+         '<h2>Sources</h2><p>Informations vérifiées le ' + p.get('verif', '10 décembre 2026') + '. Les conditions peuvent changer : en cas de doute, votre contrat fait foi.</p><ul class="src">' + ''.join('<li><a href="%s" rel="noopener" target="_blank">%s</a></li>' % (e(u), e(t)) for t, u in p['sources']) + '</ul>',
          '<h2>Résilier un autre abonnement</h2>' + autres(p['slug']),
          '<p>Un autre contrat ? Utilisez le <a href="/modeles/lettre-resiliation/">modèle de lettre de résiliation</a> général.</p>',
          '</div>', '</main>']
@@ -92,7 +92,7 @@ def index():
     desc = "Résilier Basic-Fit, Fitness Park, Free, SFR, Orange, Sosh, Canal+ et d'autres : préavis, adresse et lettre gratuite."
     crumbs = [("Accueil", "/"), ("Résilier un abonnement", "/resilier/")]
     h = head(title, desc, url, crumbs)
-    groupes = [("Salles de sport", 'sport'), ("Box internet et forfaits mobiles", 'telecom'), ("Télévision", 'tv'), ("Streaming et musique", 'streaming')]
+    groupes = [("Salles de sport", 'sport'), ("Box internet et forfaits mobiles", 'telecom'), ("Télévision", 'tv'), ("Assurances et mutuelles", 'assurance'), ("Streaming et musique", 'streaming')]
     blocs = ''
     for t, c in groupes:
         cards = ''.join('<a class="card" href="/resilier/%s/"><b>Résilier %s</b><span>%s</span></a>' % (p['slug'], e(p['nom']), e(p['bref'][0][1] if p['bref'][0][0] == 'Préavis' else p['bref'][0][0] + ' : ' + p['bref'][0][1])) for p in PAGES if p['cat'] == c)

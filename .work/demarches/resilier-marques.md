@@ -3,8 +3,8 @@ Prendre les deux premiers « - [ ] », publier, puis cocher « - [x] ».
 RÈGLE (Jeremy, 10 déc 2026) : seulement des marques où l'on résilie encore par COURRIER (souvent en recommandé). Jamais de page pour un abonnement qui se résilie seulement en ligne (streaming, jeux vidéo, applis, logiciels, livraison...). Avant chaque page, vérifie qu'il existe une vraie adresse postale de résiliation ; sinon passe à la marque suivante et supprime-la de la liste.
 
 ## Assurances et mutuelles (catégorie à créer : "assurance")
-- [ ] MAIF
-- [ ] MACIF
+- [x] MAIF (11 déc 2026)
+- [x] MACIF (11 déc 2026)
 - [ ] MAAF
 - [ ] AXA
 - [ ] Allianz

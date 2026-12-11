@@ -15,7 +15,7 @@ for m in manquants:
     cartes[m] = ""
 
 CATS = [
-    ("Résiliation, achats et litiges", ["lettre-resiliation", "retractation-achat", "lettre-reclamation", "mise-en-demeure-paiement"]),
+    ("Résiliation, achats et litiges", ["lettre-resiliation", "retractation-achat", "lettre-reclamation", "reclamation-sncf", "mise-en-demeure-paiement"]),
     ("Attestations et famille", ["autorisation-parentale", "attestation-sur-l-honneur", "attestation-vie-commune", "attestation-hebergement", "procuration"]),
     ("Logement", ["preavis-depart-logement", "restitution-depot-de-garantie", "demande-travaux-proprietaire", "echeancier-loyer", "changement-adresse",
                   "refus-augmentation-loyer-dpe-f-g", "demande-diagnostics-bailleur", "contestation-dpe-diagnostiqueur"]),
@@ -32,7 +32,7 @@ def carte(m):
 
 blocs = "".join(f'<section class="lt-cat"><h2>{E(n)}</h2><div class="grid">' + "".join(carte(m) for m in l if m in titres) + "</div></section>" for n, l in CATS)
 # 10 déc 2026 (Jeremy) : pages « Résilier [marque] »
-RES = [("basic-fit", "Basic-Fit"), ("fitness-park", "Fitness Park"), ("neoness", "Neoness"), ("keep-cool", "Keep Cool"), ("l-orange-bleue", "L'Orange Bleue"), ("free", "Free"), ("sfr", "SFR"), ("bouygues-telecom", "Bouygues Telecom"), ("orange", "Orange"), ("canal-plus", "Canal+"), ("red-by-sfr", "RED by SFR"), ("sosh", "Sosh"), ("l-appart-fitness", "L'Appart Fitness"), ("on-air", "On Air"), ("vita-liberte", "Vita Liberté")]
+RES = [("basic-fit", "Basic-Fit"), ("fitness-park", "Fitness Park"), ("neoness", "Neoness"), ("keep-cool", "Keep Cool"), ("l-orange-bleue", "L'Orange Bleue"), ("free", "Free"), ("sfr", "SFR"), ("bouygues-telecom", "Bouygues Telecom"), ("orange", "Orange"), ("canal-plus", "Canal+"), ("red-by-sfr", "RED by SFR"), ("sosh", "Sosh"), ("l-appart-fitness", "L'Appart Fitness"), ("on-air", "On Air"), ("vita-liberte", "Vita Liberté"), ("maif", "MAIF"), ("macif", "Macif")]
 blocs += ('<section class="lt-cat"><h2>Résilier un abonnement, par marque</h2><div class="grid">' + "".join(f'<a class="card" href="/resilier/{sl}/" data-q="{E(("résilier résiliation abonnement " + nm).lower())}"><b>Résilier {E(nm)}</b><span>Préavis, adresse et lettre prête</span></a>' for sl, nm in RES) + '</div></section>')
 
 n = len(modeles)
