@@ -1,6 +1,6 @@
 # Publication et entretien de tous les sites de Jeremy
 
-CVLIBRE FERMÉ (décision de Jeremy, 10 déc 2026, 23h27, PRIORITAIRE, remplace la règle de 22h12) : cvlibre.com est fermé, sa page d'accueil annonce la fin et renvoie vers QR Code Gratuit (https://qrcodegratuit.org/), toutes ses autres pages renvoient vers l'accueil. Ne publie PLUS RIEN sur CVLibre (plus de pages CV par métier, plus d'IndexNow cvlibre), ne remets aucune page en ligne. Jeremy se concentre sur QR Code Gratuit.
+CVLIBRE ROUVERT, SANS IA (décision de Jeremy, 11 déc 2026, PRIORITAIRE, remplace la fermeture du 10 déc à 23h27) : cvlibre.com est de nouveau en ligne comme avant la fermeture (créateur de CV /creer-un-cv/, modèles, blog), mais SANS AUCUNE IA : plus de « Remplir avec l'IA », « Adapter à une offre » ni « Reformuler avec l'IA » dans le créateur, plus de mention de l'IA sur l'accueil, et /lettre-de-motivation/ (outil 100 % IA) redirige vers /blog/lettre-de-motivation/. Ne remets jamais l'IA sur CVLibre. Pas de publication quotidienne sur CVLibre (pages CV par métier) tant que Jeremy ne le redemande pas.
 
 ENVOI EN RECOMMANDÉ : RETIRÉ (Jeremy, 11 déc 2026, 0h10). Plus de service payant d'envoi en recommandé : n'ajoute aucun bouton, encart ou lien vers /recommande/ ni vers Gumroad recommande.
 
