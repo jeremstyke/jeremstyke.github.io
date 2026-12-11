@@ -1,9 +1,12 @@
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider } from "react-native-safe-area-context";
+import { useEffect } from "react";
+import { demarrerSync } from "../lib/sync";
 import { C } from "../lib/theme";
 
 export default function Layout() {
+  useEffect(() => { demarrerSync(); }, []);
   return (
     <SafeAreaProvider>
       <StatusBar style="dark" />

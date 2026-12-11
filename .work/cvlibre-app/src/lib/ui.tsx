@@ -45,7 +45,7 @@ export const s = StyleSheet.create({
   label: { fontSize: 15, fontWeight: "700", color: C.encre, marginBottom: 6 },
   input: { borderWidth: 1, borderColor: C.trait, borderRadius: 10, backgroundColor: "#eef1f6", paddingHorizontal: 14, minHeight: 50, fontSize: 17, color: C.encre },
   aide: { fontSize: 14, color: C.encre2, marginTop: 6, lineHeight: 20 },
-  carte: { backgroundColor: C.blanc, borderRadius: R, borderWidth: 1, borderColor: C.trait, padding: 16, marginBottom: 14 },
+  carte: { backgroundColor: C.blanc, borderRadius: 18, padding: 16, marginBottom: 14, shadowColor: "#0b1f5c", shadowOpacity: 0.06, shadowRadius: 12, shadowOffset: { width: 0, height: 4 }, elevation: 2 },
   sectionH: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", minHeight: 32 },
   sectionT: { fontSize: 19, fontWeight: "800", color: C.encre, flex: 1 },
   sectionI: { fontSize: 26, color: C.bleu, fontWeight: "700", marginLeft: 10 },

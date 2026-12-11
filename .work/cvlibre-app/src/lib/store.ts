@@ -29,7 +29,7 @@ function creer<T extends object>(cle: string, vide: () => T) {
     useEffect(() => { const f = (x: T) => { setV(x); setOk(true); }; abonnes.add(f); charge.then(() => setOk(true)); return () => { abonnes.delete(f); }; }, []);
     return [v, (p) => set({ ...val, ...p }), ok];
   }
-  return { use, get: () => val, set, remplacer: (n: T) => set({ ...vide(), ...n }) };
+  return { use, get: () => val, set, remplacer: (n: T) => set({ ...vide(), ...n }), abonner: (f: (v: T) => void) => { abonnes.add(f); return () => { abonnes.delete(f); }; }, pret: () => charge };
 }
 export const cvStore = creer<CV>("cvlibre.cv", emptyCV);
 export const lettreStore = creer<Lettre>("cvlibre.lettre", emptyLettre);
