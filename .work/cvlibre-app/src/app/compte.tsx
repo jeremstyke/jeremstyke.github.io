@@ -68,7 +68,7 @@ export default function Compte() {
 
   const connecte = etape === "ok";
   return (
-    <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: ins.bottom + 30 }} keyboardShouldPersistTaps="handled">
+    <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: ins.bottom + 30 }} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets keyboardDismissMode="interactive">
       {connecte ? (
         <View style={st.tete}>
           <View style={st.rond}><Text style={st.rondT}>{(moi[0] || "?").toUpperCase()}</Text></View>
