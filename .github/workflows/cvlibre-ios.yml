@@ -44,6 +44,8 @@ jobs:
           printf '%s' "$P8" > "$RUNNER_TEMP/asc.p8"
           echo "EXPO_ASC_API_KEY_PATH=$RUNNER_TEMP/asc.p8" >> "$GITHUB_ENV"
       - run: npm ci
+      - name: Lier le projet Expo
+        run: npx --yes eas-cli@latest init --non-interactive --force
       - name: Fabriquer (et envoyer sur TestFlight)
         run: |
           if [ "${{ inputs.envoyer }}" = "true" ]; then
