@@ -1,0 +1,29 @@
+# Aperçu de l'appli CVLibre dans Expo Go (sans compte Apple) : publie une mise à jour EAS sur la branche "apercu".
+# Jeremy l'ouvre sur son iPhone avec Expo Go (connecté au compte Expo folka) ou en scannant le QR code du tableau de bord Expo.
+name: Apercu CVLibre (Expo Go)
+on:
+  workflow_dispatch:
+jobs:
+  apercu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: .work/cvlibre-app
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: expo-updates (seulement pour l'aperçu)
+        run: npx expo install expo-updates
+      - name: Version compatible Expo Go
+        run: |
+          node -e "const f='app.json';const a=require('./'+f);a.expo.runtimeVersion={policy:'sdkVersion'};require('fs').writeFileSync(f,JSON.stringify(a,null,2))"
+      - name: Relier le projet Expo
+        run: npx --yes eas-cli@latest init --non-interactive --force
+      - name: Publier l'aperçu
+        run: npx --yes eas-cli@latest update --branch apercu --platform ios --message "Apercu CVLibre" --non-interactive
