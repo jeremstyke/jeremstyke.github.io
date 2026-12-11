@@ -176,18 +176,6 @@ iframe#view{flex:1;width:100%;border:0;background:#fff}
     if (!cur || !confirm("Report this site as broken, misleading or not allowed?")) return;
     HL.call("report", { site: cur.site }).then(function () { toast("Thanks, the site was reported."); next(); });
   };
-  HL.call("star").then(function (j) {
-    var list = (j && j.stars) || []; if (!list.length) return;
-    var i = 0, a = $("adbar");
-    function show() {
-      var st = list[i % list.length]; i++;
-      a.href = st.url; a.rel = st.house ? "noopener sponsored" : "noopener";
-      a.innerHTML = '<span class="adtag">⭐ Star</span><img class="adshot" alt="">';
-      var im = a.querySelector(".adshot"); im.src = "https://s0.wp.com/mshots/v1/" + encodeURIComponent(st.shot || ({ "house-nordvpn": "https://nordvpn.com/", "house-systeme": "https://systeme.io/" })[st.id] || st.url) + "?w=640&h=400"; im.alt = st.title || st.url; a.title = st.title || st.url;
-      a.onclick = function () { if (!st.house) HL.call("star_click", { id: st.id }); };
-    }
-    show(); if (list.length > 1) setInterval(show, 5000);
-  });
   HL.call("me").then(function (j) {
     if (j.relogin) { location.href = "./#join"; return; }
     credits(j.credits || 0); today = j.views_today || 0;
