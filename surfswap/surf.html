@@ -6,64 +6,146 @@
 <title>Surf - SurfSwap</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/app.css?v=3">
+<link rel="stylesheet" href="assets/app.css?v=4">
+<style>
+body.surf{background:#0f1730}
+.vbar{position:relative;background:#16213a;color:#fff;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:0 14px;height:64px;box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.vbar .logo{text-decoration:none;font-size:1.05rem}
+.vbar .logo img{width:26px;height:26px}
+.slot{min-width:0;display:flex;align-items:center;justify-content:center;gap:10px}
+.slot .meta{min-width:0;text-align:center;line-height:1.25}
+.slot .meta b{display:block;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot .meta span{font-size:.82rem;color:#aab4cc}
+.pick{display:flex;align-items:center;gap:8px}
+.pick .q{font-weight:700;white-space:nowrap}
+.pick button{font-size:1.45rem;line-height:1;width:44px;height:44px;border-radius:12px;border:0;background:#fff;cursor:pointer;box-shadow:0 2px 0 #c9d1e3;transition:transform .08s}
+.pick button:hover{transform:translateY(-1px)}
+.pick button:active{transform:translateY(1px);box-shadow:none}
+.right{display:flex;align-items:center;gap:6px}
+.cpill{background:rgba(255,255,255,.1);border-radius:999px;padding:7px 12px;font-weight:800;white-space:nowrap;font-size:.92rem}
+.cpill small{font-weight:600;color:#aab4cc;margin-left:4px}
+.ic{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;border:0;background:transparent;color:#c9d1e3;cursor:pointer;text-decoration:none}
+.ic:hover{background:rgba(255,255,255,.1);color:#fff}
+.ic svg{width:19px;height:19px}
+.ic.exit{background:rgba(255,255,255,.1);color:#fff}
+.prog{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.08)}
+.prog i{display:block;height:100%;width:0;background:#ff6a3d;transition:width 1s linear}
+.prog i.done{background:#2bd17e}
+.stage{position:relative;flex:1;display:flex}
+iframe#view{flex:1;width:100%;border:0;background:#fff}
+.bonus{position:absolute;inset:0;background:#16213a;color:#fff;display:grid;place-items:center;text-align:center;padding:24px}
+.bonus .box{max-width:420px}
+.bonus .big{font-size:4rem;font-weight:900;color:#ff6a3d;line-height:1;margin:10px 0}
+.bonus p{color:#c9d1e3}
+.wait{position:absolute;inset:0;display:grid;place-items:center;color:#aab4cc;background:#0f1730;text-align:center;padding:24px}
+@media (max-width:700px){
+  .vbar{grid-template-columns:auto 1fr;grid-template-rows:52px 56px;height:auto;padding:0 10px;row-gap:0}
+  .right{justify-content:flex-end}
+  .slot{grid-column:1 / -1;grid-row:2;justify-content:center;padding-bottom:4px}
+  .pick button{width:46px;height:46px}
+  .cpill small{display:none}
+}
+</style>
 </head>
 <body class="surf">
-<div class="bar">
-  <a class="logo" href="./"><img src="assets/logo.svg" alt="" width="24" height="24">SurfSwap</a>
-  <div class="ring" aria-hidden="true"><svg viewBox="0 0 44 44" width="44" height="44"><circle cx="22" cy="22" r="19" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="4"/><circle id="arc" cx="22" cy="22" r="19" fill="none" stroke="#ff6a3d" stroke-width="4" stroke-linecap="round" stroke-dasharray="119.4" stroke-dashoffset="119.4"/></svg><b id="left">15</b></div>
-  <div class="challenge" id="ch" hidden><span id="ch-q">Click the</span></div>
-  <div class="info" id="info"><b id="ttl">Loading...</b><span id="sub">Wait for the timer, then click the matching picture.</span></div>
-  <span class="cr" id="cr">0 credits</span>
-  <a id="open" href="#" target="_blank" rel="noopener nofollow">Open</a>
-  <button class="lnk" id="rep" type="button">Report</button>
+<div class="vbar">
+  <a class="logo" href="./" title="Back to my dashboard"><img src="assets/logo.svg" alt="" width="26" height="26">SurfSwap</a>
+  <div class="slot" id="slot">
+    <div class="meta" id="meta"><b id="ttl">Loading...</b><span id="sub"></span></div>
+    <div class="pick" id="pick" hidden></div>
+  </div>
+  <div class="right">
+    <span class="cpill" id="cr">0<small>credits</small></span>
+    <a class="ic" id="open" href="#" target="_blank" rel="noopener nofollow" title="Open this site in a new tab" aria-label="Open this site in a new tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+    <button class="ic" id="rep" type="button" title="Report this site" aria-label="Report this site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></button>
+    <a class="ic exit" href="./" title="Stop surfing" aria-label="Stop surfing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+  </div>
+  <div class="prog"><i id="bar"></i></div>
 </div>
-<iframe id="view" title="Member site" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer-when-downgrade"></iframe>
+<div class="stage">
+  <iframe id="view" title="Member site" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>
+  <div class="wait" id="wait" hidden></div>
+  <div class="bonus" id="bonus" hidden>
+    <div class="box">
+      <h1 style="margin:0">Bonus page</h1>
+      <div class="big" id="b-amt">+1</div>
+      <p id="b-txt">You viewed 10 sites today.</p>
+      <button class="btn" id="b-go" type="button" style="font-size:1.1rem;padding:14px 26px">Claim my bonus</button>
+      <p id="b-next" class="muted" style="margin-top:16px"></p>
+    </div>
+  </div>
+</div>
 <div class="toast" id="toast" hidden></div>
 <script src="assets/api.js?v=2"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   if (!HL.tok()) { location.href = "./#join"; return; }
-  var cur = null, left = 0, total = 15, timer = null, busy = false;
+  var cur = null, left = 0, total = 15, timer = null, busy = false, today = 0;
   function toast(t, bad) { var el = $("toast"); el.textContent = t; el.className = "toast" + (bad ? " bad" : ""); el.hidden = false; clearTimeout(el._t); el._t = setTimeout(function () { el.hidden = true; }, 2200); }
-  function credits(n) { $("cr").textContent = (+n).toLocaleString("en-US") + " credit" + (n == 1 ? "" : "s"); }
-  function arc() { $("arc").style.strokeDashoffset = String(119.4 * (left / total)); $("left").textContent = left > 0 ? left : "✓"; }
-  function showChallenge() {
-    var ch = $("ch"); ch.innerHTML = '<span>Click the</span><span style="font-size:1.5rem">' + cur.target + '</span>';
+  function credits(n) { $("cr").innerHTML = (+n).toLocaleString("en-US") + "<small>credit" + (n == 1 ? "" : "s") + "</small>"; }
+  function toBonus() { var r = 10 - (today % 10); return r; }
+  function bar() { var b = $("bar"); b.style.width = (100 * (total - left) / total) + "%"; b.className = left <= 0 ? "done" : ""; }
+  function showPick() {
+    var p = $("pick"); p.innerHTML = '<span class="q">Pick the</span><span style="font-size:1.45rem">' + cur.target + '</span>';
     cur.choices.forEach(function (e) {
       var b = document.createElement("button"); b.type = "button"; b.textContent = e; b.setAttribute("aria-label", "Pick " + e);
-      b.onclick = function () { pick(e); }; ch.appendChild(b);
+      b.onclick = function () { pick(e); }; p.appendChild(b);
     });
-    ch.hidden = false; $("info").hidden = true;
+    $("meta").hidden = true; p.hidden = false;
   }
   function tick() {
-    if (document.hidden) return; // le temps ne compte que si la page est visible
-    left--; arc();
-    if (left <= 0) { clearInterval(timer); showChallenge(); }
+    if (document.hidden) return;
+    left--; bar();
+    $("sub").textContent = left > 0 ? "+" + cur.reward + " credit" + (cur.reward > 1 ? "s" : "") + " in " + left + " s · bonus in " + toBonus() + " site" + (toBonus() > 1 ? "s" : "") : "";
+    if (left <= 0) { clearInterval(timer); showPick(); }
   }
   function next() {
-    busy = true; $("ch").hidden = true; $("info").hidden = false; $("ttl").textContent = "Loading the next site..."; $("sub").textContent = "";
+    busy = true; $("pick").hidden = true; $("meta").hidden = false; $("ttl").textContent = "Loading the next site..."; $("sub").textContent = "";
+    left = total = 1; bar(); $("bar").style.width = "0";
     HL.call("next").then(function (j) {
       busy = false;
       if (!j.view) {
         if (j.relogin) { location.href = "./#join"; return; }
-        $("ttl").textContent = j.error || "No site to show right now."; $("sub").textContent = j.cap ? "" : "Retrying in a moment..."; if (!j.cap) setTimeout(next, 8000); return;
+        $("ttl").textContent = j.cap ? "Daily limit reached" : "No site to show right now";
+        $("wait").textContent = j.error || "Try again in a minute."; $("wait").hidden = false;
+        if (!j.cap) setTimeout(function () { $("wait").hidden = true; next(); }, 8000);
+        return;
       }
-      cur = j; total = left = j.seconds || 15; arc();
+      $("wait").hidden = true;
+      cur = j; total = left = j.seconds || 15; bar();
       $("view").src = j.url; $("open").href = j.url;
       $("ttl").textContent = j.title || j.url;
-      $("sub").textContent = "Earn " + j.reward + " credit" + (j.reward > 1 ? "s" : "") + " after " + j.seconds + " seconds.";
+      $("sub").textContent = "+" + j.reward + " credit" + (j.reward > 1 ? "s" : "") + " in " + left + " s · bonus in " + toBonus() + " site" + (toBonus() > 1 ? "s" : "");
       clearInterval(timer); timer = setInterval(tick, 1000);
     });
   }
+  function showBonus(n) {
+    $("b-amt").textContent = "+" + n; $("b-go").textContent = "Claim +" + n + " credit" + (n > 1 ? "s" : "");
+    $("b-txt").textContent = "You viewed " + today + " sites today. Thanks for surfing!";
+    var nx = Math.min(Math.floor(today / 10) + 1, 10);
+    $("b-next").textContent = "Next bonus after " + (Math.floor(today / 10) + 1) * 10 + " sites: +" + nx + ".";
+    $("view").src = "about:blank"; $("bonus").hidden = false; $("b-go").disabled = false;
+    $("pick").hidden = true; $("meta").hidden = false; $("ttl").textContent = "Bonus time"; $("sub").textContent = ""; $("bar").style.width = "100%"; $("bar").className = "done";
+  }
+  $("b-go").onclick = function () {
+    this.disabled = true;
+    HL.call("claim_bonus").then(function (j) {
+      if (j.ok) { credits(j.credits); toast("+" + j.claimed + " bonus credit" + (j.claimed > 1 ? "s" : "")); }
+      $("bonus").hidden = true; next();
+    });
+  };
   function pick(e) {
     if (busy || !cur) return; busy = true;
     HL.call("done", { view: cur.view, pick: e }).then(function (j) {
       busy = false;
-      if (j.ok) { credits(j.credits); toast("+" + j.earned + " credit" + (j.earned > 1 ? "s" : "")); }
+      if (j.ok) {
+        credits(j.credits); today = j.views_today || today + 1;
+        toast("+" + j.earned + " credit" + (j.earned > 1 ? "s" : ""));
+        if (j.bonus > 0) { showBonus(j.bonus); return; }
+      }
       else if (j.error === "wrong") toast("Wrong picture, no credit this time.", true);
-      else if (j.error === "too_fast") { toast("Too fast. Wait for the full time.", true); }
+      else if (j.error === "too_fast") toast("Too fast. Wait for the full time.", true);
       else toast("This view was not counted.", true);
       next();
     });
@@ -72,7 +154,11 @@
     if (!cur || !confirm("Report this site as broken, misleading or not allowed?")) return;
     HL.call("report", { site: cur.site }).then(function () { toast("Thanks, the site was reported."); next(); });
   };
-  HL.call("me").then(function (j) { if (j.relogin) { location.href = "./#join"; return; } credits(j.credits || 0); next(); });
+  HL.call("me").then(function (j) {
+    if (j.relogin) { location.href = "./#join"; return; }
+    credits(j.credits || 0); today = j.views_today || 0;
+    if (j.bonus > 0) showBonus(j.bonus); else next();
+  });
 })();
 </script>
 </body>
