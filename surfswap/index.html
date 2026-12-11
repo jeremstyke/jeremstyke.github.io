@@ -117,6 +117,7 @@
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   var q = new URLSearchParams(location.search);
   try { if (q.get("ref")) localStorage.setItem("surfswap.ref", q.get("ref")); } catch (e) {}
   $("f-auth").onsubmit = function (e) {
@@ -162,7 +163,8 @@
         '<div class="u">' + esc(s.url) + '</div><div class="muted">' + s.views_received + ' visits received' + (s.reports ? ' · ' + s.reports + ' reports' : '') + ' · ' + plural(costOf(s.seconds, s.unique_only)) + ' per visit</div>' +
         (s.status === "banned" ? '' : '<div class="row"><select class="o-sec" aria-label="Time on screen">' + [15, 30, 45, 60].map(function (n) { return '<option value="' + n + '"' + (n === s.seconds ? " selected" : "") + '>' + n + ' s</option>'; }).join("") + '</select>' +
         '<label class="check" style="margin:0"><input type="checkbox" class="o-uq"' + (s.unique_only ? " checked" : "") + '> <span>Unique visits</span></label>' +
-        '<button class="btn small light o-st" type="button">' + (s.status === "active" ? "Pause" : "Resume") + '</button><button class="btn small light o-del" type="button">Remove</button></div>') + '</div>';
+        '<button class="btn small light o-st" type="button">' + (s.status === "active" ? "Pause" : "Resume") + '</button><button class="btn small light o-edit" type="button">Edit</button><button class="btn small light o-del" type="button">Remove</button></div>' +
+        '<form class="o-form" hidden><label>New address</label><input type="url" class="o-url" value="' + esc(s.url) + '"><div class="row" style="margin-top:8px"><button class="btn small" type="submit">Save</button><button class="btn small light o-cancel" type="button">Cancel</button></div><p class="msg err o-msg" hidden></p></form>') + '</div>';
     }).join("");
     [].forEach.call(document.querySelectorAll("#d-sites .site"), function (el) {
       var id = el.dataset.id, sec = el.querySelector(".o-sec"), uq = el.querySelector(".o-uq");
@@ -170,6 +172,13 @@
       var save = function () { HL.call("site_options", { id: id, seconds: +sec.value, unique: uq.checked }).then(load); };
       sec.onchange = save; uq.onchange = save;
       el.querySelector(".o-st").onclick = function () { HL.call("site_status", { id: id, status: this.textContent === "Pause" ? "paused" : "active" }).then(load); };
+      var fm = el.querySelector(".o-form");
+      el.querySelector(".o-edit").onclick = function () { fm.hidden = false; fm.querySelector(".o-url").focus(); };
+      el.querySelector(".o-cancel").onclick = function () { fm.hidden = true; };
+      fm.onsubmit = function (ev) {
+        ev.preventDefault(); var om = fm.querySelector(".o-msg"); om.className = "msg o-msg"; om.textContent = "Checking the new address..."; om.hidden = false;
+        HL.call("edit_site", { id: id, url: fm.querySelector(".o-url").value }).then(function (j) { if (j.ok) load(); else { om.className = "msg err o-msg"; om.textContent = j.error || "Could not save."; } });
+      };
       el.querySelector(".o-del").onclick = function () { if (confirm("Remove this site from SurfSwap?")) HL.call("delete_site", { id: id }).then(load); };
     });
   }
