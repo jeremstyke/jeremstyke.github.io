@@ -2,18 +2,23 @@
 import "react-native-url-polyfill/auto";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { createClient } from "@supabase/supabase-js";
-import type { CV } from "./store";
+import type { CV, Lettre } from "./store";
 
 export const sb = createClient("https://zltqrnflowxkycrjmhbx.supabase.co", "sb_publishable_KVXGhm7oHvaymjzOZyfp6A_03X6EcXr", {
   auth: { storage: AsyncStorage, autoRefreshToken: true, persistSession: true, detectSessionInUrl: false },
 });
 
+// Le code arrive dans un e-mail CVLibre (fonction cvlibre-code, envoi par Resend), sans lien à cliquer.
 export async function envoyerCode(email: string) {
-  const { error } = await sb.auth.signInWithOtp({ email: email.trim(), options: { shouldCreateUser: true, data: { lang: "fr", app: "ios" } } });
-  return error ? error.message : "";
+  try {
+    const r = await fetch("https://zltqrnflowxkycrjmhbx.supabase.co/functions/v1/cvlibre-code", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: email.trim() }) });
+    if (r.status === 429) return "trop";
+    return r.ok ? "" : "erreur";
+  } catch { return "reseau"; }
 }
 export async function verifierCode(email: string, code: string) {
-  const { error } = await sb.auth.verifyOtp({ email: email.trim(), token: code.trim(), type: "email" });
+  let { error } = await sb.auth.verifyOtp({ email: email.trim(), token: code.trim(), type: "email" });
+  if (error) ({ error } = await sb.auth.verifyOtp({ email: email.trim(), token: code.trim(), type: "magiclink" }));
   return error ? error.message : "";
 }
 export async function utilisateur() { const { data } = await sb.auth.getSession(); return data.session?.user || null; }
@@ -35,6 +40,25 @@ export async function enregistrerCV(cv: CV, id?: string): Promise<{ id?: string;
   const q = id ? sb.from("cvs").update({ title, data }).eq("id", id).select("id") : sb.from("cvs").insert({ user_id: u.id, title, data }).select("id");
   const { data: r, error } = await q;
   if (error) return { error: /cv_limit/.test(error.message) ? "Le compte gratuit garde 1 CV en ligne : remplacez celui qui existe." : "Enregistrement impossible. Réessayez." };
+  return { id: (r as any)?.[0]?.id };
+}
+// Lettres de motivation en ligne (même table et même format que cvlibre.com)
+export type LettreEnLigne = { id: string; title: string; updated_at: string };
+export async function mesLettres(): Promise<LettreEnLigne[]> {
+  const { data } = await sb.from("letters").select("id,title,updated_at").order("updated_at", { ascending: false });
+  return (data as any) || [];
+}
+export async function chargerLettre(id: string): Promise<Lettre | null> {
+  const { data } = await sb.from("letters").select("data").eq("id", id).single();
+  return (data as any)?.data || null;
+}
+export async function enregistrerLettre(l: Lettre, id?: string): Promise<{ id?: string; error?: string }> {
+  const u = await utilisateur(); if (!u) return { error: "Connectez-vous d'abord." };
+  const title = ("Lettre " + ((l.company || l.job || "").trim() || "sans nom")).slice(0, 60);
+  const data = { ...l, title };
+  const q = id ? sb.from("letters").update({ title, data }).eq("id", id).select("id") : sb.from("letters").insert({ user_id: u.id, title, data }).select("id");
+  const { data: r, error } = await q;
+  if (error) return { error: /letter_limit/.test(error.message) ? "Vous avez atteint la limite de lettres : supprimez-en une sur cvlibre.com." : "Enregistrement impossible. Réessayez." };
   return { id: (r as any)?.[0]?.id };
 }
 export async function supprimerCompte() {
