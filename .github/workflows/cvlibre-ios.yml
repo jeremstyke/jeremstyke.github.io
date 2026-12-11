@@ -14,6 +14,10 @@ on:
         description: "Envoyer sur TestFlight après la fabrication"
         type: boolean
         default: true
+      seulement_envoyer:
+        description: "Ne rien fabriquer, envoyer le dernier build sur TestFlight"
+        type: boolean
+        default: false
 jobs:
   ios:
     runs-on: ubuntu-latest
@@ -58,7 +62,11 @@ jobs:
         run: |
           pip install --quiet pexpect
           python3 tools/credentials_auto.py
+      - name: Envoyer le dernier build sur TestFlight
+        if: ${{ inputs.seulement_envoyer }}
+        run: npx --yes eas-cli@latest submit --platform ios --profile production --latest --non-interactive
       - name: Fabriquer (et envoyer sur TestFlight)
+        if: ${{ !inputs.seulement_envoyer }}
         run: |
           if [ "${{ inputs.envoyer }}" = "true" ]; then
             npx --yes eas-cli@latest build --platform ios --profile production --non-interactive --auto-submit
