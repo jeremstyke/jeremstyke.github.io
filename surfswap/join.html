@@ -32,12 +32,19 @@ a.go:hover{background:#ff7d55}
   <h1>New traffic exchange.<br><span>Be one of the first.</span></h1>
   <p class="lead">View other members' sites, earn credits, and get visits to your own site in return. Free.</p>
   <div class="perks">
-    <div><b>10</b><small>free credits to start</small></div>
+    <div><b id="cr">100</b><small id="crl">free credits for the first 100 members</small></div>
     <div><b>+7</b><small>daily login bonus (up to)</small></div>
     <div><b>+10</b><small>bonus every 10 sites (up to)</small></div>
   </div>
   <a class="go" href="https://jeremstyke.github.io/surfswap/?ref=314dfe59-5f79-4a97-9104-2977e7a0586c#join" target="_blank" rel="noopener">Join free</a>
-  <p class="small">No password. Just your email. Takes 30 seconds.</p>
+  <p class="small"><span id="left"></span>No password. Just your email. Takes 30 seconds.</p>
+  <script>
+  fetch("https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/hitloop", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "spots" }) })
+    .then(function (r) { return r.json(); }).then(function (j) {
+      if (j.left > 0) document.getElementById("left").textContent = j.left + " launch spots left. ";
+      else { document.getElementById("cr").textContent = "10"; document.getElementById("crl").textContent = "free credits to start"; }
+    }).catch(function () {});
+  </script>
 </div>
 </body>
 </html>
