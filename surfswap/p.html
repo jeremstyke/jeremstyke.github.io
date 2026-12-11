@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Offer - SurfSwap</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#16213a;background:#eef2fb;padding:24px}
+.card{width:100%;max-width:560px;background:#fff;border-radius:18px;padding:32px 28px;box-shadow:0 10px 30px rgba(22,33,58,.12)}
+h1{font-size:1.85rem;line-height:1.15;margin:0 0 14px;word-break:break-word}
+.body p{margin:0 0 12px;word-break:break-word}
+a.btn{display:block;text-align:center;background:#ff6a3d;color:#fff;text-decoration:none;font-weight:800;padding:15px;border-radius:12px;font-size:1.05rem;margin-top:18px;word-break:break-word}
+a.btn:hover{background:#e2552a}
+.foot{font-size:.8rem;color:#6b7590;margin:16px 0 0}
+</style>
+</head>
+<body>
+<div class="card" id="card"><p>Loading...</p></div>
+<script>
+(function () {
+  var id = new URLSearchParams(location.search).get("id") || "";
+  var card = document.getElementById("card");
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  fetch("https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/hitloop", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "page", id: id }) })
+    .then(function (r) { return r.json(); })
+    .then(function (p) {
+      card.innerHTML = "";
+      if (!p.headline) { card.appendChild(el("p", null, "This page is not available.")); return; }
+      document.title = p.headline + " - SurfSwap";
+      card.appendChild(el("h1", null, p.headline));
+      var body = el("div", "body");
+      String(p.body || "").split(/\n+/).forEach(function (line) { if (line.trim()) body.appendChild(el("p", null, line.trim())); });
+      card.appendChild(body);
+      var a = el("a", "btn", p.btn_text || "Learn more");
+      if (/^https:\/\//.test(p.btn_url)) a.href = p.btn_url;
+      a.target = "_blank"; a.rel = "noopener nofollow ugc";
+      card.appendChild(a);
+      card.appendChild(el("p", "foot", "Offer from a SurfSwap member. Opens in a new tab."));
+    })
+    .catch(function () { card.textContent = "This page could not be loaded."; });
+})();
+</script>
+</body>
+</html>

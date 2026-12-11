@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Admin SurfSwap</title>
-<link rel="stylesheet" href="assets/app.css?v=4">
+<link rel="stylesheet" href="assets/app.css?v=5">
 </head>
 <body>
 <main class="wrap" style="padding:20px">
@@ -23,9 +23,14 @@
     call("list").then(function (j) {
       if (!j.sites) { document.getElementById("sum").textContent = "Clé manquante ou fausse (ajoute #k=... à l'adresse)."; return; }
       document.getElementById("sum").textContent = j.users + " membres, " + j.views24h + " vues sur 24 h, " + j.sites.length + " sites.";
+      j.sites.sort(function (a, b) { return (b.status === "pending") - (a.status === "pending"); });
+      var pend = j.sites.filter(function (s) { return s.status === "pending"; }).length;
+      document.getElementById("sum").textContent += pend ? " " + pend + " page(s) à valider en haut." : "";
       document.getElementById("list").innerHTML = j.sites.map(function (s) {
-        return '<div class="site"><div class="row"><span class="t">' + esc(s.title || s.url) + (s.house ? " (maison)" : "") + '</span><span class="pill ' + (s.status === "active" ? "" : s.status) + '">' + s.status + '</span></div><div class="u"><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.url) + '</a></div><div class="muted">' + s.views_received + ' vues, ' + s.reports + ' signalements, ' + s.seconds + ' s' + (s.unique_only ? ', uniques' : '') + '</div>' +
-          (s.house ? '' : '<div class="row"><button class="btn small light" data-id="' + s.id + '" data-st="active">Activer</button><button class="btn small light" data-id="' + s.id + '" data-st="paused">Pause</button><button class="btn small light" data-id="' + s.id + '" data-st="banned">Bloquer</button><button class="btn small light" data-user="' + s.user_id + '">Bannir le membre</button></div>') + '</div>';
+        return '<div class="site"><div class="row"><span class="t">' + esc(s.title || s.url) + (s.house ? " (maison)" : "") + (s.kind === "page" ? " (page d'offre)" : "") + '</span><span class="pill ' + (s.status === "active" ? "" : s.status) + '">' + s.status + '</span></div><div class="u"><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.url) + '</a></div><div class="muted">' + s.views_received + ' vues, ' + s.reports + ' signalements, ' + s.seconds + ' s' + (s.unique_only ? ', uniques' : '') + '</div>' +
+          (s.kind === "page" ? '<div style="border:1px solid #dde3ee;border-radius:10px;padding:12px;margin:6px 0"><b>' + esc(s.headline) + '</b><p style="white-space:pre-wrap;margin:6px 0">' + esc(s.body) + '</p><div class="muted">Bouton « ' + esc(s.btn_text) + ' » vers <a href="' + esc(s.btn_url) + '" target="_blank" rel="noopener">' + esc(s.btn_url) + '</a></div></div>' : '') +
+          (s.status === "pending" ? '<div class="row"><button class="btn small" data-id="' + s.id + '" data-st="active">Valider</button><button class="btn small light" data-id="' + s.id + '" data-st="banned">Refuser</button></div>' : '') +
+          (s.house || s.status === "pending" ? '' : '<div class="row"><button class="btn small light" data-id="' + s.id + '" data-st="active">Activer</button><button class="btn small light" data-id="' + s.id + '" data-st="paused">Pause</button><button class="btn small light" data-id="' + s.id + '" data-st="banned">Bloquer</button><button class="btn small light" data-user="' + s.user_id + '">Bannir le membre</button></div>') + '</div>';
       }).join("");
       [].forEach.call(document.querySelectorAll("[data-st]"), function (b) { b.onclick = function () { call("site", { id: b.dataset.id, status: b.dataset.st }).then(load); }; });
       [].forEach.call(document.querySelectorAll("[data-user]"), function (b) { b.onclick = function () { if (confirm("Bannir ce membre et bloquer tous ses sites ?")) call("ban_user", { id: b.dataset.user }).then(load); }; });

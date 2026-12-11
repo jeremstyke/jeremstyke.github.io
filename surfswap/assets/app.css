@@ -79,3 +79,13 @@ iframe#view{flex:1;width:100%;border:0;background:#fff}
 @media (max-width:600px){.bar{gap:8px}.challenge button{width:42px;height:42px;font-size:1.35rem}.hero{padding:40px 0 48px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .lnk2{background:none;border:0;padding:0;color:var(--acc2);text-decoration:underline;cursor:pointer;font:inherit}
+textarea{width:100%;padding:12px;border:1px solid #c3cbdb;border-radius:10px;font:inherit;background:#fff;color:var(--ink);resize:vertical}
+.refcard{background:linear-gradient(135deg,#16213a,#243256);color:#fff;border:0}
+.refcard .muted{color:#c9d1e3}
+.refstats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 6px}
+.refstats>div{background:rgba(255,255,255,.08);border-radius:12px;padding:14px}
+.refstats .n{font-size:2rem;font-weight:800;line-height:1.1}
+.refstats .l{color:#c9d1e3;font-size:.9rem}
+.refrow{display:flex;gap:8px}
+.refrow input{flex:1;min-width:0}
+.refcard .msg.ok{color:#7ee2a8}
