@@ -53,7 +53,7 @@ export default function Accueil() {
           <View>
             <Text style={st.heroSur}>Commencer</Text>
             <Text style={st.heroT}>Créez votre CV en quelques minutes</Text>
-            <Text style={st.heroS}>8 modèles, PDF gratuit, aucune mention CVLibre sur votre CV. Vous pouvez aussi importer votre ancien CV.</Text>
+            <Text style={st.heroS}>4 modèles, PDF gratuit sans filigrane, aucune mention CVLibre sur votre CV. Vous pouvez aussi importer votre ancien CV.</Text>
           </View>
         )}
         <Bouton titre={commence ? "Continuer mon CV" : "Créer mon CV"} onPress={() => router.push("/cv")} style={{ marginTop: 16, backgroundColor: C.blanc }} type="contour" />

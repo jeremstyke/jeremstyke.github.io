@@ -11,4 +11,6 @@ export const C = {
   rouge: "#b42318",
 };
 export const R = 14;
-export const COULEURS: [string, string][] = [["#1f4fd8", "Bleu"], ["#0f766e", "Vert"], ["#9d174d", "Prune"], ["#b45309", "Ambre"], ["#374151", "Ardoise"], ["#111827", "Noir"]];
+// 11 déc 2026 : 4 couleurs gratuites ; Prune et Ambre (et d'autres) seront réservées à CVLibre Pro.
+export const COULEURS_TOUTES: [string, string][] = [["#1f4fd8", "Bleu"], ["#0f766e", "Vert"], ["#9d174d", "Prune"], ["#b45309", "Ambre"], ["#374151", "Ardoise"], ["#111827", "Noir"]];
+export const COULEURS: [string, string][] = COULEURS_TOUTES.filter(([, n]) => ["Bleu", "Vert", "Ardoise", "Noir"].includes(n));
