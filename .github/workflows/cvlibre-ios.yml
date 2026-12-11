@@ -64,10 +64,13 @@ jobs:
           python3 tools/credentials_auto.py
       - name: Envoyer le dernier build sur TestFlight
         if: ${{ inputs.seulement_envoyer }}
-        run: npx --yes eas-cli@latest submit --platform ios --profile production --latest --non-interactive
+        run: |
+          node -e 'const f="eas.json",j=require("./"+f),e=process.env;Object.assign(j.submit.production.ios,{ascApiKeyPath:e.EXPO_ASC_API_KEY_PATH,ascApiKeyIssuerId:e.EXPO_ASC_ISSUER_ID,ascApiKeyId:e.EXPO_ASC_KEY_ID});require("fs").writeFileSync(f,JSON.stringify(j,null,2))'
+          npx --yes eas-cli@latest submit --platform ios --profile production --latest --non-interactive
       - name: Fabriquer (et envoyer sur TestFlight)
         if: ${{ !inputs.seulement_envoyer }}
         run: |
+          node -e 'const f="eas.json",j=require("./"+f),e=process.env;Object.assign(j.submit.production.ios,{ascApiKeyPath:e.EXPO_ASC_API_KEY_PATH,ascApiKeyIssuerId:e.EXPO_ASC_ISSUER_ID,ascApiKeyId:e.EXPO_ASC_KEY_ID});require("fs").writeFileSync(f,JSON.stringify(j,null,2))'
           if [ "${{ inputs.envoyer }}" = "true" ]; then
             npx --yes eas-cli@latest build --platform ios --profile production --non-interactive --auto-submit
           else
