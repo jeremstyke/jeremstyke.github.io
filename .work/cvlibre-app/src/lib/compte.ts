@@ -11,15 +11,19 @@ export const sb = createClient("https://zltqrnflowxkycrjmhbx.supabase.co", "sb_p
 // Le code arrive dans un e-mail CVLibre (fonction cvlibre-code, envoi par Resend), sans lien à cliquer.
 export async function envoyerCode(email: string) {
   try {
-    const r = await fetch("https://zltqrnflowxkycrjmhbx.supabase.co/functions/v1/cvlibre-code", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: email.trim() }) });
+    const r = await fetch("https://zltqrnflowxkycrjmhbx.supabase.co/functions/v1/cvlibre-code", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "envoyer", email: email.trim() }) });
     if (r.status === 429) return "trop";
     return r.ok ? "" : "erreur";
   } catch { return "reseau"; }
 }
 export async function verifierCode(email: string, code: string) {
-  let { error } = await sb.auth.verifyOtp({ email: email.trim(), token: code.trim(), type: "email" });
-  if (error) ({ error } = await sb.auth.verifyOtp({ email: email.trim(), token: code.trim(), type: "magiclink" }));
-  return error ? error.message : "";
+  try {
+    const r = await fetch("https://zltqrnflowxkycrjmhbx.supabase.co/functions/v1/cvlibre-code", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "verifier", email: email.trim(), code: code.trim() }) });
+    const j = await r.json();
+    if (!j.ok || !j.token_hash) return j.raison || "code";
+    const { error } = await sb.auth.verifyOtp({ token_hash: j.token_hash, type: "magiclink" });
+    return error ? error.message : "";
+  } catch { return "reseau"; }
 }
 export async function utilisateur() { const { data } = await sb.auth.getSession(); return data.session?.user || null; }
 export async function deconnecter() { await sb.auth.signOut(); }

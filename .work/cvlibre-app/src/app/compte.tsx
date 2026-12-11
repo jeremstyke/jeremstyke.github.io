@@ -16,7 +16,7 @@ export default function Compte() {
   useEffect(() => { rafraichir(); }, []);
 
   async function envoyer() { if (!/.+@.+\..+/.test(email)) { setMsg("Indiquez une adresse e-mail valide."); return; } setCharge(true); const e = await envoyerCode(email); setCharge(false); if (e) { setMsg(e === "trop" ? "Trop de demandes. Réessayez dans une heure." : e === "reseau" ? "Pas de connexion Internet. Réessayez." : "L'envoi n'a pas marché. Réessayez dans un instant."); return; } setEtape("code"); setMsg("Un e-mail vient de partir. Saisissez le code qu'il contient."); }
-  async function verifier() { setCharge(true); const e = await verifierCode(email, code); setCharge(false); if (e) { setMsg("Code incorrect ou expiré."); return; } setMsg(""); await rafraichir(); }
+  async function verifier() { setCharge(true); const e = await verifierCode(email, code); setCharge(false); if (e) { setMsg(e === "reseau" ? "Pas de connexion Internet. Réessayez." : e === "expire" ? "Ce code a expiré. Demandez-en un nouveau." : "Code incorrect. Vérifiez les 6 chiffres."); return; } setMsg(""); await rafraichir(); }
   async function enregistrer(id?: string) { setCharge(true); const r = await enregistrerCV(cvStore.get(), id); setCharge(false); setMsg(r.error || "Votre CV est enregistré dans votre compte."); setListe(await mesCV()); }
   async function enregistrerL(id?: string) { const l = lettreStore.get(); if (!(l.body || "").trim() && !(l.job || "").trim()) { setMsg("Votre lettre est vide : écrivez-la d'abord dans l'onglet Lettre."); return; } setCharge(true); const r = await enregistrerLettre(l, id); setCharge(false); setMsg(r.error || "Votre lettre est enregistrée dans votre compte."); setLettres(await mesLettres()); }
   async function chargerL(id: string) { const d = await chargerLettre(id); if (d) { lettreStore.remplacer({ ...emptyLettre(), ...d }); setMsg("Cette lettre est maintenant sur votre téléphone."); } }
@@ -32,7 +32,7 @@ export default function Compte() {
             <Champ label="Votre e-mail" value={email} onChangeText={setEmail} keyboardType="email-address" autoCapitalize="none" textContentType="emailAddress" placeholder="Ex. camille.martin@gmail.com" />
             <Bouton titre="Recevoir mon code" onPress={envoyer} charge={charge} />
           </>) : (<>
-            <Champ label="Code reçu par e-mail" value={code} onChangeText={setCode} keyboardType="number-pad" textContentType="oneTimeCode" placeholder="123456" />
+            <Champ label="Code reçu par e-mail" value={code} onChangeText={setCode} keyboardType="number-pad" textContentType="oneTimeCode" placeholder="123456" maxLength={6} />
             <Bouton titre="Me connecter" onPress={verifier} charge={charge} />
             <Bouton titre="Changer d'adresse e-mail" type="lien" onPress={() => { setEtape("mail"); setCode(""); }} />
           </>)}
