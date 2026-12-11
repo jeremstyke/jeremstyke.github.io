@@ -8,7 +8,11 @@
     "scheme": "cvlibre",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
-    "splash": { "image": "./assets/splash-icon.png", "resizeMode": "contain", "backgroundColor": "#f3f5f8" },
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#f3f5f8"
+    },
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.cvlibre.app",
@@ -22,8 +26,17 @@
     },
     "plugins": [
       "expo-router",
-      ["expo-image-picker", { "cameraPermission": "L'appareil photo sert à photographier votre ancien CV pour remplir le formulaire.", "photosPermission": "Vos photos servent à ajouter votre photo de CV ou une image de votre ancien CV." }]
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "L'appareil photo sert à photographier votre ancien CV pour remplir le formulaire.",
+          "photosPermission": "Vos photos servent à ajouter votre photo de CV ou une image de votre ancien CV."
+        }
+      ]
     ],
-    "experiments": { "typedRoutes": false }
+    "experiments": {
+      "typedRoutes": false
+    },
+    "owner": "folka"
   }
 }
