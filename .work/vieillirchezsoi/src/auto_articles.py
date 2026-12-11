@@ -5186,3 +5186,71 @@ g("quel-deambulateur-apres-une-chute/",
        ("Un rollator est-il dangereux pour une personne âgée qui a chuté ?", "Il peut l'être si l'équilibre est encore fragile, car il roule librement. Bien réglé, avec des freins que la personne sait utiliser, il est sûr pour quelqu'un qui marche correctement mais se fatigue vite."),
        ("À quelle hauteur régler les poignées d'un déambulateur ?", "Bras le long du corps, les poignées arrivent à peu près au niveau du poignet. Faites vérifier le réglage par le kinésithérapeute, car une mauvaise hauteur déséquilibre.")],
   short="Déambulateur après une chute", cat="Se déplacer")
+
+AUTO_META['personne-agee-n-arrive-plus-a-se-lever-du-fauteuil/'] = ('🪑', 'sable')
+g("personne-agee-n-arrive-plus-a-se-lever-du-fauteuil/",
+  "Personne âgée qui n'arrive plus à se lever du fauteuil",
+  "Personne âgée qui n'arrive plus à se lever du fauteuil : que faire ?",
+  "Votre parent peine à se lever de son fauteuil ? Causes, bon geste, hauteur d'assise, rehausseur, poignée ou fauteuil releveur, et quand voir le kiné.",
+  """
+<p><strong>En bref</strong> : quand une personne âgée n'arrive plus à se lever de son fauteuil, commencez par le fauteuil lui-même (trop bas, trop mou, sans accoudoirs solides), puis par le geste (pieds en arrière, buste penché en avant, appui sur les accoudoirs). Une solution simple suffit souvent : rehausseur, coussin ferme ou poignée d'aide au lever. Le fauteuil releveur vient ensuite, si ces aides ne suffisent plus. Et si la difficulté est apparue d'un coup, parlez-en vite au médecin.</p>
+<p>Se lever d'un fauteuil paraît anodin. C'est pourtant l'un des gestes qui demandent le plus de force dans les jambes, et l'un des premiers à devenir difficile avec l'âge. Quand votre père ou votre mère s'y reprend à trois fois, se laisse retomber ou attend que quelqu'un l'aide, ce n'est pas un détail : c'est souvent le signe qu'il faut adapter l'assise, le geste ou les deux. Voici comment faire, dans l'ordre, du plus simple au plus équipé.</p>
+{CTA}
+<h2>Pourquoi se lever devient difficile</h2>
+<p>Plusieurs causes se cumulent souvent :</p>
+<ul>
+<li><strong>La perte de force des cuisses</strong>, qui arrive avec l'âge et s'accélère quand on bouge moins.</li>
+<li><strong>Des douleurs</strong> aux genoux, aux hanches ou au dos, qui font éviter le mouvement.</li>
+<li><strong>Un fauteuil inadapté</strong> : assise trop basse, trop profonde ou trop moelleuse, dans laquelle on s'enfonce.</li>
+<li><strong>Un problème de santé</strong> : maladie de Parkinson, suites d'une chute ou d'une hospitalisation, effets de certains médicaments, fatigue inhabituelle.</li>
+</ul>
+<p>Si la difficulté est apparue brusquement, en quelques jours, ou s'accompagne d'une fatigue, d'une confusion ou d'une douleur nouvelle, ce n'est pas une affaire de fauteuil : appelez le médecin traitant.</p>
+<h2>Le bon geste pour se lever</h2>
+<p>Un kinésithérapeute ou un ergothérapeute peut l'apprendre en une séance. Les grands principes sont les suivants :</p>
+<ol>
+<li><strong>Avancer les fesses</strong> vers le bord de l'assise.</li>
+<li><strong>Reculer les pieds</strong> sous le fauteuil, bien à plat, légèrement écartés.</li>
+<li><strong>Poser les mains sur les accoudoirs</strong>, pas sur le bras d'un proche qui risque d'être entraîné.</li>
+<li><strong>Pencher le buste en avant</strong>, « le nez au-dessus des orteils », puis pousser sur les jambes et les bras en même temps.</li>
+<li><strong>Rester debout quelques secondes</strong> avant de marcher, surtout après un long moment assis.</li>
+</ol>
+<p>Côté proche, évitez de tirer la personne par les bras ou sous les aisselles : c'est douloureux et cela n'aide pas son équilibre. Mieux vaut l'encourager à faire le geste, et rester à côté pour la sécuriser.</p>
+<h2>Les solutions, de la plus simple à la plus équipée</h2>
+<table>
+<thead><tr><th>Solution</th><th>Pour qui</th><th>Avantages</th><th>Limites</th></tr></thead>
+<tbody>
+<tr><td>Coussin ferme ou rehausseur de fauteuil</td><td>Fauteuil trop bas ou trop mou</td><td>Peu cher, immédiat</td><td>Doit être stable et antidérapant</td></tr>
+<tr><td>Rehausse-pieds de fauteuil</td><td>Fauteuil stable mais bas</td><td>Garde le fauteuil habituel</td><td>Vérifier la stabilité, ne convient pas à tous les pieds</td></tr>
+<tr><td>Poignée d'aide au lever</td><td>Jambes encore valides, manque d'appui</td><td>Simple, se glisse sous le fauteuil ou le canapé</td><td>Demande encore de la force</td></tr>
+<tr><td>Fauteuil releveur électrique</td><td>Grande difficulté à se lever seul</td><td>Le fauteuil accompagne le mouvement</td><td>Plus cher, encombrant, à essayer avant l'achat</td></tr>
+</tbody>
+</table>
+<h3>Rehausser l'assise</h3>
+<p>Une assise un peu plus haute et plus ferme change souvent tout : la personne part de moins bas, et ses jambes ont moins de travail. On peut utiliser un coussin ferme ou un rehausseur de fauteuil. Choisissez-le stable, avec un dessous antidérapant, et vérifiez qu'une fois assise la personne a toujours les pieds bien à plat au sol.</p>
+<p><a href="{AMZ:coussin rehausseur fauteuil senior}" """ + A + """>Voir les coussins rehausseurs</a></p>
+<p>Si le fauteuil est solide mais simplement bas, des rehausse-pieds peuvent aussi relever l'assise. Ils doivent être adaptés à la forme des pieds du fauteuil, sinon ils deviennent dangereux.</p>
+<p><a href="{AMZ:rehausse pied fauteuil}" """ + A + """>Voir les rehausse-pieds de meuble</a></p>
+<h3>Une poignée pour prendre appui</h3>
+<p>Quand le fauteuil n'a pas d'accoudoirs assez solides, ou pour un canapé, une poignée d'aide au lever se glisse sous l'assise et offre un appui fixe à côté de la personne. Elle convient à quelqu'un qui a encore de la force dans les jambes mais manque d'un point d'appui.</p>
+<p><a href="{AMZ:poignee aide au lever canape}" """ + A + """>Voir les poignées d'aide au lever</a></p>
+<h3>Le fauteuil releveur</h3>
+<p>Quand se lever devient vraiment impossible seul, le fauteuil releveur électrique incline l'assise vers l'avant et accompagne le mouvement jusqu'à la position debout. C'est un achat important : essayez-le si possible, vérifiez la largeur d'assise et la taille de la personne, et choisissez une télécommande simple. Notre guide pour <a href="{R}fauteuil-releveur/">choisir un fauteuil releveur</a> détaille les critères, et notre comparatif des <a href="{R}meilleur-fauteuil-releveur/">meilleurs fauteuils releveurs</a> présente des modèles.</p>
+<p><a href="{AMZ:fauteuil releveur electrique}" """ + A + """>Voir les fauteuils releveurs</a></p>
+<h2>Garder de la force dans les jambes</h2>
+<p>Les aides techniques soulagent, mais elles ne doivent pas remplacer le mouvement. Un kinésithérapeute peut proposer des exercices adaptés, dont le plus simple consiste justement à s'entraîner à se lever et se rasseoir, avec appui, plusieurs fois par jour. Les séances de kinésithérapie sont prises en charge sur prescription médicale : parlez-en au médecin traitant. Un ergothérapeute, lui, peut venir à domicile pour adapter le logement et conseiller le bon matériel.</p>
+<p>Pensez aussi aux autres moments où il faut se relever : les toilettes (un <a href="{R}rehausseur-wc/">rehausseur de WC</a> aide beaucoup), le lit, la baignoire. Notre guide pour <a href="{R}amenager-logement-personne-agee/">aménager le logement pièce par pièce</a> fait le tour de la maison.</p>
+<h2>Et si votre proche tombe en essayant de se lever ?</h2>
+<p>Se lever est un moment à risque de chute, surtout la nuit ou après une sieste. Une veilleuse, un chemin dégagé et une aide à la marche à portée de main limitent le risque. Si votre proche vit seul, un moyen d'appeler à l'aide est rassurant : voir notre page sur le <a href="{R}detecteur-de-chute/">détecteur de chute</a>, et nos conseils pour <a href="{R}prevenir-les-chutes-a-la-maison/">prévenir les chutes à la maison</a>.</p>
+<h2>Les erreurs fréquentes</h2>
+<ul>
+<li><strong>Acheter tout de suite un fauteuil releveur</strong> alors qu'un rehausseur ou une poignée aurait suffi, et que la personne a besoin de garder l'effort.</li>
+<li><strong>Empiler des coussins mous</strong> qui glissent et rendent l'assise instable.</li>
+<li><strong>Tirer la personne par les bras</strong> pour l'aider : risque de douleur à l'épaule et de chute pour vous deux.</li>
+<li><strong>Attendre</strong> : plus on se lève peu, plus on perd de force. Agir tôt permet souvent de garder son autonomie plus longtemps.</li>
+</ul>
+<p>Chez Vieillir chez soi, nous conseillons de commencer par le plus simple, de faire vérifier le geste par un professionnel, et de garder le fauteuil releveur pour le moment où il devient vraiment nécessaire.</p>
+""",
+  faq=[("Pourquoi une personne âgée n'arrive plus à se lever de son fauteuil ?", "Le plus souvent à cause d'une perte de force dans les cuisses, de douleurs articulaires ou d'un fauteuil trop bas et trop mou. Si la difficulté apparaît brusquement, il faut consulter le médecin, car elle peut révéler un problème de santé."),
+       ("Comment aider une personne âgée à se lever d'un fauteuil ?", "Faites-la avancer au bord de l'assise, pieds reculés, mains sur les accoudoirs, buste penché en avant, puis pousser sur les jambes. Restez à côté pour la sécuriser, sans la tirer par les bras."),
+       ("Faut-il acheter un fauteuil releveur ?", "Seulement quand les solutions simples ne suffisent plus : rehausseur, coussin ferme, poignée d'aide au lever. Le fauteuil releveur aide beaucoup, mais il vaut mieux continuer à faire travailler les jambes tant que c'est possible.")],
+  short="Se lever du fauteuil", cat="Se déplacer")
