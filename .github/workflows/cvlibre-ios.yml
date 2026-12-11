@@ -1,0 +1,53 @@
+# Appli iPhone CVLibre : fabrique l'appli sur les serveurs d'Expo (EAS) et l'envoie sur TestFlight.
+# Lancement à la main : onglet Actions > "Appli iPhone CVLibre" > Run workflow.
+# Secrets à ajouter par Jeremy (Settings > Secrets and variables > Actions), jamais dans le code :
+#   EXPO_TOKEN          jeton d'accès Expo (compte folka)
+#   ASC_KEY_ID          identifiant de la clé App Store Connect
+#   ASC_ISSUER_ID       Issuer ID App Store Connect
+#   ASC_KEY_P8          contenu complet du fichier .p8 de la clé
+#   APPLE_TEAM_ID       Team ID Apple (10 caractères)
+name: Appli iPhone CVLibre
+on:
+  workflow_dispatch:
+    inputs:
+      envoyer:
+        description: "Envoyer sur TestFlight après la fabrication"
+        type: boolean
+        default: true
+jobs:
+  ios:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: .work/cvlibre-app
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      EXPO_ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      EXPO_ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      EXPO_APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      EXPO_APPLE_TEAM_TYPE: INDIVIDUAL
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Vérifier les secrets
+        run: |
+          for v in EXPO_TOKEN EXPO_ASC_KEY_ID EXPO_ASC_ISSUER_ID EXPO_APPLE_TEAM_ID; do
+            if [ -z "${!v}" ]; then echo "::error::Secret manquant pour $v"; exit 1; fi
+          done
+      - name: Clé App Store Connect
+        env:
+          P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          printf '%s' "$P8" > "$RUNNER_TEMP/asc.p8"
+          echo "EXPO_ASC_API_KEY_PATH=$RUNNER_TEMP/asc.p8" >> "$GITHUB_ENV"
+      - run: npm ci
+      - name: Fabriquer (et envoyer sur TestFlight)
+        run: |
+          if [ "${{ inputs.envoyer }}" = "true" ]; then
+            npx --yes eas-cli@latest build --platform ios --profile production --non-interactive --auto-submit
+          else
+            npx --yes eas-cli@latest build --platform ios --profile production --non-interactive
+          fi
