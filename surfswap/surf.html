@@ -6,7 +6,7 @@
 <title>Surf - SurfSwap</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/app.css?v=8">
+<link rel="stylesheet" href="assets/app.css?v=9">
 <style>
 body.surf{background:#0f1730}
 .vbar{position:relative;background:#16213a;color:#fff;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:0 14px;height:64px;box-shadow:0 1px 0 rgba(255,255,255,.06)}
@@ -41,6 +41,7 @@ iframe#view{flex:1;width:100%;border:0;background:#fff}
 .adbar:hover{background:#fff2d1}
 .adtag{font-size:.7rem;font-weight:800;color:#8a6a10;border:1px solid #e3c770;border-radius:4px;padding:0 5px}
 .adtxt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adshot{height:44px;width:70px;object-fit:cover;object-position:top;border-radius:5px;border:1px solid #e3c770;background:#fff}
 .adgo{font-weight:800;color:#e2552a;white-space:nowrap}
 .wait{position:absolute;inset:0;display:grid;place-items:center;color:#aab4cc;background:#0f1730;text-align:center;padding:24px}
 @media (max-width:700px){
@@ -181,8 +182,8 @@ iframe#view{flex:1;width:100%;border:0;background:#fff}
     function show() {
       var st = list[i % list.length]; i++;
       a.href = st.url; a.rel = st.house ? "noopener sponsored" : "noopener";
-      a.innerHTML = '<span class="adtag">⭐ Star</span><span class="adtxt"></span><span class="adgo">Visit</span>';
-      a.querySelector(".adtxt").textContent = st.title || st.url;
+      a.innerHTML = '<span class="adtag">⭐ Star</span><img class="adshot" alt="">';
+      var im = a.querySelector(".adshot"); im.src = "https://s0.wp.com/mshots/v1/" + encodeURIComponent(st.shot || ({ "house-nordvpn": "https://nordvpn.com/", "house-systeme": "https://systeme.io/" })[st.id] || st.url) + "?w=640&h=400"; im.alt = st.title || st.url; a.title = st.title || st.url;
       a.onclick = function () { if (!st.house) HL.call("star_click", { id: st.id }); };
     }
     show(); if (list.length > 1) setInterval(show, 5000);

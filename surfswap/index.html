@@ -7,7 +7,7 @@
 <meta name="description" content="SurfSwap is a free traffic exchange. View other members' sites for 15 seconds, earn credits, and get visits to your own website, offer or blog in return.">
 <link rel="canonical" href="https://jeremstyke.github.io/surfswap/">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/app.css?v=8">
+<link rel="stylesheet" href="assets/app.css?v=9">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -248,17 +248,20 @@
     });
   }
   var STATS = {}, STARINFO = {};
+  // capture d'écran du site (service mShots de WordPress)
+  function SHOT(st) { return "https://s0.wp.com/mshots/v1/" + encodeURIComponent(st.shot || ({ "house-nordvpn": "https://nordvpn.com/", "house-systeme": "https://systeme.io/" })[st.id] || st.url) + "?w=640&h=400"; }
   function ticker(box, list) {
     if (!list || !list.length) { $(box).hidden = true; return; }
     var inner = $(box).querySelector(".tk-in"); inner.innerHTML = "";
     var items = list.concat(list); // doublé pour un défilement sans coupure
     items.forEach(function (st) {
       var a = document.createElement("a"); a.className = "tki"; a.href = st.url; a.target = "_blank"; a.rel = st.house ? "noopener sponsored" : "noopener";
-      a.textContent = st.title || st.url;
+      var im = document.createElement("img"); im.src = SHOT(st); im.alt = st.title || st.url; im.title = st.title || st.url; im.loading = "lazy"; im.width = 192; im.height = 120;
+      a.appendChild(im);
       a.onclick = function () { if (!st.house) HL.call("star_click", { id: st.id }); };
       inner.appendChild(a);
     });
-    inner.style.animationDuration = Math.max(20, list.length * 9) + "s";
+    inner.style.animationDuration = Math.max(20, list.length * 6) + "s";
     $(box).hidden = false;
   }
   HL.call("star").then(function (j) { STARINFO = j || {}; ticker("l-tick", j.stars); if (j.stars && j.stars.length) $("l-star").hidden = false; ticker("d-tick", j.stars); });
