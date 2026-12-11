@@ -2,10 +2,11 @@
 import { Linking, Pressable, Text, View } from "react-native";
 import * as StoreReview from "expo-store-review";
 
+// Lien direct vers la page « Écrire un avis » de CVLibre sur l'App Store (identifiant Apple 6846212912).
+const URL_AVIS = "https://apps.apple.com/app/id6846212912?action=write-review";
+
 async function laisserAvis() {
-  const url = StoreReview.storeUrl();
-  if (url) { Linking.openURL(url + (url.includes("?") ? "&" : "?") + "action=write-review").catch(() => StoreReview.requestReview().catch(() => {})); return; }
-  StoreReview.requestReview().catch(() => {});
+  Linking.openURL(URL_AVIS).catch(() => StoreReview.requestReview().catch(() => {}));
 }
 
 export function Avis() {

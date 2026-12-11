@@ -22,7 +22,8 @@
         "NSPhotoLibraryUsageDescription": "Vos photos servent à ajouter votre photo de CV ou une image de votre ancien CV.",
         "ITSAppUsesNonExemptEncryption": false,
         "CFBundleDevelopmentRegion": "fr"
-      }
+      },
+      "appStoreUrl": "https://apps.apple.com/app/id6846212912"
     },
     "plugins": [
       "expo-router",
