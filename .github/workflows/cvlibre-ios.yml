@@ -46,6 +46,10 @@ jobs:
       - run: npm ci
       - name: Lier le projet Expo
         run: npx --yes eas-cli@latest init --non-interactive --force
+      - name: Certificats Apple (créés la première fois, gardés ensuite chez Expo)
+        run: |
+          pip install --quiet pexpect
+          python3 tools/credentials_auto.py
       - name: Fabriquer (et envoyer sur TestFlight)
         run: |
           if [ "${{ inputs.envoyer }}" = "true" ]; then
