@@ -89,3 +89,11 @@ textarea{width:100%;padding:12px;border:1px solid #c3cbdb;border-radius:10px;fon
 .refrow{display:flex;gap:8px}
 .refrow input{flex:1;min-width:0}
 .refcard .msg.ok{color:#7ee2a8}
+.daily{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:#fff4ef;border:1px solid #ffd2c2;border-radius:var(--r);padding:16px 20px;margin-bottom:18px}
+.daily p{margin:2px 0 0;color:var(--ink2);font-size:.92rem}
+.spark{display:flex;align-items:flex-end;gap:2px;height:38px;margin:4px 0}
+.spark i{flex:1;background:#ffb199;border-radius:2px 2px 0 0;min-width:3px}
+.spark i:last-child{background:var(--acc)}
+.btn,.tabs button,.lnk2{font-family:inherit}
+.btn{font-size:1rem;font-weight:700}
+.btn.small{font-size:.9rem}

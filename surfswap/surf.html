@@ -6,7 +6,7 @@
 <title>Surf - SurfSwap</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/app.css?v=5">
+<link rel="stylesheet" href="assets/app.css?v=6">
 <style>
 body.surf{background:#0f1730}
 .vbar{position:relative;background:#16213a;color:#fff;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:0 14px;height:64px;box-shadow:0 1px 0 rgba(255,255,255,.06)}
@@ -37,6 +37,11 @@ iframe#view{flex:1;width:100%;border:0;background:#fff}
 .bonus .box{max-width:420px}
 .bonus .big{font-size:4rem;font-weight:900;color:#ff6a3d;line-height:1;margin:10px 0}
 .bonus p{color:#c9d1e3}
+.adbar{display:flex;align-items:center;gap:10px;background:#fff8e6;color:#16213a;text-decoration:none;padding:6px 14px;font-size:.88rem;border-bottom:1px solid #f0e2bd;min-height:36px}
+.adbar:hover{background:#fff2d1}
+.adtag{font-size:.7rem;font-weight:800;color:#8a6a10;border:1px solid #e3c770;border-radius:4px;padding:0 5px}
+.adtxt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adgo{font-weight:800;color:#e2552a;white-space:nowrap}
 .wait{position:absolute;inset:0;display:grid;place-items:center;color:#aab4cc;background:#0f1730;text-align:center;padding:24px}
 @media (max-width:700px){
   .vbar{grid-template-columns:auto 1fr;grid-template-rows:52px 56px;height:auto;padding:0 10px;row-gap:0}
@@ -62,6 +67,9 @@ iframe#view{flex:1;width:100%;border:0;background:#fff}
   </div>
   <div class="prog"><i id="bar"></i></div>
 </div>
+<a class="adbar" id="adbar" href="https://systeme.io/?sa=saf63423d0e3bb82b406a7beae792cc107" target="_blank" rel="noopener sponsored">
+  <span class="adtag">Ad</span><span class="adtxt"><b>Systeme.io</b> · Build your website, funnels and emails in one place. Free plan.</span><span class="adgo">Try it free</span>
+</a>
 <div class="stage">
   <iframe id="view" title="Member site" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>
   <div class="wait" id="wait" hidden></div>
@@ -81,7 +89,7 @@ iframe#view{flex:1;width:100%;border:0;background:#fff}
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   if (!HL.tok()) { location.href = "./#join"; return; }
-  var cur = null, left = 0, total = 15, timer = null, busy = false, today = 0;
+  var pendingBonus = 0, cur = null, left = 0, total = 15, timer = null, busy = false, today = 0;
   function toast(t, bad) { var el = $("toast"); el.textContent = t; el.className = "toast" + (bad ? " bad" : ""); el.hidden = false; clearTimeout(el._t); el._t = setTimeout(function () { el.hidden = true; }, 2200); }
   function credits(n) { $("cr").innerHTML = (+n).toLocaleString("en-US") + "<small>credit" + (n == 1 ? "" : "s") + "</small>"; }
   function toBonus() { var r = 10 - (today % 10); return r; }
@@ -120,7 +128,18 @@ iframe#view{flex:1;width:100%;border:0;background:#fff}
       clearInterval(timer); timer = setInterval(tick, 1000);
     });
   }
+  var mode = "bonus";
+  function showDaily(n) {
+    mode = "daily";
+    $("bonus").querySelector("h1").textContent = "Daily bonus";
+    $("b-amt").textContent = "+" + n; $("b-go").textContent = "Claim +" + n + " credit" + (n > 1 ? "s" : "");
+    $("b-txt").textContent = "Thanks for coming back! Come every day: the bonus grows up to +7.";
+    $("b-next").textContent = "";
+    $("bonus").hidden = false; $("b-go").disabled = false;
+    $("pick").hidden = true; $("meta").hidden = false; $("ttl").textContent = "Welcome back"; $("sub").textContent = "";
+  }
   function showBonus(n) {
+    mode = "bonus"; $("bonus").querySelector("h1").textContent = "Bonus page";
     $("b-amt").textContent = "+" + n; $("b-go").textContent = "Claim +" + n + " credit" + (n > 1 ? "s" : "");
     $("b-txt").textContent = "You viewed " + today + " sites today. Thanks for surfing!";
     var nx = Math.min(Math.floor(today / 10) + 1, 10);
@@ -130,8 +149,10 @@ iframe#view{flex:1;width:100%;border:0;background:#fff}
   }
   $("b-go").onclick = function () {
     this.disabled = true;
-    HL.call("claim_bonus").then(function (j) {
-      if (j.ok) { credits(j.credits); toast("+" + j.claimed + " bonus credit" + (j.claimed > 1 ? "s" : "")); }
+    HL.call(mode === "daily" ? "daily" : "claim_bonus").then(function (j) {
+      var got = mode === "daily" ? j.amount : j.claimed;
+      if (j.ok) { credits(j.credits); toast("+" + got + " bonus credit" + (got > 1 ? "s" : "")); }
+      if (mode === "daily" && pendingBonus > 0) { var pb = pendingBonus; pendingBonus = 0; showBonus(pb); return; }
       $("bonus").hidden = true; next();
     });
   };
@@ -157,7 +178,10 @@ iframe#view{flex:1;width:100%;border:0;background:#fff}
   HL.call("me").then(function (j) {
     if (j.relogin) { location.href = "./#join"; return; }
     credits(j.credits || 0); today = j.views_today || 0;
-    if (j.bonus > 0) showBonus(j.bonus); else next();
+    pendingBonus = j.bonus || 0;
+    if (j.daily) showDaily(j.daily_next);
+    else if (pendingBonus > 0) { var pb = pendingBonus; pendingBonus = 0; showBonus(pb); }
+    else next();
   });
 })();
 </script>

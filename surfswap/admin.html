@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Admin SurfSwap</title>
-<link rel="stylesheet" href="assets/app.css?v=5">
+<link rel="stylesheet" href="assets/app.css?v=6">
 </head>
 <body>
 <main class="wrap" style="padding:20px">
 <h1>Admin SurfSwap</h1>
 <p class="muted" id="sum">Chargement...</p>
+<div class="card" id="cheat"></div>
 <div class="card" id="list"></div>
 </main>
 <script>
@@ -23,6 +24,11 @@
     call("list").then(function (j) {
       if (!j.sites) { document.getElementById("sum").textContent = "Clé manquante ou fausse (ajoute #k=... à l'adresse)."; return; }
       document.getElementById("sum").textContent = j.users + " membres, " + j.views24h + " vues sur 24 h, " + j.sites.length + " sites.";
+      var ch = "<h2 style='margin-top:0'>Anti-triche</h2>";
+      ch += (j.flagged || []).length ? (j.flagged || []).map(function (u) { return '<div class="site"><div class="row"><b>' + esc(u.email) + '</b><span class="pill banned">' + esc(u.flag_reason) + '</span></div><div class="muted">' + u.total_views + ' sites vus. Il continue à surfer mais ne gagne rien.</div><div class="row"><button class="btn small light" data-unflag="' + u.id + '">Blanchir</button><button class="btn small light" data-user="' + u.id + '">Bannir</button></div></div>'; }).join("") : "<p class='muted'>Aucun compte repéré.</p>";
+      ch += (j.shared || []).length ? "<h3>Comptes sur la même connexion</h3>" + j.shared.map(function (l) { return "<p class='muted'>" + l.map(esc).join(", ") + "</p>"; }).join("") : "";
+      document.getElementById("cheat").innerHTML = ch;
+      [].forEach.call(document.querySelectorAll("[data-unflag]"), function (b) { b.onclick = function () { call("unflag", { id: b.dataset.unflag }).then(load); }; });
       j.sites.sort(function (a, b) { return (b.status === "pending") - (a.status === "pending"); });
       var pend = j.sites.filter(function (s) { return s.status === "pending"; }).length;
       document.getElementById("sum").textContent += pend ? " " + pend + " page(s) à valider en haut." : "";
