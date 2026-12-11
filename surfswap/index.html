@@ -53,15 +53,19 @@
         <label for="a-email">Your email</label>
         <input type="email" id="a-email" autocomplete="email" required>
         <label class="check"><input type="checkbox" id="a-rules"> <span>I accept the <a href="rules.html">rules and privacy policy</a>.</span></label>
-        <button class="btn" id="a-go" type="submit" style="width:100%">Email me a login link</button>
-        <p class="muted" style="margin-bottom:0">No password. We send you a link, you click it, you are in. New here? The same link creates your free account.</p>
+        <button class="btn" id="a-go" type="submit" style="width:100%">Email me a code</button>
+        <p class="muted" style="margin-bottom:0">No password. We email you a 6-digit code, you type it, you are in. New here? The same code creates your free account.</p>
         <p class="msg err" id="a-msg" role="alert" hidden></p>
       </form>
-      <div id="a-sent" hidden>
+      <form id="a-sent" hidden novalidate>
         <h2 style="margin-top:0">Check your email</h2>
-        <p>We sent a login link to <b id="a-to"></b>. Click it to continue. It works for 30 minutes.</p>
-        <p class="muted">Nothing after a few minutes? Look in your spam folder, or <button class="lnk2" type="button" id="a-again">use another email</button>.</p>
-      </div>
+        <p>We sent a 6-digit code to <b id="a-to"></b>. Type it here. It works for 15 minutes.</p>
+        <label for="a-code">Your code</label>
+        <input type="text" id="a-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" style="width:100%;padding:12px;border:1px solid #c3cbdb;border-radius:10px;font:700 1.6rem/1.2 inherit;letter-spacing:.4em;text-align:center">
+        <button class="btn" type="submit" id="a-ok" style="width:100%;margin-top:14px">Continue</button>
+        <p class="msg err" id="c-msg" role="alert" hidden></p>
+        <p class="muted">No email after a few minutes? Look in your spam folder, or <button class="lnk2" type="button" id="a-again">use another email</button>.</p>
+      </form>
       <p class="msg" id="l-msg" role="status" hidden></p>
     </div>
   </div></section>
@@ -126,23 +130,23 @@
     if (!$("a-rules").checked) { m.textContent = "Please accept the rules to continue."; m.hidden = false; return; }
     var ref; try { ref = localStorage.getItem("surfswap.ref") || undefined; } catch (e2) {}
     $("a-go").disabled = true;
-    HL.call("send_link", { email: $("a-email").value, ref: ref }).then(function (j) {
+    HL.call("send_code", { email: $("a-email").value, ref: ref }).then(function (j) {
       $("a-go").disabled = false;
-      if (j.ok) { $("a-to").textContent = $("a-email").value.trim(); $("f-auth").hidden = true; $("a-sent").hidden = false; }
+      if (j.ok) { $("a-to").textContent = $("a-email").value.trim(); $("f-auth").hidden = true; $("a-sent").hidden = false; $("a-code").value = ""; $("a-code").focus(); }
       else { m.textContent = j.error || "Something went wrong. Try again."; m.hidden = false; }
     });
   };
-  $("a-again").onclick = function () { $("a-sent").hidden = true; $("f-auth").hidden = false; $("a-email").focus(); };
-  var ltok = q.get("login");
-  if (ltok && /^[0-9a-f]{20,}$/.test(ltok)) {
-    var lm = $("l-msg"); lm.className = "msg"; lm.textContent = "Logging you in..."; lm.hidden = false; $("f-auth").hidden = true;
-    setTimeout(function () { $("join").scrollIntoView(); }, 0);
-    HL.call("use_link", { token: ltok }).then(function (j) {
-      history.replaceState(null, "", "./");
-      if (j.token) { HL.setTok(j.token); try { localStorage.removeItem("surfswap.ref"); } catch (e) {} lm.hidden = true; load(); window.scrollTo(0, 0); }
-      else { lm.className = "msg err"; lm.textContent = j.error || "This link did not work. Ask for a new one."; $("f-auth").hidden = false; }
+  $("a-sent").onsubmit = function (e) {
+    e.preventDefault();
+    var m = $("c-msg"); m.hidden = true; $("a-ok").disabled = true;
+    HL.call("use_code", { email: $("a-email").value, code: $("a-code").value }).then(function (j) {
+      $("a-ok").disabled = false;
+      if (j.token) { HL.setTok(j.token); try { localStorage.removeItem("surfswap.ref"); } catch (e2) {} load(); window.scrollTo(0, 0); }
+      else { m.textContent = j.error || "This code did not work."; m.hidden = false; }
     });
-  }
+  };
+  $("a-code").oninput = function () { this.value = this.value.replace(/\D/g, "").slice(0, 6); if (this.value.length === 6) $("a-sent").requestSubmit(); };
+  $("a-again").onclick = function () { $("a-sent").hidden = true; $("f-auth").hidden = false; $("a-email").focus(); };
   function costOf(sec, uq) { return (sec / 15) * (uq ? 2 : 1); }
   function plural(n) { return n + " credit" + (n > 1 ? "s" : ""); }
   function updCost() { $("s-cost").textContent = "Each visit will cost you " + plural(costOf(+$("s-sec").value, $("s-uq").checked)) + "."; }
@@ -203,7 +207,7 @@
       if (j.ok) { HL.setTok(""); location.href = "./"; } else { $("x-msg").textContent = j.error || "Could not delete the account."; $("x-msg").hidden = false; }
     });
   };
-  if (!ltok) load();
+  load();
 })();
 </script>
 </body>
