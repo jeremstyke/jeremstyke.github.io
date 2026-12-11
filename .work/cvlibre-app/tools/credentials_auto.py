@@ -13,12 +13,12 @@ p.logfile_read = Log()
 def montrer():
     txt = re.sub(r"\x1b\[[0-9;?]*[a-zA-Z]", "", "".join(journal))
     for l in txt.splitlines():
-        if l.strip() and len(l) < 400:
-            print(l)
+        if l.strip():
+            print(l[:300])
     journal.clear()
 code = 0
 while True:
-    i = p.expect([r"\(Y/n\)", r"\(y/N\)", r"Apple ID:", r"[Pp]assword", r"❯", pexpect.EOF, pexpect.TIMEOUT])
+    i = p.expect([r"\(Y/n\)", r"\(y/N\)", r"Apple ID: ?$", r"NEVER_MATCH_XYZ", r"❯", pexpect.EOF, pexpect.TIMEOUT])
     montrer()
     if i == 5:
         break
