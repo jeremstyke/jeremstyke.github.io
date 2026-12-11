@@ -41,7 +41,15 @@ jobs:
         env:
           P8: ${{ secrets.ASC_KEY_P8 }}
         run: |
-          printf '%s' "$P8" > "$RUNNER_TEMP/asc.p8"
+          # Remet la clé au bon format (le copier-coller depuis un iPhone met souvent tout sur une ligne)
+          python3 - <<'PY'
+          import os, re, textwrap
+          t = os.environ["P8"]
+          corps = re.sub(r"-----(BEGIN|END)[A-Z ]*-----", "", t)
+          corps = re.sub(r"[^A-Za-z0-9+/=]", "", corps)
+          print("Clé : en-tête présent" if "BEGIN" in t else "::warning::Clé sans en-tête BEGIN", "| longueur base64 :", len(corps))
+          open(os.environ["RUNNER_TEMP"] + "/asc.p8", "w").write("-----BEGIN PRIVATE KEY-----\n" + "\n".join(textwrap.wrap(corps, 64)) + "\n-----END PRIVATE KEY-----\n")
+          PY
           echo "EXPO_ASC_API_KEY_PATH=$RUNNER_TEMP/asc.p8" >> "$GITHUB_ENV"
       - run: npm ci
       - name: Lier le projet Expo
