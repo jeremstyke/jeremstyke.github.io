@@ -51,7 +51,7 @@ export default function Compte() {
     const enLigne = (await mesCV())[0];
     if (enLigne && !aCv) { const d = await chargerCV(enLigne.id); if (d) cvStore.remplacer({ ...emptyCV(), ...d, photo: cv.photo }); return; }
     if (enLigne && aCv) {
-      Alert.alert("Un CV existe déjà dans votre compte", "Lequel voulez-vous garder ?", [
+      Alert.alert("Vous avez déjà un CV dans votre compte", "Vous l'avez sans doute fait sur cvlibre.com. Lequel voulez-vous garder ?", [
         { text: "Celui du compte", onPress: async () => { const d = await chargerCV(enLigne.id); if (d) cvStore.remplacer({ ...emptyCV(), ...d, photo: cv.photo }); } },
         { text: "Celui du téléphone", onPress: () => toutSauvegarder() },
       ]);
@@ -59,8 +59,11 @@ export default function Compte() {
     }
     toutSauvegarder();
   }
-  function reprendreLettre(l: LettreEnLigne) {
-    Alert.alert("Reprendre cette lettre ?", "Elle remplacera la lettre en cours sur ce téléphone.", [{ text: "Annuler", style: "cancel" }, { text: "Reprendre", onPress: async () => { const d = await chargerLettre(l.id); if (d) { await choisirLettre(l.id); lettreStore.remplacer({ ...emptyLettre(), ...d }); router.push("/lettre"); } } }]);
+  // Ouvrir une lettre du compte : la lettre en cours est déjà sauvegardée, on la range puis on ouvre l'autre.
+  async function ouvrirLettre(l: LettreEnLigne) {
+    await toutSauvegarder();
+    const d = await chargerLettre(l.id);
+    if (d) { await choisirLettre(l.id); lettreStore.remplacer({ ...emptyLettre(), ...d }); router.push("/lettre"); }
   }
 
   const connecte = etape === "ok";
@@ -116,9 +119,9 @@ export default function Compte() {
           <View key={l.id} style={[st.ligne, st.sep]}>
             <View style={{ flex: 1 }}>
               <Text style={st.lt} numberOfLines={1}>{l.title}</Text>
-              <Text style={st.etat}>Dans votre compte</Text>
+              <Text style={st.etat}>Sauvegardée dans votre compte</Text>
             </View>
-            <Bouton titre="Reprendre" type="lien" onPress={() => reprendreLettre(l)} />
+            <Bouton titre="Ouvrir" type="lien" onPress={() => ouvrirLettre(l)} />
           </View>
         ))}
       </Carte>
