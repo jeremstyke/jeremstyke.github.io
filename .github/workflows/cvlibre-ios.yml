@@ -3,7 +3,7 @@
 # Secrets à ajouter par Jeremy (Settings > Secrets and variables > Actions), jamais dans le code :
 #   EXPO_TOKEN          jeton d'accès Expo (compte folka)
 #   ASC_KEY_ID          identifiant de la clé App Store Connect
-#   ASC_ISSUER_ID       Issuer ID App Store Connect
+#   (Issuer ID App Store Connect écrit en clair ci-dessous, ce n'est pas un secret)
 #   ASC_KEY_P8          contenu complet du fichier .p8 de la clé
 #   (Team ID Apple UTWPPGDHB5 écrit en clair ci-dessous, ce n'est pas un secret)
 name: Appli iPhone CVLibre
@@ -24,7 +24,7 @@ jobs:
     env:
       EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
       EXPO_ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
-      EXPO_ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      EXPO_ASC_ISSUER_ID: 115b0a76-a046-4ed2-a27a-64c1b4d82daa
       EXPO_APPLE_TEAM_ID: UTWPPGDHB5
       EXPO_APPLE_TEAM_TYPE: INDIVIDUAL
     steps:
