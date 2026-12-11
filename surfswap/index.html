@@ -7,7 +7,7 @@
 <meta name="description" content="SurfSwap is a free traffic exchange. View other members' sites for 15 seconds, earn credits, and get visits to your own website, offer or blog in return.">
 <link rel="canonical" href="https://jeremstyke.github.io/surfswap/">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/app.css?v=7">
+<link rel="stylesheet" href="assets/app.css?v=8">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -25,7 +25,7 @@
   </div></section>
 
   <section class="block" id="l-star" hidden style="padding-bottom:0"><div class="wrap">
-    <a class="starcard" id="l-star-a" href="#" target="_blank" rel="noopener"><span class="startag">⭐ Star site</span><b id="l-star-t"></b><span class="starurl" id="l-star-u"></span></a>
+    <div class="ticker" id="l-tick"><span class="startag">⭐ Star sites</span><div class="tk"><div class="tk-in"></div></div></div>
   </div></section>
 
   <section class="block"><div class="wrap">
@@ -86,7 +86,7 @@
     <div><b id="d-daily-t">Daily bonus</b><p id="d-daily-s">Come back every day: the bonus grows up to +7 credits.</p></div>
     <button class="btn" type="button" id="d-daily-go">Claim</button>
   </div>
-  <a class="starcard" id="d-star" href="#" target="_blank" rel="noopener" hidden><span class="startag">⭐ Star site</span><b id="d-star-t"></b><span class="starurl" id="d-star-u"></span></a>
+  <div class="ticker" id="d-tick" hidden><span class="startag">⭐ Star sites</span><div class="tk"><div class="tk-in"></div></div></div>
   <p class="msg ok" id="d-mystar" hidden></p>
   <div class="surfcta"><div><b style="font-size:1.15rem">Ready to earn credits?</b><p>Each site stays 15 seconds or more, then click the matching picture.</p></div><a class="btn" href="surf.html">Start surfing</a></div>
 
@@ -206,7 +206,7 @@
     var ms = me.mystar;
     if (ms && new Date(ms.ends_at) > new Date()) {
       var started = new Date(ms.starts_at) <= new Date();
-      $("d-mystar").textContent = started ? "⭐ Your site is the Star site until " + new Date(ms.ends_at).toLocaleString() + ". " + ms.clicks + " clicks so far." : "⭐ Your Star slot starts on " + new Date(ms.starts_at).toLocaleString() + ".";
+      $("d-mystar").textContent = started ? "⭐ Your site is a Star site until " + new Date(ms.ends_at).toLocaleString() + ". " + ms.clicks + " clicks so far." : "⭐ Your Star slot starts on " + new Date(ms.starts_at).toLocaleString() + ".";
       $("d-mystar").hidden = false;
     } else $("d-mystar").hidden = true;
     $("d-none").hidden = (me.sites || []).length > 0;
@@ -221,7 +221,7 @@
         (s.status === "banned" ? '' : '<div class="row"><select class="o-sec" aria-label="Time on screen">' + [15, 30, 45, 60].map(function (n) { return '<option value="' + n + '"' + (n === s.seconds ? " selected" : "") + '>' + n + ' s</option>'; }).join("") + '</select>' +
         '<label class="check" style="margin:0"><input type="checkbox" class="o-uq"' + (s.unique_only ? " checked" : "") + '> <span>Unique visits</span></label>' +
         (s.status === "pending" ? '' : '<button class="btn small light o-st" type="button">' + (s.status === "active" ? "Pause" : "Resume") + '</button>') +
-        '<button class="btn small light o-star" type="button"' + (s.status === "active" ? '' : ' hidden') + '>⭐ Make it the Star site</button><button class="btn small light o-edit" type="button">Edit</button><button class="btn small light o-del" type="button">Remove</button></div>' + editor) + '</div>';
+        '<button class="btn small light o-star" type="button"' + (s.status === "active" ? '' : ' hidden') + '>⭐ Make it a Star site</button><button class="btn small light o-edit" type="button">Edit</button><button class="btn small light o-del" type="button">Remove</button></div>' + editor) + '</div>';
     }).join("");
     [].forEach.call(document.querySelectorAll("#d-sites .site"), function (el) {
       var id = el.dataset.id, sec = el.querySelector(".o-sec"), uq = el.querySelector(".o-uq"), pg = el.dataset.kind === "page";
@@ -241,21 +241,27 @@
       };
       var sb = el.querySelector(".o-star");
       if (sb) sb.onclick = function () {
-        var when = STARINFO.next_free && new Date(STARINFO.next_free) > new Date() ? "It will start on " + new Date(STARINFO.next_free).toLocaleString() + " (after the current Star site)." : "It will start right away.";
-        if (!confirm("Make this site the Star site for 24 hours for " + (STARINFO.price || 100) + " credits? It is shown on the home page, at the top of every dashboard and in the viewer. " + when)) return;
+        if (!confirm("Make this site a Star site for 24 hours for " + (STARINFO.price || 100) + " credits? It scrolls on the home page, at the top of every dashboard and in the viewer, starting now. " + (STARINFO.free != null ? STARINFO.free + " of 10 Star spots free." : ""))) return;
         HL.call("buy_star", { site: id }).then(function (j) { if (j.ok) { load(); } else alert(j.error || "Could not book the Star slot."); });
       };
       el.querySelector(".o-del").onclick = function () { if (confirm("Remove this from SurfSwap?")) HL.call("delete_site", { id: id }).then(load); };
     });
   }
   var STATS = {}, STARINFO = {};
-  function showStar(card, t, u, st) {
-    if (!st) { $(card).hidden = true; return; }
-    $(t).textContent = st.title || st.url; $(u).textContent = st.url.replace(/^https:\/\//, "").slice(0, 60);
-    $(card).href = st.url; $(card).hidden = false;
-    $(card).onclick = function () { HL.call("star_click", { id: st.id }); };
+  function ticker(box, list) {
+    if (!list || !list.length) { $(box).hidden = true; return; }
+    var inner = $(box).querySelector(".tk-in"); inner.innerHTML = "";
+    var items = list.concat(list); // doublé pour un défilement sans coupure
+    items.forEach(function (st) {
+      var a = document.createElement("a"); a.className = "tki"; a.href = st.url; a.target = "_blank"; a.rel = st.house ? "noopener sponsored" : "noopener";
+      a.textContent = st.title || st.url;
+      a.onclick = function () { if (!st.house) HL.call("star_click", { id: st.id }); };
+      inner.appendChild(a);
+    });
+    inner.style.animationDuration = Math.max(20, list.length * 9) + "s";
+    $(box).hidden = false;
   }
-  HL.call("star").then(function (j) { STARINFO = j || {}; showStar("l-star-a", "l-star-t", "l-star-u", j.star); if (j.star) $("l-star").hidden = false; showStar("d-star", "d-star-t", "d-star-u", j.star); });
+  HL.call("star").then(function (j) { STARINFO = j || {}; ticker("l-tick", j.stars); if (j.stars && j.stars.length) $("l-star").hidden = false; ticker("d-tick", j.stars); });
   HL.call("spots").then(function (j) {
     if (j.left > 0) { $("l-cred").textContent = j.credits + " free credits"; $("l-launch").textContent = "Launch offer: the first " + j.total + " members get " + j.credits + " free credits instead of 10. " + j.left + " spots left."; $("l-launch").hidden = false; }
   });

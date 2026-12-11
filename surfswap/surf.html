@@ -6,7 +6,7 @@
 <title>Surf - SurfSwap</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/app.css?v=7">
+<link rel="stylesheet" href="assets/app.css?v=8">
 <style>
 body.surf{background:#0f1730}
 .vbar{position:relative;background:#16213a;color:#fff;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:0 14px;height:64px;box-shadow:0 1px 0 rgba(255,255,255,.06)}
@@ -176,11 +176,16 @@ iframe#view{flex:1;width:100%;border:0;background:#fff}
     HL.call("report", { site: cur.site }).then(function () { toast("Thanks, the site was reported."); next(); });
   };
   HL.call("star").then(function (j) {
-    if (!j || !j.star) return;
-    var a = $("adbar"); a.href = j.star.url; a.rel = "noopener";
-    a.innerHTML = '<span class="adtag">⭐ Star</span><span class="adtxt"></span><span class="adgo">Visit</span>';
-    a.querySelector(".adtxt").textContent = (j.star.title || j.star.url);
-    a.onclick = function () { HL.call("star_click", { id: j.star.id }); };
+    var list = (j && j.stars) || []; if (!list.length) return;
+    var i = 0, a = $("adbar");
+    function show() {
+      var st = list[i % list.length]; i++;
+      a.href = st.url; a.rel = st.house ? "noopener sponsored" : "noopener";
+      a.innerHTML = '<span class="adtag">⭐ Star</span><span class="adtxt"></span><span class="adgo">Visit</span>';
+      a.querySelector(".adtxt").textContent = st.title || st.url;
+      a.onclick = function () { if (!st.house) HL.call("star_click", { id: st.id }); };
+    }
+    show(); if (list.length > 1) setInterval(show, 5000);
   });
   HL.call("me").then(function (j) {
     if (j.relogin) { location.href = "./#join"; return; }
