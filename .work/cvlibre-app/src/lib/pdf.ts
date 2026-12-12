@@ -19,7 +19,11 @@ export async function partagerPdf(uri: string, nom: string, titre: string) {
     const dest = new File(Paths.cache, propre + ".pdf");
     if (dest.exists) dest.delete();
     new File(uri).copy(dest);
-    partage = dest.uri;
+    // Les espaces du nom doivent être encodés, sinon iOS refuse l'accès au fichier.
+    partage = dest.uri.includes(" ") ? encodeURI(dest.uri) : dest.uri;
   } catch {}
-  if (await Sharing.isAvailableAsync()) await Sharing.shareAsync(partage, { mimeType: "application/pdf", UTI: "com.adobe.pdf", dialogTitle: titre });
+  if (!(await Sharing.isAvailableAsync())) return;
+  const opts = { mimeType: "application/pdf", UTI: "com.adobe.pdf", dialogTitle: titre };
+  try { await Sharing.shareAsync(partage, opts); }
+  catch (e) { if (partage === uri) throw e; await Sharing.shareAsync(uri, opts); }
 }
