@@ -5234,7 +5234,7 @@ g("personne-agee-n-arrive-plus-a-se-lever-du-fauteuil/",
 <p>Quand le fauteuil n'a pas d'accoudoirs assez solides, ou pour un canapé, une poignée d'aide au lever se glisse sous l'assise et offre un appui fixe à côté de la personne. Elle convient à quelqu'un qui a encore de la force dans les jambes mais manque d'un point d'appui.</p>
 <p><a href="{AMZ:poignee aide au lever canape}" """ + A + """>Voir les poignées d'aide au lever</a></p>
 <h3>Le fauteuil releveur</h3>
-<p>Quand se lever devient vraiment impossible seul, le fauteuil releveur électrique incline l'assise vers l'avant et accompagne le mouvement jusqu'à la position debout. C'est un achat important : essayez-le si possible, vérifiez la largeur d'assise et la taille de la personne, et choisissez une télécommande simple. Notre guide pour <a href="{R}fauteuil-releveur/">choisir un fauteuil releveur</a> détaille les critères, et notre comparatif des <a href="{R}meilleur-fauteuil-releveur/">meilleurs fauteuils releveurs</a> présente des modèles.</p>
+<p>Quand se lever devient vraiment impossible seul, le fauteuil releveur électrique incline l'assise vers l'avant et accompagne le mouvement jusqu'à la position debout. C'est un achat important : essayez-le si possible, vérifiez la largeur d'assise et la taille de la personne, et choisissez une télécommande simple. Notre guide pour <a href="{R}fauteuil-releveur/">choisir un fauteuil releveur</a> détaille les critères, et notre comparatif des <a href="{R}meilleur-fauteuil-releveur/">meilleurs fauteuils releveurs</a> présente des modèles. Et si votre proche ne peut plus du tout se mettre debout, même aidé, c'est plutôt un <a href="{R}leve-personne-domicile/">lève-personne à domicile</a> qu'il faut envisager.</p>
 <p><a href="{AMZ:fauteuil releveur electrique}" """ + A + """>Voir les fauteuils releveurs</a></p>
 <h2>Garder de la force dans les jambes</h2>
 <p>Les aides techniques soulagent, mais elles ne doivent pas remplacer le mouvement. Un kinésithérapeute peut proposer des exercices adaptés, dont le plus simple consiste justement à s'entraîner à se lever et se rasseoir, avec appui, plusieurs fois par jour. Les séances de kinésithérapie sont prises en charge sur prescription médicale : parlez-en au médecin traitant. Un ergothérapeute, lui, peut venir à domicile pour adapter le logement et conseiller le bon matériel.</p>
@@ -5254,3 +5254,66 @@ g("personne-agee-n-arrive-plus-a-se-lever-du-fauteuil/",
        ("Comment aider une personne âgée à se lever d'un fauteuil ?", "Faites-la avancer au bord de l'assise, pieds reculés, mains sur les accoudoirs, buste penché en avant, puis pousser sur les jambes. Restez à côté pour la sécuriser, sans la tirer par les bras."),
        ("Faut-il acheter un fauteuil releveur ?", "Seulement quand les solutions simples ne suffisent plus : rehausseur, coussin ferme, poignée d'aide au lever. Le fauteuil releveur aide beaucoup, mais il vaut mieux continuer à faire travailler les jambes tant que c'est possible.")],
   short="Se lever du fauteuil", cat="Se déplacer")
+
+AUTO_META['leve-personne-domicile/'] = ('🛏️', 'lilas')
+g("leve-personne-domicile/",
+  "Lève-personne à domicile : pour qui, location et remboursement",
+  "Lève-personne à domicile : pour qui, électrique ou manuel, louer ou acheter",
+  "Lève-personne à domicile : quand l'envisager, électrique ou manuel, pourquoi il est remboursé à la location, quelles sangles et comment s'en servir.",
+  """
+<p><strong>En bref</strong> : un lève-personne à domicile sert à transférer une personne qui ne peut plus du tout se mettre debout, même aidée (du lit au fauteuil, au fauteuil roulant ou aux toilettes). D'après le site officiel Mon Parcours Handicap, l'Assurance maladie rembourse le soulève-malade uniquement à la location, sur prescription médicale. Avant de louer, faites évaluer la situation par un ergothérapeute : le bon modèle et la bonne sangle comptent autant que l'appareil.</p>
+<p>Quand votre parent ne tient plus sur ses jambes, chaque transfert devient une épreuve : pour lui, qui a peur de tomber, et pour vous, qui portez une partie de son poids à bout de bras. Le lève-personne (on dit aussi lève-malade ou soulève-malade) prend ce poids à votre place. La personne est installée dans une sangle, l'appareil la soulève doucement, et vous n'avez plus qu'à la guider. C'est un gros appareil, mais il change souvent la vie d'un aidant.</p>
+{CTA}
+<h2>Pour qui un lève-personne est-il utile ?</h2>
+<p>Le lève-personne s'adresse aux personnes qui ne peuvent plus participer au transfert : jambes qui ne portent plus, paralysie après un AVC, maladie neurologique évoluée, grande faiblesse après une hospitalisation, personne alitée la plupart du temps. Si votre proche peut encore se mettre debout en s'aidant des bras, d'autres solutions sont souvent plus adaptées et préservent mieux sa force : poignée d'aide au lever, barre de lit, disque de transfert, ou fauteuil plus haut. Notre page sur la <a href="{R}personne-agee-n-arrive-plus-a-se-lever-du-fauteuil/">personne âgée qui n'arrive plus à se lever du fauteuil</a> détaille ces étapes.</p>
+<p>Un autre signal à prendre au sérieux : l'aidant qui a mal au dos, qui s'y reprend à plusieurs fois, ou qui a déjà failli tomber avec son proche. Porter une personne à deux bras n'est pas une solution durable, même pour quelqu'un de costaud.</p>
+<h2>Les types de lève-personne</h2>
+<table>
+<thead><tr><th>Type</th><th>Comment il fonctionne</th><th>Pour qui</th><th>Points d'attention</th></tr></thead>
+<tbody>
+<tr><td>Lève-personne mobile électrique</td><td>Sur roulettes, un vérin à batterie soulève la sangle</td><td>Le cas le plus courant à domicile</td><td>Demande de la place pour manœuvrer et un dégagement sous le lit</td></tr>
+<tr><td>Lève-personne mobile manuel (hydraulique)</td><td>La levée se fait à la pompe, à la main</td><td>Usage ponctuel</td><td>Plus fatigant pour l'aidant, moins progressif</td></tr>
+<tr><td>Verticalisateur</td><td>Aide la personne à passer de assis à debout, pieds sur une plateforme</td><td>Personne qui peut encore prendre appui sur ses pieds</td><td>Ne convient pas si les jambes ne portent plus du tout</td></tr>
+<tr><td>Portique fixe</td><td>Structure posée autour du lit</td><td>Transfert toujours au même endroit</td><td>Encombrant, ne se déplace pas d'une pièce à l'autre</td></tr>
+<tr><td>Rail au plafond</td><td>Moteur qui coulisse sur un rail fixé</td><td>Besoin durable, logement adapté</td><td>Relève de l'aménagement du logement, pas de la location</td></tr>
+</tbody>
+</table>
+<p>Pour la plupart des familles, le choix se fait entre le mobile électrique et le verticalisateur. Le guide de la Cramif sur les aides techniques à domicile le rappelle : le verticalisateur est réservé aux personnes qui peuvent encore prendre appui sur leurs pieds. Si ce n'est pas le cas, c'est le lève-personne classique.</p>
+<h2>Électrique ou manuel ?</h2>
+<p>Notre avis chez Vieillir chez soi : à domicile, préférez l'électrique. La levée se fait à la télécommande, de façon régulière, et l'aidant garde les deux mains libres pour guider et rassurer. Le modèle hydraulique peut dépanner pour un usage rare, mais pomper en tenant la sangle demande de la force et de l'habitude. Avec l'électrique, pensez seulement à recharger la batterie : beaucoup d'aidants laissent le chargeur au même endroit, près du lit, pour ne jamais être pris de court.</p>
+<h2>Louer ou acheter ?</h2>
+<p>C'est la question qui revient le plus, et la réponse officielle est claire. Selon la page « Acheter ou louer votre aide technique » de Mon Parcours Handicap (site public), certaines aides ne sont remboursées par l'Assurance maladie qu'à la location, et le soulève-malade est justement cité en exemple. Les lève-personnes à rail fixé au plafond font exception : ils relèvent de l'aménagement du logement.</p>
+<p>En pratique :</p>
+<ol>
+<li><strong>Le médecin prescrit</strong> le lève-personne (et en général la sangle). Au moment de la prescription, demandez-lui de préciser la location.</li>
+<li><strong>Un prestataire de matériel médical</strong> ou une pharmacie qui fait de la location livre l'appareil, le règle et vous montre son fonctionnement.</li>
+<li><strong>L'Assurance maladie prend en charge la location</strong> selon les tarifs de la liste des produits et prestations ; votre complémentaire santé peut compléter. Demandez un devis écrit au prestataire pour connaître un éventuel reste à charge.</li>
+</ol>
+<p>Une précision donnée par un conseiller sur le forum officiel d'ameli : la prise en charge se limite à un seul équipement par besoin. Un second lève-malade, pour une maison de vacances par exemple, n'est pas remboursé.</p>
+<p>L'achat garde du sens dans un cas précis : quand vous voulez un modèle particulier, non pris en charge, ou un appareil d'occasion. Si votre proche a 60 ans ou plus et est évalué en GIR 1 à 4, l'APA à domicile peut aussi financer du matériel et des aides techniques dans son plan d'aide, selon sante.fr : parlez-en à l'équipe du département lors de l'évaluation. Pour les autres aides, voir notre page sur les <a href="{R}aides-adapter-logement-senior/">aides pour adapter le logement</a>.</p>
+<h2>La sangle, la pièce qu'on oublie</h2>
+<p>La sangle est ce qui touche la personne : elle fait toute la différence entre un transfert confortable et un transfert qui fait mal ou qui inquiète. Le guide de la Cramif retient trois critères : la taille (selon la morphologie), la forme (selon le soutien nécessaire pour les jambes, le tronc et la tête) et la matière (selon l'usage, par exemple une sangle filet pour la toilette). Il rappelle aussi qu'une sangle laissée en permanence sous la personne expose aux escarres et à l'inconfort : on la retire après le transfert.</p>
+<p>La sangle doit être compatible avec l'appareil (même fabricant ou système d'accroche prévu). Demandez au prestataire d'en fournir une adaptée et, si possible, une seconde pour le lavage.</p>
+<p><a href="{AMZ:sangle leve personne}" """ + A + """>Voir les sangles de lève-personne</a></p>
+<h2>Préparer le logement</h2>
+<p>Avant la livraison, vérifiez trois choses. La place autour du lit, pour faire tourner l'appareil. Le dégagement sous le lit : les pieds du lève-personne doivent pouvoir s'y glisser, ce qui est rarement possible avec un sommier coffre ou un lit très bas. Et le sol : les roulettes avancent mal sur un tapis épais ou un seuil marqué. Un <a href="{R}meilleur-lit-medicalise/">lit médicalisé</a>, réglable en hauteur, facilite beaucoup les transferts. Pour le reste de la maison, notre guide pour <a href="{R}amenager-logement-personne-agee/">aménager le logement pièce par pièce</a> fait le tour de chaque pièce.</p>
+<p><a href="{AMZ:leve personne electrique}" """ + A + """>Voir les lève-personnes électriques</a></p>
+<h2>Bien s'en servir : formation et sécurité</h2>
+<p>Un lève-personne ne s'improvise pas. Le guide de la Cramif insiste : chaque aide technique doit faire l'objet d'une formation pour être utilisée dans de bonnes conditions. Demandez au prestataire une vraie démonstration chez vous, avec votre proche, et faites un premier essai en sa présence. L'ergothérapeute ou l'infirmier qui intervient à domicile peut aussi vous montrer les bons gestes.</p>
+<ul>
+<li><strong>Expliquez chaque étape</strong> à votre proche avant de lever : la peur du vide est fréquente.</li>
+<li><strong>Vérifiez les accroches</strong> de la sangle des deux côtés avant de soulever, puis levez de quelques centimètres seulement pour contrôler.</li>
+<li><strong>Écartez les pieds de l'appareil</strong> pour plus de stabilité, et ne roulez pas avec la personne soulevée très haut.</li>
+<li><strong>Contrôlez l'état de la sangle</strong> régulièrement : couture abîmée, tissu effiloché, sangle à changer.</li>
+<li><strong>Faites entretenir l'appareil</strong> : en location, l'entretien est assuré par le prestataire, gardez son numéro à portée de main.</li>
+</ul>
+<p>Pour glisser la personne dans le lit ou la tourner, sans la soulever, un drap de glisse est un bon complément du lève-personne.</p>
+<p><a href="{AMZ:drap de glisse transfert patient}" """ + A + """>Voir les draps de glisse</a></p>
+<p>Prendre soin d'un proche aussi dépendant est épuisant. Pensez à vous aussi : notre page sur le <a href="{R}cadeau-aidant-familial/">cadeau pour un aidant familial</a> donne des idées pour soulager ceux qui aident au quotidien.</p>
+<p class="sources"><strong>Sources</strong> : <a href="https://www.monparcourshandicap.gouv.fr/aides-techniques/acheter-ou-louer-votre-aide-technique-quelles-possibilites-selon-vos-besoins" target="_blank" rel="noopener">Mon Parcours Handicap, Acheter ou louer votre aide technique</a>, <a href="https://www.sante.fr/node/8753701" target="_blank" rel="noopener">Santé.fr, L'APA à domicile</a>, <a href="https://cramif.fr/sites/default/files/2023-05/guide-aides-techniques-mobilisation-personnes-domicile-Escavie-cramif.pdf" target="_blank" rel="noopener">Cramif, guide des aides techniques pour la mobilisation des personnes à domicile</a> (vérifié le 12 décembre 2026)</p>
+""",
+  faq=[("Un lève-personne est-il remboursé par la Sécurité sociale ?", "Oui, sur prescription médicale, mais uniquement à la location selon le site officiel Mon Parcours Handicap. L'Assurance maladie rembourse la location selon les tarifs de la liste des produits et prestations, et la complémentaire santé peut compléter le reste."),
+       ("Faut-il être deux pour utiliser un lève-personne à domicile ?", "Il n'y a pas de règle unique : tout dépend de la personne, de son poids, de son agitation, du modèle et du logement. Demandez l'avis de l'ergothérapeute ou du prestataire lors de la démonstration à domicile."),
+       ("Quelle différence entre un lève-personne et un verticalisateur ?", "Le lève-personne soulève entièrement la personne dans une sangle. Le verticalisateur l'aide à passer de assis à debout, pieds posés sur une plateforme : il ne convient que si elle peut encore prendre appui sur ses jambes."),
+       ("Peut-on garder la sangle sous la personne toute la journée ?", "Non. Le guide de la Cramif rappelle qu'une sangle laissée en permanence expose aux escarres et à l'inconfort. On la retire après chaque transfert.")],
+  short="Lève-personne", cat="Chambre et repos")
