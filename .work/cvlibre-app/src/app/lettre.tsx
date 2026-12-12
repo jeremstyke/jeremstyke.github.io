@@ -1,6 +1,6 @@
 // Lettre de motivation : la personne l'écrit (ou part du modèle), puis peut la faire reformuler par l'IA si elle veut
 import * as Print from "expo-print";
-import * as Sharing from "expo-sharing";
+import { demanderNom, partagerPdf } from "../lib/pdf";
 import { useRef, useState } from "react";
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -34,8 +34,11 @@ export default function Lettre() {
   }
   async function pdf() {
     if (!l.body.trim()) { setRwMsg("Écrivez d'abord votre lettre."); return; }
+    const nom = await demanderNom("Enregistrer ma lettre", ("Lettre de motivation " + (l.name || "").trim()).trim());
+    if (nom === null) return;
     setPdfC(true);
-    try { const { uri } = await Print.printToFileAsync({ html: lettreHtml(l, "pdf"), width: 595, height: 842 }); if (await Sharing.isAvailableAsync()) await Sharing.shareAsync(uri, { mimeType: "application/pdf", UTI: "com.adobe.pdf", dialogTitle: "Lettre de motivation" }); } catch {}
+    try { const { uri } = await Print.printToFileAsync({ html: lettreHtml(l, "pdf"), width: 595, height: 842 }); await partagerPdf(uri, nom, "Lettre de motivation"); }
+    catch (e: any) { setRwMsg("Le PDF n'a pas pu être créé. Réessayez. (" + String(e?.message || e).slice(0, 80) + ")"); }
     setPdfC(false);
   }
   const tons: [string, string][] = [["classique", "Classique"], ["dynamique", "Dynamique"], ["sobre", "Sobre"]];
