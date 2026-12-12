@@ -56,13 +56,17 @@ export default function Accueil() {
             <Text style={st.heroS}>4 modèles, PDF gratuit sans filigrane, aucune mention CVLibre sur votre CV. Vous pouvez aussi importer votre ancien CV.</Text>
           </View>
         )}
-        <Bouton titre={commence ? "Continuer mon CV" : "Créer mon CV"} onPress={() => router.push("/cv")} style={{ marginTop: 16, backgroundColor: C.blanc }} type="contour" />
-        {commence ? <Bouton titre="Télécharger en PDF" type="lien" onPress={() => router.push("/apercu")} style={{ marginTop: 4 }} /> : null}
+        {commence ? (
+          <View style={{ flexDirection: "row", gap: 10, marginTop: 16 }}>
+            <Bouton titre="Modifier" onPress={() => router.push("/cv")} style={{ flex: 1, backgroundColor: C.blanc }} type="contour" />
+            <Bouton titre="Aperçu et PDF" onPress={() => router.push("/apercu")} style={{ flex: 1.3, backgroundColor: "transparent", borderWidth: 2, borderColor: C.blanc }} type="contour" couleurTexte={C.blanc} />
+          </View>
+        ) : <Bouton titre="Créer mon CV" onPress={() => router.push("/cv")} style={{ marginTop: 16, backgroundColor: C.blanc }} type="contour" />}
       </View>
 
       <View style={{ flexDirection: "row", gap: 12, marginTop: 14 }}>
         <Tuile icone="✍️" titre="Lettre de motivation" texte={lettreCommencee(lettre) ? "Reprendre ma lettre" : "Écrire ma lettre, avec l'aide de l'IA si vous voulez"} onPress={() => router.push("/lettre")} />
-        <Tuile icone="☁️" titre="Mon compte" texte="Sauvegarder mon CV et mes lettres, les retrouver partout" onPress={() => router.push("/compte")} />
+        <Tuile icone="📁" titre="Mes CV et lettres" texte="Tout retrouver, télécharger et sauvegarder" onPress={() => router.push("/compte")} />
       </View>
 
       <Avis />

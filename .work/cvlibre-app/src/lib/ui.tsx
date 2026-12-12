@@ -3,9 +3,9 @@ import { useState, type ReactNode } from "react";
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View, type TextInputProps, type ViewStyle } from "react-native";
 import { C, R } from "./theme";
 
-export function Bouton({ titre, onPress, type = "plein", charge, desactive, style }: { titre: string; onPress: () => void; type?: "plein" | "contour" | "lien" | "danger"; charge?: boolean; desactive?: boolean; style?: ViewStyle }) {
+export function Bouton({ titre, onPress, type = "plein", charge, desactive, style, couleurTexte }: { titre: string; onPress: () => void; type?: "plein" | "contour" | "lien" | "danger"; charge?: boolean; desactive?: boolean; style?: ViewStyle; couleurTexte?: string }) {
   const plein = type === "plein";
-  const couleur = plein ? C.blanc : type === "danger" ? C.rouge : C.bleu;
+  const couleur = couleurTexte || (plein ? C.blanc : type === "danger" ? C.rouge : C.bleu);
   return (
     <Pressable accessibilityRole="button" onPress={onPress} disabled={desactive || charge}
       style={({ pressed }) => [s.bouton, plein && { backgroundColor: C.bleu }, type === "contour" && { borderWidth: 2, borderColor: C.bleu, backgroundColor: C.blanc }, type === "danger" && { borderWidth: 1.5, borderColor: C.rouge }, type === "lien" && { minHeight: 40, paddingHorizontal: 4 }, (desactive || charge) && { opacity: 0.5 }, pressed && { opacity: 0.8 }, style]}>
