@@ -51,7 +51,7 @@ export default function Compte() {
     const enLigne = (await mesCV())[0];
     if (enLigne && !aCv) { const d = await chargerCV(enLigne.id); if (d) cvStore.remplacer({ ...emptyCV(), ...d, photo: cv.photo }); return; }
     if (enLigne && aCv) {
-      Alert.alert("Vous avez déjà un CV dans votre compte", "Vous l'avez sans doute fait sur cvlibre.com. Lequel voulez-vous garder ?", [
+      Alert.alert("Lequel garder ?", "Le compte gratuit garde 1 CV en ligne, et le vôtre en contient déjà un (fait sur cvlibre.com ou sur un autre téléphone). Choisissez celui à garder : l'autre sera remplacé.", [
         { text: "Celui du compte", onPress: async () => { const d = await chargerCV(enLigne.id); if (d) cvStore.remplacer({ ...emptyCV(), ...d, photo: cv.photo }); } },
         { text: "Celui du téléphone", onPress: () => toutSauvegarder() },
       ]);
@@ -79,7 +79,8 @@ export default function Compte() {
         </View>
       ) : null}
 
-      <Text style={st.titre}>Mon CV</Text>
+      <Text style={st.titre}>{connecte ? "Mon CV en ligne (" + (aCv ? 1 : 0) + "/1)" : "Mon CV"}</Text>
+      {connecte ? <Aide style={{ marginTop: -4, marginBottom: 10 }}>Le compte gratuit garde 1 CV en ligne.</Aide> : null}
       {aCv ? (
         <Carte>
           <View style={{ flexDirection: "row", gap: 14 }}>
