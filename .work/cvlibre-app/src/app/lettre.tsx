@@ -24,12 +24,14 @@ export default function Lettre() {
     maj({ ...base, subject: r.subject, body: r.body });
     setMsg("Votre lettre est écrite à l'étape 2, juste en dessous. Relisez-la et modifiez-la pour qu'elle vous ressemble.");
   }
-  async function reformuler() {
-    if ((l.body || "").trim().length < 40) { setRwMsg("Écrivez d'abord votre lettre (quelques phrases au moins)."); return; }
+  // autre = true : nouvelle version à partir du texte d'origine (pas de la version déjà améliorée).
+  async function reformuler(autre = false) {
+    const source = autre && avant.current != null ? avant.current : l.body;
+    if ((source || "").trim().length < 40) { setRwMsg("Écrivez d'abord votre lettre (quelques phrases au moins)."); return; }
     setRw(true); setRwMsg("Amélioration en cours...");
-    const r = await reformulerLettre(l.body, l.name || cvStore.get().name, l.genre || ""); setRw(false);
+    const r = await reformulerLettre(source, l.name || cvStore.get().name, l.genre || ""); setRw(false);
     if (r.error || !r.text) { setRwMsg(r.error || "Réessayez."); return; }
-    avant.current = l.body; maj({ body: r.text }); setAnnul(true);
+    if (!autre) avant.current = l.body; maj({ body: r.text }); setAnnul(true);
     setRwMsg("C'est fait. Relisez et gardez ce qui vous ressemble." + (typeof r.left === "number" ? ` Il vous reste ${r.left} amélioration${r.left > 1 ? "s" : ""} aujourd'hui.` : ""));
   }
   async function pdf() {
@@ -79,7 +81,7 @@ export default function Lettre() {
         <Carte>
           <Text style={{ fontSize: 19, fontWeight: "800", color: C.encre, marginBottom: 6 }}>3. Améliorer le texte avec l'IA</Text>
           <Aide style={{ marginTop: 0, marginBottom: 10 }}>Facultatif. Quand votre lettre est écrite, l'IA corrige les fautes et rend les phrases plus claires, sans rien inventer.</Aide>
-          <Bouton titre="Améliorer mon texte avec l'IA" type="contour" onPress={reformuler} charge={rw} />
+          <Bouton titre={annul ? "Proposer une autre version" : "Améliorer mon texte avec l'IA"} type="contour" onPress={() => reformuler(annul)} charge={rw} />
           {annul ? <Bouton titre="Revenir à mon texte" type="lien" onPress={() => { if (avant.current != null) maj({ body: avant.current }); setAnnul(false); setRwMsg("Votre texte d'avant est de retour."); }} /> : null}
           <Aide>{rwMsg || "Votre texte est envoyé à un service d'IA, puis il n'est pas conservé. Gratuit, 5 fois par jour."}</Aide>
         </Carte>
