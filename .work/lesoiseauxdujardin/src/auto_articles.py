@@ -999,9 +999,9 @@ g("meilleur-guide-oiseaux/",
 
 AUTO_META['eau-pour-les-oiseaux-en-hiver/'] = ('💧', 'ciel')
 g("eau-pour-les-oiseaux-en-hiver/",
-  "Eau pour les oiseaux en hiver : abreuvoir hors gel, erreurs",
+  "Eau pour les oiseaux en hiver : que faire quand elle gèle ?",
   "De l'eau pour les oiseaux en hiver : comment garder un abreuvoir propre et hors gel",
-  "Pourquoi les oiseaux ont besoin d'eau en hiver, comment éviter le gel sans sel ni antigel, quel abreuvoir choisir et à quelle fréquence changer l'eau.",
+  "L'eau gèle dans l'abreuvoir ? Comment donner à boire aux oiseaux en hiver sans sel ni antigel, quel abreuvoir hors gel choisir et quand changer l'eau.",
   """
 <p>En hiver, un point d'eau propre et non gelé aide autant les oiseaux qu'une mangeoire bien remplie. La règle d'or est simple : de l'eau claire, renouvelée souvent, et rien d'autre dedans. Ni sel, ni antigel, ni alcool.</p>
 <p>On pense spontanément aux graines quand le froid arrive, et on oublie l'eau. Pourtant, quand les flaques et les mares gèlent, boire devient un vrai problème pour les mésanges, les merles ou les moineaux.</p>

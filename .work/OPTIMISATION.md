@@ -26,3 +26,6 @@
 - 2026-12-05 https://malistedemariage.fr/remerciements-mariage/ position 37,5 (title avec « modèles »)
 - 2026-12-05 https://pdfdemarches.fr/guides/envoyer-document-france-travail/ position 9,9 (title et desc, 226 affichages et 0 clic, plus 686 sur l'ancienne adresse)
 - 2026-12-05 https://pdfdemarches.fr/modeles/attestation-vie-commune/ position 11,5 sur l'ancienne adresse (title, 811 affichages)
+- 2026-12-12 https://lesoiseauxdujardin.fr/eau-pour-les-oiseaux-en-hiver/ position 8,9 (title sur « que faire quand l'eau gèle », desc, 111 affichages et 3 clics)
+- 2026-12-12 https://malistebebe.fr/meilleurs-livres-bebe/ position 7,5 (title et desc avec angle Noël)
+- 2026-12-12 https://vieillir-chez-soi.fr/meilleur-siege-de-douche/ position 9,7 sur l'ancienne adresse (title « lequel choisir ? », desc)

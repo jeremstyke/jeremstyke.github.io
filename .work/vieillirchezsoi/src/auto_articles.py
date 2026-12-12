@@ -1157,9 +1157,9 @@ g("meilleur-fauteuil-releveur/",
 
 AUTO_META['meilleur-siege-de-douche/'] = ('🏆', 'sauge')
 g("meilleur-siege-de-douche/",
-  "Meilleur siège de douche senior 2026 : top 10 par usage",
+  "Siège de douche senior 2026 : lequel choisir ? Top 10 par usage",
   "Meilleur siège de douche senior : 10 modèles comparés selon l'usage",
-  "Chaise avec dossier, tabouret, siège mural rabattable ou pivotant : 10 sièges de douche pour seniors comparés d'après les fiches des fabricants et revendeurs.",
+  "Chaise avec dossier, tabouret, siège mural ou pivotant : quel siège de douche choisir pour un senior ? 10 modèles comparés selon la douche et la mobilité.",
   """
 <p>Se laver assis réduit la fatigue et le risque de glissade sous la douche. Mais entre une chaise avec dossier et accoudoirs, un simple tabouret, un siège fixé au mur ou un tabouret pivotant, le bon choix dépend de la personne, de son équilibre et de la place disponible. Voici dix modèles de marques de matériel médical ou de salle de bains, classés selon l'usage auquel ils conviennent le mieux.</p>
 {CTA}
