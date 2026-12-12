@@ -27,7 +27,7 @@ export default function Lettre() {
   async function reformuler() {
     if ((l.body || "").trim().length < 40) { setRwMsg("Écrivez d'abord votre lettre (quelques phrases au moins)."); return; }
     setRw(true); setRwMsg("Amélioration en cours...");
-    const r = await reformulerLettre(l.body); setRw(false);
+    const r = await reformulerLettre(l.body, l.name || cvStore.get().name); setRw(false);
     if (r.error || !r.text) { setRwMsg(r.error || "Réessayez."); return; }
     avant.current = l.body; maj({ body: r.text }); setAnnul(true);
     setRwMsg("C'est fait. Relisez et gardez ce qui vous ressemble." + (typeof r.left === "number" ? ` Il vous reste ${r.left} amélioration${r.left > 1 ? "s" : ""} aujourd'hui.` : ""));

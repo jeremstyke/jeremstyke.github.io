@@ -39,8 +39,8 @@ export async function lireAncienCV(file: { type: string; data: string }, actuel:
   };
 }
 
-export async function reformulerLettre(texte: string): Promise<{ text?: string; left?: number; error?: string }> {
-  const j = await post("/rewrite", { text: texte.slice(0, 6000), field: "lettre" });
+export async function reformulerLettre(texte: string, nom = ""): Promise<{ text?: string; left?: number; error?: string }> {
+  const j = await post("/rewrite", { text: texte.slice(0, 6000), field: "lettre", name: nom.trim().slice(0, 60) });
   if (j.error || !j.text) return { error: j.error === "limit" ? "Vous avez utilisé vos 5 reformulations du jour. Revenez demain." : ERREURS[j.error] || "La reformulation n'a pas marché cette fois. Réessayez." };
   return { text: String(j.text).replace(/[—–]/g, ","), left: j.left };
 }
