@@ -8,7 +8,7 @@ import { cvHtml } from "../lib/cvhtml";
 import { cvStore, lettreStore } from "../lib/store";
 import { cvCommence, lettreCommencee, useSync } from "../lib/sync";
 import { C } from "../lib/theme";
-import { Aide, Bouton } from "../lib/ui";
+import { Aide, Bouton, Contact } from "../lib/ui";
 import { Avis } from "../lib/avis";
 
 function Tuile({ icone, titre, texte, onPress }: { icone: string; titre: string; texte: string; onPress: () => void }) {
@@ -70,6 +70,7 @@ export default function Accueil() {
       </View>
 
       <Avis />
+      <Contact style={{ marginTop: 8 }} />
       <Aide style={{ textAlign: "center", marginTop: 22 }}>Tout reste sur votre téléphone, sauf ce que vous choisissez de sauvegarder.</Aide>
     </ScrollView>
   );

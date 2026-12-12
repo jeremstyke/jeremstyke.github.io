@@ -1,6 +1,7 @@
 // Composants communs : boutons, champs, sections repliables
 import { useState, type ReactNode } from "react";
-import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View, type TextInputProps, type ViewStyle } from "react-native";
+import { ActivityIndicator, Linking, Platform, Pressable, StyleSheet, Text, TextInput, View, type TextInputProps, type ViewStyle } from "react-native";
+import Constants from "expo-constants";
 import { C, R } from "./theme";
 
 export function Bouton({ titre, onPress, type = "plein", charge, desactive, style, couleurTexte }: { titre: string; onPress: () => void; type?: "plein" | "contour" | "lien" | "danger"; charge?: boolean; desactive?: boolean; style?: ViewStyle; couleurTexte?: string }) {
@@ -50,3 +51,17 @@ export const s = StyleSheet.create({
   sectionT: { fontSize: 19, fontWeight: "800", color: C.encre, flex: 1 },
   sectionI: { fontSize: 26, color: C.bleu, fontWeight: "700", marginLeft: 10 },
 });
+
+// « Un souci ? Contactez-nous » : ouvre un e-mail vers contact@cvlibre.com, avec la version de l'appli et d'iOS.
+export function Contact({ style }: { style?: any }) {
+  const ouvrir = () => {
+    const v = (Constants.expoConfig?.version as string) || "";
+    const corps = encodeURIComponent("\n\n---\nAppli CVLibre " + v + " - iOS " + String(Platform.Version));
+    Linking.openURL("mailto:contact@cvlibre.com?subject=" + encodeURIComponent("Appli iPhone CVLibre") + "&body=" + corps).catch(() => {});
+  };
+  return (
+    <Pressable accessibilityRole="button" onPress={ouvrir} style={[{ alignItems: "center", paddingVertical: 12 }, style]}>
+      <Text style={{ fontSize: 15, color: C.encre2, textAlign: "center" }}>Un souci ou une idée ? <Text style={{ color: C.bleu, fontWeight: "700", textDecorationLine: "underline" }}>Contactez-nous</Text></Text>
+    </Pressable>
+  );
+}

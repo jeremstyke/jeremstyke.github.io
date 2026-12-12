@@ -11,7 +11,7 @@ import { cvHtml } from "../lib/cvhtml";
 import { cvStore, emptyCV, emptyLettre, lettreStore } from "../lib/store";
 import { choisirLettre, cvCommence, lettreCommencee, oublierIds, toutSauvegarder, useSync } from "../lib/sync";
 import { C, R } from "../lib/theme";
-import { Aide, Bouton, Carte, Champ } from "../lib/ui";
+import { Aide, Bouton, Carte, Champ, Contact } from "../lib/ui";
 
 function MiniCV() {
   const [cv] = cvStore.use();
@@ -186,6 +186,7 @@ export default function Compte() {
         <Bouton titre="Supprimer mon compte" type="lien" style={{ marginTop: 8 }} onPress={() => Alert.alert("Supprimer votre compte ?", "Votre compte, vos CV et vos lettres enregistrés en ligne seront effacés. Ce qui est sur ce téléphone reste.", [{ text: "Annuler", style: "cancel" }, { text: "Supprimer", style: "destructive", onPress: async () => { const e = await supprimerCompte(); if (e) setMsg("La suppression n'a pas marché. Réessayez."); else { await oublierIds(); setEtape("mail"); setMoi(""); setLettres([]); setMsg("Votre compte est supprimé."); } } }])} />
         {msg ? <Aide style={{ textAlign: "center" }}>{msg}</Aide> : null}
       </>)}
+      <Contact style={{ marginTop: 10 }} />
     </ScrollView>
   );
 }
