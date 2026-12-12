@@ -27,7 +27,7 @@ export default function Lettre() {
   async function reformuler() {
     if ((l.body || "").trim().length < 40) { setRwMsg("Écrivez d'abord votre lettre (quelques phrases au moins)."); return; }
     setRw(true); setRwMsg("Amélioration en cours...");
-    const r = await reformulerLettre(l.body, l.name || cvStore.get().name); setRw(false);
+    const r = await reformulerLettre(l.body, l.name || cvStore.get().name, l.genre || ""); setRw(false);
     if (r.error || !r.text) { setRwMsg(r.error || "Réessayez."); return; }
     avant.current = l.body; maj({ body: r.text }); setAnnul(true);
     setRwMsg("C'est fait. Relisez et gardez ce qui vous ressemble." + (typeof r.left === "number" ? ` Il vous reste ${r.left} amélioration${r.left > 1 ? "s" : ""} aujourd'hui.` : ""));
@@ -54,6 +54,10 @@ export default function Lettre() {
           <Champ label="Votre expérience et vos atouts" value={l.profile} onChangeText={(v) => maj({ profile: v })} multiline placeholder="À la première personne. Ex. Depuis 3 ans, je travaille à l'accueil d'un camping..." />
           <Champ label="Pourquoi cette entreprise ?" value={l.why} onChangeText={(v) => maj({ why: v })} multiline placeholder="Ex. Votre hôtel accueille une clientèle internationale et je parle anglais." />
           <Champ label="Disponibilité (facultatif)" value={l.dispo} onChangeText={(v) => maj({ dispo: v })} placeholder="Ex. dès le 5 janvier" />
+          <Text style={{ fontSize: 15, fontWeight: "700", color: C.encre, marginBottom: 8 }}>Vous êtes</Text>
+          <View style={{ flexDirection: "row", gap: 8, marginBottom: 14 }}>
+            {([["h", "Un homme"], ["f", "Une femme"]] as [string, string][]).map(([k, n]) => <Pressable key={k} accessibilityRole="button" accessibilityState={{ selected: l.genre === k }} onPress={() => maj({ genre: l.genre === k ? "" : k })} style={{ paddingHorizontal: 14, minHeight: 40, justifyContent: "center", borderRadius: 20, borderWidth: 2, borderColor: C.bleu, backgroundColor: l.genre === k ? C.bleu : C.blanc }}><Text style={{ color: l.genre === k ? C.blanc : C.bleu, fontWeight: "700" }}>{n}</Text></Pressable>)}
+          </View>
           <Text style={{ fontSize: 15, fontWeight: "700", color: C.encre, marginBottom: 8 }}>Ton</Text>
           <View style={{ flexDirection: "row", gap: 8, marginBottom: 14 }}>
             {tons.map(([k, n]) => <Pressable key={k} accessibilityRole="button" accessibilityState={{ selected: l.tone === k }} onPress={() => maj({ tone: k })} style={{ paddingHorizontal: 14, minHeight: 40, justifyContent: "center", borderRadius: 20, borderWidth: 2, borderColor: C.bleu, backgroundColor: l.tone === k ? C.bleu : C.blanc }}><Text style={{ color: l.tone === k ? C.blanc : C.bleu, fontWeight: "700" }}>{n}</Text></Pressable>)}

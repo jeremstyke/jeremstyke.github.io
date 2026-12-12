@@ -10,7 +10,7 @@ export type CV = {
   name: string; title: string; email: string; phone: string; city: string; link: string;
   summary: string; exp: Exp[]; edu: Edu[]; skills: string; langs: Lang[]; hobbies: string;
 };
-export type Lettre = { job: string; company: string; why: string; dispo: string; profile: string; tone: string; name: string; contact: string; rcpt: string; city: string; subject: string; body: string };
+export type Lettre = { job: string; company: string; why: string; dispo: string; profile: string; tone: string; name: string; contact: string; rcpt: string; city: string; subject: string; body: string; genre?: string };
 
 export const blankExp = (): Exp => ({ role: "", company: "", city: "", from: "", to: "", desc: "" });
 export const blankEdu = (): Edu => ({ degree: "", school: "", from: "", to: "", desc: "" });
