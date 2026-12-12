@@ -1629,7 +1629,7 @@ g("rouge-gorge/",
 <p>Et ce rouge-gorge qui revient « chaque année » ? La LPO tempère : les oiseaux observés d'un hiver sur l'autre sont généralement des individus différents. L'espèce est un migrateur partiel. Les oiseaux d'Europe centrale et du Nord descendent vers l'ouest ou le sud, les autres restent plutôt sur place, si bien qu'on en voit partout en France toute l'année.</p>
 
 <h2>Son chant, même en hiver</h2>
-<p>Le rouge-gorge chante depuis un perchoir bien visible, un chant riche et mélodieux selon la LPO. Contrairement à beaucoup d'oiseaux qui se taisent après l'été, il reprend son chant dès l'automne : oiseaux.net explique que ce chant d'hiver sert à défendre un territoire de nourriture. Si vous entendez un oiseau chanter dans le jardin un matin de novembre, il y a de bonnes chances que ce soit lui.</p>
+<p>Le rouge-gorge chante depuis un perchoir bien visible, un chant riche et mélodieux selon la LPO. Contrairement à beaucoup d'oiseaux qui se taisent après l'été, il reprend son chant dès l'automne : oiseaux.net explique que ce chant d'hiver sert à défendre un territoire de nourriture. Si vous entendez un oiseau chanter dans le jardin un matin de novembre, il y a de bonnes chances que ce soit lui. Il lui arrive même de chanter en pleine nuit sous les lampadaires : voyez notre page sur l'<a href="{R}oiseau-qui-chante-la-nuit/">oiseau qui chante la nuit</a>.</p>
 
 <h2>Que mange le rouge-gorge, et que lui donner ?</h2>
 <p>C'est avant tout un insectivore qui chasse au sol, dans les feuilles mortes ou sur la terre nue. La LPO cite les insectes et leurs larves, les araignées, les cloportes, les vers de terre et les petits escargots. Il lui arrive même de suivre une taupe qui creuse sa galerie pour attraper les vers qui remontent, et, en forêt, de profiter du sol retourné par les sangliers.</p>
@@ -2710,7 +2710,7 @@ g("chouette-hulotte/",
 
 <h2>Pourquoi entend-on la hulotte la nuit, et à quelle saison ?</h2>
 <p>Le mâle chante pour défendre son territoire et appeler sa femelle. Selon le livret Nuit de la chouette publié par le parc naturel de la Haute Vallée de Chevreuse, le hululement du mâle peut s'entendre tout au long de l'année, et le cri de la femelle sert de lien au couple. La reproduction commence tôt : l'INPN indique une ponte vers janvier ou février, de 1 à 6 œufs, couvés 28 à 30 jours.</p>
-<p>Par exemple, si vous entendez un duo « hou » et « kiouik » derrière la maison en novembre, il y a de bonnes chances qu'un couple occupe le secteur, et la ponte n'est plus très loin.</p>
+<p>Par exemple, si vous entendez un duo « hou » et « kiouik » derrière la maison en novembre, il y a de bonnes chances qu'un couple occupe le secteur, et la ponte n'est plus très loin. Si c'est plutôt un chant mélodieux qui vous réveille, lisez notre page pour savoir <a href="{R}oiseau-qui-chante-la-nuit/">quel oiseau chante la nuit</a> selon la saison.</p>
 <p>Pour vérifier, une application de reconnaissance des chants comme Merlin Bird ID donne une piste, et un guide avec des enregistrements permet de comparer.</p>
 <p><strong>Guide avec les chants à écouter</strong> : <a href="{AMZ:Guide des oiseaux de France Belin Morin}" """ + A + """>Voir sur Amazon</a></p>
 
@@ -4405,6 +4405,74 @@ g("martin-pecheur/",
        ("Où va le martin-pêcheur en hiver ?",
         "Il cherche de l'eau libre pour continuer à pêcher. Quand les étangs gèlent, il quitte les sites pris par la glace, et beaucoup fréquentent alors le littoral, surtout les côtes rocheuses. Les hivers très froids font chuter ses effectifs.")],
   short="Martin-pêcheur", cat="Observer")
+
+# ---------------------------------------------------------------- 12 déc 2026 : oiseau qui chante la nuit
+AUTO_META['oiseau-qui-chante-la-nuit/'] = ('🌙', 'lilas')
+g("oiseau-qui-chante-la-nuit/",
+  "Oiseau qui chante la nuit : qui est-ce selon la saison ?",
+  "Oiseau qui chante la nuit : comment savoir qui chante près de chez vous",
+  "Un oiseau chante la nuit dans votre rue ? En hiver, c'est souvent le rouge-gorge ou la hulotte, au printemps le rossignol. Repères par saison et sources LPO.",
+  """
+<p>Un oiseau qui chante la nuit en décembre, près d'un lampadaire, c'est presque toujours un <strong>rouge-gorge</strong>. S'il s'agit plutôt d'un « houuu » grave et tremblé, c'est la <strong>chouette hulotte</strong>. Le rossignol, lui, ne chante en France que d'avril à juin environ : l'hiver, il est en Afrique.</p>
+<p>La saison est donc votre meilleur indice. Voici comment faire le tri, ce que disent les études sur les oiseaux de ville qui chantent après la tombée du jour, et ce que vous pouvez faire si votre éclairage extérieur y est pour quelque chose.</p>
+{CTA}
+
+<h2>Qui chante la nuit ? Le tableau par saison</h2>
+<table><thead><tr><th>Ce que vous entendez</th><th>Quand</th><th>Le plus probable</th></tr></thead><tbody>
+<tr><td>Phrases fluides et mélancoliques, souvent près d'un lampadaire ou d'une rue passante</td><td>Toute l'année, très net en automne et en hiver</td><td>Rouge-gorge</td></tr>
+<tr><td>Long « houuu » tremblé, parfois un « kiouik » aigu en réponse</td><td>Toute l'année, surtout de l'automne au début du printemps</td><td>Chouette hulotte</td></tr>
+<tr><td>Chant très puissant, varié, avec des notes répétées en crescendo, caché au cœur d'un buisson</td><td>De la mi-avril à juin environ</td><td>Rossignol philomèle</td></tr>
+<tr><td>Chant flûté du merle avant l'aube, en pleine ville</td><td>Fin d'hiver et printemps</td><td>Merle noir</td></tr>
+<tr><td>« Tiou » régulier, comme un bip, répété pendant des heures</td><td>Belle saison, surtout dans le Sud</td><td>Petit-duc scops</td></tr>
+<tr><td>Petits cris brefs qui passent dans le ciel, sans chant</td><td>Nuits de migration, en mars et en octobre surtout</td><td>Grives et autres migrateurs</td></tr>
+</tbody></table>
+<p>Ces repères sont tirés des fiches de la LPO, d'oiseaux.net et des Cahiers d'habitat du MNHN (liste en bas de page). Ce sont des probabilités, pas des certitudes : en cas de doute, enregistrez le chant avec votre téléphone et comparez.</p>
+
+<h2>En hiver : le rouge-gorge, chanteur des lampadaires</h2>
+<p>Le rouge-gorge est l'un des rares oiseaux du jardin à chanter en automne et en hiver. Oiseaux.net explique que ce chant d'hiver sert à défendre un territoire de nourriture. Et ce n'est pas qu'une affaire de mâles : la fiche « Oiseau du mois » de Faune-Rhône rappelle que la femelle chante aussi à la mauvaise saison.</p>
+<p>Pourquoi la nuit ? Une étude menée à Sheffield, en Angleterre, et publiée en 2007 dans la revue Biology Letters (Fuller, Warren et Gaston) a écouté les rouges-gorges sur 121 points de la ville, de jour et de nuit. Ils chantaient le jour sur 67 sites et la nuit sur 18 d'entre eux. Le facteur qui expliquait le mieux ce chant nocturne n'était pas la lumière mais le <strong>bruit de la journée</strong> : là où la circulation couvre leur voix, les rouges-gorges chantent quand la ville se tait. L'éclairage jouait aussi, mais beaucoup moins.</p>
+<p>Par exemple, si un oiseau chante à 23 heures en janvier au-dessus d'un carrefour éclairé, pensez rouge-gorge avant tout le reste. Pour en savoir plus sur ce petit voisin, lisez notre fiche du <a href="{R}rouge-gorge/">rouge-gorge</a>.</p>
+
+<h2>Le « hou-hou » de la nuit : la chouette hulotte</h2>
+<p>Ce n'est pas un passereau mais un rapace nocturne, le plus répandu de France. Le long hululement est le chant du mâle, et le « kiouik » aigu est souvent la femelle qui lui répond. D'après l'INPN, la ponte a lieu dès janvier ou février : c'est pourquoi les duos s'entendent si bien en ce moment, à la fin de l'automne et en hiver.</p>
+<p>Les autres rapaces nocturnes ne chantent pas comme elle. Le livret de la Nuit de la chouette publié par la LPO Occitanie décrit le « chrrrriiiih » de l'effraie des clochers et le « gououououèk » de la chevêche d'Athéna. Notre page sur la <a href="{R}chouette-hulotte/">chouette hulotte</a> détaille son nichoir, et celle sur la <a href="{R}difference-hibou-chouette/">différence entre hibou et chouette</a> compare les cris des six espèces qu'on peut entendre près des maisons.</p>
+<p>Si un couple vit près de chez vous et que vous avez un grand arbre, un nichoir à hulotte peut l'inciter à rester. <a href="{AMZ:nichoir chouette hulotte}" """ + A + """>Voir les nichoirs à chouette sur Amazon</a></p>
+
+<h2>Au printemps : le rossignol, le seul vrai chanteur de nuit</h2>
+<p>Le rossignol philomèle chante de jour comme de nuit. Selon les Cahiers d'habitat du MNHN, il revient d'Afrique vers la mi-avril (un peu plus tôt dans le Midi) et repart entre fin août et début octobre. Le mâle défend son territoire dès son retour, et son chant cesse quand il nourrit les jeunes. Concrètement, on l'entend surtout d'avril à juin.</p>
+<p>Il ne se montre presque jamais : brun roux, 16 cm environ, il chante caché au cœur d'un buisson épais, à deux mètres du sol à peu près. Il lui faut des fourrés denses jusqu'au sol, des grosses haies, des parcs, des jardins avec une végétation touffue. Il est absent des montagnes, de l'ouest de la Bretagne et du Cotentin.</p>
+<p><strong>Notre conseil</strong> : si l'on vous parle d'un « rossignol » qui chante en décembre, c'est à coup sûr un rouge-gorge. Le rossignol est alors en Afrique.</p>
+
+<h2>Le merle et les autres oiseaux de ville qui chantent trop tôt</h2>
+<p>Le merle noir ne chante pas vraiment en pleine nuit, mais en ville il commence très tôt. Une étude publiée en 2013 dans les Proceedings of the Royal Society B, sur des merles de Munich équipés de petits émetteurs, a montré que les merles citadins chantaient en moyenne 29 minutes avant ceux de la forêt le matin, et six minutes plus tard le soir. Bruit et lumière perturbent leur horloge interne. Un merle qui chante à 4 heures du matin sous un réverbère, au printemps, n'a donc rien d'anormal. Sa fiche : <a href="{R}merle-noir/">merle noir</a>.</p>
+<p>Il y a enfin les cris des migrateurs. Le réseau NocMig, qui enregistre la migration nocturne en Île-de-France, a compté plus de 12 000 grives musiciennes passées de nuit sur un seul site à l'automne 2024, avec un pic début octobre, et plus de 1 100 grives mauvis en une seule nuit de mars. Ces petits « tsip » qui tombent du ciel par une nuit calme d'octobre, ce sont elles.</p>
+
+<h2>Comment reconnaître l'oiseau qui chante la nuit</h2>
+<ol class="pas">
+<li><strong>Notez la date</strong> : en hiver, éliminez d'emblée le rossignol et le petit-duc, qui sont partis.</li>
+<li><strong>Écoutez le timbre</strong> : un chant de passereau (phrases, trilles) ou un cri de rapace (hululement, chuintement).</li>
+<li><strong>Enregistrez</strong> 30 secondes avec votre téléphone, puis passez-les dans une application comme Merlin Bird ID pour avoir une piste.</li>
+<li><strong>Comparez</strong> avec un guide sonore : c'est le moyen le plus sûr de confirmer.</li>
+</ol>
+<p>Un guide avec les chants à écouter fait gagner beaucoup de temps. Nous comparons les meilleurs dans notre sélection du <a href="{R}meilleur-guide-oiseaux/">meilleur guide des oiseaux</a>.</p>
+<p><a href="{AMZ:guide sonore chants oiseaux}" """ + A + """>Voir les guides des chants d'oiseaux sur Amazon</a></p>
+
+<h2>Votre éclairage extérieur y est-il pour quelque chose ?</h2>
+<p>Peut-être en partie. L'OFB rappelle que les halos lumineux désorientent les oiseaux migrateurs, qui s'orientent grâce aux étoiles, et conseille cinq gestes simples : éclairer seulement là où c'est utile (une allée, une entrée), utiliser un détecteur de présence bien réglé, éteindre au milieu de la nuit, choisir une lumière jaune ou ambrée de 3 000 K maximum, et orienter les luminaires vers le sol, jamais vers le ciel ni vers les arbres.</p>
+<p>Chez Les oiseaux du jardin, nous conseillons de commencer par le détecteur de présence : c'est le geste le plus simple, et la lampe reste utile quand vous sortez. <a href="{AMZ:spot exterieur detecteur de mouvement lumiere chaude 3000K}" """ + A + """>Voir les éclairages à détecteur sur Amazon</a></p>
+<p>Et pour aider ces chanteurs d'hiver à passer la saison froide, notre guide pour <a href="{R}nourrir-les-oiseaux-du-jardin/">nourrir les oiseaux du jardin</a> explique quoi leur servir et où.</p>
+
+<p class="sources"><strong>Sources</strong> : <a href="https://inpn.mnhn.fr/docs-web/docs/download/441042" target="_blank" rel="noopener">Cahiers d'habitat Oiseaux (MNHN, INPN) : rossignol philomèle</a> ; <a href="https://oiseaux.net/birds/european.robin.html" target="_blank" rel="noopener">oiseaux.net : rougegorge familier</a> ; <a href="https://occitanie.lpo.fr/wp-content/uploads/2025/02/Livret-NDLC-2025HD.pdf" target="_blank" rel="noopener">LPO Occitanie : livret Nuit de la chouette</a> ; <a href="https://ofb.gouv.fr/actions-citoyennes/limiter-nos-eclairages-exterieurs" target="_blank" rel="noopener">OFB : limiter nos éclairages extérieurs</a> ; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2390663" target="_blank" rel="noopener">Fuller et al., Biology Letters (2007) : bruit diurne et chant nocturne du rouge-gorge</a> (vérifié le 12 décembre 2026)</p>
+""",
+  faq=[("Quel oiseau chante la nuit en hiver ?",
+        "En hiver, l'oiseau qui chante la nuit est presque toujours le rouge-gorge, surtout en ville près des lampadaires et des rues bruyantes. Si c'est un hululement grave, c'est la chouette hulotte, très active avant la ponte de janvier et février."),
+       ("Pourquoi le rouge-gorge chante-t-il la nuit en ville ?",
+        "Une étude menée à Sheffield en 2007 montre que le bruit de la journée explique mieux ce chant nocturne que la lumière. Là où la circulation couvre sa voix le jour, le rouge-gorge chante quand la ville devient silencieuse."),
+       ("Le rossignol chante-t-il la nuit toute l'année ?",
+        "Non. Le rossignol philomèle est un migrateur qui revient d'Afrique vers la mi-avril et repart entre fin août et début octobre. On l'entend surtout d'avril à juin, de jour comme de nuit."),
+       ("Comment savoir quel oiseau chante la nuit dans mon jardin ?",
+        "Notez la saison, enregistrez 30 secondes du chant avec votre téléphone et passez-les dans une application de reconnaissance comme Merlin Bird ID. Confirmez ensuite avec un guide sonore des chants d'oiseaux.")],
+  short="Oiseau qui chante la nuit", cat="Observer")
 
 # Fiches écrites à l avance le 2 déc 2026, mises en ligne une par jour (voir fiches_dec2026.py)
 import fiches_dec2026  # noqa
