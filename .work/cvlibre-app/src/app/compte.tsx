@@ -5,7 +5,8 @@ import { useEffect, useMemo, useState } from "react";
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { WebView } from "react-native-webview";
-import { chargerCV, chargerLettre, deconnecter, envoyerCode, mesCV, mesLettres, supprimerCompte, utilisateur, verifierCode, type LettreEnLigne } from "../lib/compte";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { chargerCV, chargerLettre, deconnecter, envoyerCode, mesCV, mesLettres, supprimerCompte, supprimerCVEnLigne, supprimerLettreEnLigne, utilisateur, verifierCode, type LettreEnLigne } from "../lib/compte";
 import { cvHtml } from "../lib/cvhtml";
 import { cvStore, emptyCV, emptyLettre, lettreStore } from "../lib/store";
 import { choisirLettre, cvCommence, lettreCommencee, oublierIds, toutSauvegarder, useSync } from "../lib/sync";
@@ -31,6 +32,28 @@ export default function Compte() {
   const [moi, setMoi] = useState(""), [lettres, setLettres] = useState<LettreEnLigne[]>([]), [msg, setMsg] = useState(""), [charge, setCharge] = useState(false);
   const aCv = cvCommence(cv), aLettre = lettreCommencee(lettre);
 
+  // Suppression d'un CV ou d'une lettre : sur le téléphone, et aussi dans le compte si on est connecté.
+  function supprimerCV() {
+    Alert.alert("Supprimer ce CV ?", "Il sera effacé de ce téléphone" + (etape === "ok" ? " et de votre compte" : "") + ". C'est définitif.", [
+      { text: "Annuler", style: "cancel" },
+      { text: "Supprimer", style: "destructive", onPress: async () => {
+        if (etape === "ok") { const id = (await AsyncStorage.getItem("cvlibre.cv_id")) || (await mesCV())[0]?.id; if (id) await supprimerCVEnLigne(id); }
+        await AsyncStorage.removeItem("cvlibre.cv_id");
+        const c = cvStore.get(); cvStore.remplacer({ ...emptyCV(), tpl: c.tpl, accent: c.accent });
+      } },
+    ]);
+  }
+  function supprimerLettre(id?: string, enCours = false) {
+    Alert.alert("Supprimer cette lettre ?", "Elle sera effacée" + (etape === "ok" ? " de votre compte" + (enCours ? " et de ce téléphone" : "") : " de ce téléphone") + ". C'est définitif.", [
+      { text: "Annuler", style: "cancel" },
+      { text: "Supprimer", style: "destructive", onPress: async () => {
+        let cible = id;
+        if (enCours) { cible = (await AsyncStorage.getItem("cvlibre.lettre_id")) || undefined; await AsyncStorage.removeItem("cvlibre.lettre_id"); lettreStore.remplacer(emptyLettre()); }
+        if (cible && etape === "ok") await supprimerLettreEnLigne(cible);
+        if (etape === "ok") setLettres(await mesLettres());
+      } },
+    ]);
+  }
   async function rafraichir() { const u = await utilisateur(); if (u) { setMoi(u.email || ""); setEtape("ok"); setLettres(await mesLettres()); } }
   useEffect(() => { rafraichir(); }, []);
 
@@ -95,6 +118,7 @@ export default function Compte() {
             <Bouton titre="Modifier" onPress={() => router.push("/cv")} style={{ flex: 1 }} />
             <Bouton titre="Aperçu et PDF" type="contour" onPress={() => router.push("/apercu")} style={{ flex: 1.3 }} />
           </View>
+          <Bouton titre="Supprimer ce CV" type="lien" couleurTexte={C.rouge} onPress={supprimerCV} style={{ marginTop: 6 }} />
         </Carte>
       ) : (
         <Carte>
@@ -112,6 +136,7 @@ export default function Compte() {
               <Text style={st.etat}>{connecte ? (sync.lettre ? "Sauvegardée à " + sync.lettre : "Sauvegarde en cours…") : "Sur ce téléphone seulement"}</Text>
             </View>
             <Bouton titre="Ouvrir" type="lien" onPress={() => router.push("/lettre")} />
+            <Bouton titre="Supprimer" type="lien" couleurTexte={C.rouge} onPress={() => supprimerLettre(undefined, true)} />
           </View>
         ) : (
           <Bouton titre="Écrire une lettre" type="contour" onPress={() => router.push("/lettre")} />
@@ -123,6 +148,7 @@ export default function Compte() {
               <Text style={st.etat}>Sauvegardée dans votre compte</Text>
             </View>
             <Bouton titre="Ouvrir" type="lien" onPress={() => ouvrirLettre(l)} />
+            <Bouton titre="Supprimer" type="lien" couleurTexte={C.rouge} onPress={() => supprimerLettre(l.id)} />
           </View>
         ))}
       </Carte>

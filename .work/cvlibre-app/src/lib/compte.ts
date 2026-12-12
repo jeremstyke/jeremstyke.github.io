@@ -65,6 +65,10 @@ export async function enregistrerLettre(l: Lettre, id?: string): Promise<{ id?: 
   if (error) return { error: /letter_limit/.test(error.message) ? "Vous avez atteint la limite de lettres : supprimez-en une sur cvlibre.com." : "Enregistrement impossible. Réessayez." };
   return { id: (r as any)?.[0]?.id };
 }
+// Supprimer un CV ou une lettre enregistrés en ligne (ceux du compte connecté seulement).
+export async function supprimerCVEnLigne(id: string) { const { error } = await sb.from("cvs").delete().eq("id", id); return error ? error.message : ""; }
+export async function supprimerLettreEnLigne(id: string) { const { error } = await sb.from("letters").delete().eq("id", id); return error ? error.message : ""; }
+
 export async function supprimerCompte() {
   const { error } = await sb.rpc("delete_my_account");
   if (!error) await sb.auth.signOut();
