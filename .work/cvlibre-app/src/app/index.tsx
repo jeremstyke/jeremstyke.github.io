@@ -43,7 +43,7 @@ export default function Accueil() {
               <WebView originWhitelist={["*"]} source={{ html }} scrollEnabled={false} pointerEvents="none" style={{ flex: 1, backgroundColor: "#fff" }} />
             </Pressable>
             <View style={{ flex: 1, justifyContent: "center" }}>
-              <Text style={st.heroSur}>Mon CV</Text>
+              <Text style={st.heroSur}>Mon CV 1/1</Text>
               <Text style={st.heroT} numberOfLines={2}>{cv.name.trim() || "Mon CV"}</Text>
               {cv.title.trim() ? <Text style={st.heroS} numberOfLines={2}>{cv.title.trim()}</Text> : null}
               {sync.cv ? <Text style={st.heroOk}>✓ Sauvegardé à {sync.cv}</Text> : null}

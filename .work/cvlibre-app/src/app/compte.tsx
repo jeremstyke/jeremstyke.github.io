@@ -79,8 +79,8 @@ export default function Compte() {
         </View>
       ) : null}
 
-      <Text style={st.titre}>{connecte ? "Mon CV en ligne (" + (aCv ? 1 : 0) + "/1)" : "Mon CV"}</Text>
-      {connecte ? <Aide style={{ marginTop: -4, marginBottom: 10 }}>Le compte gratuit garde 1 CV en ligne.</Aide> : null}
+      <Text style={st.titre}>{"Mon CV " + (aCv ? 1 : 0) + "/1"}</Text>
+      <Aide style={{ marginTop: -4, marginBottom: 10 }}>La version gratuite comprend 1 CV.</Aide>
       {aCv ? (
         <Carte>
           <View style={{ flexDirection: "row", gap: 14 }}>
