@@ -54,6 +54,15 @@ export default function Compte() {
       } },
     ]);
   }
+  // Nouvelle lettre : connecté, la lettre en cours reste dans le compte ; sinon elle est remplacée sur le téléphone.
+  async function nouvelleLettre() {
+    const go = async () => { await AsyncStorage.removeItem("cvlibre.lettre_id"); lettreStore.remplacer(emptyLettre()); router.push("/lettre"); };
+    if (etape === "ok") { await toutSauvegarder(); setLettres(await mesLettres()); await go(); return; }
+    Alert.alert("Nouvelle lettre", "Sans compte, ce téléphone garde une seule lettre : celle en cours sera remplacée. Créez un compte gratuit (plus bas) pour garder toutes vos lettres.", [
+      { text: "Annuler", style: "cancel" },
+      { text: "Remplacer", style: "destructive", onPress: go },
+    ]);
+  }
   async function rafraichir() { const u = await utilisateur(); if (u) { setMoi(u.email || ""); setEtape("ok"); setLettres(await mesLettres()); } }
   useEffect(() => { rafraichir(); }, []);
 
@@ -138,9 +147,7 @@ export default function Compte() {
             <Bouton titre="Ouvrir" type="lien" onPress={() => router.push("/lettre")} />
             <Bouton titre="Supprimer" type="lien" couleurTexte={C.rouge} onPress={() => supprimerLettre(undefined, true)} />
           </View>
-        ) : (
-          <Bouton titre="Écrire une lettre" type="contour" onPress={() => router.push("/lettre")} />
-        )}
+        ) : null}
         {lettres.filter((l) => !aLettre || !l.title.endsWith((lettre.company || lettre.job).trim() || "§")).map((l) => (
           <View key={l.id} style={[st.ligne, st.sep]}>
             <View style={{ flex: 1 }}>
@@ -151,6 +158,11 @@ export default function Compte() {
             <Bouton titre="Supprimer" type="lien" couleurTexte={C.rouge} onPress={() => supprimerLettre(l.id)} />
           </View>
         ))}
+        {aLettre ? (
+          <Bouton titre="Nouvelle lettre" type="contour" onPress={nouvelleLettre} style={{ marginTop: 10 }} />
+        ) : (
+          <Bouton titre="Écrire une lettre" type="contour" onPress={() => router.push("/lettre")} />
+        )}
       </Carte>
 
       {sync.erreur ? <Aide style={{ color: C.rouge, marginBottom: 10 }}>{sync.erreur}</Aide> : null}
