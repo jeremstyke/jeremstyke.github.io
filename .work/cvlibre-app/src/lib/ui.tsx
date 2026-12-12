@@ -9,7 +9,7 @@ export function Bouton({ titre, onPress, type = "plein", charge, desactive, styl
   return (
     <Pressable accessibilityRole="button" onPress={onPress} disabled={desactive || charge}
       style={({ pressed }) => [s.bouton, plein && { backgroundColor: C.bleu }, type === "contour" && { borderWidth: 2, borderColor: C.bleu, backgroundColor: C.blanc }, type === "danger" && { borderWidth: 1.5, borderColor: C.rouge }, type === "lien" && { minHeight: 40, paddingHorizontal: 4 }, (desactive || charge) && { opacity: 0.5 }, pressed && { opacity: 0.8 }, style]}>
-      {charge ? <ActivityIndicator color={couleur} /> : <Text style={[s.boutonT, { color: couleur }, type === "lien" && { textDecorationLine: "underline", fontWeight: "600" }]}>{titre}</Text>}
+      {charge ? <ActivityIndicator color={couleur} /> : <Text style={[s.boutonT, { color: couleur, textAlign: "center" }, type === "lien" && { textDecorationLine: "underline", fontWeight: "600" }]}>{titre}</Text>}
     </Pressable>
   );
 }

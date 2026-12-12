@@ -57,9 +57,9 @@ export default function Accueil() {
           </View>
         )}
         {commence ? (
-          <View style={{ flexDirection: "row", gap: 10, marginTop: 16 }}>
-            <Bouton titre="Modifier" onPress={() => router.push("/cv")} style={{ flex: 1, backgroundColor: C.blanc }} type="contour" />
-            <Bouton titre="Aperçu et PDF" onPress={() => router.push("/apercu")} style={{ flex: 1.3, backgroundColor: "transparent", borderWidth: 2, borderColor: C.blanc }} type="contour" couleurTexte={C.blanc} />
+          <View style={{ gap: 10, marginTop: 16 }}>
+            <Bouton titre="Télécharger en PDF" onPress={() => router.push("/apercu")} style={{ backgroundColor: C.blanc }} type="contour" />
+            <Bouton titre="Modifier mon CV" onPress={() => router.push("/cv")} style={{ backgroundColor: "transparent", borderWidth: 2, borderColor: "rgba(255,255,255,0.7)" }} type="contour" couleurTexte={C.blanc} />
           </View>
         ) : <Bouton titre="Créer mon CV" onPress={() => router.push("/cv")} style={{ marginTop: 16, backgroundColor: C.blanc }} type="contour" />}
       </View>
