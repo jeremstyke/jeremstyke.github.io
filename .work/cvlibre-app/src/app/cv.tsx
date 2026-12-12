@@ -20,6 +20,9 @@ async function reduire(uri: string, w?: number) {
   return (await img.saveAsync({ format: SaveFormat.JPEG, compress: 0.82, base64: true })).base64 || "";
 }
 
+// Niveaux de langue proposés (choix en un geste au lieu d'un texte libre).
+const NIVEAUX = ["Langue maternelle", "Bilingue", "Courant", "Intermédiaire", "Notions"];
+
 export default function EcranCV() {
   const ins = useSafeAreaInsets();
   const [cv, maj] = cvStore.use();
@@ -151,9 +154,16 @@ export default function EcranCV() {
 
         <Section titre="6. Langues (facultatif)">
           {cv.langs.map((l, i) => (
-            <View key={i} style={{ flexDirection: "row", gap: 10 }}>
-              <View style={{ flex: 1 }}><Champ label="Langue" value={l.name} onChangeText={(v) => majListe("langs", i, "name", v)} placeholder="Ex. Anglais" /></View>
-              <View style={{ flex: 1 }}><Champ label="Niveau" value={l.level} onChangeText={(v) => majListe("langs", i, "level", v)} placeholder="Ex. Courant" /></View>
+            <View key={i} style={{ marginBottom: 14 }}>
+              <Champ label="Langue" value={l.name} onChangeText={(v) => majListe("langs", i, "name", v)} placeholder="Ex. Anglais" />
+              <Text style={{ fontSize: 15, fontWeight: "700", color: C.encre, marginBottom: 8 }}>Niveau</Text>
+              <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+                {NIVEAUX.map((n) => {
+                  const on = l.level === n;
+                  return <Pressable key={n} accessibilityRole="button" accessibilityState={{ selected: on }} onPress={() => majListe("langs", i, "level", on ? "" : n)} style={{ paddingHorizontal: 14, minHeight: 40, justifyContent: "center", borderRadius: 20, borderWidth: 2, borderColor: C.bleu, backgroundColor: on ? C.bleu : C.blanc }}><Text style={{ color: on ? C.blanc : C.bleu, fontWeight: "700" }}>{n}</Text></Pressable>;
+                })}
+              </View>
+              {cv.langs.length > 1 ? <Bouton titre="Retirer cette langue" type="lien" couleurTexte={C.rouge} onPress={() => retirer("langs", i)} style={{ alignSelf: "flex-start", marginTop: 4 }} /> : null}
             </View>
           ))}
           <Bouton titre="+ Ajouter une langue" type="contour" onPress={() => ajouter("langs")} />
