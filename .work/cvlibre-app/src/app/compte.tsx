@@ -93,7 +93,7 @@ export default function Compte() {
           </View>
           <View style={{ flexDirection: "row", gap: 10, marginTop: 14 }}>
             <Bouton titre="Modifier" onPress={() => router.push("/cv")} style={{ flex: 1 }} />
-            <Bouton titre="PDF" type="contour" onPress={() => router.push("/apercu")} style={{ flex: 1 }} />
+            <Bouton titre="Aperçu et PDF" type="contour" onPress={() => router.push("/apercu")} style={{ flex: 1.3 }} />
           </View>
         </Carte>
       ) : (
