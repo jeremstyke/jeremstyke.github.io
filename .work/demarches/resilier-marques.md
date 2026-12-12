@@ -5,8 +5,8 @@ RÈGLE (Jeremy, 10 déc 2026) : seulement des marques où l'on résilie encore p
 ## Assurances et mutuelles (catégorie à créer : "assurance")
 - [x] MAIF (11 déc 2026)
 - [x] MACIF (11 déc 2026)
-- [ ] MAAF
-- [ ] AXA
+- [x] MAAF (12 déc 2026)
+- [x] AXA (12 déc 2026)
 - [ ] Allianz
 - [ ] Groupama
 - [ ] GMF

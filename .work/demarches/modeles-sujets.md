@@ -2,7 +2,7 @@
 Sujets tirés des recherches françaises réelles (Ubersuggest, locId 2250). Cocher avec la date.
 
 - [x] Réclamation SNCF (réclamation sncf, 33 100 recherches par mois) : /modeles/reclamation-sncf/ (11 déc 2026)
-- [ ] Contestation d'amende majorée jamais reçue (modèle lettre contestation amende majorée jamais reçue, 880)
+- [x] Contestation d'amende majorée jamais reçue (modèle lettre contestation amende majorée jamais reçue, 880) : /modeles/contestation-amende-majoree/ (12 déc 2026)
 - [ ] Lettre au syndic de copropriété pour travaux (lettre syndic copropriété pour travaux)
 - [ ] Contestation d'amende : je n'étais pas le conducteur (lettre contestation amende je n'étais pas le conducteur)
 - [ ] Contestation d'amende de stationnement (lettre contestation amende stationnement)

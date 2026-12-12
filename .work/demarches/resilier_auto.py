@@ -68,4 +68,86 @@ PAGES = [
  ],
  "sources": [["Macif : tout comprendre sur la résiliation de la mutuelle", "https://www.macif.fr/assurance/particuliers/complementaire-sante-prevoyance/complementaire-sante/tout-comprendre-resiliation-radiation-mutuelle"], ["Médiation de l'Assurance", "https://www.mediation-assurance.org/"]]
 },
+{
+ "slug": "maaf", "nom": "MAAF", "cat": "assurance", "verif": "12 décembre 2026",
+ "title": "Résilier MAAF : échéance du 1er janvier, délais et lettre gratuite",
+ "desc": "Résilier un contrat MAAF auto ou habitation : préavis au 31 octobre, à tout moment après un an, hausse de tarif, moyens acceptés. Lettre gratuite en PDF.",
+ "h1": "Résilier un contrat MAAF",
+ "lead": "Les contrats auto et habitation MAAF arrivent à échéance le 1er janvier : pour partir à cette date, la demande doit être notifiée au plus tard le 31 octobre. Après un an de contrat, vous pouvez aussi partir à tout moment, avec un effet un mois plus tard.",
+ "pre": {"dest": "MAAF Assurances\nAdresse indiquée sur votre avis d'échéance", "contrat": "d'assurance MAAF", "ref": "", "motif": ""},
+ "bref": [["Échéance", "1er janvier à minuit"], ["Préavis", "2 mois : au plus tard le 31 octobre"], ["Après 1 an", "À tout moment, effet 1 mois après réception"], ["Comment", "Lettre, e-mail, espace client, agence ou téléphone"]],
+ "body": """
+<p>La MAAF assure surtout des particuliers et des artisans pour leur voiture, leur logement, leur santé ou leur activité. Ses conditions générales auto et habitation fixent des règles simples : une échéance commune au 1er janvier, un préavis de deux mois, et plusieurs façons de notifier votre demande. Voici ce qu'elles prévoient, et la lettre déjà rédigée pour résilier.</p>
+
+<h2>Résilier à l'échéance du 1er janvier</h2>
+<p>Dans les conditions générales des contrats auto et Tempo Habitation, la date d'échéance est le <b>1er janvier à minuit</b>. Le contrat court jusqu'au 31 décembre de l'année de souscription, puis se renouvelle chaque année par tacite reconduction.</p>
+<p>Pour l'arrêter à l'échéance, la MAAF demande un <b>préavis de 2 mois</b> : votre résiliation doit lui être notifiée <b>au plus tard le 31 octobre</b>. Le contrat prend alors fin le 1er janvier à minuit. Passé le 31 octobre, il reste deux portes de sortie : la résiliation à tout moment si votre contrat a plus d'un an, ou la règle de l'avis d'échéance tardif.</p>
+<p>Cette dernière règle vient du Code des assurances (loi Chatel) : si votre avis d'échéance vous est envoyé moins de 15 jours avant la date limite pour résilier, ou après cette date, vous disposez de 20 jours après son envoi pour mettre fin au contrat. Regardez la date d'envoi de votre avis.</p>
+
+<h2>Résilier à tout moment après un an</h2>
+<p>Une fois passée la première année, les conditions générales de la MAAF permettent de résilier l'assurance auto ou habitation <b>à tout moment, sans frais ni pénalité</b>. Le contrat prend fin <b>un mois après que la MAAF a reçu votre demande</b>, et la part de cotisation correspondant à la période non couverte vous est remboursée.</p>
+<p>Si vous partez chez un autre assureur, c'est lui qui effectue les formalités de résiliation pour votre compte, pour l'assurance auto comme pour l'habitation d'un locataire : vous lui donnez simplement votre numéro de contrat MAAF. La lettre de cette page sert quand vous arrêtez sans souscrire ailleurs (voiture vendue, logement quitté, contrat en double), à l'échéance, ou si vous êtes propriétaire et préférez écrire vous-même.</p>
+
+<h2>Après une hausse de cotisation</h2>
+<p>Les conditions générales prévoient aussi le cas d'une augmentation de la cotisation qui ne découle pas d'une obligation légale (ni, pour l'habitation, de la simple évolution de l'indice) : vous disposez alors de <b>30 jours</b> pour résilier, et le contrat prend fin un mois après la notification à l'assureur. Précisez dans le motif que vous refusez la majoration.</p>
+
+<h2>Comment notifier la résiliation</h2>
+<p>D'après ses conditions générales, la MAAF accepte la résiliation par déclaration auprès de ses conseillers, en agence ou par téléphone, ou <b>par lettre ou tout autre support durable</b> : e-mail, espace client sur maaf.fr ou application MAAF et Moi. La lettre recommandée n'est donc pas exigée pour les cas ci-dessus. Elle reste la meilleure preuve de date quand le 31 octobre approche.</p>
+<p>La MAAF ne publie pas d'adresse nationale dédiée aux résiliations. Envoyez votre lettre à l'adresse de correspondance qui figure sur votre avis d'échéance ou vos conditions particulières, ou remettez-la à votre agence. Dans le formulaire, remplacez la deuxième ligne de l'adresse avant de télécharger le PDF.</p>
+
+<h2>Complémentaire santé et autres contrats</h2>
+<p>Depuis le 1er décembre 2020, une complémentaire santé individuelle se résilie à tout moment après un an de contrat, sans frais, avec un effet un mois après la réception de la demande. Chaque contrat MAAF se résilie séparément : une lettre par contrat, ou une lettre qui cite clairement chaque numéro de contrat.</p>
+""",
+ "faq": [
+  ["Quelle est la date limite pour résilier la MAAF au 1er janvier ?", "Les conditions générales auto et habitation demandent un préavis de 2 mois : la résiliation doit être notifiée au plus tard le 31 octobre pour prendre effet le 1er janvier à minuit."],
+  ["Puis-je résilier la MAAF en cours d'année ?", "Oui, après un an de contrat, à tout moment et sans frais pour l'auto et l'habitation. Le contrat prend fin un mois après la réception de votre demande par la MAAF."],
+  ["Faut-il une lettre recommandée pour résilier la MAAF ?", "Non. Les conditions générales acceptent une lettre, un e-mail, l'espace client, l'application MAAF et Moi ou une déclaration à un conseiller. Le recommandé reste utile pour prouver la date."],
+  ["À quelle adresse envoyer la résiliation MAAF ?", "La MAAF ne publie pas d'adresse unique de résiliation : utilisez l'adresse de correspondance de votre avis d'échéance ou de vos conditions particulières, ou déposez la lettre en agence."]
+ ],
+ "sources": [["MAAF : conditions générales auto, vie du contrat et résiliation (version accessible HandiCaPZéro)", "https://handicapzero.maaf.fr/mes-biens/auto/conditions-generales-auto/19-la-vie-du-contrat/191-la-vie-du-contrat-conclusion-prise-deffet-resiliation"], ["MAAF : conditions générales Tempo Habitation, vie du contrat et résiliation", "https://handicapzero.maaf.fr/mes-biens/tempo-habitation/conditions-generales-tempo-habitation-residence-principale-residence-secondaire-et-responsabilite-civile/13-la-vie-du-contrat/131-la-vie-du-contrat-conclusion-prise-deffet-resiliation"], ["Médiation de l'Assurance", "https://www.mediation-assurance.org/"]]
+},
+{
+ "slug": "axa", "nom": "AXA", "cat": "assurance", "verif": "12 décembre 2026",
+ "title": "Résilier AXA : adresse du service résiliation et lettre gratuite",
+ "desc": "Résilier un contrat AXA : adresse du service résiliation à Nanterre, mutuelle santé à Cergy, délais, à tout moment après un an. Lettre gratuite en PDF.",
+ "h1": "Résilier un contrat AXA",
+ "lead": "AXA accepte la résiliation par courrier, auprès de votre conseiller ou en ligne. Après un an de contrat, vous pouvez partir à tout moment, sans motif. Voici les adresses publiées par AXA, les délais et la lettre à remplir.",
+ "pre": {"dest": "AXA France IARD\nService résiliation\n313, Terrasses de l'Arche\n92727 Nanterre Cedex", "contrat": "d'assurance AXA", "ref": "", "motif": ""},
+ "bref": [["Après 1 an", "À tout moment, sans motif"], ["Effet", "1 mois après réception (habitation), 30 jours (santé)"], ["Courrier", "Service résiliation, Nanterre, ou votre agence"], ["En ligne", "Espace client ou formulaire AXA"]],
+ "body": """
+<p>AXA France assure des millions de particuliers en auto, habitation, santé ou prévoyance, souvent par l'intermédiaire d'une agence. Pour résilier, deux choses comptent : l'ancienneté du contrat (plus ou moins d'un an) et le type de contrat, car la complémentaire santé n'a pas la même adresse que les autres. Voici ce qu'indique AXA sur ses pages d'aide, et la lettre déjà adressée.</p>
+
+<h2>Où envoyer votre lettre</h2>
+<p>Dans son guide de résiliation de l'assurance habitation, AXA indique que vous pouvez envoyer votre demande <b>à l'adresse postale de votre agence</b> ou à l'adresse suivante : <b>AXA France IARD, Service résiliation, 313, Terrasses de l'Arche, 92727 Nanterre Cedex</b>. C'est l'adresse préremplie dans le formulaire ci-dessous.</p>
+<p>Pour une <b>complémentaire santé individuelle</b>, la page d'aide d'AXA sur la résiliation de mutuelle donne une adresse dédiée : <b>AXA, Résiliation Santé Individuelle, TSA 16304, 95901 Cergy Pontoise Cedex 9</b>. Remplacez l'adresse dans le formulaire si vous résiliez votre contrat santé.</p>
+<p>Si vous avez un agent ou un conseiller AXA attitré, écrire directement à son agence est souvent le plus simple : son adresse figure sur vos documents et votre avis d'échéance.</p>
+
+<h2>Les autres moyens de résilier</h2>
+<p>AXA indique que vous pouvez aussi transmettre votre demande <b>auprès de votre conseiller</b>, ou en ligne depuis votre <b>espace client</b>. Si vous n'arrivez pas à vous connecter, AXA propose un formulaire de demande de résiliation sur son site. Le Code des assurances admet par ailleurs la lettre simple et tout autre support durable : le recommandé n'est plus obligatoire, mais il reste la preuve la plus solide de la date d'envoi.</p>
+
+<h2>Résilier à tout moment après un an</h2>
+<p>Pour un contrat de plus d'un an, AXA écrit que vous pouvez résilier <b>à tout moment</b>, sans avoir à motiver votre demande ni à fournir de justificatif. C'est la règle introduite par la loi Hamon pour l'auto et l'habitation, étendue en décembre 2020 à la complémentaire santé individuelle.</p>
+<ul>
+<li><b>Habitation</b> : selon AXA, le contrat est résilié <b>un mois après la réception</b> de votre demande. Si vous êtes locataire et changez d'assureur, c'est votre nouvel assureur qui s'occupe de la résiliation.</li>
+<li><b>Complémentaire santé</b> : la résiliation prend effet <b>dans les 30 jours suivant la réception</b> de votre demande par AXA, ou à une date plus lointaine si vous l'indiquez. Vous pouvez aussi mandater votre nouvel assureur pour faire la démarche.</li>
+<li><b>Auto</b> : après un an, la loi permet la résiliation à tout moment, avec un effet un mois après la réception de la demande ; en cas de nouveau contrat ailleurs, c'est le nouvel assureur qui résilie pour vous.</li>
+</ul>
+
+<h2>Contrat de moins d'un an</h2>
+<p>Avant un an, vous ne pouvez en principe résilier qu'à l'échéance annuelle. AXA demande alors une demande envoyée <b>dans les 2 mois précédant la date d'échéance</b> anniversaire du contrat. Pour la santé, AXA précise qu'il faut un préavis d'au moins 2 mois pour que l'échéance de l'année soit prise en compte ; sinon, contactez votre conseiller. Certains événements permettent aussi de partir plus tôt, comme un départ à l'étranger : AXA demande alors la résiliation dans les 3 mois suivant le changement de situation, avec un justificatif.</p>
+
+<h2>Mutuelle d'entreprise obligatoire</h2>
+<p>Si votre nouvel employeur vous fait adhérer à une mutuelle collective obligatoire, AXA indique d'envoyer votre demande dans les jours qui suivent cette adhésion, avec le motif « Adhésion Contrat Groupe » et une copie de l'attestation de votre employeur.</p>
+
+<h2>Ce que doit contenir la lettre</h2>
+<p>Indiquez votre nom, votre adresse, le <b>numéro de contrat</b> et, si vous le souhaitez, la date de fin voulue. Une lettre par contrat est plus sûre si vous avez plusieurs assurances AXA. Le formulaire ci-dessous prépare tout cela : il ne vous reste qu'à signer.</p>
+""",
+ "faq": [
+  ["Quelle adresse pour résilier un contrat AXA ?", "AXA indique l'adresse de votre agence ou AXA France IARD, Service résiliation, 313, Terrasses de l'Arche, 92727 Nanterre Cedex. Pour une complémentaire santé individuelle : AXA, Résiliation Santé Individuelle, TSA 16304, 95901 Cergy Pontoise Cedex 9."],
+  ["Puis-je résilier AXA à tout moment ?", "Oui si votre contrat a plus d'un an, sans motif ni justificatif selon AXA. L'habitation prend fin un mois après la réception de la demande, la santé dans les 30 jours."],
+  ["Faut-il envoyer la lettre en recommandé ?", "Ce n'est pas obligatoire : une lettre simple, une demande au conseiller ou l'espace client suffisent. Le recommandé avec avis de réception reste la meilleure preuve de la date."],
+  ["Mon contrat AXA a moins d'un an, que faire ?", "Vous pouvez résilier à l'échéance annuelle en envoyant la demande dans les 2 mois qui précèdent, ou plus tôt en cas d'événement prévu par le contrat, comme un départ à l'étranger."]
+ ],
+ "sources": [["AXA : résiliation de l'assurance habitation", "https://www.axa.fr/assurance-habitation/guide-resiliation-assurance.html"], ["AXA : résiliation du contrat santé", "https://www.axa.fr/particuliers/guide-assurance/resiliation-mutuelle.html"], ["Médiation de l'Assurance", "https://www.mediation-assurance.org/"]]
+},
 ]
