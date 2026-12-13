@@ -6,10 +6,12 @@ import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from "react-nati
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { WebView } from "react-native-webview";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { chargerCV, chargerLettre, deconnecter, envoyerCode, mesCV, mesLettres, supprimerCompte, supprimerCVEnLigne, supprimerLettreEnLigne, utilisateur, verifierCode, type LettreEnLigne } from "../lib/compte";
+import { chargerCV, deconnecter, envoyerCode, mesCV, supprimerCompte, supprimerCVEnLigne, supprimerLettreEnLigne, utilisateur, verifierCode } from "../lib/compte";
+import { LETTRES_GRATUITES, nouvelleLettre as creerLettre, ouvrirLettre as ouvrirLocale, retirerLettre, titreLettre, useLettres } from "../lib/lettres";
+import { usePro } from "../lib/pro";
 import { cvHtml } from "../lib/cvhtml";
-import { cvStore, emptyCV, emptyLettre, lettreStore } from "../lib/store";
-import { choisirLettre, cvCommence, lettreCommencee, oublierIds, toutSauvegarder, useSync } from "../lib/sync";
+import { cvStore, emptyCV } from "../lib/store";
+import { cvCommence, oublierIds, toutSauvegarder, useSync } from "../lib/sync";
 import { C, R } from "../lib/theme";
 import { Aide, Bouton, Carte, Champ, Contact } from "../lib/ui";
 
@@ -26,11 +28,12 @@ function MiniCV() {
 export default function Compte() {
   const ins = useSafeAreaInsets();
   const [cv] = cvStore.use();
-  const [lettre] = lettreStore.use();
+  const liste = useLettres();
+  const { pro } = usePro();
   const sync = useSync();
   const [email, setEmail] = useState(""), [code, setCode] = useState(""), [etape, setEtape] = useState<"mail" | "code" | "ok">("mail");
-  const [moi, setMoi] = useState(""), [lettres, setLettres] = useState<LettreEnLigne[]>([]), [msg, setMsg] = useState(""), [charge, setCharge] = useState(false);
-  const aCv = cvCommence(cv), aLettre = lettreCommencee(lettre);
+  const [moi, setMoi] = useState(""), [msg, setMsg] = useState(""), [charge, setCharge] = useState(false);
+  const aCv = cvCommence(cv);
 
   // Suppression d'un CV ou d'une lettre : sur le téléphone, et aussi dans le compte si on est connecté.
   function supprimerCV() {
@@ -43,27 +46,27 @@ export default function Compte() {
       } },
     ]);
   }
-  function supprimerLettre(id?: string, enCours = false) {
-    Alert.alert("Supprimer cette lettre ?", "Elle sera effacée" + (etape === "ok" ? " de votre compte" + (enCours ? " et de ce téléphone" : "") : " de ce téléphone") + ". C'est définitif.", [
+  function supprimerLettre(lid: string) {
+    Alert.alert("Supprimer cette lettre ?", "Elle sera effacée de ce téléphone" + (etape === "ok" ? " et de votre compte" : "") + ". C'est définitif.", [
       { text: "Annuler", style: "cancel" },
       { text: "Supprimer", style: "destructive", onPress: async () => {
-        let cible = id;
-        if (enCours) { cible = (await AsyncStorage.getItem("cvlibre.lettre_id")) || undefined; await AsyncStorage.removeItem("cvlibre.lettre_id"); lettreStore.remplacer(emptyLettre()); }
-        if (cible && etape === "ok") await supprimerLettreEnLigne(cible);
-        if (etape === "ok") setLettres(await mesLettres());
+        const rid = await retirerLettre(lid);
+        if (rid && etape === "ok") await supprimerLettreEnLigne(rid);
       } },
     ]);
   }
-  // Nouvelle lettre : connecté, la lettre en cours reste dans le compte ; sinon elle est remplacée sur le téléphone.
+  // Nouvelle lettre : 3 en gratuit, illimité avec CVLibre+. Les autres lettres restent sur le téléphone.
   async function nouvelleLettre() {
-    const go = async () => { await AsyncStorage.removeItem("cvlibre.lettre_id"); lettreStore.remplacer(emptyLettre()); router.push("/lettre"); };
-    if (etape === "ok") { await toutSauvegarder(); setLettres(await mesLettres()); await go(); return; }
-    Alert.alert("Nouvelle lettre", "Sans compte, ce téléphone garde une seule lettre : celle en cours sera remplacée. Créez un compte gratuit (plus bas) pour garder toutes vos lettres.", [
-      { text: "Annuler", style: "cancel" },
-      { text: "Remplacer", style: "destructive", onPress: go },
-    ]);
+    if (!pro && liste.length >= LETTRES_GRATUITES) {
+      Alert.alert("3 lettres maximum", "La version gratuite garde 3 lettres. Supprimez-en une, ou passez à CVLibre+ pour des lettres illimitées.", [
+        { text: "Plus tard", style: "cancel" },
+        { text: "Voir CVLibre+", onPress: () => router.push("/pro") },
+      ]);
+      return;
+    }
+    await creerLettre(); router.push("/lettre");
   }
-  async function rafraichir() { const u = await utilisateur(); if (u) { setMoi(u.email || ""); setEtape("ok"); setLettres(await mesLettres()); } }
+  async function rafraichir() { const u = await utilisateur(); if (u) { setMoi(u.email || ""); setEtape("ok"); } }
   useEffect(() => { rafraichir(); }, []);
 
   async function envoyer() {
@@ -91,12 +94,7 @@ export default function Compte() {
     }
     toutSauvegarder();
   }
-  // Ouvrir une lettre du compte : la lettre en cours est déjà sauvegardée, on la range puis on ouvre l'autre.
-  async function ouvrirLettre(l: LettreEnLigne) {
-    await toutSauvegarder();
-    const d = await chargerLettre(l.id);
-    if (d) { await choisirLettre(l.id); lettreStore.remplacer({ ...emptyLettre(), ...d }); router.push("/lettre"); }
-  }
+  async function ouvrirLettre(lid: string) { await ouvrirLocale(lid); router.push("/lettre"); }
 
   const connecte = etape === "ok";
   return (
@@ -136,33 +134,20 @@ export default function Compte() {
         </Carte>
       )}
 
-      <Text style={st.titre}>Mes lettres de motivation</Text>
+      <Text style={st.titre}>{"Mes lettres de motivation " + liste.length + (pro ? "" : "/" + LETTRES_GRATUITES)}</Text>
+      <Aide style={{ marginTop: -4, marginBottom: 10 }}>{pro ? "Lettres illimitées avec CVLibre+." : "La version gratuite garde 3 lettres."}</Aide>
       <Carte>
-        {aLettre ? (
-          <View style={st.ligne}>
+        {liste.map((l, k) => (
+          <View key={l.lid} style={[st.ligne, k ? st.sep : null]}>
             <View style={{ flex: 1 }}>
-              <Text style={st.lt} numberOfLines={1}>{"Lettre " + ((lettre.company || lettre.job).trim() || "en cours")}</Text>
-              <Text style={st.etat}>{connecte ? (sync.lettre ? "Sauvegardée à " + sync.lettre : "Sauvegarde en cours…") : "Sur ce téléphone seulement"}</Text>
+              <Text style={st.lt} numberOfLines={1}>{titreLettre(l.data)}</Text>
+              <Text style={st.etat}>{connecte ? (l.rid ? "Sauvegardée dans votre compte" : "Sauvegarde en cours…") : "Sur ce téléphone seulement"}</Text>
             </View>
-            <Bouton titre="Ouvrir" type="lien" onPress={() => router.push("/lettre")} />
-            <Bouton titre="Supprimer" type="lien" couleurTexte={C.rouge} onPress={() => supprimerLettre(undefined, true)} />
-          </View>
-        ) : null}
-        {lettres.filter((l) => !aLettre || !l.title.endsWith((lettre.company || lettre.job).trim() || "§")).map((l) => (
-          <View key={l.id} style={[st.ligne, st.sep]}>
-            <View style={{ flex: 1 }}>
-              <Text style={st.lt} numberOfLines={1}>{l.title}</Text>
-              <Text style={st.etat}>Sauvegardée dans votre compte</Text>
-            </View>
-            <Bouton titre="Ouvrir" type="lien" onPress={() => ouvrirLettre(l)} />
-            <Bouton titre="Supprimer" type="lien" couleurTexte={C.rouge} onPress={() => supprimerLettre(l.id)} />
+            <Bouton titre="Ouvrir" type="lien" onPress={() => ouvrirLettre(l.lid)} />
+            <Bouton titre="Supprimer" type="lien" couleurTexte={C.rouge} onPress={() => supprimerLettre(l.lid)} />
           </View>
         ))}
-        {aLettre ? (
-          <Bouton titre="Nouvelle lettre" type="contour" onPress={nouvelleLettre} style={{ marginTop: 10 }} />
-        ) : (
-          <Bouton titre="Écrire une lettre" type="contour" onPress={() => router.push("/lettre")} />
-        )}
+        <Bouton titre={liste.length ? "Nouvelle lettre" : "Écrire une lettre"} type="contour" onPress={nouvelleLettre} style={{ marginTop: liste.length ? 10 : 0 }} />
       </Carte>
 
       {sync.erreur ? <Aide style={{ color: C.rouge, marginBottom: 10 }}>{sync.erreur}</Aide> : null}
@@ -182,8 +167,8 @@ export default function Compte() {
           {msg ? <Aide>{msg}</Aide> : null}
         </Carte>
       ) : (<>
-        <Bouton titre="Me déconnecter" type="contour" style={{ marginTop: 6 }} onPress={async () => { await deconnecter(); await oublierIds(); setEtape("mail"); setMoi(""); setLettres([]); setMsg(""); setCode(""); }} />
-        <Bouton titre="Supprimer mon compte" type="lien" style={{ marginTop: 8 }} onPress={() => Alert.alert("Supprimer votre compte ?", "Votre compte, vos CV et vos lettres enregistrés en ligne seront effacés. Ce qui est sur ce téléphone reste.", [{ text: "Annuler", style: "cancel" }, { text: "Supprimer", style: "destructive", onPress: async () => { const e = await supprimerCompte(); if (e) setMsg("La suppression n'a pas marché. Réessayez."); else { await oublierIds(); setEtape("mail"); setMoi(""); setLettres([]); setMsg("Votre compte est supprimé."); } } }])} />
+        <Bouton titre="Me déconnecter" type="contour" style={{ marginTop: 6 }} onPress={async () => { await deconnecter(); await oublierIds(); setEtape("mail"); setMoi(""); setMsg(""); setCode(""); }} />
+        <Bouton titre="Supprimer mon compte" type="lien" style={{ marginTop: 8 }} onPress={() => Alert.alert("Supprimer votre compte ?", "Votre compte et la copie en ligne de vos CV et lettres seront effacés. Votre CV et vos lettres restent sur ce téléphone.", [{ text: "Annuler", style: "cancel" }, { text: "Supprimer", style: "destructive", onPress: async () => { const e = await supprimerCompte(); if (e) setMsg("La suppression n'a pas marché. Réessayez."); else { await oublierIds(); setEtape("mail"); setMoi(""); setMsg("Votre compte est supprimé."); } } }])} />
         {msg ? <Aide style={{ textAlign: "center" }}>{msg}</Aide> : null}
       </>)}
       <Contact style={{ marginTop: 10 }} />

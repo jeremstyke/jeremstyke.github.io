@@ -1,7 +1,7 @@
 // Accueil : son CV en grand (avec un aperçu dès qu'il est commencé), puis la lettre et le compte
 import { router } from "expo-router";
 import { useMemo } from "react";
-import { Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Alert, Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { WebView } from "react-native-webview";
 import { cvHtml } from "../lib/cvhtml";
@@ -10,6 +10,8 @@ import { cvCommence, lettreCommencee, useSync } from "../lib/sync";
 import { C } from "../lib/theme";
 import { Aide, Bouton, Contact } from "../lib/ui";
 import { Avis } from "../lib/avis";
+import { LETTRES_GRATUITES, lettres } from "../lib/lettres";
+import { usePro } from "../lib/pro";
 
 function Tuile({ icone, titre, texte, onPress }: { icone: string; titre: string; texte: string; onPress: () => void }) {
   return (
@@ -25,6 +27,18 @@ export default function Accueil() {
   const ins = useSafeAreaInsets();
   const [cv] = cvStore.use();
   const [lettre] = lettreStore.use();
+  const { pro } = usePro();
+  // Lettre : on reprend celle en cours ; pour en commencer une nouvelle, 3 maximum en gratuit.
+  function allerLettre() {
+    if (!lettreCommencee(lettre) && !pro && lettres().length >= LETTRES_GRATUITES) {
+      Alert.alert("3 lettres maximum", "La version gratuite garde 3 lettres. Retrouvez-les dans Mon compte, ou passez à CVLibre+ pour des lettres illimitées.", [
+        { text: "Mon compte", onPress: () => router.push("/compte") },
+        { text: "Voir CVLibre+", onPress: () => router.push("/pro") },
+      ]);
+      return;
+    }
+    router.push("/lettre");
+  }
   const sync = useSync();
   const commence = cvCommence(cv);
   const html = useMemo(() => (commence ? cvHtml(cv, "apercu") : ""), [cv, commence]);
@@ -65,7 +79,7 @@ export default function Accueil() {
       </View>
 
       <View style={{ flexDirection: "row", gap: 12, marginTop: 14 }}>
-        <Tuile icone="✍️" titre="Lettre de motivation" texte={lettreCommencee(lettre) ? "Reprendre ma lettre" : "Écrire ma lettre, avec l'aide de l'IA si vous voulez"} onPress={() => router.push("/lettre")} />
+        <Tuile icone="✍️" titre="Lettre de motivation" texte={lettreCommencee(lettre) ? "Reprendre ma lettre" : "Écrire ma lettre, avec l'aide de l'IA si vous voulez"} onPress={allerLettre} />
         <Tuile icone="📁" titre="Mes CV et lettres" texte="Tout retrouver, télécharger et sauvegarder" onPress={() => router.push("/compte")} />
       </View>
 

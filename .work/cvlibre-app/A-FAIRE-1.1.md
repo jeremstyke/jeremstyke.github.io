@@ -11,5 +11,9 @@
 ## Fait le 13 déc 2026 (build 1.1.0 sur TestFlight)
 - Achat unique CVLibre+ (com.cvlibre.app.pro, non consommable, 2,99 €) avec écran Pro et Restaurer mes achats.
 - 8 modèles et 8 couleurs (Violet et Brique ajoutés) ; 4 modèles et 4 couleurs gratuits, les autres avec un cadenas qui ouvre l'écran Pro.
+- Lettres gardées sur le téléphone (src/lib/lettres.ts) : liste locale, copie en ligne liée par rid, suppression du compte = seuls les rid sont oubliés ; lettres du compte rapatriées à la connexion ; 3 lettres en gratuit, illimité avec CVLibre+.
 ## Reste pour la 1.1
-- Pubs AdMob et consentement, Firebase, bug des lettres, limites gratuites (1 CV, 3 lettres, 5 IA par jour) et avantages Pro (20 CV, lettres illimitées, 50 IA par jour, export Word).
+- Plusieurs CV (1 gratuit, 20 CVLibre+ ; côté serveur cvs_limit ne connaît que cv_pass : ajouter la vérification de l'achat Apple).
+- IA : 5 par jour en gratuit, 50 avec CVLibre+ (serveur Railway cvlibre-ai, srv/ai.tsx de cvlibre-site : vérifier le reçu Apple comme qrdyn).
+- Export Word (CVLibre+).
+- Pubs AdMob et consentement, Firebase (plist de Jeremy).
