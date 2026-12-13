@@ -60,7 +60,7 @@ jobs:
         run: npx --yes eas-cli@latest init --non-interactive --force
       - name: Certificats Apple (créés la première fois, gardés ensuite chez Expo)
         run: |
-          pip install --quiet pexpect
+          python3 -m pip install --quiet pexpect 2>/dev/null || python3 -m pip install --quiet --break-system-packages pexpect
           python3 tools/credentials_auto.py
       - name: Envoyer le dernier build sur TestFlight
         if: ${{ inputs.seulement_envoyer }}
