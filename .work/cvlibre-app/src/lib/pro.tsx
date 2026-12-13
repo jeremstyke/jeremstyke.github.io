@@ -16,12 +16,12 @@ async function garderJws(p: any) {
 export const PRO_ID = "com.cvlibre.app.pro";
 const CLE = "cvlibre.pro";
 
-type Ctx = { pro: boolean; prix: string; acheter: () => Promise<string>; restaurer: () => Promise<boolean>; occupe: boolean };
-const ProCtx = createContext<Ctx>({ pro: false, prix: "", acheter: async () => "", restaurer: async () => false, occupe: false });
+type Ctx = { pro: boolean; charge: boolean; prix: string; acheter: () => Promise<string>; restaurer: () => Promise<boolean>; occupe: boolean };
+const ProCtx = createContext<Ctx>({ pro: false, charge: false, prix: "", acheter: async () => "", restaurer: async () => false, occupe: false });
 export const usePro = () => useContext(ProCtx);
 
 export function ProProvider({ children }: { children: React.ReactNode }) {
-  const [pro, setPro] = useState(false), [occupe, setOccupe] = useState(false);
+  const [pro, setPro] = useState(false), [occupe, setOccupe] = useState(false), [charge, setCharge] = useState(false);
   const attente = useRef<((m: string) => void) | null>(null);
   const iap = useIAP({
     onPurchaseSuccess: async (p) => {
@@ -37,7 +37,7 @@ export function ProProvider({ children }: { children: React.ReactNode }) {
   });
   async function marquer(v: boolean) { setPro(v); try { await AsyncStorage.setItem(CLE, v ? "1" : "0"); } catch {} }
 
-  useEffect(() => { AsyncStorage.getItem(CLE).then((v) => { if (v === "1") setPro(true); }).catch(() => {}); }, []);
+  useEffect(() => { AsyncStorage.getItem(CLE).then((v) => { if (v === "1") setPro(true); }).catch(() => {}).finally(() => setCharge(true)); }, []);
   useEffect(() => {
     if (!iap.connected) return;
     iap.fetchProducts({ skus: [PRO_ID], type: "in-app" }).catch(() => {});
@@ -68,5 +68,5 @@ export function ProProvider({ children }: { children: React.ReactNode }) {
     setOccupe(false);
     return ok || pro;
   }
-  return <ProCtx.Provider value={{ pro, prix, acheter, restaurer, occupe }}>{children}</ProCtx.Provider>;
+  return <ProCtx.Provider value={{ pro, charge, prix, acheter, restaurer, occupe }}>{children}</ProCtx.Provider>;
 }

@@ -11,6 +11,7 @@ import { C } from "../lib/theme";
 import { Aide, Bouton, Carte, Champ, Section } from "../lib/ui";
 import { router } from "expo-router";
 import { usePro } from "../lib/pro";
+import { interstitielApresPdf } from "../lib/pubs";
 import { lettreDocx, partagerWord } from "../lib/word";
 
 export default function Lettre() {
@@ -43,7 +44,7 @@ export default function Lettre() {
     const nom = await demanderNom("Enregistrer ma lettre", ("Lettre de motivation " + (l.name || "").trim()).trim());
     if (nom === null) return;
     setPdfC(true);
-    try { const { uri } = await Print.printToFileAsync({ html: lettreHtml(l, "pdf"), width: 595, height: 842 }); await partagerPdf(uri, nom, "Lettre de motivation"); }
+    try { const { uri } = await Print.printToFileAsync({ html: lettreHtml(l, "pdf"), width: 595, height: 842 }); await partagerPdf(uri, nom, "Lettre de motivation"); interstitielApresPdf(pro); }
     catch (e: any) { setRwMsg("Le PDF n'a pas pu être créé. Réessayez. (" + String(e?.message || e).slice(0, 80) + ")"); }
     setPdfC(false);
   }

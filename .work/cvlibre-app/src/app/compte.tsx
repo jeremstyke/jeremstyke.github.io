@@ -8,6 +8,7 @@ import { WebView } from "react-native-webview";
 import { chargerCV, deconnecter, envoyerCode, mesCV, supprimerCompte, supprimerCVEnLigne, supprimerLettreEnLigne, utilisateur, verifierCode } from "../lib/compte";
 import { carnetCV, carnetLettres, CV_GRATUITS, CV_PLUS, LETTRES_GRATUITES, titreCV, titreLettre } from "../lib/lettres";
 import { usePro } from "../lib/pro";
+import { choixPubPossible, revoirChoixPub } from "../lib/pubs";
 import { cvHtml } from "../lib/cvhtml";
 import { cvStore } from "../lib/store";
 import { cvCommence, oublierIds, toutSauvegarder, useSync } from "../lib/sync";
@@ -83,7 +84,8 @@ export default function Compte() {
     await carnetLettres.nouveau(); router.push("/lettre");
   }
   async function rafraichir() { const u = await utilisateur(); if (u) { setMoi(u.email || ""); setEtape("ok"); } }
-  useEffect(() => { rafraichir(); }, []);
+  const [choixPub, setChoixPub] = useState(false);
+  useEffect(() => { rafraichir(); if (!pro) choixPubPossible().then(setChoixPub); }, []);
 
   async function envoyer() {
     if (!/.+@.+\..+/.test(email)) { setMsg("Indiquez une adresse e-mail valide."); return; }
@@ -200,6 +202,7 @@ export default function Compte() {
         <Bouton titre="Supprimer mon compte" type="lien" style={{ marginTop: 8 }} onPress={() => Alert.alert("Supprimer votre compte ?", "Votre compte et la copie en ligne de vos CV et lettres seront effacés. Votre CV et vos lettres restent sur ce téléphone.", [{ text: "Annuler", style: "cancel" }, { text: "Supprimer", style: "destructive", onPress: async () => { const e = await supprimerCompte(); if (e) setMsg("La suppression n'a pas marché. Réessayez."); else { await oublierIds(); setEtape("mail"); setMoi(""); setMsg("Votre compte est supprimé."); } } }])} />
         {msg ? <Aide style={{ textAlign: "center" }}>{msg}</Aide> : null}
       </>)}
+      {choixPub && !pro ? <Bouton titre="Mes choix sur la publicité" type="lien" onPress={revoirChoixPub} style={{ marginTop: 6 }} /> : null}
       <Contact style={{ marginTop: 10 }} />
     </ScrollView>
   );

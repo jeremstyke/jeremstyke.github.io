@@ -10,6 +10,7 @@ import { cvStore } from "../lib/store";
 import { Aide, Bouton } from "../lib/ui";
 import { router } from "expo-router";
 import { usePro } from "../lib/pro";
+import { interstitielApresPdf } from "../lib/pubs";
 import { cvDocx, partagerWord } from "../lib/word";
 
 export default function Apercu() {
@@ -26,6 +27,7 @@ export default function Apercu() {
     try {
       const { uri } = await Print.printToFileAsync({ html: cvHtml(cv, "pdf"), width: 595, height: 842 });
       await partagerPdf(uri, nom, "Mon CV");
+      interstitielApresPdf(pro);
     } catch (e: any) { setErr("Le PDF n'a pas pu être créé. Réessayez. (" + String(e?.message || e).slice(0, 80) + ")"); }
     setCharge(false);
   }

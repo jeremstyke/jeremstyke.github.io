@@ -10,6 +10,7 @@ import { cvCommence, lettreCommencee, useSync } from "../lib/sync";
 import { C } from "../lib/theme";
 import { Aide, Bouton, Contact } from "../lib/ui";
 import { Avis } from "../lib/avis";
+import { Banniere } from "../lib/pubs";
 import { carnetLettres, LETTRES_GRATUITES } from "../lib/lettres";
 import { usePro } from "../lib/pro";
 
@@ -86,6 +87,7 @@ export default function Accueil() {
       <Avis />
       <Bouton titre="CVLibre+ : tous les modèles et couleurs" type="lien" onPress={() => router.push("/pro")} style={{ marginTop: 8 }} />
       <Contact style={{ marginTop: 8 }} />
+      <Banniere pro={pro} />
       <Aide style={{ textAlign: "center", marginTop: 22 }}>Tout reste sur votre téléphone, sauf ce que vous choisissez de sauvegarder.</Aide>
     </ScrollView>
   );

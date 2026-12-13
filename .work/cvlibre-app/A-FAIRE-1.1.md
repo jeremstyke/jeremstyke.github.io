@@ -15,5 +15,7 @@
 - Plusieurs CV (src/lib/carnet.ts, carnetCV) : 1 en gratuit, 20 avec CVLibre+ ; un nouveau CV reprend modèle, couleur, photo et coordonnées. Serveur : fonction cvlibre-plus (vérifie le JWS Apple, table cv_apple, cv_pass jusqu'en 2099 = 20 CV en ligne).
 - IA : 10 par jour sans CVLibre+ (limite par IP du serveur, comme le site) ; avec CVLibre+ et un compte connecté, 50 par jour (l'appli envoie le jeton de session, le serveur lit cv_pass via my_cv_pass). Code serveur de cvlibre-plus : .work/cvlibre-serveur/.
 - Export Word (src/lib/word.ts, bibliothèque docx) du CV (Aperçu) et de la lettre, réservé à CVLibre+ (bouton Word 🔒 qui ouvre l'écran CVLibre+).
+- Pubs AdMob (src/lib/pubs.tsx, react-native-google-mobile-ads 17) : consentement UMP puis ATT puis initialisation ; bannière en bas de l'accueil ; interstitiel après un PDF (1 par session) ; « Mes choix sur la publicité » dans Mon compte ; rien avec CVLibre+.
 ## Reste pour la 1.1
-- Pubs AdMob et consentement, Firebase (plist de Jeremy).
+- Firebase (plist de Jeremy).
+- Jeremy, avant soumission : AdMob > Confidentialité et messages : créer le message RGPD (UMP) et le message d'explication IDFA pour l'appli iOS ; App Store Connect > Confidentialité de l'app : déclarer les données publicitaires (identifiant de l'appareil, données d'usage, utilisées pour le suivi) ; ne jamais cliquer sur ses propres pubs.
