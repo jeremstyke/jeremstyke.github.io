@@ -11,8 +11,6 @@ import { C } from "../lib/theme";
 import { Aide, Bouton, Contact } from "../lib/ui";
 import { Avis } from "../lib/avis";
 import { Banniere } from "../lib/pubs";
-import { carnetLettres, LETTRES_GRATUITES } from "../lib/lettres";
-import { usePro } from "../lib/pro";
 
 function Tuile({ icone, titre, texte, onPress }: { icone: string; titre: string; texte: string; onPress: () => void }) {
   return (
@@ -28,18 +26,7 @@ export default function Accueil() {
   const ins = useSafeAreaInsets();
   const [cv] = cvStore.use();
   const [lettre] = lettreStore.use();
-  const { pro } = usePro();
-  // Lettre : on reprend celle en cours ; pour en commencer une nouvelle, 3 maximum en gratuit.
-  function allerLettre() {
-    if (!lettreCommencee(lettre) && !pro && carnetLettres.liste().length >= LETTRES_GRATUITES) {
-      Alert.alert("3 lettres maximum", "La version gratuite garde 3 lettres. Retrouvez-les dans Mon compte, ou passez à CVLibre+ pour des lettres illimitées.", [
-        { text: "Mon compte", onPress: () => router.push("/compte") },
-        { text: "Voir CVLibre+", onPress: () => router.push("/pro") },
-      ]);
-      return;
-    }
-    router.push("/lettre");
-  }
+  const allerLettre = () => router.push("/lettre");
   const sync = useSync();
   const commence = cvCommence(cv);
   const html = useMemo(() => (commence ? cvHtml(cv, "apercu") : ""), [cv, commence]);
@@ -85,9 +72,8 @@ export default function Accueil() {
       </View>
 
       <Avis />
-      <Bouton titre="CVLibre+ : tous les modèles et couleurs" type="lien" onPress={() => router.push("/pro")} style={{ marginTop: 8 }} />
       <Contact style={{ marginTop: 8 }} />
-      <Banniere pro={pro} />
+      <Banniere />
       <Aide style={{ textAlign: "center", marginTop: 22 }}>Tout reste sur votre téléphone, sauf ce que vous choisissez de sauvegarder.</Aide>
     </ScrollView>
   );

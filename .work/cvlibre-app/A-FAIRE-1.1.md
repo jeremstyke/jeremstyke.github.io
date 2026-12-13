@@ -19,3 +19,10 @@
 ## Reste pour la 1.1
 - Firebase (plist de Jeremy).
 - Jeremy, avant soumission : AdMob > Confidentialité et messages : créer le message RGPD (UMP) et le message d'explication IDFA pour l'appli iOS ; App Store Connect > Confidentialité de l'app : déclarer les données publicitaires (identifiant de l'appareil, données d'usage, utilisées pour le suivi) ; ne jamais cliquer sur ses propres pubs.
+
+## Changement du 13 déc 2026 au soir (Jeremy) : plus d'achat, tout en pub
+- CVLibre+ (achat 2,99 €) retiré de l'appli (expo-iap désinstallé, écran pro supprimé, lib/pro.tsx réduit à un reste inutilisé).
+- Tout gratuit : 20 CV (cvs_limit passé à 20 pour tout le monde côté serveur), lettres illimitées, IA 10 par jour.
+- Pubs : bannière accueil, interstitiel après un PDF, vidéo récompensée (src/lib/premium.ts) pour débloquer 24 h les 6 modèles et 4 couleurs premium, et avant chaque export Word.
+- À faire : ID du bloc « Avec récompense » de Jeremy dans src/lib/pub.ts (recompense) ; tant qu'il est vide, tout se débloque sans vidéo.
+- Jeremy peut supprimer l'achat com.cvlibre.app.pro dans App Store Connect (ou le laisser, jamais soumis). La fonction cvlibre-plus et la table cv_apple ne servent plus.

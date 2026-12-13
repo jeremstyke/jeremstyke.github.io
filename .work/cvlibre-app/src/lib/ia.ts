@@ -1,5 +1,5 @@
 // Les deux seules fonctions d'IA (facultatives) : lire un ancien CV, reformuler la lettre. Même service que le site :
-// 10 par jour sans CVLibre+ ; avec CVLibre+ et un compte connecté, 50 par jour (le serveur reconnaît le compte par son jeton).
+// 10 par jour et par personne (limite du serveur, comme le site).
 import { blankEdu, blankExp, blankLang, type CV } from "./store";
 import { sb } from "./compte";
 
@@ -7,7 +7,7 @@ const AI = "https://cvlibre-ai-production.up.railway.app";
 const H = { "content-type": "application/json", Origin: "https://cvlibre.com" };
 
 export const ERREURS: Record<string, string> = {
-  limit: "Vous avez utilisé toutes vos aides de l'IA du jour. Revenez demain, ou passez à CVLibre+ (50 par jour avec un compte).",
+  limit: "Vous avez utilisé vos 10 aides de l'IA du jour. Revenez demain.",
   busy: "Le service est très demandé en ce moment. Réessayez un peu plus tard.",
   empty: "Choisissez d'abord votre ancien CV.",
   net: "Connexion impossible. Vérifiez votre connexion et réessayez.",

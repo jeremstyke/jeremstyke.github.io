@@ -9,7 +9,7 @@ import { cvHtml } from "../lib/cvhtml";
 import { cvStore } from "../lib/store";
 import { Aide, Bouton } from "../lib/ui";
 import { router } from "expo-router";
-import { usePro } from "../lib/pro";
+import { videoAvantWord } from "../lib/premium";
 import { interstitielApresPdf } from "../lib/pubs";
 import { cvDocx, partagerWord } from "../lib/word";
 
@@ -18,7 +18,6 @@ export default function Apercu() {
   const [cv] = cvStore.use();
   const [charge, setCharge] = useState(false);
   const [err, setErr] = useState(""), [wordC, setWordC] = useState(false);
-  const { pro } = usePro();
   const html = useMemo(() => cvHtml(cv, "apercu"), [cv]);
   async function pdf() {
     const nom = await demanderNom("Enregistrer mon CV", ("CV " + cv.name.trim()).trim());
@@ -27,13 +26,13 @@ export default function Apercu() {
     try {
       const { uri } = await Print.printToFileAsync({ html: cvHtml(cv, "pdf"), width: 595, height: 842 });
       await partagerPdf(uri, nom, "Mon CV");
-      interstitielApresPdf(pro);
+      interstitielApresPdf();
     } catch (e: any) { setErr("Le PDF n'a pas pu être créé. Réessayez. (" + String(e?.message || e).slice(0, 80) + ")"); }
     setCharge(false);
   }
-  // Export Word, réservé à CVLibre+.
+  // Export Word : gratuit, après une courte vidéo.
   async function word() {
-    if (!pro) { router.push("/pro"); return; }
+    if (!(await videoAvantWord())) return;
     
     const nom = await demanderNom("Enregistrer mon CV", ("CV " + cv.name.trim()).trim());
     if (nom === null) return;
@@ -49,7 +48,7 @@ export default function Apercu() {
         {err ? <Aide style={{ marginBottom: 8 }}>{err}</Aide> : null}
         <View style={{ flexDirection: "row", gap: 10 }}>
           <Bouton titre="Télécharger en PDF" onPress={pdf} charge={charge} style={{ flex: 2 }} />
-          <Bouton titre={pro ? "Word" : "Word 🔒"} type="contour" onPress={word} charge={wordC} style={{ flex: 1 }} />
+          <Bouton titre="Word" type="contour" onPress={word} charge={wordC} style={{ flex: 1 }} />
         </View>
       </View>
     </View>

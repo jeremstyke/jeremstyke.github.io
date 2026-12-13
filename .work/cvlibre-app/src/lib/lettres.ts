@@ -1,4 +1,4 @@
-// Lettres et CV gardés sur le téléphone (voir carnet.ts). 3 lettres et 1 CV en gratuit ; lettres illimitées et 20 CV avec CVLibre+.
+// Lettres et CV gardés sur le téléphone (voir carnet.ts). Tout est gratuit : lettres illimitées et 20 CV.
 import { creerCarnet } from "./carnet";
 import { cvStore, emptyCV, emptyLettre, lettreStore, type CV, type Lettre } from "./store";
 

@@ -34,7 +34,6 @@
           "photosPermission": "Vos photos servent à ajouter votre photo de CV ou une image de votre ancien CV."
         }
       ],
-      "expo-iap",
       [
         "react-native-google-mobile-ads",
         {

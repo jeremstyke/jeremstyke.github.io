@@ -6,8 +6,7 @@ import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from "react-nati
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { WebView } from "react-native-webview";
 import { chargerCV, deconnecter, envoyerCode, mesCV, supprimerCompte, supprimerCVEnLigne, supprimerLettreEnLigne, utilisateur, verifierCode } from "../lib/compte";
-import { carnetCV, carnetLettres, CV_GRATUITS, CV_PLUS, LETTRES_GRATUITES, titreCV, titreLettre } from "../lib/lettres";
-import { usePro } from "../lib/pro";
+import { carnetCV, carnetLettres, CV_PLUS, titreCV, titreLettre } from "../lib/lettres";
 import { choixPubPossible, revoirChoixPub } from "../lib/pubs";
 import { cvHtml } from "../lib/cvhtml";
 import { cvStore } from "../lib/store";
@@ -30,12 +29,11 @@ export default function Compte() {
   const [cv] = cvStore.use();
   const liste = carnetLettres.use();
   const cvs = carnetCV.use();
-  const { pro } = usePro();
   const sync = useSync();
   const [email, setEmail] = useState(""), [code, setCode] = useState(""), [etape, setEtape] = useState<"mail" | "code" | "ok">("mail");
   const [moi, setMoi] = useState(""), [msg, setMsg] = useState(""), [charge, setCharge] = useState(false);
   const aCv = cvCommence(cv);
-  const maxCV = pro ? CV_PLUS : CV_GRATUITS;
+  const maxCV = CV_PLUS;
   const ouvertCV = carnetCV.ouverte()?.lid;
 
   // Suppression d'un CV ou d'une lettre : sur le téléphone, et aussi dans le compte si on est connecté.
@@ -50,16 +48,9 @@ export default function Compte() {
       } },
     ]);
   }
-  // Nouveau CV : 1 en gratuit, 20 avec CVLibre+. Il reprend le modèle, la couleur, la photo et les coordonnées.
+  // Nouveau CV : 20 au maximum. Il reprend le modèle, la couleur, la photo et les coordonnées.
   async function nouveauCV() {
-    if (cvs.length >= maxCV) {
-      if (pro) { Alert.alert("20 CV maximum", "Supprimez un CV pour en créer un nouveau."); return; }
-      Alert.alert("1 CV en gratuit", "Avec CVLibre+, gardez jusqu'à 20 CV (un par type de poste, par exemple).", [
-        { text: "Plus tard", style: "cancel" },
-        { text: "Voir CVLibre+", onPress: () => router.push("/pro") },
-      ]);
-      return;
-    }
+    if (cvs.length >= maxCV) { Alert.alert("20 CV maximum", "Supprimez un CV pour en créer un nouveau."); return; }
     await carnetCV.nouveau(); router.push("/cv");
   }
   async function ouvrirCV(lid: string) { await carnetCV.ouvrir(lid); }
@@ -72,20 +63,13 @@ export default function Compte() {
       } },
     ]);
   }
-  // Nouvelle lettre : 3 en gratuit, illimité avec CVLibre+. Les autres lettres restent sur le téléphone.
+  // Nouvelle lettre : illimité. Les autres lettres restent sur le téléphone.
   async function nouvelleLettre() {
-    if (!pro && liste.length >= LETTRES_GRATUITES) {
-      Alert.alert("3 lettres maximum", "La version gratuite garde 3 lettres. Supprimez-en une, ou passez à CVLibre+ pour des lettres illimitées.", [
-        { text: "Plus tard", style: "cancel" },
-        { text: "Voir CVLibre+", onPress: () => router.push("/pro") },
-      ]);
-      return;
-    }
     await carnetLettres.nouveau(); router.push("/lettre");
   }
   async function rafraichir() { const u = await utilisateur(); if (u) { setMoi(u.email || ""); setEtape("ok"); } }
   const [choixPub, setChoixPub] = useState(false);
-  useEffect(() => { rafraichir(); if (!pro) choixPubPossible().then(setChoixPub); }, []);
+  useEffect(() => { rafraichir(); choixPubPossible().then(setChoixPub); }, []);
 
   async function envoyer() {
     if (!/.+@.+\..+/.test(email)) { setMsg("Indiquez une adresse e-mail valide."); return; }
@@ -98,19 +82,9 @@ export default function Compte() {
     if (e) { setMsg(e === "reseau" ? "Pas de connexion Internet. Réessayez." : e === "expire" ? "Ce code a expiré. Demandez-en un nouveau." : "Code incorrect. Vérifiez les 6 chiffres."); return; }
     setMsg(""); await apresConnexion();
   }
-  // Après la connexion : tout est mis en commun (téléphone et compte). En gratuit, le compte garde 1 CV en ligne :
-  // si le compte en a déjà un et le téléphone un autre, on demande lequel garder.
+  // Après la connexion : tout est mis en commun (téléphone et compte).
   async function apresConnexion() {
     await rafraichir();
-    const enLigne = (await mesCV())[0];
-    const local = carnetCV.liste().find((x) => !x.rid);
-    if (!pro && enLigne && local) {
-      Alert.alert("Lequel garder ?", "La version gratuite garde 1 CV, et votre compte en contient déjà un (fait sur cvlibre.com ou sur un autre téléphone). Choisissez celui à garder : l'autre sera effacé.", [
-        { text: "Celui du compte", onPress: async () => { const photo = local.data.photo; await carnetCV.retirer(local.lid); const d = await chargerCV(enLigne.id); if (d) carnetCV.ajouterDepuisCompte(enLigne.id, { ...d, photo }, Date.now()); const x = carnetCV.liste().find((y) => y.rid === enLigne.id); if (x) await carnetCV.ouvrir(x.lid); toutSauvegarder(); } },
-        { text: "Celui du téléphone", onPress: async () => { await supprimerCVEnLigne(enLigne.id); toutSauvegarder(); } },
-      ]);
-      return;
-    }
     await toutSauvegarder();
     if (!aCv && carnetCV.liste()[0]) await carnetCV.ouvrir(carnetCV.liste()[0].lid);
   }
@@ -130,7 +104,7 @@ export default function Compte() {
       ) : null}
 
       <Text style={st.titre}>{(cvs.length > 1 ? "Mes CV " : "Mon CV ") + cvs.length + "/" + maxCV}</Text>
-      <Aide style={{ marginTop: -4, marginBottom: 10 }}>{pro ? "Jusqu'à 20 CV avec CVLibre+." : "La version gratuite comprend 1 CV. Jusqu'à 20 avec CVLibre+."}</Aide>
+      <Aide style={{ marginTop: -4, marginBottom: 10 }}>"Jusqu'à 20 CV, gratuitement (un par poste visé, par exemple)."</Aide>
       {aCv ? (
         <Carte>
           <View style={{ flexDirection: "row", gap: 14 }}>
@@ -165,8 +139,8 @@ export default function Compte() {
         </Carte>
       )}
 
-      <Text style={st.titre}>{"Mes lettres de motivation " + liste.length + (pro ? "" : "/" + LETTRES_GRATUITES)}</Text>
-      <Aide style={{ marginTop: -4, marginBottom: 10 }}>{pro ? "Lettres illimitées avec CVLibre+." : "La version gratuite garde 3 lettres."}</Aide>
+      <Text style={st.titre}>{"Mes lettres de motivation " + liste.length}</Text>
+      <Aide style={{ marginTop: -4, marginBottom: 10 }}>"Autant de lettres que vous voulez, gratuitement."</Aide>
       <Carte>
         {liste.map((l, k) => (
           <View key={l.lid} style={[st.ligne, k ? st.sep : null]}>
@@ -202,7 +176,7 @@ export default function Compte() {
         <Bouton titre="Supprimer mon compte" type="lien" style={{ marginTop: 8 }} onPress={() => Alert.alert("Supprimer votre compte ?", "Votre compte et la copie en ligne de vos CV et lettres seront effacés. Votre CV et vos lettres restent sur ce téléphone.", [{ text: "Annuler", style: "cancel" }, { text: "Supprimer", style: "destructive", onPress: async () => { const e = await supprimerCompte(); if (e) setMsg("La suppression n'a pas marché. Réessayez."); else { await oublierIds(); setEtape("mail"); setMoi(""); setMsg("Votre compte est supprimé."); } } }])} />
         {msg ? <Aide style={{ textAlign: "center" }}>{msg}</Aide> : null}
       </>)}
-      {choixPub && !pro ? <Bouton titre="Mes choix sur la publicité" type="lien" onPress={revoirChoixPub} style={{ marginTop: 6 }} /> : null}
+      {choixPub ? <Bouton titre="Mes choix sur la publicité" type="lien" onPress={revoirChoixPub} style={{ marginTop: 6 }} /> : null}
       <Contact style={{ marginTop: 10 }} />
     </ScrollView>
   );

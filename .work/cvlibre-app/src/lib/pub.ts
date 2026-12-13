@@ -5,4 +5,6 @@ export const ADMOB = {
   banniere: "ca-app-pub-8638687738606649/6416281134",
   natif: "ca-app-pub-8638687738606649/8955135363",
   interstitiel: "ca-app-pub-8638687738606649/7229448169",
+  // Vidéo récompensée : ID à mettre quand Jeremy aura créé le bloc dans AdMob. Vide = on débloque sans vidéo.
+  recompense: "",
 };
