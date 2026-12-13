@@ -77,7 +77,7 @@ export default function EcranCV() {
       <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: ins.bottom + 110 }} keyboardShouldPersistTaps="handled">
         <Carte style={{ borderColor: C.bleu, backgroundColor: C.bleuPale }}>
           <Text style={{ fontSize: 19, fontWeight: "800", color: C.encre }}>Vous avez déjà un CV ? Importez-le</Text>
-          <Aide style={{ marginBottom: 12 }}>Il est lu automatiquement et remplit les cases. Gratuit, 5 fois par jour. Votre ancien CV est lu par une IA, puis il n'est pas conservé.</Aide>
+          <Aide style={{ marginBottom: 12 }}>Il est lu automatiquement et remplit les cases. Gratuit, 10 fois par jour (50 avec CVLibre+). Votre ancien CV est lu par une IA, puis il n'est pas conservé.</Aide>
           <Bouton titre="Choisir un PDF ou une image" onPress={() => importer("fichier")} charge={lecture} />
           <Bouton titre="Photographier mon CV" type="contour" onPress={() => importer("photo")} desactive={lecture} style={{ marginTop: 10 }} />
           {msg ? <Aide style={{ marginTop: 10, color: C.encre }}>{msg}</Aide> : null}

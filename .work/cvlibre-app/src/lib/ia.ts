@@ -1,11 +1,13 @@
-// Les deux seules fonctions d'IA (facultatives) : lire un ancien CV, reformuler la lettre. Même service que le site, 5 par jour.
+// Les deux seules fonctions d'IA (facultatives) : lire un ancien CV, reformuler la lettre. Même service que le site :
+// 10 par jour sans CVLibre+ ; avec CVLibre+ et un compte connecté, 50 par jour (le serveur reconnaît le compte par son jeton).
 import { blankEdu, blankExp, blankLang, type CV } from "./store";
+import { sb } from "./compte";
 
 const AI = "https://cvlibre-ai-production.up.railway.app";
 const H = { "content-type": "application/json", Origin: "https://cvlibre.com" };
 
 export const ERREURS: Record<string, string> = {
-  limit: "Vous avez déjà utilisé vos 5 essais du jour. Revenez demain.",
+  limit: "Vous avez utilisé toutes vos aides de l'IA du jour. Revenez demain, ou passez à CVLibre+ (50 par jour avec un compte).",
   busy: "Le service est très demandé en ce moment. Réessayez un peu plus tard.",
   empty: "Choisissez d'abord votre ancien CV.",
   net: "Connexion impossible. Vérifiez votre connexion et réessayez.",
@@ -13,6 +15,8 @@ export const ERREURS: Record<string, string> = {
 
 async function post(path: string, body: any): Promise<any> {
   try {
+    const { data } = await sb.auth.getSession().catch(() => ({ data: { session: null } }) as any);
+    if (data?.session?.access_token) body = { ...body, key: data.session.access_token };
     const r = await fetch(AI + path, { method: "POST", headers: H, body: JSON.stringify(body) });
     return await r.json().catch(() => ({ error: "api" }));
   } catch { return { error: "net" }; }
@@ -41,6 +45,6 @@ export async function lireAncienCV(file: { type: string; data: string }, actuel:
 
 export async function reformulerLettre(texte: string, nom = "", genre = ""): Promise<{ text?: string; left?: number; error?: string }> {
   const j = await post("/rewrite", { text: texte.slice(0, 6000), field: "lettre", name: nom.trim().slice(0, 60), genre });
-  if (j.error || !j.text) return { error: j.error === "limit" ? "Vous avez utilisé vos 5 reformulations du jour. Revenez demain." : ERREURS[j.error] || "La reformulation n'a pas marché cette fois. Réessayez." };
+  if (j.error || !j.text) return { error: j.error === "limit" ? ERREURS.limit : ERREURS[j.error] || "La reformulation n'a pas marché cette fois. Réessayez." };
   return { text: String(j.text).replace(/[—–]/g, ","), left: j.left };
 }

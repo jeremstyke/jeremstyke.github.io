@@ -13,7 +13,7 @@
 - 8 modèles et 8 couleurs (Violet et Brique ajoutés) ; 4 modèles et 4 couleurs gratuits, les autres avec un cadenas qui ouvre l'écran Pro.
 - Lettres gardées sur le téléphone (src/lib/lettres.ts) : liste locale, copie en ligne liée par rid, suppression du compte = seuls les rid sont oubliés ; lettres du compte rapatriées à la connexion ; 3 lettres en gratuit, illimité avec CVLibre+.
 - Plusieurs CV (src/lib/carnet.ts, carnetCV) : 1 en gratuit, 20 avec CVLibre+ ; un nouveau CV reprend modèle, couleur, photo et coordonnées. Serveur : fonction cvlibre-plus (vérifie le JWS Apple, table cv_apple, cv_pass jusqu'en 2099 = 20 CV en ligne).
+- IA : 10 par jour sans CVLibre+ (limite par IP du serveur, comme le site) ; avec CVLibre+ et un compte connecté, 50 par jour (l'appli envoie le jeton de session, le serveur lit cv_pass via my_cv_pass). Code serveur de cvlibre-plus : .work/cvlibre-serveur/.
 ## Reste pour la 1.1
-- IA : 5 par jour en gratuit, 50 avec CVLibre+ (serveur Railway cvlibre-ai, srv/ai.tsx de cvlibre-site : vérifier le reçu Apple comme qrdyn).
 - Export Word (CVLibre+).
 - Pubs AdMob et consentement, Firebase (plist de Jeremy).

@@ -83,7 +83,7 @@ export default function Lettre() {
           <Aide style={{ marginTop: 0, marginBottom: 10 }}>Facultatif. Quand votre lettre est écrite, l'IA corrige les fautes et rend les phrases plus claires, sans rien inventer.</Aide>
           <Bouton titre={annul ? "Proposer une autre version" : "Améliorer mon texte avec l'IA"} type="contour" onPress={() => reformuler(annul)} charge={rw} />
           {annul ? <Bouton titre="Revenir à mon texte" type="lien" onPress={() => { if (avant.current != null) maj({ body: avant.current }); setAnnul(false); setRwMsg("Votre texte d'avant est de retour."); }} /> : null}
-          <Aide>{rwMsg || "Votre texte est envoyé à un service d'IA, puis il n'est pas conservé. Gratuit, 5 fois par jour."}</Aide>
+          <Aide>{rwMsg || "Votre texte est envoyé à un service d'IA, puis il n'est pas conservé. Gratuit, 10 fois par jour (50 avec CVLibre+)."}</Aide>
         </Carte>
       </ScrollView>
       <View style={{ position: "absolute", left: 16, right: 16, bottom: ins.bottom + 12 }}>
