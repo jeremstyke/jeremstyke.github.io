@@ -6,7 +6,7 @@ import { usePro } from "../lib/pro";
 import { C } from "../lib/theme";
 import { Aide, Bouton, Carte } from "../lib/ui";
 
-const AVANTAGES = ["Les 8 modèles de CV", "Les 8 couleurs", "Un seul paiement, à vie, sans abonnement", "Valable sur tous vos appareils Apple"];
+const AVANTAGES = ["Les 8 modèles de CV", "Les 8 couleurs", "Jusqu'à 20 CV (un par poste visé)", "Lettres de motivation illimitées", "Un seul paiement, à vie, sans abonnement", "Valable sur tous vos appareils Apple"];
 
 export default function Pro() {
   const { pro, prix, acheter, restaurer, occupe } = usePro();
@@ -16,9 +16,9 @@ export default function Pro() {
     <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
       <View style={{ backgroundColor: C.bleu, borderRadius: 22, padding: 20, marginBottom: 16 }}>
         <Text style={{ color: "#c9d6ff", fontSize: 13, fontWeight: "800", letterSpacing: 0.5 }}>CVLIBRE+</Text>
-        <Text style={{ color: "#fff", fontSize: 23, fontWeight: "900", marginTop: 4, lineHeight: 28 }}>Tous les modèles et toutes les couleurs, pour {prix}</Text>
+        <Text style={{ color: "#fff", fontSize: 23, fontWeight: "900", marginTop: 4, lineHeight: 28 }}>Plus de modèles, plus de CV, plus de lettres, pour {prix}</Text>
       </View>
-      {pro ? <Carte><Text style={{ fontSize: 17, fontWeight: "800", color: C.encre }}>CVLibre+ est activé</Text><Aide style={{ marginTop: 4 }}>Merci ! Tous les modèles et toutes les couleurs sont débloqués.</Aide></Carte> : null}
+      {pro ? <Carte><Text style={{ fontSize: 17, fontWeight: "800", color: C.encre }}>CVLibre+ est activé</Text><Aide style={{ marginTop: 4 }}>Merci ! Tous les modèles, toutes les couleurs, 20 CV et les lettres illimitées sont débloqués.</Aide></Carte> : null}
       <Carte>
         {AVANTAGES.map((a) => <Text key={a} style={{ fontSize: 16, color: C.encre, lineHeight: 26 }}>✓  {a}</Text>)}
       </Carte>

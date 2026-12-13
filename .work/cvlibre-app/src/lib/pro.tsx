@@ -1,8 +1,17 @@
-// CVLibre+ : achat unique Apple (2,99 €) qui débloque les 8 modèles et les 8 couleurs (et le reste de la Pro au fil des versions).
+// CVLibre+ : achat unique Apple (2,99 €) qui débloque les 8 modèles et les 8 couleurs lettres illimitées et 20 CV.
 // Produit à créer dans App Store Connect : achat intégré « non consommable » avec cet identifiant.
 import React, { createContext, useContext, useEffect, useRef, useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useIAP } from "expo-iap";
+import { activerPlus } from "./compte";
+
+// Garde la transaction signée par Apple : connecté, le serveur la vérifie et donne au compte les 20 CV en ligne.
+async function garderJws(p: any) {
+  const jws = String(p?.purchaseToken || p?.jwsRepresentationIOS || "");
+  if (!jws) return;
+  try { if ((await AsyncStorage.getItem("cvlibre.pro_jws")) !== jws) { await AsyncStorage.setItem("cvlibre.pro_jws", jws); await AsyncStorage.removeItem("cvlibre.plus_compte"); } } catch {}
+  activerPlus();
+}
 
 export const PRO_ID = "com.cvlibre.app.pro";
 const CLE = "cvlibre.pro";
@@ -17,7 +26,7 @@ export function ProProvider({ children }: { children: React.ReactNode }) {
   const iap = useIAP({
     onPurchaseSuccess: async (p) => {
       try { await iap.finishTransaction({ purchase: p, isConsumable: false }); } catch {}
-      if (String(p.productId) === PRO_ID) await marquer(true);
+      if (String(p.productId) === PRO_ID) { await marquer(true); garderJws(p); }
       setOccupe(false); attente.current?.(""); attente.current = null;
     },
     onPurchaseError: (e: any) => {
@@ -35,7 +44,8 @@ export function ProProvider({ children }: { children: React.ReactNode }) {
     iap.getAvailablePurchases().catch(() => {});
   }, [iap.connected]);
   useEffect(() => {
-    if (iap.availablePurchases.some((p) => String(p.productId) === PRO_ID)) marquer(true);
+    const a = iap.availablePurchases.find((p) => String(p.productId) === PRO_ID);
+    if (a) { marquer(true); garderJws(a); }
   }, [iap.availablePurchases]);
 
   const prix = (iap.products as any[]).find((p) => p.id === PRO_ID)?.displayPrice || "2,99 €";

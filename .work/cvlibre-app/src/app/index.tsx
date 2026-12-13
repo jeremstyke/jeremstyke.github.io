@@ -10,7 +10,7 @@ import { cvCommence, lettreCommencee, useSync } from "../lib/sync";
 import { C } from "../lib/theme";
 import { Aide, Bouton, Contact } from "../lib/ui";
 import { Avis } from "../lib/avis";
-import { LETTRES_GRATUITES, lettres } from "../lib/lettres";
+import { carnetLettres, LETTRES_GRATUITES } from "../lib/lettres";
 import { usePro } from "../lib/pro";
 
 function Tuile({ icone, titre, texte, onPress }: { icone: string; titre: string; texte: string; onPress: () => void }) {
@@ -30,7 +30,7 @@ export default function Accueil() {
   const { pro } = usePro();
   // Lettre : on reprend celle en cours ; pour en commencer une nouvelle, 3 maximum en gratuit.
   function allerLettre() {
-    if (!lettreCommencee(lettre) && !pro && lettres().length >= LETTRES_GRATUITES) {
+    if (!lettreCommencee(lettre) && !pro && carnetLettres.liste().length >= LETTRES_GRATUITES) {
       Alert.alert("3 lettres maximum", "La version gratuite garde 3 lettres. Retrouvez-les dans Mon compte, ou passez à CVLibre+ pour des lettres illimitées.", [
         { text: "Mon compte", onPress: () => router.push("/compte") },
         { text: "Voir CVLibre+", onPress: () => router.push("/pro") },

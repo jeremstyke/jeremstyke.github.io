@@ -43,7 +43,7 @@ export async function enregistrerCV(cv: CV, id?: string): Promise<{ id?: string;
   const data = { ...cv, photo: "" }; // la photo reste sur le téléphone
   const q = id ? sb.from("cvs").update({ title, data }).eq("id", id).select("id") : sb.from("cvs").insert({ user_id: u.id, title, data }).select("id");
   const { data: r, error } = await q;
-  if (error) return { error: /cv_limit/.test(error.message) ? "Le compte gratuit garde 1 CV en ligne : remplacez celui qui existe." : "Enregistrement impossible. Réessayez." };
+  if (error) return { error: /cv_limit/.test(error.message) ? "La version gratuite garde 1 CV en ligne. Avec CVLibre+, vous en gardez 20." : "Enregistrement impossible. Réessayez." };
   return { id: (r as any)?.[0]?.id };
 }
 // Lettres de motivation en ligne (même table et même format que cvlibre.com)
@@ -68,6 +68,19 @@ export async function enregistrerLettre(l: Lettre, id?: string): Promise<{ id?: 
 // Supprimer un CV ou une lettre enregistrés en ligne (ceux du compte connecté seulement).
 export async function supprimerCVEnLigne(id: string) { const { error } = await sb.from("cvs").delete().eq("id", id); return error ? error.message : ""; }
 export async function supprimerLettreEnLigne(id: string) { const { error } = await sb.from("letters").delete().eq("id", id); return error ? error.message : ""; }
+
+// CVLibre+ acheté sur l'iPhone : la transaction signée par Apple est vérifiée par le serveur (fonction cvlibre-plus),
+// qui donne au compte les 20 CV en ligne. Une fois par compte et par achat.
+export async function activerPlus() {
+  try {
+    const jws = await AsyncStorage.getItem("cvlibre.pro_jws"); const u = await utilisateur();
+    if (!jws || !u) return;
+    const deja = await AsyncStorage.getItem("cvlibre.plus_compte");
+    if (deja === u.id) return;
+    const { error } = await sb.functions.invoke("cvlibre-plus", { body: { jws } });
+    if (!error) await AsyncStorage.setItem("cvlibre.plus_compte", u.id);
+  } catch {}
+}
 
 export async function supprimerCompte() {
   const { error } = await sb.rpc("delete_my_account");
