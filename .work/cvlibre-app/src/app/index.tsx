@@ -1,4 +1,4 @@
-// Accueil : son CV en grand (avec un aperçu dès qu'il est commencé), puis la lettre et le compte
+// Accueil : son CV en grand (avec un aperçu dès qu'il est commencé), puis la lettre et la liste des CV et lettres
 import { router } from "expo-router";
 import { useMemo } from "react";
 import { Alert, Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { WebView } from "react-native-webview";
 import { cvHtml } from "../lib/cvhtml";
 import { cvStore, lettreStore } from "../lib/store";
-import { cvCommence, lettreCommencee, useSync } from "../lib/sync";
+import { carnetLettres, cvCommence, lettreCommencee, LETTRES_MAX } from "../lib/lettres";
 import { C } from "../lib/theme";
 import { Aide, Bouton, Contact } from "../lib/ui";
 import { Avis } from "../lib/avis";
@@ -25,8 +25,14 @@ export default function Accueil() {
   const ins = useSafeAreaInsets();
   const [cv] = cvStore.use();
   const [lettre] = lettreStore.use();
-  const allerLettre = () => router.push("/lettre");
-  const sync = useSync();
+  // Lettre : on reprend celle en cours ; pour en commencer une nouvelle, 10 au maximum.
+  function allerLettre() {
+    if (!lettreCommencee(lettre) && carnetLettres.liste().length >= LETTRES_MAX) {
+      Alert.alert("10 lettres maximum", "Supprimez une lettre dans « Mes CV et lettres » pour en écrire une nouvelle.", [{ text: "OK", style: "cancel" }, { text: "Mes CV et lettres", onPress: () => router.push("/compte") }]);
+      return;
+    }
+    router.push("/lettre");
+  }
   const commence = cvCommence(cv);
   const html = useMemo(() => (commence ? cvHtml(cv, "apercu") : ""), [cv, commence]);
   return (
@@ -47,7 +53,6 @@ export default function Accueil() {
               <Text style={st.heroSur}>Mon CV 1/1</Text>
               <Text style={st.heroT} numberOfLines={2}>{cv.name.trim() || "Mon CV"}</Text>
               {cv.title.trim() ? <Text style={st.heroS} numberOfLines={2}>{cv.title.trim()}</Text> : null}
-              {sync.cv ? <Text style={st.heroOk}>✓ Sauvegardé à {sync.cv}</Text> : null}
             </View>
           </View>
         ) : (
@@ -67,12 +72,12 @@ export default function Accueil() {
 
       <View style={{ flexDirection: "row", gap: 12, marginTop: 14 }}>
         <Tuile icone="✍️" titre="Lettre de motivation" texte={lettreCommencee(lettre) ? "Reprendre ma lettre" : "Écrire ma lettre, avec l'aide de l'IA si vous voulez"} onPress={allerLettre} />
-        <Tuile icone="📁" titre="Mes CV et lettres" texte="Tout retrouver, télécharger et sauvegarder" onPress={() => router.push("/compte")} />
+        <Tuile icone="📁" titre="Mes CV et lettres" texte="Tous vos CV et vos lettres, sur ce téléphone" onPress={() => router.push("/compte")} />
       </View>
 
       <Avis />
       <Contact style={{ marginTop: 8 }} />
-      <Aide style={{ textAlign: "center", marginTop: 22 }}>Tout reste sur votre téléphone, sauf ce que vous choisissez de sauvegarder.</Aide>
+      <Aide style={{ textAlign: "center", marginTop: 22 }}>Gratuit et sans compte : tout reste sur votre téléphone.</Aide>
     </ScrollView>
   );
 }

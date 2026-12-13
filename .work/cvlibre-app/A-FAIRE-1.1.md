@@ -31,3 +31,9 @@
 - Appli entièrement gratuite, SANS pub : AdMob retiré (react-native-google-mobile-ads, expo-tracking-transparency, src/lib/pubs.tsx, premium.ts, pub.ts supprimés).
 - Les 10 modèles, les 8 couleurs, 20 CV, lettres illimitées et l'export Word sont libres. IA : 10 par jour (limite du serveur).
 - Plus rien à faire dans AdMob ni de consentement. App Store Connect > Confidentialité : pas de données publicitaires.
+
+## Changement du 13 déc 2026, 19h45 (Jeremy) : plus de compte
+- Plus de connexion ni de synchronisation : tout reste sur le téléphone (src/lib/compte.ts et sync.ts supprimés, Supabase retiré de l'appli).
+- Limites : 10 CV et 10 lettres (CV_MAX, LETTRES_MAX dans src/lib/lettres.ts). IA : 10 par jour (serveur).
+- Plan : retirer la 1.0 de la vérification et soumettre directement cette version (plus besoin de compte de démo).
+- App Store Connect > Confidentialité : seules données envoyées = texte ou fichier envoyé à l'IA quand la personne l'utilise (non lié, non conservé).
