@@ -283,7 +283,7 @@ h2{font-family:var(--disp);font-size:28px;font-weight:700;margin:18px 0 2px;colo
 </head>
 <body>
 <div id="maint" style="display:none;position:fixed;inset:0;z-index:99999;background:linear-gradient(#4fb3f7,#cdeeff 70%);align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:24px;font-family:inherit;color:#12305e">
-  <div style="font-size:72px;line-height:1">🏗️</div>
+  <div style="font-size:72px;line-height:1">🏠</div>
   <h1 id="maintT" style="font-size:26px;margin:16px 0 8px"></h1>
   <p id="maintS" style="font-size:16px;max-width:320px;margin:0 0 20px;line-height:1.4"></p>
   <button id="maintB" style="font-size:16px;font-weight:700;border:3px solid #12305e;background:#fff;color:#12305e;border-radius:14px;padding:10px 20px;box-shadow:0 4px 0 #12305e;cursor:pointer"></button>
@@ -321,7 +321,7 @@ h2{font-family:var(--disp);font-size:28px;font-weight:700;margin:18px 0 2px;colo
 (() => {
 'use strict';
 // self-update: Telegram caches the page; if the live file has a newer BUILD, reload it once (bump BUILD at each release)
-const BUILD = '20261120-1835';
+const BUILD = '20261214-0010';
 (async () => { try {
   const r = await fetch(location.pathname + '?_=' + Date.now(), { cache: 'no-store' }); const t = await r.text();
   const m = /const BUILD = '([^']+)'/.exec(t);
@@ -336,11 +336,11 @@ if (tgw) { const fixVp = () => { try { tgw.expand(); } catch (e) {} try { window
 const lang = ((tgw && tgw.initDataUnsafe && tgw.initDataUnsafe.user && tgw.initDataUnsafe.user.language_code) || navigator.language || 'en').toLowerCase().startsWith('fr') ? 'fr' : 'en';
 
 // maintenance screen: set MAINT to true while the game is being reworked, false when it is done (bump BUILD so Telegram reloads the page)
-const MAINT = false;
+const MAINT = true;
 if (MAINT) {
-  const T = lang === 'fr' ? ['Travaux en cours', "Idle Estate est en maintenance : je refais l'économie du jeu. Reviens dans un moment.", 'Réessayer'] : ['Under construction', 'Idle Estate is in maintenance while the economy is being reworked. Come back soon.', 'Try again'];
+  const T = lang === 'fr' ? ['Idle Estate est fermé', "Merci d'avoir joué ! Le jeu est maintenant fermé.", ''] : ['Idle Estate is closed', 'Thanks for playing! The game is now closed.', ''];
   const m = document.getElementById('maint'); document.getElementById('maintT').textContent = T[0]; document.getElementById('maintS').textContent = T[1];
-  const b = document.getElementById('maintB'); b.textContent = T[2]; b.onclick = () => location.reload();
+  const b = document.getElementById('maintB'); b.style.display = 'none';
   m.style.display = 'flex';
   return;
 }
