@@ -1,12 +1,8 @@
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { C } from "../lib/theme";
-import { useEffect } from "react";
-import { demarrerPubs } from "../lib/pubs";
 
 export default function Racine() {
-  // Pubs : consentement (UMP), demande Apple de suivi (ATT), puis démarrage.
-  useEffect(() => { const t = setTimeout(demarrerPubs, 800); return () => clearTimeout(t); }, []);
   return (
     <>
       <StatusBar style="dark" />

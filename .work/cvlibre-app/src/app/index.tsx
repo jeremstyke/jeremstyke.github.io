@@ -10,7 +10,6 @@ import { cvCommence, lettreCommencee, useSync } from "../lib/sync";
 import { C } from "../lib/theme";
 import { Aide, Bouton, Contact } from "../lib/ui";
 import { Avis } from "../lib/avis";
-import { Banniere } from "../lib/pubs";
 
 function Tuile({ icone, titre, texte, onPress }: { icone: string; titre: string; texte: string; onPress: () => void }) {
   return (
@@ -73,7 +72,6 @@ export default function Accueil() {
 
       <Avis />
       <Contact style={{ marginTop: 8 }} />
-      <Banniere />
       <Aide style={{ textAlign: "center", marginTop: 22 }}>Tout reste sur votre téléphone, sauf ce que vous choisissez de sauvegarder.</Aide>
     </ScrollView>
   );

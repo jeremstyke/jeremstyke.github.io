@@ -9,8 +9,6 @@ import { cvHtml } from "../lib/cvhtml";
 import { cvStore } from "../lib/store";
 import { Aide, Bouton } from "../lib/ui";
 import { router } from "expo-router";
-import { videoAvantWord } from "../lib/premium";
-import { interstitielApresPdf } from "../lib/pubs";
 import { cvDocx, partagerWord } from "../lib/word";
 
 export default function Apercu() {
@@ -26,13 +24,11 @@ export default function Apercu() {
     try {
       const { uri } = await Print.printToFileAsync({ html: cvHtml(cv, "pdf"), width: 595, height: 842 });
       await partagerPdf(uri, nom, "Mon CV");
-      interstitielApresPdf();
     } catch (e: any) { setErr("Le PDF n'a pas pu être créé. Réessayez. (" + String(e?.message || e).slice(0, 80) + ")"); }
     setCharge(false);
   }
-  // Export Word : gratuit, après une courte vidéo.
+  // Export Word (gratuit).
   async function word() {
-    if (!(await videoAvantWord())) return;
     
     const nom = await demanderNom("Enregistrer mon CV", ("CV " + cv.name.trim()).trim());
     if (nom === null) return;

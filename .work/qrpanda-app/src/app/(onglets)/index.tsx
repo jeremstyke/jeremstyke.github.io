@@ -8,7 +8,6 @@ import { Icone, I, Marque, TYPE_DECO } from "../../composants/ui";
 import { t, Cle } from "../../lib/i18n";
 import { C } from "../../lib/theme";
 import { Avis } from "../../composants/avis";
-import { Banniere } from "../../lib/pubs";
 import { TYPES, codes, abonner, Code, contenu } from "../../lib/qr";
 
 export default function Accueil() {
@@ -67,7 +66,6 @@ export default function Accueil() {
         </ScrollView>
       </>) : null}
       <Avis />
-      <Banniere />
     </ScrollView>
   );
 }

@@ -26,3 +26,8 @@
 - Pubs : bannière accueil, interstitiel après un PDF, vidéo récompensée (src/lib/premium.ts) : une vidéo par modèle ou couleur premium, débloqué pour toujours, et avant chaque export Word.
 - À faire : ID du bloc « Avec récompense » de Jeremy dans src/lib/pub.ts (recompense) ; tant qu'il est vide, tout se débloque sans vidéo.
 - Jeremy peut supprimer l'achat com.cvlibre.app.pro dans App Store Connect (ou le laisser, jamais soumis). La fonction cvlibre-plus et la table cv_apple ne servent plus.
+
+## Changement du 13 déc 2026, 19h32 (Jeremy) : plus aucune pub
+- Appli entièrement gratuite, SANS pub : AdMob retiré (react-native-google-mobile-ads, expo-tracking-transparency, src/lib/pubs.tsx, premium.ts, pub.ts supprimés).
+- Les 10 modèles, les 8 couleurs, 20 CV, lettres illimitées et l'export Word sont libres. IA : 10 par jour (limite du serveur).
+- Plus rien à faire dans AdMob ni de consentement. App Store Connect > Confidentialité : pas de données publicitaires.

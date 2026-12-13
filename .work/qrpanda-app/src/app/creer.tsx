@@ -11,7 +11,6 @@ import { t, Cle } from "../lib/i18n";
 import { C, PALETTE, FONDS } from "../lib/theme";
 import { TYPES, TypeQR, Champs, Style, STYLE_DEFAUT, contenu, reseau, RESEAUX, LOGOS, CATEGORIES_LOGOS, code, enregistrer, nouvelId } from "../lib/qr";
 import { partager, dansPhotos } from "../lib/export";
-import { interstitielApresAction } from "../lib/pubs";
 import { ICONES, CATEGORIES_ICONES } from "../lib/icones";
 import Svg, { Path } from "react-native-svg";
 
@@ -59,8 +58,8 @@ export default function Creer() {
     const nid = await garder(); if (!nid) return;
     try { Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success); } catch {}
     if (a === "garder") flash(t("enregistre"));
-    if (a === "partager") { await partager(ref, t("titreCreer")); interstitielApresAction(); }
-    if (a === "photos") { flash((await dansPhotos(ref)) ? t("dansPhotos") : t("enregistre")); interstitielApresAction(); }
+    if (a === "partager") await partager(ref, t("titreCreer"));
+    if (a === "photos") flash((await dansPhotos(ref)) ? t("dansPhotos") : t("enregistre"));
   }
   async function photo() {
     const r = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ["images"], allowsEditing: true, aspect: [1, 1], quality: 0.8 });

@@ -1,4 +1,4 @@
-// Onglet « Modifiables » : QR codes dynamiques, gratuits (changer le lien après impression) ; les scans se voient après une courte vidéo.
+// Onglet « Modifiables » : QR codes dynamiques, gratuits (changer le lien après impression, voir les scans).
 import React, { useCallback, useState } from "react";
 import { ScrollView, View, Text, Pressable, ActivityIndicator, Linking } from "react-native";
 import { router, useFocusEffect } from "expo-router";
@@ -6,13 +6,11 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import QR from "../../composants/QR";
 import { Bouton, Champ, s, I, Icone } from "../../composants/ui";
 import { C } from "../../lib/theme";
-import { debloquerStats, useStatsVisibles } from "../../lib/stats-debloquees";
 import { STYLE_DEFAUT } from "../../lib/qr";
 import { creer, envoyerCode, jeton, lienDyn, message, moi, verifierCode, type CodeDyn } from "../../lib/dyn";
 
 export default function Modifiables() {
   const ins = useSafeAreaInsets();
-  const statsVisibles = useStatsVisibles();
   const [etat, setEtat] = useState<"charge" | "mail" | "code" | "ok">("charge");
   const [email, setEmail] = useState(""), [code, setCode] = useState(""), [msg, setMsg] = useState(""), [occupe, setOccupe] = useState(false);
   const [moiEmail, setMoiEmail] = useState(""), [codes, setCodes] = useState<CodeDyn[]>([]);
@@ -89,14 +87,13 @@ export default function Modifiables() {
             <View style={{ flex: 1 }}>
               <Text style={{ fontSize: 16, fontWeight: "800", color: C.encre }} numberOfLines={1}>{c.nom || "Sans nom"}</Text>
               <Text style={{ color: C.doux, marginTop: 2 }} numberOfLines={1}>{c.dest}</Text>
-              <Text style={{ color: C.bleu, fontWeight: "700", marginTop: 4 }}>{statsVisibles ? (c.scans || 0).toLocaleString("fr-FR") + " scan" + ((c.scans || 0) > 1 ? "s" : "") : "Statistiques : 🔒"}</Text>
+              <Text style={{ color: C.bleu, fontWeight: "700", marginTop: 4 }}>{(c.scans || 0).toLocaleString("fr-FR") + " scan" + ((c.scans || 0) > 1 ? "s" : "")}</Text>
             </View>
             <Icone d="M9 6l6 6-6 6" c={C.doux} />
           </Pressable>
         ))}
         <Text style={{ color: C.doux, textAlign: "center", marginTop: 6 }}>Connecté avec {moiEmail}</Text>
         <Text onPress={() => router.push("/dyn/compte")} style={{ color: C.bleu, fontWeight: "700", textAlign: "center", marginTop: 8 }}>Gérer mon compte</Text>
-        {!statsVisibles && codes.length ? <Text onPress={debloquerStats} style={{ color: C.doux, textAlign: "center", marginTop: 8, textDecorationLine: "underline" }}>Voir les statistiques (courte vidéo)</Text> : null}
       </>) : null}
     </ScrollView>
   );
