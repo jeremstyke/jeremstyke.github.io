@@ -8,4 +8,4 @@ Commencée le 13 déc 2026. Gratuite, sans compte, sans pub.
 - Ma liste de souhaits (wl_creer / wl_maj), lien de partage vers le site.
 
 Reste à faire :
-- Jeremy crée l'appli dans App Store Connect (identifiant de lot fr.quioffreaqui.app), puis mettre ascAppId dans eas.json.
+- Appli créée dans App Store Connect le 13 déc 2026 : identifiant Apple 6846871174 (dans eas.json).
