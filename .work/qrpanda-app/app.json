@@ -48,7 +48,8 @@
         {
           "photosPermission": "L'accès aux photos sert à choisir un logo pour ton QR code."
         }
-      ]
+      ],
+      "expo-iap"
     ],
     "experiments": {
       "typedRoutes": false

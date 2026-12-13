@@ -4,8 +4,8 @@ import { getLocales } from "expo-localization";
 const T = {
   fr: {
     creer: "Créer", mesCodes: "Mes QR codes", scanner: "Scanner",
-    quoiPartager: "Que voulez-vous partager ?", accroche: "Des QR codes gratuits et jolis, avec votre logo. Sans compte, sans abonnement.", modTitre: "QR code modifiable", modSous: "Changez le lien après l'impression et voyez les scans. Gratuit.", recents: "Mes derniers QR codes", voirTout: "Tout voir", reseauSocial: "Réseaux", styleQR: "Style", couleurs: "Couleurs", tabLogo: "Logo", tabForme: "Forme", couleurQR: "Couleur du QR code", fondQR: "Fond", nouveau: "Nouveau", toutGratuit: "Vos QR codes restent sur votre téléphone.",
-    titreCreer: "Créer un QR code", sousCreer: "Gratuit, sans compte, sans abonnement.",
+    quoiPartager: "Que voulez-vous partager ?", accroche: "Des QR codes gratuits et jolis, avec votre logo. Sans compte.", modTitre: "QR code modifiable", modSous: "Changez le lien après l'impression et voyez les scans. Avec QR Code Panda Pro.", recents: "Mes derniers QR codes", voirTout: "Tout voir", reseauSocial: "Réseaux", styleQR: "Style", couleurs: "Couleurs", tabLogo: "Logo", tabForme: "Forme", couleurQR: "Couleur du QR code", fondQR: "Fond", nouveau: "Nouveau", toutGratuit: "Vos QR codes restent sur votre téléphone.",
+    titreCreer: "Créer un QR code", sousCreer: "Gratuit et sans compte.",
     lien: "Lien", texte: "Texte", wifi: "Wi-Fi", contact: "Contact", email: "E-mail", sms: "SMS", tel: "Téléphone",
     phLien: "https://monsite.fr", phTexte: "Ton texte", reseau: "Nom du réseau (SSID)", motDePasse: "Mot de passe", securite: "Sécurité", sansMdp: "Aucune",
     prenom: "Prénom", nom: "Nom", telephone: "Téléphone", societe: "Société", adresseEmail: "Adresse e-mail", objet: "Objet", message: "Message", numero: "Numéro",
@@ -21,7 +21,7 @@ const T = {
   },
   en: {
     creer: "Create", mesCodes: "My QR codes", scanner: "Scan",
-    titreCreer: "Create a QR code", sousCreer: "Free, no account, no subscription.",
+    titreCreer: "Create a QR code", sousCreer: "Free, no account.",
     lien: "Link", texte: "Text", wifi: "Wi-Fi", contact: "Contact", email: "Email", sms: "SMS", tel: "Phone",
     phLien: "https://mywebsite.com", phTexte: "Your text", reseau: "Network name (SSID)", motDePasse: "Password", securite: "Security", sansMdp: "None",
     prenom: "First name", nom: "Last name", telephone: "Phone", societe: "Company", adresseEmail: "Email address", objet: "Subject", message: "Message", numero: "Number",
@@ -37,7 +37,7 @@ const T = {
   },
   es: {
     creer: "Crear", mesCodes: "Mis códigos QR", scanner: "Escanear",
-    titreCreer: "Crear un código QR", sousCreer: "Gratis, sin cuenta, sin suscripción.",
+    titreCreer: "Crear un código QR", sousCreer: "Gratis, sin cuenta.",
     lien: "Enlace", texte: "Texto", wifi: "Wi-Fi", contact: "Contacto", email: "Correo", sms: "SMS", tel: "Teléfono",
     phLien: "https://misitio.es", phTexte: "Tu texto", reseau: "Nombre de la red (SSID)", motDePasse: "Contraseña", securite: "Seguridad", sansMdp: "Ninguna",
     prenom: "Nombre", nom: "Apellido", telephone: "Teléfono", societe: "Empresa", adresseEmail: "Correo electrónico", objet: "Asunto", message: "Mensaje", numero: "Número",
@@ -53,7 +53,7 @@ const T = {
   },
   de: {
     creer: "Erstellen", mesCodes: "Meine QR-Codes", scanner: "Scannen",
-    titreCreer: "QR-Code erstellen", sousCreer: "Kostenlos, ohne Konto, ohne Abo.",
+    titreCreer: "QR-Code erstellen", sousCreer: "Kostenlos, ohne Konto.",
     lien: "Link", texte: "Text", wifi: "WLAN", contact: "Kontakt", email: "E-Mail", sms: "SMS", tel: "Telefon",
     phLien: "https://meineseite.de", phTexte: "Dein Text", reseau: "Netzwerkname (SSID)", motDePasse: "Passwort", securite: "Sicherheit", sansMdp: "Keine",
     prenom: "Vorname", nom: "Nachname", telephone: "Telefon", societe: "Firma", adresseEmail: "E-Mail-Adresse", objet: "Betreff", message: "Nachricht", numero: "Nummer",
@@ -69,7 +69,7 @@ const T = {
   },
   it: {
     creer: "Crea", mesCodes: "I miei QR code", scanner: "Scansiona",
-    titreCreer: "Crea un QR code", sousCreer: "Gratis, senza account, senza abbonamento.",
+    titreCreer: "Crea un QR code", sousCreer: "Gratis, senza account.",
     lien: "Link", texte: "Testo", wifi: "Wi-Fi", contact: "Contatto", email: "E-mail", sms: "SMS", tel: "Telefono",
     phLien: "https://miosito.it", phTexte: "Il tuo testo", reseau: "Nome della rete (SSID)", motDePasse: "Password", securite: "Sicurezza", sansMdp: "Nessuna",
     prenom: "Nome", nom: "Cognome", telephone: "Telefono", societe: "Azienda", adresseEmail: "Indirizzo e-mail", objet: "Oggetto", message: "Messaggio", numero: "Numero",
@@ -85,7 +85,7 @@ const T = {
   },
   pt: {
     creer: "Criar", mesCodes: "Meus QR codes", scanner: "Ler",
-    titreCreer: "Criar um QR code", sousCreer: "Grátis, sem conta, sem assinatura.",
+    titreCreer: "Criar um QR code", sousCreer: "Grátis, sem conta.",
     lien: "Link", texte: "Texto", wifi: "Wi-Fi", contact: "Contato", email: "E-mail", sms: "SMS", tel: "Telefone",
     phLien: "https://meusite.com", phTexte: "Seu texto", reseau: "Nome da rede (SSID)", motDePasse: "Senha", securite: "Segurança", sansMdp: "Nenhuma",
     prenom: "Nome", nom: "Sobrenome", telephone: "Telefone", societe: "Empresa", adresseEmail: "Endereço de e-mail", objet: "Assunto", message: "Mensagem", numero: "Número",

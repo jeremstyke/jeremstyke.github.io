@@ -95,7 +95,7 @@ export default function Creer() {
           {type === "lien" && !cid ? (
             <Pressable onPress={() => router.navigate("/modifiables")} style={({ pressed }) => [s.carte, { flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: C.pale, opacity: pressed ? 0.85 : 1 }]}>
               <View style={{ width: 40, height: 40, borderRadius: 12, backgroundColor: C.blanc, alignItems: "center", justifyContent: "center" }}><Icone d={I.crayon} c={C.bleu} /></View>
-              <View style={{ flex: 1 }}><Text style={{ fontWeight: "800", color: C.nuit, fontSize: 15 }}>Votre lien changera un jour ?</Text><Text style={{ color: C.doux, marginTop: 2, lineHeight: 19 }}>Faites plutôt un QR code modifiable, avec les scans. Gratuit.</Text></View>
+              <View style={{ flex: 1 }}><Text style={{ fontWeight: "800", color: C.nuit, fontSize: 15 }}>Votre lien changera un jour ?</Text><Text style={{ color: C.doux, marginTop: 2, lineHeight: 19 }}>Faites plutôt un QR code modifiable, avec les scans (Pro, 7 jours d'essai gratuits).</Text></View>
               <Icone d={I.fleche} c={C.bleu} />
             </Pressable>
           ) : null}
