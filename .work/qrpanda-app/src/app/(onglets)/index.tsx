@@ -1,4 +1,4 @@
-// Accueil (onglet Créer) : choisir ce qu'on veut partager, le QR code modifiable, et les derniers QR codes.
+// Accueil (onglet Créer) : choisir ce qu'on veut partager, et les derniers QR codes.
 import React, { useEffect, useState } from "react";
 import { ScrollView, View, Text, Pressable, Image, StyleSheet } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -44,12 +44,6 @@ export default function Accueil() {
           </Pressable>
         ); })}
       </View>
-
-      <Pressable accessibilityRole="button" onPress={() => router.navigate("/modifiables")} style={({ pressed }) => [st.mod, pressed && { opacity: 0.9 }]}>
-        <View style={[st.bulle, { backgroundColor: "#fff4d6" }]}><Icone d={I.crayon} c="#b45309" t={24} /></View>
-        <View style={{ flex: 1 }}><Text style={st.tuileT}>{t("modTitre")}</Text><Text style={{ color: C.doux, marginTop: 2, lineHeight: 19 }}>{t("modSous")}</Text></View>
-        <Icone d={I.fleche} c={C.doux} />
-      </Pressable>
 
       {l.length ? (<>
         <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "baseline", marginTop: 8 }}>

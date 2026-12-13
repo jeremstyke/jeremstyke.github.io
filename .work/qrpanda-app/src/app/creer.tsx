@@ -92,14 +92,6 @@ export default function Creer() {
             <Champ label={t("nomCode")} value={nom} onChangeText={setNom} />
           </View>
 
-          {type === "lien" && !cid ? (
-            <Pressable onPress={() => router.navigate("/modifiables")} style={({ pressed }) => [s.carte, { flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: C.pale, opacity: pressed ? 0.85 : 1 }]}>
-              <View style={{ width: 40, height: 40, borderRadius: 12, backgroundColor: C.blanc, alignItems: "center", justifyContent: "center" }}><Icone d={I.crayon} c={C.bleu} /></View>
-              <View style={{ flex: 1 }}><Text style={{ fontWeight: "800", color: C.nuit, fontSize: 15 }}>Votre lien changera un jour ?</Text><Text style={{ color: C.doux, marginTop: 2, lineHeight: 19 }}>Faites plutôt un QR code modifiable, avec les scans.</Text></View>
-              <Icone d={I.fleche} c={C.bleu} />
-            </Pressable>
-          ) : null}
-
           <View style={s.carte}>
             <Text style={s.h2}>{t("styleQR")}</Text>
             <Onglets choix={[["couleurs", t("couleurs")], ["logo", t("tabLogo")], ["forme", t("tabForme")]]} actif={onglet} onChange={setOnglet} />

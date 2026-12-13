@@ -10,8 +10,6 @@ export default function Racine() {
         <Stack.Screen name="(onglets)" options={{ headerShown: false }} />
         <Stack.Screen name="creer" options={{ title: "", headerBackTitle: "Retour" }} />
         <Stack.Screen name="code/[id]" options={{ title: "" }} />
-        <Stack.Screen name="dyn/[id]" options={{ title: "" }} />
-        <Stack.Screen name="dyn/compte" options={{ title: "Mon compte" }} />
       </Stack>
     </>
   );
