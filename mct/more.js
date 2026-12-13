@@ -59,7 +59,6 @@
       + row('code', tt('code_h'), tt('code_s'))
       + '<div class="cd field" id="mrcd" hidden><input id="mrci" maxlength="12" autocapitalize="characters" autocomplete="off" placeholder="' + ec(tt('code_ph')) + '"><button class="ghost sm" id="mrcb">' + ec(tt('code_b')) + '</button></div>'
       + row('faq', T.faq, T.faqs)
-      + row('ie', T.ie || TX.en.ie, T.ies || TX.en.ies)
       + '<button class="ghost" id="mrx" style="width:100%;margin-top:6px">' + ec(T.close) + '</button></div>';
     d.onclick = (e) => { if (e.target === d) { close(); return; } const mr = e.target.closest('[data-mk]'); if (mr && !e.target.closest('[data-mc]') && !mr.querySelector('.msn-ok')) setTimeout(close, 0); };
     document.body.appendChild(d); missions();
@@ -79,7 +78,6 @@
     if (k === 'rch') { close(); const f = G('rchBuy'); if (f) f(); return; }
     if (k === 'prem') { close(); if (window.mctPremium) window.mctPremium(); return; }
     if (k === 'fr') { close(); if (window.mctFriends) window.mctFriends(); return; }
-    if (k === 'ie') { close(); openTg('https://t.me/Idleestatebot?start=src_mct'); return; }
     if (k === 'inv') { close(); const sg = G('shareGame'); if (sg) sg('invite', 0, 'https://t.me/Memecointycoonbot?startapp=r_' + ME.uid, tt('inv_msg')); return; }
     if (k === 'led') { close(); if (go) go('ledger'); return; }
     if (k === 'chn') { close(); if (go) go('chains'); return; }
