@@ -10,7 +10,7 @@
     "splash": {
       "image": "./assets/splash.png",
       "resizeMode": "contain",
-      "backgroundColor": "#123d34"
+      "backgroundColor": "#02300c"
     },
     "ios": {
       "bundleIdentifier": "fr.quioffreaqui.app",
