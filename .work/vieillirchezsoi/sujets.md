@@ -20,7 +20,7 @@
 - [x] personne-agee-n-arrive-plus-a-se-lever-du-fauteuil/ | personne âgée n'arrive plus à se lever du fauteuil | Se déplacer | hauteur d'assise, rehausseur, fauteuil releveur, poignée d'aide au lever, kiné ou ergothérapeute
 - [x] (abandonné le 12 déc 2026, doublon de comment-choisir-siege-de-douche/) siege-de-douche-ou-tabouret/ | siège de douche ou tabouret de douche | Salle de bains | aide au choix juste avant l'achat, selon l'équilibre et la place, renvoi vers le top sièges de douche
 - [x] leve-personne-domicile/ | lève-personne à domicile | Chambre et repos | publié le 12 déc 2026
-- [ ] monte-escalier-credit-impot/ | monte-escalier crédit d'impôt | Se déplacer | crédit d'impôt adaptation du logement et MaPrimeAdapt' seulement si vérifiés sur service-public.fr ou anah.gouv.fr avec la date ; lien vers monte-escalier-prix-aides/
+- [x] monte-escalier-credit-impot/ | monte-escalier crédit d'impôt | Se déplacer | crédit d'impôt adaptation du logement et MaPrimeAdapt' seulement si vérifiés sur service-public.fr ou anah.gouv.fr avec la date ; lien vers monte-escalier-prix-aides/
 - [ ] camera-surveillance-parent-age/ | caméra chez un parent âgé | Sécurité | ce que dit la loi (consentement de la personne, salariés à domicile), alternatives moins intrusives (détecteurs, téléassistance), caméra intérieure si accord
 - [ ] amenager-chambre-personne-agee/ | aménager la chambre d'une personne âgée | Chambre et repos | guide pilier de la pièce : lit, éclairage, barre de lit, chaise percée, relié à tous les tops du thème
 - [ ] prevenir-escarres-domicile/ | escarres prévention à domicile | Chambre et repos | qui est à risque, changer de position, matelas et coussins anti-escarres, quand appeler l'infirmier ; liens vers les tops matelas et coussins

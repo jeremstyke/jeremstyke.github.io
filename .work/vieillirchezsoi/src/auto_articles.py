@@ -2130,7 +2130,7 @@ g("monte-escalier-prix-aides/",
 <p>L'aide principale est <strong>MaPrimeAdapt'</strong>, gérée par l'Anah. Le monte-escalier électrique fait partie des exemples de travaux qu'elle peut financer. Elle s'adresse aux foyers aux revenus modestes ou très modestes, quand une personne du foyer a 70 ans ou plus, ou entre 60 et 69 ans avec une perte d'autonomie évaluée, ou qu'elle est en situation de handicap. L'aide couvre 70 % des travaux pour les ménages très modestes et 50 % pour les ménages modestes, dans la limite de 22 000 € HT de travaux.</p>
 <p>Point important : un accompagnateur (AMO) est obligatoire et la demande se fait avant les travaux, en ligne sur le site France Rénov'. Ne signez pas le devis avant d'avoir lancé la démarche, sous peine de perdre l'aide. Le conseil France Rénov' est joignable au 0 808 800 700 (conseil gratuit).</p>
 <p>Le dossier se dépose en ligne avec des justificatifs scannés (avis d'imposition, devis, pièce d'identité). Si un fichier est refusé parce qu'il est trop lourd, l'outil gratuit <a href="https://pdfdemarches.fr/maprimerenov/">PDF Démarches</a> le réduit à la bonne taille, directement sur votre appareil.</p>
-<p>Selon votre situation, l'APA à domicile, votre caisse de retraite ou les aides locales (mairie, CCAS, département) peuvent aussi compléter. Tout est détaillé dans notre guide des <a href="{R}aides-adapter-logement-senior/">aides pour adapter le logement d'un senior</a>.</p>
+<p>Selon votre situation, l'APA à domicile, votre caisse de retraite ou les aides locales (mairie, CCAS, département) peuvent aussi compléter. Tout est détaillé dans notre guide des <a href="{R}aides-adapter-logement-senior/">aides pour adapter le logement d'un senior</a>. Et si vous comptiez sur le crédit d'impôt, lisez d'abord <a href="{R}monte-escalier-credit-impot/">ce qui change en 2026 pour le crédit d'impôt monte-escalier</a>.</p>
 <h2>En attendant, ou en complément : sécuriser l'escalier</h2>
 <p>Un monte-escalier ne règle pas tout. La personne continue souvent à descendre quelques marches à pied, et les autres membres du foyer utilisent l'escalier. Quelques équipements simples réduisent le risque de chute :</p>
 <ul>
@@ -5317,3 +5317,70 @@ g("leve-personne-domicile/",
        ("Quelle différence entre un lève-personne et un verticalisateur ?", "Le lève-personne soulève entièrement la personne dans une sangle. Le verticalisateur l'aide à passer de assis à debout, pieds posés sur une plateforme : il ne convient que si elle peut encore prendre appui sur ses jambes."),
        ("Peut-on garder la sangle sous la personne toute la journée ?", "Non. Le guide de la Cramif rappelle qu'une sangle laissée en permanence expose aux escarres et à l'inconfort. On la retire après chaque transfert.")],
   short="Lève-personne", cat="Chambre et repos")
+
+AUTO_META['monte-escalier-credit-impot/'] = ('🧾', 'sable')
+g("monte-escalier-credit-impot/",
+  "Monte-escalier et crédit d'impôt : ce qui change en 2026",
+  "Monte-escalier et crédit d'impôt : ce qui change en 2026, et les aides qui restent",
+  "Le crédit d'impôt pour un monte-escalier est supprimé pour les dépenses payées en 2026. Ce qui reste possible pour 2025, et les aides à demander à la place.",
+  """
+<p><strong>En bref</strong> : le crédit d'impôt pour l'adaptation du logement à la perte d'autonomie est supprimé pour les dépenses payées à partir du 1er janvier 2026, selon service-public.gouv.fr. Un monte-escalier payé en 2026 n'y ouvre donc plus droit. Si vous l'avez payé en 2025, vous pouvez encore le déclarer au printemps 2026 (25 % de la dépense, dans la limite de 5 000 € pour une personne seule ou 10 000 € pour un couple, sous conditions). Pour un projet aujourd'hui, l'aide à regarder est MaPrimeAdapt'.</p>
+<p>Beaucoup d'articles parlent encore de ce crédit d'impôt comme s'il existait toujours. Chez Vieillir chez soi, nous avons relu les pages officielles pour vous dire précisément où vous en êtes, selon la date à laquelle vous avez payé votre monte-escalier.</p>
+<p><em>Informations vérifiées le 13 décembre 2026 sur service-public.gouv.fr (page vérifiée le 15 avril 2026) et impots.gouv.fr (pages modifiées en avril et juillet 2026). Les règles fiscales changent : confirmez votre situation auprès de votre centre des impôts.</em></p>
+{CTA}
+
+<h2>Votre situation selon la date de paiement</h2>
+<table>
+<thead><tr><th>Monte-escalier payé...</th><th>Crédit d'impôt</th><th>Ce que vous pouvez faire</th></tr></thead>
+<tbody>
+<tr><td>En 2025 ou avant</td><td>Possible, sous conditions</td><td>Déclarer la dépense de 2025 en 2026, case 7WI de la déclaration 2042 RICI</td></tr>
+<tr><td>En 2026</td><td>Non, supprimé</td><td>Pas de crédit d'impôt ; MaPrimeAdapt' si la demande a été faite avant les travaux</td></tr>
+<tr><td>Projet à venir</td><td>Non</td><td>Monter un dossier MaPrimeAdapt' avant de signer, et chercher les aides locales</td></tr>
+</tbody>
+</table>
+<p>C'est bien la date de paiement qui compte. Service-public.gouv.fr est clair : « Vous ne pouvez pas bénéficier du crédit d'impôt pour vos dépenses payées en 2026. » Impots.gouv.fr précise de son côté que le crédit s'applique aux dépenses payées jusqu'au 31 décembre 2025, et que les travaux devaient être réalisés et facturés par une même entreprise au plus tard à cette date.</p>
+
+<h2>Vous avez payé votre monte-escalier en 2025 : les conditions</h2>
+<p>Pour une dépense payée en 2025, le crédit d'impôt reste valable sur votre déclaration de 2026. Voici les règles indiquées par service-public.gouv.fr et impots.gouv.fr.</p>
+<h3>Qui y a droit ?</h3>
+<p>Le logement doit être votre résidence principale, et vous devez être domicilié fiscalement en France. Vous pouvez en être propriétaire, locataire (avec l'accord préalable du bailleur) ou occupant à titre gratuit. Il faut aussi qu'une personne du foyer soit :</p>
+<ul>
+<li>âgée de 60 ans ou plus avec une perte d'autonomie la classant en GIR 1 à 4 (la grille utilisée pour l'APA) ;</li>
+<li>ou titulaire d'un taux d'incapacité d'au moins 50 %, reconnu par la CDAPH.</li>
+</ul>
+<p>Des conditions de revenus s'appliquent aussi : impots.gouv.fr publie un tableau de plafonds selon le nombre de parts. Vérifiez-le avec votre avis d'imposition.</p>
+<h3>Le monte-escalier est-il dans la liste ?</h3>
+<p>La liste des équipements est limitative (article 18 ter de l'annexe IV du code général des impôts). Le mot « monte-escalier » n'y figure pas tel quel. On y trouve en revanche un « élévateur à déplacement incliné spécialement conçu pour le déplacement d'une personne handicapée », ainsi que les plateformes élévatrices verticales. C'est cette ligne qui peut correspondre à votre appareil. Demandez à l'installateur de faire figurer sur la facture la désignation exacte de l'équipement, et en cas de doute, posez la question à votre centre des impôts avant de déclarer.</p>
+<h3>Combien et comment le déclarer ?</h3>
+<p>Le crédit est de 25 % des dépenses (équipement et main-d'œuvre, sans les frais financiers). Le plafond est de 5 000 € pour une personne seule et 10 000 € pour un couple marié ou pacsé, majoré de 400 € par personne à charge, et il s'apprécie sur 5 années consécutives. Le monte-escalier devait être fourni et installé par la même entreprise, avec une facture détaillée. Si vous avez reçu une aide pour la même dépense, vous devez la déduire du montant déclaré.</p>
+<p>La dépense payée en 2025 se déclare case 7WI de la déclaration complémentaire 2042 RICI. Gardez la facture : elle doit indiquer l'adresse des travaux, leur nature, la date de paiement, et la désignation et le prix de chaque équipement.</p>
+<p>Attention, service-public.gouv.fr rappelle aussi qu'on ne peut pas cumuler le crédit d'impôt et MaPrimeAdapt' pour les mêmes travaux.</p>
+
+<h2>Vous avez un projet en 2026 : les aides qui restent</h2>
+<h3>MaPrimeAdapt', l'aide principale</h3>
+<p>MaPrimeAdapt', gérée par l'Anah, peut financer un monte-escalier électrique. Elle vise les foyers aux revenus modestes ou très modestes, quand une personne du foyer a 70 ans ou plus, ou entre 60 et 69 ans avec une perte d'autonomie évaluée, ou est en situation de handicap. Elle couvre 70 % des travaux pour les ménages très modestes et 50 % pour les ménages modestes, dans la limite de 22 000 € HT de travaux (informations vérifiées en novembre 2026 sur service-public.gouv.fr).</p>
+<p>La règle d'or : la demande se fait avant les travaux, avec un accompagnateur obligatoire. Ne signez pas le devis avant d'avoir lancé la démarche sur le site France Rénov'. Le détail des prix, des types d'appareils et du dossier est dans notre guide <a href="{R}monte-escalier-prix-aides/">monte-escalier : prix et aides</a>.</p>
+<h3>Les autres pistes</h3>
+<p>Selon votre situation, l'APA à domicile, votre caisse de retraite, le département, la mairie ou le CCAS peuvent compléter. Notre page sur les <a href="{R}ccas-aides-personnes-agees/">aides du CCAS pour les personnes âgées</a> explique comment les solliciter, et notre guide des <a href="{R}aides-adapter-logement-senior/">aides pour adapter le logement d'un senior</a> fait le tour des dispositifs.</p>
+<p>Pensez aussi aux solutions moins coûteuses quand un monte-escalier n'est pas encore indispensable, ou en complément : une seconde main courante, des nez de marche antidérapants, un éclairage automatique. Elles ne demandent ni dossier ni travaux lourds.</p>
+<p><a href="{AMZ:main courante escalier}" """ + A + """>Voir les mains courantes d'escalier</a></p>
+<p><a href="{AMZ:nez de marche antidérapant}" """ + A + """>Voir les nez de marche antidérapants</a></p>
+<p><a href="{AMZ:éclairage escalier LED détecteur de mouvement}" """ + A + """>Voir les éclairages d'escalier à détecteur</a></p>
+<p>Pour un besoin temporaire, après une opération par exemple, la location d'un monte-escalier droit peut aussi éviter un gros achat. Pour les autres pièges de la maison, voyez notre guide pour <a href="{R}amenager-logement-personne-agee/">aménager le logement pièce par pièce</a>.</p>
+
+<h2>Les pièges à éviter</h2>
+<ul>
+<li><strong>Croire un vendeur qui promet le crédit d'impôt en 2026</strong> : pour une dépense payée cette année, il n'existe plus.</li>
+<li><strong>Signer avant de demander MaPrimeAdapt'</strong> : l'aide est perdue si les travaux ont commencé avant le dépôt du dossier.</li>
+<li><strong>Acheter l'appareil d'un côté et le faire poser de l'autre</strong> : pour 2025, le crédit exigeait une seule entreprise qui fournit et installe.</li>
+<li><strong>Perdre la facture</strong> : l'administration peut la demander pendant plusieurs années.</li>
+<li><strong>Oublier l'avis d'un professionnel</strong> : un ergothérapeute ou le médecin traitant peut confirmer que le monte-escalier est la bonne réponse, plutôt qu'une chambre au rez-de-chaussée.</li>
+</ul>
+
+<p class="sources"><strong>Sources</strong> : <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F10752" target="_blank" rel="noopener">Service-Public, crédit d'impôt pour travaux d'adaptation du logement à la perte d'autonomie</a> ; <a href="https://www.impots.gouv.fr/particulier/aide-la-personne" target="_blank" rel="noopener">impots.gouv.fr, aide à la personne</a> ; <a href="https://impots.gouv.fr/particulier/questions/jai-paye-des-travaux-dequipements-specifiques-lies-la-dependance-pour-moi-ou" target="_blank" rel="noopener">impots.gouv.fr, équipements liés à la dépendance</a> ; <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F37501" target="_blank" rel="noopener">Service-Public, MaPrimeAdapt'</a> (vérifié le 13 décembre 2026)</p>
+""",
+  faq=[("Le crédit d'impôt pour un monte-escalier existe-t-il en 2026 ?", "Non. Selon service-public.gouv.fr, le crédit d'impôt pour l'adaptation du logement à la perte d'autonomie est supprimé pour les dépenses payées à partir du 1er janvier 2026. Seules les dépenses payées jusqu'au 31 décembre 2025 peuvent encore être déclarées."),
+       ("Comment déclarer un monte-escalier payé en 2025 ?", "Sur la déclaration de revenus 2026, case 7WI de la déclaration complémentaire 2042 RICI, en indiquant le coût payé en 2025. Le crédit est de 25 %, dans la limite de 5 000 € pour une personne seule et 10 000 € pour un couple, sous conditions d'âge, d'autonomie ou de handicap et de revenus."),
+       ("Quelle aide pour un monte-escalier en 2026 ?", "Principalement MaPrimeAdapt' de l'Anah, pour les foyers aux revenus modestes ou très modestes. Elle couvre 50 % ou 70 % des travaux selon les revenus, et la demande doit être faite avant les travaux, avec un accompagnateur."),
+       ("Peut-on cumuler le crédit d'impôt et MaPrimeAdapt' ?", "Non. Service-public.gouv.fr indique qu'on ne peut pas bénéficier à la fois du crédit d'impôt et de la prime pour les mêmes dépenses.")],
+  short="Monte-escalier crédit d'impôt", cat="Se déplacer")
