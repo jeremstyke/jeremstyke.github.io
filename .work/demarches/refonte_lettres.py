@@ -76,9 +76,7 @@ PIED = ('<footer><div class="wrap">\n<nav class="pied-portes" aria-label="Rubriq
         '<nav class="pied-site" aria-label="Le site"><a href="/a-propos/">À propos</a><a href="mailto:contact@pdfdemarches.fr" rel="noopener">Contact</a>'
         '<a href="/mentions-legales/">Mentions légales</a><a href="/confidentialite/">Confidentialité</a><a href="/conditions-de-vente/">Conditions de vente</a>'
         '<a href="#" onclick="if(window.cvlCookies)cvlCookies();return false">Cookies</a></nav>\n'
-        '<p class="freres" style="margin:14px 0 0;font-size:14px">Nos autres sites : <a href="https://qui-offre-a-qui.fr/?src=demarches">Qui offre à qui</a>, '
-        'le tirage au sort de cadeaux gratuit et sans compte, et <a href="https://qrcodegratuit.org/?utm_source=pdfdemarches">QR Code Gratuit</a>, '
-        'pour créer un QR code gratuit qui n\'expire jamais.</p>\n'
+        '<p class="freres" style="margin:14px 0 0;font-size:14px">Nos autres sites : <a href="https://cvlibre.com/?src=pdfdemarches">CVLibre</a>, le créateur de CV gratuit, <a href="https://qrcodegratuit.org/?src=pdfdemarches">QR Code Gratuit</a>, des QR codes qui n'expirent jamais et <a href="https://qui-offre-a-qui.fr/?src=pdfdemarches">Qui offre à qui</a>, le tirage au sort de cadeaux.</p>\n'
         '<p class="disclaimer">PDF Démarches propose des modèles de lettres gratuits. Il n\'est affilié à aucune administration ni entreprise. '
         'Un modèle aide à rédiger un courrier, il ne remplace pas un conseil juridique : vérifiez les règles qui s\'appliquent à votre situation. '
         'Les lettres sont créées sur votre appareil et ne sont pas envoyées sur nos serveurs.</p>\n</div></footer>')
