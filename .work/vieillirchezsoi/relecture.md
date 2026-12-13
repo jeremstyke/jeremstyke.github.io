@@ -49,3 +49,7 @@ Remise à niveau des anciennes pages : aucune page publiée il y a plus de 3 sem
 ## Relecture du 6 déc 2026 (entretien du dimanche)
 Pages relues (5) : carte-mobilite-inclusion-senior/, planche-de-bain/, pince-de-prehension/, cadeau-personne-agee-qui-a-tout/, barre-d-appui-salle-de-bain/. Longueur, bloc Sources, liens Amazon, FAQ, aucun tiret long ni tournure creuse : RAS. Faits de la CMI cohérents avec monparcourshandicap.gouv.fr. Correction : description de cadeau-personne-agee-qui-a-tout/ ramenée à 156 caractères (164 avant).
 Remise à niveau : canne-de-marche/ (publiée le 15 nov, 40 impressions, 0 clic) : ajout du bloc Sources (Mon Parcours Handicap, prise en charge des aides techniques). Trace dans REFRESH.md.
+
+## 13 déc 2026 (entretien du dimanche)
+- 6 pages de la semaine contrôlées (en ligne, bloc Sources, liens Amazon, tics d'écriture, tirets) : monte-escalier-credit-impot, leve-personne-domicile, personne-agee-n-arrive-plus-a-se-lever-du-fauteuil, quel-deambulateur-apres-une-chute, arreter-de-conduire-personne-agee, tricycle-ou-scooter-electrique-senior.
+- Bloc Sources ajouté sur personne-agee-n-arrive-plus-a-se-lever-du-fauteuil (CNSA, guide Bouger en toute sérénité).

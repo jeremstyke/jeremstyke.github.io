@@ -5248,6 +5248,7 @@ g("personne-agee-n-arrive-plus-a-se-lever-du-fauteuil/",
 <li><strong>Tirer la personne par les bras</strong> pour l'aider : risque de douleur à l'épaule et de chute pour vous deux.</li>
 <li><strong>Attendre</strong> : plus on se lève peu, plus on perd de force. Agir tôt permet souvent de garder son autonomie plus longtemps.</li>
 </ul>
+<p class="sources"><strong>Sources</strong> : <a href="https://www.pour-les-personnes-agees.gouv.fr/preserver-son-autonomie/preserver-son-autonomie-et-sa-sante/comment-prevenir-les-risques-de-chutes-chez-les-personnes-agees" target="_blank" rel="noopener">Pour les personnes âgées (CNSA), prévenir les risques de chutes</a>, <a href="https://www.pour-les-personnes-agees.gouv.fr/preserver-son-autonomie/preserver-son-autonomie-et-sa-sante/prevenir-les-chutes-un-nouveau-guide-est-disponible" target="_blank" rel="noopener">guide « Bouger en toute sérénité » des caisses de retraite et de Santé publique France</a>. Vérifié le 13 décembre 2026.</p>
 <p>Chez Vieillir chez soi, nous conseillons de commencer par le plus simple, de faire vérifier le geste par un professionnel, et de garder le fauteuil releveur pour le moment où il devient vraiment nécessaire.</p>
 """,
   faq=[("Pourquoi une personne âgée n'arrive plus à se lever de son fauteuil ?", "Le plus souvent à cause d'une perte de force dans les cuisses, de douleurs articulaires ou d'un fauteuil trop bas et trop mou. Si la difficulté apparaît brusquement, il faut consulter le médecin, car elle peut révéler un problème de santé."),

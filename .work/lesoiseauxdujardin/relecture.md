@@ -28,3 +28,6 @@ Remise à niveau des anciennes pages : aucune page publiée il y a plus de 3 sem
 ## Relecture du 6 déc 2026 (entretien du dimanche)
 Pages relues (4, seules pages de la semaine) : verdier-d-europe/, sittelle-torchepot/, martin-pecheur/, mangeoire-connectee-cadeau-noel/. Bloc Sources présent, liens Amazon, FAQ, aucun tiret long : RAS.
 Remise à niveau des 3 pages de plus de 3 semaines avec impressions et peu de clics : quelles-graines-pour-les-oiseaux/ (237 impressions, 2 clics), installer-un-nichoir/ (40, 0), comment-choisir-mangeoire-connectee/ (36, 0) : faits recoupés avec les fiches LPO, bloc Sources ajouté (il manquait). Trace dans REFRESH.md.
+
+## 13 déc 2026 (entretien du dimanche)
+- 2 pages de la semaine contrôlées (en ligne, bloc Sources, liens Amazon, tics, tirets) : abri-pour-oiseaux-en-hiver, oiseau-qui-chante-la-nuit. Rien à corriger.
