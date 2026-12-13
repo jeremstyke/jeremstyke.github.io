@@ -4,6 +4,7 @@
 import React, { createContext, useContext, useEffect, useRef, useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useIAP } from "expo-iap";
+import { setApple } from "./dyn";
 
 export const PRO_MENSUEL = "fr.qrcodegratuit.panda.pro.mensuel";
 export const PRO_ANNUEL = "fr.qrcodegratuit.panda.pro.annuel";
@@ -27,6 +28,7 @@ export function ProProvider({ children }: { children: React.ReactNode }) {
   const attente = useRef<((m: string) => void) | null>(null);
   const iap = useIAP({
     onPurchaseSuccess: async (p) => {
+      if ((p as any).purchaseToken) setApple(String((p as any).purchaseToken));
       try { await iap.finishTransaction({ purchase: p, isConsumable: false }); } catch {}
       await marquer(true); setOccupe(false);
       attente.current?.(""); attente.current = null;
@@ -50,7 +52,9 @@ export function ProProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (!iap.connected) return;
-    marquer(iap.activeSubscriptions.some((s) => s.isActive && SKUS.includes(String(s.productId))));
+    const actif = iap.activeSubscriptions.find((s) => s.isActive && SKUS.includes(String(s.productId)));
+    if (actif?.purchaseToken) setApple(String(actif.purchaseToken));
+    marquer(!!actif);
   }, [iap.activeSubscriptions, iap.connected]);
 
   const offres: Record<string, Offre> = {};
