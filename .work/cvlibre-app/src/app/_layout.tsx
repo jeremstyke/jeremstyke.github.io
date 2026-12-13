@@ -4,11 +4,13 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import { useEffect } from "react";
 import { demarrerSync } from "../lib/sync";
 import { C } from "../lib/theme";
+import { ProProvider } from "../lib/pro";
 
 export default function Layout() {
   useEffect(() => { demarrerSync(); }, []);
   return (
     <SafeAreaProvider>
+      <ProProvider>
       <StatusBar style="dark" />
       <Stack screenOptions={{ headerStyle: { backgroundColor: C.fond }, headerShadowVisible: false, headerTintColor: C.bleu, headerTitleStyle: { color: C.encre, fontWeight: "800" }, contentStyle: { backgroundColor: C.fond }, headerBackButtonDisplayMode: "minimal" }}>
         <Stack.Screen name="index" options={{ headerShown: false }} />
@@ -16,7 +18,9 @@ export default function Layout() {
         <Stack.Screen name="apercu" options={{ title: "Aperçu" }} />
         <Stack.Screen name="lettre" options={{ title: "Lettre de motivation" }} />
         <Stack.Screen name="compte" options={{ title: "Mes CV et lettres" }} />
+        <Stack.Screen name="pro" options={{ title: "CVLibre Pro" }} />
       </Stack>
+      </ProProvider>
     </SafeAreaProvider>
   );
 }

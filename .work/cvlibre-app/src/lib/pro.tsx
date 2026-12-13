@@ -1,0 +1,62 @@
+// CVLibre Pro : achat unique Apple (2,99 €) qui débloque les 8 modèles et les 8 couleurs (et le reste de la Pro au fil des versions).
+// Produit à créer dans App Store Connect : achat intégré « non consommable » avec cet identifiant.
+import React, { createContext, useContext, useEffect, useRef, useState } from "react";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useIAP } from "expo-iap";
+
+export const PRO_ID = "com.cvlibre.app.pro";
+const CLE = "cvlibre.pro";
+
+type Ctx = { pro: boolean; prix: string; acheter: () => Promise<string>; restaurer: () => Promise<boolean>; occupe: boolean };
+const ProCtx = createContext<Ctx>({ pro: false, prix: "", acheter: async () => "", restaurer: async () => false, occupe: false });
+export const usePro = () => useContext(ProCtx);
+
+export function ProProvider({ children }: { children: React.ReactNode }) {
+  const [pro, setPro] = useState(false), [occupe, setOccupe] = useState(false);
+  const attente = useRef<((m: string) => void) | null>(null);
+  const iap = useIAP({
+    onPurchaseSuccess: async (p) => {
+      try { await iap.finishTransaction({ purchase: p, isConsumable: false }); } catch {}
+      if (String(p.productId) === PRO_ID) await marquer(true);
+      setOccupe(false); attente.current?.(""); attente.current = null;
+    },
+    onPurchaseError: (e: any) => {
+      setOccupe(false);
+      attente.current?.(String(e?.code || "").includes("cancel") ? "" : "L'achat n'a pas abouti. Réessayez.");
+      attente.current = null;
+    },
+  });
+  async function marquer(v: boolean) { setPro(v); try { await AsyncStorage.setItem(CLE, v ? "1" : "0"); } catch {} }
+
+  useEffect(() => { AsyncStorage.getItem(CLE).then((v) => { if (v === "1") setPro(true); }).catch(() => {}); }, []);
+  useEffect(() => {
+    if (!iap.connected) return;
+    iap.fetchProducts({ skus: [PRO_ID], type: "in-app" }).catch(() => {});
+    iap.getAvailablePurchases().catch(() => {});
+  }, [iap.connected]);
+  useEffect(() => {
+    if (iap.availablePurchases.some((p) => String(p.productId) === PRO_ID)) marquer(true);
+  }, [iap.availablePurchases]);
+
+  const prix = (iap.products as any[]).find((p) => p.id === PRO_ID)?.displayPrice || "2,99 €";
+
+  async function acheter() {
+    if (!iap.connected) return "Connexion à l'App Store impossible. Réessayez.";
+    setOccupe(true);
+    return new Promise<string>((res) => {
+      attente.current = res;
+      iap.requestPurchase({ request: { apple: { sku: PRO_ID } }, type: "in-app" }).catch(() => { setOccupe(false); attente.current = null; res("L'achat n'a pas abouti. Réessayez."); });
+    });
+  }
+  async function restaurer() {
+    setOccupe(true);
+    let ok = false;
+    try { await iap.restorePurchases(); } catch {}
+    try { await iap.getAvailablePurchases(); } catch {}
+    ok = iap.availablePurchases.some((p) => String(p.productId) === PRO_ID);
+    if (ok) await marquer(true);
+    setOccupe(false);
+    return ok || pro;
+  }
+  return <ProCtx.Provider value={{ pro, prix, acheter, restaurer, occupe }}>{children}</ProCtx.Provider>;
+}
