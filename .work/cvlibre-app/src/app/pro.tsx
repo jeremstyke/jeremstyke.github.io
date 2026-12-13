@@ -1,4 +1,4 @@
-// Écran CVLibre Pro : achat unique, sans abonnement.
+// Écran CVLibre+ : achat unique, sans abonnement.
 import { router } from "expo-router";
 import { useState } from "react";
 import { Alert, Linking, ScrollView, Text, View } from "react-native";
@@ -15,16 +15,16 @@ export default function Pro() {
   return (
     <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
       <View style={{ backgroundColor: C.bleu, borderRadius: 22, padding: 20, marginBottom: 16 }}>
-        <Text style={{ color: "#c9d6ff", fontSize: 13, fontWeight: "800", letterSpacing: 0.5 }}>CVLIBRE PRO</Text>
+        <Text style={{ color: "#c9d6ff", fontSize: 13, fontWeight: "800", letterSpacing: 0.5 }}>CVLIBRE+</Text>
         <Text style={{ color: "#fff", fontSize: 23, fontWeight: "900", marginTop: 4, lineHeight: 28 }}>Tous les modèles et toutes les couleurs, pour {prix}</Text>
       </View>
-      {pro ? <Carte><Text style={{ fontSize: 17, fontWeight: "800", color: C.encre }}>CVLibre Pro est activé</Text><Aide style={{ marginTop: 4 }}>Merci ! Tous les modèles et toutes les couleurs sont débloqués.</Aide></Carte> : null}
+      {pro ? <Carte><Text style={{ fontSize: 17, fontWeight: "800", color: C.encre }}>CVLibre+ est activé</Text><Aide style={{ marginTop: 4 }}>Merci ! Tous les modèles et toutes les couleurs sont débloqués.</Aide></Carte> : null}
       <Carte>
         {AVANTAGES.map((a) => <Text key={a} style={{ fontSize: 16, color: C.encre, lineHeight: 26 }}>✓  {a}</Text>)}
       </Carte>
       {!pro ? <Bouton titre={occupe ? "Un instant…" : "Débloquer pour " + prix} onPress={go} desactive={occupe} /> : null}
       {err ? <Aide style={{ color: C.rouge, textAlign: "center", marginTop: 10 }}>{err}</Aide> : null}
-      <Bouton titre="Restaurer mes achats" type="lien" onPress={async () => { const ok = await restaurer(); Alert.alert(ok ? "Achat retrouvé" : "Aucun achat trouvé", ok ? "CVLibre Pro est activé." : "Aucun achat CVLibre Pro sur ce compte Apple."); }} style={{ marginTop: 10 }} />
+      <Bouton titre="Restaurer mes achats" type="lien" onPress={async () => { const ok = await restaurer(); Alert.alert(ok ? "Achat retrouvé" : "Aucun achat trouvé", ok ? "CVLibre+ est activé." : "Aucun achat CVLibre+ sur ce compte Apple."); }} style={{ marginTop: 10 }} />
       <Aide style={{ textAlign: "center", marginTop: 12, fontSize: 12 }}>Paiement unique débité sur votre compte Apple. Pas d'abonnement.</Aide>
       <View style={{ flexDirection: "row", justifyContent: "center", gap: 18, marginTop: 8 }}>
         <Text style={{ color: C.encre2, fontSize: 12, textDecorationLine: "underline" }} onPress={() => Linking.openURL("https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")}>Conditions d'utilisation</Text>

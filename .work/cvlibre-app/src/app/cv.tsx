@@ -88,14 +88,14 @@ export default function EcranCV() {
           <Text style={{ fontSize: 17, fontWeight: "800", color: C.encre, marginBottom: 10 }}>Modèle</Text>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 12 }}>
             {TEMPLATES_TOUS.map(([k, n]) => { const verrou = !pro && !TEMPLATES.some(([g]) => g === k); return (
-              <Pressable key={k} accessibilityRole="button" accessibilityLabel={n + (verrou ? ", CVLibre Pro" : "")} accessibilityState={{ selected: cv.tpl === k }} onPress={() => verrou ? router.push("/pro") : maj({ tpl: k })} style={{ paddingHorizontal: 16, minHeight: 42, justifyContent: "center", borderRadius: 21, marginRight: 8, borderWidth: 2, borderColor: C.bleu, backgroundColor: cv.tpl === k ? C.bleu : C.blanc }}>
+              <Pressable key={k} accessibilityRole="button" accessibilityLabel={n + (verrou ? ", CVLibre+" : "")} accessibilityState={{ selected: cv.tpl === k }} onPress={() => verrou ? router.push("/pro") : maj({ tpl: k })} style={{ paddingHorizontal: 16, minHeight: 42, justifyContent: "center", borderRadius: 21, marginRight: 8, borderWidth: 2, borderColor: C.bleu, backgroundColor: cv.tpl === k ? C.bleu : C.blanc }}>
                 <Text style={{ color: cv.tpl === k ? C.blanc : C.bleu, fontWeight: "700", fontSize: 15 }}>{verrou ? "🔒 " : ""}{n}</Text>
               </Pressable>
             ); })}
           </ScrollView>
           <View style={{ flexDirection: "row", gap: 8, flexWrap: "wrap" }}>
             {COULEURS_TOUTES.map(([c, n]) => { const verrou = !pro && !COULEURS.some(([g]) => g === c); return (
-              <Pressable key={c} accessibilityRole="button" accessibilityLabel={"Couleur " + n + (verrou ? ", CVLibre Pro" : "")} accessibilityState={{ selected: cv.accent === c }} onPress={() => verrou ? router.push("/pro") : maj({ accent: c })} style={{ width: 34, height: 34, borderRadius: 17, backgroundColor: c, borderWidth: cv.accent === c ? 3 : 0, borderColor: C.encre, alignItems: "center", justifyContent: "center", opacity: verrou ? 0.55 : 1 }}>{verrou ? <Text style={{ fontSize: 12 }}>🔒</Text> : null}</Pressable>
+              <Pressable key={c} accessibilityRole="button" accessibilityLabel={"Couleur " + n + (verrou ? ", CVLibre+" : "")} accessibilityState={{ selected: cv.accent === c }} onPress={() => verrou ? router.push("/pro") : maj({ accent: c })} style={{ width: 34, height: 34, borderRadius: 17, backgroundColor: c, borderWidth: cv.accent === c ? 3 : 0, borderColor: C.encre, alignItems: "center", justifyContent: "center", opacity: verrou ? 0.55 : 1 }}>{verrou ? <Text style={{ fontSize: 12 }}>🔒</Text> : null}</Pressable>
             ); })}
           </View>
         </Carte>

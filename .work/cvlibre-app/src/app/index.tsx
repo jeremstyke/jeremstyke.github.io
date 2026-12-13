@@ -70,7 +70,7 @@ export default function Accueil() {
       </View>
 
       <Avis />
-      <Bouton titre="CVLibre Pro : tous les modèles et couleurs" type="lien" onPress={() => router.push("/pro")} style={{ marginTop: 8 }} />
+      <Bouton titre="CVLibre+ : tous les modèles et couleurs" type="lien" onPress={() => router.push("/pro")} style={{ marginTop: 8 }} />
       <Contact style={{ marginTop: 8 }} />
       <Aide style={{ textAlign: "center", marginTop: 22 }}>Tout reste sur votre téléphone, sauf ce que vous choisissez de sauvegarder.</Aide>
     </ScrollView>
