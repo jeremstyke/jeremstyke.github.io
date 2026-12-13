@@ -1,0 +1,63 @@
+{
+  "expo": {
+    "name": "QR Code Panda",
+    "slug": "qrcodepanda",
+    "scheme": "qrcodepanda",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "bundleIdentifier": "fr.qrcodegratuit.panda",
+      "supportsTablet": true,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSCameraUsageDescription": "La caméra sert à scanner les QR codes.",
+        "NSPhotoLibraryUsageDescription": "L'accès aux photos sert à choisir un logo pour ton QR code.",
+        "NSPhotoLibraryAddUsageDescription": "L'accès aux photos sert à enregistrer tes QR codes.",
+        "CFBundleAllowMixedLocalizations": true
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-localization",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "La caméra sert à scanner les QR codes."
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "L'accès aux photos sert à enregistrer tes QR codes.",
+          "savePhotosPermission": "L'accès aux photos sert à enregistrer tes QR codes."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "L'accès aux photos sert à choisir un logo pour ton QR code."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": false
+    },
+    "owner": "folka",
+    "extra": {
+      "eas": {
+        "projectId": "9bfd009f-d835-4c8e-868f-79e247afa375"
+      }
+    }
+  }
+}

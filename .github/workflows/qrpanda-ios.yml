@@ -1,0 +1,78 @@
+# Appli iPhone QR Code Panda : fabrique l'appli sur les serveurs d'Expo (EAS) et l'envoie sur TestFlight.
+# Lancement à la main : onglet Actions > "Appli iPhone QR Code Panda" > Run workflow.
+# Secrets à ajouter par Jeremy (Settings > Secrets and variables > Actions), jamais dans le code :
+#   EXPO_TOKEN          jeton d'accès Expo (compte folka)
+#   ASC_KEY_ID          identifiant de la clé App Store Connect
+#   (Issuer ID App Store Connect écrit en clair ci-dessous, ce n'est pas un secret)
+#   ASC_KEY_P8          contenu complet du fichier .p8 de la clé
+#   (Team ID Apple UTWPPGDHB5 écrit en clair ci-dessous, ce n'est pas un secret)
+name: Appli iPhone QR Code Panda
+on:
+  workflow_dispatch:
+    inputs:
+      envoyer:
+        description: "Envoyer sur TestFlight après la fabrication"
+        type: boolean
+        default: true
+      seulement_envoyer:
+        description: "Ne rien fabriquer, envoyer le dernier build sur TestFlight"
+        type: boolean
+        default: false
+jobs:
+  ios:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: .work/qrpanda-app
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      EXPO_ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      EXPO_ASC_ISSUER_ID: 115b0a76-a046-4ed2-a27a-64c1b4d82daa
+      EXPO_APPLE_TEAM_ID: UTWPPGDHB5
+      EXPO_APPLE_TEAM_TYPE: INDIVIDUAL
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Vérifier les secrets
+        run: |
+          for v in EXPO_TOKEN EXPO_ASC_KEY_ID EXPO_ASC_ISSUER_ID EXPO_APPLE_TEAM_ID; do
+            if [ -z "${!v}" ]; then echo "::error::Secret manquant pour $v"; exit 1; fi
+          done
+      - name: Clé App Store Connect
+        env:
+          P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          # Remet la clé au bon format (le copier-coller depuis un iPhone met souvent tout sur une ligne)
+          python3 - <<'PY'
+          import os, re, textwrap
+          t = os.environ["P8"]
+          corps = re.sub(r"-----(BEGIN|END)[A-Z ]*-----", "", t)
+          corps = re.sub(r"[^A-Za-z0-9+/=]", "", corps)
+          print("Clé : en-tête présent" if "BEGIN" in t else "::warning::Clé sans en-tête BEGIN", "| longueur base64 :", len(corps))
+          open(os.environ["RUNNER_TEMP"] + "/asc.p8", "w").write("-----BEGIN PRIVATE KEY-----\n" + "\n".join(textwrap.wrap(corps, 64)) + "\n-----END PRIVATE KEY-----\n")
+          PY
+          echo "EXPO_ASC_API_KEY_PATH=$RUNNER_TEMP/asc.p8" >> "$GITHUB_ENV"
+      - run: npm ci
+      - name: Lier le projet Expo
+        run: npx --yes eas-cli@latest init --non-interactive --force
+      - name: Certificats Apple (créés la première fois, gardés ensuite chez Expo)
+        run: |
+          pip install --quiet pexpect
+          python3 tools/credentials_auto.py
+      - name: Envoyer le dernier build sur TestFlight
+        if: ${{ inputs.seulement_envoyer }}
+        run: |
+          node -e 'const f="eas.json",j=require("./"+f),e=process.env;Object.assign(j.submit.production.ios,{ascApiKeyPath:e.EXPO_ASC_API_KEY_PATH,ascApiKeyIssuerId:e.EXPO_ASC_ISSUER_ID,ascApiKeyId:e.EXPO_ASC_KEY_ID});require("fs").writeFileSync(f,JSON.stringify(j,null,2))'
+          npx --yes eas-cli@latest submit --platform ios --profile production --latest --non-interactive
+      - name: Fabriquer (et envoyer sur TestFlight)
+        if: ${{ !inputs.seulement_envoyer }}
+        run: |
+          node -e 'const f="eas.json",j=require("./"+f),e=process.env;Object.assign(j.submit.production.ios,{ascApiKeyPath:e.EXPO_ASC_API_KEY_PATH,ascApiKeyIssuerId:e.EXPO_ASC_ISSUER_ID,ascApiKeyId:e.EXPO_ASC_KEY_ID});require("fs").writeFileSync(f,JSON.stringify(j,null,2))'
+          if [ "${{ inputs.envoyer }}" = "true" ]; then
+            npx --yes eas-cli@latest build --platform ios --profile production --non-interactive --auto-submit
+          else
+            npx --yes eas-cli@latest build --platform ios --profile production --non-interactive
+          fi
