@@ -5,7 +5,7 @@ import { File, Paths } from "expo-file-system";
 
 export function demanderNom(titre: string, defaut: string): Promise<string | null> {
   return new Promise((ok) => {
-    Alert.prompt(titre, "Nom du fichier PDF", [
+    Alert.prompt(titre, "Nom du fichier", [
       { text: "Annuler", style: "cancel", onPress: () => ok(null) },
       { text: "Enregistrer", onPress: (v?: string) => ok((v || "").trim() || defaut) },
     ], "plain-text", defaut);

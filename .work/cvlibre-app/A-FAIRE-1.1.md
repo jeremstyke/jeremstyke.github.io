@@ -14,6 +14,6 @@
 - Lettres gardées sur le téléphone (src/lib/lettres.ts) : liste locale, copie en ligne liée par rid, suppression du compte = seuls les rid sont oubliés ; lettres du compte rapatriées à la connexion ; 3 lettres en gratuit, illimité avec CVLibre+.
 - Plusieurs CV (src/lib/carnet.ts, carnetCV) : 1 en gratuit, 20 avec CVLibre+ ; un nouveau CV reprend modèle, couleur, photo et coordonnées. Serveur : fonction cvlibre-plus (vérifie le JWS Apple, table cv_apple, cv_pass jusqu'en 2099 = 20 CV en ligne).
 - IA : 10 par jour sans CVLibre+ (limite par IP du serveur, comme le site) ; avec CVLibre+ et un compte connecté, 50 par jour (l'appli envoie le jeton de session, le serveur lit cv_pass via my_cv_pass). Code serveur de cvlibre-plus : .work/cvlibre-serveur/.
+- Export Word (src/lib/word.ts, bibliothèque docx) du CV (Aperçu) et de la lettre, réservé à CVLibre+ (bouton Word 🔒 qui ouvre l'écran CVLibre+).
 ## Reste pour la 1.1
-- Export Word (CVLibre+).
 - Pubs AdMob et consentement, Firebase (plist de Jeremy).

@@ -9,11 +9,15 @@ import { composerLettre, lettreHtml } from "../lib/cvhtml";
 import { cvStore, lettreStore } from "../lib/store";
 import { C } from "../lib/theme";
 import { Aide, Bouton, Carte, Champ, Section } from "../lib/ui";
+import { router } from "expo-router";
+import { usePro } from "../lib/pro";
+import { lettreDocx, partagerWord } from "../lib/word";
 
 export default function Lettre() {
   const ins = useSafeAreaInsets();
   const [l, maj] = lettreStore.use();
-  const [msg, setMsg] = useState(""), [rwMsg, setRwMsg] = useState(""), [rw, setRw] = useState(false), [pdfC, setPdfC] = useState(false);
+  const [msg, setMsg] = useState(""), [rwMsg, setRwMsg] = useState(""), [rw, setRw] = useState(false), [pdfC, setPdfC] = useState(false), [wordC, setWordC] = useState(false);
+  const { pro } = usePro();
   const avant = useRef<string | null>(null); const [annul, setAnnul] = useState(false);
 
   function preparer() {
@@ -42,6 +46,17 @@ export default function Lettre() {
     try { const { uri } = await Print.printToFileAsync({ html: lettreHtml(l, "pdf"), width: 595, height: 842 }); await partagerPdf(uri, nom, "Lettre de motivation"); }
     catch (e: any) { setRwMsg("Le PDF n'a pas pu être créé. Réessayez. (" + String(e?.message || e).slice(0, 80) + ")"); }
     setPdfC(false);
+  }
+  // Export Word, réservé à CVLibre+.
+  async function word() {
+    if (!pro) { router.push("/pro"); return; }
+    if (!l.body.trim()) { setRwMsg("Écrivez d'abord votre lettre."); return; }
+    const nom = await demanderNom("Enregistrer ma lettre", ("Lettre de motivation " + (l.name || "").trim()).trim());
+    if (nom === null) return;
+    setWordC(true);
+    try { await partagerWord(lettreDocx(l), nom, "Lettre de motivation"); }
+    catch (e: any) { setRwMsg("Le fichier Word n'a pas pu être créé. Réessayez. (" + String(e?.message || e).slice(0, 80) + ")"); }
+    setWordC(false);
   }
   const tons: [string, string][] = [["classique", "Classique"], ["dynamique", "Dynamique"], ["sobre", "Sobre"]];
 
@@ -87,7 +102,10 @@ export default function Lettre() {
         </Carte>
       </ScrollView>
       <View style={{ position: "absolute", left: 16, right: 16, bottom: ins.bottom + 12 }}>
-        <Bouton titre="Télécharger en PDF" onPress={pdf} charge={pdfC} />
+        <View style={{ flexDirection: "row", gap: 10 }}>
+          <Bouton titre="Télécharger en PDF" onPress={pdf} charge={pdfC} style={{ flex: 2 }} />
+          <Bouton titre={pro ? "Word" : "Word 🔒"} type="contour" onPress={word} charge={wordC} style={{ flex: 1 }} />
+        </View>
       </View>
     </KeyboardAvoidingView>
   );
