@@ -1,4 +1,4 @@
-// CVLibre+ : achat unique Apple (2,99 €) qui débloque les 8 modèles et les 8 couleurs lettres illimitées et 20 CV.
+// CVLibre+ : achat unique Apple (2,99 €) qui débloque les 10 modèles, les 8 couleurs, les lettres illimitées et 20 CV.
 // Produit à créer dans App Store Connect : achat intégré « non consommable » avec cet identifiant.
 import React, { createContext, useContext, useEffect, useRef, useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";

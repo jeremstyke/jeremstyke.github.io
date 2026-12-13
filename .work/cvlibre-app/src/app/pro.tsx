@@ -6,7 +6,7 @@ import { usePro } from "../lib/pro";
 import { C } from "../lib/theme";
 import { Aide, Bouton, Carte } from "../lib/ui";
 
-const AVANTAGES = ["Les 8 modèles de CV", "Les 8 couleurs", "Jusqu'à 20 CV (un par poste visé)", "Lettres de motivation illimitées", "50 aides de l'IA par jour (avec un compte gratuit)", "Export Word du CV et des lettres", "Un seul paiement, à vie, sans abonnement", "Valable sur tous vos appareils Apple"];
+const AVANTAGES = ["Les 10 modèles de CV, dont Prestige et Impact", "Les 8 couleurs", "Jusqu'à 20 CV (un par poste visé)", "Lettres de motivation illimitées", "50 aides de l'IA par jour (avec un compte gratuit)", "Export Word du CV et des lettres", "Un seul paiement, à vie, sans abonnement", "Valable sur tous vos appareils Apple"];
 
 export default function Pro() {
   const { pro, prix, acheter, restaurer, occupe } = usePro();
