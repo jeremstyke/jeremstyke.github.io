@@ -1,29 +1,30 @@
-// Modèles et couleurs « premium » : 4 modèles et 4 couleurs toujours libres ; les autres se débloquent pendant 24 h
-// en regardant une courte vidéo (pub récompensée). Tout le reste de l'appli est gratuit et sans limite (sauf 20 CV).
+// Modèles et couleurs « premium » : 4 modèles et 4 couleurs toujours libres. Chaque autre modèle ou couleur
+// se débloque pour toujours en regardant une courte vidéo (pub récompensée), un par un (décision du 13 déc 2026).
+// L'export Word demande une courte vidéo à chaque fois. Tout le reste de l'appli est gratuit.
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useEffect, useState } from "react";
 import { Alert } from "react-native";
 import { regarderVideo } from "./pubs";
 
-const CLE = "cvlibre.premium_jusqua", DUREE = 24 * 3600 * 1000;
-let jusqua = 0;
-const abonnes = new Set<(v: boolean) => void>();
-const actif = () => Date.now() < jusqua;
-AsyncStorage.getItem(CLE).then((v) => { jusqua = Number(v) || 0; abonnes.forEach((f) => f(actif())); }).catch(() => {});
+const CLE = "cvlibre.debloques";
+let debloques = new Set<string>();
+const abonnes = new Set<(s: Set<string>) => void>();
+AsyncStorage.getItem(CLE).then((v) => { try { debloques = new Set(JSON.parse(v || "[]")); } catch {} abonnes.forEach((f) => f(debloques)); }).catch(() => {});
 
-export function usePremium() {
-  const [v, setV] = useState(actif());
-  useEffect(() => { abonnes.add(setV); setV(actif()); const t = setInterval(() => setV(actif()), 60000); return () => { abonnes.delete(setV); clearInterval(t); }; }, []);
-  return v;
+// Ce qui est débloqué : clés « tpl:prestige », « couleur:#6d28d9 »...
+export function useDebloques() {
+  const [s, setS] = useState(debloques);
+  useEffect(() => { abonnes.add(setS); setS(debloques); return () => { abonnes.delete(setS); }; }, []);
+  return s;
 }
-// Propose la vidéo ; renvoie true si c'est débloqué.
-export function debloquerPremium(): Promise<boolean> {
+// Propose la vidéo pour un modèle ou une couleur ; renvoie true si c'est débloqué.
+export function debloquer(cle: string, nom: string): Promise<boolean> {
   return new Promise((ok) => {
-    Alert.alert("Modèles et couleurs premium", "Regardez une courte vidéo pour débloquer tous les modèles et toutes les couleurs pendant 24 heures. C'est gratuit.", [
+    Alert.alert(nom, "Regardez une courte vidéo pour débloquer « " + nom + " ». Il restera débloqué pour toujours. C'est gratuit.", [
       { text: "Plus tard", style: "cancel", onPress: () => ok(false) },
       { text: "Regarder la vidéo", onPress: async () => {
         const vu = await regarderVideo();
-        if (vu) { jusqua = Date.now() + DUREE; AsyncStorage.setItem(CLE, String(jusqua)).catch(() => {}); abonnes.forEach((f) => f(true)); }
+        if (vu) { debloques = new Set(debloques).add(cle); AsyncStorage.setItem(CLE, JSON.stringify([...debloques])).catch(() => {}); abonnes.forEach((f) => f(debloques)); }
         ok(vu);
       } },
     ]);
