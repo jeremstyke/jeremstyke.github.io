@@ -1,0 +1,35 @@
+{
+  "expo": {
+    "name": "Qui offre à qui",
+    "slug": "quioffreaqui",
+    "scheme": "quioffreaqui",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#123d34"
+    },
+    "ios": {
+      "bundleIdentifier": "fr.quioffreaqui.app",
+      "supportsTablet": false,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleAllowMixedLocalizations": true
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router"
+    ],
+    "experiments": {
+      "typedRoutes": false
+    },
+    "owner": "folka"
+  }
+}

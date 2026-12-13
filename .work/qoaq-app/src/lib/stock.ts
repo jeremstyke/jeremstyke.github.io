@@ -1,0 +1,40 @@
+// Tirages et liste de souhaits gardés sur le téléphone, sans compte.
+import AsyncStorage from "@react-native-async-storage/async-storage";
+
+export type Tirage = { id: number; g: string; ev: string; t: string; b: string; d: string; n: number; ts: number };
+export type MaListe = { id: string; cle: string; prenom: string; titre: string; items: string[] };
+
+const KT = "qoaq_tirages_v1", KL = "qoaq_liste_v1";
+const abonnes = new Set<() => void>();
+export const ecouter = (f: () => void) => { abonnes.add(f); return () => { abonnes.delete(f); }; };
+const prevenir = () => abonnes.forEach((f) => f());
+
+export async function tirages(): Promise<Tirage[]> {
+  try { return JSON.parse((await AsyncStorage.getItem(KT)) || "[]"); } catch { return []; }
+}
+export async function garder(t: Tirage) {
+  const l = (await tirages()).filter((x) => x.id !== t.id);
+  l.unshift(t);
+  await AsyncStorage.setItem(KT, JSON.stringify(l.slice(0, 50)));
+  prevenir();
+}
+export async function oublier(id: number) {
+  await AsyncStorage.setItem(KT, JSON.stringify((await tirages()).filter((x) => x.id !== id)));
+  prevenir();
+}
+export async function maListe(): Promise<MaListe | null> {
+  try { return JSON.parse((await AsyncStorage.getItem(KL)) || "null"); } catch { return null; }
+}
+export async function garderListe(l: MaListe) { await AsyncStorage.setItem(KL, JSON.stringify(l)); }
+
+export const TYPES: [string, string, string][] = [
+  ["noel", "Noël", "Père Noël secret"],
+  ["collegues", "Collègues", "Échange de cadeaux entre collègues"],
+  ["amis", "Amis", "Échange de cadeaux entre amis"],
+  ["nouvelan", "Nouvel An", "Échange de cadeaux du Nouvel An"],
+  ["anniv", "Anniversaire", "Échange de cadeaux d'anniversaire"],
+  ["ange", "Ange gardien", "Jeu de l'ange gardien"],
+  ["autre", "Autre", "Échange de cadeaux"],
+];
+export const nomType = (t: string) => (TYPES.find((x) => x[0] === t) || TYPES[6])[2];
+export const BUDGETS = ["5", "10", "15", "20", "25", "30", "40", "50", "75", "100"];
