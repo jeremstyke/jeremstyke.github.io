@@ -1,1 +1,2 @@
 - 2026-12-06 : quelles-graines-pour-les-oiseaux/, installer-un-nichoir/, comment-choisir-mangeoire-connectee/ (bloc Sources LPO ajouté ; ne pas reprendre avant mars 2027)
+- 2026-12-13 : moineau-domestique/ (bloc Sources INPN, Oiseaux des jardins, Ville de Paris) ; ne pas reprendre avant mars 2027

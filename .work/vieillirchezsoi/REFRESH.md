@@ -1,1 +1,2 @@
 - 2026-12-06 : canne-de-marche/ (bloc Sources ajouté ; ne pas reprendre avant mars 2027)
+- 2026-12-13 : prevenir-les-chutes-a-la-maison/ (chiffres Santé publique France 2024 revérifiés, bloc Sources), fauteuil-releveur/ (bloc Sources APA) ; ne pas reprendre avant mars 2027

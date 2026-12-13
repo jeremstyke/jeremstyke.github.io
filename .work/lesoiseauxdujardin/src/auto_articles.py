@@ -2472,6 +2472,7 @@ g("moineau-domestique/",
 
 <h2>Comment rendre le jardin plus accueillant ?</h2>
 <p>Pensez d'abord aux petits : sans insectes, la colonie ne se renouvelle pas. Une haie variée, un coin de prairie fleurie non tondu et l'absence de pesticides font plus pour les moineaux qu'une mangeoire. La haie dense sert aussi de dortoir : en hiver, Oiseaux des jardins décrit les bandes qui y passent la nuit. Natagora conseille enfin de leur laisser un coin de terre sèche pour un « bain sec ». Le « chip » répété de la colonie vous dira vite si c'est réussi.</p>
+<p class="sources"><strong>Sources</strong> : <a href="https://inpn.mnhn.fr/espece/cd_nom/4525" target="_blank" rel="noopener">INPN, Moineau domestique</a>, <a href="https://cdnfiles2.biolovision.net/www.oiseauxdesjardins.fr/pdffiles/news/Fiche_especeMD-3644.pdf" target="_blank" rel="noopener">Oiseaux des jardins (LPO et MNHN), fiche Moineau domestique</a>, <a href="https://www.paris.fr/pages/faire-revenir-les-moineaux-a-paris-c-est-possible-19774" target="_blank" rel="noopener">Ville de Paris, faire revenir les moineaux</a>. Vérifié le 13 décembre 2026.</p>
 """,
   faq=[("Comment reconnaître un moineau mâle d'une femelle ?",
         "Le mâle a une large bavette noire, une calotte gris cendré et un dos brun chocolat rayé de noir. La femelle est brun beige, sans bavette, avec un sourcil crème derrière l'œil."),
