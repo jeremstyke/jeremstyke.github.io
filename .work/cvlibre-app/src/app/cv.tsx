@@ -85,14 +85,14 @@ export default function EcranCV() {
         <Carte>
           <Text style={{ fontSize: 17, fontWeight: "800", color: C.encre, marginBottom: 10 }}>Modèle</Text>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 12 }}>
-            {TEMPLATES_TOUS.map(([k, n]) => { const verrou = false; return (
+            {TEMPLATES.map(([k, n]) => { const verrou = false; return (
               <Pressable key={k} accessibilityRole="button" accessibilityLabel={n + (verrou ? ", premium, se débloque avec une vidéo" : "")} accessibilityState={{ selected: cv.tpl === k }} onPress={() => maj({ tpl: k })} style={{ paddingHorizontal: 16, minHeight: 42, justifyContent: "center", borderRadius: 21, marginRight: 8, borderWidth: 2, borderColor: C.bleu, backgroundColor: cv.tpl === k ? C.bleu : C.blanc }}>
                 <Text style={{ color: cv.tpl === k ? C.blanc : C.bleu, fontWeight: "700", fontSize: 15 }}>{verrou ? "🔒 " : ""}{n}</Text>
               </Pressable>
             ); })}
           </ScrollView>
           <View style={{ flexDirection: "row", gap: 8, flexWrap: "wrap" }}>
-            {COULEURS_TOUTES.map(([c, n]) => { const verrou = false; return (
+            {COULEURS.map(([c, n]) => { const verrou = false; return (
               <Pressable key={c} accessibilityRole="button" accessibilityLabel={"Couleur " + n + (verrou ? ", premium, se débloque avec une vidéo" : "")} accessibilityState={{ selected: cv.accent === c }} onPress={() => maj({ accent: c })} style={{ width: 34, height: 34, borderRadius: 17, backgroundColor: c, borderWidth: cv.accent === c ? 3 : 0, borderColor: C.encre, alignItems: "center", justifyContent: "center", opacity: verrou ? 0.55 : 1 }}>{verrou ? <Text style={{ fontSize: 12 }}>🔒</Text> : null}</Pressable>
             ); })}
           </View>

@@ -37,3 +37,6 @@
 - Limites : 10 CV et 10 lettres (CV_MAX, LETTRES_MAX dans src/lib/lettres.ts). IA : 10 par jour (serveur).
 - Plan : retirer la 1.0 de la vérification et soumettre directement cette version (plus besoin de compte de démo).
 - App Store Connect > Confidentialité : seules données envoyées = texte ou fichier envoyé à l'IA quand la personne l'utilise (non lié, non conservé).
+
+## 13 déc 2026, 20h : retour à 4 modèles et 4 couleurs
+L'éditeur ne montre plus que Classique, Moderne, Sobre, Chronologie et Bleu, Vert, Ardoise, Noir (les autres restent dans le code).
