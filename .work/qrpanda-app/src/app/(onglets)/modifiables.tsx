@@ -80,7 +80,7 @@ export default function Modifiables() {
           {pro ? (
             <View style={{ flexDirection: "row" }}><Bouton titre={occupe ? "Création…" : "Créer le QR code"} icone={I.plus} onPress={nouveau} desactive={occupe || !dest.trim()} /></View>
           ) : (<>
-            <View style={{ flexDirection: "row" }}><Bouton titre="Essayer Pro 7 jours gratuitement" onPress={() => router.push("/pro")} /></View>
+            <View style={{ flexDirection: "row" }}><Bouton titre="Découvrir Pro" onPress={() => router.push("/pro")} /></View>
             <Text style={{ color: C.doux, marginTop: 8, textAlign: "center", lineHeight: 19 }}>La création de QR codes modifiables fait partie de Pro. Vos QR codes modifiables déjà créés restent gratuits.</Text>
           </>)}
           {errC ? <Text style={{ color: C.rouge, marginTop: 10, textAlign: "center" }}>{errC}</Text> : null}

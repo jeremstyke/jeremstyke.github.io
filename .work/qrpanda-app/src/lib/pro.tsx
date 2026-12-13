@@ -1,4 +1,4 @@
-// QR Code Panda Pro : abonnement Apple (mensuel ou annuel, 7 jours d'essai) qui débloque la création de QR codes modifiables.
+// QR Code Panda Pro : abonnement Apple (mensuel ou annuel, sans essai gratuit) qui débloque la création de QR codes modifiables.
 // Les QR codes modifiables créés avant l'abonnement restent gratuits et modifiables.
 // Les produits sont à créer dans App Store Connect (groupe « QR Code Panda Pro ») avec ces identifiants.
 import React, { createContext, useContext, useEffect, useRef, useState } from "react";
