@@ -1056,7 +1056,7 @@ g("eau-pour-les-oiseaux-en-hiver/",
 <p>Pour le rythme, voyez le tableau plus haut : de trois fois par semaine à tous les jours selon les sources. <strong>Notre conseil</strong> : changez l'eau chaque jour en hiver, parce que vous devez de toute façon la renouveler à cause du gel, et que c'est la fréquence la plus prudente.</p>
 <p>Côté nettoyage, la LPO nationale conseille de retirer fientes et souillures, de brosser avec de l'eau et du savon de Marseille ou du savon noir, et de désinfecter avec de l'eau de Javel diluée dans de l'eau froide, puis de bien rincer et laisser sécher. Portez des gants et lavez-vous les mains ensuite. La LPO met aussi en garde contre la période de dégel, où les bactéries présentes dans l'eau gelée se mélangent à la nourriture.</p>
 <p>Si vous voyez des oiseaux malades, la LPO demande de vider tous les points d'eau et de nourriture et d'arrêter le nourrissage, pendant 4 semaines selon sa fiche sur les maladies.</p>
-<p>L'eau va de pair avec la nourriture : notre <a href="{R}nourrir-les-oiseaux-du-jardin/">guide pour bien nourrir les oiseaux du jardin</a> explique quoi donner et quand. Par temps de gel, vous pouvez aussi proposer de la graisse, sans filet, comme expliqué dans notre article sur les <a href="{R}boule-de-graisse-oiseaux/">boules de graisse pour oiseaux</a>. Et pour choisir une mangeoire facile à nettoyer, voyez notre sélection des <a href="{R}meilleure-mangeoire-oiseaux/">meilleures mangeoires pour oiseaux</a>.</p>
+<p>L'eau va de pair avec la nourriture : notre <a href="{R}nourrir-les-oiseaux-du-jardin/">guide pour bien nourrir les oiseaux du jardin</a> explique quoi donner et quand. Par temps de gel, vous pouvez aussi proposer de la graisse, sans filet, comme expliqué dans notre article sur les <a href="{R}boule-de-graisse-oiseaux/">boules de graisse pour oiseaux</a>. Et pour choisir une mangeoire facile à nettoyer, voyez notre sélection des <a href="{R}meilleure-mangeoire-oiseaux/">meilleures mangeoires pour oiseaux</a>. Pour les aider aussi à passer les nuits glaciales, lisez notre guide <a href="{R}abri-pour-oiseaux-en-hiver/">abri pour oiseaux en hiver</a>.</p>
 
 <p class="sources"><strong>Sources</strong> : <a href="https://occitanie.lpo.fr/wp-content/uploads/2020/04/ficherefuges_eau_et_oiseaux_br.pdf" target="_blank" rel="noopener">LPO : fiche Refuges « L'eau et les oiseaux »</a> ; <a href="https://www.lpo.fr/decouvrir-la-nature/conseils-biodiversite/conseils-biodiversite/accueillir-la-faune-sauvage/nourrissage-et-maladies-des-oiseaux" target="_blank" rel="noopener">LPO : nourrissage et maladies des oiseaux</a> ; <a href="https://protectiondesoiseaux.be/wp-content/uploads/2024/09/Fiche-abreuvoirs.pdf" target="_blank" rel="noopener">Ligue royale belge pour la protection des oiseaux : fiche abreuvoirs</a> (vérifié le 22 novembre 2026)</p>
 """,
@@ -4473,6 +4473,78 @@ g("oiseau-qui-chante-la-nuit/",
        ("Comment savoir quel oiseau chante la nuit dans mon jardin ?",
         "Notez la saison, enregistrez 30 secondes du chant avec votre téléphone et passez-les dans une application de reconnaissance comme Merlin Bird ID. Confirmez ensuite avec un guide sonore des chants d'oiseaux.")],
   short="Oiseau qui chante la nuit", cat="Observer")
+
+AUTO_META['abri-pour-oiseaux-en-hiver/'] = ('🏠', 'ciel')
+g("abri-pour-oiseaux-en-hiver/",
+  "Abri pour oiseaux en hiver : ce qui les aide vraiment",
+  "Abri pour oiseaux en hiver : nichoirs, haies et lierre, ce qui les aide vraiment par grand froid",
+  "Quel abri pour les oiseaux en hiver ? Nichoirs laissés en place, haies, lierre, plantes sèches et feuilles mortes : ce qui les aide par grand froid, selon la LPO.",
+  """
+<p><strong>En bref</strong> : le meilleur abri pour les oiseaux en hiver, c'est un jardin un peu moins rangé. Des haies et des arbustes à baies, du lierre, des plantes sèches coupées seulement à la fin de l'hiver, des feuilles mortes laissées au sol et un ou deux nichoirs déjà en place les aident davantage qu'une cabane décorative. Et selon la LPO, en hiver, c'est le manque de nourriture qui menace les oiseaux, bien plus que le froid : l'abri va donc avec une mangeoire propre et de l'eau.</p>
+<p>Quand le thermomètre descend sous zéro, on a envie de « mettre les oiseaux à l'abri ». C'est une bonne intuition, mais elle se joue surtout dehors, dans la façon dont vous gérez votre jardin cet hiver. Voici ce qui sert vraiment, ce qui sert peu, et les gestes à faire dès cette semaine.</p>
+{CTA}
+
+<h2>Comment les oiseaux passent-ils les nuits d'hiver ?</h2>
+<p>Un oiseau garde une température corporelle élevée et constante : la LPO l'indique entre 40 et 42 °C, grâce à sa thermorégulation et à des stratégies de rassemblement. Le soir, beaucoup d'espèces se regroupent pour la nuit : la LPO conseille d'ailleurs de remplir les mangeoires le matin tôt et le soir, « avant le rassemblement des oiseaux en dortoir ».</p>
+<p>Certaines espèces vivent l'hiver en groupe. La LPO Tarn rappelle que, pour les verdiers et les chardonnerets, « la tactique pour survivre à l'hiver est de se regrouper », et que la mésange à longue queue se déplace en petite troupe en dehors de la reproduction. D'autres cherchent un trou : la fiche Refuges LPO sur les nichoirs précise que le troglodyte mignon dort parfois en hiver dans les cavités et les nichoirs.</p>
+<p>Tout cela coûte de l'énergie. Comme le résume la LPO Tarn, en hiver les besoins énergétiques des oiseaux « s'accroissent alors que la nourriture disponible diminue ». Un bon abri, c'est donc d'abord un endroit où ils dépensent moins : à l'abri du vent, sans être dérangés, près de quoi manger.</p>
+
+<h2>Ce qui aide vraiment, d'un coup d'œil</h2>
+<table>
+<thead><tr><th>Abri ou geste</th><th>À quoi il sert l'hiver</th><th>Quand agir</th></tr></thead>
+<tbody>
+<tr><td>Nichoir déjà installé</td><td>Cavité pour la nuit (troglodyte, parfois d'autres petites espèces), puis nid au printemps</td><td>Le laisser en place ; nettoyage idéal en septembre-octobre</td></tr>
+<tr><td>Nouveau nichoir</td><td>Repéré tôt par les mésanges, qui cherchent un site dès l'automne</td><td>Dès l'automne ou au début de l'hiver</td></tr>
+<tr><td>Haie et arbustes à baies</td><td>Perchoirs abrités du vent, fruits en hiver</td><td>Plantation en saison froide, hors gel</td></tr>
+<tr><td>Lierre</td><td>Feuillage persistant et baies d'hiver recherchées par beaucoup d'oiseaux</td><td>Le laisser pousser sur un mur ou un vieux tronc</td></tr>
+<tr><td>Plantes sèches et feuilles mortes</td><td>Graines, insectes abrités jusqu'au printemps</td><td>Couper les tiges seulement à la fin de l'hiver</td></tr>
+<tr><td>Mangeoire et eau</td><td>Énergie pour passer la nuit, eau libre quand tout gèle</td><td>Pendant la période sensible, de fin novembre à fin mars</td></tr>
+</tbody>
+</table>
+
+<h2>Le nichoir, un abri pour la nuit</h2>
+<p>Si vous avez déjà un nichoir, laissez-le où il est. Il peut servir de refuge par grand froid, et il sera prêt pour la saison de nidification. La fiche Refuges LPO conseille de le nettoyer chaque année « pour prévenir les risques de maladie et les invasions de parasites », après la saison de reproduction : « L'idéal est en septembre-octobre ». Si vous avez oublié cet automne, faites-le par une journée douce, nichoir vide, puis remettez-le en place sans tarder.</p>
+<p>Vous n'en avez pas encore ? Il n'est pas trop tard. La même fiche recommande de poser les nichoirs « dès l'automne ou au début de l'hiver », jamais en plein soleil ni à l'ombre complète, avec le trou d'envol à l'opposé des vents dominants. Bois brut, épais, non peint ni verni à l'extérieur : c'est aussi ce qui garde le mieux la chaleur. Notre guide pour <a href="{R}installer-un-nichoir/">installer un nichoir</a> détaille la hauteur et l'orientation, et notre comparatif des <a href="{R}meilleur-nichoir-mesange/">meilleurs nichoirs à mésange</a> vous aide à choisir un modèle aux bonnes dimensions.</p>
+<p><a href="{AMZ:nichoir mesange bois brut}" """ + A + """>Voir les nichoirs en bois sur Amazon</a></p>
+<p>Pour le troglodyte, la LPO cite aussi un nichoir semi-ouvert, fixé sur un mur entre 1,50 et 3 m de haut, dans un coin couvert de végétation.</p>
+<p><a href="{AMZ:nichoir semi ouvert rouge gorge troglodyte}" """ + A + """>Voir les nichoirs semi-ouverts sur Amazon</a></p>
+
+<h2>Haies, lierre et arbustes : l'abri naturel</h2>
+<p>Une haie épaisse coupe le vent, offre des perchoirs à l'abri des rapaces et sert de garde-manger. La LPO Tarn conseille de garder dans le jardin des « arbustes à baies, bois mort, plantes sèches, compost ouvert, tas de feuilles ». Préférez des essences locales : la LPO recommande de préserver toute l'année une végétation indigène, source d'insectes, de fruits et de baies.</p>
+<p>Le lierre mérite une place à part. On l'arrache souvent par habitude, alors qu'il produit, selon la LPO Tarn, « des baies en hiver recherchées par beaucoup d'oiseaux », comme les fauvettes, les grives et les pigeons. Son feuillage reste vert tout l'hiver et forme un écran dense contre un mur ou un vieil arbre. Si vous devez le tailler, attendez la fin de l'hiver.</p>
+<p>Un buisson bien placé protège aussi vos visiteurs à la mangeoire : la LPO Tarn conseille de mettre les mangeoires près d'un buisson, où les petits oiseaux peuvent se réfugier, tout en les gardant hors d'atteinte des chats.</p>
+
+<h2>Laissez un peu de désordre jusqu'au printemps</h2>
+<p>C'est le geste le plus simple et il ne coûte rien. Les tiges sèches de vos vivaces portent des graines et abritent des insectes : la LPO Tarn conseille de ne les couper « qu'à la fin de l'hiver ». Les feuilles mortes au pied des haies forment, toujours selon la LPO, une « couche protectrice » qui préserve les insectes jusqu'au printemps, et donc la nourriture des merles, rouges-gorges et troglodytes qui fouillent le sol. Un coin de jardin laissé tranquille vaut souvent mieux qu'un abri acheté.</p>
+
+<h2>Par grand froid : nourriture et eau d'abord</h2>
+<p>Un abri ne remplace pas les calories. La LPO rappelle que les oiseaux ont besoin d'aliments riches en graisse pour « résister aux longues et froides nuits d'hiver » : tournesol noir, cacahuètes non salées, maïs concassé, pains de graisse. Jamais de pain, de lait ni d'aliments salés. Elle conseille de nourrir seulement pendant la période sensible, de fin novembre à fin mars, et de nettoyer régulièrement les mangeoires. Tout est expliqué dans notre guide pour <a href="{R}nourrir-les-oiseaux-du-jardin/">nourrir les oiseaux du jardin</a>, et notre page <a href="{R}boule-de-graisse-oiseaux/">boule de graisse pour oiseaux</a> vous aide à choisir sans filet.</p>
+<p><a href="{AMZ:graines tournesol noir oiseaux}" """ + A + """>Voir les graines de tournesol noir sur Amazon</a></p>
+<p>Quand tout gèle, l'eau devient rare. La LPO conseille de garder un abreuvoir libre de glace en ajoutant uniquement de l'eau tiède, jamais de sel ni d'antigel. Les recommandations varient sur la fréquence : les communiqués LPO de 2010 et 2012 parlent de renouveler l'eau deux fois par jour, la LPO Tarn d'environ trois fois par semaine, avec de l'eau tiède à heures fixes en cas de gel prolongé. Par grand froid, nous suivons le conseil le plus prudent : vérifiez l'eau matin et soir. Notre guide <a href="{R}eau-pour-les-oiseaux-en-hiver/">eau pour les oiseaux en hiver</a> donne les astuces contre le gel.</p>
+
+<h2>Ce qui sert peu, ou peut nuire</h2>
+<ul>
+<li><strong>Les cabanes décoratives</strong> aux couleurs vives, peintes ou vernies à l'intérieur, avec un trou trop grand : jolies, mais peu utilisées.</li>
+<li><strong>Le nichoir en plein soleil ou face au vent</strong> : trop chaud au printemps, glacial et humide l'hiver.</li>
+<li><strong>Ouvrir le nichoir</strong> pour voir s'il est occupé : en hiver, faire fuir un oiseau qui s'y abrite lui coûte une énergie précieuse. La LPO Tarn rappelle que, par temps froid, provoquer la fuite d'un animal « peut être très préjudiciable ».</li>
+<li><strong>Tout tailler et tout ramasser en novembre</strong> : haie rasée, feuilles soufflées et tiges coupées, c'est le gîte et le couvert qui disparaissent.</li>
+<li><strong>Une mangeoire sale</strong> : la LPO Tarn conseille de les nettoyer et de les changer de place pour éviter la propagation de maladies. Si vous trouvez plusieurs oiseaux affaiblis ou morts, arrêtez le nourrissage et signalez-le au réseau SAGIR.</li>
+</ul>
+
+<h2>Notre conseil pour cet hiver</h2>
+<p>Chez Les oiseaux du jardin, nous conseillons de commencer par trois gestes : laisser le lierre et les tiges sèches jusqu'en mars, garder un nichoir propre en place, et installer une mangeoire près d'un buisson avec un point d'eau. Ensuite seulement, pensez à planter une haie d'arbustes locaux à baies. Vous verrez vite qui en profite : notre <a href="{R}fiche-oiseaux-du-jardin-a-imprimer/">fiche des oiseaux du jardin à imprimer</a> vous aidera à les reconnaître.</p>
+
+<p class="sources"><strong>Sources</strong> : <a href="https://auvergne-rhone-alpes.lpo.fr/wp-content/uploads/NEWFicheRefugesLPO_Nichoirs.pdf" target="_blank" rel="noopener">LPO, fiche Refuges : les nichoirs</a> ; <a href="https://tarn.lpo.fr/wp-content/uploads/2021/01/Courrier-des-Refuges-LPO-Tarn2.pdf" target="_blank" rel="noopener">LPO Tarn, Courrier des Refuges (janvier 2021)</a> ; <a href="https://tarn.lpo.fr/wp-content/uploads/2020/04/Dossier-p%C3%A9dagogique-Refuges.pdf" target="_blank" rel="noopener">LPO Tarn, dossier pédagogique Refuges</a> ; <a href="https://www-old.lpo.fr/images/Presse/cp/2010/CP_aider_les_oiseaux_en_hiver.pdf" target="_blank" rel="noopener">LPO, Aider les oiseaux en hiver</a> (vérifié le 13 décembre 2026)</p>
+""",
+  faq=[("Quel abri pour les oiseaux quand il fait très froid ?",
+        "Les oiseaux s'abritent surtout dans la végétation dense (haies, lierre, conifères) et, pour certains comme le troglodyte, dans les cavités et les nichoirs. Laissez ces abris en place et ajoutez une mangeoire près d'un buisson et un point d'eau non gelé."),
+       ("Faut-il laisser les nichoirs en place l'hiver ?",
+        "Oui. Un nichoir en place peut servir de refuge pour la nuit et sera prêt au printemps. La LPO conseille de le nettoyer après la saison de reproduction, idéalement en septembre-octobre, puis de ne plus le déranger."),
+       ("Peut-on installer un nichoir en hiver ?",
+        "Oui, la LPO recommande de poser les nichoirs dès l'automne ou au début de l'hiver, car les mésanges repèrent leurs sites très tôt. Évitez le plein soleil et tournez le trou d'envol à l'opposé des vents dominants."),
+       ("Le froid tue-t-il les oiseaux du jardin ?",
+        "Selon la LPO, en hiver c'est le manque de nourriture qui menace les oiseaux, bien plus que le froid lui-même. Une nourriture riche en graisse, de l'eau libre et des abris où ils ne sont pas dérangés les aident à passer les nuits froides.")],
+  short="Abri pour oiseaux en hiver", cat="Nichoirs")
 
 # Fiches écrites à l avance le 2 déc 2026, mises en ligne une par jour (voir fiches_dec2026.py)
 import fiches_dec2026  # noqa
