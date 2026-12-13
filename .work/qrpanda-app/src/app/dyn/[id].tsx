@@ -8,12 +8,15 @@ import { C } from "../../lib/theme";
 import { STYLE_DEFAUT } from "../../lib/qr";
 import { partager, dansPhotos } from "../../lib/export";
 import { lienDyn, message, modifier, stats, supprimer } from "../../lib/dyn";
+import { debloquerStats, useStatsVisibles } from "../../lib/stats-debloquees";
+import { interstitielApresAction } from "../../lib/pubs";
 
 export default function DetailDyn() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const [c, setC] = useState<{ nom: string; dest: string; scans: number; mois?: number } | null>(null);
   const [nom, setNom] = useState(""), [dest, setDest] = useState(""), [edit, setEdit] = useState(false), [msg, setMsg] = useState(""), [err, setErr] = useState("");
   const ref = useRef<any>(null);
+  const statsVisibles = useStatsVisibles();
   useEffect(() => { stats(String(id)).then((j) => { if (j.ok) { setC({ nom: j.code.nom || "", dest: j.code.dest, scans: j.code.scans || 0, mois: j.mois }); setNom(j.code.nom || ""); setDest(j.code.dest); } else setErr(message(j)); }); }, [id]);
   if (!c) return <View style={[s.ecran, { alignItems: "center", justifyContent: "center", padding: 24 }]}>{err ? <Text style={{ color: C.doux, textAlign: "center" }}>{err}</Text> : <ActivityIndicator color={C.bleu} />}</View>;
   async function enregistrer() {
@@ -30,14 +33,18 @@ export default function DetailDyn() {
       <Stack.Screen options={{ title: c.nom || "QR code modifiable" }} />
       <View style={s.hero}>
         <View ref={ref} collapsable={false} style={{ backgroundColor: "#ffffff", padding: 8, borderRadius: 16 }}><QR texte={lienDyn(String(id))} style={STYLE_DEFAUT} taille={250} /></View>
+        {statsVisibles ? (
         <View style={{ flexDirection: "row", gap: 24, marginTop: 14 }}>
           <View style={{ alignItems: "center" }}><Text style={{ color: "#fff", fontSize: 26, fontWeight: "900" }}>{c.scans.toLocaleString("fr-FR")}</Text><Text style={{ color: "#c7d2fe", fontSize: 13 }}>scans au total</Text></View>
           {typeof c.mois === "number" ? <View style={{ alignItems: "center" }}><Text style={{ color: "#fff", fontSize: 26, fontWeight: "900" }}>{c.mois.toLocaleString("fr-FR")}</Text><Text style={{ color: "#c7d2fe", fontSize: 13 }}>ce mois-ci</Text></View> : null}
         </View>
+        ) : (
+          <Text onPress={debloquerStats} style={{ color: "#fff", fontWeight: "800", marginTop: 14, backgroundColor: "rgba(255,255,255,.18)", paddingHorizontal: 16, paddingVertical: 10, borderRadius: 12, overflow: "hidden" }}>📊 Voir les statistiques (courte vidéo)</Text>
+        )}
       </View>
       <View style={{ flexDirection: "row", gap: 8, marginBottom: 14 }}>
-        <Bouton titre="Partager" icone={I.partager} onPress={async () => { await partager(ref, c.nom || "QR code"); }} />
-        <Bouton titre="Photos" icone={I.photo} type="contour" onPress={async () => { setMsg((await dansPhotos(ref)) ? "QR code enregistré dans Photos." : ""); }} />
+        <Bouton titre="Partager" icone={I.partager} onPress={async () => { await partager(ref, c.nom || "QR code"); interstitielApresAction(); }} />
+        <Bouton titre="Photos" icone={I.photo} type="contour" onPress={async () => { interstitielApresAction(); setMsg((await dansPhotos(ref)) ? "QR code enregistré dans Photos." : ""); }} />
       </View>
       <View style={s.carte}>
         <Text style={s.h2}>Destination</Text>

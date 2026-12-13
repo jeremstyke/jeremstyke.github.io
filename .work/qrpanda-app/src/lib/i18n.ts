@@ -4,7 +4,7 @@ import { getLocales } from "expo-localization";
 const T = {
   fr: {
     creer: "Créer", mesCodes: "Mes QR codes", scanner: "Scanner",
-    quoiPartager: "Que voulez-vous partager ?", accroche: "Des QR codes gratuits et jolis, avec votre logo. Sans compte.", modTitre: "QR code modifiable", modSous: "Changez le lien après l'impression et voyez les scans. Avec QR Code Panda Pro.", recents: "Mes derniers QR codes", voirTout: "Tout voir", reseauSocial: "Réseaux", styleQR: "Style", couleurs: "Couleurs", tabLogo: "Logo", tabForme: "Forme", couleurQR: "Couleur du QR code", fondQR: "Fond", nouveau: "Nouveau", toutGratuit: "Vos QR codes restent sur votre téléphone.",
+    quoiPartager: "Que voulez-vous partager ?", accroche: "Des QR codes gratuits et jolis, avec votre logo. Sans compte.", modTitre: "QR code modifiable", modSous: "Changez le lien après l'impression et voyez les scans. Gratuit.", recents: "Mes derniers QR codes", voirTout: "Tout voir", reseauSocial: "Réseaux", styleQR: "Style", couleurs: "Couleurs", tabLogo: "Logo", tabForme: "Forme", couleurQR: "Couleur du QR code", fondQR: "Fond", nouveau: "Nouveau", toutGratuit: "Vos QR codes restent sur votre téléphone.",
     titreCreer: "Créer un QR code", sousCreer: "Gratuit et sans compte.",
     lien: "Lien", texte: "Texte", wifi: "Wi-Fi", contact: "Contact", email: "E-mail", sms: "SMS", tel: "Téléphone",
     phLien: "https://monsite.fr", phTexte: "Ton texte", reseau: "Nom du réseau (SSID)", motDePasse: "Mot de passe", securite: "Sécurité", sansMdp: "Aucune",

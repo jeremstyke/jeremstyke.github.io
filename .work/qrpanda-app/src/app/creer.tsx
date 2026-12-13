@@ -11,6 +11,7 @@ import { t, Cle } from "../lib/i18n";
 import { C, PALETTE, FONDS } from "../lib/theme";
 import { TYPES, TypeQR, Champs, Style, STYLE_DEFAUT, contenu, reseau, RESEAUX, LOGOS, CATEGORIES_LOGOS, code, enregistrer, nouvelId } from "../lib/qr";
 import { partager, dansPhotos } from "../lib/export";
+import { interstitielApresAction } from "../lib/pubs";
 import { ICONES, CATEGORIES_ICONES } from "../lib/icones";
 import Svg, { Path } from "react-native-svg";
 
@@ -58,8 +59,8 @@ export default function Creer() {
     const nid = await garder(); if (!nid) return;
     try { Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success); } catch {}
     if (a === "garder") flash(t("enregistre"));
-    if (a === "partager") await partager(ref, t("titreCreer"));
-    if (a === "photos") flash((await dansPhotos(ref)) ? t("dansPhotos") : t("enregistre"));
+    if (a === "partager") { await partager(ref, t("titreCreer")); interstitielApresAction(); }
+    if (a === "photos") { flash((await dansPhotos(ref)) ? t("dansPhotos") : t("enregistre")); interstitielApresAction(); }
   }
   async function photo() {
     const r = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ["images"], allowsEditing: true, aspect: [1, 1], quality: 0.8 });
@@ -95,7 +96,7 @@ export default function Creer() {
           {type === "lien" && !cid ? (
             <Pressable onPress={() => router.navigate("/modifiables")} style={({ pressed }) => [s.carte, { flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: C.pale, opacity: pressed ? 0.85 : 1 }]}>
               <View style={{ width: 40, height: 40, borderRadius: 12, backgroundColor: C.blanc, alignItems: "center", justifyContent: "center" }}><Icone d={I.crayon} c={C.bleu} /></View>
-              <View style={{ flex: 1 }}><Text style={{ fontWeight: "800", color: C.nuit, fontSize: 15 }}>Votre lien changera un jour ?</Text><Text style={{ color: C.doux, marginTop: 2, lineHeight: 19 }}>Faites plutôt un QR code modifiable, avec les scans (avec Pro).</Text></View>
+              <View style={{ flex: 1 }}><Text style={{ fontWeight: "800", color: C.nuit, fontSize: 15 }}>Votre lien changera un jour ?</Text><Text style={{ color: C.doux, marginTop: 2, lineHeight: 19 }}>Faites plutôt un QR code modifiable, avec les scans.</Text></View>
               <Icone d={I.fleche} c={C.bleu} />
             </Pressable>
           ) : null}

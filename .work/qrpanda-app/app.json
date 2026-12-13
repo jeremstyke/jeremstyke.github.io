@@ -49,7 +49,22 @@
           "photosPermission": "L'accès aux photos sert à choisir un logo pour ton QR code."
         }
       ],
-      "expo-iap"
+      [
+        "react-native-google-mobile-ads",
+        {
+          "iosAppId": "ca-app-pub-3940256099942544~1458002511",
+          "userTrackingUsageDescription": "Cela permet d'afficher des publicités plus adaptées. L'appli reste gratuite grâce à elles.",
+          "skAdNetworkItems": [
+            "cstr6suwn9.skadnetwork"
+          ]
+        }
+      ],
+      [
+        "expo-tracking-transparency",
+        {
+          "userTrackingPermission": "Cela permet d'afficher des publicités plus adaptées. L'appli reste gratuite grâce à elles."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": false
