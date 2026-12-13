@@ -17,7 +17,7 @@
 - Export Word (src/lib/word.ts, bibliothèque docx) du CV (Aperçu) et de la lettre, réservé à CVLibre+ (bouton Word 🔒 qui ouvre l'écran CVLibre+).
 - Pubs AdMob (src/lib/pubs.tsx, react-native-google-mobile-ads 17) : consentement UMP puis ATT puis initialisation ; bannière en bas de l'accueil ; interstitiel après un PDF (1 par session) ; « Mes choix sur la publicité » dans Mon compte ; rien avec CVLibre+.
 ## Reste pour la 1.1
-- Firebase (plist de Jeremy).
+- Firebase : abandonné (décision de Jeremy, 13 déc 2026). Origine des installations : liens de campagne App Store (pt, ct) sur le site + App Store Connect > Analytics.
 - Jeremy, avant soumission : AdMob > Confidentialité et messages : créer le message RGPD (UMP) et le message d'explication IDFA pour l'appli iOS ; App Store Connect > Confidentialité de l'app : déclarer les données publicitaires (identifiant de l'appareil, données d'usage, utilisées pour le suivi) ; ne jamais cliquer sur ses propres pubs.
 
 ## Changement du 13 déc 2026 au soir (Jeremy) : plus d'achat, tout en pub
