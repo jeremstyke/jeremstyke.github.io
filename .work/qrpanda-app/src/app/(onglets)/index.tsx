@@ -25,10 +25,10 @@ export default function Accueil() {
 
       <Pressable accessibilityRole="button" onPress={() => ouvrir("lien")} style={({ pressed }) => [st.hero, pressed && { opacity: 0.92 }]}>
         <View style={{ flex: 1 }}>
-          <Text style={st.heroSur}>Gratuit</Text>
+          <Text style={st.heroSur}>{t("gratuit")}</Text>
           <Text style={st.heroT}>{t("titreCreer")}</Text>
-          <Text style={st.heroS}>Collez un lien : le logo du réseau social se met tout seul.</Text>
-          <View style={st.heroBtn}><Text style={{ color: C.bleu, fontWeight: "800", fontSize: 16 }}>Commencer</Text></View>
+          <Text style={st.heroS}>{t("heroSous")}</Text>
+          <View style={st.heroBtn}><Text style={{ color: C.bleu, fontWeight: "800", fontSize: 16 }}>{t("commencer")}</Text></View>
         </View>
         <View style={{ backgroundColor: C.blanc, padding: 8, borderRadius: 16, transform: [{ rotate: "4deg" }] }}>
           <QR texte="https://qrcodegratuit.org" style={{ fg: "#2f45e0", bg: "#ffffff", forme: "ronds", logo: null, photo: null } as any} taille={96} />

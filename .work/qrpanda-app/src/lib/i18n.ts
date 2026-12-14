@@ -18,6 +18,7 @@ const T = {
     pointer: "Vise un QR code avec la caméra", historique: "Historique", effacerHisto: "Effacer l'historique", autoriserCam: "Autorise la caméra pour scanner.", autoriser: "Autoriser",
     reseauWifi: "Réseau Wi-Fi", noterApp: "Noter l'app", site: "Le site QR Code Gratuit", confidentialite: "Confidentialité",
     testerAvant: "Teste toujours ton QR code avant de l'imprimer.",
+    gratuit: "Gratuit", heroSous: "Collez un lien : le logo du réseau social se met tout seul.", commencer: "Commencer", couleurLogo: "Couleur du logo", avisT: "Soutenez QR Code Panda", avisS: "L'appli est gratuite. Un avis sur l'App Store nous aide énormément, ça prend 10 secondes.", avisBtn: "Laisser un avis", retour: "Retour",
   },
   en: {
     creer: "Create", mesCodes: "My QR codes", scanner: "Scan",
@@ -34,6 +35,8 @@ const T = {
     pointer: "Point the camera at a QR code", historique: "History", effacerHisto: "Clear history", autoriserCam: "Allow the camera to scan.", autoriser: "Allow",
     reseauWifi: "Wi-Fi network", noterApp: "Rate the app", site: "QR Code Gratuit website", confidentialite: "Privacy",
     testerAvant: "Always test your QR code before printing it.",
+    quoiPartager: "What do you want to share?", accroche: "Free, beautiful QR codes with your logo. No account.", modTitre: "Editable QR code", modSous: "Change the link after printing and see the scans. Free.", recents: "My latest QR codes", voirTout: "See all", reseauSocial: "Social", styleQR: "Style", couleurs: "Colors", tabLogo: "Logo", tabForme: "Shape", couleurQR: "QR code color", fondQR: "Background", nouveau: "New", toutGratuit: "Your QR codes stay on your phone.",
+    gratuit: "Free", heroSous: "Paste a link: the social network logo is added for you.", commencer: "Get started", couleurLogo: "Logo color", avisT: "Support QR Code Panda", avisS: "The app is free. A review on the App Store helps us a lot, and it takes 10 seconds.", avisBtn: "Leave a review", retour: "Back",
   },
   es: {
     creer: "Crear", mesCodes: "Mis códigos QR", scanner: "Escanear",
@@ -102,12 +105,11 @@ const T = {
 };
 export type Cle = keyof typeof T.fr;
 export type Langue = keyof typeof T;
-// 10 déc 2026 (Jeremy) : « que en français pour l'instant ». Les autres langues sont prêtes :
-// pour les activer, remplacer "fr" par la langue du téléphone (getLocales()[0]?.languageCode).
-void getLocales;
-export const LANGUE: Langue = "fr";
+// 14 déc 2026 (Jeremy) : appli bilingue. Français si le téléphone est en français, anglais partout ailleurs.
+// (Les textes es, de, it, pt ci-dessus ne sont pas activés : il leur manque des clés.)
+export const LANGUE: Langue = getLocales()[0]?.languageCode === "fr" ? "fr" : "en";
 export function t(k: Cle, v?: Record<string, string>) {
-  let s = (T[LANGUE] as Record<string, string>)[k] || T.fr[k];
+  let s = (T[LANGUE] as Record<string, string>)[k] || (T.en as Record<string, string>)[k] || T.fr[k];
   if (v) for (const [a, b] of Object.entries(v)) s = s.replace("{" + a + "}", b);
   return s;
 }

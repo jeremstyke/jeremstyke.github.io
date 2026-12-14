@@ -70,7 +70,7 @@ export default function Creer() {
   const pastille = (c: string, actif: boolean, bord?: boolean) => ({ width: 40, height: 40, borderRadius: 20, backgroundColor: c, borderWidth: actif ? 3 : bord ? 1 : 0, borderColor: actif ? C.bleu : C.ligne, alignItems: "center" as const, justifyContent: "center" as const });
   const couleurLogo = style.logo && ICONES[style.logo] ? (
                 <View style={{ backgroundColor: C.fond, borderRadius: 14, padding: 12, marginTop: 6 }}>
-                  <Text style={s.lab}>Couleur du logo</Text>
+                  <Text style={s.lab}>{t("couleurLogo")}</Text>
                   <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>{[style.fg, ...PALETTE.filter((c) => c !== style.fg), "#f5a623", "#db2777"].map((c, i) => <Pressable key={c + i} accessibilityLabel={c} onPress={() => setStyle((s0) => ({ ...s0, logoCouleur: c }))} style={pastille(c, (style.logoCouleur || style.fg) === c)}>{(style.logoCouleur || style.fg) === c ? <Text style={{ color: "#fff", fontWeight: "900" }}>✓</Text> : null}</Pressable>)}</View>
                 </View>
               ) : null;
@@ -108,13 +108,13 @@ export default function Creer() {
                 {Platform.OS !== "web" ? <Pressable onPress={photo} accessibilityLabel={t("maPhoto")} style={[log, !!style.photo && logOn]}>{style.photo ? <Image source={{ uri: style.photo }} style={{ width: 36, height: 36, borderRadius: 8 }} /> : <Icone d={I.photoSeule} c={C.bleu} t={26} />}</Pressable> : null}
               </View>
               {couleurLogo}
-              <Text style={[s.lab, { marginTop: 14 }]}>Réseaux sociaux</Text>
+              <Text style={[s.lab, { marginTop: 14 }]}>{t("cat_reseaux")}</Text>
               <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
                 {CATEGORIES_LOGOS[0].logos.map((k) => <Pressable key={k} accessibilityRole="button" accessibilityLabel={RESEAUX[k]?.nom || k} onPress={() => setStyle((s0) => ({ ...s0, logo: k, photo: null }))} style={[log, style.logo === k && logOn]}><Image source={LOGOS[k]} style={{ width: 32, height: 32 }} resizeMode="contain" /></Pressable>)}
               </View>
               {CATEGORIES_ICONES.map((cat) => (
                 <View key={cat.cle}>
-                  <Text style={[s.lab, { marginTop: 16 }]}>{cat.nom}</Text>
+                  <Text style={[s.lab, { marginTop: 16 }]}>{t(("cat_" + cat.cle) as Cle)}</Text>
                   <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
                     {cat.logos.map((k) => <Pressable key={k} accessibilityRole="button" accessibilityLabel={k.slice(2)} onPress={() => setStyle((s0) => ({ ...s0, logo: k, photo: null }))} style={[log, style.logo === k && logOn]}>
                       <Svg width={28} height={28} viewBox="0 0 24 24"><Path d={ICONES[k]} fill="none" stroke={style.logo === k ? (style.logoCouleur || style.fg) : C.encre} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" /></Svg>

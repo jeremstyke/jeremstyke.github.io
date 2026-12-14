@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "QR Code Panda",
+    "NSCameraUsageDescription": "The camera is used to scan QR codes.",
+    "NSPhotoLibraryUsageDescription": "Photo access lets you pick a logo for your QR code.",
+    "NSPhotoLibraryAddUsageDescription": "Photo access lets you save your QR codes."
+  }
+}
