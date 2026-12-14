@@ -15,3 +15,10 @@
 | 10/12/2026 12:30 | QR Code Gratuit | VRAIE VIDÉO : QR code gratuit avec logo, qui n'expire jamais (1 min 27) | videos/qrcodegratuit-qr-code-logo-couleurs.mp4 | 6b1a5770263843d08b4a7cc9 |
 | 11/12/2026 18:30 | QR Code Gratuit | VRAIE VIDÉO : QR code Wi-Fi gratuit (1 min 09) | videos/qrcodegratuit-qr-code-wifi.mp4 | 6b1a5775ea9a707d394f003d |
 | 12/12/2026 12:30 | QR Code Gratuit | VRAIE VIDÉO : QR codes en masse (1 min 10) | videos/qrcodegratuit-qr-codes-en-masse.mp4 | 6b1a5779ea9a707d394f070d |
+| 15/12/2026 12:30 | CVLibre | VRAIE VIDÉO : CV gratuit en 5 minutes (2 min) | videos/cvlibre-cv-gratuit-tuto.mp4 | 6b20205025025c7c62593145 |
+| 16/12/2026 12:30 | Qui offre à qui | Short : cadeau Secret Santa de dernière minute (demande du 14 déc : QOAQ aussi sur Jeremstyke) | qui-offre-a-qui.fr/media/qoaq-short-w49-cadeau-secret-santa-dernier-moment.mp4 | 6b201f4f98978e3d61acca98 |
+| 17/12/2026 12:30 | PDF Démarches | VRAIE VIDÉO : lettre de résiliation gratuite en PDF (1 min 19) | videos/pdfdemarches-lettre-resiliation.mp4 | 6b202053302960cb0653fca5 |
+| 18/12/2026 12:30 | QR Code Panda | VRAIE VIDÉO : QR code Wi-Fi (reprogrammée) | videos/qrcodegratuit-qr-code-wifi.mp4 | 6b201f523cf0e43677329396 |
+| 19/12/2026 12:30 | Qui offre à qui | VRAIE VIDÉO : tuto tirage au sort Secret Santa (1 min 12) | qui-offre-a-qui.fr/media/qoaq-tuto-tirage-au-sort.mp4 | 6b201f5698978e3d61accd4a |
+| 20/12/2026 12:30 | QR Code Panda | VRAIE VIDÉO : QR codes en masse (reprogrammée) | videos/qrcodegratuit-qr-codes-en-masse.mp4 | 6b202041302960cb0653e571 |
+| 21/12/2026 12:30 | Qui offre à qui | Short : idée cadeau Secret Santa à 15 euros | qui-offre-a-qui.fr/media/qoaq-short-w49-idee-cadeau-15-euros.mp4 | 6b202044d18d039725088391 |
