@@ -1,5 +1,6 @@
 // Addresses and read messages, kept on the phone only.
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { welcome } from "./api";
 
 export type Box = { local: string; created: number };
 type State = { current: string; boxes: Box[]; seen: Record<string, number[]> };
@@ -33,8 +34,10 @@ export function subscribe(f: () => void) { subs.add(f); return () => { subs.dele
 
 export async function use(local: string) {
   const s = await load();
-  const boxes = s.boxes.some((b) => b.local === local) ? s.boxes : [{ local, created: Date.now() }, ...s.boxes].slice(0, 30);
+  const isNew = !s.boxes.some((b) => b.local === local);
+  const boxes = isNew ? [{ local, created: Date.now() }, ...s.boxes].slice(0, 30) : s.boxes;
   await save({ ...s, current: local, boxes });
+  if (isNew) welcome(local);
 }
 export async function forget(local: string) {
   const s = await load();

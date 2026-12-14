@@ -22,3 +22,7 @@ export async function remove(a: string, id: number) {
 export async function isFree(a: string) {
   try { await inbox(a); return true; } catch (e) { return String((e as Error).message) !== "private"; }
 }
+// Welcome email (with the NordVPN tip) in each new, empty address. The server skips it if the box already has mail.
+export function welcome(a: string) {
+  fetch(API + "/new?lang=en&a=" + encodeURIComponent(a), { method: "POST" }).catch(() => {});
+}
