@@ -7,8 +7,8 @@ RÈGLE (Jeremy, 10 déc 2026) : seulement des marques où l'on résilie encore p
 - [x] MACIF (11 déc 2026)
 - [x] MAAF (12 déc 2026)
 - [x] AXA (12 déc 2026)
-- [ ] Allianz
-- [ ] Groupama
+- [x] Allianz (14 déc 2026)
+- [x] Groupama (14 déc 2026)
 - [ ] GMF
 - [ ] Matmut
 - [ ] Direct Assurance

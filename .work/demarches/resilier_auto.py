@@ -150,4 +150,108 @@ PAGES = [
  ],
  "sources": [["AXA : résiliation de l'assurance habitation", "https://www.axa.fr/assurance-habitation/guide-resiliation-assurance.html"], ["AXA : résiliation du contrat santé", "https://www.axa.fr/particuliers/guide-assurance/resiliation-mutuelle.html"], ["Médiation de l'Assurance", "https://www.mediation-assurance.org/"]]
 },
+{
+ "slug": "allianz", "nom": "Allianz", "cat": "assurance", "verif": "14 décembre 2026",
+ "title": "Résilier Allianz : à qui écrire, délais et lettre gratuite",
+ "desc": "Résilier un contrat Allianz : lettre à votre agent ou conseiller, espace client, délais à l'échéance ou à tout moment après un an. Lettre gratuite en PDF.",
+ "h1": "Résilier un contrat Allianz",
+ "lead": "Allianz ne publie pas d'adresse nationale de résiliation : la lettre part à votre interlocuteur commercial, c'est-à-dire votre agent ou votre conseiller. Vous pouvez aussi faire la demande dans votre espace client. Voici les délais et la lettre à remplir.",
+ "pre": {"dest": "", "contrat": "d'assurance Allianz", "ref": "", "motif": ""},
+ "bref": [["Après 1 an", "À tout moment pour auto, habitation, santé"], ["Effet", "Environ 1 mois après réception"], ["Courrier", "À votre agent ou conseiller Allianz"], ["En ligne", "Espace client Allianz"]],
+ "body": """
+<p>Allianz vend ses contrats d'assurance surtout par un réseau d'agents généraux et de conseillers. C'est ce qui explique la règle la plus importante pour résilier : votre demande va d'abord à la personne qui gère votre contrat, et non à un service central. Allianz l'écrit dans sa page d'aide sur la résiliation : la demande s'adresse en priorité à votre interlocuteur commercial. Voici comment faire, selon votre contrat et son ancienneté.</p>
+
+<h2>Où envoyer votre lettre</h2>
+<p>Sur sa page « Comment résilier son assurance », Allianz ne donne <b>aucune adresse postale nationale</b>. L'adresse à utiliser est celle de votre <b>agent général ou conseiller Allianz</b>, qui figure sur vos conditions particulières, votre avis d'échéance et vos courriers. C'est la raison pour laquelle le destinataire du formulaire ci-dessous est laissé vide : recopiez-y l'adresse de votre agence.</p>
+<p>Si vous avez souscrit directement en ligne ou par téléphone, regardez l'adresse de gestion indiquée sur vos documents contractuels. En cas de doute, appelez Allianz ou votre agence pour demander à quelle adresse envoyer la lettre : c'est plus sûr que de l'envoyer au siège, d'où elle serait transmise avec du retard.</p>
+
+<h2>Les moyens acceptés</h2>
+<p>Selon Allianz, vous pouvez résilier par <b>lettre simple ou recommandée</b>, par <b>e-mail</b> envoyé en priorité à votre interlocuteur commercial, par <b>déclaration</b> faite contre récépissé, ou dans votre <b>espace client</b> si vous êtes client particulier. Le recommandé n'est donc pas obligatoire, mais il donne une preuve de la date d'envoi et de réception : c'est utile quand vous êtes proche d'une échéance.</p>
+
+<h2>Résilier à tout moment après un an</h2>
+<p>Pour l'assurance auto, l'assurance habitation et la complémentaire santé individuelle, la loi permet de partir <b>à tout moment après la première année</b>, sans motif et sans frais. La résiliation prend effet <b>un mois après la réception</b> de votre demande par l'assureur. Pour l'auto et l'habitation d'un locataire, c'est souvent votre nouvel assureur qui envoie la demande à votre place, pour éviter un trou de garantie.</p>
+<p>Allianz précise aussi que la résiliation à tout moment après un an s'applique à la Protection juridique et à la Garantie des accidents de la vie pour un particulier, mais pas à la plaisance, à l'assurance scolaire ni à l'assurance chasse : pour ces contrats, il faut attendre l'échéance.</p>
+
+<h2>Résilier à l'échéance annuelle</h2>
+<p>Pour un contrat de moins d'un an, ou un contrat non concerné par la résiliation à tout moment, vous pouvez résilier chaque année à la date d'échéance indiquée dans vos conditions particulières. Allianz demande d'envoyer la demande <b>au minimum 2 mois avant l'échéance</b>, comme le prévoit l'article L113-12 du Code des assurances.</p>
+<p>Si votre avis d'échéance vous arrive moins de 15 jours avant la date limite, ou après, vous disposez de <b>20 jours après son envoi</b> pour résilier : Allianz conseille de garder l'enveloppe, dont le cachet fait foi.</p>
+
+<h2>Les autres cas prévus</h2>
+<ul>
+<li><b>Hausse de cotisation</b> : si vous refusez la nouvelle cotisation annoncée sur l'avis d'échéance, vous pouvez demander la résiliation dans les 30 jours qui suivent sa réception.</li>
+<li><b>Changement de situation</b> : déménagement, mariage, divorce, changement de régime matrimonial... La demande se fait dans les 3 mois suivant l'événement, quand le changement modifie le risque assuré.</li>
+<li><b>Décès de l'assuré</b> : les héritiers joignent un certificat de décès et un document qui prouve leur qualité d'héritier.</li>
+<li><b>Vente du véhicule ou du logement</b> : le contrat lié au bien vendu peut être arrêté, avec un justificatif de la vente.</li>
+</ul>
+<p>Dans la plupart des cas, Allianz indique qu'aucun justificatif n'est demandé. Si vous avez payé au-delà de la date d'effet, la part de cotisation correspondante vous est remboursée.</p>
+
+<h2>Allianz Direct, Allianz Travel : ce ne sont pas les mêmes contrats</h2>
+<p>Allianz Direct (assurance en ligne) et Allianz Travel (assurance voyage) sont des entités distinctes, avec leurs propres conditions générales et leur propre service client. Si votre contrat porte l'un de ces noms, suivez les instructions de vos documents : l'agent Allianz de votre quartier ne pourra pas les résilier pour vous.</p>
+
+<h2>Ce que doit contenir la lettre</h2>
+<p>Indiquez vos nom et adresse, le <b>numéro de contrat</b>, le type d'assurance (auto, habitation, santé...) et la date de fin souhaitée, ou « dès que possible ». Si vous avez plusieurs contrats chez Allianz, nommez précisément celui que vous arrêtez. Le formulaire ci-dessous prépare la lettre : ajoutez l'adresse de votre agent, puis signez.</p>
+""",
+ "faq": [
+  ["À quelle adresse envoyer la résiliation Allianz ?", "Allianz ne publie pas d'adresse nationale : envoyez la lettre à votre agent général ou conseiller, dont l'adresse figure sur vos conditions particulières et votre avis d'échéance. Vous pouvez aussi passer par votre espace client."],
+  ["Puis-je résilier Allianz à tout moment ?", "Oui après un an de contrat pour l'auto, l'habitation et la complémentaire santé individuelle, ainsi que la Protection juridique et la Garantie des accidents de la vie. La résiliation prend effet environ un mois après la réception."],
+  ["Faut-il envoyer la lettre en recommandé ?", "Non, Allianz accepte la lettre simple, l'e-mail à votre interlocuteur commercial ou l'espace client. Le recommandé reste conseillé près d'une échéance pour prouver la date."],
+  ["Mon contrat Allianz a moins d'un an, que faire ?", "Résiliez à l'échéance annuelle en envoyant la demande au moins 2 mois avant, ou plus tôt en cas de changement de situation, de hausse de cotisation ou de vente du bien assuré."]
+ ],
+ "sources": [["Allianz : comment résilier son assurance", "https://www.allianz.fr/assurance-particulier/famille-loisirs/protection-juridique/conseils-pratiques/resiliation.html"], ["Allianz : comment résilier son assurance auto", "https://www.allianz.fr/assurance-particulier/vehicules/assurance-auto/conseils-pratiques/comment-resilier.html"], ["Service-public.fr : résiliation d'un contrat d'assurance", "https://www.service-public.gouv.fr/particuliers/vosdroits/F2007"], ["Médiation de l'Assurance", "https://www.mediation-assurance.org/"]]
+},
+{
+ "slug": "groupama", "nom": "Groupama", "cat": "assurance", "verif": "14 décembre 2026",
+ "title": "Résilier Groupama : caisse régionale, délais et lettre gratuite",
+ "desc": "Résilier un contrat Groupama : lettre à votre caisse régionale, e-mail ou en ligne, délais pour l'auto, l'habitation et la santé. Lettre gratuite en PDF.",
+ "h1": "Résilier un contrat Groupama",
+ "lead": "Groupama est organisé en caisses régionales : la lettre de résiliation part à la caisse qui gère votre contrat, dont l'adresse est sur vos documents. Groupama accepte la lettre simple ou recommandée, l'e-mail et, dans certains cas, son site et son application. Voici les délais et la lettre à remplir.",
+ "pre": {"dest": "", "contrat": "d'assurance Groupama", "ref": "", "motif": ""},
+ "bref": [["Après 1 an", "À tout moment pour auto, habitation, santé"], ["Effet", "1 mois après réception"], ["Courrier", "À votre caisse régionale Groupama"], ["En ligne", "Site ou appli Groupama, dans certains cas"]],
+ "body": """
+<p>Groupama n'est pas une seule compagnie mais un groupe mutualiste formé de caisses régionales : Groupama Rhône-Alpes Auvergne, Groupama Paris Val de Loire, Groupama Nord-Est, Groupama d'Oc et d'autres. Chaque caisse gère ses propres sociétaires. Pour résilier, c'est donc votre caisse régionale qui compte, pas le siège parisien du groupe. Voici ce que Groupama indique sur sa page dédiée aux cas de résiliation.</p>
+
+<h2>Où envoyer votre lettre</h2>
+<p>La page de Groupama sur les cas de résiliation ne donne <b>pas d'adresse postale unique</b>. Envoyez votre lettre à <b>la caisse régionale qui gère votre contrat</b> : son nom et son adresse figurent en bas de vos conditions particulières, de votre avis d'échéance et de vos courriers. Vous pouvez aussi remettre la lettre à votre agence Groupama, qui la transmettra.</p>
+<p>Évitez d'écrire au siège du groupe à Paris : ce n'est pas lui qui gère votre contrat, et votre demande risque d'arriver tard à la bonne caisse. Le destinataire du formulaire ci-dessous est laissé vide pour que vous y recopiiez l'adresse exacte de votre caisse.</p>
+
+<h2>Les moyens acceptés</h2>
+<p>Selon Groupama, la résiliation peut se faire par <b>lettre simple ou recommandée</b>, par <b>e-mail</b> et, dans certains cas, <b>via le site internet ou l'application mobile</b> de l'assureur. La voie en ligne est réservée aux particuliers, aux adhérents facultatifs et aux souscripteurs de contrats collectifs santé ou prévoyance. Le recommandé avec avis de réception reste le moyen le plus sûr de prouver la date, surtout si l'échéance approche.</p>
+
+<h2>Assurance auto et deux-roues</h2>
+<ul>
+<li><b>À tout moment après un an</b> : la résiliation prend effet un mois après la réception de la demande. Si vous changez d'assureur, c'est le nouvel assureur qui envoie la demande.</li>
+<li><b>À l'échéance</b> : préavis de 2 mois avant la date d'échéance. Si l'avis d'échéance arrive tard, vous avez 20 jours après son envoi, le cachet de la poste faisant foi.</li>
+<li><b>Vente du véhicule</b> : la résiliation prend effet 10 jours après votre notification.</li>
+</ul>
+
+<h2>Assurance habitation</h2>
+<ul>
+<li><b>À tout moment après un an</b> : effet un mois après la réception. Pour un locataire qui change d'assureur, le nouvel assureur fait la démarche.</li>
+<li><b>À l'échéance</b> : même préavis de 2 mois, et même délai de 20 jours après l'avis d'échéance.</li>
+<li><b>Vente du logement</b> : l'assurance continue au profit de l'acheteur jusqu'à ce que l'un de vous la résilie ; la résiliation prend effet à la date de la notification.</li>
+</ul>
+
+<h2>Complémentaire santé individuelle</h2>
+<p>Après un an, vous pouvez résilier à tout moment, vous-même ou par l'intermédiaire de votre nouvel assureur. La résiliation prend effet un mois après la réception de la notification. Avant un an, la résiliation se fait à l'échéance, avec un préavis de 2 mois.</p>
+
+<h2>Les autres motifs prévus</h2>
+<ul>
+<li><b>Changement de situation personnelle</b> (déménagement, mariage, divorce, retraite, changement de profession) : demande dans les 3 mois, effet un mois après la réception.</li>
+<li><b>Hausse du tarif à l'échéance</b> : notification dans le mois qui suit, 30 jours pour la santé et la prévoyance.</li>
+<li><b>Diminution du risque</b> sans baisse de cotisation : effet 30 jours après la notification.</li>
+<li><b>Résiliation par l'assureur d'un autre de vos contrats après un sinistre</b> : vous pouvez résilier vos autres contrats dans le mois qui suit.</li>
+</ul>
+<p>Groupama prévient que si le préavis n'est pas respecté, la demande peut être rejetée et le contrat reconduit, avec la cotisation de l'année suivante à payer. Ne tardez donc pas si votre échéance approche.</p>
+
+<h2>Ce que doit contenir la lettre</h2>
+<p>Indiquez vos nom et adresse, votre <b>numéro de sociétaire</b> ou <b>numéro de contrat</b>, le type d'assurance, le motif si vous résiliez avant un an, et la date de fin souhaitée. Joignez un justificatif quand le motif en demande un (acte de vente, nouveau bail, attestation d'employeur). Le formulaire ci-dessous prépare la lettre : ajoutez l'adresse de votre caisse régionale et signez.</p>
+""",
+ "faq": [
+  ["À quelle adresse envoyer la résiliation Groupama ?", "À la caisse régionale Groupama qui gère votre contrat : son adresse figure sur vos conditions particulières et votre avis d'échéance. Vous pouvez aussi déposer la lettre dans votre agence."],
+  ["Puis-je résilier Groupama à tout moment ?", "Oui après un an pour l'auto, l'habitation et la complémentaire santé individuelle. La résiliation prend effet un mois après la réception de votre demande."],
+  ["Groupama accepte-t-il la résiliation par e-mail ?", "Oui, Groupama accepte la lettre simple ou recommandée, l'e-mail et, dans certains cas, son site internet ou son application. Gardez une preuve de l'envoi."],
+  ["Que se passe-t-il si j'envoie ma demande trop tard ?", "Si le préavis de 2 mois avant l'échéance n'est pas respecté, Groupama peut rejeter la demande : le contrat est reconduit et la cotisation de l'année suivante est due."]
+ ],
+ "sources": [["Groupama : les cas de résiliation", "https://www.groupama.fr/cas-de-resiliation/"], ["Groupama : changer d'assurance auto, mode d'emploi", "https://www.groupama.fr/assurance-auto/conseils/changer-assurance-auto-mode-d-emploi"], ["Service-public.fr : résiliation d'un contrat d'assurance", "https://www.service-public.gouv.fr/particuliers/vosdroits/F2007"], ["Médiation de l'Assurance", "https://www.mediation-assurance.org/"]]
+},
 ]
