@@ -18,4 +18,4 @@ Quand la liste est finie : la tâche propose 5 nouveaux liens (articles RQTH, AE
 
 - Fiche annuaire Handi360 (handi360.fr/annuaire/) vers https://pdfdemarches.fr/ : fait le 29 nov 2026
 
-Dernier envoi : Handi360 (11 déc 2026, article AAH vers le modèle de recours CAF ; prochain : Quora)
+Dernier envoi : Quora (14 déc 2026, dépôt de garantie non rendu vers le modèle de restitution ; prochain : Handi360, puis forum)
