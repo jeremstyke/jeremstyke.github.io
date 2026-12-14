@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { router } from "expo-router";
-import { C, DOMAIN } from "../lib/theme";
+import { C, DOMAIN, F } from "../lib/theme";
 import { Button, Card } from "../lib/ui";
 import { isFree } from "../lib/api";
 import { Box, forget, load, okName, randomName, subscribe, use } from "../lib/store";
@@ -69,15 +69,15 @@ export default function Addresses() {
 }
 
 const s = StyleSheet.create({
-  h: { fontSize: 18, fontWeight: "800", color: C.text, marginBottom: 10 },
-  h2: { fontSize: 15, fontWeight: "800", color: C.soft, marginTop: 6, marginBottom: 8 },
+  h: { fontFamily: F.title, fontSize: 20, color: C.text, marginBottom: 10 },
+  h2: { fontFamily: F.title, fontSize: 18, color: C.white, marginTop: 8, marginBottom: 10 },
   field: { flexDirection: "row", alignItems: "center", backgroundColor: C.panel, borderRadius: 12, paddingHorizontal: 14, minHeight: 50, marginBottom: 10 },
   input: { flex: 1, minWidth: 0, fontSize: 17, color: C.text, paddingVertical: 10 },
   dom: { fontSize: 16, color: C.soft, fontWeight: "600" },
   err: { color: C.red, fontSize: 14, marginBottom: 10 },
   note: { color: C.soft, fontSize: 13, lineHeight: 18, marginTop: 10 },
-  row: { flexDirection: "row", alignItems: "center", backgroundColor: C.white, borderRadius: 14, borderWidth: 1, borderColor: C.line, paddingHorizontal: 14, minHeight: 54, marginBottom: 8 },
-  on: { borderColor: C.navy, borderWidth: 2 },
+  row: { flexDirection: "row", alignItems: "center", backgroundColor: C.white, borderRadius: 16, borderWidth: 2, borderColor: C.white, paddingHorizontal: 14, minHeight: 54, marginBottom: 8 },
+  on: { borderColor: C.sun },
   addr: { flex: 1, fontSize: 16, fontWeight: "700", color: C.text },
   badge: { fontSize: 12, fontWeight: "800", color: C.navy, backgroundColor: C.sun, borderRadius: 8, overflow: "hidden", paddingHorizontal: 8, paddingVertical: 3 },
   x: { fontSize: 16, color: C.soft, paddingLeft: 10 },

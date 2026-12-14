@@ -7,7 +7,7 @@ import * as Clipboard from "expo-clipboard";
 import * as Haptics from "expo-haptics";
 import * as Sharing from "expo-sharing";
 import { File, Paths } from "expo-file-system";
-import { C } from "../../lib/theme";
+import { C, F } from "../../lib/theme";
 import { attUrl, Full, message, remove } from "../../lib/api";
 import { load, markSeen } from "../../lib/store";
 import { findCode, sender } from "../../lib/code";
@@ -74,7 +74,7 @@ export default function Message() {
         {code && (
           <Pressable accessibilityRole="button" onPress={async () => { await Clipboard.setStringAsync(code); Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {}); setCopied(true); setTimeout(() => setCopied(false), 1500); }}
             style={({ pressed }) => [s.code, pressed && { opacity: 0.7 }]}>
-            <Text style={s.codeT}>{copied ? "Code copied ✓" : `Copy code ${code}`}</Text>
+            <Text style={s.codeT}>{copied ? "Copied ✓" : code}</Text>{!copied && <Text style={s.codeS}>Tap to copy</Text>}
           </Pressable>
         )}
         {m.atts.length > 0 && (
@@ -107,12 +107,13 @@ export default function Message() {
 const s = StyleSheet.create({
   center: { flex: 1, alignItems: "center", justifyContent: "center", padding: 24 },
   head: { paddingHorizontal: 16, paddingTop: 14, paddingBottom: 12, borderBottomWidth: 1, borderBottomColor: C.line, backgroundColor: C.white },
-  subj: { fontSize: 20, fontWeight: "800", color: C.text, marginBottom: 6 },
+  subj: { fontFamily: F.title, fontSize: 22, color: C.text, marginBottom: 6, letterSpacing: -0.3 },
   from: { fontSize: 15, fontWeight: "700", color: C.text },
   soft: { color: C.soft, fontWeight: "400", fontSize: 14 },
   date: { fontSize: 13, color: C.soft, marginTop: 2 },
-  code: { alignSelf: "flex-start", marginTop: 12, backgroundColor: C.sun, borderRadius: 10, paddingHorizontal: 14, paddingVertical: 10 },
-  codeT: { fontSize: 16, fontWeight: "800", color: C.navy },
+  code: { alignSelf: "flex-start", flexDirection: "row", alignItems: "center", marginTop: 12, backgroundColor: C.sun, borderRadius: 10, paddingHorizontal: 14, paddingVertical: 10 },
+  codeT: { fontFamily: "Menlo", fontSize: 20, fontWeight: "800", letterSpacing: 2, color: C.navy },
+  codeS: { fontSize: 12, fontWeight: "700", color: C.navy, opacity: 0.7, marginLeft: 10 },
   att: { backgroundColor: C.panel, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 8, marginRight: 8, maxWidth: 220 },
   attT: { fontSize: 14, fontWeight: "700", color: C.text },
   attS: { fontSize: 12, color: C.soft, marginTop: 2 },
