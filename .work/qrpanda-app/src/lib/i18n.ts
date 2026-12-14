@@ -33,7 +33,7 @@ const T = {
     vide: "No QR codes yet.", videSous: "Create your first QR code: it will show up here.", creerPremier: "Create a QR code",
     modifier: "Edit", supprimer: "Delete", supprimerQ: "Delete this QR code?", annuler: "Cancel", ouvrir: "Open", copier: "Copy", copie: "Copied!",
     pointer: "Point the camera at a QR code", historique: "History", effacerHisto: "Clear history", autoriserCam: "Allow the camera to scan.", autoriser: "Allow",
-    reseauWifi: "Wi-Fi network", noterApp: "Rate the app", site: "QR Code Gratuit website", confidentialite: "Privacy",
+    reseauWifi: "Wi-Fi network", noterApp: "Rate the app", site: "QR Code Panda website", confidentialite: "Privacy",
     testerAvant: "Always test your QR code before printing it.",
     quoiPartager: "What do you want to share?", accroche: "Free, beautiful QR codes with your logo. No account.", modTitre: "Editable QR code", modSous: "Change the link after printing and see the scans. Free.", recents: "My latest QR codes", voirTout: "See all", reseauSocial: "Social", styleQR: "Style", couleurs: "Colors", tabLogo: "Logo", tabForme: "Shape", couleurQR: "QR code color", fondQR: "Background", nouveau: "New", toutGratuit: "Your QR codes stay on your phone.",
     gratuit: "Free", heroSous: "Paste a link: the social network logo is added for you.", commencer: "Get started", couleurLogo: "Logo color", avisT: "Support QR Code Panda", avisS: "The app is free. A review on the App Store helps us a lot, and it takes 10 seconds.", avisBtn: "Leave a review", retour: "Back",
