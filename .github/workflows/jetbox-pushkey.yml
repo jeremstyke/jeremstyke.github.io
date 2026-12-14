@@ -26,6 +26,6 @@ jobs:
       - name: Ajouter la clé chez Expo
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
-          KEY_ID: G24X7YGCBW
+          KEY_ID: 6TWKKRUHFQ
           TEAM: UTWPPGDHB5
         run: P8_FILE=$RUNNER_TEMP/apns.p8 node .work/jetbox-app/tools/push_key.mjs
