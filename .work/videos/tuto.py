@@ -326,9 +326,112 @@ async def qr_masse(t, base):
     await t.cap("C'est fini : tous vos QR codes en une minute", "qrcodegratuit.org")
     await t.wait(3.5)
 
-SCEN = {"cvlibre_cv_ia": (cvlibre_cv_ia, {"cvlibre.consent": json.dumps({"t": 9e12, "v": "no"})}),
+async def cvlibre_cv_gratuit(t, base):
+    # 14 déc 2026 : CV rempli à la main (site du 12 déc : 4 modèles, 4 couleurs), rien n'est simulé
+    p = t.p; t.centre = True
+    await p.goto(base + "/"); await t.wait(1.2)
+    await t.chapitre("1. Ouvrir CVLibre")
+    await t.cap("Un CV propre, gratuit, sans inscription", "cvlibre.com : pas de filigrane, pas de compte")
+    await t.move(800, 420); await t.wait(3.5)
+    await t.cap("Cliquez sur « Créer mon CV »")
+    await t.click('a[href="/creer-un-cv/"]', pause=1)
+    await p.wait_for_load_state("networkidle"); await t.wait(1.5)
+    await t.cap("Vous avez déjà un CV ? Importez-le ici", "Sinon, remplissez les cases : c'est ce qu'on fait ici")
+    await t.to("#ai-file-lab"); await t.wait(3.5)
+    await t.chapitre("2. Vos coordonnées")
+    await t.cap("Tapez votre nom et le poste visé", "L'aperçu à droite se met à jour en direct")
+    await t.typ("#f-name", "Camille Martin", 45); await t.wait(.6)
+    await t.typ("#f-title", "Vendeuse en prêt-à-porter", 40); await t.wait(.6)
+    await t.typ("#f-email", "camille.martin@exemple.fr", 30)
+    await t.typ("#f-phone", "06 12 34 56 78", 40)
+    await t.typ("#f-city", "Lyon (69)", 45); await t.wait(1.5)
+    await t.chapitre("3. Le profil")
+    await t.cap("Deux ou trois phrases pour vous présenter", "Ce que vous faites, ce que vous cherchez")
+    await t.typ("#f-summary", "Vendeuse depuis 4 ans en boutique de mode, à l'aise avec la clientèle et la caisse. Je cherche un poste de conseillère de vente à Lyon.", 18); await t.wait(1.5)
+    await t.chapitre("4. Expérience et compétences")
+    await t.cap("Ajoutez vos expériences, la plus récente en premier")
+    await t.typ("#exp-0-role", "Vendeuse", 45)
+    await t.typ("#exp-0-company", "Boutique de prêt-à-porter", 30)
+    await t.typ("#exp-0-city", "Lyon", 45)
+    await t.typ("#exp-0-from", "Sept. 2022", 45)
+    await t.typ("#exp-0-to", "Aujourd'hui", 45)
+    await t.typ("#exp-0-desc", "Accueil et conseil des clientes\nEncaissement et ouverture de la caisse\nMise en rayon et inventaires", 20); await t.wait(1.2)
+    await t.cap("Une autre expérience ? « Ajouter » en un clic", "Pareil pour les formations et les langues")
+    await t.to('[data-add="exp"]'); await t.wait(2.5)
+    await t.cap("Vos compétences, séparées par des virgules")
+    await t.typ("#f-skills", "Conseil client, Encaissement, Merchandising, Travail en équipe", 22); await t.wait(1.5)
+    await t.chapitre("5. Modèle et couleur")
+    await p.evaluate("scrollTo({top:0,behavior:'smooth'})"); await t.wait(1)
+    await t.cap("Choisissez le modèle", "4 modèles, tous gratuits")
+    for n in ("classique", "sobre", "moderne"):
+        await t.click(f'[data-tpl="{n}"]:visible', pause=.5); await t.wait(2.2)
+    await t.cap("Puis la couleur")
+    sw = p.locator("#swatches button")
+    for i in (1, 2, 0):
+        if await sw.count() > i:
+            bb = await sw.nth(i).bounding_box()
+            if bb: await t.move(bb["x"] + bb["width"] / 2, bb["y"] + bb["height"] / 2); await t.wait(.4); await sw.nth(i).click(); await t.wait(1.8)
+    await t.chapitre("6. Télécharger en PDF")
+    await t.cap("Cliquez sur « Télécharger en PDF »", "Sans filigrane, sans créer de compte")
+    await t.to("#print"); await t.wait(3.5)
+    await t.cap("Votre CV reste sur votre appareil", "Vous le retrouvez la prochaine fois sur le même navigateur")
+    await t.wait(3.5)
+    await t.cap("C'est fini : votre CV est prêt en quelques minutes", "cvlibre.com")
+    await t.wait(3.5)
+
+# ---------- PDF Démarches : modèle de lettre de résiliation (14 déc 2026) : tout se fait dans le navigateur ----------
+async def pdfdemarches_resiliation(t, base):
+    p = t.p; t.centre = True
+    await p.goto(base + "/"); await p.wait_for_load_state("networkidle"); await t.wait(1.2)
+    await t.chapitre("1. Trouver le modèle")
+    await t.cap("Une lettre à écrire pour résilier un abonnement ?", "Sur pdfdemarches.fr, les modèles de lettres sont gratuits")
+    await t.move(800, 420); await t.wait(3.5)
+    await p.goto(base + "/modeles/lettre-resiliation/"); await p.wait_for_load_state("networkidle"); await t.wait(1.2)
+    await t.cap("Ouvrez le modèle « Lettre de résiliation »", "Internet, téléphone, salle de sport, assurance, presse")
+    await t.wait(3)
+    await t.chapitre("2. Remplir la lettre")
+    await t.cap("Remplissez les cases", "L'aperçu de la lettre se met à jour en direct")
+    await t.typ("#f_nom", "Camille Martin", delay=45)
+    await t.typ("#f_adresse", "12 rue des Lilas\n69003 Lyon", delay=35)
+    await t.typ("#f_dest", "Box Internet Exemple\nService résiliation\nBP 1234, 75000 Paris", delay=30)
+    await t.typ("#f_contrat", "abonnement internet", delay=40)
+    await t.typ("#f_ref", "123456789", delay=45)
+    await t.typ("#f_motif", "suite à mon déménagement", delay=40)
+    await t.typ("#f_ville", "Lyon", delay=50)
+    await t.wait(1)
+    await t.chapitre("3. Vérifier l'aperçu")
+    await t.cap("Relisez la lettre dans l'aperçu", "La date du jour est ajoutée toute seule")
+    await t.to(".formbox .preview"); await t.wait(4.5)
+    await t.chapitre("4. Signer")
+    await t.cap("Signez avec le doigt ou la souris", "Ou laissez vide pour signer à la main après impression")
+    cv = p.locator(".formbox canvas.pad").first
+    await cv.evaluate("e=>e.scrollIntoView({block:'center'})"); await t.wait(.8)
+    b = await cv.bounding_box()
+    x0, y0 = b["x"] + b["width"] * .3, b["y"] + b["height"] * .6
+    await t.move(x0, y0); await p.mouse.down()
+    import math
+    for i in range(60):
+        a = i / 59
+        await p.mouse.move(x0 + a * b["width"] * .35, y0 - math.sin(a * 9) * b["height"] * .22 - a * 10, steps=2)
+    await p.mouse.up(); await t.wait(2)
+    await t.chapitre("5. Créer le PDF")
+    await t.cap("Cliquez sur « Créer le PDF »", "Rien n'est envoyé sur Internet : le PDF est créé sur votre appareil")
+    try:
+        async with p.expect_download(timeout=8000) as dl:
+            await t.click(".formbox button.go", pause=.8)
+        await t.wait(1)
+    except Exception:
+        await t.wait(1)
+    await t.cap("Votre lettre est prête en PDF", "Envoyez-la en recommandé avec accusé de réception")
+    await t.wait(4)
+    await t.cap("Plus de 30 modèles gratuits : préavis, dépôt de garantie, réclamation...", "pdfdemarches.fr")
+    await p.goto(base + "/modeles/"); await p.wait_for_load_state("networkidle"); await t.wait(1)
+    await t.scroll(500); await t.wait(4)
+
+SCEN = {"cvlibre_cv_gratuit": (cvlibre_cv_gratuit, {"cvlibre.consent": json.dumps({"t": 9e12, "v": "no"})}), "cvlibre_cv_ia": (cvlibre_cv_ia, {"cvlibre.consent": json.dumps({"t": 9e12, "v": "no"})}),
         "pdfdemarches_reduire_caf": (pdfdemarches_reduire_caf, {"pdfdem.consent": json.dumps({"t": 9e12, "v": "no"})}),
         "pdfdemarches_fusionner": (pdfdemarches_fusionner, {"pdfdem.consent": json.dumps({"t": 9e12, "v": "no"})}),
+        "pdfdemarches_resiliation": (pdfdemarches_resiliation, {"pdfdem.consent": json.dumps({"t": 9e12, "v": "no"})}),
         "qr_logo": (qr_logo, {}), "qr_wifi": (qr_wifi, {}), "qr_masse": (qr_masse, {})}
 
 async def main(name, port, out):
