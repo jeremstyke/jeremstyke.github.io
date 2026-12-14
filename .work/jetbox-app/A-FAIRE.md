@@ -9,4 +9,4 @@ Commencée le 14 déc 2026. Gratuite, sans compte, sans pub, anglais seulement.
 - Pas de notifications pour l'instant (à faire plus tard avec expo-notifications et le serveur).
 
 Reste à faire :
-- Créer l'appli dans App Store Connect (bundle com.jetboxmail.app) et mettre son identifiant dans eas.json (ascAppId).
+- Créer l'appli dans App Store Connect (bundle com.jetboxmail.app) : fait le 14 déc 2026, identifiant Apple 6847031185 (dans eas.json).
