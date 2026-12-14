@@ -20,6 +20,7 @@ jobs:
           corps = re.sub(r"[^A-Za-z0-9+/=]", "", corps)
           if not corps: raise SystemExit("::error::Secret APNS_KEY_P8 vide")
           print("longueur base64 :", len(corps))
+          if len(corps) != 200: raise SystemExit("::error::Clé incomplète : " + str(len(corps)) + " caractères au lieu de 200. Recolle tout le fichier .p8 dans le secret APNS_KEY_P8.")
           open(os.environ["RUNNER_TEMP"] + "/apns.p8", "w").write("-----BEGIN PRIVATE KEY-----\n" + "\n".join(textwrap.wrap(corps, 64)) + "\n-----END PRIVATE KEY-----\n")
           PY
       - name: Ajouter la clé chez Expo

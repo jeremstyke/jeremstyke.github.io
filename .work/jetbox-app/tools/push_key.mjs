@@ -17,7 +17,11 @@ const app = (await q(`query($f:String!){app{byFullName(fullName:$f){id iosAppCre
 const cred = app.iosAppCredentials.find((c) => c.appleAppIdentifier?.bundleIdentifier === BUNDLE);
 console.log("identifiants iOS", cred?.id, "clé actuelle", cred?.pushKey?.keyIdentifier || "aucune");
 if (!cred) { console.log("::error::identifiants iOS introuvables"); process.exit(1); }
-if (cred.pushKey?.keyIdentifier === KEY_ID) { console.log("Déjà en place."); process.exit(0); }
+// 14 déc 2026 : la première clé envoyée était abîmée (Expo : InvalidCredentials) ; on remplace toujours la clé existante.
+if (cred.pushKey?.id) {
+  await q(`mutation($i:ID!){applePushKey{deleteApplePushKey(id:$i){id}}}`, { i: cred.pushKey.id });
+  console.log("ancienne clé supprimée", cred.pushKey.keyIdentifier);
+}
 const pk = (await q(`mutation($i:ApplePushKeyInput!,$a:ID!){applePushKey{createApplePushKey(applePushKeyInput:$i,accountId:$a){id keyIdentifier}}}`, { i: { keyP8: P8, keyIdentifier: KEY_ID, appleTeamId: team.id }, a: acc })).applePushKey.createApplePushKey;
 console.log("clé créée", pk.keyIdentifier);
 const s = (await q(`mutation($c:ID!,$p:ID!){iosAppCredentials{setPushKey(id:$c,pushKeyId:$p){id pushKey{keyIdentifier}}}}`, { c: cred.id, p: pk.id })).iosAppCredentials.setPushKey;
