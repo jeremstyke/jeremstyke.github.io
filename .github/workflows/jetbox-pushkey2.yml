@@ -1,0 +1,48 @@
+# Jetbox Mail : clé push envoyée chiffrée (14 déc 2026, quand le secret ne peut pas être collé depuis l'iPhone).
+# Étape "cle" : crée une paire RSA, garde la privée dans le cache Actions (jamais publiée), affiche la publique.
+# Étape "envoi" : reçoit le .p8 chiffré avec la clé publique, le déchiffre et l'envoie chez Expo.
+name: "Jetbox Mail : clé push chiffrée"
+on:
+  workflow_dispatch:
+    inputs:
+      etape: { required: true, type: string }
+      chiffre: { required: false, type: string, default: "" }
+      key_id: { required: false, type: string, default: "" }
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Paire de clés (cache privé)
+        uses: actions/cache@v4
+        with:
+          path: ~/.jbk
+          key: jbk-pair-v1
+      - name: Créer la paire
+        if: inputs.etape == 'cle'
+        run: |
+          mkdir -p ~/.jbk
+          [ -f ~/.jbk/priv.pem ] || openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out ~/.jbk/priv.pem
+          openssl pkey -in ~/.jbk/priv.pem -pubout | tee pub.pem
+          echo "PUB64=$(base64 -w0 pub.pem)"
+      - name: Déchiffrer et envoyer chez Expo
+        if: inputs.etape == 'envoi'
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          KEY_ID: ${{ inputs.key_id }}
+          TEAM: UTWPPGDHB5
+          CH: ${{ inputs.chiffre }}
+        run: |
+          echo "$CH" | base64 -d > c.bin
+          openssl pkeyutl -decrypt -inkey ~/.jbk/priv.pem -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -in c.bin -out $RUNNER_TEMP/apns.p8
+          python3 - <<'PY'
+          import os,re
+          t=open(os.environ["RUNNER_TEMP"]+"/apns.p8").read()
+          c=re.sub(r"-----(BEGIN|END)[A-Z ]*-----","",t); c=re.sub(r"[^A-Za-z0-9+/=]","",c)
+          print("longueur base64 :",len(c))
+          if len(c)!=200: raise SystemExit("::error::clé incomplète")
+          PY
+          P8_FILE=$RUNNER_TEMP/apns.p8 node .work/jetbox-app/tools/push_key.mjs
+          rm -f $RUNNER_TEMP/apns.p8 c.bin
