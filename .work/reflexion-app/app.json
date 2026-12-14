@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "Réflexion",
+    "slug": "reflexion",
+    "scheme": "reflexion",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": { "image": "./assets/splash.png", "resizeMode": "contain", "backgroundColor": "#151937" },
+    "ios": {
+      "bundleIdentifier": "com.reflexion5min.app",
+      "supportsTablet": false,
+      "infoPlist": { "ITSAppUsesNonExemptEncryption": false, "CFBundleDevelopmentRegion": "fr" }
+    },
+    "web": { "output": "single" },
+    "plugins": ["expo-router", ["expo-notifications", { "color": "#151937" }]],
+    "experiments": { "typedRoutes": false },
+    "owner": "folka"
+  }
+}
