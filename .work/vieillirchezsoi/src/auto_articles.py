@@ -3165,6 +3165,7 @@ g("teleassistance-comment-ca-marche/",
 <p>Pour passer toute la maison en revue, suivez <a href="{R}amenager-logement-personne-agee/">notre guide pour aménager le logement pièce par pièce</a>.</p>
 <div class="note"><strong>Des chutes répétées ou des malaises ?</strong> La téléassistance permet d'être secouru vite, elle n'empêche pas de tomber. Parlez des chutes au médecin traitant : il peut rechercher une cause (traitement, tension, vue) et prescrire des séances de kinésithérapie. Un ergothérapeute peut aussi venir au domicile pour adapter le logement.</div>
 <p>L'abonnement est en général prélevé chaque mois : pour caler la date de prélèvement, notre page sur la <a href="{R}date-paiement-retraite-decembre-2026/">date de paiement de la retraite en décembre 2026</a> donne le calendrier des caisses.</p>
+<p>Vous hésitez avec une caméra ? Lisez d'abord <a href="{R}camera-surveillance-parent-age/">ce que dit la loi sur la caméra chez un parent âgé</a> : la téléassistance alerte sans filmer personne.</p>
 <p class="sources"><strong>Sources</strong> : <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F12" target="_blank" rel="noopener">Service-Public, Crédit d'impôt pour l'emploi d'un salarié à domicile</a>, <a href="https://www.sante.fr/node/14243197" target="_blank" rel="noopener">Santé.fr, Les aides financières pour installer une téléassistance</a>, <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F10009" target="_blank" rel="noopener">Service-Public, Allocation personnalisée d'autonomie (Apa)</a> (vérifié le 17 novembre 2026)</p>
 """,
   faq=[("Qui répond quand on appuie sur le bouton de téléassistance ?", "Un opérateur de la plateforme d'écoute du service, joignable jour et nuit. Il parle avec la personne par le haut-parleur du boîtier, puis prévient un proche de la liste ou les secours selon la situation."),
@@ -5387,3 +5388,60 @@ g("monte-escalier-credit-impot/",
        ("Quelle aide pour un monte-escalier en 2026 ?", "Principalement MaPrimeAdapt' de l'Anah, pour les foyers aux revenus modestes ou très modestes. Elle couvre 50 % ou 70 % des travaux selon les revenus, et la demande doit être faite avant les travaux, avec un accompagnateur."),
        ("Peut-on cumuler le crédit d'impôt et MaPrimeAdapt' ?", "Non. Service-public.gouv.fr indique qu'on ne peut pas bénéficier à la fois du crédit d'impôt et de la prime pour les mêmes dépenses.")],
   short="Monte-escalier crédit d'impôt", cat="Se déplacer")
+
+AUTO_META['camera-surveillance-parent-age/'] = ('📹', 'ciel')
+g("camera-surveillance-parent-age/",
+  "Caméra chez un parent âgé : ce que dit la loi et les alternatives",
+  "Installer une caméra chez un parent âgé : ce que dit la loi, et les alternatives plus douces",
+  "Caméra chez un parent âgé : son accord d'abord, les règles de la CNIL si une aide à domicile intervient, et les alternatives moins intrusives.",
+  """
+<p><strong>En bref</strong> : une caméra chez un parent âgé n'est envisageable qu'avec son accord, puisqu'il s'agit de son domicile et de sa vie privée. Si une aide à domicile ou un soignant passe chez lui, la CNIL demande d'informer ces personnes de la présence de la caméra et de son but, et interdit de les filmer en permanence pendant leur travail. Souvent, un détecteur de chute ou une téléassistance rassure autant, sans filmer personne.</p>
+<p>L'idée vient presque toujours d'une inquiétude sincère : une chute la nuit, un parent qui ne répond plus au téléphone, une maladie qui avance. Chez Vieillir chez soi, nous pensons que la bonne question n'est pas « quelle caméra acheter ? » mais « qu'est-ce qui rassurerait tout le monde, en respectant la personne chez elle ? ». Voici ce que disent les règles, et les solutions à comparer avant de filmer.</p>
+{CTA}
+<h2>Peut-on filmer un parent âgé chez lui ?</h2>
+<p>Un domicile est un lieu privé. Enregistrer l'image d'une personne dans un lieu privé sans son consentement est puni par l'article 226-1 du Code pénal. Le fait d'être son enfant ne change rien : votre père ou votre mère reste le seul à décider de ce qui se passe chez lui.</p>
+<p>Concrètement, parlez-en avec lui avant tout achat. Expliquez ce qui vous inquiète, montrez où serait la caméra, ce qu'elle filme et qui pourra regarder. Beaucoup de parents acceptent une caméra dans l'entrée ou le salon, et refusent dans la chambre ou la salle de bains, ce qui est bien normal.</p>
+<p>Si votre parent n'est plus en mesure de donner un avis éclairé (troubles cognitifs avancés, mesure de protection), parlez-en d'abord au médecin traitant et, s'il y en a un, au tuteur ou curateur. Une caméra posée « pour son bien » sans aucune discussion peut abîmer la confiance et créer des tensions dans la famille.</p>
+<h2>Si une aide à domicile ou un soignant intervient</h2>
+<p>C'est le point que beaucoup de familles ignorent. Selon la CNIL, dès que des personnes extérieures à la famille interviennent au domicile, comme une aide-soignante, une auxiliaire de vie ou une aide ménagère, le dispositif sort de la sphère strictement privée. Il faut alors :</p>
+<ul>
+<li><strong>Informer les intervenants</strong> de l'existence des caméras et de leur but, par exemple par une affiche à l'entrée ou une mention dans le contrat.</li>
+<li><strong>Ne pas filmer les salariés en permanence</strong> pendant leur travail : la caméra sert à la sécurité des personnes et des biens, pas à surveiller l'auxiliaire de vie.</li>
+<li><strong>Limiter la conservation des images</strong> : la CNIL indique qu'elle ne doit pas dépasser un mois, sauf cas particulier comme une procédure judiciaire.</li>
+</ul>
+<p>Si votre parent est lui-même l'employeur de son aide à domicile (chèque emploi service, par exemple), c'est à lui que reviennent ces obligations. Prévenez aussi le service d'aide à domicile s'il passe par une structure : certaines ont leurs propres règles.</p>
+<h2>Les alternatives qui ne filment pas</h2>
+<p>Avant la caméra, demandez-vous ce qui vous fait peur exactement. La plupart du temps, c'est la chute sans personne pour donner l'alerte. Or plusieurs solutions répondent à cette peur sans image.</p>
+<table>
+<thead><tr><th>Solution</th><th>Ce qu'elle fait</th><th>Intrusion</th><th>Pour qui</th></tr></thead>
+<tbody>
+<tr><td>Téléassistance</td><td>Bouton porté sur soi, appel à une centrale 24 h sur 24</td><td>Faible</td><td>Personne seule, risque de chute</td></tr>
+<tr><td>Détecteur de chute</td><td>Montre ou pendentif qui détecte une chute et alerte</td><td>Faible</td><td>Personne active qui sort encore</td></tr>
+<tr><td>Capteurs d'activité</td><td>Signalent une absence de mouvement inhabituelle</td><td>Faible</td><td>Pour être alerté sans regarder</td></tr>
+<tr><td>Veilleuses à détecteur</td><td>Éclairent le chemin la nuit</td><td>Aucune</td><td>Prévenir les chutes nocturnes</td></tr>
+<tr><td>Caméra intérieure</td><td>Image en direct sur le téléphone</td><td>Forte</td><td>Seulement avec l'accord de la personne</td></tr>
+</tbody>
+</table>
+<p>Notre guide <a href="{R}teleassistance-comment-ca-marche/">téléassistance : comment ça marche</a> détaille les abonnements et les aides possibles, et notre comparatif des <a href="{R}meilleur-detecteur-de-chute/">meilleurs détecteurs de chute</a> vous aide à choisir un modèle.</p>
+<p><a href="{AMZ:detecteur de chute personne agee}" """ + A + """>Voir les détecteurs de chute</a></p>
+<p><a href="{AMZ:veilleuse detecteur de mouvement led}" """ + A + """>Voir les veilleuses à détecteur de mouvement</a></p>
+<h2>Si vous choisissez quand même une caméra</h2>
+<p>Votre parent est d'accord et vous voulez pouvoir vérifier que tout va bien ? Quelques règles simples rendent la caméra acceptable pour tout le monde :</p>
+<ul>
+<li><strong>Une seule pièce de vie</strong>, l'entrée ou le salon, jamais la chambre ni la salle de bains.</li>
+<li><strong>Un cache ou un mode privé</strong> que votre parent peut activer lui-même : beaucoup de caméras d'intérieur en proposent un.</li>
+<li><strong>Des alertes plutôt qu'une surveillance continue</strong> : être prévenu d'un mouvement inhabituel est moins pesant que regarder l'écran plusieurs fois par jour.</li>
+<li><strong>Des images protégées</strong> : mot de passe solide, mise à jour de la caméra, accès limité à une ou deux personnes de la famille.</li>
+<li><strong>Une affiche à l'entrée</strong> si une aide à domicile intervient, comme le demande la CNIL.</li>
+</ul>
+<p><a href="{AMZ:camera interieure wifi mode prive}" """ + A + """>Voir les caméras d'intérieur avec mode privé</a></p>
+<h2>Garder le lien autrement</h2>
+<p>Une caméra ne remplace ni un appel ni une visite. Un téléphone simple à grosses touches, une tablette réglée pour les appels vidéo ou une horloge calendrier peuvent rassurer autant, en laissant votre parent maître de son quotidien. Pour aménager le reste du logement pièce par pièce, voyez notre guide <a href="{R}amenager-logement-personne-agee/">aménager le logement d'une personne âgée</a>, et pour prévenir les accidents, nos conseils pour <a href="{R}prevenir-les-chutes-a-la-maison/">prévenir les chutes à la maison</a>.</p>
+<p><a href="{AMZ:telephone senior grosses touches}" """ + A + """>Voir les téléphones à grosses touches</a></p>
+<p class="sources"><strong>Sources</strong> : <a href="https://www.cnil.fr/fr/la-videosurveillance-videoprotection-chez-soi" target="_blank" rel="noopener">CNIL, la vidéosurveillance chez soi</a> ; <a href="https://www.cnil.fr/fr/cnil-direct/question/un-particulier-employeur-peut-il-installer-un-dispositif-de-videosurveillance" target="_blank" rel="noopener">CNIL, un particulier employeur peut-il installer une caméra ?</a> (vérifié le 14 décembre 2026)</p>
+""",
+  faq=[("A-t-on le droit de mettre une caméra chez un parent âgé ?", "Seulement avec son accord : son domicile est un lieu privé, et filmer quelqu'un chez lui sans son consentement est puni par l'article 226-1 du Code pénal. Parlez-en avec lui avant tout achat."),
+       ("Faut-il prévenir l'aide à domicile qu'il y a une caméra ?", "Oui. Selon la CNIL, les intervenants extérieurs à la famille doivent être informés de la présence des caméras et de leur but, et les salariés ne doivent pas être filmés en permanence pendant leur travail."),
+       ("Combien de temps garder les images ?", "La CNIL indique que la conservation des images ne doit pas dépasser un mois, sauf cas particulier comme une procédure judiciaire."),
+       ("Quelle alternative à la caméra pour surveiller une personne âgée ?", "Une téléassistance, un détecteur de chute ou des capteurs d'activité alertent en cas de problème sans filmer. Ils répondent souvent mieux à la peur de la chute qu'une caméra.")],
+  short="Caméra parent âgé", cat="Sécurité")
