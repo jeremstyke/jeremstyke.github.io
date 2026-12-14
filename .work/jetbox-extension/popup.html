@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Jetbox Mail</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+<header><img src="icons/32.png" alt=""><b>Jetbox Mail</b><span id="live"><i></i><span id="state">Live</span></span></header>
+<section id="home">
+  <div class="hero">
+    <small>Your temp address</small>
+    <button id="addr" class="addr" title="Click to copy"><span id="local">...</span><span class="dom">@jetboxmail.com</span></button>
+    <div class="row"><button id="copy" class="sun">Copy address</button><button id="new" class="ghost">New</button></div>
+  </div>
+  <h2>Inbox</h2>
+  <ul id="list"></ul>
+  <div id="empty"><b>Waiting for emails</b><span>Use your address on any site. Codes and links land here within seconds. Emails are kept 10 days.</span></div>
+</section>
+<section id="read" hidden>
+  <div class="bar"><button id="back" class="ghost">Back</button><button id="del" class="ghost">Delete</button></div>
+  <div class="mail">
+    <h3 id="msubj"></h3>
+    <div id="mfrom" class="mfrom"></div>
+    <button id="mcode" class="code" hidden></button>
+    <div id="matts" class="atts"></div>
+    <div id="mbody" class="mbody"></div>
+  </div>
+</section>
+<footer><a id="tg" target="_blank">Also in Telegram</a><span>iPhone app coming soon</span></footer>
+<script src="common.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>
