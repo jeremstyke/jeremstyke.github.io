@@ -26,3 +26,9 @@ export async function isFree(a: string) {
 export function welcome(a: string) {
   fetch(API + "/new?lang=en&a=" + encodeURIComponent(a), { method: "POST" }).catch(() => {});
 }
+
+// 14 Dec 2026: "this address did not work on a site" (sites that refuse temp mail domains).
+export async function report(site: string, a: string) {
+  const r = await fetch(API + "/report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ site, addr: a, domain: "jetboxmail.com", src: "ios" }) });
+  if (!r.ok) throw new Error(r.status === 400 ? "site" : "net");
+}

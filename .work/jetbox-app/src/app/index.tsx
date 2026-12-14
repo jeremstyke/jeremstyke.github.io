@@ -1,11 +1,11 @@
 // Inbox: the current address on top, its messages below, refreshed every 5 seconds.
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AppState, FlatList, Image, Pressable, RefreshControl, StyleSheet, Text, View } from "react-native";
+import { AppState, FlatList, Image, KeyboardAvoidingView, Modal, Platform, Pressable, RefreshControl, StyleSheet, Text, TextInput, View } from "react-native";
 import { Stack, router, useFocusEffect } from "expo-router";
 import * as Clipboard from "expo-clipboard";
 import * as Haptics from "expo-haptics";
 import { C, DOMAIN, F } from "../lib/theme";
-import { inbox, Msg } from "../lib/api";
+import { inbox, Msg, report } from "../lib/api";
 import { load, randomName, subscribe, use } from "../lib/store";
 import { findCode, sender, when } from "../lib/code";
 import { ask, status } from "../lib/push";
@@ -22,6 +22,9 @@ export default function Inbox() {
   const [state, setState] = useState<"ok" | "busy" | "off">("ok");
   const [copied, setCopied] = useState("");
   const [notif, setNotif] = useState<"granted" | "denied" | "ask">("denied");
+  const [rep, setRep] = useState<"" | "open" | "busy" | "sent">("");
+  const [site, setSite] = useState("");
+  const [repErr, setRepErr] = useState("");
   const focused = useRef(true);
   useEffect(() => { status().then(setNotif).catch(() => {}); }, []);
   const addr = local ? `${local}@${DOMAIN}` : "";
@@ -62,6 +65,14 @@ export default function Inbox() {
     const n = randomName(); await use(n);
   };
 
+  const sendReport = async () => {
+    if (!site.trim()) { setRepErr("Type the site, for example netflix.com"); return; }
+    setRep("busy"); setRepErr("");
+    try { await report(site.trim(), local); setRep("sent"); Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {}); }
+    catch (e: any) { setRep("open"); setRepErr(e?.message === "site" ? "Type the site address, for example netflix.com" : "No connection, try again"); }
+  };
+  const closeReport = () => { setRep(""); setSite(""); setRepErr(""); };
+
   const head = (
     <View>
       <View style={s.hero}>
@@ -81,6 +92,9 @@ export default function Inbox() {
         </View>
         <Pressable accessibilityRole="button" onPress={() => router.push("/addresses")} hitSlop={8} style={s.linkRow}>
           <Text style={s.link}>My addresses</Text><Text style={s.linkSep}>·</Text><Text style={s.link}>Choose a name</Text>
+        </Pressable>
+        <Pressable accessibilityRole="button" onPress={() => setRep("open")} hitSlop={8} style={s.repRow}>
+          <Text style={s.repLink}>Address refused by a site? Tell us</Text>
         </Pressable>
       </View>
       {notif === "ask" && (
@@ -164,6 +178,41 @@ export default function Inbox() {
           );
         }}
       />
+      <Modal visible={!!rep} transparent animationType="fade" onRequestClose={closeReport}>
+        <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={s.mBack}>
+          <View style={s.mCard}>
+            {rep === "sent" ? (
+              <>
+                <Text style={s.mT}>Thanks, we got it</Text>
+                <Text style={s.mS}>We check refused sites to keep Jetbox Mail working. In the meantime, a new address sometimes goes through.</Text>
+                <View style={s.row}>
+                  <Pressable accessibilityRole="button" onPress={async () => { closeReport(); await fresh(); }} style={({ pressed }) => [s.btn, s.sun, { flex: 1 }, pressed && { opacity: 0.75 }]}>
+                    <Text style={[s.btnT, { color: C.navy }]}>New address</Text>
+                  </Pressable>
+                  <Pressable accessibilityRole="button" onPress={closeReport} style={({ pressed }) => [s.btn, s.ghost, pressed && { opacity: 0.75 }]}>
+                    <Text style={[s.btnT, { color: C.white }]}>Close</Text>
+                  </Pressable>
+                </View>
+              </>
+            ) : (
+              <>
+                <Text style={s.mT}>Which site refused your address?</Text>
+                <Text style={s.mS}>Some sites block temporary email addresses. Tell us which one, we will look into it.</Text>
+                <TextInput value={site} onChangeText={(t) => { setSite(t); setRepErr(""); }} placeholder="example.com" placeholderTextColor={C.mist} autoCapitalize="none" autoCorrect={false} keyboardType="url" returnKeyType="send" onSubmitEditing={sendReport} autoFocus style={s.mIn} />
+                {!!repErr && <Text style={s.mErr}>{repErr}</Text>}
+                <View style={s.row}>
+                  <Pressable accessibilityRole="button" disabled={rep === "busy"} onPress={sendReport} style={({ pressed }) => [s.btn, s.sun, { flex: 1 }, (pressed || rep === "busy") && { opacity: 0.75 }]}>
+                    <Text style={[s.btnT, { color: C.navy }]}>{rep === "busy" ? "Sending..." : "Send"}</Text>
+                  </Pressable>
+                  <Pressable accessibilityRole="button" onPress={closeReport} style={({ pressed }) => [s.btn, s.ghost, pressed && { opacity: 0.75 }]}>
+                    <Text style={[s.btnT, { color: C.white }]}>Cancel</Text>
+                  </Pressable>
+                </View>
+              </>
+            )}
+          </View>
+        </KeyboardAvoidingView>
+      </Modal>
     </View>
   );
 }
@@ -181,6 +230,14 @@ const s = StyleSheet.create({
   ghost: { borderWidth: 1, borderColor: C.dash },
   btnT: { fontSize: 16, fontWeight: "800" },
   linkRow: { flexDirection: "row", alignItems: "center", marginTop: 14, alignSelf: "flex-start" },
+  repRow: { marginTop: 10, alignSelf: "flex-start" },
+  repLink: { color: C.mist, fontSize: 13.5, fontWeight: "600", textDecorationLine: "underline" },
+  mBack: { flex: 1, backgroundColor: "rgba(5,10,25,0.72)", justifyContent: "center", padding: 20 },
+  mCard: { backgroundColor: C.deep, borderRadius: 22, padding: 22, borderWidth: 1, borderColor: C.dash },
+  mT: { color: C.white, fontFamily: F.title, fontSize: 21 },
+  mS: { color: C.sky, fontSize: 14.5, lineHeight: 20, marginTop: 6 },
+  mIn: { marginTop: 16, minHeight: 50, borderRadius: 14, borderWidth: 1, borderColor: C.dash, backgroundColor: C.ink, color: C.white, fontSize: 17, paddingHorizontal: 14 },
+  mErr: { color: "#ff9b8a", fontSize: 13.5, marginTop: 8 },
   link: { color: C.sky, fontSize: 14, fontWeight: "700", textDecorationLine: "underline" },
   linkSep: { color: C.mist, marginHorizontal: 8 },
   notif: { marginHorizontal: 16, marginTop: 14, padding: 18, borderRadius: 18, backgroundColor: C.deep, borderWidth: 1, borderStyle: "dashed", borderColor: C.dash },
