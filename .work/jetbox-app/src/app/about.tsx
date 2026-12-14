@@ -14,6 +14,7 @@ export default function About() {
         <Q q="What is a temporary address?" a="An email address you can give to any site instead of your real one. Verification codes and links arrive here, and your real inbox stays free of spam." />
         <Q q="How long are emails kept?" a="10 days. Then they are deleted for good." />
         <Q q="Is it private?" a="No account, no personal data. Your addresses are only stored on this iPhone. Anyone who knows an address can open its inbox, so use a random address and do not use it for banking or important accounts." />
+        <Q q="Can I get notified?" a="Yes. Turn on notifications and you get an alert as soon as an email reaches one of your addresses, with the code when there is one. You can turn them off anytime in your iPhone settings." />
         <Q q="Can I send emails?" a="No, Jetbox Mail only receives emails." />
       </Card>
       <Card>

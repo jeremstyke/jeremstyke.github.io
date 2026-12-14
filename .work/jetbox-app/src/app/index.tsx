@@ -8,6 +8,7 @@ import { C, DOMAIN } from "../lib/theme";
 import { inbox, Msg } from "../lib/api";
 import { load, randomName, subscribe, use } from "../lib/store";
 import { findCode, sender, when } from "../lib/code";
+import { ask, status } from "../lib/push";
 
 export default function Inbox() {
   const [local, setLocal] = useState("");
@@ -15,7 +16,9 @@ export default function Inbox() {
   const [msgs, setMsgs] = useState<Msg[] | null>(null);
   const [state, setState] = useState<"ok" | "busy" | "off">("ok");
   const [copied, setCopied] = useState("");
+  const [notif, setNotif] = useState<"granted" | "denied" | "ask">("denied");
   const focused = useRef(true);
+  useEffect(() => { status().then(setNotif).catch(() => {}); }, []);
   const addr = local ? `${local}@${DOMAIN}` : "";
 
   // First launch: create a random address.
@@ -75,6 +78,20 @@ export default function Inbox() {
           <Text style={s.link}>My addresses · choose a name</Text>
         </Pressable>
       </View>
+      {notif === "ask" && (
+        <View style={s.notif}>
+          <Text style={s.notifT}>Get notified when an email arrives</Text>
+          <Text style={s.notifS}>See codes and links right away, even when the app is closed.</Text>
+          <View style={s.row}>
+            <Pressable accessibilityRole="button" onPress={async () => { await ask(); setNotif(await status()); }} style={({ pressed }) => [s.btn, s.sun, pressed && { opacity: 0.7 }]}>
+              <Text style={[s.btnT, { color: C.navy }]}>Turn on</Text>
+            </Pressable>
+            <Pressable accessibilityRole="button" onPress={async () => { const AS = (await import("@react-native-async-storage/async-storage")).default; await AS.setItem("jetbox:asked", "1"); setNotif("denied"); }} style={({ pressed }) => [s.btn, { backgroundColor: C.panel }, pressed && { opacity: 0.7 }]}>
+              <Text style={[s.btnT, { color: C.navy }]}>Not now</Text>
+            </Pressable>
+          </View>
+        </View>
+      )}
       <View style={s.bar}>
         <Text style={s.barT}>Inbox</Text>
         <Text style={s.barS}>{state === "off" ? "offline" : state === "busy" ? "checking..." : "live"}</Text>
@@ -138,6 +155,9 @@ const s = StyleSheet.create({
   dark: { backgroundColor: C.line2 },
   btnT: { fontSize: 16, fontWeight: "800" },
   link: { color: C.sky, fontSize: 14, fontWeight: "600", marginTop: 14, textDecorationLine: "underline" },
+  notif: { backgroundColor: C.white, margin: 16, marginBottom: 0, padding: 16, borderRadius: 16, borderWidth: 1, borderColor: C.line },
+  notifT: { fontSize: 17, fontWeight: "800", color: C.text },
+  notifS: { fontSize: 14, color: C.soft, marginTop: 4, lineHeight: 19 },
   bar: { flexDirection: "row", alignItems: "baseline", justifyContent: "space-between", paddingHorizontal: 20, paddingTop: 18, paddingBottom: 8 },
   barT: { fontSize: 20, fontWeight: "800", color: C.text },
   barS: { fontSize: 13, color: C.soft, fontWeight: "600" },

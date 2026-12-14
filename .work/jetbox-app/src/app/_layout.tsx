@@ -1,8 +1,28 @@
-import { Stack } from "expo-router";
+import { useEffect } from "react";
+import { Platform } from "react-native";
+import { Stack, router } from "expo-router";
 import { StatusBar } from "expo-status-bar";
+import * as Notifications from "expo-notifications";
 import { C } from "../lib/theme";
+import { subscribe, use } from "../lib/store";
+import { sync } from "../lib/push";
 
 export default function Root() {
+  useEffect(() => {
+    if (Platform.OS === "web") return;
+    sync();
+    const off = subscribe(() => { sync(); });
+    // Toucher une notification ouvre le mail.
+    const open = async (r: Notifications.NotificationResponse | null) => {
+      const d = r?.notification?.request?.content?.data as { addr?: string; id?: number } | undefined;
+      if (!d?.addr || !d?.id) return;
+      await use(d.addr);
+      router.push({ pathname: "/message/[id]", params: { id: String(d.id) } });
+    };
+    Notifications.getLastNotificationResponseAsync().then(open).catch(() => {});
+    const sub = Notifications.addNotificationResponseReceivedListener(open);
+    return () => { off(); sub.remove(); };
+  }, []);
   return (
     <>
       <StatusBar style="light" />
