@@ -1,6 +1,7 @@
 // One email: sender, subject, verification code, the email itself, attachments.
 import { useEffect, useState } from "react";
-import { ActivityIndicator, Alert, Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { createElement } from "react";
+import { ActivityIndicator, Alert, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { Stack, router, useLocalSearchParams } from "expo-router";
 import { WebView } from "react-native-webview";
 import * as Clipboard from "expo-clipboard";
@@ -88,7 +89,7 @@ export default function Message() {
           </ScrollView>
         )}
       </View>
-      <WebView
+      {Platform.OS === "web" ? createElement("iframe", { srcDoc: page(m), style: { flex: 1, border: 0, width: "100%", height: "100%", background: "#fff" } }) : <WebView
         originWhitelist={["*"]}
         source={{ html: page(m) }}
         style={{ flex: 1, backgroundColor: C.white }}
@@ -99,7 +100,7 @@ export default function Message() {
           if (/^(https?|mailto|tel):/i.test(r.url)) Linking.openURL(r.url).catch(() => {});
           return false;
         }}
-      />
+      />}
     </View>
   );
 }
