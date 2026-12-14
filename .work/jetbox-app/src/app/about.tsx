@@ -18,9 +18,10 @@ export default function About() {
         <Q q="Can I send emails?" a="No, Jetbox Mail only receives emails." />
       </Card>
       <Card>
-        <Text style={s.h}>Also on Telegram</Text>
-        <Text style={s.a}>Get your emails right in Telegram with our bot.</Text>
-        <Button title="Open the Telegram bot" kind="sun" onPress={() => Linking.openURL(BOT)} />
+        <Text style={s.h}>Also on Telegram and Chrome</Text>
+        <Text style={s.a}>Get your emails in Telegram with our bot, or on your computer with the Jetbox Mail extension for Chrome.</Text>
+        <Button title="Open the Telegram bot" kind="sun" onPress={() => Linking.openURL(BOT)} style={{ marginBottom: 10 }} />
+        <Button title="Get the Chrome extension" kind="soft" onPress={() => Linking.openURL("https://chromewebstore.google.com/detail/adgoombmenkgkbgmiepihfhfepmkplok")} />
       </Card>
       <Button title="Rate Jetbox Mail" kind="soft" onPress={() => StoreReview.requestReview().catch(() => {})} style={{ marginBottom: 10 }} />
       <Button title="Privacy policy" kind="soft" onPress={() => Linking.openURL(SITE + "/privacy")} style={{ marginBottom: 10 }} />
