@@ -9,10 +9,8 @@ import { cvStore, lettreStore } from "../lib/store";
 import { cvCommence, lettreCommencee, useSync } from "../lib/sync";
 import { C } from "../lib/theme";
 import { Aide, Bouton, Contact } from "../lib/ui";
-import { Avis } from "../lib/avis";
 import { carnetLettres, LETTRES_GRATUITES } from "../lib/lettres";
 import { usePro } from "../lib/pro";
-import { useConnecte } from "../lib/compte";
 import { conseiller } from "../lib/partage";
 
 function Tuile({ icone, titre, texte, onPress }: { icone: string; titre: string; texte: string; onPress: () => void }) {
@@ -30,7 +28,6 @@ export default function Accueil() {
   const [cv] = cvStore.use();
   const [lettre] = lettreStore.use();
   const { pro } = usePro();
-  const connecte = useConnecte();
   // Lettre : on reprend celle en cours ; pour en commencer une nouvelle, 3 maximum en gratuit.
   function allerLettre() {
     if (!lettreCommencee(lettre) && !pro && carnetLettres.liste().length >= LETTRES_GRATUITES) {
@@ -86,11 +83,11 @@ export default function Accueil() {
         <Tuile icone="📁" titre="Mes CV et lettres" texte="Tout retrouver, télécharger et sauvegarder" onPress={() => router.push("/compte")} />
       </View>
 
-      {!connecte ? <Bouton titre="Me connecter pour sauvegarder mes CV" type="contour" onPress={() => router.push("/compte")} style={{ marginTop: 14 }} /> : null}
-      <Avis />
-      <Bouton titre="Conseiller CVLibre à un ami" type="lien" onPress={conseiller} style={{ marginTop: 6 }} />
-      <Contact style={{ marginTop: 8 }} />
-      <Aide style={{ textAlign: "center", marginTop: 22 }}>Tout reste sur votre téléphone, sauf ce que vous choisissez de sauvegarder.</Aide>
+      {/* 15 déc 2026 (Jeremy) : accueil épuré. L'avis est demandé après le 1er PDF, le compte est dans « Mes CV et lettres ». */}
+      <Pressable accessibilityRole="button" onPress={conseiller} style={{ alignItems: "center", paddingVertical: 14, marginTop: 10 }}>
+        <Text style={{ fontSize: 15, color: C.bleu, fontWeight: "700" }}>Conseiller CVLibre à un ami</Text>
+      </Pressable>
+      <Contact />
     </ScrollView>
   );
 }
