@@ -30,9 +30,8 @@ export default function Apercu() {
     } catch (e: any) { setErr("Le PDF n'a pas pu être créé. Réessayez. (" + String(e?.message || e).slice(0, 80) + ")"); }
     setCharge(false);
   }
-  // Export Word, réservé à CVLibre+.
+  // Export Word, gratuit pour tous (15 déc 2026, Jeremy).
   async function word() {
-    if (!pro) return;
     
     const nom = await demanderNom("Enregistrer mon CV", ("CV " + cv.name.trim()).trim());
     if (nom === null) return;
@@ -48,7 +47,7 @@ export default function Apercu() {
         {err ? <Aide style={{ marginBottom: 8 }}>{err}</Aide> : null}
         <View style={{ flexDirection: "row", gap: 10 }}>
           <Bouton titre="Télécharger en PDF" onPress={pdf} charge={charge} style={{ flex: 2 }} />
-          {pro ? <Bouton titre="Word" type="contour" onPress={word} charge={wordC} style={{ flex: 1 }} /> : null}
+          <Bouton titre="Word" type="contour" onPress={word} charge={wordC} style={{ flex: 1 }} />
         </View>
       </View>
     </View>

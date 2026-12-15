@@ -48,9 +48,8 @@ export default function Lettre() {
     catch (e: any) { setRwMsg("Le PDF n'a pas pu être créé. Réessayez. (" + String(e?.message || e).slice(0, 80) + ")"); }
     setPdfC(false);
   }
-  // Export Word, réservé à CVLibre+.
+  // Export Word, gratuit pour tous (15 déc 2026, Jeremy).
   async function word() {
-    if (!pro) return;
     if (!l.body.trim()) { setRwMsg("Écrivez d'abord votre lettre."); return; }
     const nom = await demanderNom("Enregistrer ma lettre", ("Lettre de motivation " + (l.name || "").trim()).trim());
     if (nom === null) return;
@@ -105,7 +104,7 @@ export default function Lettre() {
       <View style={{ position: "absolute", left: 16, right: 16, bottom: ins.bottom + 12 }}>
         <View style={{ flexDirection: "row", gap: 10 }}>
           <Bouton titre="Télécharger en PDF" onPress={pdf} charge={pdfC} style={{ flex: 2 }} />
-          {pro ? <Bouton titre="Word" type="contour" onPress={word} charge={wordC} style={{ flex: 1 }} /> : null}
+          <Bouton titre="Word" type="contour" onPress={word} charge={wordC} style={{ flex: 1 }} />
         </View>
       </View>
     </KeyboardAvoidingView>
