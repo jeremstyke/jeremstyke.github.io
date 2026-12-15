@@ -6,7 +6,7 @@ import { usePro } from "../lib/pro";
 import { C } from "../lib/theme";
 import { Aide, Bouton, Carte } from "../lib/ui";
 
-const AVANTAGES = ["Les 10 modèles de CV, dont Prestige et Impact", "Les 8 couleurs", "CV illimités (un par poste visé)", "Lettres de motivation illimitées", "IA illimitée (avec un compte gratuit)", "Export Word du CV et des lettres", "Un seul paiement, à vie, sans abonnement", "Aussi valable sur cvlibre.com, avec le même compte"];
+const AVANTAGES = ["17 modèles de CV, dont 13 réservés à CVLibre+ (Duo, Aurore, Affiche, Prestige...)", "Les 8 couleurs", "CV illimités (un par poste visé)", "Lettres de motivation illimitées", "IA illimitée (avec un compte gratuit)", "Export Word du CV et des lettres", "Un seul paiement, à vie, sans abonnement", "Aussi valable sur cvlibre.com, avec le même compte"];
 
 export default function Pro() {
   const { pro, prix, acheter, restaurer, occupe } = usePro();
