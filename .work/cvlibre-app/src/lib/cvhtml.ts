@@ -1,3 +1,4 @@
+import { MENTION_HTML, mentionActive } from "./partage";
 // Pages HTML du CV et de la lettre, pour l'aperçu (WebView) et le PDF (expo-print).
 import { CVR, CV_CSS } from "./cvgen";
 import type { CV, Lettre } from "./store";
@@ -52,7 +53,7 @@ const EXTRA_CSS = `
 
 export function cvHtml(cv: CV, mode: "apercu" | "pdf") {
   const sheet = `<div class="sheet t-${cv.tpl}" style="--acc:${cv.accent}">${CVR.render(cv)}</div>`;
-  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${BASE}${CV_CSS}${EXTRA_CSS}${mode === "apercu" ? "body{background:#fff}" : ""}</style></head><body>${sheet}<script>${FIT}${mode === "apercu" ? ZOOM : ""}</script></body></html>`;
+  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${BASE}${CV_CSS}${EXTRA_CSS}${mode === "apercu" ? "body{background:#fff}" : ""}</style></head><body>${sheet}${mentionActive() ? MENTION_HTML : ""}<script>${FIT}${mode === "apercu" ? ZOOM : ""}</script></body></html>`;
 }
 
 const esc = (s: string) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" } as any)[c]);
@@ -63,7 +64,7 @@ export function lettreHtml(l: Lettre, mode: "apercu" | "pdf") {
   const paras = String(l.body || "").split(/\n\s*\n/).filter((p) => p.trim()).map((p) => `<p>${esc(p.trim().replace(/\n/g, " "))}</p>`).join("");
   const css = `${BASE}.page{width:210mm;min-height:297mm;box-sizing:border-box;padding:22mm 22mm 20mm;font:11pt/1.5 Helvetica,Arial,sans-serif;color:#1b1f27}.from{margin-bottom:10mm}.from .n{font-weight:700}.to{margin-left:auto;width:75mm;margin-bottom:8mm}.date{text-align:right;margin-bottom:8mm}.obj{margin-bottom:8mm}p{margin:0 0 4mm;text-align:justify}.sign{margin-top:10mm;text-align:right;font-weight:700}`;
   const corps = `<div class="page"><div class="from">${l.name.trim() ? `<div class="n">${esc(l.name.trim())}</div>` : ""}${lignes(l.contact)}</div><div class="to">${lignes(l.rcpt)}</div><div class="date">${l.city.trim() ? "Fait à " + esc(l.city.trim()) + ", le " : "Le "}${aujourdhui()}</div>${l.subject.trim() ? `<div class="obj"><strong>Objet : </strong>${esc(l.subject.trim())}</div>` : ""}${paras}${l.name.trim() ? `<div class="sign">${esc(l.name.trim())}</div>` : ""}</div>`;
-  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head><body>${corps}<script>${mode === "apercu" ? ZOOM : ""}</script></body></html>`;
+  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head><body>${corps}${mentionActive() ? MENTION_HTML : ""}<script>${mode === "apercu" ? ZOOM : ""}</script></body></html>`;
 }
 
 // Lettre préparée à partir des cases (même modèle que le site, sans IA)

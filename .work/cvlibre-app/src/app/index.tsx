@@ -13,6 +13,7 @@ import { Avis } from "../lib/avis";
 import { carnetLettres, LETTRES_GRATUITES } from "../lib/lettres";
 import { usePro } from "../lib/pro";
 import { useConnecte } from "../lib/compte";
+import { conseiller } from "../lib/partage";
 
 function Tuile({ icone, titre, texte, onPress }: { icone: string; titre: string; texte: string; onPress: () => void }) {
   return (
@@ -87,6 +88,7 @@ export default function Accueil() {
 
       {!connecte ? <Bouton titre="Me connecter pour sauvegarder mes CV" type="contour" onPress={() => router.push("/compte")} style={{ marginTop: 14 }} /> : null}
       <Avis />
+      <Bouton titre="Conseiller CVLibre à un ami" type="lien" onPress={conseiller} style={{ marginTop: 6 }} />
       <Contact style={{ marginTop: 8 }} />
       <Aide style={{ textAlign: "center", marginTop: 22 }}>Tout reste sur votre téléphone, sauf ce que vous choisissez de sauvegarder.</Aide>
     </ScrollView>

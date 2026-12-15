@@ -1,6 +1,7 @@
 // Aperçu du CV et téléchargement en PDF (partage : e-mail, WhatsApp, Fichiers...)
 import * as Print from "expo-print";
 import { demanderNom, partagerPdf } from "../lib/pdf";
+import { apresPdf, useMention } from "../lib/partage";
 import { useMemo, useState } from "react";
 import { View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -18,14 +19,15 @@ export default function Apercu() {
   const [charge, setCharge] = useState(false);
   const [err, setErr] = useState(""), [wordC, setWordC] = useState(false);
   const { pro } = usePro();
-  const html = useMemo(() => cvHtml(cv, "apercu"), [cv]);
+  const [mention, setMention] = useMention();
+  const html = useMemo(() => cvHtml(cv, "apercu"), [cv, mention]);
   async function pdf() {
     const nom = await demanderNom("Enregistrer mon CV", ("CV " + cv.name.trim()).trim());
     if (nom === null) return;
     setCharge(true); setErr("");
     try {
       const { uri } = await Print.printToFileAsync({ html: cvHtml(cv, "pdf"), width: 595, height: 842 });
-      await partagerPdf(uri, nom, "Mon CV");
+      await partagerPdf(uri, nom, "Mon CV"); apresPdf();
     } catch (e: any) { setErr("Le PDF n'a pas pu être créé. Réessayez. (" + String(e?.message || e).slice(0, 80) + ")"); }
     setCharge(false);
   }
@@ -49,6 +51,7 @@ export default function Apercu() {
           <Bouton titre="Télécharger en PDF" onPress={pdf} charge={charge} style={{ flex: 2 }} />
           {pro ? <Bouton titre="Word" type="contour" onPress={word} charge={wordC} style={{ flex: 1 }} /> : null}
         </View>
+        <Bouton titre={mention ? "Retirer la mention « Créé avec CVLibre »" : "Remettre la mention « Créé avec CVLibre »"} type="lien" onPress={() => setMention(!mention)} style={{ marginTop: 4 }} />
       </View>
     </View>
   );
