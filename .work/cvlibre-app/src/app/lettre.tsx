@@ -10,12 +10,14 @@ import { cvStore, lettreStore } from "../lib/store";
 import { C } from "../lib/theme";
 import { Aide, Bouton, Carte, Champ, Section } from "../lib/ui";
 import { router } from "expo-router";
+import { usePro } from "../lib/pro";
 import { lettreDocx, partagerWord } from "../lib/word";
 
 export default function Lettre() {
   const ins = useSafeAreaInsets();
   const [l, maj] = lettreStore.use();
   const [msg, setMsg] = useState(""), [rwMsg, setRwMsg] = useState(""), [rw, setRw] = useState(false), [pdfC, setPdfC] = useState(false), [wordC, setWordC] = useState(false);
+  const { pro } = usePro();
   const avant = useRef<string | null>(null); const [annul, setAnnul] = useState(false);
 
   function preparer() {
@@ -45,8 +47,9 @@ export default function Lettre() {
     catch (e: any) { setRwMsg("Le PDF n'a pas pu être créé. Réessayez. (" + String(e?.message || e).slice(0, 80) + ")"); }
     setPdfC(false);
   }
-  // Export Word (gratuit).
+  // Export Word, réservé à CVLibre+.
   async function word() {
+    if (!pro) { router.push("/pro"); return; }
     if (!l.body.trim()) { setRwMsg("Écrivez d'abord votre lettre."); return; }
     const nom = await demanderNom("Enregistrer ma lettre", ("Lettre de motivation " + (l.name || "").trim()).trim());
     if (nom === null) return;
@@ -95,13 +98,13 @@ export default function Lettre() {
           <Aide style={{ marginTop: 0, marginBottom: 10 }}>Facultatif. Quand votre lettre est écrite, l'IA corrige les fautes et rend les phrases plus claires, sans rien inventer.</Aide>
           <Bouton titre={annul ? "Proposer une autre version" : "Améliorer mon texte avec l'IA"} type="contour" onPress={() => reformuler(annul)} charge={rw} />
           {annul ? <Bouton titre="Revenir à mon texte" type="lien" onPress={() => { if (avant.current != null) maj({ body: avant.current }); setAnnul(false); setRwMsg("Votre texte d'avant est de retour."); }} /> : null}
-          <Aide>{rwMsg || "Votre texte est envoyé à un service d'IA, puis il n'est pas conservé. Gratuit, 10 fois par jour."}</Aide>
+          <Aide>{rwMsg || "Votre texte est envoyé à un service d'IA, puis il n'est pas conservé. Gratuit, 10 fois par jour (illimité avec CVLibre+)."}</Aide>
         </Carte>
       </ScrollView>
       <View style={{ position: "absolute", left: 16, right: 16, bottom: ins.bottom + 12 }}>
         <View style={{ flexDirection: "row", gap: 10 }}>
           <Bouton titre="Télécharger en PDF" onPress={pdf} charge={pdfC} style={{ flex: 2 }} />
-          <Bouton titre="Word" type="contour" onPress={word} charge={wordC} style={{ flex: 1 }} />
+          <Bouton titre={pro ? "Word" : "Word 🔒"} type="contour" onPress={word} charge={wordC} style={{ flex: 1 }} />
         </View>
       </View>
     </KeyboardAvoidingView>

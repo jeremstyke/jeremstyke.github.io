@@ -1,4 +1,4 @@
-// Export Word (.docx) du CV et de la lettre, gratuit. Un document simple et propre, facile à retoucher dans Word ou Pages.
+// Export Word (.docx) du CV et de la lettre, réservé à CVLibre+. Un document simple et propre, facile à retoucher dans Word ou Pages.
 import { AlignmentType, BorderStyle, Document, Packer, Paragraph, TextRun } from "docx";
 import * as Sharing from "expo-sharing";
 import { File, Paths } from "expo-file-system";

@@ -46,3 +46,10 @@ L'éditeur ne montre plus que Classique, Moderne, Sobre, Chronologie et Bleu, Ve
 - Limites : 20 CV, lettres illimitées (comme le site). IA : 10 par jour.
 - App Review : compte de démo demo@cvlibre.com, code 620549 (fonction cvlibre-code), à mettre dans les informations de vérification.
 - App Store Connect > Confidentialité : ajouter l'adresse e-mail (liée à l'utilisateur, fonctionnalité de l'appli) et le contenu utilisateur (CV, lettres) pour ceux qui se connectent.
+
+## 15 déc 2026, 15h50 (Jeremy) : CVLibre+ revient, 4,99 € à vie (1.1.2)
+- Achat intégré non consommable com.cvlibre.app.pro (expo-iap), écran CVLibre+ (src/app/pro.tsx), Restaurer mes achats.
+- Gratuit : 4 modèles, 4 couleurs, 1 CV, 3 lettres, IA 10 par jour. CVLibre+ : 10 modèles, 8 couleurs, CV et lettres illimités (100 CV), IA sans limite (200 par jour côté serveur, avec un compte), export Word.
+- Achat reconnu par le compte (fonction cvlibre-plus, cv_pass jusqu'en 2099) : CVLibre+ marche aussi sur cvlibre.com, et l'achat Stripe du site marche dans l'appli une fois connecté (cv_pass lu par l'IA ; dans l'appli, le statut pro local vient seulement d'Apple).
+- Base : cvs_limit 1 / 100, letters_limit 3 / 1000 selon cv_plus_actif().
+- Jeremy : prix de com.cvlibre.app.pro à 4,99 € dans App Store Connect, l'ajouter à la version 1.1.2, contrat Apps payantes actif.

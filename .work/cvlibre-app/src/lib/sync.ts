@@ -3,7 +3,7 @@
 // Tous les CV et toutes les lettres restent aussi sur le téléphone (carnets, voir carnet.ts).
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useEffect, useState } from "react";
-import { chargerCV, chargerLettre, enregistrerCV, enregistrerLettre, mesCV, mesLettres, utilisateur } from "./compte";
+import { activerPlus, chargerCV, chargerLettre, enregistrerCV, enregistrerLettre, mesCV, mesLettres, utilisateur } from "./compte";
 import { carnetCV, carnetLettres, cvCommence, lettreCommencee } from "./lettres";
 import { cvStore, lettreStore } from "./store";
 
@@ -35,6 +35,7 @@ async function envoyerLettre() {
 async function synchroniser() {
   await Promise.all([carnetCV.pret, carnetLettres.pret]);
   if (!(await utilisateur())) return;
+  await activerPlus(); // CVLibre+ acheté sur l'iPhone : CV illimités en ligne
   for (const x of carnetCV.liste()) {
     if (x.rid || !cvCommence(x.data)) continue;
     const r = await enregistrerCV(x.data); if (r.id) carnetCV.noterRid(x.lid, r.id); else if (r.error) { maj({ erreur: r.error }); break; }

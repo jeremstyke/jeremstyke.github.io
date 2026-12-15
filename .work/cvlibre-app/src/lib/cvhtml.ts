@@ -9,7 +9,7 @@ const ZOOM = `(function(){var w=document.documentElement.clientWidth||window.inn
 const BASE = `@page{size:A4;margin:0}html,body{margin:0;padding:0;background:#fff;-webkit-text-size-adjust:100%}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}`;
 
 
-// 13 déc 2026 : 2 modèles en plus, Prestige et Impact.
+// 13 déc 2026 : 2 modèles CVLibre+ en plus, bien différents des gratuits.
 // Prestige : grand en-tête en couleur avec la photo ronde, puis une seule colonne et des intertitres à barre.
 // Impact : colonne de droite gris anthracite, nom en très grand, dates dans une pastille à gauche de chaque expérience.
 const EXTRA_CSS = `

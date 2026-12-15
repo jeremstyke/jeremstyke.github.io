@@ -9,6 +9,7 @@ import { cvHtml } from "../lib/cvhtml";
 import { cvStore } from "../lib/store";
 import { Aide, Bouton } from "../lib/ui";
 import { router } from "expo-router";
+import { usePro } from "../lib/pro";
 import { cvDocx, partagerWord } from "../lib/word";
 
 export default function Apercu() {
@@ -16,6 +17,7 @@ export default function Apercu() {
   const [cv] = cvStore.use();
   const [charge, setCharge] = useState(false);
   const [err, setErr] = useState(""), [wordC, setWordC] = useState(false);
+  const { pro } = usePro();
   const html = useMemo(() => cvHtml(cv, "apercu"), [cv]);
   async function pdf() {
     const nom = await demanderNom("Enregistrer mon CV", ("CV " + cv.name.trim()).trim());
@@ -27,8 +29,9 @@ export default function Apercu() {
     } catch (e: any) { setErr("Le PDF n'a pas pu être créé. Réessayez. (" + String(e?.message || e).slice(0, 80) + ")"); }
     setCharge(false);
   }
-  // Export Word (gratuit).
+  // Export Word, réservé à CVLibre+.
   async function word() {
+    if (!pro) { router.push("/pro"); return; }
     
     const nom = await demanderNom("Enregistrer mon CV", ("CV " + cv.name.trim()).trim());
     if (nom === null) return;
@@ -44,7 +47,7 @@ export default function Apercu() {
         {err ? <Aide style={{ marginBottom: 8 }}>{err}</Aide> : null}
         <View style={{ flexDirection: "row", gap: 10 }}>
           <Bouton titre="Télécharger en PDF" onPress={pdf} charge={charge} style={{ flex: 2 }} />
-          <Bouton titre="Word" type="contour" onPress={word} charge={wordC} style={{ flex: 1 }} />
+          <Bouton titre={pro ? "Word" : "Word 🔒"} type="contour" onPress={word} charge={wordC} style={{ flex: 1 }} />
         </View>
       </View>
     </View>
