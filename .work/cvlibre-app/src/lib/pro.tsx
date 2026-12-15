@@ -3,7 +3,7 @@
 import React, { createContext, useContext, useEffect, useRef, useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useIAP } from "expo-iap";
-import { activerPlus } from "./compte";
+import { activerPlus, sb } from "./compte";
 
 // Garde la transaction signée par Apple : connecté, le serveur la vérifie et débloque CVLibre+ sur le compte.
 async function garderJws(p: any) {
@@ -38,6 +38,22 @@ export function ProProvider({ children }: { children: React.ReactNode }) {
   async function marquer(v: boolean) { setPro(v); try { await AsyncStorage.setItem(CLE, v ? "1" : "0"); } catch {} }
 
   useEffect(() => { AsyncStorage.getItem(CLE).then((v) => { if (v === "1") setPro(true); }).catch(() => {}).finally(() => setCharge(true)); }, []);
+  // CVLibre+ acheté sur cvlibre.com (Stripe) ou sur un autre appareil : reconnu par le compte connecté (cv_pass).
+  const [compte, setCompte] = useState(false);
+  useEffect(() => {
+    const lire = async () => {
+      try {
+        const { data } = await sb.auth.getSession();
+        if (!data.session) { setCompte(false); return; }
+        const r = await sb.rpc("my_cv_pass");
+        const u = r.data ? Date.parse(String(r.data)) : 0;
+        setCompte(u > Date.now());
+      } catch {}
+    };
+    lire();
+    const { data: l } = sb.auth.onAuthStateChange(() => { lire(); });
+    return () => l.subscription.unsubscribe();
+  }, []);
   useEffect(() => {
     if (!iap.connected) return;
     iap.fetchProducts({ skus: [PRO_ID], type: "in-app" }).catch(() => {});
@@ -68,5 +84,5 @@ export function ProProvider({ children }: { children: React.ReactNode }) {
     setOccupe(false);
     return ok || pro;
   }
-  return <ProCtx.Provider value={{ pro, charge, prix, acheter, restaurer, occupe }}>{children}</ProCtx.Provider>;
+  return <ProCtx.Provider value={{ pro: pro || compte, charge, prix, acheter, restaurer, occupe }}>{children}</ProCtx.Provider>;
 }
