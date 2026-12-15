@@ -2,7 +2,7 @@
 import { creerCarnet } from "./carnet";
 import { cvStore, emptyCV, emptyLettre, lettreStore, type CV, type Lettre } from "./store";
 
-export const LETTRES_GRATUITES = 3, CV_GRATUITS = 1, CV_PLUS = 100;
+export const LETTRES_GRATUITES = 3, CV_GRATUITS = 5, CV_PLUS = 100;
 export const lettreCommencee = (l: Lettre) => !!(l.body.trim() || l.job.trim() || l.company.trim());
 export const cvCommence = (c: CV) => !!(c.name.trim() || c.title.trim() || c.exp.some((e) => e.role.trim()));
 export const titreLettre = (l: Lettre) => "Lettre " + ((l.company || l.job).trim() || "sans nom");

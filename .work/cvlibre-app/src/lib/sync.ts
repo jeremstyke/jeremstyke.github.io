@@ -22,6 +22,7 @@ async function envoyerCv() {
   const x = carnetCV.ouverte(); if (!x || !cvCommence(x.data) || !(await utilisateur())) return;
   const r = await enregistrerCV(x.data, x.rid);
   if (r.id) carnetCV.noterRid(x.lid, r.id);
+  if (r.limite) return; // reste sur le téléphone
   if (r.error) maj({ erreur: r.error }); else maj({ cv: heure(), erreur: "" });
 }
 async function envoyerLettre() {
@@ -37,7 +38,7 @@ async function synchroniser() {
   if (!(await utilisateur())) return;
   for (const x of carnetCV.liste()) {
     if (x.rid || !cvCommence(x.data)) continue;
-    const r = await enregistrerCV(x.data); if (r.id) carnetCV.noterRid(x.lid, r.id); else if (r.error) { maj({ erreur: r.error }); break; }
+    const r = await enregistrerCV(x.data); if (r.id) carnetCV.noterRid(x.lid, r.id); else if (r.limite) break; else if (r.error) { maj({ erreur: r.error }); break; }
   }
   for (const e of await mesCV()) {
     if (carnetCV.liste().some((x) => x.rid === e.id)) continue;

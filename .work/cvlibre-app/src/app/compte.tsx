@@ -54,7 +54,7 @@ export default function Compte() {
   async function nouveauCV() {
     if (cvs.length >= maxCV) {
       if (pro) { Alert.alert("100 CV maximum", "Supprimez un CV pour en créer un nouveau."); return; }
-      Alert.alert("1 CV maximum", "Modifiez votre CV actuel, ou supprimez-le pour en créer un nouveau.");
+      Alert.alert("5 CV maximum", "Supprimez un CV pour en créer un nouveau.");
       return;
     }
     await carnetCV.nouveau(); router.push("/cv");
@@ -91,19 +91,10 @@ export default function Compte() {
     if (e) { setMsg(e === "reseau" ? "Pas de connexion Internet. Réessayez." : e === "expire" ? "Ce code a expiré. Demandez-en un nouveau." : "Code incorrect. Vérifiez les 6 chiffres."); return; }
     setMsg(""); if (conseils) { setAbonne(true); mailsChoix(true); } await apresConnexion();
   }
-  // Après la connexion : tout est mis en commun (téléphone et compte). En gratuit, le compte garde 1 CV en ligne :
-  // si le compte en a déjà un et le téléphone un autre, on demande lequel garder.
+  // Après la connexion : tout est mis en commun (téléphone et compte). En gratuit, le compte garde 1 CV en ligne ;
+  // les autres CV (5 maximum sur le téléphone) restent sur le téléphone, rien n'est effacé.
   async function apresConnexion() {
     await rafraichir();
-    const enLigne = (await mesCV())[0];
-    const local = carnetCV.liste().find((x) => !x.rid);
-    if (!pro && enLigne && local) {
-      Alert.alert("Lequel garder ?", "Votre compte garde 1 CV, et il en contient déjà un (fait sur cvlibre.com ou sur un autre téléphone). Choisissez celui à garder : l'autre sera effacé.", [
-        { text: "Celui du compte", onPress: async () => { const photo = local.data.photo; await carnetCV.retirer(local.lid); const d = await chargerCV(enLigne.id); if (d) carnetCV.ajouterDepuisCompte(enLigne.id, { ...d, photo }, Date.now()); const x = carnetCV.liste().find((y) => y.rid === enLigne.id); if (x) await carnetCV.ouvrir(x.lid); toutSauvegarder(); } },
-        { text: "Celui du téléphone", onPress: async () => { await supprimerCVEnLigne(enLigne.id); toutSauvegarder(); } },
-      ]);
-      return;
-    }
     await toutSauvegarder();
     if (!aCv && carnetCV.liste()[0]) await carnetCV.ouvrir(carnetCV.liste()[0].lid);
   }
@@ -123,7 +114,7 @@ export default function Compte() {
       ) : null}
 
       <Text style={st.titre}>{(cvs.length > 1 ? "Mes CV " : "Mon CV ") + cvs.length + "/" + maxCV}</Text>
-      <Aide style={{ marginTop: -4, marginBottom: 10 }}>{pro ? "CV illimités." : "1 CV par compte."}</Aide>
+      <Aide style={{ marginTop: -4, marginBottom: 10 }}>{pro ? "CV illimités, tous sauvegardés dans votre compte." : connecte ? "Jusqu'à 5 CV sur ce téléphone. Un seul est sauvegardé dans votre compte." : "Jusqu'à 5 CV sur ce téléphone."}</Aide>
       {aCv ? (
         <Carte>
           <View style={{ flexDirection: "row", gap: 14 }}>
@@ -131,7 +122,7 @@ export default function Compte() {
             <View style={{ flex: 1, justifyContent: "center" }}>
               <Text style={st.nom} numberOfLines={2}>{cv.name.trim() || "Mon CV"}</Text>
               {cv.title.trim() ? <Text style={st.sous} numberOfLines={2}>{cv.title.trim()}</Text> : null}
-              <Text style={st.etat}>{connecte ? (sync.cv ? "Sauvegardé à " + sync.cv : "Sauvegarde en cours…") : "Sur ce téléphone seulement"}</Text>
+              <Text style={st.etat}>{connecte && carnetCV.ouverte()?.rid ? (sync.cv ? "Sauvegardé à " + sync.cv : "Sauvegardé dans votre compte") : "Sur ce téléphone seulement"}</Text>
             </View>
           </View>
           <View style={{ flexDirection: "row", gap: 10, marginTop: 14 }}>
@@ -143,7 +134,7 @@ export default function Compte() {
             <View key={x.lid} style={[st.ligne, st.sep]}>
               <View style={{ flex: 1 }}>
                 <Text style={st.lt} numberOfLines={1}>{titreCV(x.data)}</Text>
-                <Text style={st.etat}>{connecte ? (x.rid ? "Sauvegardé dans votre compte" : "Sauvegarde en cours…") : "Sur ce téléphone seulement"}</Text>
+                <Text style={st.etat}>{connecte && x.rid ? "Sauvegardé dans votre compte" : "Sur ce téléphone seulement"}</Text>
               </View>
               <Bouton titre="Ouvrir" type="lien" onPress={() => ouvrirCV(x.lid)} />
               <Bouton titre="Supprimer" type="lien" couleurTexte={C.rouge} onPress={() => supprimerCV(x.lid)} />
