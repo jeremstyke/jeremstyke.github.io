@@ -61,8 +61,7 @@
       }
     },
     "locales": {
-      "fr": "./locales/fr.json",
-      "en": "./locales/en.json"
+      "fr": "./locales/fr.json"
     }
   }
 }
