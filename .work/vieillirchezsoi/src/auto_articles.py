@@ -5445,3 +5445,74 @@ g("camera-surveillance-parent-age/",
        ("Combien de temps garder les images ?", "La CNIL indique que la conservation des images ne doit pas dépasser un mois, sauf cas particulier comme une procédure judiciaire."),
        ("Quelle alternative à la caméra pour surveiller une personne âgée ?", "Une téléassistance, un détecteur de chute ou des capteurs d'activité alertent en cas de problème sans filmer. Ils répondent souvent mieux à la peur de la chute qu'une caméra.")],
   short="Caméra parent âgé", cat="Sécurité")
+
+AUTO_META['amenager-chambre-personne-agee/'] = ('🛏️', 'lilas')
+g("amenager-chambre-personne-agee/",
+  "Aménager la chambre d'une personne âgée : le guide pièce par pièce",
+  "Aménager la chambre d'une personne âgée : lit, éclairage, barre de lit et passage",
+  "Comment aménager la chambre d'une personne âgée : hauteur du lit, éclairage la nuit, barre de lit, passage libre, chaise percée et aides pour les travaux.",
+  """
+<p><strong>En bref</strong> : une chambre adaptée, c'est un lit à la bonne hauteur, une lumière qu'on allume depuis le lit, un chemin lumineux jusqu'aux toilettes, un passage dégagé et un appui solide pour se lever. Ces gestes simples réduisent le risque de chute la nuit, le moment où beaucoup d'accidents arrivent, et la plupart ne demandent pas de travaux.</p>
+<p>La chambre est souvent la pièce qu'on adapte en dernier, après la salle de bain. C'est pourtant là que commencent et finissent toutes les journées, et c'est en se levant la nuit, encore endormi, qu'on tombe le plus facilement. Voici comment l'aménager, point par point.</p>
+{CTA}
+
+<h2>Le tableau des priorités</h2>
+<table>
+<thead><tr><th>Point</th><th>Ce qu'il faut viser</th><th>Solution simple</th></tr></thead>
+<tbody>
+<tr><td>Hauteur du lit</td><td>Pieds à plat au sol, genoux à angle droit en position assise</td><td>Rehausseurs de pieds de lit, ou lit plus haut</td></tr>
+<tr><td>Lumière</td><td>Allumer depuis le lit, sans chercher l'interrupteur</td><td>Lampe de chevet stable, interrupteur près du lit</td></tr>
+<tr><td>Trajet de nuit</td><td>Un chemin éclairé jusqu'aux toilettes</td><td>Veilleuses à détecteur de mouvement</td></tr>
+<tr><td>Se lever</td><td>Un appui solide au bord du lit</td><td>Barre de lit ou poignée d'appui</td></tr>
+<tr><td>Circulation</td><td>Un passage large, sans tapis ni fil au sol</td><td>Retirer les tapis, plaquer les câbles</td></tr>
+<tr><td>À portée de main</td><td>Téléphone, eau, lunettes, lampe</td><td>Table de chevet stable</td></tr>
+</tbody>
+</table>
+
+<h2>Le lit : la bonne hauteur avant tout</h2>
+<p>Un lit trop bas oblige à pousser fort sur les jambes pour se lever ; un lit trop haut fait balancer les pieds dans le vide. Le bon repère : assis au bord du lit, la personne doit avoir les pieds bien à plat au sol et les genoux à peu près à angle droit. Un guide de prévention de la Maison de l'autonomie de l'Isère retient une hauteur de lit de 50 cm par défaut, à ajuster selon la taille de la personne.</p>
+<p>Pour rehausser un lit existant, des rehausseurs de pieds de lit suffisent souvent. Vérifiez qu'ils sont stables et adaptés au poids et à la forme des pieds du lit.</p>
+<p><a href="{AMZ:rehausseur pied de lit}" """ + A + """>Voir les rehausseurs de pieds de lit</a></p>
+<p>Si la personne passe beaucoup de temps au lit, ou si un aidant intervient pour les soins, un lit médicalisé (réglable en hauteur, avec relève-buste) change le quotidien. Il peut être pris en charge par l'Assurance maladie sur prescription : notre comparatif <a href="{R}meilleur-lit-medicalise/">des lits médicalisés</a> détaille ce point.</p>
+
+<h2>La lumière : allumer sans se lever</h2>
+<p>Le portail officiel pour-les-personnes-agees.gouv.fr conseille d'adapter l'éclairage pour éviter les zones d'ombre et les changements brutaux de luminosité, et d'installer un chemin lumineux, surtout en cas de levers nocturnes. L'ANIL recommande aussi des interrupteurs accessibles depuis le lit.</p>
+<ul>
+<li><strong>Une lampe de chevet</strong> stable, qui ne tombe pas quand on la cherche à tâtons, ou une lampe tactile.</li>
+<li><strong>Des veilleuses à détecteur de mouvement</strong> au pied du lit, dans le couloir et dans les toilettes : elles s'allument toutes seules dès qu'on pose le pied au sol.</li>
+<li><strong>Un ruban LED sous le lit</strong> à détection : une lumière douce au sol, qui ne réveille pas le conjoint.</li>
+</ul>
+<p><a href="{AMZ:veilleuse detecteur de mouvement led}" """ + A + """>Voir les veilleuses à détecteur de mouvement</a></p>
+<p>Notre comparatif des <a href="{R}meilleure-veilleuse-detecteur-de-mouvement/">meilleures veilleuses à détecteur de mouvement</a> aide à choisir.</p>
+
+<h2>Un appui pour se lever et se coucher</h2>
+<p>L'ANIL cite les barres d'appui près du lit parmi les aménagements utiles de la chambre. Une <strong>barre de lit</strong> (ou poignée d'appui) se glisse sous le matelas ou se fixe au cadre : elle donne une prise solide pour se redresser, s'asseoir au bord du lit puis se mettre debout. Choisissez un modèle stable, adapté à votre type de lit, et suivez bien la notice de montage.</p>
+<p><a href="{AMZ:barre d appui lit senior}" """ + A + """>Voir les barres d'appui de lit</a></p>
+<p>Si la personne a du mal à se relever, même avec un appui, parlez-en au médecin : un kinésithérapeute ou un ergothérapeute peut proposer d'autres solutions. Voir aussi notre guide <a href="{R}personne-agee-qui-tombe-la-nuit/">personne âgée qui tombe la nuit</a>.</p>
+
+<h2>Un passage libre autour du lit</h2>
+<p>Le guide de l'Isère recommande un passage de 80 cm de large, aucun obstacle ni fil au sol, et, pour une personne en fauteuil roulant ou avec un déambulateur, un espace pour tourner devant les rangements. Concrètement :</p>
+<ul>
+<li>retirez les petits tapis, ou fixez-les avec un antidérapant ;</li>
+<li>plaquez les fils des lampes et des chargeurs le long des murs ;</li>
+<li>dégagez au moins un côté du lit, celui par lequel la personne se lève ;</li>
+<li>gardez le trajet vers les toilettes libre, sans meuble bas qu'on ne voit pas dans la pénombre.</li>
+</ul>
+
+<h2>Tout à portée de main</h2>
+<p>Une table de chevet stable, à la hauteur du matelas, avec le téléphone, un verre d'eau, les lunettes et la lampe : la personne n'a plus besoin de se lever pour attraper ce dont elle a besoin. Un téléphone à grosses touches ou un bouton d'appel d'urgence porté sur soi rassure aussi, la nuit comme le jour. Voir notre page <a href="{R}bouton-appel-urgence-senior/">bouton d'appel d'urgence pour senior</a>.</p>
+<p><a href="{AMZ:telephone senior grosses touches}" """ + A + """>Voir les téléphones à grosses touches</a></p>
+
+<h2>Et la chaise percée ?</h2>
+<p>Quand les toilettes sont loin ou que les levers de nuit sont nombreux, une chaise percée près du lit évite un long trajet dans le noir. Elle se range facilement le jour, et certains modèles ressemblent à un simple fauteuil. Parlez-en avec la personne : c'est une solution pratique, mais qu'il faut accepter.</p>
+<p><a href="{AMZ:chaise percee adulte}" """ + A + """>Voir les chaises percées</a></p>
+
+<h2>Se faire aider pour les travaux</h2>
+<p>Pour des travaux plus importants, ou pour savoir quoi changer en priorité, le portail officiel conseille de consulter un ergothérapeute. Des aides financières existent pour adapter le logement : voyez notre guide <a href="{R}aides-adapter-logement-senior/">des aides pour adapter le logement d'un senior</a>.</p>
+
+<p class="sources"><strong>Sources</strong> : <a href="https://www.pour-les-personnes-agees.gouv.fr/comment-prevenir-les-risques-de-chutes-chez-les-personnes-agees" target="_blank" rel="noopener">pour-les-personnes-agees.gouv.fr, prévenir les risques de chutes</a> ; <a href="https://www.anil.org/parole-expert-logement-location/adapter-son-domicile-pour-bien-vieillir-chez-soi/" target="_blank" rel="noopener">ANIL, adapter son domicile pour bien vieillir chez soi</a>.</p>
+""",
+  faq=[("Quelle hauteur de lit pour une personne âgée ?", "Assise au bord du lit, la personne doit avoir les pieds à plat au sol et les genoux à peu près à angle droit. Un guide de la Maison de l'autonomie de l'Isère retient 50 cm par défaut, à ajuster selon sa taille."),
+       ("Comment éviter les chutes la nuit dans la chambre ?", "Un interrupteur ou une lampe accessible depuis le lit, des veilleuses à détecteur de mouvement jusqu'aux toilettes, aucun tapis ni fil au sol, et un appui solide pour se lever."),
+       ("Une barre de lit est-elle utile ?", "Oui pour une personne qui a du mal à se redresser ou à se mettre debout. Choisissez un modèle stable adapté à votre lit, et demandez conseil à un ergothérapeute en cas de doute.")],
+  short="Aménager la chambre", cat="Chambre et repos")

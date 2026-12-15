@@ -4549,3 +4549,57 @@ g("abri-pour-oiseaux-en-hiver/",
 
 # Fiches écrites à l avance le 2 déc 2026, mises en ligne une par jour (voir fiches_dec2026.py)
 import fiches_dec2026  # noqa
+
+AUTO_META['faut-il-nourrir-les-oiseaux-en-hiver/'] = ('🤔', 'sable')
+g("faut-il-nourrir-les-oiseaux-en-hiver/",
+  "Faut-il nourrir les oiseaux en hiver ? Pour, contre et règles",
+  "Faut-il nourrir les oiseaux en hiver ? Les arguments pour et contre, et les règles de la LPO",
+  "Faut-il nourrir les oiseaux en hiver ? Oui, de mi-novembre à fin mars et seulement par temps froid, selon la LPO. Les arguments pour et contre et les bonnes règles.",
+  """
+<p><strong>En bref</strong> : oui, vous pouvez nourrir les oiseaux en hiver, et c'est même une aide utile quand il fait froid longtemps. Mais à trois conditions : seulement pendant la mauvaise saison (de la mi-novembre à la fin mars, selon la LPO), avec une nourriture adaptée, et avec une mangeoire propre. Sinon, le nourrissage peut faire plus de mal que de bien.</p>
+<p>La question revient chaque hiver, et on entend tout et son contraire : « il ne faut jamais nourrir les oiseaux », « il faut les nourrir toute l'année ». La vérité se trouve entre les deux. Voici les vrais arguments, et les règles simples pour aider les oiseaux sans leur nuire.</p>
+{CTA}
+
+<h2>Pourquoi nourrir les oiseaux en hiver ?</h2>
+<p>En hiver, deux choses se croisent. D'un côté, la nourriture se fait rare : les insectes ont disparu, les graines et les baies s'épuisent, le sol gèle. De l'autre, les oiseaux dépensent plus d'énergie pour garder leur chaleur, surtout la nuit. Une fiche Refuges LPO résume ce double problème et conseille de nourrir seulement pendant cette période de froid prolongé.</p>
+<p>Un apport régulier de graines riches en graisse aide donc les petits passereaux, comme les mésanges, les rouges-gorges ou les pinsons, à passer les nuits froides. C'est aussi un vrai plaisir d'observation, en famille, depuis la fenêtre.</p>
+
+<h2>Les arguments contre (et ce qu'ils disent vraiment)</h2>
+<table>
+<thead><tr><th>Ce qu'on entend</th><th>Ce qu'il en est</th></tr></thead>
+<tbody>
+<tr><td>« Ils vont devenir dépendants »</td><td>C'est surtout vrai au printemps et en été : la LPO déconseille de nourrir à ces saisons, pour que les jeunes apprennent à chercher leur nourriture.</td></tr>
+<tr><td>« Les mangeoires transmettent des maladies »</td><td>C'est un vrai risque quand elles sont sales : la LPO décrit la salmonellose et la trichomonase, transmises par la nourriture ou l'eau souillées.</td></tr>
+<tr><td>« On attire les chats »</td><td>Oui si la mangeoire est mal placée. Mettez-la à découvert, avec une vue dégagée, près d'un arbre où se percher.</td></tr>
+<tr><td>« Le pain, c'est bien »</td><td>Non : le pain, le lait et les aliments salés ne conviennent pas aux oiseaux.</td></tr>
+</tbody>
+</table>
+<p>Autrement dit, les risques viennent surtout d'un nourrissage mal fait : hors saison, sale, ou avec de mauvais aliments. Bien fait, il reste une aide.</p>
+
+<h2>Quand commencer et quand arrêter ?</h2>
+<p>La fiche Refuges LPO sur les mangeoires recommande de nourrir de la <strong>mi-novembre à la fin mars</strong>, pendant les périodes de froid prolongé, puis d'arrêter quand la mauvaise saison se termine, sans reprendre avant le mois de novembre suivant. Au printemps, beaucoup d'oiseaux se nourrissent d'insectes et nourrissent leurs petits avec : ils n'ont plus besoin de vous.</p>
+<p>Une fois que vous avez commencé, soyez régulier : les oiseaux apprennent vite les heures de passage. La LPO conseille de remplir le matin, et de repasser en fin d'après-midi quand il neige, car ils dépensent beaucoup d'énergie pendant la nuit.</p>
+
+<h2>Que leur donner ?</h2>
+<p>La même fiche LPO cite un mélange de <strong>tournesol noir, cacahuètes et maïs concassé</strong> comme idéal. Conviennent aussi les graines de tournesol non grillées et non salées, les noix, le millet, l'avoine, les fruits trop mûrs (pomme, poire, raisins secs) et les pains de graisse végétale sans additif.</p>
+<p><a href="{AMZ:graines tournesol noir oiseaux}" """ + A + """>Voir les graines de tournesol noir sur Amazon</a></p>
+<p>À éviter : le lait, qui peut causer des troubles digestifs mortels, les mélanges bon marché remplis de pois, de lentilles ou de riz, les biscuits pour animaux, les graines et noix salées ou grillées, trop de graisse animale et l'huile de palme. Notre guide <a href="{R}quelles-graines-pour-les-oiseaux/">quelles graines pour les oiseaux</a> détaille chaque aliment.</p>
+
+<h2>La propreté, la règle qu'on oublie</h2>
+<p>Une mangeoire où les oiseaux marchent dans les graines et les fientes devient vite un foyer de maladies. Préférez un modèle en silo, où les graines restent à l'abri, plutôt qu'un plateau. La LPO conseille de nettoyer dehors, avec des gants et des outils réservés à cet usage, de bien rincer à l'eau claire, de laisser sécher, puis de se laver les mains au savon.</p>
+<p><a href="{AMZ:mangeoire silo oiseaux}" """ + A + """>Voir les mangeoires en silo sur Amazon</a></p>
+<p>Si vous voyez des oiseaux affaiblis, ébouriffés, qui se laissent approcher, ou des oiseaux morts près de la mangeoire, la LPO demande de <strong>tout arrêter</strong> : vider les points d'eau et de nourriture et stopper le nourrissage pendant au moins 10 à 15 jours, le temps que les oiseaux se dispersent. Désinfectez ensuite mangeoires et abreuvoirs à l'eau de Javel diluée, rincez bien, et changez la mangeoire de place.</p>
+
+<h2>N'oubliez pas l'eau</h2>
+<p>Quand tout gèle, boire et se baigner devient difficile. Un abreuvoir propre, peu profond, rempli d'eau tiède quand il gèle, rend un grand service. Voir notre page <a href="{R}eau-pour-les-oiseaux-en-hiver/">de l'eau pour les oiseaux en hiver</a>.</p>
+<p><a href="{AMZ:abreuvoir oiseaux jardin}" """ + A + """>Voir les abreuvoirs sur Amazon</a></p>
+
+<h2>Notre avis</h2>
+<p>Chez Les oiseaux du jardin, notre réponse est oui, mais bien fait : une mangeoire en silo, du tournesol noir et un pain de graisse végétale, un nettoyage régulier, de l'eau propre, et un arrêt progressif fin mars. Et pour aider les oiseaux toute l'année sans les nourrir, laissez un coin de jardin un peu sauvage, comme nous l'expliquons dans notre guide <a href="{R}abri-pour-oiseaux-en-hiver/">abri pour oiseaux en hiver</a>.</p>
+
+<p class="sources"><strong>Sources</strong> : <a href="https://occitanie.lpo.fr/wp-content/uploads/2017/11/ficherefugeslpo_mangeoires_br.pdf" target="_blank" rel="noopener">LPO, fiche Refuges : les mangeoires</a> ; <a href="https://alsace.lpo.fr/images/stories/Articles/docLPO/Nourrissage-hygiene-RefugeLPO.pdf" target="_blank" rel="noopener">LPO Alsace, nourrissage et hygiène</a>.</p>
+""",
+  faq=[("Faut-il nourrir les oiseaux toute l'année ?", "Non. La LPO conseille de nourrir seulement de la mi-novembre à la fin mars, par temps froid. Au printemps et en été, les oiseaux trouvent des insectes et les jeunes doivent apprendre à se nourrir seuls."),
+       ("Peut-on donner du pain aux oiseaux ?", "Non. Le pain, le lait et les aliments salés ne conviennent pas. Préférez le tournesol noir, les cacahuètes non salées, le maïs concassé et les pains de graisse végétale."),
+       ("Que faire si un oiseau malade vient à la mangeoire ?", "Arrêtez tout nourrissage et videz l'eau pendant au moins 10 à 15 jours, puis désinfectez la mangeoire et changez-la de place, comme le recommande la LPO.")],
+  short="Faut-il nourrir les oiseaux en hiver", cat="Nourrir")
