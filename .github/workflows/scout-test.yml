@@ -1,0 +1,8 @@
+name: Scout test
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -s -m 150 -X POST https://scout-api-production-f010ebc3.up.railway.app/search -H 'origin: https://jeremstyke.github.io' -H 'content-type: application/json' -d '{"q":"best budget camera for travel"}' | head -c 4000
