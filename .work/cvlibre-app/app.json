@@ -33,8 +33,7 @@
           "cameraPermission": "L'appareil photo sert à photographier votre ancien CV pour remplir le formulaire.",
           "photosPermission": "Vos photos servent à ajouter votre photo de CV ou une image de votre ancien CV."
         }
-      ],
-      "expo-iap"
+      ]
     ],
     "experiments": {
       "typedRoutes": false

@@ -31,9 +31,9 @@ export default function Accueil() {
   // Lettre : on reprend celle en cours ; pour en commencer une nouvelle, 3 maximum en gratuit.
   function allerLettre() {
     if (!lettreCommencee(lettre) && !pro && carnetLettres.liste().length >= LETTRES_GRATUITES) {
-      Alert.alert("3 lettres maximum", "La version gratuite garde 3 lettres. Retrouvez-les dans Mon compte, ou passez à CVLibre+ pour des lettres illimitées.", [
+      Alert.alert("3 lettres maximum", "Retrouvez vos lettres dans Mon compte, et supprimez-en une pour en écrire une nouvelle.", [
+        { text: "Plus tard", style: "cancel" },
         { text: "Mon compte", onPress: () => router.push("/compte") },
-        { text: "Voir CVLibre+", onPress: () => router.push("/pro") },
       ]);
       return;
     }
@@ -84,7 +84,7 @@ export default function Accueil() {
       </View>
 
       {/* 15 déc 2026 (Jeremy) : sans CVLibre+, l'encart CVLibre+ remplace « Soutenez CVLibre » ; avec CVLibre+, on demande un avis */}
-      {pro ? <Avis /> : <PlusCarte />}
+      <Avis />
       <Contact style={{ marginTop: 8 }} />
       <Aide style={{ textAlign: "center", marginTop: 22 }}>Tout reste sur votre téléphone, sauf ce que vous choisissez de sauvegarder.</Aide>
     </ScrollView>
@@ -105,21 +105,3 @@ const st = StyleSheet.create({
   tuileS: { fontSize: 13, color: C.encre2, marginTop: 4, lineHeight: 18 },
 });
 
-// Encart CVLibre+ en bas de l'accueil (sans CVLibre+ seulement).
-function PlusCarte() {
-  const { prix } = usePro() as any;
-  return (
-    <Pressable accessibilityRole="button" accessibilityLabel="CVLibre+ : 17 modèles, 16 couleurs, IA sans limite, 4,99 € à vie" onPress={() => router.push("/pro")}
-      style={({ pressed }) => [{ backgroundColor: C.bleu, borderRadius: 20, padding: 18, marginTop: 22, opacity: pressed ? 0.9 : 1 }]}>
-      <Text style={{ color: "#c9d6ff", fontSize: 13, fontWeight: "800", letterSpacing: 0.5 }}>CVLIBRE+</Text>
-      <Text style={{ color: "#fff", fontSize: 20, fontWeight: "900", marginTop: 4, lineHeight: 25 }}>Un CV qui se remarque</Text>
-      <Text style={{ color: "#e3e9ff", fontSize: 15, marginTop: 6, lineHeight: 21 }}>17 modèles, 16 couleurs, l'IA sans limite, CV et lettres illimités, export Word.</Text>
-      <View style={{ flexDirection: "row", gap: 6, marginTop: 12 }}>
-        {["#9d174d", "#b45309", "#6d28d9", "#047857", "#7f1d1d", "#a16207"].map((c) => <View key={c} style={{ width: 18, height: 18, borderRadius: 9, backgroundColor: c, borderWidth: 2, borderColor: "#fff" }} />)}
-      </View>
-      <View style={{ backgroundColor: "#fff", borderRadius: 14, paddingVertical: 13, alignItems: "center", marginTop: 14 }}>
-        <Text style={{ color: C.bleu, fontWeight: "900", fontSize: 16 }}>{"Voir CVLibre+, " + (prix || "4,99 €") + " à vie"}</Text>
-      </View>
-    </Pressable>
-  );
-}

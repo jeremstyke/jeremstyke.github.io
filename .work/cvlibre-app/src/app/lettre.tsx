@@ -49,7 +49,7 @@ export default function Lettre() {
   }
   // Export Word, réservé à CVLibre+.
   async function word() {
-    if (!pro) { router.push("/pro"); return; }
+    if (!pro) return;
     if (!l.body.trim()) { setRwMsg("Écrivez d'abord votre lettre."); return; }
     const nom = await demanderNom("Enregistrer ma lettre", ("Lettre de motivation " + (l.name || "").trim()).trim());
     if (nom === null) return;
@@ -98,13 +98,13 @@ export default function Lettre() {
           <Aide style={{ marginTop: 0, marginBottom: 10 }}>Facultatif. Quand votre lettre est écrite, l'IA corrige les fautes et rend les phrases plus claires, sans rien inventer.</Aide>
           <Bouton titre={annul ? "Proposer une autre version" : "Améliorer mon texte avec l'IA"} type="contour" onPress={() => reformuler(annul)} charge={rw} />
           {annul ? <Bouton titre="Revenir à mon texte" type="lien" onPress={() => { if (avant.current != null) maj({ body: avant.current }); setAnnul(false); setRwMsg("Votre texte d'avant est de retour."); }} /> : null}
-          <Aide>{rwMsg || "Votre texte est envoyé à un service d'IA, puis il n'est pas conservé. Gratuit, 10 fois par jour (illimité avec CVLibre+)."}</Aide>
+          <Aide>{rwMsg || "Votre texte est envoyé à un service d'IA, puis il n'est pas conservé. Gratuit, 10 fois par jour."}</Aide>
         </Carte>
       </ScrollView>
       <View style={{ position: "absolute", left: 16, right: 16, bottom: ins.bottom + 12 }}>
         <View style={{ flexDirection: "row", gap: 10 }}>
           <Bouton titre="Télécharger en PDF" onPress={pdf} charge={pdfC} style={{ flex: 2 }} />
-          <Bouton titre={pro ? "Word" : "Word 🔒"} type="contour" onPress={word} charge={wordC} style={{ flex: 1 }} />
+          {pro ? <Bouton titre="Word" type="contour" onPress={word} charge={wordC} style={{ flex: 1 }} /> : null}
         </View>
       </View>
     </KeyboardAvoidingView>

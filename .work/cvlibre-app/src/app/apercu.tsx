@@ -31,7 +31,7 @@ export default function Apercu() {
   }
   // Export Word, réservé à CVLibre+.
   async function word() {
-    if (!pro) { router.push("/pro"); return; }
+    if (!pro) return;
     
     const nom = await demanderNom("Enregistrer mon CV", ("CV " + cv.name.trim()).trim());
     if (nom === null) return;
@@ -47,7 +47,7 @@ export default function Apercu() {
         {err ? <Aide style={{ marginBottom: 8 }}>{err}</Aide> : null}
         <View style={{ flexDirection: "row", gap: 10 }}>
           <Bouton titre="Télécharger en PDF" onPress={pdf} charge={charge} style={{ flex: 2 }} />
-          <Bouton titre={pro ? "Word" : "Word 🔒"} type="contour" onPress={word} charge={wordC} style={{ flex: 1 }} />
+          {pro ? <Bouton titre="Word" type="contour" onPress={word} charge={wordC} style={{ flex: 1 }} /> : null}
         </View>
       </View>
     </View>

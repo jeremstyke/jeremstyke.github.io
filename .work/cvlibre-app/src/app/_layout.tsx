@@ -19,7 +19,6 @@ export default function Layout() {
         <Stack.Screen name="apercu" options={{ title: "Aperçu" }} />
         <Stack.Screen name="lettre" options={{ title: "Lettre de motivation" }} />
         <Stack.Screen name="compte" options={{ title: "Mes CV et lettres" }} />
-        <Stack.Screen name="pro" options={{ title: "CVLibre+" }} />
       </Stack>
       </ProProvider>
     </SafeAreaProvider>

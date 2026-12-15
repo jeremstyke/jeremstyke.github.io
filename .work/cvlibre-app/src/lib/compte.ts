@@ -43,7 +43,7 @@ export async function enregistrerCV(cv: CV, id?: string): Promise<{ id?: string;
   const data = { ...cv, photo: "" }; // la photo reste sur le téléphone
   const q = id ? sb.from("cvs").update({ title, data }).eq("id", id).select("id") : sb.from("cvs").insert({ user_id: u.id, title, data }).select("id");
   const { data: r, error } = await q;
-  if (error) return { error: /cv_limit/.test(error.message) ? "La version gratuite garde 1 CV en ligne. Avec CVLibre+, ils sont illimités." : "Enregistrement impossible. Réessayez." };
+  if (error) return { error: /cv_limit/.test(error.message) ? "Votre compte garde 1 CV en ligne." : "Enregistrement impossible. Réessayez." };
   return { id: (r as any)?.[0]?.id };
 }
 // Lettres de motivation en ligne (même table et même format que cvlibre.com)

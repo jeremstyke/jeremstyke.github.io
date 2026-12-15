@@ -77,7 +77,7 @@ export default function EcranCV() {
       <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: ins.bottom + 110 }} keyboardShouldPersistTaps="handled">
         <Carte style={{ borderColor: C.bleu, backgroundColor: C.bleuPale }}>
           <Text style={{ fontSize: 19, fontWeight: "800", color: C.encre }}>Vous avez déjà un CV ? Importez-le</Text>
-          <Aide style={{ marginBottom: 12 }}>Il est lu automatiquement et remplit les cases. Gratuit, 10 fois par jour (illimité avec CVLibre+). Votre ancien CV est lu par une IA, puis il n'est pas conservé.</Aide>
+          <Aide style={{ marginBottom: 12 }}>Il est lu automatiquement et remplit les cases. Gratuit, 10 fois par jour. Votre ancien CV est lu par une IA, puis il n'est pas conservé.</Aide>
           <Bouton titre="Choisir un PDF ou une image" onPress={() => importer("fichier")} charge={lecture} />
           <Bouton titre="Photographier mon CV" type="contour" onPress={() => importer("photo")} desactive={lecture} style={{ marginTop: 10 }} />
           {msg ? <Aide style={{ marginTop: 10, color: C.encre }}>{msg}</Aide> : null}
@@ -87,15 +87,15 @@ export default function EcranCV() {
         <Carte>
           <Text style={{ fontSize: 17, fontWeight: "800", color: C.encre, marginBottom: 10 }}>Modèle</Text>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 12 }}>
-            {TEMPLATES_TOUS.map(([k, n]) => { const verrou = !pro && !TEMPLATES.some(([g]) => g === k); return (
-              <Pressable key={k} accessibilityRole="button" accessibilityLabel={n + (verrou ? ", CVLibre+" : "")} accessibilityState={{ selected: cv.tpl === k }} onPress={() => verrou ? router.push("/pro") : maj({ tpl: k })} style={{ paddingHorizontal: 16, minHeight: 42, justifyContent: "center", borderRadius: 21, marginRight: 8, borderWidth: 2, borderColor: C.bleu, backgroundColor: cv.tpl === k ? C.bleu : C.blanc }}>
+            {(pro ? TEMPLATES_TOUS : TEMPLATES).map(([k, n]) => { const verrou = false; return (
+              <Pressable key={k} accessibilityRole="button" accessibilityLabel={n + (verrou ? ", CVLibre+" : "")} accessibilityState={{ selected: cv.tpl === k }} onPress={() => maj({ tpl: k })} style={{ paddingHorizontal: 16, minHeight: 42, justifyContent: "center", borderRadius: 21, marginRight: 8, borderWidth: 2, borderColor: C.bleu, backgroundColor: cv.tpl === k ? C.bleu : C.blanc }}>
                 <Text style={{ color: cv.tpl === k ? C.blanc : C.bleu, fontWeight: "700", fontSize: 15 }}>{verrou ? "🔒 " : ""}{n}</Text>
               </Pressable>
             ); })}
           </ScrollView>
           <View style={{ flexDirection: "row", gap: 8, flexWrap: "wrap" }}>
-            {COULEURS_TOUTES.map(([c, n]) => { const verrou = !pro && !COULEURS.some(([g]) => g === c); return (
-              <Pressable key={c} accessibilityRole="button" accessibilityLabel={"Couleur " + n + (verrou ? ", CVLibre+" : "")} accessibilityState={{ selected: cv.accent === c }} onPress={() => verrou ? router.push("/pro") : maj({ accent: c })} style={{ width: 34, height: 34, borderRadius: 17, backgroundColor: c, borderWidth: cv.accent === c ? 3 : 0, borderColor: C.encre, alignItems: "center", justifyContent: "center", opacity: verrou ? 0.55 : 1 }}>{verrou ? <Text style={{ fontSize: 12 }}>🔒</Text> : null}</Pressable>
+            {(pro ? COULEURS_TOUTES : COULEURS).map(([c, n]) => { const verrou = false; return (
+              <Pressable key={c} accessibilityRole="button" accessibilityLabel={"Couleur " + n + (verrou ? ", CVLibre+" : "")} accessibilityState={{ selected: cv.accent === c }} onPress={() => maj({ accent: c })} style={{ width: 34, height: 34, borderRadius: 17, backgroundColor: c, borderWidth: cv.accent === c ? 3 : 0, borderColor: C.encre, alignItems: "center", justifyContent: "center", opacity: verrou ? 0.55 : 1 }}>{verrou ? <Text style={{ fontSize: 12 }}>🔒</Text> : null}</Pressable>
             ); })}
           </View>
         </Carte>

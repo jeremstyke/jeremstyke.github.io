@@ -7,7 +7,7 @@ const AI = "https://cvlibre-ai-production.up.railway.app";
 const H = { "content-type": "application/json", Origin: "https://cvlibre.com" };
 
 export const ERREURS: Record<string, string> = {
-  limit: "Vous avez utilisé toutes vos aides de l'IA du jour. Revenez demain, ou passez à CVLibre+ (IA illimitée avec un compte).",
+  limit: "Vous avez utilisé toutes vos aides de l'IA du jour. Revenez demain.",
   busy: "Le service est très demandé en ce moment. Réessayez un peu plus tard.",
   empty: "Choisissez d'abord votre ancien CV.",
   net: "Connexion impossible. Vérifiez votre connexion et réessayez.",
