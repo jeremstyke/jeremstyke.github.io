@@ -18,7 +18,7 @@ export default function Accueil() {
     <ScrollView contentContainerStyle={{ padding: 16, paddingTop: h + 12, paddingBottom: 40 }}>
       <View style={st.tete}>
         <Image source={require("../../../assets/icon.png")} style={st.logo} />
-        <Text style={st.nom}>Qui offre à qui</Text>
+        <Text style={st.nom}>{"Qui offre à qui\u00a0?"}</Text>
       </View>
       <Text style={st.intro}>Le tirage au sort de cadeaux, gratuit et sans compte. Chacun reçoit son lien privé : personne ne connaît le tirage, pas même toi.</Text>
 
