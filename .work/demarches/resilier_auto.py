@@ -254,4 +254,119 @@ PAGES = [
  ],
  "sources": [["Groupama : les cas de résiliation", "https://www.groupama.fr/cas-de-resiliation/"], ["Groupama : changer d'assurance auto, mode d'emploi", "https://www.groupama.fr/assurance-auto/conseils/changer-assurance-auto-mode-d-emploi"], ["Service-public.fr : résiliation d'un contrat d'assurance", "https://www.service-public.gouv.fr/particuliers/vosdroits/F2007"], ["Médiation de l'Assurance", "https://www.mediation-assurance.org/"]]
 },
+{
+ "slug": "gmf", "nom": "GMF", "cat": "assurance", "verif": "15 décembre 2026",
+ "title": "Résilier GMF : à qui écrire, délais et lettre gratuite",
+ "desc": "Résilier un contrat GMF (auto, habitation, santé) : à qui envoyer la lettre, délais à l'échéance ou à tout moment après un an. Lettre gratuite en PDF.",
+ "h1": "Résilier un contrat GMF",
+ "lead": "La GMF gère ses sociétaires par un réseau d'agences et un espace client en ligne. Pour résilier par courrier, la lettre part à l'adresse indiquée sur vos documents GMF. Voici les délais qui s'appliquent selon votre contrat, et la lettre à remplir.",
+ "pre": {"dest": "", "contrat": "d'assurance GMF", "ref": "", "motif": ""},
+ "bref": [["Après 1 an", "À tout moment pour auto, habitation, santé"], ["Effet", "1 mois après réception"], ["Courrier", "À l'adresse de vos documents GMF"], ["Autres moyens", "Agence et espace client GMF"]],
+ "body": """
+<p>La GMF (Garantie Mutuelle des Fonctionnaires) assure surtout les agents du service public et leurs familles, mais pas seulement : auto, habitation, santé, accidents de la vie, protection juridique. Comme tout assureur, elle doit respecter les règles de résiliation fixées par le Code des assurances. La bonne démarche dépend surtout de deux choses : le type de contrat et son ancienneté.</p>
+
+<h2>Où envoyer votre lettre</h2>
+<p>Nous n'avons pas trouvé sur le site de la GMF d'adresse postale nationale dédiée à la résiliation que nous puissions vérifier. Les sites spécialisés citent des adresses différentes selon le contrat. Le plus sûr est donc d'envoyer votre lettre à <b>l'adresse de gestion indiquée sur vos conditions particulières, votre avis d'échéance ou vos derniers courriers GMF</b>, ou de la remettre à <b>votre agence GMF</b>. C'est pour cette raison que le destinataire du formulaire ci-dessous est laissé vide.</p>
+<p>En cas de doute, appelez votre agence ou le service client GMF pour demander l'adresse exacte du service qui gère votre contrat, avant d'envoyer un recommandé.</p>
+
+<h2>Les moyens de résilier</h2>
+<p>La loi permet de résilier un contrat d'assurance par lettre ou par tout autre support durable, et, pour les contrats souscrits en ligne, par voie électronique. En pratique, avec la GMF, vous avez donc trois possibilités :</p>
+<ul>
+<li><b>Par courrier</b>, simple ou recommandé, à l'adresse de vos documents. Le recommandé avec avis de réception est conseillé près d'une échéance : il prouve la date d'envoi et de réception.</li>
+<li><b>En agence</b> : vous déposez votre lettre ou vous faites la demande auprès d'un conseiller. Demandez un récépissé daté.</li>
+<li><b>Depuis votre espace client</b> GMF, si la démarche y est proposée pour votre contrat. Gardez une capture ou le message de confirmation.</li>
+</ul>
+
+<h2>Résilier à tout moment après un an</h2>
+<p>Pour l'assurance auto, l'assurance habitation et la complémentaire santé individuelle, la loi permet de partir <b>à tout moment après la première année</b>, sans motif et sans frais. La résiliation prend effet <b>un mois après la réception</b> de votre demande par l'assureur.</p>
+<p>Si vous changez d'assureur pour votre auto, ou pour l'habitation d'un logement que vous louez, c'est en général votre <b>nouvel assureur</b> qui envoie la demande à la GMF à votre place. Il s'assure qu'il n'y a pas de période sans couverture, ce qui est important pour une assurance obligatoire.</p>
+
+<h2>Résilier à l'échéance annuelle</h2>
+<p>Pour un contrat de moins d'un an, ou un contrat non concerné par la résiliation à tout moment, vous pouvez résilier chaque année à la date d'échéance indiquée dans vos conditions particulières, en respectant le <b>préavis de 2 mois</b> prévu par l'article L113-12 du Code des assurances, sauf délai différent indiqué dans votre contrat.</p>
+<p>La loi Chatel oblige l'assureur à vous rappeler la date limite de résiliation avec votre avis d'échéance. Si cet avis vous arrive moins de 15 jours avant la date limite, ou après, vous disposez de <b>20 jours après son envoi</b> pour résilier. Gardez l'enveloppe : le cachet de la poste fait foi.</p>
+
+<h2>Les autres cas prévus par la loi</h2>
+<ul>
+<li><b>Changement de situation</b> (déménagement, mariage, divorce, retraite, changement de profession) : demande dans les 3 mois suivant l'événement, quand il modifie le risque assuré, avec un justificatif.</li>
+<li><b>Hausse de cotisation</b> non liée à une obligation légale : selon les conditions de votre contrat, vous pouvez refuser la nouvelle cotisation et résilier.</li>
+<li><b>Vente du véhicule</b> : le contrat auto peut être arrêté, avec un justificatif de la vente.</li>
+<li><b>Vente du logement</b> : l'assurance habitation peut être arrêtée, avec l'acte de vente.</li>
+<li><b>Décès de l'assuré</b> : les héritiers peuvent demander la résiliation, avec un certificat de décès.</li>
+</ul>
+<p>Pour les autres contrats GMF (accidents de la vie, protection juridique, prévoyance, emprunteur), les règles peuvent être différentes : relisez leurs conditions générales avant d'écrire.</p>
+
+<h2>Mutuelle d'entreprise obligatoire</h2>
+<p>Si votre nouvel employeur vous fait adhérer à une complémentaire santé collective obligatoire, vous pouvez en principe résilier votre complémentaire santé individuelle GMF sans attendre l'échéance, en joignant l'attestation de votre employeur. Vérifiez la procédure exacte dans vos conditions générales.</p>
+
+<h2>Ce que doit contenir la lettre</h2>
+<p>Indiquez vos nom et adresse, votre <b>numéro de sociétaire</b> ou de <b>contrat</b>, le type d'assurance (auto, habitation, santé...), le motif si vous résiliez avant un an, et la date de fin souhaitée. Si vous avez plusieurs contrats GMF, nommez précisément celui que vous arrêtez : résilier l'auto ne résilie pas l'habitation. Le formulaire ci-dessous prépare la lettre : ajoutez l'adresse de votre agence ou de votre centre de gestion, puis signez.</p>
+
+<h2>Après l'envoi</h2>
+<p>Gardez la preuve de dépôt et l'avis de réception. Vérifiez que les prélèvements s'arrêtent à la date de fin. Si vous avez payé une période qui suit la date d'effet de la résiliation, la part de cotisation correspondante doit vous être remboursée. En cas de désaccord, adressez d'abord une réclamation écrite à la GMF, puis, si elle n'aboutit pas, saisissez la Médiation de l'Assurance.</p>
+""",
+ "faq": [
+  ["À quelle adresse envoyer la résiliation GMF ?", "À l'adresse de gestion indiquée sur vos conditions particulières, votre avis d'échéance ou vos courriers GMF, ou à votre agence. Les adresses citées par les sites spécialisés varient : vérifiez sur vos documents."],
+  ["Puis-je résilier la GMF à tout moment ?", "Oui après un an de contrat pour l'auto, l'habitation et la complémentaire santé individuelle. La résiliation prend effet un mois après la réception de votre demande."],
+  ["Faut-il envoyer la lettre en recommandé ?", "Ce n'est pas obligatoire, la loi accepte la lettre ou un autre support durable. Le recommandé reste conseillé près d'une échéance pour prouver la date."],
+  ["Mon contrat GMF a moins d'un an, que faire ?", "Résiliez à l'échéance annuelle avec un préavis de 2 mois, ou plus tôt en cas de changement de situation, de vente du bien assuré ou d'adhésion à une mutuelle d'entreprise obligatoire."]
+ ],
+ "sources": [["Service-public.fr : résiliation d'un contrat d'assurance", "https://www.service-public.gouv.fr/particuliers/vosdroits/F2007"], ["GMF", "https://www.gmf.fr/"], ["Médiation de l'Assurance", "https://www.mediation-assurance.org/"]]
+},
+{
+ "slug": "matmut", "nom": "Matmut", "cat": "assurance", "verif": "15 décembre 2026",
+ "title": "Résilier la Matmut : en ligne ou par courrier, délais et lettre",
+ "desc": "Résilier un contrat Matmut : espace personnel, courrier ou agence, délais à l'échéance ou à tout moment après un an, cas de la santé. Lettre gratuite en PDF.",
+ "h1": "Résilier un contrat Matmut",
+ "lead": "La Matmut permet de résilier depuis l'espace personnel, dans la rubrique « Mes contrats ». Vous pouvez aussi envoyer une lettre ou passer par votre agence. Voici les délais selon votre contrat, et la lettre à remplir si vous préférez le courrier.",
+ "pre": {"dest": "", "contrat": "d'assurance Matmut", "ref": "", "motif": ""},
+ "bref": [["Après 1 an", "À tout moment pour auto, habitation, santé"], ["Effet", "1 mois après réception"], ["En ligne", "Espace personnel, « Mes contrats »"], ["Courrier", "À l'adresse de vos documents Matmut"]],
+ "body": """
+<p>La Matmut est une mutuelle d'assurance dont le siège est à Rouen. Elle assure l'auto, la moto, l'habitation, la santé et d'autres risques, avec un réseau d'agences en France. Pour résilier, elle propose une démarche en ligne, mais le courrier reste possible. Voici ce qu'elle indique dans sa foire aux questions, et les règles de la loi qui s'appliquent.</p>
+
+<h2>Résilier en ligne depuis l'espace personnel</h2>
+<p>Dans sa FAQ « Quand et comment résilier mon contrat d'assurance ? », la Matmut décrit la démarche en ligne :</p>
+<ul>
+<li>connectez-vous à votre <b>Espace personnel</b> ;</li>
+<li>dans l'onglet <b>« Mes contrats »</b> de la page d'accueil, cliquez sur <b>« Résilier un contrat »</b> ;</li>
+<li>remplissez les champs du formulaire.</li>
+</ul>
+<p>Gardez la confirmation de votre demande, avec sa date : c'est votre preuve si un prélèvement continue.</p>
+
+<h2>Résilier par courrier</h2>
+<p>Vous préférez écrire ? La loi permet de résilier un contrat d'assurance par lettre ou par tout autre support durable. Envoyez votre lettre à <b>l'adresse indiquée sur vos conditions particulières ou votre avis d'échéance</b>, ou remettez-la à votre agence Matmut. Le siège de la Matmut se trouve au 66 rue de Sotteville, à Rouen ; les sites spécialisés indiquent cette adresse, avec un code postal parfois différent : recopiez celle de vos documents pour éviter toute erreur. Le destinataire du formulaire ci-dessous est laissé vide pour cette raison.</p>
+<p>Le recommandé avec avis de réception n'est pas obligatoire, mais il est conseillé près d'une échéance : il prouve la date d'envoi et de réception.</p>
+
+<h2>Résilier à l'échéance annuelle</h2>
+<p>La Matmut rappelle qu'en général, vous pouvez résilier votre contrat <b>à son échéance annuelle</b>, dont la date figure dans vos conditions particulières, en respectant un préavis, le cachet de la poste faisant foi. Elle donne un exemple : pour une échéance au 1er avril, la demande doit être envoyée au plus tard le 31 janvier, soit <b>2 mois avant</b>. Le délai exact est indiqué dans les conditions générales de votre contrat.</p>
+<p>Selon la loi Chatel, l'assureur doit vous rappeler la date limite de résiliation avec votre avis d'échéance. Si cet avis arrive moins de 15 jours avant cette date, ou après, vous disposez de 20 jours après son envoi pour résilier.</p>
+
+<h2>Résilier à tout moment après un an</h2>
+<p>Pour l'assurance auto, l'assurance habitation et la complémentaire santé individuelle, la loi permet de résilier <b>à tout moment après la première année</b>, sans motif et sans frais. La résiliation prend effet <b>un mois après la réception</b> de votre demande. Si vous changez d'assureur pour l'auto ou pour le logement que vous louez, c'est le nouvel assureur qui fait la démarche, pour éviter tout trou de garantie.</p>
+
+<h2>Le cas de la complémentaire santé</h2>
+<p>Pour la santé, la Matmut indique que la demande de résiliation à l'échéance doit lui parvenir <b>deux mois avant l'échéance annuelle</b>, par lettre, tout autre support durable ou moyen prévu par le contrat. Passé ce délai, la résiliation ne prend effet qu'à l'échéance de l'année suivante, et les cotisations restent dues jusque-là.</p>
+<p>Après un an de contrat, la résiliation à tout moment s'applique aussi à la complémentaire santé individuelle. Et si vous adhérez à une <b>mutuelle d'entreprise obligatoire</b>, la Matmut précise que vous pouvez résilier votre contrat santé individuel hors échéance en envoyant une <b>attestation nominative de votre employeur</b> indiquant le caractère obligatoire de l'adhésion.</p>
+
+<h2>Les autres cas prévus</h2>
+<ul>
+<li><b>Changement de situation</b> (déménagement, mariage, divorce, retraite, changement de profession) : demande dans les 3 mois suivant l'événement, quand il modifie le risque assuré, avec un justificatif.</li>
+<li><b>Vente du véhicule ou du logement</b> : le contrat lié au bien vendu peut être arrêté, avec un justificatif.</li>
+<li><b>Décès de l'assuré</b> : les héritiers peuvent demander la résiliation, avec un certificat de décès.</li>
+</ul>
+<p>Pour une assurance vie épargne, ce n'est pas une résiliation classique : la Matmut explique qu'il s'agit d'un rachat total, demandé par lettre recommandée avec avis de réception.</p>
+
+<h2>Ce que doit contenir la lettre</h2>
+<p>Indiquez vos nom et adresse, votre <b>numéro de sociétaire</b> et le <b>numéro de contrat</b>, le type d'assurance, le motif si vous résiliez avant un an, la date de fin souhaitée et la date de votre courrier. Si vous avez plusieurs contrats Matmut, nommez précisément celui que vous arrêtez. Le formulaire ci-dessous prépare la lettre : ajoutez l'adresse de vos documents Matmut et signez.</p>
+
+<h2>Après l'envoi</h2>
+<p>Vérifiez que les prélèvements s'arrêtent à la date d'effet. Si vous avez payé au-delà, la part de cotisation correspondante doit vous être remboursée. En cas de litige, faites d'abord une réclamation écrite à la Matmut, puis saisissez la Médiation de l'Assurance si besoin.</p>
+""",
+ "faq": [
+  ["Peut-on résilier la Matmut en ligne ?", "Oui. Dans votre Espace personnel, onglet « Mes contrats », cliquez sur « Résilier un contrat », puis remplissez le formulaire. Gardez la confirmation."],
+  ["À quelle adresse envoyer la résiliation Matmut ?", "À l'adresse indiquée sur vos conditions particulières ou votre avis d'échéance, ou à votre agence. Le siège de la Matmut est au 66 rue de Sotteville, à Rouen : recopiez le code postal de vos documents."],
+  ["Quel préavis pour résilier la mutuelle santé Matmut ?", "À l'échéance, la demande doit parvenir deux mois avant. Après un an de contrat, vous pouvez aussi résilier à tout moment, avec effet un mois après la réception."],
+  ["Puis-je résilier la Matmut à tout moment ?", "Oui après un an pour l'auto, l'habitation et la complémentaire santé individuelle. Avant un an, il faut attendre l'échéance ou un motif prévu par la loi."]
+ ],
+ "sources": [["Matmut : quand et comment résilier mon contrat d'assurance", "https://www.matmut.fr/faq?question=quand-comment-resilier-contrat-assurance"], ["Matmut : quand et comment résilier mon assurance santé", "https://www.matmut.fr/faq?question=comment-resilier-assurance-sante"], ["Service-public.fr : résiliation d'un contrat d'assurance", "https://www.service-public.gouv.fr/particuliers/vosdroits/F2007"], ["Médiation de l'Assurance", "https://www.mediation-assurance.org/"]]
+},
 ]
