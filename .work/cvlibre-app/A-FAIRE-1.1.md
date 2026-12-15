@@ -40,3 +40,9 @@
 
 ## 13 déc 2026, 20h : retour à 4 modèles et 4 couleurs
 L'éditeur ne montre plus que Classique, Moderne, Sobre, Chronologie et Bleu, Vert, Ardoise, Noir (les autres restent dans le code).
+
+## Changement du 15 déc 2026, 15h25 (Jeremy) : le compte revient (1.1.2)
+- Compte facultatif remis (revert du 13 déc) : connexion par code à 6 chiffres reçu par e-mail, synchro automatique avec cvlibre.com (tables cvs et letters), suppression du compte dans l'appli.
+- Limites : 20 CV, lettres illimitées (comme le site). IA : 10 par jour.
+- App Review : compte de démo demo@cvlibre.com, code 620549 (fonction cvlibre-code), à mettre dans les informations de vérification.
+- App Store Connect > Confidentialité : ajouter l'adresse e-mail (liée à l'utilisateur, fonctionnalité de l'appli) et le contenu utilisateur (CV, lettres) pour ceux qui se connectent.

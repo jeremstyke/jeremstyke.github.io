@@ -2,11 +2,13 @@ import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { useEffect } from "react";
+import { demarrerSync } from "../lib/sync";
 import { C } from "../lib/theme";
 import { ProProvider } from "../lib/pro";
 
 
 export default function Layout() {
+  useEffect(() => { demarrerSync(); }, []);
   return (
     <SafeAreaProvider>
       <ProProvider>
