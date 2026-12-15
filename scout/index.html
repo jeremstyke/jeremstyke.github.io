@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scout: the answer, and the sites behind it</title>
+<meta name="description" content="Scout is an AI search engine that cites every line and sends you to the websites, instead of replacing them.">
+<meta property="og:title" content="Scout: the answer, and the sites behind it">
+<meta property="og:description" content="AI search that cites every line and puts the websites first.">
+<meta property="og:image" content="https://jeremstyke.github.io/scout/og.png">
+<meta name="theme-color" content="#EEF1FF">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF1FF;--ink:#10163A;--soft:#4B5275;--line:#DDE2F5;--accent:#3B5BFD;--c1:#FF6B4A;--c2:#12B886;--c3:#7950F2;--c4:#F59F00;--c5:#1C7ED6;--c6:#E64980}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:720px;margin:0 auto;padding:22px 20px 60px}
+header{display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink)}
+.logo b{font:800 24px 'Bricolage Grotesque',sans-serif;letter-spacing:-.6px}
+.mark{width:34px;height:34px;border-radius:11px;background:var(--ink);display:grid;place-items:center}
+.left{font-size:13px;color:var(--soft);display:flex;align-items:center;gap:6px}
+.dot{width:7px;height:7px;border-radius:4px;background:var(--c2)}
+.hero{position:relative;height:190px;margin:26px auto 0;max-width:380px}
+.fan{position:absolute;width:170px;height:112px;border-radius:18px;background:#fff;box-shadow:0 10px 28px rgba(16,22,58,.10);padding:14px}
+.fan i{display:block;border-radius:5px;background:var(--line);height:7px;margin-top:7px}
+.fan i.t{background:var(--ink);height:9px;margin-top:12px}
+.sq{width:30px;height:30px;border-radius:9px}
+.fan.dark{background:var(--ink);width:200px;height:122px;box-shadow:0 16px 36px rgba(16,22,58,.28)}
+.fan.dark i{background:#5B6390}.fan.dark i.t{background:#fff}
+.pill{display:inline-block;margin-top:10px;padding:4px 10px;border-radius:999px;background:var(--accent);color:#fff;font-size:11px;font-weight:600}
+h1{font:800 clamp(38px,8vw,56px)/1.02 'Bricolage Grotesque',sans-serif;letter-spacing:-1.6px;margin:20px 0 0}
+.lead{color:var(--soft);font-size:17px;margin:12px 0 0;max-width:520px}
+form.box{margin-top:24px;background:#fff;border-radius:22px;box-shadow:0 12px 32px rgba(16,22,58,.12);padding:8px 8px 8px 20px;display:flex;align-items:center;gap:10px}
+form.box input{flex:1;border:0;outline:0;font:inherit;font-size:18px;color:var(--ink);background:transparent;min-width:0;padding:12px 0}
+form.box button,.send{width:48px;height:48px;border-radius:24px;border:0;background:var(--accent);display:grid;place-items:center;cursor:pointer;flex-shrink:0}
+form.box button:focus-visible,a:focus-visible,.chip:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{border:0;cursor:pointer;padding:10px 14px;border-radius:999px;background:#fff;color:var(--ink);font:500 14px Inter,sans-serif}
+.promise{margin-top:40px;font-size:13px;color:var(--soft);text-align:center}
+/* results */
+#res{display:none}
+.q{display:flex;gap:10px;align-items:center}
+.back{width:44px;height:44px;border-radius:22px;background:#fff;border:0;box-shadow:0 2px 8px rgba(16,22,58,.08);display:grid;place-items:center;cursor:pointer;flex-shrink:0}
+.qtext{flex:1;background:#fff;border-radius:22px;padding:12px 16px;font-weight:500;box-shadow:0 2px 8px rgba(16,22,58,.08)}
+.srcrow{display:flex;gap:8px;overflow-x:auto;margin-top:18px;padding-bottom:4px}
+.srcrow a{flex-shrink:0;display:inline-flex;align-items:center;gap:6px;padding:7px 12px 7px 7px;border-radius:999px;background:#fff;font-size:13px;font-weight:500;color:var(--ink);text-decoration:none}
+.fav{width:18px;height:18px;border-radius:6px;display:grid;place-items:center;overflow:hidden}
+.fav img{width:14px;height:14px}
+.answer{margin-top:18px;background:var(--ink);color:#fff;border-radius:26px;padding:20px 22px 22px}
+.answer .lbl{font-size:13px;font-weight:600;color:#AEB5DA;display:flex;gap:8px;align-items:center}
+.answer p{margin:12px 0 0;font-size:17px;line-height:1.65}
+.cite{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;color:#fff;font-size:11px;font-weight:700;margin-left:3px;text-decoration:none;vertical-align:2px;padding:0 5px}
+h2{font:800 26px 'Bricolage Grotesque',sans-serif;letter-spacing:-.8px;margin:30px 0 14px;display:flex;justify-content:space-between;align-items:baseline}
+h2 small{font:400 13px Inter,sans-serif;color:var(--soft);letter-spacing:0}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card{text-decoration:none;color:var(--ink);background:#fff;border-radius:22px;box-shadow:0 8px 24px rgba(16,22,58,.08);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s}
+.card:hover{transform:translateY(-2px)}
+.band{height:84px;position:relative}
+.num{position:absolute;left:14px;bottom:-18px;width:40px;height:40px;border-radius:12px;background:#fff;box-shadow:0 4px 12px rgba(16,22,58,.15);display:grid;place-items:center;font:800 18px 'Bricolage Grotesque',sans-serif}
+.num img{width:22px;height:22px}
+.cbody{padding:26px 16px 16px;display:flex;flex-direction:column;gap:7px;flex:1}
+.site{font-size:12px;color:var(--soft)}
+.ctitle{font-size:16px;font-weight:600;line-height:1.3}
+.ex{font-size:14px;color:var(--soft)}
+.go{margin-top:auto;padding-top:8px;display:flex;justify-content:space-between;align-items:center}
+.go span:last-child{padding:9px 14px;border-radius:999px;background:var(--ink);color:#fff;font-size:13px;font-weight:600}
+.fu{display:flex;flex-direction:column;gap:8px}
+.fu button{text-align:left;border:0;cursor:pointer;font:15px Inter,sans-serif;color:var(--ink);padding:13px 16px;border-radius:16px;background:#fff}
+.load{margin-top:24px;display:flex;flex-direction:column;gap:12px}
+.sk{background:#fff;border-radius:22px;height:120px;position:relative;overflow:hidden}
+.sk::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(238,241,255,.9),transparent);animation:sh 1.2s infinite}
+@keyframes sh{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.msg{margin-top:24px;background:#fff;border-radius:22px;padding:20px}
+footer{margin-top:50px;text-align:center;font-size:12px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){.sk::after{animation:none}.card{transition:none}}
+.sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="logo" href="./" aria-label="Scout home"><span class="mark"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6" stroke="#3B5BFD" stroke-width="3"/><path d="M15.5 15.5l4.5 4.5" stroke="#fff" stroke-width="3"/></svg></span><b>Scout</b></a>
+<span class="left" id="left"><span class="dot"></span><span id="lefttxt">10 free searches a day</span></span>
+</header>
+
+<main id="home">
+<div class="hero" aria-hidden="true">
+<div class="fan" style="left:6px;top:34px;transform:rotate(-8deg)"><div class="sq" style="background:var(--c1)"></div><i class="t" style="width:120px"></i><i style="width:96px"></i><i style="width:110px"></i></div>
+<div class="fan" style="right:6px;top:20px;transform:rotate(7deg)"><div class="sq" style="background:var(--c2)"></div><i class="t" style="width:110px"></i><i style="width:120px"></i><i style="width:80px"></i></div>
+<div class="fan dark" style="left:90px;top:64px"><div class="sq" style="background:var(--accent)"></div><i class="t" style="width:150px"></i><i style="width:120px"></i><span class="pill">Visit site</span></div>
+</div>
+<h1>The answer,<br>and the sites<br>behind it.</h1>
+<p class="lead">Every line is sourced. The websites come first, not buried at the bottom.</p>
+<form class="box" id="f"><label class="sr" for="q">Search</label><input id="q" name="q" placeholder="Ask anything..." autocomplete="off" maxlength="300" required><button aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+<div class="chips" id="chips"></div>
+<p class="promise">We send you to the websites. We don't replace them.</p>
+</main>
+
+<main id="res">
+<div class="q"><button class="back" id="back" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#10163A" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><div class="qtext" id="qtext"></div></div>
+<div id="out"></div>
+<form class="box" id="f2" style="margin-top:28px"><label class="sr" for="q2">Ask more</label><input id="q2" placeholder="Ask more..." autocomplete="off" maxlength="300" required><button aria-label="Send"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+</main>
+
+<footer>Scout · answers by AI, written from the sources shown. Always check the original page. <a href="https://github.com/jeremstyke/jeremstyke.github.io/tree/main/scout">About</a></footer>
+</div>
+<script>
+const API="https://scout-api-production-f010ebc3.up.railway.app/search";
+const COL=["#FF6B4A","#12B886","#7950F2","#F59F00","#1C7ED6","#E64980"];
+const IDEAS=["Best budget camera for travel","How do I fix slow Wi-Fi at home?","Easy sourdough bread for beginners","What to see in Lisbon in 2 days"];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const col=n=>COL[(n-1)%COL.length];
+const fav=u=>{try{return "https://www.google.com/s2/favicons?sz=64&domain="+new URL(u).hostname}catch(e){return ""}};
+$("#chips").innerHTML=IDEAS.map(t=>`<button class="chip" type="button">${esc(t)}</button>`).join("");
+document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>go(b.textContent));
+$("#f").onsubmit=e=>{e.preventDefault();go($("#q").value)};
+$("#f2").onsubmit=e=>{e.preventDefault();go($("#q2").value);$("#q2").value=""};
+$("#back").onclick=()=>{history.pushState({},"","./");show(false)};
+window.onpopstate=()=>{const q=new URLSearchParams(location.search).get("q");q?go(q,true):show(false)};
+function show(r){$("#home").style.display=r?"none":"block";$("#res").style.display=r?"block":"none";window.scrollTo(0,0)}
+function left(n){if(n==null)return;$("#lefttxt").textContent=n+" free search"+(n==1?"":"es")+" left today"}
+async function go(q,nohist){
+  q=String(q||"").trim();if(q.length<2)return;
+  if(!nohist)history.pushState({},"","?q="+encodeURIComponent(q));
+  document.title=q+" · Scout";$("#qtext").textContent=q;show(true);
+  $("#out").innerHTML='<div class="load" aria-live="polite"><span class="sr">Searching the web...</span><div class="sk" style="height:150px;background:#10163A"></div><div class="sk"></div><div class="sk"></div></div>';
+  try{
+    const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({q})});
+    const d=await r.json();
+    if(d.error){$("#out").innerHTML='<div class="msg">'+(d.error=="limit"?"You have used your free searches for today. Come back tomorrow.":"Something went wrong while searching. Try again in a moment.")+'</div>';left(d.left);return}
+    left(d.left);render(d);
+  }catch(e){$("#out").innerHTML='<div class="msg">Scout could not reach its server. Check your connection and try again.</div>'}
+}
+function render(d){
+  const S=d.sources||[];const by={};S.forEach(s=>by[s.n]=s);
+  const ans=esc(d.answer).replace(/\[(\d+)\]/g,(m,n)=>by[n]?`<a class="cite" href="${esc(by[n].url)}" target="_blank" rel="noopener" style="background:${col(+n)}" aria-label="Source ${n}: ${esc(by[n].site)}">${n}</a>`:"");
+  let h=`<div class="srcrow">${S.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener"><span class="fav" style="background:${col(s.n)}"><img src="${fav(s.url)}" alt="" loading="lazy" onerror="this.remove()"></span>${esc(s.site)}</a>`).join("")}</div>`;
+  h+=`<div class="answer"><div class="lbl"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#3B5BFD" stroke-width="2.5" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg>Short answer</div><p>${ans}</p></div>`;
+  h+=`<h2>Go read it there <small>${S.length} source${S.length==1?"":"s"}</small></h2><div class="cards">`;
+  h+=S.map(s=>`<a class="card" href="${esc(s.url)}" target="_blank" rel="noopener"><div class="band" style="background:${col(s.n)}"><div class="num" style="color:${col(s.n)}">${s.n}</div></div><div class="cbody"><div class="site">${esc(s.site)}</div><div class="ctitle">${esc(s.title||s.site)}</div><div class="ex">${esc(s.excerpt)}</div><div class="go"><span class="site">Source ${s.n}</span><span>Visit site</span></div></div></a>`).join("");
+  h+=`</div>`;
+  if((d.followups||[]).length)h+=`<h2>Ask a follow-up</h2><div class="fu">${d.followups.map(f=>`<button type="button">${esc(f)}</button>`).join("")}</div>`;
+  $("#out").innerHTML=h;
+  document.querySelectorAll(".fu button").forEach(b=>b.onclick=()=>go(b.textContent));
+}
+const q0=new URLSearchParams(location.search).get("q");if(q0)go(q0,true);
+</script>
+</body>
+</html>
