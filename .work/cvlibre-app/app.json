@@ -16,7 +16,7 @@
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.cvlibre.app",
-      "buildNumber": "1",
+      "buildNumber": "2",
       "infoPlist": {
         "NSCameraUsageDescription": "L'appareil photo sert à photographier votre ancien CV pour remplir le formulaire.",
         "NSPhotoLibraryUsageDescription": "Vos photos servent à ajouter votre photo de CV ou une image de votre ancien CV.",

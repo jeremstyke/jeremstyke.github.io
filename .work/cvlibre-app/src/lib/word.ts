@@ -1,3 +1,4 @@
+import { demanderNote } from "./pdf";
 // Export Word (.docx) du CV et de la lettre, gratuit. Un document simple et propre, facile à retoucher dans Word ou Pages.
 import { AlignmentType, BorderStyle, Document, Packer, Paragraph, TextRun } from "docx";
 import * as Sharing from "expo-sharing";
@@ -76,4 +77,5 @@ export async function partagerWord(doc: Document, nom: string, titre: string) {
   const uri = f.uri.includes(" ") ? encodeURI(f.uri) : f.uri;
   if (!(await Sharing.isAvailableAsync())) return;
   await Sharing.shareAsync(uri, { mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", UTI: "org.openxmlformats.wordprocessingml.document", dialogTitle: titre });
+  demanderNote();
 }

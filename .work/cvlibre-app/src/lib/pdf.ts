@@ -2,6 +2,12 @@
 import { Alert } from "react-native";
 import * as Sharing from "expo-sharing";
 import { File, Paths } from "expo-file-system";
+import * as StoreReview from "expo-store-review";
+
+// Après un téléchargement, iOS propose de noter l'appli (fenêtre Apple, limitée par iOS à 3 fois par an).
+export function demanderNote() {
+  setTimeout(() => { StoreReview.isAvailableAsync().then((ok) => { if (ok) StoreReview.requestReview().catch(() => {}); }).catch(() => {}); }, 800);
+}
 
 export function demanderNom(titre: string, defaut: string): Promise<string | null> {
   return new Promise((ok) => {
@@ -26,4 +32,5 @@ export async function partagerPdf(uri: string, nom: string, titre: string) {
   const opts = { mimeType: "application/pdf", UTI: "com.adobe.pdf", dialogTitle: titre };
   try { await Sharing.shareAsync(partage, opts); }
   catch (e) { if (partage === uri) throw e; await Sharing.shareAsync(uri, opts); }
+  demanderNote();
 }
