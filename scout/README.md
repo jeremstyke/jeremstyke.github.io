@@ -26,6 +26,9 @@ Scout does the opposite:
 - **Websites first.** The sources are shown as large cards with the site name, the page title, a one-line summary and a clear "Visit site" button.
 - **Independent sites welcome.** Scout is asked to prefer specialised and official sources over big aggregators, when they are reliable.
 - **Follow-up questions** to keep exploring.
+- **News tab.** Today's top stories by topic (world, tech, business, sports, science), each linked to the site that reported it.
+- **English and French.** [English](https://jeremstyke.github.io/scout/) · [Français](https://jeremstyke.github.io/scout/fr/)
+- **Use it as your search engine.** Scout ships an OpenSearch file, so Chrome, Edge and Firefox can add it as a search engine after one visit.
 
 ## How it works
 
