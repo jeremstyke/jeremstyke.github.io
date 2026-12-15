@@ -3,7 +3,7 @@ import re, html
 ROOT = "site/"
 s = open(ROOT + "guides/contacter-la-caf/index.html").read()
 URL = "https://pdfdemarches.fr/compte/"
-T = "Mon compte PDF Démarches : IA sans limite et sans publicité"
+T = "Mon compte PDF Démarches : sauvegarde gratuite et chiffrée"
 D = "Le compte PDF Démarches : l'IA sans limite pour vos lettres et vos courriers, pas de publicité, vos documents gardés et chiffrés. 7 jours gratuits."
 E = lambda x: html.escape(x, quote=True)
 s = re.sub(r"<title>.*?</title>", "<title>" + html.escape(T, quote=False) + "</title>", s)
