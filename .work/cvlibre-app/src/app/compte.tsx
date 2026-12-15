@@ -1,18 +1,15 @@
-// Mon compte : on voit tout de suite son CV et sa lettre. Connecté, tout est sauvegardé automatiquement dans le compte
-// (même compte que cvlibre.com). Connexion par code à 6 chiffres reçu par e-mail, sans mot de passe.
+// Mes CV et lettres : tout est enregistré sur ce téléphone, sans compte (décision du 13 déc 2026).
 import { router } from "expo-router";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { WebView } from "react-native-webview";
-import { chargerCV, deconnecter, envoyerCode, mailsChoix, mailsEtat, mesCV, supprimerCompte, supprimerCVEnLigne, supprimerLettreEnLigne, utilisateur, verifierCode } from "../lib/compte";
-import { carnetCV, carnetLettres, CV_GRATUITS, CV_PLUS, LETTRES_GRATUITES, titreCV, titreLettre } from "../lib/lettres";
-import { usePro } from "../lib/pro";
+import { carnetCV, carnetLettres, CV_MAX, LETTRES_MAX, titreCV, titreLettre } from "../lib/lettres";
 import { cvHtml } from "../lib/cvhtml";
 import { cvStore } from "../lib/store";
-import { cvCommence, oublierIds, toutSauvegarder, useSync } from "../lib/sync";
+import { cvCommence } from "../lib/lettres";
 import { C, R } from "../lib/theme";
-import { Aide, Bouton, Carte, Champ, Contact } from "../lib/ui";
+import { Aide, Bouton, Carte, Contact } from "../lib/ui";
 
 function MiniCV() {
   const [cv] = cvStore.use();
@@ -29,92 +26,47 @@ export default function Compte() {
   const [cv] = cvStore.use();
   const liste = carnetLettres.use();
   const cvs = carnetCV.use();
-  const { pro } = usePro();
-  const sync = useSync();
-  const [email, setEmail] = useState(""), [code, setCode] = useState(""), [etape, setEtape] = useState<"mail" | "code" | "ok">("mail");
-  const [conseils, setConseils] = useState(false), [abonne, setAbonne] = useState<boolean | null>(null);
-  const [moi, setMoi] = useState(""), [msg, setMsg] = useState(""), [charge, setCharge] = useState(false);
   const aCv = cvCommence(cv);
-  const maxCV = pro ? CV_PLUS : CV_GRATUITS;
+  const maxCV = CV_MAX;
   const ouvertCV = carnetCV.ouverte()?.lid;
 
-  // Suppression d'un CV ou d'une lettre : sur le téléphone, et aussi dans le compte si on est connecté.
+  // Suppression d'un CV ou d'une lettre (sur ce téléphone).
   function supprimerCV(lid?: string) {
     const cible = lid || ouvertCV;
-    Alert.alert("Supprimer ce CV ?", "Il sera effacé de ce téléphone" + (etape === "ok" ? " et de votre compte" : "") + ". C'est définitif.", [
+    Alert.alert("Supprimer ce CV ?", "Il sera effacé de ce téléphone. C'est définitif.", [
       { text: "Annuler", style: "cancel" },
       { text: "Supprimer", style: "destructive", onPress: async () => {
         if (!cible) return;
-        const rid = await carnetCV.retirer(cible);
-        if (rid && etape === "ok") await supprimerCVEnLigne(rid);
+        await carnetCV.retirer(cible);
       } },
     ]);
   }
-  // Nouveau CV : 1 en gratuit, 20 avec CVLibre+. Il reprend le modèle, la couleur, la photo et les coordonnées.
+  // Nouveau CV : 10 au maximum. Il reprend le modèle, la couleur, la photo et les coordonnées.
   async function nouveauCV() {
-    if (cvs.length >= maxCV) {
-      if (pro) { Alert.alert("100 CV maximum", "Supprimez un CV pour en créer un nouveau."); return; }
-      Alert.alert("5 CV maximum", "Supprimez un CV pour en créer un nouveau.");
-      return;
-    }
+    if (cvs.length >= maxCV) { Alert.alert("10 CV maximum", "Supprimez un CV pour en créer un nouveau."); return; }
     await carnetCV.nouveau(); router.push("/cv");
   }
   async function ouvrirCV(lid: string) { await carnetCV.ouvrir(lid); }
   function supprimerLettre(lid: string) {
-    Alert.alert("Supprimer cette lettre ?", "Elle sera effacée de ce téléphone" + (etape === "ok" ? " et de votre compte" : "") + ". C'est définitif.", [
+    Alert.alert("Supprimer cette lettre ?", "Elle sera effacée de ce téléphone. C'est définitif.", [
       { text: "Annuler", style: "cancel" },
       { text: "Supprimer", style: "destructive", onPress: async () => {
-        const rid = await carnetLettres.retirer(lid);
-        if (rid && etape === "ok") await supprimerLettreEnLigne(rid);
+        await carnetLettres.retirer(lid);
       } },
     ]);
   }
-  // Nouvelle lettre : 3 en gratuit, illimité avec CVLibre+. Les autres lettres restent sur le téléphone.
+  // Nouvelle lettre : 10 au maximum. Les autres lettres restent sur le téléphone.
   async function nouvelleLettre() {
-    if (!pro && liste.length >= LETTRES_GRATUITES) {
-      Alert.alert("3 lettres maximum", "Supprimez une lettre pour en écrire une nouvelle.");
-      return;
-    }
+    if (liste.length >= LETTRES_MAX) { Alert.alert("10 lettres maximum", "Supprimez une lettre pour en écrire une nouvelle."); return; }
     await carnetLettres.nouveau(); router.push("/lettre");
-  }
-  async function rafraichir() { const u = await utilisateur(); if (u) { setMoi(u.email || ""); setEtape("ok"); mailsEtat().then((v) => { if (v !== null) setAbonne(v); }); } }
-  useEffect(() => { rafraichir(); }, []);
-
-  async function envoyer() {
-    if (!/.+@.+\..+/.test(email)) { setMsg("Indiquez une adresse e-mail valide."); return; }
-    setCharge(true); const e = await envoyerCode(email); setCharge(false);
-    if (e) { setMsg(e === "trop" ? "Trop de demandes. Réessayez dans une heure." : e === "reseau" ? "Pas de connexion Internet. Réessayez." : "L'envoi n'a pas marché. Réessayez dans un instant."); return; }
-    setEtape("code"); setMsg("Un e-mail vient de partir. Saisissez ou collez le code à 6 chiffres.");
-  }
-  async function verifier() {
-    setCharge(true); const e = await verifierCode(email, code); setCharge(false);
-    if (e) { setMsg(e === "reseau" ? "Pas de connexion Internet. Réessayez." : e === "expire" ? "Ce code a expiré. Demandez-en un nouveau." : "Code incorrect. Vérifiez les 6 chiffres."); return; }
-    setMsg(""); if (conseils) { setAbonne(true); mailsChoix(true); } await apresConnexion();
-  }
-  // Après la connexion : tout est mis en commun (téléphone et compte). En gratuit, le compte garde 1 CV en ligne ;
-  // les autres CV (5 maximum sur le téléphone) restent sur le téléphone, rien n'est effacé.
-  async function apresConnexion() {
-    await rafraichir();
-    await toutSauvegarder();
-    if (!aCv && carnetCV.liste()[0]) await carnetCV.ouvrir(carnetCV.liste()[0].lid);
   }
   async function ouvrirLettre(lid: string) { await carnetLettres.ouvrir(lid); router.push("/lettre"); }
 
-  const connecte = etape === "ok";
   return (
-    <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: ins.bottom + 30 }} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets keyboardDismissMode="interactive">
-      {connecte ? (
-        <View style={st.tete}>
-          <View style={st.rond}><Text style={st.rondT}>{(moi[0] || "?").toUpperCase()}</Text></View>
-          <View style={{ flex: 1 }}>
-            <Text style={st.mail} numberOfLines={1}>{moi}</Text>
-            <View style={st.pastille}><Text style={st.pastilleT}>✓ Sauvegarde automatique</Text></View>
-          </View>
-        </View>
-      ) : null}
-
+    <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: ins.bottom + 30 }}>
+      <Aide style={{ marginTop: 0, marginBottom: 14 }}>Vos CV et vos lettres sont enregistrés sur ce téléphone, sans compte. Pensez à garder vos PDF.</Aide>
       <Text style={st.titre}>{(cvs.length > 1 ? "Mes CV " : "Mon CV ") + cvs.length + "/" + maxCV}</Text>
-      <Aide style={{ marginTop: -4, marginBottom: 10 }}>{pro ? "CV illimités, tous sauvegardés dans votre compte." : connecte ? "Jusqu'à 5 CV sur ce téléphone. Un seul est sauvegardé dans votre compte." : "Jusqu'à 5 CV sur ce téléphone."}</Aide>
+      <Aide style={{ marginTop: -4, marginBottom: 10 }}>Jusqu'à 10 CV (un par poste visé, par exemple).</Aide>
       {aCv ? (
         <Carte>
           <View style={{ flexDirection: "row", gap: 14 }}>
@@ -122,7 +74,6 @@ export default function Compte() {
             <View style={{ flex: 1, justifyContent: "center" }}>
               <Text style={st.nom} numberOfLines={2}>{cv.name.trim() || "Mon CV"}</Text>
               {cv.title.trim() ? <Text style={st.sous} numberOfLines={2}>{cv.title.trim()}</Text> : null}
-              <Text style={st.etat}>{connecte && carnetCV.ouverte()?.rid ? (sync.cv ? "Sauvegardé à " + sync.cv : "Sauvegardé dans votre compte") : "Sur ce téléphone seulement"}</Text>
             </View>
           </View>
           <View style={{ flexDirection: "row", gap: 10, marginTop: 14 }}>
@@ -134,7 +85,6 @@ export default function Compte() {
             <View key={x.lid} style={[st.ligne, st.sep]}>
               <View style={{ flex: 1 }}>
                 <Text style={st.lt} numberOfLines={1}>{titreCV(x.data)}</Text>
-                <Text style={st.etat}>{connecte && x.rid ? "Sauvegardé dans votre compte" : "Sur ce téléphone seulement"}</Text>
               </View>
               <Bouton titre="Ouvrir" type="lien" onPress={() => ouvrirCV(x.lid)} />
               <Bouton titre="Supprimer" type="lien" couleurTexte={C.rouge} onPress={() => supprimerCV(x.lid)} />
@@ -149,14 +99,13 @@ export default function Compte() {
         </Carte>
       )}
 
-      <Text style={st.titre}>{"Mes lettres de motivation " + liste.length + (pro ? "" : "/" + LETTRES_GRATUITES)}</Text>
-      <Aide style={{ marginTop: -4, marginBottom: 10 }}>{pro ? "Lettres illimitées." : "Jusqu'à 3 lettres."}</Aide>
+      <Text style={st.titre}>{"Mes lettres de motivation " + liste.length + "/" + LETTRES_MAX}</Text>
+      <Aide style={{ marginTop: -4, marginBottom: 10 }}>Jusqu'à 10 lettres de motivation.</Aide>
       <Carte>
         {liste.map((l, k) => (
           <View key={l.lid} style={[st.ligne, k ? st.sep : null]}>
             <View style={{ flex: 1 }}>
               <Text style={st.lt} numberOfLines={1}>{titreLettre(l.data)}</Text>
-              <Text style={st.etat}>{connecte ? (l.rid ? "Sauvegardée dans votre compte" : "Sauvegarde en cours…") : "Sur ce téléphone seulement"}</Text>
             </View>
             <Bouton titre="Ouvrir" type="lien" onPress={() => ouvrirLettre(l.lid)} />
             <Bouton titre="Supprimer" type="lien" couleurTexte={C.rouge} onPress={() => supprimerLettre(l.lid)} />
@@ -165,44 +114,12 @@ export default function Compte() {
         <Bouton titre={liste.length ? "Nouvelle lettre" : "Écrire une lettre"} type="contour" onPress={nouvelleLettre} style={{ marginTop: liste.length ? 10 : 0 }} />
       </Carte>
 
-      {sync.erreur ? <Aide style={{ color: C.rouge, marginBottom: 10 }}>{sync.erreur}</Aide> : null}
-
-      {!connecte ? (
-        <Carte style={{ borderColor: C.bleu }}>
-          <Text style={{ fontSize: 19, fontWeight: "800", color: C.encre }}>Sauvegarder mon CV et mes lettres</Text>
-          <Aide style={{ marginBottom: 14 }}>Facultatif et gratuit. Connecté, votre CV et vos lettres sont sauvegardés automatiquement : vous les retrouvez sur cvlibre.com ou sur un autre téléphone. Pas de mot de passe : un code à 6 chiffres vous est envoyé par e-mail.</Aide>
-          {etape === "mail" ? (<>
-            <Champ label="Votre e-mail" value={email} onChangeText={setEmail} keyboardType="email-address" autoCapitalize="none" autoCorrect={false} textContentType="emailAddress" placeholder="Ex. camille.martin@gmail.com" />
-            <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: conseils }} onPress={() => setConseils(!conseils)} style={{ flexDirection: "row", alignItems: "center", gap: 10, marginBottom: 14, minHeight: 44 }}>
-              <View style={{ width: 24, height: 24, borderRadius: 6, borderWidth: 2, borderColor: C.bleu, backgroundColor: conseils ? C.bleu : C.blanc, alignItems: "center", justifyContent: "center" }}>{conseils ? <Text style={{ color: C.blanc, fontWeight: "900" }}>✓</Text> : null}</View>
-              <Text style={{ flex: 1, fontSize: 15, color: C.encre }}>Recevoir des conseils pour mon CV par e-mail (désinscription en un clic)</Text>
-            </Pressable>
-            <Bouton titre="Recevoir mon code" onPress={envoyer} charge={charge} />
-          </>) : (<>
-            <Champ label="Code reçu par e-mail" value={code} onChangeText={(t) => setCode(t.replace(/\D/g, "").slice(0, 6))} keyboardType="number-pad" textContentType="oneTimeCode" autoComplete="one-time-code" placeholder="123456" style={{ fontSize: 24, letterSpacing: 6, textAlign: "center" }} />
-            <Bouton titre="Me connecter" onPress={verifier} charge={charge} desactive={code.length !== 6} />
-            <Bouton titre="Changer d'adresse e-mail" type="lien" onPress={() => { setEtape("mail"); setCode(""); setMsg(""); }} />
-          </>)}
-          {msg ? <Aide>{msg}</Aide> : null}
-        </Carte>
-      ) : (<>
-        {abonne !== null ? <Bouton titre={abonne ? "Ne plus recevoir les conseils par e-mail" : "Recevoir des conseils pour mon CV par e-mail"} type="lien" onPress={async () => { const v = await mailsChoix(!abonne); if (v !== null) setAbonne(v); }} /> : null}
-        <Bouton titre="Me déconnecter" type="contour" style={{ marginTop: 6 }} onPress={async () => { await deconnecter(); await oublierIds(); setEtape("mail"); setMoi(""); setMsg(""); setCode(""); }} />
-        <Bouton titre="Supprimer mon compte" type="lien" style={{ marginTop: 8 }} onPress={() => Alert.alert("Supprimer votre compte ?", "Votre compte et la copie en ligne de vos CV et lettres seront effacés. Votre CV et vos lettres restent sur ce téléphone.", [{ text: "Annuler", style: "cancel" }, { text: "Supprimer", style: "destructive", onPress: async () => { const e = await supprimerCompte(); if (e) setMsg("La suppression n'a pas marché. Réessayez."); else { await oublierIds(); setEtape("mail"); setMoi(""); setMsg("Votre compte est supprimé."); } } }])} />
-        {msg ? <Aide style={{ textAlign: "center" }}>{msg}</Aide> : null}
-      </>)}
       <Contact style={{ marginTop: 10 }} />
     </ScrollView>
   );
 }
 
 const st = StyleSheet.create({
-  tete: { flexDirection: "row", alignItems: "center", gap: 12, marginBottom: 18 },
-  rond: { width: 52, height: 52, borderRadius: 26, backgroundColor: C.bleu, alignItems: "center", justifyContent: "center" },
-  rondT: { color: C.blanc, fontSize: 22, fontWeight: "800" },
-  mail: { fontSize: 17, fontWeight: "700", color: C.encre },
-  pastille: { alignSelf: "flex-start", marginTop: 5, backgroundColor: "#e7f6ee", borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3 },
-  pastilleT: { color: C.vert, fontSize: 13, fontWeight: "700" },
   titre: { fontSize: 15, fontWeight: "800", color: C.encre2, textTransform: "uppercase", letterSpacing: 0.5, marginBottom: 8, marginTop: 4 },
   mini: { width: 112, height: 158, borderRadius: 8, overflow: "hidden", borderWidth: 1, borderColor: C.trait, backgroundColor: "#fff" },
   nom: { fontSize: 19, fontWeight: "800", color: C.encre },

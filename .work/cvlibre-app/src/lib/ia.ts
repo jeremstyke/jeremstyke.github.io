@@ -1,13 +1,12 @@
 // Les deux seules fonctions d'IA (facultatives) : lire un ancien CV, reformuler la lettre. Même service que le site :
-// 10 par jour sans CVLibre+ ; avec CVLibre+ et un compte connecté, illimité (le serveur reconnaît le compte par son jeton).
+// 10 par jour et par personne (limite du serveur, comme le site).
 import { blankEdu, blankExp, blankLang, type CV } from "./store";
-import { sb } from "./compte";
 
 const AI = "https://cvlibre-ai-production.up.railway.app";
 const H = { "content-type": "application/json", Origin: "https://cvlibre.com" };
 
 export const ERREURS: Record<string, string> = {
-  limit: "Vous avez utilisé toutes vos aides de l'IA du jour. Revenez demain.",
+  limit: "Vous avez utilisé vos 10 aides de l'IA du jour. Revenez demain.",
   busy: "Le service est très demandé en ce moment. Réessayez un peu plus tard.",
   empty: "Choisissez d'abord votre ancien CV.",
   net: "Connexion impossible. Vérifiez votre connexion et réessayez.",
@@ -15,8 +14,6 @@ export const ERREURS: Record<string, string> = {
 
 async function post(path: string, body: any): Promise<any> {
   try {
-    const { data } = await sb.auth.getSession().catch(() => ({ data: { session: null } }) as any);
-    if (data?.session?.access_token) body = { ...body, key: data.session.access_token };
     const r = await fetch(AI + path, { method: "POST", headers: H, body: JSON.stringify(body) });
     return await r.json().catch(() => ({ error: "api" }));
   } catch { return { error: "net" }; }

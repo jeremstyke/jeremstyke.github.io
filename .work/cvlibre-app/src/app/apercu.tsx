@@ -1,7 +1,6 @@
 // Aperçu du CV et téléchargement en PDF (partage : e-mail, WhatsApp, Fichiers...)
 import * as Print from "expo-print";
 import { demanderNom, partagerPdf } from "../lib/pdf";
-import { apresPdf } from "../lib/partage";
 import { useMemo, useState } from "react";
 import { View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -10,7 +9,6 @@ import { cvHtml } from "../lib/cvhtml";
 import { cvStore } from "../lib/store";
 import { Aide, Bouton } from "../lib/ui";
 import { router } from "expo-router";
-import { usePro } from "../lib/pro";
 import { cvDocx, partagerWord } from "../lib/word";
 
 export default function Apercu() {
@@ -18,7 +16,6 @@ export default function Apercu() {
   const [cv] = cvStore.use();
   const [charge, setCharge] = useState(false);
   const [err, setErr] = useState(""), [wordC, setWordC] = useState(false);
-  const { pro } = usePro();
   const html = useMemo(() => cvHtml(cv, "apercu"), [cv]);
   async function pdf() {
     const nom = await demanderNom("Enregistrer mon CV", ("CV " + cv.name.trim()).trim());
@@ -26,11 +23,11 @@ export default function Apercu() {
     setCharge(true); setErr("");
     try {
       const { uri } = await Print.printToFileAsync({ html: cvHtml(cv, "pdf"), width: 595, height: 842 });
-      await partagerPdf(uri, nom, "Mon CV"); apresPdf();
+      await partagerPdf(uri, nom, "Mon CV");
     } catch (e: any) { setErr("Le PDF n'a pas pu être créé. Réessayez. (" + String(e?.message || e).slice(0, 80) + ")"); }
     setCharge(false);
   }
-  // Export Word, gratuit pour tous (15 déc 2026, Jeremy).
+  // Export Word (gratuit).
   async function word() {
     
     const nom = await demanderNom("Enregistrer mon CV", ("CV " + cv.name.trim()).trim());

@@ -1,8 +1,8 @@
-// Lettres et CV gardés sur le téléphone (voir carnet.ts). 3 lettres et 1 CV en gratuit ; CV et lettres illimités avec CVLibre+ (achat unique 4,99 €, 15 déc 2026).
+// Lettres et CV gardés sur le téléphone, sans compte (voir carnet.ts). Tout est gratuit : 10 CV et 10 lettres (décision du 13 déc 2026).
 import { creerCarnet } from "./carnet";
 import { cvStore, emptyCV, emptyLettre, lettreStore, type CV, type Lettre } from "./store";
 
-export const LETTRES_GRATUITES = 3, CV_GRATUITS = 5, CV_PLUS = 100;
+export const CV_MAX = 10, LETTRES_MAX = 10;
 export const lettreCommencee = (l: Lettre) => !!(l.body.trim() || l.job.trim() || l.company.trim());
 export const cvCommence = (c: CV) => !!(c.name.trim() || c.title.trim() || c.exp.some((e) => e.role.trim()));
 export const titreLettre = (l: Lettre) => "Lettre " + ((l.company || l.job).trim() || "sans nom");

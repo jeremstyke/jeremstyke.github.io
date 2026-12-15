@@ -2,7 +2,7 @@
 Usage : python3 tools/gen_cvhtml.py /home/claude/cvlibre-site"""
 import sys, re, base64, os, json
 SITE = sys.argv[1]
-KEEP = ["classique", "moderne", "sobre", "chrono", "nuit", "pastel", "bandeau", "elegant", "duo", "aurore", "diagonale", "affiche", "geometrie", "sombre", "vertical"]  # 15 déc 2026 : 7 modèles CVLibre+ en plus (prestige et impact viennent de cvhtml.ts)
+KEEP = ["classique", "moderne", "sobre", "chrono", "nuit", "pastel", "bandeau", "elegant"]
 css = open(os.path.join(SITE, "assets/cv.css"), encoding="utf-8").read()
 css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
 def blocks(t):
@@ -42,8 +42,6 @@ out = "// @ts-nocheck\n// Fichier généré par tools/gen_cvhtml.py à partir du
 out += "const window: any = {};\n" + js + "\n"
 out += "export const CVR: { render: (s: any) => string; sample: any; esc: (s: any) => string } = window.CVR;\n"
 out += "export const CV_CSS: string = " + json.dumps(CSS, ensure_ascii=False) + ";\n"
-out += "// 15 déc 2026 (Jeremy) : 4 modèles gratuits ; 13 avec CVLibre+ (« des modèles plus attrayants »).\n"
-out += "export const TEMPLATES_TOUS: [string, string][] = " + json.dumps([["classique", "Classique"], ["moderne", "Moderne"], ["sobre", "Sobre"], ["chrono", "Chronologie"], ["duo", "Duo"], ["aurore", "Aurore"], ["diagonale", "Diagonale"], ["affiche", "Affiche"], ["geometrie", "Géométrie"], ["sombre", "Sombre"], ["vertical", "Vertical"], ["prestige", "Prestige"], ["impact", "Impact"], ["nuit", "Nuit"], ["pastel", "Pastel"], ["bandeau", "Bandeau"], ["elegant", "Élégant"]], ensure_ascii=False) + ";\n\n"
-out += 'export const TEMPLATES: [string, string][] = TEMPLATES_TOUS.filter(([k]) => ["classique", "moderne", "sobre", "chrono"].includes(k));\n'
+out += "export const TEMPLATES: [string, string][] = " + json.dumps([["classique", "Classique"], ["moderne", "Moderne"], ["sobre", "Sobre"], ["chrono", "Chronologie"], ["nuit", "Nuit"], ["pastel", "Pastel"], ["bandeau", "Bandeau"], ["elegant", "Élégant"]], ensure_ascii=False) + ";\n"
 open("src/lib/cvgen.ts", "w", encoding="utf-8").write(out)
 print("css", len(CSS), "règles", len(res))
