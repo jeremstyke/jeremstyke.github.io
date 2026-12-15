@@ -62,7 +62,7 @@ jobs:
           echo "EXPO_ASC_API_KEY_PATH=$RUNNER_TEMP/asc.p8" >> "$GITHUB_ENV"
       - run: npm ci
       - name: Lier le projet Expo
-        run: npx --yes eas-cli@latest init --non-interactive --force
+        run: npx --yes eas-cli@28.3.1 init --non-interactive --force
       - name: Certificats Apple (créés la première fois, gardés ensuite chez Expo)
         run: |
           python3 -m pip install --quiet pexpect 2>/dev/null || python3 -m pip install --quiet --break-system-packages pexpect
@@ -71,23 +71,23 @@ jobs:
         if: ${{ inputs.seulement_envoyer }}
         run: |
           node -e 'const f="eas.json",j=require("./"+f),e=process.env;Object.assign(j.submit.production.ios,{ascApiKeyPath:e.EXPO_ASC_API_KEY_PATH,ascApiKeyIssuerId:e.EXPO_ASC_ISSUER_ID,ascApiKeyId:e.EXPO_ASC_KEY_ID});require("fs").writeFileSync(f,JSON.stringify(j,null,2))'
-          npx --yes eas-cli@latest submit --platform ios --profile production --latest --non-interactive
+          npx --yes eas-cli@28.3.1 submit --platform ios --profile production --latest --non-interactive
       - name: Fabriquer sur le Mac de GitHub (et envoyer sur TestFlight)
         if: ${{ !inputs.seulement_envoyer && inputs.sur_github }}
         run: |
           sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"
           xcodebuild -version
           node -e 'const f="eas.json",j=require("./"+f),e=process.env;Object.assign(j.submit.production.ios,{ascApiKeyPath:e.EXPO_ASC_API_KEY_PATH,ascApiKeyIssuerId:e.EXPO_ASC_ISSUER_ID,ascApiKeyId:e.EXPO_ASC_KEY_ID});require("fs").writeFileSync(f,JSON.stringify(j,null,2))'
-          npx --yes eas-cli@latest build --platform ios --profile production --non-interactive --local --output "$RUNNER_TEMP/app.ipa"
+          npx --yes eas-cli@28.3.1 build --platform ios --profile production --non-interactive --local --output "$RUNNER_TEMP/app.ipa"
           if [ "${{ inputs.envoyer }}" = "true" ]; then
-            npx --yes eas-cli@latest submit --platform ios --profile production --path "$RUNNER_TEMP/app.ipa" --non-interactive
+            npx --yes eas-cli@28.3.1 submit --platform ios --profile production --path "$RUNNER_TEMP/app.ipa" --non-interactive
           fi
       - name: Fabriquer chez Expo (et envoyer sur TestFlight)
         if: ${{ !inputs.seulement_envoyer && !inputs.sur_github }}
         run: |
           node -e 'const f="eas.json",j=require("./"+f),e=process.env;Object.assign(j.submit.production.ios,{ascApiKeyPath:e.EXPO_ASC_API_KEY_PATH,ascApiKeyIssuerId:e.EXPO_ASC_ISSUER_ID,ascApiKeyId:e.EXPO_ASC_KEY_ID});require("fs").writeFileSync(f,JSON.stringify(j,null,2))'
           if [ "${{ inputs.envoyer }}" = "true" ]; then
-            npx --yes eas-cli@latest build --platform ios --profile production --non-interactive --auto-submit
+            npx --yes eas-cli@28.3.1 build --platform ios --profile production --non-interactive --auto-submit
           else
-            npx --yes eas-cli@latest build --platform ios --profile production --non-interactive
+            npx --yes eas-cli@28.3.1 build --platform ios --profile production --non-interactive
           fi

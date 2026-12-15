@@ -24,6 +24,6 @@ jobs:
         run: |
           node -e "const f='app.json';const a=require('./'+f);a.expo.runtimeVersion={policy:'sdkVersion'};require('fs').writeFileSync(f,JSON.stringify(a,null,2))"
       - name: Relier le projet Expo
-        run: npx --yes eas-cli@latest init --non-interactive --force
+        run: npx --yes eas-cli@28.3.1 init --non-interactive --force
       - name: Publier l'aperçu
-        run: npx --yes eas-cli@latest update --branch apercu --platform ios --message "Apercu CVLibre" --non-interactive
+        run: npx --yes eas-cli@28.3.1 update --branch apercu --platform ios --message "Apercu CVLibre" --non-interactive
