@@ -12,6 +12,7 @@ import { Aide, Bouton, Contact } from "../lib/ui";
 import { Avis } from "../lib/avis";
 import { carnetLettres, LETTRES_GRATUITES } from "../lib/lettres";
 import { usePro } from "../lib/pro";
+import { useConnecte } from "../lib/compte";
 
 function Tuile({ icone, titre, texte, onPress }: { icone: string; titre: string; texte: string; onPress: () => void }) {
   return (
@@ -28,6 +29,7 @@ export default function Accueil() {
   const [cv] = cvStore.use();
   const [lettre] = lettreStore.use();
   const { pro } = usePro();
+  const connecte = useConnecte();
   // Lettre : on reprend celle en cours ; pour en commencer une nouvelle, 3 maximum en gratuit.
   function allerLettre() {
     if (!lettreCommencee(lettre) && !pro && carnetLettres.liste().length >= LETTRES_GRATUITES) {
@@ -83,7 +85,7 @@ export default function Accueil() {
         <Tuile icone="📁" titre="Mes CV et lettres" texte="Tout retrouver, télécharger et sauvegarder" onPress={() => router.push("/compte")} />
       </View>
 
-      {/* 15 déc 2026 (Jeremy) : sans CVLibre+, l'encart CVLibre+ remplace « Soutenez CVLibre » ; avec CVLibre+, on demande un avis */}
+      {!connecte ? <Bouton titre="Me connecter pour sauvegarder mes CV" type="contour" onPress={() => router.push("/compte")} style={{ marginTop: 14 }} /> : null}
       <Avis />
       <Contact style={{ marginTop: 8 }} />
       <Aide style={{ textAlign: "center", marginTop: 22 }}>Tout reste sur votre téléphone, sauf ce que vous choisissez de sauvegarder.</Aide>

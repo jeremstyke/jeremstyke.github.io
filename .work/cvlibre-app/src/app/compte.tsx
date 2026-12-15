@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { WebView } from "react-native-webview";
-import { chargerCV, deconnecter, envoyerCode, mesCV, supprimerCompte, supprimerCVEnLigne, supprimerLettreEnLigne, utilisateur, verifierCode } from "../lib/compte";
+import { chargerCV, deconnecter, envoyerCode, mailsChoix, mailsEtat, mesCV, supprimerCompte, supprimerCVEnLigne, supprimerLettreEnLigne, utilisateur, verifierCode } from "../lib/compte";
 import { carnetCV, carnetLettres, CV_GRATUITS, CV_PLUS, LETTRES_GRATUITES, titreCV, titreLettre } from "../lib/lettres";
 import { usePro } from "../lib/pro";
 import { cvHtml } from "../lib/cvhtml";
@@ -32,6 +32,7 @@ export default function Compte() {
   const { pro } = usePro();
   const sync = useSync();
   const [email, setEmail] = useState(""), [code, setCode] = useState(""), [etape, setEtape] = useState<"mail" | "code" | "ok">("mail");
+  const [conseils, setConseils] = useState(false), [abonne, setAbonne] = useState<boolean | null>(null);
   const [moi, setMoi] = useState(""), [msg, setMsg] = useState(""), [charge, setCharge] = useState(false);
   const aCv = cvCommence(cv);
   const maxCV = pro ? CV_PLUS : CV_GRATUITS;
@@ -76,7 +77,7 @@ export default function Compte() {
     }
     await carnetLettres.nouveau(); router.push("/lettre");
   }
-  async function rafraichir() { const u = await utilisateur(); if (u) { setMoi(u.email || ""); setEtape("ok"); } }
+  async function rafraichir() { const u = await utilisateur(); if (u) { setMoi(u.email || ""); setEtape("ok"); mailsEtat().then((v) => { if (v !== null) setAbonne(v); }); } }
   useEffect(() => { rafraichir(); }, []);
 
   async function envoyer() {
@@ -88,7 +89,7 @@ export default function Compte() {
   async function verifier() {
     setCharge(true); const e = await verifierCode(email, code); setCharge(false);
     if (e) { setMsg(e === "reseau" ? "Pas de connexion Internet. Réessayez." : e === "expire" ? "Ce code a expiré. Demandez-en un nouveau." : "Code incorrect. Vérifiez les 6 chiffres."); return; }
-    setMsg(""); await apresConnexion();
+    setMsg(""); if (conseils) { setAbonne(true); mailsChoix(true); } await apresConnexion();
   }
   // Après la connexion : tout est mis en commun (téléphone et compte). En gratuit, le compte garde 1 CV en ligne :
   // si le compte en a déjà un et le téléphone un autre, on demande lequel garder.
@@ -181,6 +182,10 @@ export default function Compte() {
           <Aide style={{ marginBottom: 14 }}>Facultatif et gratuit. Connecté, votre CV et vos lettres sont sauvegardés automatiquement : vous les retrouvez sur cvlibre.com ou sur un autre téléphone. Pas de mot de passe : un code à 6 chiffres vous est envoyé par e-mail.</Aide>
           {etape === "mail" ? (<>
             <Champ label="Votre e-mail" value={email} onChangeText={setEmail} keyboardType="email-address" autoCapitalize="none" autoCorrect={false} textContentType="emailAddress" placeholder="Ex. camille.martin@gmail.com" />
+            <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: conseils }} onPress={() => setConseils(!conseils)} style={{ flexDirection: "row", alignItems: "center", gap: 10, marginBottom: 14, minHeight: 44 }}>
+              <View style={{ width: 24, height: 24, borderRadius: 6, borderWidth: 2, borderColor: C.bleu, backgroundColor: conseils ? C.bleu : C.blanc, alignItems: "center", justifyContent: "center" }}>{conseils ? <Text style={{ color: C.blanc, fontWeight: "900" }}>✓</Text> : null}</View>
+              <Text style={{ flex: 1, fontSize: 15, color: C.encre }}>Recevoir des conseils pour mon CV par e-mail (désinscription en un clic)</Text>
+            </Pressable>
             <Bouton titre="Recevoir mon code" onPress={envoyer} charge={charge} />
           </>) : (<>
             <Champ label="Code reçu par e-mail" value={code} onChangeText={(t) => setCode(t.replace(/\D/g, "").slice(0, 6))} keyboardType="number-pad" textContentType="oneTimeCode" autoComplete="one-time-code" placeholder="123456" style={{ fontSize: 24, letterSpacing: 6, textAlign: "center" }} />
@@ -190,6 +195,7 @@ export default function Compte() {
           {msg ? <Aide>{msg}</Aide> : null}
         </Carte>
       ) : (<>
+        {abonne !== null ? <Bouton titre={abonne ? "Ne plus recevoir les conseils par e-mail" : "Recevoir des conseils pour mon CV par e-mail"} type="lien" onPress={async () => { const v = await mailsChoix(!abonne); if (v !== null) setAbonne(v); }} /> : null}
         <Bouton titre="Me déconnecter" type="contour" style={{ marginTop: 6 }} onPress={async () => { await deconnecter(); await oublierIds(); setEtape("mail"); setMoi(""); setMsg(""); setCode(""); }} />
         <Bouton titre="Supprimer mon compte" type="lien" style={{ marginTop: 8 }} onPress={() => Alert.alert("Supprimer votre compte ?", "Votre compte et la copie en ligne de vos CV et lettres seront effacés. Votre CV et vos lettres restent sur ce téléphone.", [{ text: "Annuler", style: "cancel" }, { text: "Supprimer", style: "destructive", onPress: async () => { const e = await supprimerCompte(); if (e) setMsg("La suppression n'a pas marché. Réessayez."); else { await oublierIds(); setEtape("mail"); setMoi(""); setMsg("Votre compte est supprimé."); } } }])} />
         {msg ? <Aide style={{ textAlign: "center" }}>{msg}</Aide> : null}

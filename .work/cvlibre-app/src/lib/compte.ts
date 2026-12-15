@@ -1,3 +1,4 @@
+import React from "react";
 // Compte facultatif : connexion par code reçu par e-mail, pour garder son CV en ligne (même base que cvlibre.com).
 import "react-native-url-polyfill/auto";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -86,4 +87,22 @@ export async function supprimerCompte() {
   const { error } = await sb.rpc("delete_my_account");
   if (!error) await sb.auth.signOut();
   return error ? error.message : "";
+}
+
+// 15 déc 2026 : conseils CV par e-mail, seulement si la personne coche la case (fonction cvlibre-mails, désinscription en un clic).
+async function mails(body: any) {
+  const { data } = await sb.auth.getSession(); const t = data.session?.access_token; if (!t) return null;
+  try { const r = await fetch("https://zltqrnflowxkycrjmhbx.supabase.co/functions/v1/cvlibre-mails", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + t }, body: JSON.stringify(body) }); const j = await r.json(); return j.ok ? !!j.optin : null; } catch { return null; }
+}
+export const mailsEtat = () => mails({ action: "etat" });
+export const mailsChoix = (oui: boolean) => mails({ action: "optin", optin: oui, source: "ios" });
+// Connecté ou non (pour l'accueil).
+export function useConnecte() {
+  const [c, setC] = React.useState(false);
+  React.useEffect(() => {
+    sb.auth.getSession().then(({ data }) => setC(!!data.session)).catch(() => {});
+    const { data: l } = sb.auth.onAuthStateChange((_e, s) => setC(!!s));
+    return () => l.subscription.unsubscribe();
+  }, []);
+  return c;
 }
