@@ -16,6 +16,11 @@ export const ADMOB = {
 };
 
 let pret = false, choixPossibles = false;
+// La bannière est-elle affichée en bas ? (les barres de boutons du bas s'y collent sans marge en plus)
+let banVisible = false;
+const abonnesBan = new Set<(v: boolean) => void>();
+function setBan(v: boolean) { if (v !== banVisible) { banVisible = v; abonnesBan.forEach((f) => f(v)); } }
+export function useBanniereVisible() { const [v, setV] = useState(banVisible); useEffect(() => { abonnesBan.add(setV); setV(banVisible); return () => { abonnesBan.delete(setV); }; }, []); return v; }
 const abonnes = new Set<(v: boolean) => void>();
 let demarre: Promise<void> | null = null;
 
@@ -50,7 +55,9 @@ export function BannierePub() {
   const [ok, setOk] = useState(pret);
   const [vide, setVide] = useState(false);
   useEffect(() => { abonnes.add(setOk); demarrerPub(); return () => { abonnes.delete(setOk); }; }, []);
-  if (!ok || chemin === "/cv" || chemin.startsWith("/cv/")) return null;
+  const cache = !ok || chemin === "/cv" || chemin.startsWith("/cv/");
+  useEffect(() => { setBan(!cache && !vide); }, [cache, vide]);
+  if (cache) return null;
   return (
     <View style={{ backgroundColor: C.fond, paddingBottom: ins.bottom, alignItems: "center", display: vide ? "none" : "flex" }}>
       <BannerAd unitId={ADMOB.banniere} size={BannerAdSize.ANCHORED_ADAPTIVE_BANNER} onAdFailedToLoad={() => setVide(true)} onAdLoaded={() => setVide(false)} />

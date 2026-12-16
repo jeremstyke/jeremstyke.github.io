@@ -6,3 +6,4 @@ export async function ouvrirChoixPub() {}
 export function BannierePub() { return null; }
 export async function interstitiel(ensuite: () => void) { ensuite(); }
 export function PavePub() { return null; }
+export function useBanniereVisible() { return false; }

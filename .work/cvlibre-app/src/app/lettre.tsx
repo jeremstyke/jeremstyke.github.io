@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { reformulerLettre } from "../lib/ia";
 import { composerLettre, lettreHtml } from "../lib/cvhtml";
 import { cvStore, lettreStore } from "../lib/store";
+import { useBanniereVisible } from "../lib/pub";
 import { C } from "../lib/theme";
 import { Aide, Bouton, Carte, Champ, Section } from "../lib/ui";
 import { router } from "expo-router";
@@ -14,6 +15,7 @@ import { lettreDocx, partagerWord } from "../lib/word";
 
 export default function Lettre() {
   const ins = useSafeAreaInsets();
+  const ban = useBanniereVisible();
   const [l, maj] = lettreStore.use();
   const [msg, setMsg] = useState(""), [rwMsg, setRwMsg] = useState(""), [rw, setRw] = useState(false), [pdfC, setPdfC] = useState(false), [wordC, setWordC] = useState(false);
   const avant = useRef<string | null>(null); const [annul, setAnnul] = useState(false);
@@ -59,7 +61,7 @@ export default function Lettre() {
 
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined} keyboardVerticalOffset={90}>
-      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: ins.bottom + 110 }} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 24 }} keyboardShouldPersistTaps="handled">
         <Aide style={{ marginBottom: 12, marginTop: 0 }}>Deux façons de faire : laissez CVLibre écrire une première version (étape 1), ou écrivez directement votre lettre (étape 2).</Aide>
         <Section titre="1. Écrire ma lettre automatiquement" ouvert={!l.body.trim()}>
           <Aide style={{ marginTop: 0, marginBottom: 10 }}>Répondez à ces questions : votre lettre est écrite à l'étape 2, prête à être relue.</Aide>
@@ -98,7 +100,7 @@ export default function Lettre() {
           <Aide>{rwMsg || "Votre texte est envoyé à un service d'IA, puis il n'est pas conservé. Gratuit, 10 fois par jour."}</Aide>
         </Carte>
       </ScrollView>
-      <View style={{ position: "absolute", left: 16, right: 16, bottom: ins.bottom + 12 }}>
+      <View style={{ paddingHorizontal: 16, paddingTop: 10, paddingBottom: ban ? 10 : ins.bottom + 10, backgroundColor: C.fond, borderTopWidth: 1, borderTopColor: "#dde3ee" }}>
         <View style={{ flexDirection: "row", gap: 10 }}>
           <Bouton titre="Télécharger en PDF" onPress={pdf} charge={pdfC} style={{ flex: 2 }} />
           <Bouton titre="Word" type="contour" onPress={word} charge={wordC} style={{ flex: 1 }} />

@@ -10,6 +10,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { TEMPLATES, TEMPLATES_TOUS } from "../lib/cvgen";
 import { lireAncienCV } from "../lib/ia";
 import { blankEdu, blankExp, blankLang, cvStore, type CV } from "../lib/store";
+import { useBanniereVisible } from "../lib/pub";
 import { C, COULEURS, COULEURS_TOUTES } from "../lib/theme";
 import { Aide, Bouton, Carte, Champ, Section } from "../lib/ui";
 
@@ -25,6 +26,7 @@ const NIVEAUX = ["Langue maternelle", "Bilingue", "Courant", "Intermédiaire", "
 
 export default function EcranCV() {
   const ins = useSafeAreaInsets();
+  const ban = useBanniereVisible();
   const [cv, maj] = cvStore.use();
   const [lecture, setLecture] = useState(false);
   const [msg, setMsg] = useState("");
@@ -72,7 +74,7 @@ export default function EcranCV() {
 
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined} keyboardVerticalOffset={90}>
-      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: ins.bottom + 110 }} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 24 }} keyboardShouldPersistTaps="handled">
         <Carte style={{ borderColor: C.bleu, backgroundColor: C.bleuPale }}>
           <Text style={{ fontSize: 19, fontWeight: "800", color: C.encre }}>Vous avez déjà un CV ? Importez-le</Text>
           <Aide style={{ marginBottom: 12 }}>Il est lu automatiquement et remplit les cases. Gratuit, 10 fois par jour. Votre ancien CV est lu par une IA, puis il n'est pas conservé.</Aide>
@@ -175,7 +177,7 @@ export default function EcranCV() {
 
         <Bouton titre="Tout effacer et recommencer" type="danger" onPress={() => Alert.alert("Tout effacer ?", "Votre CV sera vidé sur ce téléphone.", [{ text: "Annuler", style: "cancel" }, { text: "Effacer", style: "destructive", onPress: () => cvStore.remplacer({ ...cvStore.get(), name: "", title: "", email: "", phone: "", city: "", link: "", summary: "", photo: "", exp: [blankExp()], edu: [blankEdu()], skills: "", langs: [blankLang()], hobbies: "" }) }])} style={{ marginTop: 6 }} />
       </ScrollView>
-      <View style={{ position: "absolute", left: 16, right: 16, bottom: ins.bottom + 12 }}>
+      <View style={{ paddingHorizontal: 16, paddingTop: 10, paddingBottom: ban ? 10 : ins.bottom + 10, backgroundColor: C.fond, borderTopWidth: 1, borderTopColor: "#dde3ee" }}>
         <Bouton titre="Voir l'aperçu et le PDF" onPress={() => router.push("/apercu")} />
       </View>
     </KeyboardAvoidingView>
