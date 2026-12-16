@@ -42,6 +42,22 @@
         {
           "enableRemoteNotifications": false
         }
+      ],
+      [
+        "react-native-google-mobile-ads",
+        {
+          "iosAppId": "ca-app-pub-8638687738606649~8734101524",
+          "userTrackingUsageDescription": "Cela permet d'afficher des publicités plus adaptées, qui financent CVLibre et le gardent gratuit.",
+          "skAdNetworkItems": [
+            "cstr6suwn9.skadnetwork"
+          ]
+        }
+      ],
+      [
+        "expo-tracking-transparency",
+        {
+          "userTrackingPermission": "Cela permet d'afficher des publicités plus adaptées, qui financent CVLibre et le gardent gratuit."
+        }
       ]
     ],
     "experiments": {
