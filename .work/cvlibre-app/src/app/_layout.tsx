@@ -3,13 +3,14 @@ import * as Notifications from "expo-notifications";
 import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { useEffect } from "react";
+import { Platform } from "react-native";
 import { C } from "../lib/theme";
 import { ProProvider } from "../lib/pro";
 
 
 export default function Layout() {
   // Toucher la notification de relance ouvre « Mes candidatures ».
-  const derniere = Notifications.useLastNotificationResponse();
+  const derniere = Platform.OS === "web" ? null : Notifications.useLastNotificationResponse();
   useEffect(() => {
     const url = derniere?.notification.request.content.data?.url;
     if (typeof url === "string" && url === "/candidatures") router.push("/candidatures");
