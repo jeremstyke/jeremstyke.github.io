@@ -69,7 +69,13 @@ export function creerCarnet<T extends object>(o: {
       if (lid === ouverte) {
         const suivant = liste[0];
         if (suivant) { await ouvrirId(suivant.lid); o.store.remplacer({ ...o.vide(), ...suivant.data }); }
-        else { const v = o.store.get(); await ouvrirId(""); o.store.remplacer({ ...o.vide(), ...(o.garder ? o.garder(v) : {}) }); }
+        else {
+          // Dernier document supprimé : on repart d'un document vide (16 déc 2026). On ne garde que le modèle et la couleur,
+          // jamais le nom ni les coordonnées, sinon le document « recommencé » réapparaissait aussitôt dans la liste.
+          const v: any = o.store.get(); await ouvrirId("");
+          const base: any = o.vide(); if (v && "tpl" in base) { base.tpl = v.tpl; base.accent = v.accent; }
+          o.store.remplacer(base);
+        }
       }
       return x?.rid;
     },
