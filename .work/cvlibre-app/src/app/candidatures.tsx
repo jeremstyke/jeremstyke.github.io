@@ -36,10 +36,22 @@ function Ligne({ x }: { x: Cand }) {
       <View style={{ flexDirection: "row", gap: 10, marginTop: 12, flexWrap: "wrap" }}>
         {due ? <Bouton titre="J'ai relancé" onPress={() => candidatures.modifier(x.id, { st: "relancee", relance: ajouterJours(aujourdhui(), 7) })} style={{ flexGrow: 1 }} /> : null}
         <Bouton titre="Changer le statut" type="contour" onPress={changerStatut} style={{ flexGrow: 1 }} />
+        {x.st !== "refus" && x.st !== "offre" ? <Bouton titre="✉️ E-mail de relance" type="lien" onPress={() => mailRelance(x)} /> : null}
         {x.url ? <Bouton titre="Voir l'annonce" type="lien" onPress={() => Linking.openURL(/^https?:\/\//.test(x.url) ? x.url : "https://" + x.url).catch(() => {})} /> : null}
       </View>
     </Carte>
   );
+}
+
+
+// E-mail de relance prérempli (16 déc 2026, demande de Jeremy) : s'ouvre dans l'app Mail, à relire avant d'envoyer.
+function mailRelance(x: Cand) {
+  const entretien = x.st === "entretien";
+  const sujet = entretien ? `Candidature au poste de ${x.job} : suite à notre entretien` : `Candidature au poste de ${x.job}`;
+  const texte = entretien
+    ? `Bonjour,\n\nJe vous remercie encore pour notre entretien pour le poste de ${x.job} chez ${x.co}. Ce poste m'intéresse toujours vivement : pourriez-vous me dire où en est votre recrutement ?\n\nJe reste à votre disposition pour toute information complémentaire.\n\nBien cordialement,\n`
+    : `Bonjour,\n\nJe me permets de revenir vers vous au sujet de ma candidature au poste de ${x.job}, envoyée le ${frDate(x.date)}. Ce poste m'intéresse toujours beaucoup et je serais ravi(e) d'échanger avec vous pour vous présenter ma motivation.\n\nPourriez-vous me dire où en est votre recrutement ?\n\nBien cordialement,\n`;
+  Linking.openURL(`mailto:?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(texte)}`).catch(() => Alert.alert("Aucune messagerie", "Aucune app de messagerie n'est configurée sur ce téléphone."));
 }
 
 export default function Candidatures() {
@@ -120,6 +132,7 @@ export default function Candidatures() {
           <Bouton titre="Annuler" type="lien" onPress={() => setForm(false)} />
         </Carte>
       ) : <Bouton titre="+ Ajouter une candidature" onPress={() => setForm(true)} style={{ marginBottom: 14 }} />}
+      <Bouton titre="Comment relancer ? Conseils et modèle" type="lien" onPress={() => Linking.openURL("https://cvlibre.com/relance-apres-entretien/?src=app").catch(() => {})} style={{ alignSelf: "center", marginTop: -6, marginBottom: 10 }} />
 
       {dues.length ? <Text style={st.h}>À relancer</Text> : null}
       {dues.map((x) => <Ligne key={x.id} x={x} />)}
