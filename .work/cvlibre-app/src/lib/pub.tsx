@@ -58,7 +58,7 @@ export function BannierePub() {
   );
 }
 
-// Interstitiel (16 déc 2026, demande de Jeremy) : au clic sur « Mes candidatures » depuis l'accueil, 1 h minimum entre deux.
+// Interstitiel (16 déc 2026, demande de Jeremy) : au clic sur « Mes candidatures » ou « Lettre de motivation » depuis l'accueil, 1 h minimum entre deux (délai commun aux deux).
 // Jamais à l'ouverture depuis une notification ou un lien. Si aucune pub n'est prête, on ouvre l'écran directement.
 const CLE_INTER = "cvlibre.pub.inter";
 const ECART = 60 * 60 * 1000;
@@ -74,7 +74,7 @@ function chargerInter() {
     inter.load();
   } catch {}
 }
-export async function interstitielCandidatures(ensuite: () => void) {
+export async function interstitiel(ensuite: () => void) {
   try {
     if (pret && inter && interPret) {
       const der = Number(await AsyncStorage.getItem(CLE_INTER)) || 0;
