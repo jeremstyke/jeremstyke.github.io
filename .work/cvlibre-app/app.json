@@ -23,7 +23,10 @@
         "ITSAppUsesNonExemptEncryption": false,
         "CFBundleDevelopmentRegion": "fr"
       },
-      "appStoreUrl": "https://apps.apple.com/app/id6846212912"
+      "appStoreUrl": "https://apps.apple.com/app/id6846212912",
+      "associatedDomains": [
+        "applinks:cvlibre.com"
+      ]
     },
     "plugins": [
       "expo-router",
