@@ -28,9 +28,17 @@ function Ligne({ x }: { x: Cand }) {
   }
   return (
     <Carte style={due ? { borderWidth: 2, borderColor: "#f5a623" } : undefined}>
-      <Text style={st.co}>{x.co}</Text>
-      <Text style={st.job}>{x.job}</Text>
-      <Text style={st.meta}>Envoyée le {frDate(x.date)} · {statut}</Text>
+      <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 10 }}>
+        <View style={{ flex: 1 }}>
+          <Text style={st.co}>{x.co}</Text>
+          <Text style={st.job}>{x.job}</Text>
+        </View>
+        <Pressable accessibilityRole="button" accessibilityLabel={"Statut : " + statut + ". Changer le statut"} onPress={changerStatut}
+          style={{ backgroundColor: (COUL_STATUT[x.st] || COUL_STATUT.envoyee)[0], paddingHorizontal: 12, paddingVertical: 6, borderRadius: 999 }}>
+          <Text maxFontSizeMultiplier={1.3} style={{ color: (COUL_STATUT[x.st] || COUL_STATUT.envoyee)[1], fontWeight: "800", fontSize: 14 }}>{statut}</Text>
+        </Pressable>
+      </View>
+      <Text style={st.meta}>Envoyée le {frDate(x.date)}</Text>
       {d ? <Text style={[st.meta, due && { color: "#9a5b00", fontWeight: "800" }]}>{due ? "🔔 À relancer maintenant" : `Relance prévue le ${frDate(d)}`}</Text> : null}
       {x.note ? <Text style={[st.meta, { fontStyle: "italic" }]}>{x.note}</Text> : null}
       <View style={{ flexDirection: "row", gap: 10, marginTop: 12, flexWrap: "wrap" }}>
@@ -43,6 +51,11 @@ function Ligne({ x }: { x: Cand }) {
   );
 }
 
+
+// Couleur du badge de statut (16 déc 2026, Jeremy : le statut doit se voir) : [fond, texte]
+const COUL_STATUT: Record<string, [string, string]> = {
+  envoyee: ["#e6ecfb", "#173ba3"], relancee: ["#fde8cf", "#8a4b00"], entretien: ["#dff3e6", "#166534"], offre: ["#fff1c2", "#7a5200"], refus: ["#eceef2", "#4b5563"],
+};
 
 // E-mail de relance prérempli (16 déc 2026, demande de Jeremy) : s'ouvre dans l'app Mail, à relire avant d'envoyer.
 function mailRelance(x: Cand) {
