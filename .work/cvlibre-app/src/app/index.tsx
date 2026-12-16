@@ -11,6 +11,7 @@ import { carnetLettres, cvCommence, lettreCommencee, LETTRES_MAX } from "../lib/
 import { C } from "../lib/theme";
 import { Aide, Bouton, Contact } from "../lib/ui";
 import { aRelancer, candidatures } from "../lib/candidatures";
+import { interstitielCandidatures } from "../lib/pub";
 import { useUtilisateur } from "../lib/compte";
 
 const ICONES: Record<string, string> = {
@@ -95,7 +96,7 @@ export default function Accueil() {
       <View style={st.liste}>
         <Ligne icone="lettre" titre="Lettre de motivation" texte={lettreCommencee(lettre) ? "Reprendre ma lettre" : "Avec l'aide de l'IA si vous voulez"} onPress={allerLettre} />
         <View style={st.sep} />
-        <Ligne icone="candidatures" titre="Mes candidatures" texte={nbRelance ? `${nbRelance} à relancer aujourd'hui` : "Un rappel le jour où relancer"} alerte={nbRelance > 0} onPress={() => router.push("/candidatures")} />
+        <Ligne icone="candidatures" titre="Mes candidatures" texte={nbRelance ? `${nbRelance} à relancer aujourd'hui` : "Un rappel le jour où relancer"} alerte={nbRelance > 0} onPress={() => interstitielCandidatures(() => router.push("/candidatures"))} />
         <View style={st.sep} />
         <Ligne icone="dossier" titre="Mes CV et lettres" texte="Gardés sur ce téléphone" onPress={() => router.push("/compte")} />
       </View>

@@ -5,12 +5,14 @@ import { getTrackingPermissionsAsync, requestTrackingPermissionsAsync } from "ex
 import { useEffect, useState } from "react";
 import { Platform, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import mobileAds, { AdsConsent, AdsConsentPrivacyOptionsRequirementStatus, BannerAd, BannerAdSize } from "react-native-google-mobile-ads";
+import mobileAds, { AdEventType, AdsConsent, AdsConsentPrivacyOptionsRequirementStatus, BannerAd, BannerAdSize, InterstitialAd } from "react-native-google-mobile-ads";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { C } from "./theme";
 
 export const ADMOB = {
   appId: "ca-app-pub-8638687738606649~8734101524",
   banniere: "ca-app-pub-8638687738606649/6416281134",
+  interstitiel: "ca-app-pub-8638687738606649/7229448169",
 };
 
 let pret = false, choixPossibles = false;
@@ -31,6 +33,7 @@ export function demarrerPub() {
       if (!ok) return;
       await mobileAds().initialize();
       pret = true; abonnes.forEach((f) => f(true));
+      chargerInter();
     } catch { /* pas de pub, l'appli marche normalement */ }
   })();
   return demarre;
@@ -53,4 +56,35 @@ export function BannierePub() {
       <BannerAd unitId={ADMOB.banniere} size={BannerAdSize.ANCHORED_ADAPTIVE_BANNER} onAdFailedToLoad={() => setVide(true)} onAdLoaded={() => setVide(false)} />
     </View>
   );
+}
+
+// Interstitiel (16 déc 2026, demande de Jeremy) : au clic sur « Mes candidatures » depuis l'accueil, 1 h minimum entre deux.
+// Jamais à l'ouverture depuis une notification ou un lien. Si aucune pub n'est prête, on ouvre l'écran directement.
+const CLE_INTER = "cvlibre.pub.inter";
+const ECART = 60 * 60 * 1000;
+let inter: InterstitialAd | null = null, interPret = false;
+function chargerInter() {
+  try {
+    if (!inter) {
+      inter = InterstitialAd.createForAdRequest(ADMOB.interstitiel);
+      inter.addAdEventListener(AdEventType.LOADED, () => { interPret = true; });
+      inter.addAdEventListener(AdEventType.ERROR, () => { interPret = false; setTimeout(chargerInter, 60000); });
+      inter.addAdEventListener(AdEventType.CLOSED, () => { interPret = false; chargerInter(); });
+    }
+    inter.load();
+  } catch {}
+}
+export async function interstitielCandidatures(ensuite: () => void) {
+  try {
+    if (pret && inter && interPret) {
+      const der = Number(await AsyncStorage.getItem(CLE_INTER)) || 0;
+      if (Date.now() - der >= ECART) {
+        await AsyncStorage.setItem(CLE_INTER, String(Date.now()));
+        ensuite();
+        await inter.show();
+        return;
+      }
+    }
+  } catch {}
+  ensuite();
 }
