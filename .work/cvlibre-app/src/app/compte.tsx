@@ -1,14 +1,14 @@
 // Mes CV et lettres : tout est enregistré sur ce téléphone, sans compte (décision du 13 déc 2026).
 import { router } from "expo-router";
 import { useMemo } from "react";
-import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Alert, Pressable, ScrollView, StyleSheet, Text, View, useColorScheme } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { WebView } from "react-native-webview";
 import { carnetCV, carnetLettres, CV_MAX, LETTRES_MAX, titreCV, titreLettre } from "../lib/lettres";
 import { cvHtml } from "../lib/cvhtml";
 import { cvStore } from "../lib/store";
 import { cvCommence } from "../lib/lettres";
-import { C, R } from "../lib/theme";
+import { C, R, surTheme } from "../lib/theme";
 import { Aide, Bouton, Carte, Contact } from "../lib/ui";
 
 function MiniCV() {
@@ -22,6 +22,7 @@ function MiniCV() {
 }
 
 export default function Compte() {
+  useColorScheme(); // redessine l'écran quand le mode sombre change
   const ins = useSafeAreaInsets();
   const [cv] = cvStore.use();
   const liste = carnetLettres.use();
@@ -119,15 +120,18 @@ export default function Compte() {
   );
 }
 
-const st = StyleSheet.create({
+const fabrique_st = () => StyleSheet.create({
   titre: { fontSize: 15, fontWeight: "800", color: C.encre2, textTransform: "uppercase", letterSpacing: 0.5, marginBottom: 8, marginTop: 4 },
   mini: { width: 112, height: 158, borderRadius: 8, overflow: "hidden", borderWidth: 1, borderColor: C.trait, backgroundColor: "#fff" },
   nom: { fontSize: 19, fontWeight: "800", color: C.encre },
   sous: { fontSize: 15, color: C.encre2, marginTop: 3 },
-  etat: { fontSize: 13, color: "#6b7385", marginTop: 8 },
+  etat: { fontSize: 13, color: C.gris, marginTop: 8 },
   ligne: { flexDirection: "row", alignItems: "center", gap: 8 },
   sep: { borderTopWidth: 1, borderTopColor: C.trait, marginTop: 10, paddingTop: 10 },
   lt: { fontSize: 16, fontWeight: "700", color: C.encre },
 });
+let st = fabrique_st();
+surTheme(() => { st = fabrique_st(); });
+
 // R est gardé pour harmoniser les arrondis si besoin
 void R;

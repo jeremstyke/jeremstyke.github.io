@@ -2,7 +2,7 @@
 import * as Print from "expo-print";
 import { demanderNom, partagerPdf } from "../lib/pdf";
 import { useMemo, useState } from "react";
-import { View } from "react-native";
+import { View, useColorScheme } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { WebView } from "react-native-webview";
 import { cvHtml } from "../lib/cvhtml";
@@ -12,6 +12,7 @@ import { router } from "expo-router";
 import { cvDocx, partagerWord } from "../lib/word";
 
 export default function Apercu() {
+  useColorScheme(); // redessine l'écran quand le mode sombre change
   const ins = useSafeAreaInsets();
   const [cv] = cvStore.use();
   const [charge, setCharge] = useState(false);

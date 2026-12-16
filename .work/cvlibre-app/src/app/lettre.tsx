@@ -2,7 +2,7 @@
 import * as Print from "expo-print";
 import { demanderNom, partagerPdf } from "../lib/pdf";
 import { useRef, useState } from "react";
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from "react-native";
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View, useColorScheme } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { reformulerLettre } from "../lib/ia";
 import { composerLettre, lettreHtml } from "../lib/cvhtml";
@@ -14,6 +14,7 @@ import { router } from "expo-router";
 import { lettreDocx, partagerWord } from "../lib/word";
 
 export default function Lettre() {
+  useColorScheme(); // redessine l'écran quand le mode sombre change
   const ins = useSafeAreaInsets();
   const ban = useBanniereVisible();
   const [l, maj] = lettreStore.use();
@@ -72,11 +73,11 @@ export default function Lettre() {
           <Champ label="Disponibilité (facultatif)" value={l.dispo} onChangeText={(v) => maj({ dispo: v })} placeholder="Ex. dès le 5 janvier" />
           <Text style={{ fontSize: 15, fontWeight: "700", color: C.encre, marginBottom: 8 }}>Vous êtes</Text>
           <View style={{ flexDirection: "row", gap: 8, marginBottom: 14 }}>
-            {([["h", "Un homme"], ["f", "Une femme"]] as [string, string][]).map(([k, n]) => <Pressable key={k} accessibilityRole="button" accessibilityState={{ selected: l.genre === k }} onPress={() => maj({ genre: l.genre === k ? "" : k })} style={{ paddingHorizontal: 14, minHeight: 40, justifyContent: "center", borderRadius: 20, borderWidth: 2, borderColor: C.bleu, backgroundColor: l.genre === k ? C.bleu : C.blanc }}><Text style={{ color: l.genre === k ? C.blanc : C.bleu, fontWeight: "700" }}>{n}</Text></Pressable>)}
+            {([["h", "Un homme"], ["f", "Une femme"]] as [string, string][]).map(([k, n]) => <Pressable key={k} accessibilityRole="button" accessibilityState={{ selected: l.genre === k }} onPress={() => maj({ genre: l.genre === k ? "" : k })} style={{ paddingHorizontal: 14, minHeight: 40, justifyContent: "center", borderRadius: 20, borderWidth: 2, borderColor: C.bleu, backgroundColor: l.genre === k ? C.bleuFond : C.carte }}><Text style={{ color: l.genre === k ? C.blanc : C.bleu, fontWeight: "700" }}>{n}</Text></Pressable>)}
           </View>
           <Text style={{ fontSize: 15, fontWeight: "700", color: C.encre, marginBottom: 8 }}>Ton</Text>
           <View style={{ flexDirection: "row", gap: 8, marginBottom: 14 }}>
-            {tons.map(([k, n]) => <Pressable key={k} accessibilityRole="button" accessibilityState={{ selected: l.tone === k }} onPress={() => maj({ tone: k })} style={{ paddingHorizontal: 14, minHeight: 40, justifyContent: "center", borderRadius: 20, borderWidth: 2, borderColor: C.bleu, backgroundColor: l.tone === k ? C.bleu : C.blanc }}><Text style={{ color: l.tone === k ? C.blanc : C.bleu, fontWeight: "700" }}>{n}</Text></Pressable>)}
+            {tons.map(([k, n]) => <Pressable key={k} accessibilityRole="button" accessibilityState={{ selected: l.tone === k }} onPress={() => maj({ tone: k })} style={{ paddingHorizontal: 14, minHeight: 40, justifyContent: "center", borderRadius: 20, borderWidth: 2, borderColor: C.bleu, backgroundColor: l.tone === k ? C.bleuFond : C.carte }}><Text style={{ color: l.tone === k ? C.blanc : C.bleu, fontWeight: "700" }}>{n}</Text></Pressable>)}
           </View>
           <Bouton titre="Écrire ma lettre" onPress={preparer} />
           {msg ? <Aide>{msg}</Aide> : null}
@@ -100,7 +101,7 @@ export default function Lettre() {
           <Aide>{rwMsg || "Votre texte est envoyé à un service d'IA, puis il n'est pas conservé. Gratuit, 10 fois par jour."}</Aide>
         </Carte>
       </ScrollView>
-      <View style={{ paddingHorizontal: 16, paddingTop: 10, paddingBottom: ban ? 10 : ins.bottom + 10, backgroundColor: C.fond, borderTopWidth: 1, borderTopColor: "#dde3ee" }}>
+      <View style={{ paddingHorizontal: 16, paddingTop: 10, paddingBottom: ban ? 10 : ins.bottom + 10, backgroundColor: C.fond, borderTopWidth: 1, borderTopColor: C.traitFort }}>
         <View style={{ flexDirection: "row", gap: 10 }}>
           <Bouton titre="Télécharger en PDF" onPress={pdf} charge={pdfC} style={{ flex: 2 }} />
           <Bouton titre="Word" type="contour" onPress={word} charge={wordC} style={{ flex: 1 }} />

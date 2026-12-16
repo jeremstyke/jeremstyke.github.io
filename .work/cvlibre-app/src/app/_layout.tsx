@@ -5,11 +5,15 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import { useEffect } from "react";
 import { Platform, View } from "react-native";
 import { BannierePub } from "../lib/pub";
-import { C } from "../lib/theme";
+import { appliquerTheme, C } from "../lib/theme";
+import { useColorScheme } from "react-native";
 import { ProProvider } from "../lib/pro";
 
 
 export default function Layout() {
+  // Mode sombre (1.3) : on suit le réglage de l'iPhone, avant de dessiner les écrans.
+  const schema = useColorScheme();
+  appliquerTheme(schema);
   // Toucher la notification de relance ouvre « Mes candidatures ».
   const derniere = Platform.OS === "web" ? null : Notifications.useLastNotificationResponse();
   useEffect(() => {
@@ -19,8 +23,10 @@ export default function Layout() {
   return (
     <SafeAreaProvider>
       <ProProvider>
-      <StatusBar style="dark" />
+      <StatusBar style={schema === "dark" ? "light" : "dark"} />
       <View style={{ flex: 1, backgroundColor: C.fond }}>
+      {/* iPad (1.3) : l'appli reste en colonne centrée, largeur max 760, pour garder des lignes lisibles. */}
+      <View style={{ flex: 1, width: "100%", maxWidth: 760, alignSelf: "center" }}>
       <Stack screenOptions={{ headerStyle: { backgroundColor: C.fond }, headerShadowVisible: false, headerTintColor: C.bleu, headerTitleStyle: { color: C.encre, fontWeight: "800" }, contentStyle: { backgroundColor: C.fond }, headerBackButtonDisplayMode: "minimal" }}>
         <Stack.Screen name="index" options={{ headerShown: false }} />
         <Stack.Screen name="cv" options={{ title: "Mon CV" }} />
@@ -30,6 +36,7 @@ export default function Layout() {
         <Stack.Screen name="connexion" options={{ title: "Mon compte" }} />
         <Stack.Screen name="compte" options={{ title: "Mes CV et lettres" }} />
       </Stack>
+      </View>
       <BannierePub />
       </View>
       </ProProvider>

@@ -5,7 +5,7 @@ import { ImageManipulator, SaveFormat } from "expo-image-manipulator";
 import { File } from "expo-file-system";
 import { router } from "expo-router";
 import { useRef, useState } from "react";
-import { Alert, Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from "react-native";
+import { Alert, Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View, useColorScheme } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { TEMPLATES, TEMPLATES_TOUS } from "../lib/cvgen";
 import { lireAncienCV } from "../lib/ia";
@@ -25,6 +25,7 @@ async function reduire(uri: string, w?: number) {
 const NIVEAUX = ["Langue maternelle", "Bilingue", "Courant", "Intermédiaire", "Notions"];
 
 export default function EcranCV() {
+  useColorScheme(); // redessine l'écran quand le mode sombre change
   const ins = useSafeAreaInsets();
   const ban = useBanniereVisible();
   const [cv, maj] = cvStore.use();
@@ -88,7 +89,7 @@ export default function EcranCV() {
           <Text style={{ fontSize: 17, fontWeight: "800", color: C.encre, marginBottom: 10 }}>Modèle</Text>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 12 }}>
             {TEMPLATES.map(([k, n]) => { const verrou = false; return (
-              <Pressable key={k} accessibilityRole="button" accessibilityLabel={n + (verrou ? ", premium, se débloque avec une vidéo" : "")} accessibilityState={{ selected: cv.tpl === k }} onPress={() => maj({ tpl: k })} style={{ paddingHorizontal: 16, minHeight: 42, justifyContent: "center", borderRadius: 21, marginRight: 8, borderWidth: 2, borderColor: C.bleu, backgroundColor: cv.tpl === k ? C.bleu : C.blanc }}>
+              <Pressable key={k} accessibilityRole="button" accessibilityLabel={n + (verrou ? ", premium, se débloque avec une vidéo" : "")} accessibilityState={{ selected: cv.tpl === k }} onPress={() => maj({ tpl: k })} style={{ paddingHorizontal: 16, minHeight: 42, justifyContent: "center", borderRadius: 21, marginRight: 8, borderWidth: 2, borderColor: C.bleu, backgroundColor: cv.tpl === k ? C.bleuFond : C.carte }}>
                 <Text style={{ color: cv.tpl === k ? C.blanc : C.bleu, fontWeight: "700", fontSize: 15 }}>{verrou ? "🔒 " : ""}{n}</Text>
               </Pressable>
             ); })}
@@ -102,7 +103,7 @@ export default function EcranCV() {
 
         <Section titre="1. Vos coordonnées" ouvert>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 14, marginBottom: 14 }}>
-            {cv.photo ? <Image source={{ uri: cv.photo }} style={{ width: 64, height: 64, borderRadius: 32 }} /> : <View style={{ width: 64, height: 64, borderRadius: 32, backgroundColor: "#eef1f6" }} />}
+            {cv.photo ? <Image source={{ uri: cv.photo }} style={{ width: 64, height: 64, borderRadius: 32 }} /> : <View style={{ width: 64, height: 64, borderRadius: 32, backgroundColor: C.champ }} />}
             <Bouton titre={cv.photo ? "Changer la photo" : "Ajouter une photo"} type="contour" onPress={photoProfil} style={{ flex: 1, minHeight: 44 }} />
           </View>
           {cv.photo ? <Bouton titre="Retirer la photo" type="lien" onPress={() => maj({ photo: "" })} /> : null}
@@ -162,7 +163,7 @@ export default function EcranCV() {
               <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
                 {NIVEAUX.map((n) => {
                   const on = l.level === n;
-                  return <Pressable key={n} accessibilityRole="button" accessibilityState={{ selected: on }} onPress={() => majListe("langs", i, "level", on ? "" : n)} style={{ paddingHorizontal: 14, minHeight: 40, justifyContent: "center", borderRadius: 20, borderWidth: 2, borderColor: C.bleu, backgroundColor: on ? C.bleu : C.blanc }}><Text style={{ color: on ? C.blanc : C.bleu, fontWeight: "700" }}>{n}</Text></Pressable>;
+                  return <Pressable key={n} accessibilityRole="button" accessibilityState={{ selected: on }} onPress={() => majListe("langs", i, "level", on ? "" : n)} style={{ paddingHorizontal: 14, minHeight: 40, justifyContent: "center", borderRadius: 20, borderWidth: 2, borderColor: C.bleu, backgroundColor: on ? C.bleuFond : C.carte }}><Text style={{ color: on ? C.blanc : C.bleu, fontWeight: "700" }}>{n}</Text></Pressable>;
                 })}
               </View>
               {cv.langs.length > 1 ? <Bouton titre="Retirer cette langue" type="lien" couleurTexte={C.rouge} onPress={() => retirer("langs", i)} style={{ alignSelf: "flex-start", marginTop: 4 }} /> : null}
@@ -177,7 +178,7 @@ export default function EcranCV() {
 
         <Bouton titre="Tout effacer et recommencer" type="danger" onPress={() => Alert.alert("Tout effacer ?", "Votre CV sera vidé sur ce téléphone.", [{ text: "Annuler", style: "cancel" }, { text: "Effacer", style: "destructive", onPress: () => cvStore.remplacer({ ...cvStore.get(), name: "", title: "", email: "", phone: "", city: "", link: "", summary: "", photo: "", exp: [blankExp()], edu: [blankEdu()], skills: "", langs: [blankLang()], hobbies: "" }) }])} style={{ marginTop: 6 }} />
       </ScrollView>
-      <View style={{ paddingHorizontal: 16, paddingTop: 10, paddingBottom: ban ? 10 : ins.bottom + 10, backgroundColor: C.fond, borderTopWidth: 1, borderTopColor: "#dde3ee" }}>
+      <View style={{ paddingHorizontal: 16, paddingTop: 10, paddingBottom: ban ? 10 : ins.bottom + 10, backgroundColor: C.fond, borderTopWidth: 1, borderTopColor: C.traitFort }}>
         <Bouton titre="Voir l'aperçu et le PDF" onPress={() => router.push("/apercu")} />
       </View>
     </KeyboardAvoidingView>

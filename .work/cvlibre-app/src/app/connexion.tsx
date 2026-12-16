@@ -1,7 +1,7 @@
 // Mon compte CVLibre (facultatif) : connexion par code reçu par e-mail, déconnexion, suppression du compte.
 import { router } from "expo-router";
 import { useState } from "react";
-import { Alert, ScrollView, Switch, Text, View } from "react-native";
+import { Alert, ScrollView, Switch, Text, View, useColorScheme } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { deconnecter, envoyerCode, supprimerCompte, useUtilisateur, verifierCode } from "../lib/compte";
 import { useRappelMail } from "../lib/candidatures";
@@ -18,6 +18,7 @@ const RAISONS: Record<string, string> = {
 };
 
 export default function Connexion() {
+  useColorScheme(); // redessine l'écran quand le mode sombre change
   const ins = useSafeAreaInsets();
   const u = useUtilisateur();
   const [rappel, setRappel] = useRappelMail();

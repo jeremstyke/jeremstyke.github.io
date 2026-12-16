@@ -2,15 +2,15 @@
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { useUtilisateur } from "../lib/compte";
-import { Alert, Linking, Pressable, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
+import { Alert, Linking, Pressable, ScrollView, StyleSheet, Switch, Text, View, useColorScheme } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { activerNotif, ajouterJours, aRelancer, aujourdhui, candidatures, dateRelance, DELAIS, frDate, lireDate, notifActives, planifier, STATUTS, useRappelMail, type Cand, type Statut } from "../lib/candidatures";
-import { C, R } from "../lib/theme";
+import { C, R, sombre, surTheme } from "../lib/theme";
 import { Aide, Bouton, Carte, Champ, Contact } from "../lib/ui";
 
 function Puce({ texte, actif, onPress }: { texte: string; actif: boolean; onPress: () => void }) {
   return (
-    <Pressable accessibilityRole="button" accessibilityState={{ selected: actif }} onPress={onPress} style={[st.puce, actif && { backgroundColor: C.bleu, borderColor: C.bleu }]}>
+    <Pressable accessibilityRole="button" accessibilityState={{ selected: actif }} onPress={onPress} style={[st.puce, actif && { backgroundColor: C.bleuFond, borderColor: C.bleuFond }]}>
       <Text style={[st.puceT, actif && { color: C.blanc }]}>{texte}</Text>
     </Pressable>
   );
@@ -34,12 +34,12 @@ function Ligne({ x }: { x: Cand }) {
           <Text style={st.job}>{x.job}</Text>
         </View>
         <Pressable accessibilityRole="button" accessibilityLabel={"Statut : " + statut + ". Changer le statut"} onPress={changerStatut}
-          style={{ backgroundColor: (COUL_STATUT[x.st] || COUL_STATUT.envoyee)[0], paddingHorizontal: 12, paddingVertical: 6, borderRadius: 999 }}>
-          <Text maxFontSizeMultiplier={1.3} style={{ color: (COUL_STATUT[x.st] || COUL_STATUT.envoyee)[1], fontWeight: "800", fontSize: 14 }}>{statut}</Text>
+          style={{ backgroundColor: coulStatut(x.st)[0], paddingHorizontal: 12, paddingVertical: 6, borderRadius: 999 }}>
+          <Text maxFontSizeMultiplier={1.3} style={{ color: coulStatut(x.st)[1], fontWeight: "800", fontSize: 14 }}>{statut}</Text>
         </Pressable>
       </View>
       <Text style={st.meta}>Envoyée le {frDate(x.date)}</Text>
-      {d ? <Text style={[st.meta, due && { color: "#9a5b00", fontWeight: "800" }]}>{due ? "🔔 À relancer maintenant" : `Relance prévue le ${frDate(d)}`}</Text> : null}
+      {d ? <Text style={[st.meta, due && { color: C.alerteFonce, fontWeight: "800" }]}>{due ? "🔔 À relancer maintenant" : `Relance prévue le ${frDate(d)}`}</Text> : null}
       {x.note ? <Text style={[st.meta, { fontStyle: "italic" }]}>{x.note}</Text> : null}
       <View style={{ flexDirection: "row", gap: 10, marginTop: 12, flexWrap: "wrap" }}>
         {due ? <Bouton titre="J'ai relancé" onPress={() => candidatures.modifier(x.id, { st: "relancee", relance: ajouterJours(aujourdhui(), 7) })} style={{ flexGrow: 1 }} /> : null}
@@ -53,9 +53,13 @@ function Ligne({ x }: { x: Cand }) {
 
 
 // Couleur du badge de statut (16 déc 2026, Jeremy : le statut doit se voir) : [fond, texte]
-const COUL_STATUT: Record<string, [string, string]> = {
+const COUL_STATUT_CLAIR: Record<string, [string, string]> = {
   envoyee: ["#e6ecfb", "#173ba3"], relancee: ["#fde8cf", "#8a4b00"], entretien: ["#dff3e6", "#166534"], offre: ["#fff1c2", "#7a5200"], refus: ["#eceef2", "#4b5563"],
 };
+const COUL_STATUT_SOMBRE: Record<string, [string, string]> = {
+  envoyee: ["#1d2a45", "#9db8ff"], relancee: ["#3a2612", "#ffc27a"], entretien: ["#15301f", "#7ddca0"], offre: ["#352b10", "#f5d36b"], refus: ["#262c36", "#b3bcc9"],
+};
+const coulStatut = (s: string) => { const t = sombre ? COUL_STATUT_SOMBRE : COUL_STATUT_CLAIR; return t[s] || t.envoyee; };
 
 // E-mail de relance prérempli (16 déc 2026, demande de Jeremy) : s'ouvre dans l'app Mail, à relire avant d'envoyer.
 function mailRelance(x: Cand) {
@@ -68,6 +72,7 @@ function mailRelance(x: Cand) {
 }
 
 export default function Candidatures() {
+  useColorScheme(); // redessine l'écran quand le mode sombre change
   const ins = useSafeAreaInsets();
   const liste = candidatures.use();
   const [co, setCo] = useState(""), [job, setJob] = useState(""), [date, setDate] = useState(frDate(aujourdhui())), [delay, setDelay] = useState(7), [url, setUrl] = useState(""), [note, setNote] = useState("");
@@ -158,14 +163,17 @@ export default function Candidatures() {
   );
 }
 
-const st = StyleSheet.create({
-  stat: { flex: 1, backgroundColor: C.blanc, borderRadius: R, paddingVertical: 12, alignItems: "center" },
+const fabrique_st = () => StyleSheet.create({
+  stat: { flex: 1, backgroundColor: C.carte, borderRadius: R, paddingVertical: 12, alignItems: "center" },
   statN: { fontSize: 24, fontWeight: "900", color: C.bleu },
   statL: { fontSize: 12, color: C.encre2, marginTop: 2, textAlign: "center" },
-  puce: { borderWidth: 1.5, borderColor: C.trait, borderRadius: 999, paddingVertical: 9, paddingHorizontal: 14, backgroundColor: C.blanc },
+  puce: { borderWidth: 1.5, borderColor: C.trait, borderRadius: 999, paddingVertical: 9, paddingHorizontal: 14, backgroundColor: C.carte },
   puceT: { fontSize: 15, fontWeight: "700", color: C.encre },
   h: { fontSize: 19, fontWeight: "800", color: C.encre, marginTop: 6, marginBottom: 10 },
   co: { fontSize: 18, fontWeight: "800", color: C.encre },
   job: { fontSize: 16, color: C.encre, marginTop: 2 },
   meta: { fontSize: 14, color: C.encre2, marginTop: 4, lineHeight: 20 },
 });
+let st = fabrique_st();
+surTheme(() => { st = fabrique_st(); });
+
