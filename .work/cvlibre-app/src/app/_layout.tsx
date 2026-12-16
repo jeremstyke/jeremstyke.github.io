@@ -1,4 +1,5 @@
-import { Stack } from "expo-router";
+import { router, Stack } from "expo-router";
+import * as Notifications from "expo-notifications";
 import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { useEffect } from "react";
@@ -7,6 +8,12 @@ import { ProProvider } from "../lib/pro";
 
 
 export default function Layout() {
+  // Toucher la notification de relance ouvre « Mes candidatures ».
+  const derniere = Notifications.useLastNotificationResponse();
+  useEffect(() => {
+    const url = derniere?.notification.request.content.data?.url;
+    if (typeof url === "string" && url === "/candidatures") router.push("/candidatures");
+  }, [derniere]);
   return (
     <SafeAreaProvider>
       <ProProvider>
@@ -16,6 +23,7 @@ export default function Layout() {
         <Stack.Screen name="cv" options={{ title: "Mon CV" }} />
         <Stack.Screen name="apercu" options={{ title: "Aperçu" }} />
         <Stack.Screen name="lettre" options={{ title: "Lettre de motivation" }} />
+        <Stack.Screen name="candidatures" options={{ title: "Mes candidatures" }} />
         <Stack.Screen name="compte" options={{ title: "Mes CV et lettres" }} />
       </Stack>
       </ProProvider>

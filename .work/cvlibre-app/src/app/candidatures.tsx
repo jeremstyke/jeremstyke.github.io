@@ -1,0 +1,123 @@
+// Mes candidatures (16 déc 2026) : où j'ai postulé, quand relancer, avec un rappel sur le téléphone le jour de la relance.
+import { useEffect, useState } from "react";
+import { Alert, Linking, Pressable, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { activerNotif, ajouterJours, aRelancer, aujourdhui, candidatures, dateRelance, DELAIS, frDate, lireDate, notifActives, planifier, STATUTS, type Cand, type Statut } from "../lib/candidatures";
+import { C, R } from "../lib/theme";
+import { Aide, Bouton, Carte, Champ, Contact } from "../lib/ui";
+
+function Puce({ texte, actif, onPress }: { texte: string; actif: boolean; onPress: () => void }) {
+  return (
+    <Pressable accessibilityRole="button" accessibilityState={{ selected: actif }} onPress={onPress} style={[st.puce, actif && { backgroundColor: C.bleu, borderColor: C.bleu }]}>
+      <Text style={[st.puceT, actif && { color: C.blanc }]}>{texte}</Text>
+    </Pressable>
+  );
+}
+
+function Ligne({ x }: { x: Cand }) {
+  const d = dateRelance(x), due = aRelancer(x);
+  const statut = STATUTS.find(([k]) => k === x.st)?.[1] || "";
+  function changerStatut() {
+    Alert.alert("Où en est cette candidature ?", `${x.co} : ${x.job}`, [
+      ...STATUTS.map(([k, l]) => ({ text: (k === x.st ? "✓ " : "") + l, onPress: () => candidatures.modifier(x.id, { st: k as Statut }) })),
+      { text: "Supprimer", style: "destructive" as const, onPress: () => Alert.alert("Supprimer cette candidature ?", "C'est définitif.", [{ text: "Annuler", style: "cancel" }, { text: "Supprimer", style: "destructive", onPress: () => candidatures.retirer(x.id) }]) },
+      { text: "Annuler", style: "cancel" as const },
+    ]);
+  }
+  return (
+    <Carte style={due ? { borderWidth: 2, borderColor: "#f5a623" } : undefined}>
+      <Text style={st.co}>{x.co}</Text>
+      <Text style={st.job}>{x.job}</Text>
+      <Text style={st.meta}>Envoyée le {frDate(x.date)} · {statut}</Text>
+      {d ? <Text style={[st.meta, due && { color: "#9a5b00", fontWeight: "800" }]}>{due ? "🔔 À relancer maintenant" : `Relance prévue le ${frDate(d)}`}</Text> : null}
+      {x.note ? <Text style={[st.meta, { fontStyle: "italic" }]}>{x.note}</Text> : null}
+      <View style={{ flexDirection: "row", gap: 10, marginTop: 12, flexWrap: "wrap" }}>
+        {due ? <Bouton titre="J'ai relancé" onPress={() => candidatures.modifier(x.id, { st: "relancee", relance: ajouterJours(aujourdhui(), 7) })} style={{ flexGrow: 1 }} /> : null}
+        <Bouton titre="Changer le statut" type="contour" onPress={changerStatut} style={{ flexGrow: 1 }} />
+        {x.url ? <Bouton titre="Voir l'annonce" type="lien" onPress={() => Linking.openURL(/^https?:\/\//.test(x.url) ? x.url : "https://" + x.url).catch(() => {})} /> : null}
+      </View>
+    </Carte>
+  );
+}
+
+export default function Candidatures() {
+  const ins = useSafeAreaInsets();
+  const liste = candidatures.use();
+  const [co, setCo] = useState(""), [job, setJob] = useState(""), [date, setDate] = useState(frDate(aujourdhui())), [delay, setDelay] = useState(7), [url, setUrl] = useState(""), [note, setNote] = useState("");
+  const [form, setForm] = useState(false);
+  const [notif, setNotif] = useState(false);
+  useEffect(() => { notifActives().then(setNotif); candidatures.pret().then(() => planifier().catch(() => {})); }, []);
+
+  function ajouter() {
+    const d = lireDate(date);
+    if (!co.trim() || !job.trim()) { Alert.alert("Il manque une info", "Indiquez l'entreprise et le poste."); return; }
+    if (!d) { Alert.alert("Date à vérifier", "Écrivez la date comme ceci : 16/12/2026."); return; }
+    candidatures.ajouter({ co: co.trim(), job: job.trim(), date: d, delay, url: url.trim(), note: note.trim(), st: "envoyee" });
+    setCo(""); setJob(""); setUrl(""); setNote(""); setDate(frDate(aujourdhui())); setForm(false);
+  }
+  async function basculer(on: boolean) {
+    const ok = await activerNotif(on);
+    if (!ok) { Alert.alert("Notifications refusées", "Pour recevoir le rappel, autorisez les notifications de CVLibre dans Réglages.", [{ text: "Plus tard", style: "cancel" }, { text: "Ouvrir Réglages", onPress: () => Linking.openSettings().catch(() => {}) }]); setNotif(false); return; }
+    setNotif(on);
+  }
+
+  const dues = liste.filter(aRelancer);
+  const autres = liste.filter((x) => !aRelancer(x));
+  const ent = liste.filter((x) => x.st === "entretien").length;
+
+  return (
+    <ScrollView style={{ backgroundColor: C.fond }} contentContainerStyle={{ padding: 20, paddingBottom: ins.bottom + 30 }} keyboardShouldPersistTaps="handled">
+      <Text style={{ fontSize: 16, color: C.encre2, lineHeight: 22, marginBottom: 14 }}>Notez où vous avez postulé. CVLibre vous dit quand relancer, pour ne laisser filer aucune réponse.</Text>
+
+      <View style={{ flexDirection: "row", gap: 10, marginBottom: 14 }}>
+        {[[liste.length, "Candidatures"], [dues.length, "À relancer"], [ent, "Entretiens"]].map(([n, l]) => (
+          <View key={l as string} style={st.stat}><Text style={st.statN}>{n}</Text><Text style={st.statL}>{l}</Text></View>
+        ))}
+      </View>
+
+      <Carte>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+          <Text style={{ flex: 1, fontSize: 16, fontWeight: "700", color: C.encre, lineHeight: 22 }}>🔔 Me prévenir le jour de la relance</Text>
+          <Switch value={notif} onValueChange={basculer} trackColor={{ true: C.bleu }} accessibilityLabel="Me prévenir le jour de la relance" />
+        </View>
+        <Aide>Une notification à 9 h sur ce téléphone. Rien n'est envoyé sur Internet.</Aide>
+      </Carte>
+
+      {form ? (
+        <Carte>
+          <Champ label="Entreprise" value={co} onChangeText={setCo} placeholder="Ex. : Boulangerie Martin" autoCapitalize="words" />
+          <Champ label="Poste" value={job} onChangeText={setJob} placeholder="Ex. : Vendeur ou vendeuse" />
+          <Champ label="Envoyée le" value={date} onChangeText={setDate} placeholder="16/12/2026" keyboardType="numbers-and-punctuation" />
+          <Text style={{ fontSize: 15, fontWeight: "700", color: C.encre, marginBottom: 8 }}>Relancer après</Text>
+          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
+            {DELAIS.map(([n, l]) => <Puce key={n} texte={l} actif={delay === n} onPress={() => setDelay(n)} />)}
+          </View>
+          <Champ label="Lien de l'annonce (facultatif)" value={url} onChangeText={setUrl} placeholder="https://..." autoCapitalize="none" keyboardType="url" />
+          <Champ label="Note (facultatif)" value={note} onChangeText={setNote} placeholder="Ex. : contact Mme Durand" />
+          <Bouton titre="Ajouter la candidature" onPress={ajouter} />
+          <Bouton titre="Annuler" type="lien" onPress={() => setForm(false)} />
+        </Carte>
+      ) : <Bouton titre="+ Ajouter une candidature" onPress={() => setForm(true)} style={{ marginBottom: 14 }} />}
+
+      {dues.length ? <Text style={st.h}>À relancer</Text> : null}
+      {dues.map((x) => <Ligne key={x.id} x={x} />)}
+      {autres.length ? <Text style={st.h}>Mes candidatures</Text> : null}
+      {autres.map((x) => <Ligne key={x.id} x={x} />)}
+      {!liste.length ? <Aide style={{ textAlign: "center", marginTop: 8 }}>Aucune candidature pour l'instant. Ajoutez la première dès que vous envoyez votre CV.</Aide> : null}
+
+      <Contact style={{ marginTop: 8 }} />
+    </ScrollView>
+  );
+}
+
+const st = StyleSheet.create({
+  stat: { flex: 1, backgroundColor: C.blanc, borderRadius: R, paddingVertical: 12, alignItems: "center" },
+  statN: { fontSize: 24, fontWeight: "900", color: C.bleu },
+  statL: { fontSize: 12, color: C.encre2, marginTop: 2, textAlign: "center" },
+  puce: { borderWidth: 1.5, borderColor: C.trait, borderRadius: 999, paddingVertical: 9, paddingHorizontal: 14, backgroundColor: C.blanc },
+  puceT: { fontSize: 15, fontWeight: "700", color: C.encre },
+  h: { fontSize: 19, fontWeight: "800", color: C.encre, marginTop: 6, marginBottom: 10 },
+  co: { fontSize: 18, fontWeight: "800", color: C.encre },
+  job: { fontSize: 16, color: C.encre, marginTop: 2 },
+  meta: { fontSize: 14, color: C.encre2, marginTop: 4, lineHeight: 20 },
+});

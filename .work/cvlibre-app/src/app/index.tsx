@@ -9,6 +9,7 @@ import { cvStore, lettreStore } from "../lib/store";
 import { carnetLettres, cvCommence, lettreCommencee, LETTRES_MAX } from "../lib/lettres";
 import { C } from "../lib/theme";
 import { Aide, Bouton, Contact } from "../lib/ui";
+import { aRelancer, candidatures } from "../lib/candidatures";
 
 function Tuile({ icone, titre, texte, onPress }: { icone: string; titre: string; texte: string; onPress: () => void }) {
   return (
@@ -32,6 +33,7 @@ export default function Accueil() {
     }
     router.push("/lettre");
   }
+  const nbRelance = candidatures.use().filter(aRelancer).length;
   const commence = cvCommence(cv);
   const html = useMemo(() => (commence ? cvHtml(cv, "apercu") : ""), [cv, commence]);
   return (
@@ -74,6 +76,15 @@ export default function Accueil() {
         <Tuile icone="📁" titre="Mes CV et lettres" texte="Tous vos CV et vos lettres, sur ce téléphone" onPress={() => router.push("/compte")} />
       </View>
 
+      <Pressable accessibilityRole="button" onPress={() => router.push("/candidatures")} style={({ pressed }) => [st.suivi, pressed && { opacity: 0.85 }]}>
+        <View style={st.icone}><Text style={{ fontSize: 22 }}>📋</Text></View>
+        <View style={{ flex: 1 }}>
+          <Text style={st.tuileT}>Mes candidatures</Text>
+          <Text style={st.tuileS}>{nbRelance ? `🔔 ${nbRelance} à relancer aujourd'hui` : "Où j'ai postulé, et un rappel le jour où relancer"}</Text>
+        </View>
+        <Text style={{ fontSize: 24, color: C.bleu, fontWeight: "700" }}>›</Text>
+      </Pressable>
+
       <Contact style={{ marginTop: 8 }} />
     </ScrollView>
   );
@@ -89,6 +100,7 @@ const st = StyleSheet.create({
   mini: { width: 104, height: 147, borderRadius: 8, overflow: "hidden", backgroundColor: "#fff" },
   tuile: { flex: 1, backgroundColor: C.blanc, borderRadius: 18, padding: 14, minHeight: 150, ...ombre },
   icone: { width: 42, height: 42, borderRadius: 12, backgroundColor: C.bleuPale, alignItems: "center", justifyContent: "center", marginBottom: 10 },
+  suivi: { flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: C.blanc, borderRadius: 18, padding: 14, marginTop: 12, ...ombre },
   tuileT: { fontSize: 16, fontWeight: "800", color: C.encre },
   tuileS: { fontSize: 13, color: C.encre2, marginTop: 4, lineHeight: 18 },
 });
