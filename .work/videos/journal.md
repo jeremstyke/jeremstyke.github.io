@@ -22,3 +22,7 @@
 | 19/12/2026 12:30 | Qui offre à qui | VRAIE VIDÉO : tuto tirage au sort Secret Santa (1 min 12) | qui-offre-a-qui.fr/media/qoaq-tuto-tirage-au-sort.mp4 | 6b201f5698978e3d61accd4a |
 | 20/12/2026 12:30 | QR Code Panda | VRAIE VIDÉO : QR codes en masse (reprogrammée) | videos/qrcodegratuit-qr-codes-en-masse.mp4 | 6b202041302960cb0653e571 |
 | 21/12/2026 12:30 | Qui offre à qui | Short : idée cadeau Secret Santa à 15 euros | qui-offre-a-qui.fr/media/qoaq-short-w49-idee-cadeau-15-euros.mp4 | 6b202044d18d039725088391 |
+| 16/12/2026 | Toutes | Jeremy : la chaîne Jeremstyke ne publie plus QUE CVLibre. Les 6 vidéos programmées du 16 au 21/12 (Qui offre à qui, QR Code, PDF Démarches) supprimées de Buffer | - | - |
+| 18/12/2026 12:30 | CVLibre | VRAIE VIDÉO : lettre de motivation gratuite en 3 minutes (1 min 20) | videos/cvlibre-lettre-de-motivation.mp4 | 6b2239ae20481c5fa7767f72 |
+| 21/12/2026 12:30 | CVLibre | Short : lettre de motivation gratuite | videos/cvlibre-short-lettre-motivation.mp4 | 6b2239b0db649da37ed9e4a5 |
+| 23/12/2026 12:30 | CVLibre | Short : CV gratuit sans inscription ni filigrane | videos/cvlibre-short-cv-gratuit.mp4 | 6b2239b3ad98db79675ba147 |
