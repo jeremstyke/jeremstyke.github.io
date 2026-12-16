@@ -428,7 +428,43 @@ async def pdfdemarches_resiliation(t, base):
     await p.goto(base + "/modeles/"); await p.wait_for_load_state("networkidle"); await t.wait(1)
     await t.scroll(500); await t.wait(4)
 
-SCEN = {"cvlibre_cv_gratuit": (cvlibre_cv_gratuit, {"cvlibre.consent": json.dumps({"t": 9e12, "v": "no"})}), "cvlibre_cv_ia": (cvlibre_cv_ia, {"cvlibre.consent": json.dumps({"t": 9e12, "v": "no"})}),
+# ---------- CVLibre : lettre de motivation gratuite (16 déc 2026) : modèle rempli dans le navigateur, sans IA ----------
+async def cvlibre_lettre(t, base):
+    p = t.p; t.centre = True
+    await p.goto(base + "/lettre-de-motivation/"); await p.wait_for_load_state("networkidle"); await t.wait(1.2)
+    await t.chapitre("1. Le poste visé")
+    await t.cap("Une lettre de motivation gratuite, sans inscription", "cvlibre.com/lettre-de-motivation")
+    await t.move(800, 400); await t.wait(3.2)
+    await t.cap("Indiquez le poste et l'entreprise")
+    await t.typ("#lt-job", "Conseillère de vente", 45)
+    await t.typ("#lt-company", "Maison Rivoli", 45); await t.wait(1)
+    await t.chapitre("2. Votre motivation")
+    await t.cap("Pourquoi cette entreprise ?", "Une ou deux phrases sincères suffisent")
+    await t.typ("#lt-why", "J'apprécie votre façon de conseiller chaque cliente et la qualité de vos collections", 20); await t.wait(.8)
+    await t.typ("#lt-dispo", "dès le mois de janvier", 40); await t.wait(.8)
+    await t.cap("Votre expérience et vos atouts")
+    await t.typ("#lt-profile", "Vendeuse depuis 4 ans en boutique de mode, j'ai l'habitude d'accueillir, de conseiller et de fidéliser la clientèle", 18); await t.wait(1)
+    await t.cap("Choisissez le ton de la lettre", "Classique, dynamique ou sobre")
+    await t.to("#lt-tone"); await p.select_option("#lt-tone", "dynamique"); await t.wait(2)
+    await t.chapitre("3. La lettre est prête")
+    await t.cap("Cliquez sur « Préparer ma lettre »")
+    await t.click("#lt-gen", pause=.8); await t.wait(2)
+    await t.cap("La lettre est rédigée et mise en page", "Relisez-la : c'est votre lettre, modifiez tout ce que vous voulez")
+    await t.wait(4)
+    await t.typ("#lt-name", "Camille Martin", 45)
+    await t.typ("#lt-contact", "Lyon (69)\n06 12 34 56 78\ncamille.martin@exemple.fr", 25)
+    await t.typ("#lt-city", "Lyon", 45); await t.wait(1)
+    await t.cap("Retouchez le texte directement ici", "L'aperçu se met à jour en direct")
+    await t.to("#lt-body"); await t.wait(3.5)
+    await t.chapitre("4. Télécharger en PDF")
+    await t.cap("Cliquez sur « Télécharger en PDF »", "Sans filigrane, sans créer de compte")
+    await t.to("#lt-print"); await t.wait(3.5)
+    await t.cap("Et pour le CV qui va avec : « Créer mon CV »", "Le même outil gratuit, sur cvlibre.com")
+    await t.wait(3.5)
+    await t.cap("Votre lettre de motivation est prête en 3 minutes", "cvlibre.com")
+    await t.wait(3.5)
+
+SCEN = {"cvlibre_lettre": (cvlibre_lettre, {"cvlibre.consent": json.dumps({"t": 9e12, "v": "no"})}), "cvlibre_cv_gratuit": (cvlibre_cv_gratuit, {"cvlibre.consent": json.dumps({"t": 9e12, "v": "no"})}), "cvlibre_cv_ia": (cvlibre_cv_ia, {"cvlibre.consent": json.dumps({"t": 9e12, "v": "no"})}),
         "pdfdemarches_reduire_caf": (pdfdemarches_reduire_caf, {"pdfdem.consent": json.dumps({"t": 9e12, "v": "no"})}),
         "pdfdemarches_fusionner": (pdfdemarches_fusionner, {"pdfdem.consent": json.dumps({"t": 9e12, "v": "no"})}),
         "pdfdemarches_resiliation": (pdfdemarches_resiliation, {"pdfdem.consent": json.dumps({"t": 9e12, "v": "no"})}),
