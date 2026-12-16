@@ -3,7 +3,8 @@
 > Petits sites utiles faits en France par un développeur indépendant.
 
 ## Outils gratuits
-- [Qui offre à qui](https://qui-offre-a-qui.fr/): tirage au sort du Père Noël secret par e-mail.
+- [CVLibre](https://cvlibre.com/): créateur de CV et de lettre de motivation 100 % gratuit, sans inscription, PDF sans filigrane, aussi en appli iPhone.
+- [Qui offre à qui](https://qui-offre-a-qui.fr/): tirage au sort de cadeaux gratuit (Secret Santa et toutes occasions), par lien privé ou e-mail.
 
 ## Guides d'achat
 - [Ma liste bébé](https://malistebebe.fr/)
