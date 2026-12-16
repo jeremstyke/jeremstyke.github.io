@@ -5,7 +5,7 @@ import { Alert, ScrollView, Switch, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { deconnecter, envoyerCode, supprimerCompte, useUtilisateur, verifierCode } from "../lib/compte";
 import { useRappelMail } from "../lib/candidatures";
-import { choixPubDisponibles, ouvrirChoixPub, PavePub } from "../lib/pub";
+import { choixPubDisponibles, ouvrirChoixPub } from "../lib/pub";
 import { C } from "../lib/theme";
 import { Aide, Bouton, Carte, Champ, Contact } from "../lib/ui";
 
@@ -89,7 +89,6 @@ export default function Connexion() {
         </Carte>
       )}
       {choixPubDisponibles() ? <Bouton titre="Mes choix sur la publicité" type="lien" onPress={ouvrirChoixPub} /> : null}
-      <PavePub />
       <Contact style={{ marginTop: 8 }} />
     </ScrollView>
   );
