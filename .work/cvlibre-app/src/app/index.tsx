@@ -7,7 +7,7 @@ import { WebView } from "react-native-webview";
 import Svg, { Path } from "react-native-svg";
 import { cvHtml } from "../lib/cvhtml";
 import { cvStore, lettreStore } from "../lib/store";
-import { carnetLettres, cvCommence, lettreCommencee, LETTRES_MAX } from "../lib/lettres";
+import { carnetCV, carnetLettres, CV_MAX, cvCommence, lettreCommencee, LETTRES_MAX } from "../lib/lettres";
 import { C } from "../lib/theme";
 import { Aide, Bouton, Contact } from "../lib/ui";
 import { aRelancer, candidatures } from "../lib/candidatures";
@@ -51,6 +51,12 @@ export default function Accueil() {
   }
   const u = useUtilisateur();
   const nbRelance = candidatures.use().filter(aRelancer).length;
+  const nbCV = carnetCV.use().length;
+  // Nouveau CV depuis l'accueil (16 déc 2026) : 10 au maximum, il reprend le modèle, la couleur, la photo et les coordonnées.
+  async function nouveauCV() {
+    if (carnetCV.liste().length >= CV_MAX) { Alert.alert("10 CV maximum", "Supprimez un CV dans « Mes CV et lettres » pour en créer un nouveau."); return; }
+    await carnetCV.nouveau(); router.push("/cv");
+  }
   const commence = cvCommence(cv);
   const html = useMemo(() => (commence ? cvHtml(cv, "apercu") : ""), [cv, commence]);
   return (
@@ -73,7 +79,7 @@ export default function Accueil() {
               <WebView originWhitelist={["*"]} source={{ html }} scrollEnabled={false} pointerEvents="none" style={{ flex: 1, backgroundColor: "#fff" }} />
             </Pressable>
             <View style={{ flex: 1, justifyContent: "center" }}>
-              <Text style={st.heroSur}>Mon CV 1/1</Text>
+              <Text style={st.heroSur}>{nbCV > 1 ? "Mon dernier CV" : "Mon CV"}</Text>
               <Text style={st.heroT} numberOfLines={2}>{cv.name.trim() || "Mon CV"}</Text>
               {cv.title.trim() ? <Text style={st.heroS} numberOfLines={2}>{cv.title.trim()}</Text> : null}
             </View>
@@ -89,6 +95,7 @@ export default function Accueil() {
           <View style={{ gap: 10, marginTop: 16 }}>
             <Bouton titre="Télécharger en PDF" onPress={() => router.push("/apercu")} style={{ backgroundColor: C.blanc }} type="contour" />
             <Bouton titre="Modifier mon CV" onPress={() => router.push("/cv")} style={{ backgroundColor: "transparent", borderWidth: 2, borderColor: "rgba(255,255,255,0.7)" }} type="contour" couleurTexte={C.blanc} />
+            <Bouton titre="+ Créer un nouveau CV" type="lien" couleurTexte={C.blanc} onPress={nouveauCV} style={{ alignSelf: "center" }} />
           </View>
         ) : <Bouton titre="Créer mon CV" onPress={() => router.push("/cv")} style={{ marginTop: 16, backgroundColor: C.blanc }} type="contour" />}
       </View>
