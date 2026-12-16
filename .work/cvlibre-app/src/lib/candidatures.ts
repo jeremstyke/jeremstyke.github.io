@@ -3,9 +3,10 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Notifications from "expo-notifications";
 import { useEffect, useState } from "react";
+import { abonnerCompte, sb, utilisateur } from "./compte";
 
 export type Statut = "envoyee" | "relancee" | "entretien" | "offre" | "refus";
-export type Cand = { id: string; co: string; job: string; date: string; delay: number; url: string; note: string; st: Statut; relance?: string };
+export type Cand = { id: string; co: string; job: string; date: string; delay: number; url: string; note: string; st: Statut; relance?: string; u?: number; del?: number };
 
 export const STATUTS: [Statut, string][] = [["envoyee", "Envoyée"], ["relancee", "Relancée"], ["entretien", "Entretien"], ["offre", "Offre reçue"], ["refus", "Refus"]];
 export const DELAIS: [number, string][] = [[7, "7 jours"], [10, "10 jours"], [14, "14 jours"], [0, "Pas de relance"]];
@@ -19,7 +20,7 @@ const charge = AsyncStorage.getItem(CLE).then((s) => { if (s) { try { const v = 
 export function aujourdhui() { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 export function ajouterJours(iso: string, n: number) { const [y, m, j] = iso.split("-").map(Number); const d = new Date(y, m - 1, j + n); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 export function dateRelance(x: Cand): string | null {
-  if (!x.delay || (x.st !== "envoyee" && x.st !== "relancee")) return null;
+  if (x.del || !x.delay || (x.st !== "envoyee" && x.st !== "relancee")) return null;
   return x.relance || (x.date ? ajouterJours(x.date, x.delay) : null);
 }
 export const aRelancer = (x: Cand) => { const d = dateRelance(x); return !!d && d <= aujourdhui(); };
@@ -35,24 +36,57 @@ export function lireDate(t: string): string | null {
   return y + "-" + String(m).padStart(2, "0") + "-" + String(j).padStart(2, "0");
 }
 
-let t: any = 0;
-function enregistrer(n: Cand[]) {
+let t: any = 0, tEnvoi: any = 0;
+function enregistrer(n: Cand[], envoyer = true) {
   items = n; abonnes.forEach((f) => f(items));
   clearTimeout(t);
   t = setTimeout(() => { AsyncStorage.setItem(CLE, JSON.stringify(items)).catch(() => {}); planifier().catch(() => {}); }, 300);
+  if (envoyer) { clearTimeout(tEnvoi); tEnvoi = setTimeout(() => { envoyerEnLigne().catch(() => {}); }, 800); }
 }
+const vivantes = () => items.filter((x) => !x.del);
 export const candidatures = {
   use(): Cand[] {
-    const [v, setV] = useState<Cand[]>(items);
-    useEffect(() => { const f = (x: Cand[]) => setV([...x]); abonnes.add(f); charge.then(() => f(items)); return () => { abonnes.delete(f); }; }, []);
+    const [v, setV] = useState<Cand[]>(vivantes());
+    useEffect(() => { const f = () => setV(vivantes()); abonnes.add(f); charge.then(f); return () => { abonnes.delete(f); }; }, []);
     return v;
   },
-  liste: () => items,
-  ajouter(c: Omit<Cand, "id">) { enregistrer([{ ...c, id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7) }, ...items].slice(0, 500)); },
-  modifier(id: string, p: Partial<Cand>) { enregistrer(items.map((x) => (x.id === id ? { ...x, ...p } : x))); },
-  retirer(id: string) { enregistrer(items.filter((x) => x.id !== id)); },
+  ajouter(c: Omit<Cand, "id">) { enregistrer([{ ...c, id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), u: Date.now() }, ...items].slice(0, 500)); },
+  modifier(id: string, p: Partial<Cand>) { enregistrer(items.map((x) => (x.id === id ? { ...x, ...p, u: Date.now() } : x))); },
+  // Supprimée : gardée 90 jours comme « supprimée » pour que la suppression passe aussi sur cvlibre.com.
+  retirer(id: string) { enregistrer(items.map((x) => (x.id === id ? { ...x, del: 1, u: Date.now() } : x))); },
   pret: () => charge,
 };
+
+// --- Compte connecté : mêmes données que cvlibre.com/candidatures/ (table candidatures, une ligne par compte) ---
+function fusionner(a: Cand[], b: Cand[]) {
+  const m: Record<string, Cand> = {};
+  for (const x of [...a, ...b]) if (x && x.id && (!m[x.id] || (x.u || 0) > (m[x.id].u || 0))) m[x.id] = x;
+  const vieux = Date.now() - 90 * 864e5;
+  return Object.values(m).filter((x) => !x.del || (x.u || 0) > vieux).sort((x, y) => (y.date || "").localeCompare(x.date || "") || (y.u || 0) - (x.u || 0)).slice(0, 500);
+}
+let rappelMail = false;
+const abonnesRappel = new Set<(v: boolean) => void>();
+async function envoyerEnLigne(rappel?: boolean) {
+  const u = utilisateur(); if (!u) return false;
+  const ligne: any = { user_id: u.id, data: items, updated_at: new Date().toISOString() };
+  if (rappel !== undefined) ligne.rappel = rappel;
+  const { error } = await sb.from("candidatures").upsert(ligne);
+  return !error;
+}
+export async function synchroniser() {
+  await charge;
+  const u = utilisateur(); if (!u) return;
+  const { data, error } = await sb.from("candidatures").select("data,rappel").eq("user_id", u.id).maybeSingle();
+  if (error) return;
+  rappelMail = !!data?.rappel; abonnesRappel.forEach((f) => f(rappelMail));
+  enregistrer(fusionner(items, Array.isArray(data?.data) ? data!.data : []));
+}
+abonnerCompte((u) => { if (u) synchroniser().catch(() => {}); });
+export function useRappelMail(): [boolean, (on: boolean) => Promise<boolean>] {
+  const [v, setV] = useState(rappelMail);
+  useEffect(() => { abonnesRappel.add(setV); return () => { abonnesRappel.delete(setV); }; }, []);
+  return [v, async (on) => { const ok = await envoyerEnLigne(on); if (ok) { rappelMail = on; abonnesRappel.forEach((f) => f(on)); } return ok; }];
+}
 
 // Notifications : affichées même si l'appli est ouverte.
 Notifications.setNotificationHandler({ handleNotification: async () => ({ shouldShowBanner: true, shouldShowList: true, shouldPlaySound: false, shouldSetBadge: false }) });

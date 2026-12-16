@@ -1,8 +1,10 @@
 // Mes candidatures (16 déc 2026) : où j'ai postulé, quand relancer, avec un rappel sur le téléphone le jour de la relance.
+import { router } from "expo-router";
 import { useEffect, useState } from "react";
+import { useUtilisateur } from "../lib/compte";
 import { Alert, Linking, Pressable, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { activerNotif, ajouterJours, aRelancer, aujourdhui, candidatures, dateRelance, DELAIS, frDate, lireDate, notifActives, planifier, STATUTS, type Cand, type Statut } from "../lib/candidatures";
+import { activerNotif, ajouterJours, aRelancer, aujourdhui, candidatures, dateRelance, DELAIS, frDate, lireDate, notifActives, planifier, STATUTS, useRappelMail, type Cand, type Statut } from "../lib/candidatures";
 import { C, R } from "../lib/theme";
 import { Aide, Bouton, Carte, Champ, Contact } from "../lib/ui";
 
@@ -46,6 +48,8 @@ export default function Candidatures() {
   const [co, setCo] = useState(""), [job, setJob] = useState(""), [date, setDate] = useState(frDate(aujourdhui())), [delay, setDelay] = useState(7), [url, setUrl] = useState(""), [note, setNote] = useState("");
   const [form, setForm] = useState(false);
   const [notif, setNotif] = useState(false);
+  const u = useUtilisateur();
+  const [rappel, setRappel] = useRappelMail();
   useEffect(() => { notifActives().then(setNotif); candidatures.pret().then(() => planifier().catch(() => {})); }, []);
 
   function ajouter() {
@@ -81,6 +85,24 @@ export default function Candidatures() {
           <Switch value={notif} onValueChange={basculer} trackColor={{ true: C.bleu }} accessibilityLabel="Me prévenir le jour de la relance" />
         </View>
         <Aide>Une notification à 9 h sur ce téléphone. Rien n'est envoyé sur Internet.</Aide>
+      </Carte>
+
+      <Carte>
+        {u ? (
+          <>
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+              <Text style={{ flex: 1, fontSize: 16, fontWeight: "700", color: C.encre, lineHeight: 22 }}>📧 Recevoir aussi un e-mail le jour de la relance</Text>
+              <Switch value={rappel} onValueChange={(on) => { setRappel(on).then((ok) => { if (!ok) Alert.alert("Pas enregistré", "Vérifiez votre connexion Internet et réessayez."); }); }} trackColor={{ true: C.bleu }} accessibilityLabel="Recevoir aussi un e-mail le jour de la relance" />
+            </View>
+            <Aide>✓ Connecté ({u.email}) : vos candidatures sont aussi sur cvlibre.com/candidatures.</Aide>
+          </>
+        ) : (
+          <>
+            <Text style={{ fontSize: 16, fontWeight: "700", color: C.encre, lineHeight: 22 }}>📧 Un e-mail le jour de la relance, et vos candidatures aussi sur cvlibre.com</Text>
+            <Aide>Avec un compte CVLibre gratuit, sans mot de passe.</Aide>
+            <Bouton titre="Me connecter" type="contour" onPress={() => router.push("/connexion")} style={{ marginTop: 10 }} />
+          </>
+        )}
       </Carte>
 
       {form ? (

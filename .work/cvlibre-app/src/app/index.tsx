@@ -10,6 +10,7 @@ import { carnetLettres, cvCommence, lettreCommencee, LETTRES_MAX } from "../lib/
 import { C } from "../lib/theme";
 import { Aide, Bouton, Contact } from "../lib/ui";
 import { aRelancer, candidatures } from "../lib/candidatures";
+import { useUtilisateur } from "../lib/compte";
 
 function Tuile({ icone, titre, texte, onPress }: { icone: string; titre: string; texte: string; onPress: () => void }) {
   return (
@@ -33,6 +34,7 @@ export default function Accueil() {
     }
     router.push("/lettre");
   }
+  const u = useUtilisateur();
   const nbRelance = candidatures.use().filter(aRelancer).length;
   const commence = cvCommence(cv);
   const html = useMemo(() => (commence ? cvHtml(cv, "apercu") : ""), [cv, commence]);
@@ -85,7 +87,10 @@ export default function Accueil() {
         <Text style={{ fontSize: 24, color: C.bleu, fontWeight: "700" }}>›</Text>
       </Pressable>
 
-      <Contact style={{ marginTop: 8 }} />
+      <Pressable accessibilityRole="button" onPress={() => router.push("/connexion")} style={{ alignItems: "center", paddingTop: 16 }}>
+        <Text style={{ fontSize: 15, color: C.bleu, fontWeight: "700", textDecorationLine: "underline" }}>{u ? "Mon compte (" + (u.email || "") + ")" : "Me connecter (facultatif)"}</Text>
+      </Pressable>
+      <Contact style={{ marginTop: 4 }} />
     </ScrollView>
   );
 }
