@@ -4,7 +4,6 @@
 
 ## Outils gratuits
 - [PDF Démarches](https://pdfdemarches.fr/): compresser, convertir et scanner des documents pour les démarches administratives, lettres et CV.
-- [QR Code Gratuit](https://qrcodegratuit.org/): QR codes gratuits qui n'expirent jamais, QR codes dynamiques, vérificateur de QR code. Version anglaise : https://qrcodegratuit.org/en/
 - [Qui offre à qui](https://qui-offre-a-qui.fr/): tirage au sort du Père Noël secret par e-mail.
 
 ## Guides d'achat
