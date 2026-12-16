@@ -5,3 +5,4 @@ export const choixPubDisponibles = () => false;
 export async function ouvrirChoixPub() {}
 export function BannierePub() { return null; }
 export async function interstitiel(ensuite: () => void) { ensuite(); }
+export function PavePub() { return null; }

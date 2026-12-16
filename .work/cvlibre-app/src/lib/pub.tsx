@@ -88,3 +88,16 @@ export async function interstitiel(ensuite: () => void) {
   } catch {}
   ensuite();
 }
+
+// Pavé pub 300 x 250 (16 déc 2026, demande de Jeremy) : sous la carte de l'écran Mon compte. Rien ne s'affiche si aucune pub n'est prête.
+export function PavePub() {
+  const [ok, setOk] = useState(pret);
+  const [vide, setVide] = useState(false);
+  useEffect(() => { abonnes.add(setOk); demarrerPub(); return () => { abonnes.delete(setOk); }; }, []);
+  if (!ok) return null;
+  return (
+    <View style={{ alignItems: "center", marginTop: 4, marginBottom: 16, display: vide ? "none" : "flex" }}>
+      <BannerAd unitId={ADMOB.banniere} size={BannerAdSize.MEDIUM_RECTANGLE} onAdFailedToLoad={() => setVide(true)} onAdLoaded={() => setVide(false)} />
+    </View>
+  );
+}
