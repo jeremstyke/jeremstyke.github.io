@@ -48,14 +48,14 @@ export function demarrerPub() {
 export const choixPubDisponibles = () => choixPossibles;
 export async function ouvrirChoixPub() { try { await AdsConsent.showPrivacyOptionsForm(); } catch {} }
 
-// Bannière fixe en bas, sauf dans le créateur de CV (/cv) pour ne pas gêner la saisie.
+// Bannière fixe en bas, sauf dans le créateur de CV (/cv) et la lettre de motivation (/lettre) pour ne pas gêner la saisie (16 déc 2026).
 export function BannierePub() {
   const chemin = usePathname();
   const ins = useSafeAreaInsets();
   const [ok, setOk] = useState(pret);
   const [vide, setVide] = useState(false);
   useEffect(() => { abonnes.add(setOk); demarrerPub(); return () => { abonnes.delete(setOk); }; }, []);
-  const cache = !ok || chemin === "/cv" || chemin.startsWith("/cv/");
+  const cache = !ok || chemin === "/cv" || chemin.startsWith("/cv/") || chemin === "/lettre" || chemin.startsWith("/lettre/");
   useEffect(() => { setBan(!cache && !vide); }, [cache, vide]);
   if (cache) return null;
   return (
