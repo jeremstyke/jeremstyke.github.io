@@ -56,12 +56,12 @@ export default function Accueil() {
   return (
     <ScrollView style={{ backgroundColor: C.fond }} contentContainerStyle={{ padding: 20, paddingTop: ins.top + 18, paddingBottom: ins.bottom + 30 }}>
       <View style={{ flexDirection: "row", alignItems: "center", marginBottom: 6 }}>
-        <Image source={require("../../assets/logo-mark.png")} style={{ width: 84, height: 36, marginRight: 8 }} resizeMode="contain" accessibilityIgnoresInvertColors />
-        <Text style={{ fontSize: 30, fontWeight: "900", color: "#0b1f5c", flex: 1 }} accessibilityRole="header">CV<Text style={{ color: "#0a6cf0" }}>Libre</Text></Text>
+        <Image source={require("../../assets/logo-mark.png")} style={{ width: 70, height: 30, marginRight: 6 }} resizeMode="contain" accessibilityIgnoresInvertColors />
+        <Text style={{ fontSize: 30, fontWeight: "900", color: "#0b1f5c", flex: 1, marginRight: 8 }} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} maxFontSizeMultiplier={1.2} accessibilityRole="header">CV<Text style={{ color: "#0a6cf0" }}>Libre</Text></Text>
         <Pressable accessibilityRole="button" accessibilityLabel={u ? "Mon compte" : "Se connecter"} onPress={() => router.push("/connexion")} hitSlop={8}
           style={({ pressed }) => [u ? st.avatar : st.connexion, pressed && { opacity: 0.8 }]}>
-          {u ? <Text style={{ color: C.blanc, fontWeight: "800", fontSize: 17 }}>{(u.email || "?").charAt(0).toUpperCase()}</Text>
-            : <><Icone nom="compte" taille={18} /><Text style={{ color: C.bleu, fontWeight: "700", fontSize: 15 }}>Connexion</Text></>}
+          {u ? <Text maxFontSizeMultiplier={1.3} style={{ color: C.blanc, fontWeight: "800", fontSize: 17 }}>{(u.email || "?").charAt(0).toUpperCase()}</Text>
+            : <><Icone nom="compte" taille={18} /><Text maxFontSizeMultiplier={1.2} numberOfLines={1} style={{ color: C.bleu, fontWeight: "700", fontSize: 15 }}>Connexion</Text></>}
         </Pressable>
       </View>
       <Text style={{ fontSize: 17, color: C.encre2, marginBottom: 22, lineHeight: 24 }}>Votre CV et votre lettre de motivation, gratuitement, sans inscription.</Text>
@@ -82,7 +82,7 @@ export default function Accueil() {
           <View>
             <Text style={st.heroSur}>Commencer</Text>
             <Text style={st.heroT}>Créez votre CV en quelques minutes</Text>
-            <Text style={st.heroS}>4 modèles, PDF gratuit sans filigrane, aucune mention CVLibre sur votre CV. Vous pouvez aussi importer votre ancien CV.</Text>
+            <Text style={st.heroS}>4 modèles, 16 couleurs, PDF gratuit sans filigrane, aucune mention CVLibre sur votre CV. Vous pouvez aussi importer votre ancien CV.</Text>
           </View>
         )}
         {commence ? (
@@ -121,7 +121,7 @@ const st = StyleSheet.create({
   sep: { height: StyleSheet.hairlineWidth, backgroundColor: C.trait, marginLeft: 72 },
   pastille: { width: 10, height: 10, borderRadius: 5, backgroundColor: "#f59e0b" },
   avatar: { width: 38, height: 38, borderRadius: 19, backgroundColor: C.bleu, alignItems: "center", justifyContent: "center" },
-  connexion: { flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 12, height: 38, borderRadius: 19, backgroundColor: C.bleuPale },
+  connexion: { flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 12, minHeight: 38, paddingVertical: 6, borderRadius: 19, backgroundColor: C.bleuPale },
   tuile: { flex: 1, backgroundColor: C.blanc, borderRadius: 18, padding: 14, minHeight: 150, ...ombre },
   icone: { width: 42, height: 42, borderRadius: 12, backgroundColor: C.bleuPale, alignItems: "center", justifyContent: "center" },
   suivi: { flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: C.blanc, borderRadius: 18, padding: 14, marginTop: 12, ...ombre },
