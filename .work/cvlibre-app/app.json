@@ -64,7 +64,18 @@
         {
           "userTrackingPermission": "Cela permet d'afficher des publicités plus adaptées, qui financent CVLibre et le gardent gratuit."
         }
-      ]
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "CVLibre utilise votre position, seulement quand vous le demandez, pour trouver les offres d'emploi près de chez vous.",
+          "locationAlwaysAndWhenInUsePermission": false,
+          "locationAlwaysPermission": false,
+          "isIosBackgroundLocationEnabled": false,
+          "isAndroidBackgroundLocationEnabled": false
+        }
+      ],
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": false

@@ -1,9 +1,11 @@
 // Offres d'emploi (17 déc 2026, demande de Jeremy) : les mêmes offres que cvlibre.com/offres-emploi/ (Careerjet et
 // La bonne alternance, via le serveur CVLibre). L'offre s'ouvre dans Safari ; « J'ai postulé » l'ajoute à Mes candidatures.
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import * as Location from "expo-location";
+import * as WebBrowser from "expo-web-browser";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, Alert, Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { aujourdhui, candidatures } from "../lib/candidatures";
 import { C, surTheme } from "../lib/theme";
@@ -44,7 +46,7 @@ function CarteOffre({ o }: { o: Offre }) {
       {desc.length > 260 ? <Pressable onPress={() => setOuvert(!ouvert)} hitSlop={6}><Text style={st.lien}>{ouvert ? "Réduire" : "Lire la suite"}</Text></Pressable> : null}
       {o.date ? <Text style={st.date}>{depuis(o.date)}</Text> : null}
       <View style={{ flexDirection: "row", gap: 10, marginTop: 12 }}>
-        <Bouton titre="Voir l'offre" onPress={() => { stat("offre_clic", "/offres"); Linking.openURL(o.url).catch(() => {}); }} style={{ flex: 1 }} />
+        <Bouton titre="Voir l'offre" onPress={() => { stat("offre_clic", "/offres"); WebBrowser.openBrowserAsync(o.url, { presentationStyle: WebBrowser.WebBrowserPresentationStyle.PAGE_SHEET, controlsColor: "#1f4fd8", dismissButtonStyle: "close" }).catch(() => {}); }} style={{ flex: 1 }} />
         <Bouton titre={ajoutee ? "Ajoutée" : "J'ai postulé"} type="contour" desactive={ajoutee} onPress={postule} style={{ flex: 1 }} />
       </View>
     </View>
@@ -67,6 +69,22 @@ export default function Offres() {
     AsyncStorage.getItem(CLE).then((s) => { if (!s) return; try { const v = JSON.parse(s); setQ(v.q || ""); setVille(v.ville || ""); setContrat(v.contrat || ""); } catch {} }).catch(() => {});
   }, []);
 
+  // 17 déc 2026 (Jeremy) : « Autour de moi », la position sert seulement à trouver le nom de la commune (geo.api.gouv.fr), rien n'est gardé.
+  const [geo, setGeo] = useState(false);
+  async function autourDeMoi() {
+    setGeo(true); setMsg("");
+    try {
+      const { status } = await Location.requestForegroundPermissionsAsync();
+      if (status !== "granted") { setMsg("Position refusée. Vous pouvez l'autoriser dans Réglages > CVLibre > Position, ou taper votre ville."); setGeo(false); return; }
+      const pos = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
+      const r = await fetch("https://geo.api.gouv.fr/communes?lat=" + pos.coords.latitude.toFixed(3) + "&lon=" + pos.coords.longitude.toFixed(3) + "&fields=nom&format=json");
+      const j = await r.json();
+      if (Array.isArray(j) && j[0] && j[0].nom) { setVille(j[0].nom); stat("offre_geo", "/offres"); }
+      else setMsg("Ville introuvable à cette position. Tapez votre ville.");
+    } catch { setMsg("Position indisponible. Tapez votre ville."); }
+    setGeo(false);
+  }
+
   async function chercher(p: number) {
     if (!q.trim() && !ville.trim()) { setMsg("Indiquez un métier ou une ville."); return; }
     setCharge(true); setMsg(""); setCherche(true);
@@ -88,6 +106,9 @@ export default function Offres() {
       <Text style={st.intro}>Des offres d'emploi partout en France, mises à jour chaque jour.</Text>
       <Champ label="Métier" placeholder="Ex. Vendeuse, Comptable, Cariste" value={q} onChangeText={setQ} returnKeyType="search" onSubmitEditing={() => chercher(0)} autoCorrect={false} />
       <Champ label="Ville" placeholder="Ex. Lyon" value={ville} onChangeText={setVille} returnKeyType="search" onSubmitEditing={() => chercher(0)} autoCorrect={false} />
+      <Pressable accessibilityRole="button" onPress={autourDeMoi} disabled={geo} hitSlop={6} style={{ alignSelf: "flex-start", marginTop: -6, marginBottom: 14, flexDirection: "row", alignItems: "center", gap: 6 }}>
+        {geo ? <ActivityIndicator size="small" color={C.bleu} /> : null}<Text style={st.lien}>📍 Autour de moi</Text>
+      </Pressable>
       <Text style={st.label}>Contrat</Text>
       <View style={st.puces}>
         {CONTRATS.map(([v, l]) => (
