@@ -65,7 +65,7 @@ export function BannierePub() {
   );
 }
 
-// Interstitiel (16 déc 2026, demande de Jeremy) : au clic sur « Mes candidatures » ou « Lettre de motivation » depuis l'accueil, 1 h minimum entre deux (délai commun aux deux).
+// Interstitiel (16 déc 2026, demande de Jeremy) : au clic sur « Offres d'emploi » (17 déc), « Mes candidatures » ou « Lettre de motivation » depuis l'accueil, 1 h minimum entre deux (délai commun aux deux).
 // Jamais à l'ouverture depuis une notification ou un lien. Si aucune pub n'est prête, on ouvre l'écran directement.
 // 17 déc 2026 (Jeremy) : la pub plein écran reste possible dès la première ouverture, comme dans la 1.2.
 const CLE_INTER = "cvlibre.pub.inter";

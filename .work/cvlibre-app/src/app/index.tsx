@@ -103,7 +103,7 @@ export default function Accueil() {
       </View>
 
       <View style={st.liste}>
-        <Ligne icone="offres" titre="Offres d'emploi" texte="Un emploi près de chez vous" onPress={() => router.push("/offres")} />
+        <Ligne icone="offres" titre="Offres d'emploi" texte="Un emploi près de chez vous" onPress={() => interstitiel(() => router.push("/offres"))} />
         <View style={st.sep} />
         <Ligne icone="lettre" titre="Lettre de motivation" texte={lettreCommencee(lettre) ? "Reprendre ma lettre" : "Avec l'aide de l'IA si vous voulez"} onPress={() => interstitiel(allerLettre)} />
         <View style={st.sep} />
