@@ -121,8 +121,8 @@ export default function Offres() {
       <Bouton titre="Rechercher" onPress={() => chercher(0)} charge={charge && page === 0} style={{ marginTop: 6 }} />
       {msg ? <Text style={st.msg}>{msg}</Text> : null}
       {offres.length ? <Text style={st.nb}>{offres.length} offre{offres.length > 1 ? "s" : ""}</Text> : null}
-      {/* 17 déc 2026 (Jeremy) : un pavé pub 300 x 250 toutes les 4 offres */}
-      {offres.map((o, i) => <View key={o.id}><CarteOffre o={o} />{(i + 1) % 4 === 0 && i < offres.length - 1 ? <View style={{ marginTop: 16 }}><PavePub /></View> : null}</View>)}
+      {/* 17 déc 2026 (Jeremy) : un pavé pub 300 x 250 toutes les 5 offres */}
+      {offres.map((o, i) => <View key={o.id}><CarteOffre o={o} />{(i + 1) % 5 === 0 && i < offres.length - 1 ? <View style={{ marginTop: 16 }}><PavePub /></View> : null}</View>)}
       {offres.length && !fin ? <Bouton titre="Voir plus d'offres" type="contour" onPress={() => chercher(page + 1)} charge={charge && page >= 0 && offres.length > 0} style={{ marginTop: 6 }} /> : null}
       {charge && !offres.length && cherche ? <ActivityIndicator style={{ marginTop: 20 }} color={C.bleu} /> : null}
       {offres.length ? <Text style={st.source}>Offres fournies par Careerjet et La bonne alternance. CVLibre ne recrute pas et ne trie pas les candidatures.</Text> : null}
