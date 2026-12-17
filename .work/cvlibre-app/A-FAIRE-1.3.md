@@ -5,5 +5,5 @@
 - Joli bouton « Suivez CVLibre sur LinkedIn » (https://www.linkedin.com/company/cvlibre/), demandé par Jeremy.
 - Pas de pub plein écran la toute première fois qu'on ouvre Mes candidatures ou la Lettre (validé par Jeremy le 16 déc).
 - Vrai mode iPad (validé par Jeremy le 16 déc) : appli installable sur iPad, mise en page adaptée au grand écran, captures iPad à remettre dans App Store Connect.
-- Mode sombre (validé par Jeremy le 16 déc) : suit le réglage de l'iPhone, l'aperçu du CV et le PDF restent blancs. Fait le 16 déc.
+- Mode sombre : fait le 16 déc puis retiré le 17 déc à la demande de Jeremy (l'appli reste en clair ; le code est prêt si on veut le remettre).
 - À discuter plus tard : « sans pub pendant 24 h » contre une vidéo ; un 2e interstitiel après le téléchargement du PDF (seulement si les avis sont bons).

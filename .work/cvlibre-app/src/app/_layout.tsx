@@ -6,13 +6,13 @@ import { useEffect } from "react";
 import { Platform, View } from "react-native";
 import { BannierePub } from "../lib/pub";
 import { appliquerTheme, C } from "../lib/theme";
-import { useColorScheme } from "react-native";
 import { ProProvider } from "../lib/pro";
 
 
 export default function Layout() {
   // Mode sombre (1.3) : on suit le réglage de l'iPhone, avant de dessiner les écrans.
-  const schema = useColorScheme();
+  // 17 déc 2026 (Jeremy) : mode sombre retiré, l'appli reste toujours en clair. Pour le remettre : appliquerTheme(useColorScheme()) et userInterfaceStyle "automatic".
+  const schema = "light";
   appliquerTheme(schema);
   // Toucher la notification de relance ouvre « Mes candidatures ».
   const derniere = Platform.OS === "web" ? null : Notifications.useLastNotificationResponse();
@@ -23,7 +23,7 @@ export default function Layout() {
   return (
     <SafeAreaProvider>
       <ProProvider>
-      <StatusBar style={schema === "dark" ? "light" : "dark"} />
+      <StatusBar style="dark" />
       <View style={{ flex: 1, backgroundColor: C.fond }}>
       {/* iPad (1.3) : l'appli reste en colonne centrée, largeur max 760, pour garder des lignes lisibles. */}
       <View style={{ flex: 1, width: "100%", maxWidth: 760, alignSelf: "center" }}>
