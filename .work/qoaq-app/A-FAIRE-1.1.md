@@ -1,1 +1,2 @@
 - Nom de l'appli : « Qui offre à qui ? » (avec le point d'interrogation, demande de Jeremy du 17 déc 2026) : app.json (name), écran d'accueil, et nom dans App Store Connect (Informations sur l'app).
+- 17 déc 2026 (19h13) : finalement version 1.0.1 (seulement le nom), la pub viendra en 1.1.
