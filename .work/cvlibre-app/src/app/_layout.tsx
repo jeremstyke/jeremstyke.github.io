@@ -7,6 +7,7 @@ import { Platform, View } from "react-native";
 import { BannierePub } from "../lib/pub";
 import { appliquerTheme, C } from "../lib/theme";
 import { ProProvider } from "../lib/pro";
+import { stat } from "../lib/stats";
 
 
 export default function Layout() {
@@ -15,6 +16,7 @@ export default function Layout() {
   const schema = "light";
   appliquerTheme(schema);
   // Toucher la notification de relance ouvre « Mes candidatures ».
+  useEffect(() => { stat("app_open"); }, []);
   const derniere = Platform.OS === "web" ? null : Notifications.useLastNotificationResponse();
   useEffect(() => {
     const url = derniere?.notification.request.content.data?.url;
@@ -32,6 +34,7 @@ export default function Layout() {
         <Stack.Screen name="cv" options={{ title: "Mon CV" }} />
         <Stack.Screen name="apercu" options={{ title: "Aperçu" }} />
         <Stack.Screen name="lettre" options={{ title: "Lettre de motivation" }} />
+        <Stack.Screen name="offres" options={{ title: "Offres d'emploi" }} />
         <Stack.Screen name="candidatures" options={{ title: "Mes candidatures" }} />
         <Stack.Screen name="connexion" options={{ title: "Mon compte" }} />
         <Stack.Screen name="compte" options={{ title: "Mes CV et lettres" }} />

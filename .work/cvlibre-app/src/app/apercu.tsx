@@ -1,6 +1,7 @@
 // Aperçu du CV et téléchargement en PDF (partage : e-mail, WhatsApp, Fichiers...)
 import * as Print from "expo-print";
 import { demanderNom, partagerPdf } from "../lib/pdf";
+import { stat } from "../lib/stats";
 import { useMemo, useState } from "react";
 import { View, useColorScheme } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -24,7 +25,7 @@ export default function Apercu() {
     setCharge(true); setErr("");
     try {
       const { uri } = await Print.printToFileAsync({ html: cvHtml(cv, "pdf"), width: 595, height: 842 });
-      await partagerPdf(uri, nom, "Mon CV");
+      await partagerPdf(uri, nom, "Mon CV"); stat("pdf", "/cv");
     } catch (e: any) { setErr("Le PDF n'a pas pu être créé. Réessayez. (" + String(e?.message || e).slice(0, 80) + ")"); }
     setCharge(false);
   }
@@ -34,7 +35,7 @@ export default function Apercu() {
     const nom = await demanderNom("Enregistrer mon CV", ("CV " + cv.name.trim()).trim());
     if (nom === null) return;
     setWordC(true);
-    try { await partagerWord(cvDocx(cv), nom, "Mon CV"); }
+    try { await partagerWord(cvDocx(cv), nom, "Mon CV"); stat("word", "/cv"); }
     catch (e: any) { setErr("Le fichier Word n'a pas pu être créé. Réessayez. (" + String(e?.message || e).slice(0, 80) + ")"); }
     setWordC(false);
   }

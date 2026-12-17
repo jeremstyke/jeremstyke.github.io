@@ -10,7 +10,7 @@ type Store<T> = { get: () => T; remplacer: (v: T) => void; abonner: (f: (v: T) =
 const nouvelId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 
 export function creerCarnet<T extends object>(o: {
-  cle: string; cleOuverte: string; ancienRid: string; store: Store<T>; vide: () => T; commence: (v: T) => boolean;
+  cle: string; cleOuverte: string; ancienRid: string; store: Store<T>; vide: () => T; commence: (v: T) => boolean; nouveau?: () => void;
   // Ce qu'un nouveau document reprend du document ouvert (par exemple le modèle et la couleur du CV).
   garder?: (v: T) => Partial<T>;
 }) {
@@ -24,7 +24,7 @@ export function creerCarnet<T extends object>(o: {
     if (!o.commence(v)) return;
     const i = liste.findIndex((x) => x.lid === ouverte);
     if (i >= 0) liste[i] = { ...liste[i], data: v, maj: Date.now() };
-    else { if (!ouverte) ouvrirId(nouvelId()); liste = [{ lid: ouverte, data: v, maj: Date.now() }, ...liste]; }
+    else { if (!ouverte) ouvrirId(nouvelId()); liste = [{ lid: ouverte, data: v, maj: Date.now() }, ...liste]; try { o.nouveau?.(); } catch {} }
     liste = [...liste]; publier();
   }
 

@@ -4,6 +4,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Notifications from "expo-notifications";
 import { useEffect, useState } from "react";
 import { abonnerCompte, sb, utilisateur } from "./compte";
+import { stat } from "./stats";
 
 export type Statut = "envoyee" | "relancee" | "entretien" | "offre" | "refus";
 export type Cand = { id: string; co: string; job: string; date: string; delay: number; url: string; note: string; st: Statut; relance?: string; u?: number; del?: number };
@@ -50,7 +51,7 @@ export const candidatures = {
     useEffect(() => { const f = () => setV(vivantes()); abonnes.add(f); charge.then(f); return () => { abonnes.delete(f); }; }, []);
     return v;
   },
-  ajouter(c: Omit<Cand, "id">) { enregistrer([{ ...c, id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), u: Date.now() }, ...items].slice(0, 500)); },
+  ajouter(c: Omit<Cand, "id">) { stat("candidature", "/candidatures"); enregistrer([{ ...c, id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), u: Date.now() }, ...items].slice(0, 500)); },
   modifier(id: string, p: Partial<Cand>) { enregistrer(items.map((x) => (x.id === id ? { ...x, ...p, u: Date.now() } : x))); },
   // Supprimée : gardée 90 jours comme « supprimée » pour que la suppression passe aussi sur cvlibre.com.
   retirer(id: string) { enregistrer(items.map((x) => (x.id === id ? { ...x, del: 1, u: Date.now() } : x))); },

@@ -1,6 +1,7 @@
 // Lettre de motivation : la personne l'écrit (ou part du modèle), puis peut la faire reformuler par l'IA si elle veut
 import * as Print from "expo-print";
 import { demanderNom, partagerPdf } from "../lib/pdf";
+import { stat } from "../lib/stats";
 import { useRef, useState } from "react";
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View, useColorScheme } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -44,7 +45,7 @@ export default function Lettre() {
     const nom = await demanderNom("Enregistrer ma lettre", ("Lettre de motivation " + (l.name || "").trim()).trim());
     if (nom === null) return;
     setPdfC(true);
-    try { const { uri } = await Print.printToFileAsync({ html: lettreHtml(l, "pdf"), width: 595, height: 842 }); await partagerPdf(uri, nom, "Lettre de motivation"); }
+    try { const { uri } = await Print.printToFileAsync({ html: lettreHtml(l, "pdf"), width: 595, height: 842 }); await partagerPdf(uri, nom, "Lettre de motivation"); stat("lettre_pdf", "/lettre"); }
     catch (e: any) { setRwMsg("Le PDF n'a pas pu être créé. Réessayez. (" + String(e?.message || e).slice(0, 80) + ")"); }
     setPdfC(false);
   }
@@ -54,7 +55,7 @@ export default function Lettre() {
     const nom = await demanderNom("Enregistrer ma lettre", ("Lettre de motivation " + (l.name || "").trim()).trim());
     if (nom === null) return;
     setWordC(true);
-    try { await partagerWord(lettreDocx(l), nom, "Lettre de motivation"); }
+    try { await partagerWord(lettreDocx(l), nom, "Lettre de motivation"); stat("lettre_word", "/lettre"); }
     catch (e: any) { setRwMsg("Le fichier Word n'a pas pu être créé. Réessayez. (" + String(e?.message || e).slice(0, 80) + ")"); }
     setWordC(false);
   }

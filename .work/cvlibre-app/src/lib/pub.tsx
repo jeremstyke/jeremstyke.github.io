@@ -65,15 +65,10 @@ export function BannierePub() {
   );
 }
 
-// Interstitiel (16 déc 2026, demande de Jeremy) : jamais pendant la première ouverture de l'appli ; au clic sur « Mes candidatures » ou « Lettre de motivation » depuis l'accueil, 1 h minimum entre deux (délai commun aux deux).
+// Interstitiel (16 déc 2026, demande de Jeremy) : au clic sur « Mes candidatures » ou « Lettre de motivation » depuis l'accueil, 1 h minimum entre deux (délai commun aux deux).
 // Jamais à l'ouverture depuis une notification ou un lien. Si aucune pub n'est prête, on ouvre l'écran directement.
-// 1.3 (validé par Jeremy le 16 déc 2026) : aucune pub plein écran pendant la toute première ouverture de l'appli.
+// 17 déc 2026 (Jeremy) : la pub plein écran reste possible dès la première ouverture, comme dans la 1.2.
 const CLE_INTER = "cvlibre.pub.inter";
-const CLE_DEJA = "cvlibre.pub.dejaOuverte";
-// (Ceux qui avaient déjà vu une pub avec la 1.2 ne sont pas comptés comme nouveaux.)
-const premiereOuverture: Promise<boolean> = AsyncStorage.getItem(CLE_DEJA)
-  .then(async (v) => { if (v || (await AsyncStorage.getItem(CLE_INTER))) { if (!v) await AsyncStorage.setItem(CLE_DEJA, "1"); return false; } await AsyncStorage.setItem(CLE_DEJA, String(Date.now())); return true; })
-  .catch(() => false);
 const ECART = 60 * 60 * 1000;
 let inter: InterstitialAd | null = null, interPret = false;
 function chargerInter() {
@@ -89,7 +84,7 @@ function chargerInter() {
 }
 export async function interstitiel(ensuite: () => void) {
   try {
-    if (pret && inter && interPret && !(await premiereOuverture)) {
+    if (pret && inter && interPret) {
       const der = Number(await AsyncStorage.getItem(CLE_INTER)) || 0;
       if (Date.now() - der >= ECART) {
         await AsyncStorage.setItem(CLE_INTER, String(Date.now()));

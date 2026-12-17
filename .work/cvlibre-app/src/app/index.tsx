@@ -18,6 +18,7 @@ const ICONES: Record<string, string> = {
   lettre: "M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4",
   candidatures: "M9 4h6v3H9zM7 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-1M9 13l2 2 4-4",
   dossier: "M3 7a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z",
+  offres: "M4 8h16v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M4 13h16",
   compte: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0",
 };
 function Icone({ nom, couleur = C.bleu, taille = 22 }: { nom: string; couleur?: string; taille?: number }) {
@@ -102,6 +103,8 @@ export default function Accueil() {
       </View>
 
       <View style={st.liste}>
+        <Ligne icone="offres" titre="Offres d'emploi" texte="Un emploi près de chez vous" onPress={() => router.push("/offres")} />
+        <View style={st.sep} />
         <Ligne icone="lettre" titre="Lettre de motivation" texte={lettreCommencee(lettre) ? "Reprendre ma lettre" : "Avec l'aide de l'IA si vous voulez"} onPress={() => interstitiel(allerLettre)} />
         <View style={st.sep} />
         <Ligne icone="candidatures" titre="Mes candidatures" texte={nbRelance ? `${nbRelance} à relancer aujourd'hui` : "Un rappel le jour où relancer"} alerte={nbRelance > 0} onPress={() => interstitiel(() => router.push("/candidatures"))} />
