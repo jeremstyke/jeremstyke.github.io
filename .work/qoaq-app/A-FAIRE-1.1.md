@@ -1,0 +1,1 @@
+- Nom de l'appli : « Qui offre à qui ? » (avec le point d'interrogation, demande de Jeremy du 17 déc 2026) : app.json (name), écran d'accueil, et nom dans App Store Connect (Informations sur l'app).
