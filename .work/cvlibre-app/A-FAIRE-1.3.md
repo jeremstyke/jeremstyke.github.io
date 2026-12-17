@@ -7,3 +7,7 @@
 - Vrai mode iPad (validé par Jeremy le 16 déc) : appli installable sur iPad, mise en page adaptée au grand écran, captures iPad à remettre dans App Store Connect.
 - Mode sombre : fait le 16 déc puis retiré le 17 déc à la demande de Jeremy (l'appli reste en clair ; le code est prêt si on veut le remettre).
 - À discuter plus tard : « sans pub pendant 24 h » contre une vidéo ; un 2e interstitiel après le téléchargement du PDF (seulement si les avis sont bons).
+
+## Prochain build (après la 1.3), demandé par Jeremy le 17 déc
+- Stats de l'appli dans les mêmes stats que le site (fonction track de Supabase CVLibre) : vues d'écran, CV commencé, PDF, Word, lettre, candidature ajoutée, avec ref « app_ios » et appareil « iphone » ou « ipad ». Visiteurs uniques du jour comptés côté serveur (empreinte qui change chaque jour, déjà en place depuis le 17 déc). Rien sur le contenu du CV.
+- App Store Connect, confidentialité : ajouter « Interaction avec le produit » pour l'usage « Analyse », non lié à l'identité, sans suivi.
