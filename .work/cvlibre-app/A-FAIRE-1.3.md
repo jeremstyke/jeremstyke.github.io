@@ -21,7 +21,7 @@
 - 17 déc, 18h35 : « 📍 Autour de moi » dans les offres (expo-location, seulement quand on touche le bouton) et offres ouvertes dans le navigateur intégré (expo-web-browser). À faire par Jeremy : confidentialité App Store Connect, ajouter « Localisation approximative » pour « Fonctionnalités de l'app », non liée à l'identité, sans suivi.
 
 ## 1.4 : achat « Sans pub » (décision de Jeremy, 17 déc 2026 20h35)
-- Achat intégré Apple non consommable, ID produit com.cvlibre.app.sanspub, 2,99 € (prix à confirmer par Jeremy).
+- Achat intégré Apple non consommable, ID produit com.cvlibre.app.sanspub, 0,99 € pour commencer (décision de Jeremy, 17 déc 2026 20h35 : « on testera à 0,99 »), à faire plus tard, pas maintenant.
 - Une fois acheté : plus aucune pub (bannières, pavés, interstitiel). Bouton « Restaurer mes achats » obligatoire.
 - Le CV reste 100 % gratuit : on vend seulement la suppression de la pub, rien d'autre n'est payant.
 - Côté Jeremy avant le code : accord Apps payantes + banque + fiscalité, puis créer l'achat dans App Store Connect.
