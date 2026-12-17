@@ -9,7 +9,7 @@ import { cvHtml } from "../lib/cvhtml";
 import { cvStore, lettreStore } from "../lib/store";
 import { carnetCV, carnetLettres, CV_MAX, cvCommence, lettreCommencee, LETTRES_MAX } from "../lib/lettres";
 import { C, surTheme } from "../lib/theme";
-import { Aide, Bouton, Contact, SuivreLinkedIn } from "../lib/ui";
+import { Aide, Bouton, Contact } from "../lib/ui";
 import { aRelancer, candidatures } from "../lib/candidatures";
 import { interstitiel } from "../lib/pub";
 import { useUtilisateur } from "../lib/compte";
@@ -109,8 +109,7 @@ export default function Accueil() {
         <Ligne icone="dossier" titre="Mes CV et lettres" texte="Gardés sur ce téléphone" onPress={() => router.push("/compte")} />
       </View>
 
-      <SuivreLinkedIn style={{ marginTop: 22 }} />
-      <Contact style={{ marginTop: 6 }} />
+      <Contact style={{ marginTop: 10 }} />
     </ScrollView>
   );
 }
