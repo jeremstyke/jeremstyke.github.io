@@ -331,7 +331,7 @@ g("troglodyte-mignon/",
 
 <h2>Troglodyte, accenteur ou roitelet ?</h2>
 <ul>
-<li><strong>Accenteur mouchet</strong> : plus grand, avec la tête et la poitrine gris cendré, rappelle le Louvre. Notre page <a href="{R}petit-oiseau-gris-jardin/">petit oiseau gris du jardin</a> le présente.</li>
+<li><strong>Accenteur mouchet</strong> : plus grand, avec la tête et la poitrine gris cendré, rappelle le Louvre. Voir notre fiche de l'<a href="{R}accenteur-mouchet/">accenteur mouchet</a>.</li>
 <li><strong>Roitelet huppé</strong> : aussi minuscule, mais vert olive avec une bande jaune ou orangée sur la tête et des barres blanches sur l'aile, que le troglodyte n'a pas (Oiseaux des jardins).</li>
 <li><strong>Petits oiseaux bruns</strong> en général : voyez notre page <a href="{R}petit-oiseau-marron-jardin/">petit oiseau marron du jardin</a>.</li>
 </ul>

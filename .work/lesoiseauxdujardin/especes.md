@@ -37,7 +37,7 @@
 - [x] troglodyte-mignon/ | troglodyte mignon | Observer | fiche espèce : tout petit, chant puissant, abris en hiver (écrite le 2 déc, en ligne automatiquement le 11 déc 2026)
 - [x] bouvreuil-pivoine/ | bouvreuil pivoine | Observer | fiche espèce : mâle et femelle, bourgeons, graines (écrite le 2 déc, en ligne automatiquement le 9 déc 2026)
 - [x] mesange-a-longue-queue/ | mésange à longue queue | Observer | fiche espèce : groupes en hiver, graisse (écrite le 2 déc, en ligne automatiquement le 10 déc 2026)
-- [ ] accenteur-mouchet/ | accenteur mouchet | Observer | fiche espèce : souvent confondu avec le moineau, nourriture au sol
+- [x] accenteur-mouchet/ | accenteur mouchet | Observer | fiche espèce : souvent confondu avec le moineau, nourriture au sol (18 déc 2026)
 - [ ] etourneau-sansonnet/ | étourneau sansonnet | Observer | fiche espèce : plumage selon la saison, groupes à la mangeoire
 - [ ] pie-bavarde/ | pie bavarde | Observer | fiche espèce : comportement, idées reçues, cohabitation avec les petits oiseaux
 - [ ] geai-des-chenes/ | geai des chênes | Observer | fiche espèce : glands, cris d'alarme

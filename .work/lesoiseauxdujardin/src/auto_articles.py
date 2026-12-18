@@ -1562,6 +1562,7 @@ g("petit-oiseau-gris-jardin/",
 </tbody></table>
 
 <h2>L'accenteur mouchet, le plus souvent en cause</h2>
+<p>Tout savoir sur lui dans notre fiche de l'<a href="{R}accenteur-mouchet/">accenteur mouchet</a>.</p>
 <p>C'est l'oiseau qu'on voit sans le remarquer. D'après la LPO, l'adulte a la tête et le dessous gris bleuté, le dos brun strié, les joues brunes et les flancs striés de brun. Mâle et femelle se ressemblent ; oiseaux.net précise seulement que le gris du mâle est un peu plus appuyé. Le jeune, lui, est brun et fortement strié, presque sans gris.</p>
 <p>Ce qui le distingue vraiment du moineau, c'est son <strong>bec fin</strong>. Un moineau a un bec court et épais, fait pour casser les graines. L'accenteur a un bec d'insectivore. Oiseaux.net décrit aussi sa façon de se déplacer : de petits sauts nerveux au sol, la queue agitée de petits mouvements.</p>
 <p>Au printemps, le mâle se montre davantage et chante bien en vue au sommet d'un buisson. La LPO décrit une phrase aiguë et sonore d'environ deux secondes, sur un ton assez uniforme.</p>
@@ -4603,3 +4604,65 @@ g("faut-il-nourrir-les-oiseaux-en-hiver/",
        ("Peut-on donner du pain aux oiseaux ?", "Non. Le pain, le lait et les aliments salés ne conviennent pas. Préférez le tournesol noir, les cacahuètes non salées, le maïs concassé et les pains de graisse végétale."),
        ("Que faire si un oiseau malade vient à la mangeoire ?", "Arrêtez tout nourrissage et videz l'eau pendant au moins 10 à 15 jours, puis désinfectez la mangeoire et changez-la de place, comme le recommande la LPO.")],
   short="Faut-il nourrir les oiseaux en hiver", cat="Nourrir")
+
+# ---------------------------------------------------------------- 18 déc 2026 : accenteur mouchet (tâche 2 articles par semaine)
+AUTO_META['accenteur-mouchet/'] = ('🐦', 'sable')
+g("accenteur-mouchet/",
+  "Accenteur mouchet : le reconnaître et le nourrir en hiver",
+  "Accenteur mouchet : reconnaître ce petit oiseau gris et l'aider en hiver",
+  "L'accenteur mouchet ressemble à un moineau mais a un bec fin. Comment le reconnaître, ce qu'il mange l'hiver au pied des mangeoires et comment l'aider.",
+  """
+<p>Un petit oiseau gris et brun qui trottine sous la mangeoire, ramasse les graines tombées puis file dans la haie : c'est souvent un <strong>accenteur mouchet</strong>. Très commun dans les jardins, il passe pourtant inaperçu, car on le prend pour un moineau. La fiche d'Oiseaux des jardins (LPO et MNHN) le décrit comme un oiseau très discret, qu'on rencontre surtout au sol près des buissons où il se cache et niche. En hiver, il devient plus facile à observer.</p>
+{CTA}
+
+<h2>Comment reconnaître l'accenteur mouchet ?</h2>
+<table><thead><tr><th>Critère</th><th>Accenteur mouchet</th></tr></thead><tbody>
+<tr><td>Taille et poids</td><td>Environ 14 cm, 20 g, 20 cm d'envergure</td></tr>
+<tr><td>Tête et poitrine</td><td>Gris ardoise, calotte et joues brunes striées</td></tr>
+<tr><td>Dos et flancs</td><td>Bruns, striés de sombre</td></tr>
+<tr><td>Bec</td><td>Fin et sombre, bec d'insectivore</td></tr>
+<tr><td>Œil</td><td>Brun, parfois rougeâtre</td></tr>
+<tr><td>Mâle et femelle</td><td>Presque identiques, le mâle un peu plus gris</td></tr>
+</tbody></table>
+<p>Ces mesures viennent de la fiche Oiseaux des jardins. Les jeunes ont la tête plus brune, moins grise, et l'œil et le bec plus pâles. Le meilleur réflexe pour l'identifier : regarder le <strong>bec</strong>. Fin et pointu chez l'accenteur, il est court et épais chez le moineau.</p>
+
+<h2>Accenteur mouchet ou moineau ? Les confusions courantes</h2>
+<ul>
+<li><strong>Moineau domestique femelle</strong> : même allure brune et striée, mais un gros bec conique fait pour casser les graines, et pas de gris ardoise sur la poitrine. Voir notre fiche du <a href="{R}moineau-domestique/">moineau domestique</a>.</li>
+<li><strong>Troglodyte mignon</strong> : plus petit, sans gris sur la tête ni la poitrine, et il tient souvent la queue dressée. Voir notre fiche du <a href="{R}troglodyte-mignon/">troglodyte mignon</a>.</li>
+<li><strong>Accenteur alpin</strong> : en montagne seulement, plus gris et sans calotte brune.</li>
+</ul>
+<p>La LPO du Rhône le résume bien : de loin, il passe pour un simple moineau, mais de près son bec fin le trahit. Vous hésitez encore ? Notre page <a href="{R}petit-oiseau-gris-jardin/">petit oiseau gris au jardin</a> compare toutes les espèces possibles.</p>
+
+<h2>Son comportement au jardin</h2>
+<p>L'accenteur reste près des buissons toute l'année. Il se nourrit au sol, au pied des tiges, et se replie dans la végétation au moindre dérangement : la LPO du Rhône rappelle son surnom de « traîne-buisson ». À la mangeoire, il se pose rarement sur le support et préfère ramasser ce qui tombe.</p>
+<p>Son chant est une phrase claire et rapide, lancée du sommet d'un arbuste. Selon la même source, il chante dès le début du mois de mars : c'est souvent à ce moment qu'on découvre qu'un couple vit dans le jardin.</p>
+
+<h2>Que mange l'accenteur mouchet en hiver ?</h2>
+<p>D'après Oiseaux des jardins, il se nourrit surtout d'<strong>insectes</strong>, et ajoute quelques <strong>petites graines en hiver</strong>. C'est un passereau à bec fin : les gros grains l'intéressent peu. Pour l'aider quand il fait froid :</p>
+<ul>
+<li><strong>Des petites graines au sol</strong> (millet, mélanges fins), sur un plateau bas ou une petite zone propre au pied d'un buisson.</li>
+<li><strong>Des miettes de graisse ou de boule de graisse</strong> émiettées au sol, comme pour le rouge-gorge.</li>
+<li><strong>De l'eau</strong> non gelée dans une coupelle basse.</li>
+</ul>
+<p><a href="{AMZ:mangeoire plateau au sol oiseaux}" """ + A + """>Voir les mangeoires plateau sur Amazon</a></p>
+<p><strong>Notre conseil</strong> : placez ce point de nourrissage au sol à un ou deux mètres d'une haie dense, pour qu'il puisse s'y réfugier, mais pas collé à un buisson où un chat pourrait se cacher. Nettoyez la zone régulièrement pour éviter que les restes ne moisissent. Pour le choix des graines, voyez notre page sur <a href="{R}quelles-graines-pour-les-oiseaux/">les graines à proposer</a>, et pour le reste, notre guide pour <a href="{R}nourrir-les-oiseaux-du-jardin/">bien nourrir les oiseaux du jardin</a>.</p>
+
+<h2>Où niche-t-il, et comment le protéger ?</h2>
+<p>L'accenteur niche dans ou près des buissons, souvent bas et touffus. Il n'utilise pas les nichoirs à trou des mésanges : ce qui l'aide, c'est une <strong>haie dense et variée</strong>. Oiseaux des jardins conseille de <strong>ne pas tailler les haies de mars à août</strong>, pour ne pas détruire les nids.</p>
+<p>Ses effectifs sont en léger déclin en France selon la LPO du Rhône, même s'il reste commun. Une haie laissée tranquille au printemps et quelques graines au sol en hiver sont les deux gestes les plus utiles pour lui.</p>
+
+<h2>Quand le voir ?</h2>
+<p>L'accenteur est présent toute l'année dans beaucoup de jardins. En hiver, la LPO du Rhône note que des oiseaux descendent des montagnes vers les vallées dès le début d'octobre, et que des accenteurs du nord de l'Europe viennent aussi passer l'hiver en France. C'est donc la meilleure saison pour l'observer sous les mangeoires. Pour le voir de plus près sans le déranger, une paire de <a href="{R}meilleures-jumelles-oiseaux/">jumelles pour les oiseaux</a> fait la différence.</p>
+
+<p class="sources"><strong>Sources</strong> : <a href="https://cdnfiles2.biolovision.net/www.oiseauxdesjardins.fr/pdffiles/news/Fiche_especeACM-1358.pdf" target="_blank" rel="noopener">Oiseaux des jardins (LPO, MNHN) : fiche accenteur mouchet</a> ; <a href="https://cdnfiles2.biolovision.net/www.faune-rhone.org/pdffiles/news/Accenteur_jan_19-9301.pdf" target="_blank" rel="noopener">LPO Rhône : l'espèce du mois, l'accenteur mouchet</a> (vérifié le 18 décembre 2026)</p>
+""",
+  faq=[("Comment différencier un accenteur mouchet d'un moineau ?",
+        "Regardez le bec : fin et pointu chez l'accenteur, court et épais chez le moineau. L'accenteur a aussi la tête et la poitrine gris ardoise."),
+       ("Que donner à manger à un accenteur mouchet en hiver ?",
+        "De petites graines comme le millet, posées au sol ou sur un plateau bas, des miettes de graisse et de l'eau non gelée. Il mange peu à la mangeoire suspendue."),
+       ("L'accenteur mouchet utilise-t-il un nichoir ?",
+        "Non, il niche dans les buissons denses. Le meilleur moyen de l'aider est de garder une haie touffue et de ne pas la tailler de mars à août."),
+       ("Pourquoi l'accenteur mouchet reste-t-il au sol ?",
+        "C'est son mode de vie : il cherche sa nourriture au pied des buissons et ramasse les graines tombées des mangeoires, prêt à se réfugier dans la végétation.")],
+  short="Accenteur mouchet", cat="Observer")
