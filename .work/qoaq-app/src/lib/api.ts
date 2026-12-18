@@ -25,7 +25,7 @@ export const idees = (c: { pour: string; genre: string[]; age: string; relation:
 
 export const listeCreer = (prenom: string, titre: string, items: string[]) => post(FN, { action: "wl_creer", prenom, titre, items });
 export const listeMaj = (id: string, cle: string, prenom: string, titre: string, items: string[]) => post(FN, { action: "wl_maj", id, cle, prenom, titre, items });
-export const lienListe = (id: string) => `${SITE}/liste-de-noel-en-ligne/#l=${id}`;
+export const lienListe = (id: string) => `${SITE}/liste-d-envies/#l=${id}`;
 
 export const repasCreer = (titre: string, date: string, items: { cat: string; label: string }[]) => post(FN, { action: "liste_creer", titre, date, lieu: "", items });
 export const repasCase = (id: string, cat: string) => post(FN, { id, action: "liste_ajouter", cat, label: "" });
