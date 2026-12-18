@@ -44,3 +44,38 @@ export function messageErreur(j: Reponse): string {
   if (j._s === 0 || j._s === undefined) return "Pas de connexion. Vérifie ton réseau et réessaie.";
   return "Ça n'a pas marché. Réessaie dans un instant.";
 }
+
+// Produits des boutiques partenaires Awin (uniquement les marchands où le site est accepté, liens suivis Awin).
+// Le fichier est mis à jour chaque nuit sur le site.
+export type Produit = { m: string; t: string; p: number; i: string; u: string; c: string };
+let awinCache: Promise<Produit[]> | null = null;
+export function produitsAwin(): Promise<Produit[]> {
+  if (!awinCache) awinCache = fetch("https://qui-offre-a-qui.fr/assets/awin.json").then((r) => r.json()).then((d) => d.produits || []).catch(() => { awinCache = null; return []; });
+  return awinCache;
+}
+const STOP = new Set(["pour", "avec", "dans", "sans", "leur", "cette", "tout", "tous", "petit", "petite", "grand", "grande", "joli", "jolie", "cadeau", "cadeaux", "idee", "personnalise", "personnalisee", "original", "originale", "qualite", "style", "modele", "homme", "femme"]);
+const norm = (s: string) => (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]+/g, " ");
+const mots = (s: string) => norm(s).split(" ").filter((w) => w.length >= 4 && !STOP.has(w)).map((w) => w.replace(/(x|s)$/, ""));
+export async function partenaires(idees: { titre: string; recherche: string }[], budget: string, gouts: string): Promise<Produit[]> {
+  const ps = await produitsAwin();
+  const cles: Record<string, number> = {};
+  idees.forEach((i) => mots(i.recherche + " " + i.titre).forEach((w) => (cles[w] = (cles[w] || 0) + 2)));
+  mots(gouts).forEach((w) => (cles[w] = (cles[w] || 0) + 1));
+  const max = (parseFloat(budget) || 20) * 1.2;
+  const res: [number, Produit][] = [];
+  ps.forEach((x) => {
+    if (x.p > max || !x.u.includes("awin1.com")) return;
+    const txt = " " + mots(x.t + " " + x.c).join(" ") + " ";
+    let sc = 0;
+    for (const w in cles) if (txt.includes(" " + w + " ")) sc += cles[w];
+    if (sc >= 2) res.push([sc, x]);
+  });
+  res.sort((a, b) => b[0] - a[0]);
+  const out: Produit[] = [], vus = new Set<string>(), parM: Record<string, number> = {};
+  for (const [, x] of res) {
+    const k = x.t.slice(0, 40);
+    if (vus.has(k) || (parM[x.m] || 0) >= 2 || out.length >= 4) continue;
+    vus.add(k); parM[x.m] = (parM[x.m] || 0) + 1; out.push(x);
+  }
+  return out;
+}

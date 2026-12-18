@@ -1,9 +1,9 @@
 // Idées cadeaux par l'IA : on choisit pour qui, le budget et ses goûts, on reçoit 6 idées dans le budget.
 // 18 déc 2026 (Jeremy) : même formulaire que le site (une carte, les mêmes questions), cartes d'idées avec « Voir les prix sur Amazon ».
 import { useState } from "react";
-import { ActivityIndicator, KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Image, KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { amazon, idees } from "../../lib/api";
+import { amazon, idees, partenaires, Produit } from "../../lib/api";
 import { BUDGETS } from "../../lib/stock";
 import { C } from "../../lib/theme";
 import { Bouton, Champ, Entete } from "../../lib/ui";
@@ -33,6 +33,7 @@ export default function Idees() {
   const [age, setAge] = useState("");
   const [goutsTxt, setGoutsTxt] = useState("");
   const [res, setRes] = useState<Idee[]>([]);
+  const [prods, setProds] = useState<Produit[]>([]);
   const [deja, setDeja] = useState<string[]>([]);
   const [msg, setMsg] = useState("");
   const [encours, setEncours] = useState(false);
@@ -43,7 +44,7 @@ export default function Idees() {
     try {
       const j = await idees({ pour: pour.trim(), genre, age, relation, budget, gouts: goutsTxt.trim() ? [goutsTxt.trim()] : [], style, eviter: [eviter.trim(), autres && deja.length ? "ces idées déjà proposées : " + deja.join(", ") : ""].filter(Boolean).join(" ; ") });
       if (!j.idees) setMsg(j._s === 429 ? "Tu as atteint la limite du jour (15 recherches). Reviens demain." : j._s === 503 ? "L'assistant est très demandé. Réessaie dans un moment." : "Ça n'a pas marché, réessaie.");
-      else { setRes(j.idees); setDeja([...deja, ...j.idees.map((i: Idee) => i.titre)].slice(-18)); }
+      else { setRes(j.idees); partenaires(j.idees, budget, goutsTxt).then(setProds).catch(() => setProds([])); setDeja([...deja, ...j.idees.map((i: Idee) => i.titre)].slice(-18)); }
     } catch { setMsg("Pas de connexion. Vérifie ton réseau et réessaie."); }
     finally { setEncours(false); }
   }
@@ -93,8 +94,24 @@ export default function Idees() {
             <Bouton titre="Voir les prix sur Amazon" onPress={() => Linking.openURL(amazon(i.recherche))} style={{ marginTop: 6 }} />
           </View>
         ))}
+        {res.length && prods.length ? (
+          <View>
+            <Text style={[s.lab, { marginTop: 18, marginBottom: 2 }]}>Chez nos boutiques partenaires</Text>
+            <Text style={{ color: C.doux, fontSize: 14, marginBottom: 10 }}>Des produits proches de ces idées, dans ton budget.</Text>
+            {prods.map((x, k) => (
+              <View key={k} style={s.prod}>
+                <Image source={{ uri: x.i }} style={s.prodImg} resizeMode="contain" />
+                <View style={{ flex: 1 }}>
+                  <Text style={{ fontSize: 15, fontWeight: "800", color: C.encre, lineHeight: 20 }} numberOfLines={3}>{x.t}</Text>
+                  <Text style={{ color: C.doux, fontSize: 13, marginVertical: 4 }}>{x.p.toFixed(2).replace(".", ",")} € chez {x.m.replace(/ FR$/, "")}</Text>
+                  <Pressable accessibilityRole="link" onPress={() => Linking.openURL(x.u)} style={s.prodBtn}><Text style={{ color: C.blanc, fontWeight: "800", fontSize: 14 }}>Voir le produit</Text></Pressable>
+                </View>
+              </View>
+            ))}
+          </View>
+        ) : null}
         {res.length && !encours ? <Bouton titre="Autres idées" type="doux" onPress={() => chercher(true)} style={{ marginTop: 6 }} /> : null}
-        {res.length ? <Text style={{ color: C.doux, fontSize: 12, marginTop: 10, textAlign: "center" }}>Les liens vers Amazon sont des liens affiliés.</Text> : null}
+        {res.length ? <Text style={{ color: C.doux, fontSize: 12, marginTop: 10, textAlign: "center" }}>Les liens vers Amazon et nos boutiques partenaires sont des liens affiliés.</Text> : null}
         </View>
       </ScrollView>
     </KeyboardAvoidingView>
@@ -117,5 +134,8 @@ const s = StyleSheet.create({
   miniT: { fontSize: 15, fontWeight: "500", color: C.encre },
   plus: { backgroundColor: C.blanc, borderRadius: 16, padding: 14, borderWidth: 1, borderColor: C.ligne, marginBottom: 10 },
   idee: { backgroundColor: C.blanc, borderRadius: 16, padding: 14, marginBottom: 12, borderWidth: 1, borderColor: C.ligne, gap: 6, shadowColor: "#123d34", shadowOpacity: 0.06, shadowRadius: 12, shadowOffset: { width: 0, height: 4 } },
+  prod: { flexDirection: "row", gap: 12, alignItems: "center", backgroundColor: C.blanc, borderRadius: 16, padding: 12, marginBottom: 10, borderWidth: 1, borderColor: C.ligne },
+  prodImg: { width: 84, height: 84, borderRadius: 10, backgroundColor: "#f6f8f7" },
+  prodBtn: { alignSelf: "flex-start", backgroundColor: C.vert, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 8 },
   num: { width: 30, height: 30, borderRadius: 15, backgroundColor: "#fdf6e3", alignItems: "center", justifyContent: "center" },
 });
