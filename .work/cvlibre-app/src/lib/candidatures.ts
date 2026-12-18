@@ -1,5 +1,6 @@
 // Suivi de candidatures (16 déc 2026) : gardé sur ce téléphone, comme le reste de l'appli.
 // Une notification locale (sans serveur, sans compte) arrive à 9 h le jour où une candidature est à relancer.
+import { L, EN, PAYS, PAGE } from "./i18n";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Notifications from "expo-notifications";
 import { useEffect, useState } from "react";
@@ -9,8 +10,8 @@ import { stat } from "./stats";
 export type Statut = "envoyee" | "relancee" | "entretien" | "offre" | "refus";
 export type Cand = { id: string; co: string; job: string; date: string; delay: number; url: string; note: string; st: Statut; relance?: string; u?: number; del?: number };
 
-export const STATUTS: [Statut, string][] = [["envoyee", "Envoyée"], ["relancee", "Relancée"], ["entretien", "Entretien"], ["offre", "Offre reçue"], ["refus", "Refus"]];
-export const DELAIS: [number, string][] = [[7, "7 jours"], [10, "10 jours"], [14, "14 jours"], [0, "Pas de relance"]];
+export const STATUTS: [Statut, string][] = EN ? [["envoyee", "Applied"], ["relancee", "Followed up"], ["entretien", "Interview"], ["offre", "Offer"], ["refus", "Rejected"]] : [["envoyee", "Envoyée"], ["relancee", "Relancée"], ["entretien", "Entretien"], ["offre", "Offre reçue"], ["refus", "Refus"]];
+export const DELAIS: [number, string][] = EN ? [[7, "7 days"], [10, "10 days"], [14, "14 days"], [0, "No follow-up"]] : [[7, "7 jours"], [10, "10 jours"], [14, "14 jours"], [0, "Pas de relance"]];
 
 const CLE = "cvlibre.candidatures";
 const CLE_NOTIF = "cvlibre.candidatures.notif";
@@ -25,13 +26,13 @@ export function dateRelance(x: Cand): string | null {
   return x.relance || (x.date ? ajouterJours(x.date, x.delay) : null);
 }
 export const aRelancer = (x: Cand) => { const d = dateRelance(x); return !!d && d <= aujourdhui(); };
-export function frDate(iso: string) { const [y, m, j] = iso.split("-"); return j && m && y ? `${j}/${m}/${y}` : iso; }
+export function frDate(iso: string) { const [y, m, j] = iso.split("-"); return j && m && y ? (EN ? `${m}/${j}/${y}` : `${j}/${m}/${y}`) : iso; }
 // « 16/12/2026 », « 16/12 » ou « 2026-12-16 » -> « 2026-12-16 » ; null si la date n'est pas valable.
 export function lireDate(t: string): string | null {
   const s = t.trim();
   let y: number, m: number, j: number;
   const a = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/), b = s.match(/^(\d{1,2})[\/.\-](\d{1,2})(?:[\/.\-](\d{2,4}))?$/);
-  if (a) { y = +a[1]; m = +a[2]; j = +a[3]; } else if (b) { j = +b[1]; m = +b[2]; y = b[3] ? (+b[3] < 100 ? 2000 + +b[3] : +b[3]) : new Date().getFullYear(); } else return null;
+  if (a) { y = +a[1]; m = +a[2]; j = +a[3]; } else if (b) { j = EN ? +b[2] : +b[1]; m = EN ? +b[1] : +b[2]; y = b[3] ? (+b[3] < 100 ? 2000 + +b[3] : +b[3]) : new Date().getFullYear(); } else return null;
   const d = new Date(y, m - 1, j);
   if (d.getFullYear() !== y || d.getMonth() !== m - 1 || d.getDate() !== j) return null;
   return y + "-" + String(m).padStart(2, "0") + "-" + String(j).padStart(2, "0");
@@ -122,8 +123,8 @@ export async function planifier() {
     const quand = new Date(y, m - 1, dd, 9, 0, 0);
     if (quand <= maintenant) continue;
     const l = parJour.get(j)!;
-    const titre = l.length === 1 ? "🔔 1 candidature à relancer" : `🔔 ${l.length} candidatures à relancer`;
-    const corps = l.slice(0, 3).map((x) => `${x.co} : ${x.job}`).join("\n") + (l.length > 3 ? `\net ${l.length - 3} autre(s)` : "");
+    const titre = EN ? (l.length === 1 ? "🔔 1 application to follow up" : `🔔 ${l.length} applications to follow up`) : l.length === 1 ? "🔔 1 candidature à relancer" : `🔔 ${l.length} candidatures à relancer`;
+    const corps = l.slice(0, 3).map((x) => `${x.co} : ${x.job}`).join("\n") + (l.length > 3 ? (EN ? `\nand ${l.length - 3} more` : `\net ${l.length - 3} autre(s)`) : "");
     await Notifications.scheduleNotificationAsync({
       content: { title: titre, body: corps, data: { url: "/candidatures" } },
       trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: quand },

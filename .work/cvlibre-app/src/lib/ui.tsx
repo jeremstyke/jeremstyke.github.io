@@ -1,4 +1,5 @@
 // Composants communs : boutons, champs, sections repliables
+import { L, EN, PAYS, PAGE } from "./i18n";
 import { useState, type ReactNode } from "react";
 import { ActivityIndicator, Linking, Platform, Pressable, StyleSheet, Text, TextInput, View, type TextInputProps, type ViewStyle } from "react-native";
 import Constants from "expo-constants";
@@ -71,12 +72,12 @@ export function SuivreLinkedIn({ style }: { style?: any }) {
 export function Contact({ style }: { style?: any }) {
   const ouvrir = () => {
     const v = (Constants.expoConfig?.version as string) || "";
-    const corps = encodeURIComponent("\n\n---\nAppli CVLibre " + v + " - iOS " + String(Platform.Version));
-    Linking.openURL("mailto:contact@cvlibre.com?subject=" + encodeURIComponent("Appli iPhone CVLibre") + "&body=" + corps).catch(() => {});
+    const corps = encodeURIComponent("\n\n---\n" + L("Appli CVLibre ", "CVLibre app ") + v + " - iOS " + String(Platform.Version));
+    Linking.openURL("mailto:contact@cvlibre.com?subject=" + encodeURIComponent(L("Appli iPhone CVLibre", "CVLibre iPhone app")) + "&body=" + corps).catch(() => {});
   };
   return (
     <Pressable accessibilityRole="button" onPress={ouvrir} style={[{ alignItems: "center", paddingVertical: 12 }, style]}>
-      <Text style={{ fontSize: 15, color: C.encre2, textAlign: "center" }}>Un souci ou une idée ? <Text style={{ color: C.bleu, fontWeight: "700", textDecorationLine: "underline" }}>Contactez-nous</Text></Text>
+      <Text style={{ fontSize: 15, color: C.encre2, textAlign: "center" }}>{L("Un souci ou une idée ? ", "A problem or an idea? ")}<Text style={{ color: C.bleu, fontWeight: "700", textDecorationLine: "underline" }}>{L("Contactez-nous", "Contact us")}</Text></Text>
     </Pressable>
   );
 }

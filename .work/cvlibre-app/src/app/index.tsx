@@ -1,4 +1,5 @@
 // Accueil : son CV en grand (avec un aperçu dès qu'il est commencé), puis la lettre et la liste des CV et lettres
+import { L, EN, PAYS, PAGE } from "../lib/i18n";
 import { router } from "expo-router";
 import { useMemo } from "react";
 import { Alert, Image, Pressable, ScrollView, StyleSheet, Text, View, useColorScheme } from "react-native";
@@ -46,7 +47,7 @@ export default function Accueil() {
   // Lettre : on reprend celle en cours ; pour en commencer une nouvelle, 10 au maximum.
   function allerLettre() {
     if (!lettreCommencee(lettre) && carnetLettres.liste().length >= LETTRES_MAX) {
-      Alert.alert("10 lettres maximum", "Supprimez une lettre dans « Mes CV et lettres » pour en écrire une nouvelle.", [{ text: "OK", style: "cancel" }, { text: "Mes CV et lettres", onPress: () => router.push("/compte") }]);
+      Alert.alert(L("10 lettres maximum", "10 letters maximum"), L("Supprimez une lettre dans « Mes CV et lettres » pour en écrire une nouvelle.", "Delete a letter in \"My resumes and letters\" to write a new one."), [{ text: "OK", style: "cancel" }, { text: L("Mes CV et lettres", "My resumes and letters"), onPress: () => router.push("/compte") }]);
       return;
     }
     router.push("/lettre");
@@ -56,7 +57,7 @@ export default function Accueil() {
   const nbCV = carnetCV.use().length;
   // Nouveau CV depuis l'accueil (16 déc 2026) : 10 au maximum, il reprend le modèle, la couleur, la photo et les coordonnées.
   async function nouveauCV() {
-    if (carnetCV.liste().length >= CV_MAX) { Alert.alert("10 CV maximum", "Supprimez un CV dans « Mes CV et lettres » pour en créer un nouveau."); return; }
+    if (carnetCV.liste().length >= CV_MAX) { Alert.alert(L("10 CV maximum", "10 resumes maximum"), L("Supprimez un CV dans « Mes CV et lettres » pour en créer un nouveau.", "Delete a resume in \"My resumes and letters\" to create a new one.")); return; }
     await carnetCV.nouveau(); router.push("/cv");
   }
   const commence = cvCommence(cv);
@@ -66,50 +67,50 @@ export default function Accueil() {
       <View style={{ flexDirection: "row", alignItems: "center", marginBottom: 6 }}>
         <Image source={require("../../assets/logo-mark.png")} style={{ width: 70, height: 30, marginRight: 6 }} resizeMode="contain" accessibilityIgnoresInvertColors />
         <Text style={{ fontSize: 30, fontWeight: "900", color: C.logo1, flex: 1, marginRight: 8 }} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} maxFontSizeMultiplier={1.2} accessibilityRole="header">CV<Text style={{ color: C.logo2 }}>Libre</Text></Text>
-        <Pressable accessibilityRole="button" accessibilityLabel={u ? "Mon compte" : "Se connecter"} onPress={() => router.push("/connexion")} hitSlop={8}
+        <Pressable accessibilityRole="button" accessibilityLabel={u ? L("Mon compte", "My account") : L("Se connecter", "Sign in")} onPress={() => router.push("/connexion")} hitSlop={8}
           style={({ pressed }) => [u ? st.avatar : st.connexion, pressed && { opacity: 0.8 }]}>
           {u ? <Text maxFontSizeMultiplier={1.3} style={{ color: C.blanc, fontWeight: "800", fontSize: 17 }}>{(u.email || "?").charAt(0).toUpperCase()}</Text>
-            : <><Icone nom="compte" taille={18} /><Text maxFontSizeMultiplier={1.2} numberOfLines={1} style={{ color: C.bleu, fontWeight: "700", fontSize: 15 }}>Connexion</Text></>}
+            : <><Icone nom="compte" taille={18} /><Text maxFontSizeMultiplier={1.2} numberOfLines={1} style={{ color: C.bleu, fontWeight: "700", fontSize: 15 }}>{L("Connexion", "Sign in")}</Text></>}
         </Pressable>
       </View>
-      <Text style={{ fontSize: 17, color: C.encre2, marginBottom: 22, lineHeight: 24 }}>Votre CV et votre lettre de motivation, gratuitement, sans inscription.</Text>
+      <Text style={{ fontSize: 17, color: C.encre2, marginBottom: 22, lineHeight: 24 }}>{L("Votre CV et votre lettre de motivation, gratuitement, sans inscription.", "Your resume and cover letter, free, no sign-up.")}</Text>
 
       <View style={st.hero}>
         {commence ? (
           <View style={{ flexDirection: "row", gap: 16 }}>
-            <Pressable accessibilityRole="button" accessibilityLabel="Voir l'aperçu de mon CV" onPress={() => router.push("/apercu")} style={st.mini}>
+            <Pressable accessibilityRole="button" accessibilityLabel={L("Voir l'aperçu de mon CV", "See my resume preview")} onPress={() => router.push("/apercu")} style={st.mini}>
               <WebView originWhitelist={["*"]} source={{ html }} scrollEnabled={false} pointerEvents="none" style={{ flex: 1, backgroundColor: "#fff" }} />
             </Pressable>
             <View style={{ flex: 1, justifyContent: "center" }}>
-              <Text style={st.heroSur}>{nbCV > 1 ? "Mon dernier CV" : "Mon CV"}</Text>
-              <Text style={st.heroT} numberOfLines={2}>{cv.name.trim() || "Mon CV"}</Text>
+              <Text style={st.heroSur}>{nbCV > 1 ? L("Mon dernier CV", "My latest resume") : L("Mon CV", "My resume")}</Text>
+              <Text style={st.heroT} numberOfLines={2}>{cv.name.trim() || L("Mon CV", "My resume")}</Text>
               {cv.title.trim() ? <Text style={st.heroS} numberOfLines={2}>{cv.title.trim()}</Text> : null}
             </View>
           </View>
         ) : (
           <View>
-            <Text style={st.heroSur}>Commencer</Text>
-            <Text style={st.heroT}>Créez votre CV en quelques minutes</Text>
-            <Text style={st.heroS}>4 modèles, 16 couleurs, PDF gratuit sans filigrane, aucune mention CVLibre sur votre CV. Vous pouvez aussi importer votre ancien CV.</Text>
+            <Text style={st.heroSur}>{L("Commencer", "Get started")}</Text>
+            <Text style={st.heroT}>{L("Créez votre CV en quelques minutes", "Build your resume in minutes")}</Text>
+            <Text style={st.heroS}>{L("4 modèles, 16 couleurs, PDF gratuit sans filigrane, aucune mention CVLibre sur votre CV. Vous pouvez aussi importer votre ancien CV.", "4 templates, 16 colors, free PDF or Word with no watermark, no CVLibre branding on your resume. You can also import your old resume.")}</Text>
           </View>
         )}
         {commence ? (
           <View style={{ gap: 10, marginTop: 16 }}>
-            <Bouton titre="Télécharger en PDF" onPress={() => router.push("/apercu")} style={{ backgroundColor: "#ffffff", borderColor: "#ffffff" }} type="contour" couleurTexte="#1f4fd8" />
-            <Bouton titre="Modifier mon CV" onPress={() => router.push("/cv")} style={{ backgroundColor: "transparent", borderWidth: 2, borderColor: "rgba(255,255,255,0.7)" }} type="contour" couleurTexte={C.blanc} />
-            <Bouton titre="+ Créer un nouveau CV" type="lien" couleurTexte={C.blanc} onPress={nouveauCV} style={{ alignSelf: "center" }} />
+            <Bouton titre={L("Télécharger en PDF", "Download PDF or Word")} onPress={() => router.push("/apercu")} style={{ backgroundColor: "#ffffff", borderColor: "#ffffff" }} type="contour" couleurTexte="#1f4fd8" />
+            <Bouton titre={L("Modifier mon CV", "Edit my resume")} onPress={() => router.push("/cv")} style={{ backgroundColor: "transparent", borderWidth: 2, borderColor: "rgba(255,255,255,0.7)" }} type="contour" couleurTexte={C.blanc} />
+            <Bouton titre={L("+ Créer un nouveau CV", "+ Create a new resume")} type="lien" couleurTexte={C.blanc} onPress={nouveauCV} style={{ alignSelf: "center" }} />
           </View>
-        ) : <Bouton titre="Créer mon CV" onPress={() => router.push("/cv")} style={{ marginTop: 16, backgroundColor: "#ffffff", borderColor: "#ffffff" }} type="contour" couleurTexte="#1f4fd8" />}
+        ) : <Bouton titre={L("Créer mon CV", "Build my resume")} onPress={() => router.push("/cv")} style={{ marginTop: 16, backgroundColor: "#ffffff", borderColor: "#ffffff" }} type="contour" couleurTexte="#1f4fd8" />}
       </View>
 
       <View style={st.liste}>
-        <Ligne icone="offres" titre="Offres d'emploi" texte="Un emploi près de chez vous" onPress={() => interstitiel(() => router.push("/offres"))} />
+        <Ligne icone="offres" titre={L("Offres d'emploi", "Jobs")} texte={L("Un emploi près de chez vous", "Find a job near you")} onPress={() => interstitiel(() => router.push("/offres"))} />
         <View style={st.sep} />
-        <Ligne icone="lettre" titre="Lettre de motivation" texte={lettreCommencee(lettre) ? "Reprendre ma lettre" : "Avec l'aide de l'IA si vous voulez"} onPress={() => interstitiel(allerLettre)} />
+        <Ligne icone="lettre" titre={L("Lettre de motivation", "Cover letter")} texte={lettreCommencee(lettre) ? L("Reprendre ma lettre", "Continue my letter") : L("Avec l'aide de l'IA si vous voulez", "With AI help if you want")} onPress={() => interstitiel(allerLettre)} />
         <View style={st.sep} />
-        <Ligne icone="candidatures" titre="Mes candidatures" texte={nbRelance ? `${nbRelance} à relancer aujourd'hui` : "Un rappel le jour où relancer"} alerte={nbRelance > 0} onPress={() => interstitiel(() => router.push("/candidatures"))} />
+        <Ligne icone="candidatures" titre={L("Mes candidatures", "My applications")} texte={nbRelance ? L(`${nbRelance} à relancer aujourd'hui`, `${nbRelance} to follow up today`) : L("Un rappel le jour où relancer", "A reminder on the day to follow up")} alerte={nbRelance > 0} onPress={() => interstitiel(() => router.push("/candidatures"))} />
         <View style={st.sep} />
-        <Ligne icone="dossier" titre="Mes CV et lettres" texte="Gardés sur ce téléphone" onPress={() => router.push("/compte")} />
+        <Ligne icone="dossier" titre={L("Mes CV et lettres", "My resumes and letters")} texte={L("Gardés sur ce téléphone", "Saved on this phone")} onPress={() => router.push("/compte")} />
       </View>
 
       <Contact style={{ marginTop: 10 }} />

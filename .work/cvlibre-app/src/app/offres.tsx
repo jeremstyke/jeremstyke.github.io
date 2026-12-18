@@ -1,5 +1,6 @@
 // Offres d'emploi (17 déc 2026, demande de Jeremy) : les mêmes offres que cvlibre.com/offres-emploi/ (Careerjet et
 // La bonne alternance, via le serveur CVLibre). L'offre s'ouvre dans Safari ; « J'ai postulé » l'ajoute à Mes candidatures.
+import { L, EN, PAYS, PAGE } from "../lib/i18n";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Location from "expo-location";
 import * as WebBrowser from "expo-web-browser";
@@ -21,9 +22,11 @@ const CONTRATS: [string, string][] = [["", "Tous"], ["CDI", "CDI"], ["CDD", "CDD
 function depuis(iso: string) {
   const t = Date.parse(iso); if (!t) return "";
   const d = Math.floor((Date.now() - t) / 864e5);
+  if (EN) return d <= 0 ? "Posted today" : d === 1 ? "Posted yesterday" : "Posted " + d + " days ago";
   return d <= 0 ? "Publiée aujourd'hui" : d === 1 ? "Publiée hier" : "Publiée il y a " + d + " jours";
 }
 function salaireFr(s: string) {
+  if (EN) return String(s || "").replace(/^US\$/, "$");
   return String(s || "").replace(/ per hour/i, " de l'heure").replace(/ per year/i, " par an").replace(/ per month/i, " par mois").replace(/ per week/i, " par semaine").replace(/ per day/i, " par jour");
 }
 
@@ -34,21 +37,21 @@ function CarteOffre({ o }: { o: Offre }) {
   const court = desc.length > 260 ? desc.slice(0, 260).replace(/\s+\S*$/, "") + "..." : desc;
   const tags = [o.contrat, o.duree, salaireFr(o.salaire)].filter(Boolean);
   function postule() {
-    candidatures.ajouter({ co: o.entreprise || "Entreprise", job: o.titre, date: aujourdhui(), delay: 7, url: o.url, note: "", st: "envoyee" });
+    candidatures.ajouter({ co: o.entreprise || L("Entreprise", "Company"), job: o.titre, date: aujourdhui(), delay: 7, url: o.url, note: "", st: "envoyee" });
     setAjoutee(true); stat("offre_postule", "/offres");
-    Alert.alert("Ajoutée à Mes candidatures", "Vous aurez un rappel pour relancer dans 7 jours.", [{ text: "OK", style: "cancel" }, { text: "Voir", onPress: () => router.push("/candidatures") }]);
+    Alert.alert(L("Ajoutée à Mes candidatures", "Added to My applications"), L("Vous aurez un rappel pour relancer dans 7 jours.", "You will get a reminder to follow up in 7 days."), [{ text: "OK", style: "cancel" }, { text: L("Voir", "View"), onPress: () => router.push("/candidatures") }]);
   }
   return (
     <View style={st.carte}>
       <Text style={st.titre}>{o.titre}</Text>
-      <Text style={st.meta}>{[o.entreprise, o.lieu].filter(Boolean).join(" · ") || "Entreprise non précisée"}</Text>
+      <Text style={st.meta}>{[o.entreprise, o.lieu].filter(Boolean).join(" · ") || L("Entreprise non précisée", "Company not specified")}</Text>
       {tags.length ? <View style={st.tags}>{tags.map((t) => <Text key={t} style={st.tag}>{t}</Text>)}</View> : null}
       {desc ? <Text style={st.desc}>{ouvert ? desc : court}</Text> : null}
-      {desc.length > 260 ? <Pressable onPress={() => setOuvert(!ouvert)} hitSlop={6}><Text style={st.lien}>{ouvert ? "Réduire" : "Lire la suite"}</Text></Pressable> : null}
+      {desc.length > 260 ? <Pressable onPress={() => setOuvert(!ouvert)} hitSlop={6}><Text style={st.lien}>{ouvert ? L("Réduire", "Show less") : L("Lire la suite", "Read more")}</Text></Pressable> : null}
       {o.date ? <Text style={st.date}>{depuis(o.date)}</Text> : null}
       <View style={{ flexDirection: "row", gap: 10, marginTop: 12 }}>
-        <Bouton titre="Voir l'offre" onPress={() => { stat("offre_clic", "/offres"); WebBrowser.openBrowserAsync(o.url, { presentationStyle: WebBrowser.WebBrowserPresentationStyle.PAGE_SHEET, controlsColor: "#1f4fd8", dismissButtonStyle: "close" }).catch(() => {}); }} style={{ flex: 1 }} />
-        <Bouton titre={ajoutee ? "Ajoutée" : "J'ai postulé"} type="contour" desactive={ajoutee} onPress={postule} style={{ flex: 1 }} />
+        <Bouton titre={L("Voir l'offre", "View job")} onPress={() => { stat("offre_clic", "/offres"); WebBrowser.openBrowserAsync(o.url, { presentationStyle: WebBrowser.WebBrowserPresentationStyle.PAGE_SHEET, controlsColor: "#1f4fd8", dismissButtonStyle: "close" }).catch(() => {}); }} style={{ flex: 1 }} />
+        <Bouton titre={ajoutee ? L("Ajoutée", "Added") : L("J'ai postulé", "I applied")} type="contour" desactive={ajoutee} onPress={postule} style={{ flex: 1 }} />
       </View>
     </View>
   );
@@ -76,56 +79,64 @@ export default function Offres() {
     setGeo(true); setMsg("");
     try {
       const { status } = await Location.requestForegroundPermissionsAsync();
-      if (status !== "granted") { setMsg("Position refusée. Vous pouvez l'autoriser dans Réglages > CVLibre > Position, ou taper votre ville."); setGeo(false); return; }
+      if (status !== "granted") { setMsg(L("Position refusée. Vous pouvez l'autoriser dans Réglages > CVLibre > Position, ou taper votre ville.", "Location denied. You can allow it in Settings > CVLibre > Location, or type your city.")); setGeo(false); return; }
       const pos = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
+      if (EN) {
+        // 1.4 : aux États-Unis, la ville vient de BigDataCloud (gratuit, sans clé), comme sur cvlibre.com/en/jobs/.
+        const r = await fetch("https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=" + pos.coords.latitude.toFixed(3) + "&longitude=" + pos.coords.longitude.toFixed(3) + "&localityLanguage=en");
+        const j = await r.json();
+        const v = j && (j.city || j.locality), s = j && /^US-/.test(j.principalSubdivisionCode || "") ? String(j.principalSubdivisionCode).slice(3) : "";
+        if (v) { setVille(v + (s ? ", " + s : "")); stat("offre_geo", "/offres"); } else setMsg("City not found at this location. Type your city.");
+      } else {
       const r = await fetch("https://geo.api.gouv.fr/communes?lat=" + pos.coords.latitude.toFixed(3) + "&lon=" + pos.coords.longitude.toFixed(3) + "&fields=nom&format=json");
       const j = await r.json();
       if (Array.isArray(j) && j[0] && j[0].nom) { setVille(j[0].nom); stat("offre_geo", "/offres"); }
       else setMsg("Ville introuvable à cette position. Tapez votre ville.");
-    } catch { setMsg("Position indisponible. Tapez votre ville."); }
+      }
+    } catch { setMsg(L("Position indisponible. Tapez votre ville.", "Location unavailable. Type your city.")); }
     setGeo(false);
   }
 
   async function chercher(p: number) {
-    if (!q.trim() && !ville.trim()) { setMsg("Indiquez un métier ou une ville."); return; }
+    if (!q.trim() && !ville.trim()) { setMsg(L("Indiquez un métier ou une ville.", "Enter a job title or a city.")); return; }
     setCharge(true); setMsg(""); setCherche(true);
     if (p === 0) { stat("offre_recherche", "/offres"); }
     if (p === 0) AsyncStorage.setItem(CLE, JSON.stringify({ q, ville, contrat })).catch(() => {});
     try {
-      const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json", Origin: "https://cvlibre.com" }, body: JSON.stringify({ q: q.trim(), ville: ville.trim(), contrat, page: p }) });
+      const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json", Origin: "https://cvlibre.com" }, body: JSON.stringify(EN ? { q: q.trim(), ville: ville.trim(), contrat: "", page: p, lang: "en", cc: "US" } : { q: q.trim(), ville: ville.trim(), contrat, page: p }) });
       const j = await r.json();
       const liste: Offre[] = Array.isArray(j.offres) ? j.offres.filter((o: any) => o && o.titre && o.url) : [];
       setOffres(p === 0 ? liste : [...offres, ...liste.filter((o) => !offres.some((x) => x.id === o.id))]);
       setPage(p); setFin(liste.length < 10);
-      if (p === 0 && !liste.length) setMsg(j.error ? "La recherche n'a pas marché cette fois. Réessayez." : "Aucune offre trouvée. Essayez un autre métier ou une ville proche.");
-    } catch { setMsg("Connexion impossible. Vérifiez votre connexion et réessayez."); }
+      if (p === 0 && !liste.length) setMsg(j.error ? L("La recherche n'a pas marché cette fois. Réessayez.", "The search did not work this time. Please try again.") : L("Aucune offre trouvée. Essayez un autre métier ou une ville proche.", "No jobs found. Try another job title or a nearby city."));
+    } catch { setMsg(L("Connexion impossible. Vérifiez votre connexion et réessayez.", "Unable to connect. Check your connection and try again.")); }
     setCharge(false);
   }
 
   return (
     <ScrollView style={{ backgroundColor: C.fond }} contentContainerStyle={{ padding: 20, paddingBottom: ins.bottom + 80 }} keyboardShouldPersistTaps="handled">
-      <Text style={st.intro}>Des offres d'emploi partout en France, mises à jour chaque jour.</Text>
-      <Champ label="Métier" placeholder="Ex. Vendeuse, Comptable, Cariste" value={q} onChangeText={setQ} returnKeyType="search" onSubmitEditing={() => chercher(0)} autoCorrect={false} />
-      <Champ label="Ville" placeholder="Ex. Lyon" value={ville} onChangeText={setVille} returnKeyType="search" onSubmitEditing={() => chercher(0)} autoCorrect={false} />
+      <Text style={st.intro}>{L("Des offres d'emploi partout en France, mises à jour chaque jour.", "Job openings across the United States, updated every day.")}</Text>
+      <Champ label={L("Métier", "Job title")} placeholder={L("Ex. Vendeuse, Comptable, Cariste", "E.g. Cashier, Accountant, Warehouse Associate")} value={q} onChangeText={setQ} returnKeyType="search" onSubmitEditing={() => chercher(0)} autoCorrect={false} />
+      <Champ label={L("Ville", "City or ZIP code")} placeholder={L("Ex. Lyon", "E.g. Austin, TX")} value={ville} onChangeText={setVille} returnKeyType="search" onSubmitEditing={() => chercher(0)} autoCorrect={false} />
       <Pressable accessibilityRole="button" onPress={autourDeMoi} disabled={geo} hitSlop={6} style={{ alignSelf: "flex-start", marginTop: -6, marginBottom: 14, flexDirection: "row", alignItems: "center", gap: 6 }}>
-        {geo ? <ActivityIndicator size="small" color={C.bleu} /> : null}<Text style={st.lien}>📍 Autour de moi</Text>
+        {geo ? <ActivityIndicator size="small" color={C.bleu} /> : null}<Text style={st.lien}>{L("📍 Autour de moi", "📍 Near me")}</Text>
       </Pressable>
-      <Text style={st.label}>Contrat</Text>
+      {EN ? null : <><Text style={st.label}>Contrat</Text>
       <View style={st.puces}>
         {CONTRATS.map(([v, l]) => (
           <Pressable key={v} accessibilityRole="button" accessibilityState={{ selected: contrat === v }} onPress={() => setContrat(v)} style={[st.puce, contrat === v && st.puceOn]}>
             <Text style={[st.puceT, contrat === v && { color: C.blanc }]}>{l}</Text>
           </Pressable>
         ))}
-      </View>
-      <Bouton titre="Rechercher" onPress={() => chercher(0)} charge={charge && page === 0} style={{ marginTop: 6 }} />
+      </View></>}
+      <Bouton titre={L("Rechercher", "Search")} onPress={() => chercher(0)} charge={charge && page === 0} style={{ marginTop: 6 }} />
       {msg ? <Text style={st.msg}>{msg}</Text> : null}
-      {offres.length ? <Text style={st.nb}>{offres.length} offre{offres.length > 1 ? "s" : ""}</Text> : null}
+      {offres.length ? <Text style={st.nb}>{offres.length} {EN ? (offres.length > 1 ? "jobs" : "job") : "offre" + (offres.length > 1 ? "s" : "")}</Text> : null}
       {/* 17 déc 2026 (Jeremy) : un pavé pub 300 x 250 toutes les 5 offres */}
       {offres.map((o, i) => <View key={o.id}><CarteOffre o={o} />{(i + 1) % 5 === 0 && i < offres.length - 1 ? <View style={{ marginTop: 16 }}><PavePub /></View> : null}</View>)}
-      {offres.length && !fin ? <Bouton titre="Voir plus d'offres" type="contour" onPress={() => chercher(page + 1)} charge={charge && page >= 0 && offres.length > 0} style={{ marginTop: 6 }} /> : null}
+      {offres.length && !fin ? <Bouton titre={L("Voir plus d'offres", "Show more jobs")} type="contour" onPress={() => chercher(page + 1)} charge={charge && page >= 0 && offres.length > 0} style={{ marginTop: 6 }} /> : null}
       {charge && !offres.length && cherche ? <ActivityIndicator style={{ marginTop: 20 }} color={C.bleu} /> : null}
-      {offres.length ? <Text style={st.source}>Offres fournies par Careerjet et La bonne alternance. CVLibre ne recrute pas et ne trie pas les candidatures.</Text> : null}
+      {offres.length ? <Text style={st.source}>{L("Offres fournies par Careerjet et La bonne alternance. CVLibre ne recrute pas et ne trie pas les candidatures.", "Jobs provided by Careerjet. CVLibre is not the employer and does not screen applications.")}</Text> : null}
     </ScrollView>
   );
 }

@@ -1,4 +1,5 @@
 // Aperçu du CV et téléchargement en PDF (partage : e-mail, WhatsApp, Fichiers...)
+import { L, EN, PAYS, PAGE } from "../lib/i18n";
 import * as Print from "expo-print";
 import { demanderNom, partagerPdf } from "../lib/pdf";
 import { stat } from "../lib/stats";
@@ -20,23 +21,23 @@ export default function Apercu() {
   const [err, setErr] = useState(""), [wordC, setWordC] = useState(false);
   const html = useMemo(() => cvHtml(cv, "apercu"), [cv]);
   async function pdf() {
-    const nom = await demanderNom("Enregistrer mon CV", ("CV " + cv.name.trim()).trim());
+    const nom = await demanderNom(L("Enregistrer mon CV", "Save my resume"), (L("CV ", "Resume ") + cv.name.trim()).trim());
     if (nom === null) return;
     setCharge(true); setErr("");
     try {
-      const { uri } = await Print.printToFileAsync({ html: cvHtml(cv, "pdf"), width: 595, height: 842 });
-      await partagerPdf(uri, nom, "Mon CV"); stat("pdf", "/cv");
-    } catch (e: any) { setErr("Le PDF n'a pas pu être créé. Réessayez. (" + String(e?.message || e).slice(0, 80) + ")"); }
+      const { uri } = await Print.printToFileAsync({ html: cvHtml(cv, "pdf"), width: PAGE.width, height: PAGE.height });
+      await partagerPdf(uri, nom, L("Mon CV", "My resume")); stat("pdf", "/cv");
+    } catch (e: any) { setErr(L("Le PDF n'a pas pu être créé. Réessayez. (", "The PDF could not be created. Please try again. (") + String(e?.message || e).slice(0, 80) + ")"); }
     setCharge(false);
   }
   // Export Word (gratuit).
   async function word() {
     
-    const nom = await demanderNom("Enregistrer mon CV", ("CV " + cv.name.trim()).trim());
+    const nom = await demanderNom(L("Enregistrer mon CV", "Save my resume"), (L("CV ", "Resume ") + cv.name.trim()).trim());
     if (nom === null) return;
     setWordC(true);
-    try { await partagerWord(cvDocx(cv), nom, "Mon CV"); stat("word", "/cv"); }
-    catch (e: any) { setErr("Le fichier Word n'a pas pu être créé. Réessayez. (" + String(e?.message || e).slice(0, 80) + ")"); }
+    try { await partagerWord(cvDocx(cv), nom, L("Mon CV", "My resume")); stat("word", "/cv"); }
+    catch (e: any) { setErr(L("Le fichier Word n'a pas pu être créé. Réessayez. (", "The Word file could not be created. Please try again. (") + String(e?.message || e).slice(0, 80) + ")"); }
     setWordC(false);
   }
   return (
@@ -45,7 +46,7 @@ export default function Apercu() {
       <View style={{ padding: 16, paddingBottom: ins.bottom + 12 }}>
         {err ? <Aide style={{ marginBottom: 8 }}>{err}</Aide> : null}
         <View style={{ flexDirection: "row", gap: 10 }}>
-          <Bouton titre="Télécharger en PDF" onPress={pdf} charge={charge} style={{ flex: 2 }} />
+          <Bouton titre={L("Télécharger en PDF", "Download PDF")} onPress={pdf} charge={charge} style={{ flex: 2 }} />
           <Bouton titre="Word" type="contour" onPress={word} charge={wordC} style={{ flex: 1 }} />
         </View>
       </View>

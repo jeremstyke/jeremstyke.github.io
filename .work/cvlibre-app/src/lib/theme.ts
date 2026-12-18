@@ -1,5 +1,6 @@
 // Couleurs de CVLibre (mêmes que le site)
 // Mode sombre (1.3, 16 déc 2026) : l'appli suit le réglage de l'iPhone. L'aperçu du CV et le PDF restent toujours blancs.
+import { L, EN, PAYS, PAGE } from "./i18n";
 import { Appearance } from "react-native";
 const CLAIR = {
   encre: "#172033", encre2: "#4a5568", gris: "#6b7385",
@@ -37,4 +38,5 @@ export const R = 14;
 export const COULEURS_TOUTES: [string, string][] = [["#1f4fd8", "Bleu"], ["#1e3a8a", "Marine"], ["#155e75", "Pétrole"], ["#4338ca", "Indigo"], ["#6d28d9", "Violet"], ["#0f766e", "Vert"], ["#047857", "Émeraude"], ["#14532d", "Sapin"], ["#a16207", "Or"], ["#b45309", "Ambre"], ["#c2410c", "Brique"], ["#be185d", "Framboise"], ["#9d174d", "Prune"], ["#7f1d1d", "Bordeaux"], ["#374151", "Ardoise"], ["#111827", "Noir"]];
 export const COULEURS_GRATUITES = ["Bleu", "Vert", "Ardoise", "Noir"];
 // 16 déc 2026 (Jeremy) : les 16 couleurs, toutes gratuites, comme sur le site.
-export const COULEURS: [string, string][] = COULEURS_TOUTES;
+const COUL_EN: Record<string, string> = { Bleu: "Blue", Marine: "Navy", "Pétrole": "Teal", Indigo: "Indigo", Violet: "Purple", Vert: "Green", "Émeraude": "Emerald", Sapin: "Forest", Or: "Gold", Ambre: "Amber", Brique: "Brick", Framboise: "Raspberry", Prune: "Plum", Bordeaux: "Burgundy", Ardoise: "Slate", Noir: "Black" };
+export const COULEURS: [string, string][] = COULEURS_TOUTES.map(([c, n]) => [c, EN ? COUL_EN[n] || n : n]);

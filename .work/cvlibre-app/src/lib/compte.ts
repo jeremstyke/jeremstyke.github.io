@@ -1,6 +1,7 @@
 // Compte CVLibre facultatif (16 déc 2026, version 1.2) : le même compte que sur cvlibre.com.
 // Connexion par code à 6 chiffres reçu par e-mail (fonction cvlibre-code), sans mot de passe.
 // Sert à retrouver ses candidatures sur le site et à recevoir le rappel de relance par e-mail. Le CV et les lettres restent sur le téléphone.
+import { L, EN, PAYS, PAGE } from "./i18n";
 import "react-native-url-polyfill/auto";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { createClient, type User } from "@supabase/supabase-js";
@@ -17,7 +18,7 @@ async function code(body: any) {
 }
 // "" si tout va bien, sinon une raison : trop, reseau, erreur, code, expire...
 export async function envoyerCode(email: string) {
-  try { const { r } = await code({ action: "envoyer", email: email.trim() }); return r.status === 429 ? "trop" : r.ok ? "" : "erreur"; } catch { return "reseau"; }
+  try { const { r } = await code(EN ? { action: "envoyer", email: email.trim(), lang: "en" } : { action: "envoyer", email: email.trim() }); return r.status === 429 ? "trop" : r.ok ? "" : "erreur"; } catch { return "reseau"; }
 }
 export async function verifierCode(email: string, c: string) {
   try {

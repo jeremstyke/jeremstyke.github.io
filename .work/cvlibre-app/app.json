@@ -2,7 +2,7 @@
   "expo": {
     "name": "CVLibre",
     "slug": "cvlibre",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "scheme": "cvlibre",
@@ -21,7 +21,7 @@
         "NSCameraUsageDescription": "L'appareil photo sert à photographier votre ancien CV pour remplir le formulaire.",
         "NSPhotoLibraryUsageDescription": "Vos photos servent à ajouter votre photo de CV ou une image de votre ancien CV.",
         "ITSAppUsesNonExemptEncryption": false,
-        "CFBundleDevelopmentRegion": "fr",
+        "CFBundleDevelopmentRegion": "en",
         "UISupportedInterfaceOrientations~ipad": [
           "UIInterfaceOrientationPortrait",
           "UIInterfaceOrientationPortraitUpsideDown",
@@ -75,11 +75,24 @@
           "isAndroidBackgroundLocationEnabled": false
         }
       ],
-      "expo-web-browser"
+      "expo-web-browser",
+      [
+        "expo-localization",
+        {
+          "supportedLocales": [
+            "fr",
+            "en"
+          ]
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": false
     },
-    "owner": "folka"
+    "owner": "folka",
+    "locales": {
+      "fr": "./locales/fr.json",
+      "en": "./locales/en.json"
+    }
   }
 }

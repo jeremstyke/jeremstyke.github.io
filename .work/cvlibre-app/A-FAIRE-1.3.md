@@ -25,3 +25,16 @@
 - Une fois acheté : plus aucune pub (bannières, pavés, interstitiel). Bouton « Restaurer mes achats » obligatoire.
 - Le CV reste 100 % gratuit : on vend seulement la suppression de la pub, rien d'autre n'est payant.
 - Côté Jeremy avant le code : accord Apps payantes + banque + fiscalité, puis créer l'achat dans App Store Connect.
+
+## Prochain build (1.4) : appli en anglais (17 déc 2026, Jeremy)
+- Appli bilingue : anglais si l'iPhone est en anglais, sinon français (i18n de tous les textes).
+- Fiche App Store en anglais (US/UK) : nom, sous-titre, description, mots-clés, captures en anglais.
+- IA : envoyer lang "en" + cc "US" à srv/ai.tsx comme le site /en/.
+- Stats : compter la langue de l'appli dans chaque événement.
+- Avec l'achat Sans pub à 0,99 € si on le fait dans la même version.
+
+## 1.4.0 lancée le 18 déc 2026 (1h55) : appli bilingue
+- Français si l'iPhone est en français, anglais pour toutes les autres langues (src/lib/i18n.ts, expo-localization, supportedLocales fr et en, textes des autorisations traduits dans locales/).
+- En anglais : CV et lettre au format Letter, titres du CV en anglais, lettre à l'américaine (Dear Hiring Manager), dates MM/JJ/AAAA, offres d'emploi des États-Unis (lang en, cc US) avec « Near me » (BigDataCloud), IA en anglais, code de connexion envoyé en anglais.
+- Stats : en anglais, les écrans sont comptés sous /en/... (ref app_ios), pour les voir à part dans le bilan.
+- Reste à faire par Jeremy : fiche App Store en anglais (U.S.) et captures en anglais.

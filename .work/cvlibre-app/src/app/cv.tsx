@@ -1,4 +1,5 @@
 // Le formulaire du CV : import d'un ancien CV, coordonnées, expériences, diplômes, compétences, langues, loisirs
+import { L, EN, PAYS, PAGE } from "../lib/i18n";
 import * as DocumentPicker from "expo-document-picker";
 import * as ImagePicker from "expo-image-picker";
 import { ImageManipulator, SaveFormat } from "expo-image-manipulator";
@@ -22,7 +23,7 @@ async function reduire(uri: string, w?: number) {
 }
 
 // Niveaux de langue proposés (choix en un geste au lieu d'un texte libre).
-const NIVEAUX = ["Langue maternelle", "Bilingue", "Courant", "Intermédiaire", "Notions"];
+const NIVEAUX = EN ? ["Native", "Bilingual", "Fluent", "Intermediate", "Basic"] : ["Langue maternelle", "Bilingue", "Courant", "Intermédiaire", "Notions"];
 
 export default function EcranCV() {
   useColorScheme(); // redessine l'écran quand le mode sombre change
@@ -42,23 +43,23 @@ export default function EcranCV() {
         if (r.canceled || !r.assets?.[0]) return;
         const a = r.assets[0];
         if ((a.mimeType || "").includes("pdf") || a.name.toLowerCase().endsWith(".pdf")) {
-          if ((a.size || 0) > 4_000_000) { setMsg("Ce PDF est trop lourd (4 Mo au maximum)."); return; }
+          if ((a.size || 0) > 4_000_000) { setMsg(L("Ce PDF est trop lourd (4 Mo au maximum).", "This PDF is too large (4 MB maximum).")); return; }
           file = { type: "application/pdf", data: await new File(a.uri).base64() };
         } else file = { type: "image/jpeg", data: await reduire(a.uri) };
       } else {
         const p = await ImagePicker.requestCameraPermissionsAsync();
-        if (!p.granted) { setMsg("Autorisez l'appareil photo dans les Réglages pour photographier votre CV."); return; }
+        if (!p.granted) { setMsg(L("Autorisez l'appareil photo dans les Réglages pour photographier votre CV.", "Allow the camera in Settings to take a photo of your resume.")); return; }
         const r = await ImagePicker.launchCameraAsync({ mediaTypes: ["images"], quality: 1 });
         if (r.canceled || !r.assets?.[0]) return;
         file = { type: "image/jpeg", data: await reduire(r.assets[0].uri, r.assets[0].width) };
       }
-      setLecture(true); setMsg("Lecture de votre CV, 5 à 15 secondes...");
+      setLecture(true); setMsg(L("Lecture de votre CV, 5 à 15 secondes...", "Reading your resume, 5 to 15 seconds..."));
       const res = await lireAncienCV(file, cvStore.get());
       setLecture(false);
-      if (res.error || !res.cv) { setMsg(res.error || "La lecture n'a pas marché."); return; }
+      if (res.error || !res.cv) { setMsg(res.error || L("La lecture n'a pas marché.", "Reading failed.")); return; }
       avant.current = cvStore.get(); cvStore.set(res.cv); setAnnulable(true);
-      setMsg("C'est rempli. Relisez tout et corrigez : la lecture automatique peut se tromper." + (typeof res.left === "number" ? ` Il vous reste ${res.left} essai${res.left > 1 ? "s" : ""} aujourd'hui.` : ""));
-    } catch { setLecture(false); setMsg("Impossible de lire ce fichier. Essayez un PDF ou une photo nette."); }
+      setMsg(L("C'est rempli. Relisez tout et corrigez : la lecture automatique peut se tromper.", "Done. Read everything and fix it: automatic reading can make mistakes.") + (typeof res.left === "number" ? L(` Il vous reste ${res.left} essai${res.left > 1 ? "s" : ""} aujourd'hui.`, ` You have ${res.left} ${res.left > 1 ? "tries" : "try"} left today.`) : ""));
+    } catch { setLecture(false); setMsg(L("Impossible de lire ce fichier. Essayez un PDF ou une photo nette.", "Unable to read this file. Try a PDF or a sharp photo.")); }
   }
 
   async function photoProfil() {
@@ -77,18 +78,18 @@ export default function EcranCV() {
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined} keyboardVerticalOffset={90}>
       <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 24 }} keyboardShouldPersistTaps="handled">
         <Carte style={{ borderColor: C.bleu, backgroundColor: C.bleuPale }}>
-          <Text style={{ fontSize: 19, fontWeight: "800", color: C.encre }}>Vous avez déjà un CV ? Importez-le</Text>
-          <Aide style={{ marginBottom: 12 }}>Il est lu automatiquement et remplit les cases. Gratuit, 10 fois par jour. Votre ancien CV est lu par une IA, puis il n'est pas conservé.</Aide>
-          <Bouton titre="Choisir un PDF ou une image" onPress={() => importer("fichier")} charge={lecture} />
-          <Bouton titre="Photographier mon CV" type="contour" onPress={() => importer("photo")} desactive={lecture} style={{ marginTop: 10 }} />
+          <Text style={{ fontSize: 19, fontWeight: "800", color: C.encre }}>{L("Vous avez déjà un CV ? Importez-le", "Already have a resume? Import it")}</Text>
+          <Aide style={{ marginBottom: 12 }}>{L("Il est lu automatiquement et remplit les cases. Gratuit, 10 fois par jour. Votre ancien CV est lu par une IA, puis il n'est pas conservé.", "It is read automatically and fills in the form. Free, 10 times a day. Your old resume is read by an AI, then it is not kept.")}</Aide>
+          <Bouton titre={L("Choisir un PDF ou une image", "Choose a PDF or an image")} onPress={() => importer("fichier")} charge={lecture} />
+          <Bouton titre={L("Photographier mon CV", "Take a photo of my resume")} type="contour" onPress={() => importer("photo")} desactive={lecture} style={{ marginTop: 10 }} />
           {msg ? <Aide style={{ marginTop: 10, color: C.encre }}>{msg}</Aide> : null}
-          {annulable ? <Bouton titre="Annuler l'import" type="lien" onPress={() => { if (avant.current) cvStore.set(avant.current); setAnnulable(false); setMsg("Votre CV d'avant est de retour."); }} /> : null}
+          {annulable ? <Bouton titre={L("Annuler l'import", "Undo the import")} type="lien" onPress={() => { if (avant.current) cvStore.set(avant.current); setAnnulable(false); setMsg(L("Votre CV d'avant est de retour.", "Your previous resume is back.")); }} /> : null}
         </Carte>
 
         <Carte>
-          <Text style={{ fontSize: 17, fontWeight: "800", color: C.encre, marginBottom: 10 }}>Modèle</Text>
+          <Text style={{ fontSize: 17, fontWeight: "800", color: C.encre, marginBottom: 10 }}>{L("Modèle", "Template")}</Text>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 12 }}>
-            {TEMPLATES.map(([k, n]) => { const verrou = false; return (
+            {TEMPLATES.map(([k, n0]) => { const verrou = false; const n = EN ? ({ classique: "Classic", moderne: "Modern", sobre: "Simple", chrono: "Timeline" } as Record<string, string>)[k] || n0 : n0; return (
               <Pressable key={k} accessibilityRole="button" accessibilityLabel={n + (verrou ? ", premium, se débloque avec une vidéo" : "")} accessibilityState={{ selected: cv.tpl === k }} onPress={() => maj({ tpl: k })} style={{ paddingHorizontal: 16, minHeight: 42, justifyContent: "center", borderRadius: 21, marginRight: 8, borderWidth: 2, borderColor: C.bleu, backgroundColor: cv.tpl === k ? C.bleuFond : C.carte }}>
                 <Text style={{ color: cv.tpl === k ? C.blanc : C.bleu, fontWeight: "700", fontSize: 15 }}>{verrou ? "🔒 " : ""}{n}</Text>
               </Pressable>
@@ -96,90 +97,90 @@ export default function EcranCV() {
           </ScrollView>
           <View style={{ flexDirection: "row", gap: 8, flexWrap: "wrap" }}>
             {COULEURS.map(([c, n]) => { const verrou = false; return (
-              <Pressable key={c} accessibilityRole="button" accessibilityLabel={"Couleur " + n + (verrou ? ", premium, se débloque avec une vidéo" : "")} accessibilityState={{ selected: cv.accent === c }} onPress={() => maj({ accent: c })} style={{ width: 34, height: 34, borderRadius: 17, backgroundColor: c, borderWidth: cv.accent === c ? 3 : 0, borderColor: C.encre, alignItems: "center", justifyContent: "center", opacity: verrou ? 0.55 : 1 }}>{verrou ? <Text style={{ fontSize: 12 }}>🔒</Text> : null}</Pressable>
+              <Pressable key={c} accessibilityRole="button" accessibilityLabel={L("Couleur ", "Color ") + n + (verrou ? ", premium, se débloque avec une vidéo" : "")} accessibilityState={{ selected: cv.accent === c }} onPress={() => maj({ accent: c })} style={{ width: 34, height: 34, borderRadius: 17, backgroundColor: c, borderWidth: cv.accent === c ? 3 : 0, borderColor: C.encre, alignItems: "center", justifyContent: "center", opacity: verrou ? 0.55 : 1 }}>{verrou ? <Text style={{ fontSize: 12 }}>🔒</Text> : null}</Pressable>
             ); })}
           </View>
         </Carte>
 
-        <Section titre="1. Vos coordonnées" ouvert>
+        <Section titre={L("1. Vos coordonnées", "1. Contact details")} ouvert>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 14, marginBottom: 14 }}>
             {cv.photo ? <Image source={{ uri: cv.photo }} style={{ width: 64, height: 64, borderRadius: 32 }} /> : <View style={{ width: 64, height: 64, borderRadius: 32, backgroundColor: C.champ }} />}
-            <Bouton titre={cv.photo ? "Changer la photo" : "Ajouter une photo"} type="contour" onPress={photoProfil} style={{ flex: 1, minHeight: 44 }} />
+            <Bouton titre={cv.photo ? L("Changer la photo", "Change photo") : L("Ajouter une photo", "Add a photo")} type="contour" onPress={photoProfil} style={{ flex: 1, minHeight: 44 }} />
           </View>
-          {cv.photo ? <Bouton titre="Retirer la photo" type="lien" onPress={() => maj({ photo: "" })} /> : null}
-          <Champ label="Prénom et nom" value={cv.name} onChangeText={(v) => maj({ name: v })} placeholder="Ex. Camille Martin" textContentType="name" />
-          <Champ label="Poste visé" value={cv.title} onChangeText={(v) => maj({ title: v })} placeholder="Ex. Vendeuse, Comptable, Cariste" />
-          <Champ label="E-mail" value={cv.email} onChangeText={(v) => maj({ email: v })} placeholder="Ex. camille.martin@gmail.com" keyboardType="email-address" autoCapitalize="none" textContentType="emailAddress" />
-          <Champ label="Téléphone" value={cv.phone} onChangeText={(v) => maj({ phone: v })} placeholder="Ex. 06 12 34 56 78" keyboardType="phone-pad" textContentType="telephoneNumber" />
-          <Champ label="Ville" value={cv.city} onChangeText={(v) => maj({ city: v })} placeholder="Ex. Lyon" aide="Inutile de mettre votre adresse complète." />
-          <Champ label="Lien LinkedIn (facultatif)" value={cv.link} onChangeText={(v) => maj({ link: v })} placeholder="Ex. linkedin.com/in/camille-martin" autoCapitalize="none" />
+          {cv.photo ? <Bouton titre={L("Retirer la photo", "Remove photo")} type="lien" onPress={() => maj({ photo: "" })} /> : null}
+          <Champ label={L("Prénom et nom", "Full name")} value={cv.name} onChangeText={(v) => maj({ name: v })} placeholder={L("Ex. Camille Martin", "E.g. Jordan Taylor")} textContentType="name" />
+          <Champ label={L("Poste visé", "Target job title")} value={cv.title} onChangeText={(v) => maj({ title: v })} placeholder={L("Ex. Vendeuse, Comptable, Cariste", "E.g. Cashier, Accountant, Forklift Operator")} />
+          <Champ label="E-mail" value={cv.email} onChangeText={(v) => maj({ email: v })} placeholder={L("Ex. camille.martin@gmail.com", "E.g. jordan.taylor@gmail.com")} keyboardType="email-address" autoCapitalize="none" textContentType="emailAddress" />
+          <Champ label={L("Téléphone", "Phone")} value={cv.phone} onChangeText={(v) => maj({ phone: v })} placeholder={L("Ex. 06 12 34 56 78", "E.g. (555) 123-4567")} keyboardType="phone-pad" textContentType="telephoneNumber" />
+          <Champ label={L("Ville", "City and state")} value={cv.city} onChangeText={(v) => maj({ city: v })} placeholder={L("Ex. Lyon", "E.g. Austin, TX")} aide={L("Inutile de mettre votre adresse complète.", "No need for your full street address.")} />
+          <Champ label={L("Lien LinkedIn (facultatif)", "LinkedIn link (optional)")} value={cv.link} onChangeText={(v) => maj({ link: v })} placeholder={L("Ex. linkedin.com/in/camille-martin", "E.g. linkedin.com/in/jordan-taylor")} autoCapitalize="none" />
         </Section>
 
-        <Section titre="2. En quelques mots" ouvert>
-          <Champ label="Présentez-vous en 2 ou 3 phrases" value={cv.summary} onChangeText={(v) => maj({ summary: v })} multiline placeholder="Ex. Vendeuse depuis 3 ans, j'aime le contact client. Je cherche un CDI dans le commerce." />
+        <Section titre={L("2. En quelques mots", "2. Summary")} ouvert>
+          <Champ label={L("Présentez-vous en 2 ou 3 phrases", "Describe yourself in 2 or 3 sentences")} value={cv.summary} onChangeText={(v) => maj({ summary: v })} multiline placeholder={L("Ex. Vendeuse depuis 3 ans, j'aime le contact client. Je cherche un CDI dans le commerce.", "E.g. Sales associate with 3 years of experience who enjoys helping customers. Looking for a full-time retail job.")} />
         </Section>
 
-        <Section titre="3. Vos expériences" ouvert>
+        <Section titre={L("3. Vos expériences", "3. Work experience")} ouvert>
           {cv.exp.map((e, i) => (
             <View key={i} style={{ borderTopWidth: i ? 1 : 0, borderColor: C.trait, paddingTop: i ? 14 : 0 }}>
-              <Champ label="Poste" value={e.role} onChangeText={(v) => majListe("exp", i, "role", v)} placeholder="Ex. Vendeur, Serveuse" />
-              <Champ label="Entreprise" value={e.company} onChangeText={(v) => majListe("exp", i, "company", v)} placeholder="Ex. Carrefour" />
-              <Champ label="Ville" value={e.city} onChangeText={(v) => majListe("exp", i, "city", v)} placeholder="Ex. Lyon" />
+              <Champ label={L("Poste", "Job title")} value={e.role} onChangeText={(v) => majListe("exp", i, "role", v)} placeholder={L("Ex. Vendeur, Serveuse", "E.g. Sales Associate, Server")} />
+              <Champ label={L("Entreprise", "Company")} value={e.company} onChangeText={(v) => majListe("exp", i, "company", v)} placeholder={L("Ex. Carrefour", "E.g. Riverside Market")} />
+              <Champ label={L("Ville", "City")} value={e.city} onChangeText={(v) => majListe("exp", i, "city", v)} placeholder={L("Ex. Lyon", "E.g. Austin, TX")} />
               <View style={{ flexDirection: "row", gap: 10 }}>
-                <View style={{ flex: 1 }}><Champ label="Début" value={e.from} onChangeText={(v) => majListe("exp", i, "from", v)} placeholder="Ex. 2022" /></View>
-                <View style={{ flex: 1 }}><Champ label="Fin" value={e.to} onChangeText={(v) => majListe("exp", i, "to", v)} placeholder="Ex. Aujourd'hui" /></View>
+                <View style={{ flex: 1 }}><Champ label={L("Début", "Start")} value={e.from} onChangeText={(v) => majListe("exp", i, "from", v)} placeholder={L("Ex. 2022", "E.g. Sep 2022")} /></View>
+                <View style={{ flex: 1 }}><Champ label={L("Fin", "End")} value={e.to} onChangeText={(v) => majListe("exp", i, "to", v)} placeholder={L("Ex. Aujourd'hui", "E.g. Present")} /></View>
               </View>
-              <Champ label="Missions (facultatif)" value={e.desc} onChangeText={(v) => majListe("exp", i, "desc", v)} multiline placeholder="Une mission par ligne, par exemple : Accueil et conseil des clients" />
-              {cv.exp.length > 1 ? <Bouton titre="Retirer cette expérience" type="lien" onPress={() => retirer("exp", i)} /> : null}
+              <Champ label={L("Missions (facultatif)", "Duties and achievements (optional)")} value={e.desc} onChangeText={(v) => majListe("exp", i, "desc", v)} multiline placeholder={L("Une mission par ligne, par exemple : Accueil et conseil des clients", "One per line, for example: Helped customers find products")} />
+              {cv.exp.length > 1 ? <Bouton titre={L("Retirer cette expérience", "Remove this job")} type="lien" onPress={() => retirer("exp", i)} /> : null}
             </View>
           ))}
-          <Bouton titre="+ Ajouter une expérience" type="contour" onPress={() => ajouter("exp")} />
+          <Bouton titre={L("+ Ajouter une expérience", "+ Add a job")} type="contour" onPress={() => ajouter("exp")} />
         </Section>
 
-        <Section titre="4. Vos diplômes" ouvert>
+        <Section titre={L("4. Vos diplômes", "4. Education")} ouvert>
           {cv.edu.map((e, i) => (
             <View key={i} style={{ borderTopWidth: i ? 1 : 0, borderColor: C.trait, paddingTop: i ? 14 : 0 }}>
-              <Champ label="Diplôme ou formation" value={e.degree} onChangeText={(v) => majListe("edu", i, "degree", v)} placeholder="Ex. Bac pro commerce, BTS" />
-              <Champ label="École" value={e.school} onChangeText={(v) => majListe("edu", i, "school", v)} placeholder="Ex. Lycée Jean Moulin, Lyon" />
+              <Champ label={L("Diplôme ou formation", "Degree or diploma")} value={e.degree} onChangeText={(v) => majListe("edu", i, "degree", v)} placeholder={L("Ex. Bac pro commerce, BTS", "E.g. High School Diploma, Associate Degree")} />
+              <Champ label={L("École", "School")} value={e.school} onChangeText={(v) => majListe("edu", i, "school", v)} placeholder={L("Ex. Lycée Jean Moulin, Lyon", "E.g. Lincoln High School, Austin, TX")} />
               <View style={{ flexDirection: "row", gap: 10 }}>
-                <View style={{ flex: 1 }}><Champ label="Début" value={e.from} onChangeText={(v) => majListe("edu", i, "from", v)} placeholder="Ex. 2021" /></View>
-                <View style={{ flex: 1 }}><Champ label="Fin" value={e.to} onChangeText={(v) => majListe("edu", i, "to", v)} placeholder="Ex. 2023" /></View>
+                <View style={{ flex: 1 }}><Champ label={L("Début", "Start")} value={e.from} onChangeText={(v) => majListe("edu", i, "from", v)} placeholder={L("Ex. 2021", "E.g. 2021")} /></View>
+                <View style={{ flex: 1 }}><Champ label={L("Fin", "End")} value={e.to} onChangeText={(v) => majListe("edu", i, "to", v)} placeholder={L("Ex. 2023", "E.g. 2023")} /></View>
               </View>
-              {cv.edu.length > 1 ? <Bouton titre="Retirer ce diplôme" type="lien" onPress={() => retirer("edu", i)} /> : null}
+              {cv.edu.length > 1 ? <Bouton titre={L("Retirer ce diplôme", "Remove this degree")} type="lien" onPress={() => retirer("edu", i)} /> : null}
             </View>
           ))}
-          <Bouton titre="+ Ajouter un diplôme" type="contour" onPress={() => ajouter("edu")} />
+          <Bouton titre={L("+ Ajouter un diplôme", "+ Add a degree")} type="contour" onPress={() => ajouter("edu")} />
         </Section>
 
-        <Section titre="5. Ce que vous savez faire" ouvert>
-          <Champ label="Vos compétences, séparées par des virgules" value={cv.skills} onChangeText={(v) => maj({ skills: v })} multiline placeholder="Ex. Accueil client, Caisse, Excel, Permis B" />
+        <Section titre={L("5. Ce que vous savez faire", "5. Skills")} ouvert>
+          <Champ label={L("Vos compétences, séparées par des virgules", "Your skills, separated by commas")} value={cv.skills} onChangeText={(v) => maj({ skills: v })} multiline placeholder={L("Ex. Accueil client, Caisse, Excel, Permis B", "E.g. Customer service, Cash handling, Excel, Bilingual Spanish")} />
         </Section>
 
-        <Section titre="6. Langues (facultatif)">
+        <Section titre={L("6. Langues (facultatif)", "6. Languages (optional)")}>
           {cv.langs.map((l, i) => (
             <View key={i} style={{ marginBottom: 14 }}>
-              <Champ label="Langue" value={l.name} onChangeText={(v) => majListe("langs", i, "name", v)} placeholder="Ex. Anglais" />
-              <Text style={{ fontSize: 15, fontWeight: "700", color: C.encre, marginBottom: 8 }}>Niveau</Text>
+              <Champ label={L("Langue", "Language")} value={l.name} onChangeText={(v) => majListe("langs", i, "name", v)} placeholder={L("Ex. Anglais", "E.g. Spanish")} />
+              <Text style={{ fontSize: 15, fontWeight: "700", color: C.encre, marginBottom: 8 }}>{L("Niveau", "Level")}</Text>
               <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
                 {NIVEAUX.map((n) => {
                   const on = l.level === n;
                   return <Pressable key={n} accessibilityRole="button" accessibilityState={{ selected: on }} onPress={() => majListe("langs", i, "level", on ? "" : n)} style={{ paddingHorizontal: 14, minHeight: 40, justifyContent: "center", borderRadius: 20, borderWidth: 2, borderColor: C.bleu, backgroundColor: on ? C.bleuFond : C.carte }}><Text style={{ color: on ? C.blanc : C.bleu, fontWeight: "700" }}>{n}</Text></Pressable>;
                 })}
               </View>
-              {cv.langs.length > 1 ? <Bouton titre="Retirer cette langue" type="lien" couleurTexte={C.rouge} onPress={() => retirer("langs", i)} style={{ alignSelf: "flex-start", marginTop: 4 }} /> : null}
+              {cv.langs.length > 1 ? <Bouton titre={L("Retirer cette langue", "Remove this language")} type="lien" couleurTexte={C.rouge} onPress={() => retirer("langs", i)} style={{ alignSelf: "flex-start", marginTop: 4 }} /> : null}
             </View>
           ))}
-          <Bouton titre="+ Ajouter une langue" type="contour" onPress={() => ajouter("langs")} />
+          <Bouton titre={L("+ Ajouter une langue", "+ Add a language")} type="contour" onPress={() => ajouter("langs")} />
         </Section>
 
-        <Section titre="7. Loisirs (facultatif)">
-          <Champ label="Vos loisirs" value={cv.hobbies} onChangeText={(v) => maj({ hobbies: v })} multiline placeholder="Ex. Football, cuisine, bénévolat" />
+        <Section titre={L("7. Loisirs (facultatif)", "7. Interests (optional)")}>
+          <Champ label={L("Vos loisirs", "Your interests")} value={cv.hobbies} onChangeText={(v) => maj({ hobbies: v })} multiline placeholder={L("Ex. Football, cuisine, bénévolat", "E.g. Soccer, cooking, volunteering")} />
         </Section>
 
-        <Bouton titre="Tout effacer et recommencer" type="danger" onPress={() => Alert.alert("Tout effacer ?", "Votre CV sera vidé sur ce téléphone.", [{ text: "Annuler", style: "cancel" }, { text: "Effacer", style: "destructive", onPress: () => cvStore.remplacer({ ...cvStore.get(), name: "", title: "", email: "", phone: "", city: "", link: "", summary: "", photo: "", exp: [blankExp()], edu: [blankEdu()], skills: "", langs: [blankLang()], hobbies: "" }) }])} style={{ marginTop: 6 }} />
+        <Bouton titre={L("Tout effacer et recommencer", "Clear everything and start over")} type="danger" onPress={() => Alert.alert(L("Tout effacer ?", "Clear everything?"), L("Votre CV sera vidé sur ce téléphone.", "Your resume will be cleared on this phone."), [{ text: L("Annuler", "Cancel"), style: "cancel" }, { text: L("Effacer", "Clear"), style: "destructive", onPress: () => cvStore.remplacer({ ...cvStore.get(), name: "", title: "", email: "", phone: "", city: "", link: "", summary: "", photo: "", exp: [blankExp()], edu: [blankEdu()], skills: "", langs: [blankLang()], hobbies: "" }) }])} style={{ marginTop: 6 }} />
       </ScrollView>
       <View style={{ paddingHorizontal: 16, paddingTop: 10, paddingBottom: ban ? 10 : ins.bottom + 10, backgroundColor: C.fond, borderTopWidth: 1, borderTopColor: C.traitFort }}>
-        <Bouton titre="Voir l'aperçu et le PDF" onPress={() => router.push("/apercu")} />
+        <Bouton titre={L("Voir l'aperçu et le PDF", "Preview and download")} onPress={() => router.push("/apercu")} />
       </View>
     </KeyboardAvoidingView>
   );

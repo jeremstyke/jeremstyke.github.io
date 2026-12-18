@@ -1,4 +1,5 @@
 // PDF : demande le nom du fichier (iOS), le renomme, puis ouvre le partage. Si le renommage échoue, le PDF part tel quel.
+import { L, EN, PAYS, PAGE } from "./i18n";
 import { Alert } from "react-native";
 import * as Sharing from "expo-sharing";
 import { File, Paths } from "expo-file-system";
@@ -11,9 +12,9 @@ export function demanderNote() {
 
 export function demanderNom(titre: string, defaut: string): Promise<string | null> {
   return new Promise((ok) => {
-    Alert.prompt(titre, "Nom du fichier", [
-      { text: "Annuler", style: "cancel", onPress: () => ok(null) },
-      { text: "Enregistrer", onPress: (v?: string) => ok((v || "").trim() || defaut) },
+    Alert.prompt(titre, L("Nom du fichier", "File name"), [
+      { text: L("Annuler", "Cancel"), style: "cancel", onPress: () => ok(null) },
+      { text: L("Enregistrer", "Save"), onPress: (v?: string) => ok((v || "").trim() || defaut) },
     ], "plain-text", defaut);
   });
 }
