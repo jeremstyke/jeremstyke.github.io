@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { Platform, Text, View } from "react-native";
 import { useBoucle, hasard } from "../lib/boucle";
 import { L } from "../lib/i18n";
-import { C } from "../lib/theme";
+import { C, F } from "../lib/theme";
 import type { JeuProps } from "./liste";
 
 const DUREE = 20, RAYON = 95, BILLE = 14;
@@ -51,10 +51,10 @@ export default function Bille({ onWin, onLose }: JeuProps) {
       onResponderGrant={(e) => doigt(e.nativeEvent.locationX, e.nativeEvent.locationY)}
       onResponderMove={(e) => doigt(e.nativeEvent.locationX, e.nativeEvent.locationY)}
       onResponderRelease={() => { inc.current = { x: 0, y: 0 }; }}>
-      <Text style={{ position: "absolute", top: 4, left: 0, right: 0, textAlign: "center", color: C.texte2, fontSize: 16, fontWeight: "700" }}>{Math.max(0, DUREE - temps).toFixed(1)} s</Text>
+      <Text style={{ position: "absolute", top: 4, left: 0, right: 0, textAlign: "center", color: C.texte2, fontSize: 22, fontFamily: F.titre }}>{Math.max(0, DUREE - temps).toFixed(1)} s</Text>
       {t.w ? <View pointerEvents="none" style={{ position: "absolute", left: cx - RAYON, top: cy - RAYON, width: RAYON * 2, height: RAYON * 2, borderRadius: RAYON, borderWidth: 3, borderColor: C.jaune }} /> : null}
       {t.w ? <View pointerEvents="none" style={{ position: "absolute", left: cx + b.x - BILLE, top: cy + b.y - BILLE, width: BILLE * 2, height: BILLE * 2, borderRadius: BILLE, backgroundColor: C.jaune }} /> : null}
-      {!capteur ? <Text pointerEvents="none" style={{ position: "absolute", bottom: 4, left: 0, right: 0, textAlign: "center", color: C.texte2, fontSize: 14 }}>{L("Posez le doigt pour pencher", "Hold your finger to tilt")}</Text> : null}
+      {!capteur ? <Text pointerEvents="none" style={{ position: "absolute", bottom: 4, left: 0, right: 0, textAlign: "center", color: C.texte2, fontSize: 14, fontFamily: F.texte }}>{L("Posez le doigt pour pencher", "Hold your finger to tilt")}</Text> : null}
     </View>
   );
 }

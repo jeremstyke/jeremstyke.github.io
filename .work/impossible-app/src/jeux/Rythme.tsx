@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 import { Platform, Text, View } from "react-native";
 import { useBoucle } from "../lib/boucle";
 import { L } from "../lib/i18n";
-import { C } from "../lib/theme";
+import { C, F } from "../lib/theme";
 import type { JeuProps } from "./liste";
 
 const BPM = 0.6, MODELE = 4, OBJECTIF = 16, MARGE = 0.09;
@@ -43,11 +43,11 @@ export default function Rythme({ onWin, onLose }: JeuProps) {
   const taille = 150 + pulse * 50;
   return (
     <View style={{ flex: 1, alignItems: "center", justifyContent: "center", gap: 30 }} onStartShouldSetResponder={() => true} onResponderGrant={frappe}>
-      <Text style={{ color: C.texte2, fontSize: 16, fontWeight: "700" }}>{debut ? `${n} / ${OBJECTIF}` : L("Touchez pour lancer le battement", "Tap to start the beat")}</Text>
+      <Text style={{ color: C.texte2, fontSize: 22, fontFamily: F.titre }}>{debut ? `${n} / ${OBJECTIF}` : L("Touchez pour lancer le battement", "Tap to start the beat")}</Text>
       <View style={{ width: 200, height: 200, alignItems: "center", justifyContent: "center" }}>
         <View style={{ width: taille, height: taille, borderRadius: taille / 2, backgroundColor: pulse > 0 ? C.jaune : C.carte2 }} />
       </View>
-      <Text style={{ color: C.texte2, fontSize: 15, textAlign: "center", paddingHorizontal: 30 }}>{debut && Date.now() - debut > MODELE * BPM * 1000 ? L("À vous, continuez le rythme", "Your turn, keep the beat") : L("Écoutez les 4 battements", "Watch the 4 beats")}</Text>
+      <Text style={{ color: C.texte2, fontSize: 15, fontFamily: F.texte, textAlign: "center", paddingHorizontal: 30 }}>{debut && Date.now() - debut > MODELE * BPM * 1000 ? L("À vous, continuez le rythme", "Your turn, keep the beat") : L("Écoutez les 4 battements", "Watch the 4 beats")}</Text>
     </View>
   );
 }

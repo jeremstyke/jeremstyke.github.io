@@ -3,7 +3,7 @@ import { useRef, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { useBoucle, hasard } from "../lib/boucle";
 import { L } from "../lib/i18n";
-import { C } from "../lib/theme";
+import { C, F } from "../lib/theme";
 import type { JeuProps } from "./liste";
 
 type Rond = { id: number; x: number; y: number; rouge: boolean; vie: number; max: number };
@@ -38,7 +38,7 @@ export default function PasLeRouge({ onWin, onLose }: JeuProps) {
 
   return (
     <View style={{ flex: 1 }} onLayout={(e) => setT({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}>
-      <Text style={{ position: "absolute", top: 4, left: 0, right: 0, textAlign: "center", color: C.texte2, fontSize: 16, fontWeight: "700" }}>{n} / {OBJECTIF}</Text>
+      <Text style={{ position: "absolute", top: 4, left: 0, right: 0, textAlign: "center", color: C.texte2, fontSize: 22, fontFamily: F.titre }}>{n} / {OBJECTIF}</Text>
       {ronds.map((r) => (
         <Pressable key={r.id} accessibilityRole="button" accessibilityLabel={r.rouge ? L("Rond rouge", "Red dot") : L("Rond vert", "Green dot")}
           onPress={() => {

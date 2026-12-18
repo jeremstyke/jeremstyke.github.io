@@ -3,7 +3,7 @@ import { useRef, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { useBoucle } from "../lib/boucle";
 import { L } from "../lib/i18n";
-import { C } from "../lib/theme";
+import { C, F } from "../lib/theme";
 import type { JeuProps } from "./liste";
 
 export default function Chrono({ onWin, onLose }: JeuProps) {
@@ -28,11 +28,11 @@ export default function Chrono({ onWin, onLose }: JeuProps) {
   const visible = etat !== "court" || t < 3;
   return (
     <View style={{ flex: 1, alignItems: "center", justifyContent: "center", gap: 40 }}>
-      <Text style={{ fontSize: 72, fontWeight: "900", color: visible ? C.texte : C.carte2, fontVariant: ["tabular-nums"] }}>
+      <Text style={{ fontSize: 96, fontFamily: F.titre, color: visible ? C.texte : C.carte2, fontVariant: ["tabular-nums"] }}>
         {visible ? t.toFixed(2).replace(".", L(",", ".")) : "?,??"}
       </Text>
-      <Pressable accessibilityRole="button" onPress={appui} style={{ width: 200, height: 200, borderRadius: 100, backgroundColor: etat === "court" ? C.corail : C.jaune, alignItems: "center", justifyContent: "center" }}>
-        <Text style={{ fontSize: 28, fontWeight: "900", color: C.noir }}>{etat === "court" ? L("STOP", "STOP") : L("GO", "GO")}</Text>
+      <Pressable accessibilityRole="button" onPress={appui} style={{ width: 200, height: 200, borderRadius: 100, backgroundColor: etat === "court" ? C.corail : C.jaune, borderBottomWidth: 10, borderBottomColor: etat === "court" ? C.corailFonce : C.jauneFonce, alignItems: "center", justifyContent: "center" }}>
+        <Text style={{ fontSize: 28, fontFamily: F.titre, color: C.noir }}>{etat === "court" ? L("STOP", "STOP") : L("GO", "GO")}</Text>
       </Pressable>
     </View>
   );

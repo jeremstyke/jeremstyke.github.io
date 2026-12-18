@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { useBoucle } from "../lib/boucle";
 import { L } from "../lib/i18n";
-import { C } from "../lib/theme";
+import { C, F } from "../lib/theme";
 import type { JeuProps } from "./liste";
 
 const COUL = [
@@ -44,13 +44,13 @@ export default function LisBien({ onWin, onLose }: JeuProps) {
   }
   return (
     <View style={{ flex: 1, alignItems: "center", justifyContent: "center", gap: 24 }}>
-      <Text style={{ color: C.texte2, fontSize: 16, fontWeight: "700" }}>{n} / {OBJECTIF}</Text>
+      <Text style={{ color: C.texte2, fontSize: 22, fontFamily: F.titre }}>{n} / {OBJECTIF}</Text>
       <View style={{ width: 260, height: 8, borderRadius: 4, backgroundColor: C.carte2, overflow: "hidden" }}><View style={{ width: `${reste * 100}%`, height: 8, backgroundColor: C.jaune }} /></View>
-      <Text style={{ fontSize: 52, fontWeight: "900", color: COUL[q.cible].c }}>{COUL[q.encre].nom}</Text>
+      <Text style={{ fontSize: 52, fontFamily: F.titre, color: COUL[q.cible].c }}>{COUL[q.encre].nom}</Text>
       <View style={{ flexDirection: "row", flexWrap: "wrap", width: 300, gap: 12, justifyContent: "center" }}>
         {q.boutons.map((b, i) => (
-          <Pressable key={i} accessibilityRole="button" onPress={() => choisir(b.k)} style={{ width: 140, height: 76, borderRadius: 16, backgroundColor: COUL[b.k].c, alignItems: "center", justifyContent: "center" }}>
-            <Text style={{ fontSize: 18, fontWeight: "900", color: C.noir }}>{b.nom}</Text>
+          <Pressable key={i} accessibilityRole="button" onPress={() => choisir(b.k)} style={{ width: 140, height: 76, borderRadius: 16, backgroundColor: COUL[b.k].c, borderBottomWidth: 6, borderBottomColor: "rgba(0,0,0,0.28)", alignItems: "center", justifyContent: "center" }}>
+            <Text style={{ fontSize: 18, fontFamily: F.titre, color: C.noir }}>{b.nom}</Text>
           </Pressable>
         ))}
       </View>

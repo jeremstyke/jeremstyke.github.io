@@ -3,7 +3,7 @@ import { useRef, useState } from "react";
 import { Text, View } from "react-native";
 import { useBoucle } from "../lib/boucle";
 import { L } from "../lib/i18n";
-import { C } from "../lib/theme";
+import { C, F } from "../lib/theme";
 import type { JeuProps } from "./liste";
 
 type Bloc = { x: number; w: number };
@@ -48,7 +48,7 @@ export default function Tour({ onWin, onLose }: JeuProps) {
   return (
     <View style={{ flex: 1, overflow: "hidden" }} onLayout={(e) => { const { width, height } = e.nativeEvent.layout; setT({ w: width, h: height }); if (!pile.length) demarrer(width); }}
       onStartShouldSetResponder={() => true} onResponderGrant={poser}>
-      <Text style={{ position: "absolute", top: 4, left: 0, right: 0, textAlign: "center", color: C.texte2, fontSize: 16, fontWeight: "700", zIndex: 2 }}>{Math.max(0, pile.length - 1)} / {OBJECTIF}</Text>
+      <Text style={{ position: "absolute", top: 4, left: 0, right: 0, textAlign: "center", color: C.texte2, fontSize: 22, fontFamily: F.titre, zIndex: 2 }}>{Math.max(0, pile.length - 1)} / {OBJECTIF}</Text>
       {pile.map((b, i) => (
         <View key={i} pointerEvents="none" style={{ position: "absolute", left: b.x, width: b.w, height: H - 2, bottom: i * H - decalage, backgroundColor: COULEURS[i % COULEURS.length], borderRadius: 4 }} />
       ))}

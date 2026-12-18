@@ -3,7 +3,7 @@ import { useRef, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { useBoucle, hasard } from "../lib/boucle";
 import { L } from "../lib/i18n";
-import { C } from "../lib/theme";
+import { C, F } from "../lib/theme";
 import type { JeuProps } from "./liste";
 
 export default function Fuite({ onWin, onLose }: JeuProps) {
@@ -35,7 +35,7 @@ export default function Fuite({ onWin, onLose }: JeuProps) {
         const dx = locationX - (pos.x + cote / 2), dy = locationY - (pos.y + cote / 2);
         if (Math.hypot(dx, dy) < cote * 1.6) { sauter(); prochain.current = 0.8; }
       }}>
-      <Text style={{ position: "absolute", top: 8, left: 0, right: 0, textAlign: "center", color: C.texte2, fontSize: 16, fontWeight: "700" }}>{touches} / 3 · {reste.toFixed(1)} s</Text>
+      <Text style={{ position: "absolute", top: 8, left: 0, right: 0, textAlign: "center", color: C.texte2, fontSize: 22, fontFamily: F.titre }}>{touches} / 3 · {reste.toFixed(1)} s</Text>
       {taille.w ? (
         <Pressable accessibilityRole="button" accessibilityLabel={L("Le bouton", "The button")}
           onPress={() => {
@@ -45,7 +45,7 @@ export default function Fuite({ onWin, onLose }: JeuProps) {
             sauter(); prochain.current = 0.7;
           }}
           style={{ position: "absolute", left: pos.x, top: pos.y, width: cote, height: cote, borderRadius: cote / 2, backgroundColor: C.jaune, alignItems: "center", justifyContent: "center" }}>
-          <Text style={{ fontSize: cote * 0.32, fontWeight: "900", color: C.noir }}>{L("ICI", "HERE")}</Text>
+          <Text style={{ fontSize: cote * 0.32, fontFamily: F.titre, color: C.noir }}>{L("ICI", "HERE")}</Text>
         </Pressable>
       ) : null}
     </View>

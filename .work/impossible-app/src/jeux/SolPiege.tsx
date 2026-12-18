@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { Text, View } from "react-native";
 import { useBoucle } from "../lib/boucle";
 import { L } from "../lib/i18n";
-import { C } from "../lib/theme";
+import { C, F } from "../lib/theme";
 import type { JeuProps } from "./liste";
 
 type Trou = { a: number; b: number; faux?: boolean };
