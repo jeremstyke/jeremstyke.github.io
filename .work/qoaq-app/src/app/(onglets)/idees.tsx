@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { amazon, idees } from "../../lib/api";
 import { BUDGETS } from "../../lib/stock";
 import { C } from "../../lib/theme";
-import { Bouton, Champ } from "../../lib/ui";
+import { Bouton, Champ, Entete } from "../../lib/ui";
 
 const GENRES: [string, string, string][] = [["une femme", "Femme", "👩"], ["un homme", "Homme", "👨"], ["un ado", "Ado", "🧑"], ["un enfant", "Enfant", "🧒"], ["un couple", "Couple", "💑"]];
 const RELATIONS: [string, string][] = [["de la même famille", "Famille"], ["amis", "Amis"], ["collègues", "Collègues"], ["en couple", "En couple"], ["tirés au sort, on se connaît peu", "On se connaît peu"]];
@@ -50,9 +50,9 @@ export default function Idees() {
 
   return (
     <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1, backgroundColor: C.fond }}>
-      <ScrollView contentContainerStyle={{ padding: 16, paddingTop: h + 14, paddingBottom: 50 }} keyboardShouldPersistTaps="handled">
-        <Text style={s.titre}>Idées cadeaux</Text>
-        <Text style={s.sous}>3 choix, et l'assistant te propose 6 idées.</Text>
+      <ScrollView contentContainerStyle={{ paddingBottom: 50 }} keyboardShouldPersistTaps="handled">
+        <Entete titre="Idées cadeaux" sous="3 choix, et l'assistant te propose 6 idées dans ton budget." />
+        <View style={{ padding: 16, paddingTop: 4 }}>
 
         <Text style={s.lab}>Pour qui ?</Text>
         <View style={s.grille}>
@@ -65,7 +65,7 @@ export default function Idees() {
         </View>
 
         <Text style={s.lab}>Budget</Text>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingRight: 16 }} style={{ marginHorizontal: -16, paddingLeft: 16 }}>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 16 }} style={{ marginHorizontal: -16 }}>
           {BUDGETS.map((b) => <Mini key={b} t={b + " €"} on={budget === b} onPress={() => setBudget(b)} />)}
         </ScrollView>
 
@@ -107,6 +107,7 @@ export default function Idees() {
         ))}
         {res.length && !encours ? <Bouton titre="Autres idées" type="doux" onPress={() => chercher(true)} style={{ marginTop: 6 }} /> : null}
         {res.length ? <Text style={{ color: C.doux, fontSize: 12, marginTop: 10, textAlign: "center" }}>Les liens « Prix » mènent à Amazon (lien affilié).</Text> : null}
+        </View>
       </ScrollView>
     </KeyboardAvoidingView>
   );

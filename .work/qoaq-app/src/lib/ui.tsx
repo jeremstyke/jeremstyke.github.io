@@ -36,3 +36,17 @@ const s = StyleSheet.create({
   etiq: { fontSize: 14, fontWeight: "700", color: C.encre, marginBottom: 6, marginTop: 4 },
   champ: { backgroundColor: C.panneau, borderRadius: 12, paddingHorizontal: 14, minHeight: 48, fontSize: 16, color: C.encre, marginBottom: 10 },
 });
+
+// 18 déc 2026 (Jeremy) : en-tête vert de la marque, en haut de chaque onglet (passe sous l'heure et la batterie)
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+export function Entete({ titre, sous, children }: { titre: string; sous?: string; children?: ReactNode }) {
+  const h = useSafeAreaInsets().top;
+  return (
+    <View style={{ backgroundColor: C.nuit, paddingTop: h + 18, paddingHorizontal: 18, paddingBottom: 26, borderBottomLeftRadius: 26, borderBottomRightRadius: 26 }}>
+      <View style={{ width: 36, height: 4, borderRadius: 2, backgroundColor: C.or, marginBottom: 12 }} />
+      <Text style={{ color: C.blanc, fontSize: 28, fontWeight: "900", letterSpacing: -0.5 }}>{titre}</Text>
+      {sous ? <Text style={{ color: "#cfe3da", fontSize: 15, lineHeight: 21, marginTop: 6 }}>{sous}</Text> : null}
+      {children}
+    </View>
+  );
+}

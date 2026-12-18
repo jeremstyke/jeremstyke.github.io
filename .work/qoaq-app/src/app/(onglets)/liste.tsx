@@ -8,7 +8,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { lienVoeux, repasCreer, voeuxAjouter, voeuxLire, voeuxSuppr } from "../../lib/api";
 import { Famille, familles, garderFamille, garderPrenom, monPrenom } from "../../lib/stock";
 import { C } from "../../lib/theme";
-import { Bouton, Champ } from "../../lib/ui";
+import { Bouton, Champ, Entete } from "../../lib/ui";
 
 type Item = { id: number; cat: string; label: string };
 type Tableau = { id: string; titre: string; items: Item[] };
@@ -109,9 +109,9 @@ export default function Liste() {
 
   return (
     <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1, backgroundColor: C.fond }}>
-      <ScrollView contentContainerStyle={{ padding: 16, paddingTop: h + 14, paddingBottom: 50 }} keyboardShouldPersistTaps="handled">
-        <Text style={s.titre}>Liste de vœux en famille</Text>
-        <Text style={{ color: C.doux, fontSize: 15, lineHeight: 21, marginTop: 2, marginBottom: 14 }}>Un seul tableau pour toute la famille : chacun écrit ce qui lui ferait plaisir, sous son prénom.</Text>
+      <ScrollView contentContainerStyle={{ paddingBottom: 50 }} keyboardShouldPersistTaps="handled">
+        <Entete titre="Liste de vœux" sous="Un seul tableau pour toute la famille : chacun écrit ses envies sous son prénom." />
+        <View style={{ padding: 16 }}>
         <View style={s.carte}>
           <Text style={s.lab}>Nom du tableau</Text>
           <Champ value={titre} onChangeText={setTitre} maxLength={80} />
@@ -126,6 +126,7 @@ export default function Liste() {
             <Text style={{ color: C.doux, fontSize: 22 }}>›</Text>
           </Pressable>
         ))}
+        </View>
       </ScrollView>
     </KeyboardAvoidingView>
   );

@@ -8,7 +8,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { lienRepas, repasCase, repasCreer } from "../../lib/api";
 import { garderRepas, Repas, repas } from "../../lib/stock";
 import { C } from "../../lib/theme";
-import { Bouton, Carte, Champ, Etiquette, Puce } from "../../lib/ui";
+import { Bouton, Carte, Champ, Entete, Etiquette, Puce } from "../../lib/ui";
 
 // Les mêmes modèles que sur le site
 const MODELES: Record<string, { n: string; t: string; c: [string, string[]][] }> = {
@@ -51,9 +51,9 @@ export default function RepasEcran() {
 
   return (
     <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1 }}>
-      <ScrollView contentContainerStyle={{ padding: 16, paddingTop: h + 12, paddingBottom: 50 }} keyboardShouldPersistTaps="handled">
-        <Text style={{ fontSize: 26, fontWeight: "900", color: C.nuit, marginBottom: 4 }}>Qui apporte quoi ? 🍽️</Text>
-        <Text style={{ color: C.doux, fontSize: 15, lineHeight: 21, marginBottom: 14 }}>Crée le tableau du repas et partage le lien : chacun note ce qu'il apporte, et tout le monde voit la liste à jour. Pas de doublons, pas d'oubli.</Text>
+      <ScrollView contentContainerStyle={{ paddingBottom: 50 }} keyboardShouldPersistTaps="handled">
+        <Entete titre="Qui apporte quoi ?" sous="Le tableau du repas à partager : chacun note ce qu'il apporte. Pas de doublons, pas d'oubli." />
+        <View style={{ padding: 16 }}>
         <Carte>
           <Etiquette>Le repas</Etiquette>
           <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
@@ -78,6 +78,7 @@ export default function RepasEcran() {
             </Pressable>
           </Carte>
         ))}
+        </View>
       </ScrollView>
     </KeyboardAvoidingView>
   );

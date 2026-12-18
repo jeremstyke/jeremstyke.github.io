@@ -1,34 +1,31 @@
 // Accueil : bouton pour un nouveau tirage et la liste des tirages gardés sur le téléphone.
 import { router, useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
-import { Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { ecouter, nomType, Tirage, tirages, TYPES } from "../../lib/stock";
 import { C } from "../../lib/theme";
-import { Bouton, Carte } from "../../lib/ui";
+import { Carte, Entete } from "../../lib/ui";
 
 export default function Accueil() {
-  const h = useSafeAreaInsets().top;
   const [liste, setListe] = useState<Tirage[]>([]);
   const charger = useCallback(() => { tirages().then(setListe); }, []);
   useFocusEffect(charger);
   useEffect(() => ecouter(charger), [charger]);
 
   return (
-    <ScrollView contentContainerStyle={{ padding: 16, paddingTop: h + 12, paddingBottom: 40 }}>
-      <View style={st.tete}>
-        <Image source={require("../../../assets/icon.png")} style={st.logo} />
-        <Text style={st.nom}>{"Qui offre à qui\u00a0?"}</Text>
-      </View>
-      <Text style={st.intro}>Le tirage au sort de cadeaux, gratuit et sans compte. Chacun reçoit son lien privé : personne ne connaît le tirage, pas même toi.</Text>
-
-      <Bouton titre="Nouveau tirage" onPress={() => router.push("/nouveau")} style={{ marginBottom: 22 }} />
-
-      <Text style={st.sec}>Un tirage pour chaque occasion</Text>
-      <View style={{ flexDirection: "row", flexWrap: "wrap", marginBottom: 14 }}>
+    <ScrollView contentContainerStyle={{ paddingBottom: 40 }}>
+      <Entete titre={"Qui offre à qui\u00a0?"} sous="Le tirage au sort de cadeaux : chacun découvre en secret à qui il offre.">
+        <Pressable accessibilityRole="button" onPress={() => router.push("/nouveau")} style={({ pressed }) => [st.go, pressed && { opacity: 0.85 }]}>
+          <Text style={st.goT}>🎁  Nouveau tirage</Text>
+        </Pressable>
+      </Entete>
+      <View style={{ padding: 16 }}>
+      <Text style={st.sec}>Choisis l'occasion</Text>
+      <View style={st.grille}>
         {TYPES.filter((x) => x[0] !== "autre").map(([k, n, , e]) => (
-          <Pressable key={k} accessibilityRole="button" onPress={() => router.push(`/nouveau?type=${k}`)} style={({ pressed }) => [st.occ, pressed && { opacity: 0.7 }]}>
-            <Text style={st.occT}>{e} {n}</Text>
+          <Pressable key={k} accessibilityRole="button" onPress={() => router.push(`/nouveau?type=${k}`)} style={({ pressed }) => [st.occ, pressed && { opacity: 0.7, transform: [{ scale: 0.98 }] }]}>
+            <Text style={{ fontSize: 30 }}>{e}</Text>
+            <Text style={st.occT} numberOfLines={1}>{n}</Text>
           </Pressable>
         ))}
       </View>
@@ -46,6 +43,7 @@ export default function Accueil() {
           <Text style={{ color: C.doux, fontSize: 22 }}>›</Text>
         </Pressable>
       ))}
+      </View>
     </ScrollView>
   );
 }
@@ -58,8 +56,11 @@ const st = StyleSheet.create({
   hero: { backgroundColor: C.nuit, borderRadius: 20, padding: 18, marginBottom: 22 },
   heroT: { color: C.blanc, fontSize: 22, fontWeight: "900" },
   heroP: { color: "#cfe3da", fontSize: 15, lineHeight: 21, marginTop: 6 },
-  occ: { backgroundColor: C.blanc, borderWidth: 1.5, borderColor: C.ligne, borderRadius: 20, paddingHorizontal: 13, minHeight: 40, justifyContent: "center", marginRight: 8, marginBottom: 8 },
-  occT: { fontSize: 15, fontWeight: "700", color: C.encre },
+  go: { marginTop: 18, backgroundColor: C.or, borderRadius: 16, minHeight: 54, alignItems: "center", justifyContent: "center" },
+  goT: { color: C.nuit, fontSize: 18, fontWeight: "900" },
+  grille: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", marginBottom: 14 },
+  occ: { width: "48.5%", backgroundColor: C.blanc, borderWidth: 1, borderColor: C.ligne, borderRadius: 18, paddingVertical: 16, paddingHorizontal: 14, marginBottom: 10 },
+  occT: { fontSize: 16, fontWeight: "800", color: C.encre, marginTop: 6 },
   sec: { fontSize: 20, fontWeight: "900", color: C.encre, marginBottom: 10 },
   ligne: { flexDirection: "row", alignItems: "center", backgroundColor: C.blanc, borderRadius: 16, padding: 14, marginBottom: 10, borderWidth: 1, borderColor: C.ligne },
   ev: { fontSize: 16, fontWeight: "800", color: C.encre },
