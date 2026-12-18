@@ -1,7 +1,7 @@
 // Liste de vœux en famille (18 déc 2026, Jeremy) : un seul tableau partagé, chacun écrit ses envies sous son prénom.
 // Même tableau que la page du site (qui-offre-a-qui.fr/liste-de-voeux-en-famille/) : on peut le remplir depuis l'appli ou le lien.
 import * as Clipboard from "expo-clipboard";
-import { useFocusEffect } from "expo-router";
+import { router, useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, Share, StyleSheet, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -110,8 +110,17 @@ export default function Liste() {
   return (
     <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1, backgroundColor: C.fond }}>
       <ScrollView contentContainerStyle={{ paddingBottom: 50 }} keyboardShouldPersistTaps="handled">
-        <Entete titre="Liste de vœux" sous="Un seul tableau pour toute la famille : chacun écrit ses envies sous son prénom." />
+        <Entete titre="Listes d'envies" sous="Une liste perso à envoyer, ou un tableau commun pour toute la famille." />
         <View style={{ padding: 16 }}>
+        <Pressable accessibilityRole="button" onPress={() => router.push("/envies")} style={({ pressed }) => [s.carte, { flexDirection: "row", alignItems: "center", borderColor: C.or, borderWidth: 2 }, pressed && { opacity: 0.8 }]}>
+          <Text style={{ fontSize: 28, marginRight: 12 }}>💝</Text>
+          <View style={{ flex: 1 }}>
+            <Text style={{ fontSize: 17, fontWeight: "900", color: C.encre }}>Ma liste d'envies</Text>
+            <Text style={{ color: C.doux, fontSize: 14, marginTop: 2 }}>Ta liste perso, à envoyer à qui t'a tiré au sort.</Text>
+          </View>
+          <Text style={{ color: C.doux, fontSize: 22 }}>›</Text>
+        </Pressable>
+        <Text style={[s.lab, { fontSize: 18, marginTop: 12 }]}>Liste de vœux en famille</Text>
         <View style={s.carte}>
           <Text style={s.lab}>Nom du tableau</Text>
           <Champ value={titre} onChangeText={setTitre} maxLength={80} />

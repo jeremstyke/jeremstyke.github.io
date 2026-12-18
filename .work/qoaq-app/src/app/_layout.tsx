@@ -10,6 +10,7 @@ export default function Racine() {
         <Stack.Screen name="(onglets)" options={{ headerShown: false }} />
         <Stack.Screen name="nouveau" options={{ title: "Nouveau tirage" }} />
         <Stack.Screen name="tirage/[id]" options={{ title: "Mon tirage" }} />
+        <Stack.Screen name="envies" options={{ title: "Ma liste d'envies" }} />
       </Stack>
     </>
   );
