@@ -3,7 +3,7 @@ import { router, useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { ecouter, nomType, Tirage, tirages } from "../../lib/stock";
+import { ecouter, nomType, Tirage, tirages, TYPES } from "../../lib/stock";
 import { C } from "../../lib/theme";
 import { Bouton, Carte } from "../../lib/ui";
 
@@ -28,12 +28,21 @@ export default function Accueil() {
         <Bouton titre="Nouveau tirage" type="bord" onPress={() => router.push("/nouveau")} style={{ marginTop: 12, borderColor: C.blanc }} />
       </View>
 
+      <Text style={st.sec}>Un tirage pour chaque occasion</Text>
+      <View style={{ flexDirection: "row", flexWrap: "wrap", marginBottom: 14 }}>
+        {TYPES.filter((x) => x[0] !== "autre").map(([k, n, , e]) => (
+          <Pressable key={k} accessibilityRole="button" onPress={() => router.push(`/nouveau?type=${k}`)} style={({ pressed }) => [st.occ, pressed && { opacity: 0.7 }]}>
+            <Text style={st.occT}>{e} {n}</Text>
+          </Pressable>
+        ))}
+      </View>
+
       <Text style={st.sec}>Mes tirages</Text>
       {liste.length === 0 ? (
         <Carte><Text style={{ color: C.doux, fontSize: 15, lineHeight: 21 }}>Tes tirages apparaîtront ici. Tu pourras renvoyer les liens et voir qui a déjà découvert son résultat.</Text></Carte>
       ) : liste.map((t) => (
         <Pressable key={t.id} accessibilityRole="button" onPress={() => router.push(`/tirage/${t.id}`)} style={({ pressed }) => [st.ligne, pressed && { opacity: 0.8 }]}>
-          <Text style={{ fontSize: 26, marginRight: 12 }}>{t.t === "ange" ? "😇" : "🎁"}</Text>
+          <Text style={{ fontSize: 26, marginRight: 12 }}>{(TYPES.find((x) => x[0] === t.t) || TYPES[TYPES.length - 1])[3]}</Text>
           <View style={{ flex: 1 }}>
             <Text style={st.ev} numberOfLines={1}>{t.ev || nomType(t.t)}</Text>
             <Text style={st.meta}>{t.n} participants{t.b ? ` · ${t.b} €` : ""}{t.d ? ` · ${t.d.split("-").reverse().join("/")}` : ""}</Text>
@@ -53,6 +62,8 @@ const st = StyleSheet.create({
   hero: { backgroundColor: C.nuit, borderRadius: 20, padding: 18, marginBottom: 22 },
   heroT: { color: C.blanc, fontSize: 22, fontWeight: "900" },
   heroP: { color: "#cfe3da", fontSize: 15, lineHeight: 21, marginTop: 6 },
+  occ: { backgroundColor: C.blanc, borderWidth: 1.5, borderColor: C.ligne, borderRadius: 20, paddingHorizontal: 13, minHeight: 40, justifyContent: "center", marginRight: 8, marginBottom: 8 },
+  occT: { fontSize: 15, fontWeight: "700", color: C.encre },
   sec: { fontSize: 20, fontWeight: "900", color: C.encre, marginBottom: 10 },
   ligne: { flexDirection: "row", alignItems: "center", backgroundColor: C.blanc, borderRadius: 16, padding: 14, marginBottom: 10, borderWidth: 1, borderColor: C.ligne },
   ev: { fontSize: 16, fontWeight: "800", color: C.encre },

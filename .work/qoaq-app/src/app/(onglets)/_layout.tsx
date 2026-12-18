@@ -8,6 +8,7 @@ export default function Onglets() {
   return (
     <Tabs screenOptions={{ headerShown: false, tabBarActiveTintColor: C.vert, tabBarInactiveTintColor: C.doux, tabBarLabelStyle: { fontWeight: "700" }, sceneStyle: { backgroundColor: C.fond } }}>
       <Tabs.Screen name="index" options={{ title: "Tirages", tabBarIcon: icone("🎁") }} />
+      <Tabs.Screen name="repas" options={{ title: "Repas", tabBarIcon: icone("🍽️") }} />
       <Tabs.Screen name="idees" options={{ title: "Idées cadeaux", tabBarIcon: icone("✨") }} />
       <Tabs.Screen name="liste" options={{ title: "Ma liste", tabBarIcon: icone("📝") }} />
     </Tabs>

@@ -10,8 +10,8 @@ import { Bouton, Carte, Champ, Etiquette, Puce, Titre } from "../lib/ui";
 const versISO = (s: string) => { const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(s.trim()); return m ? `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}` : ""; };
 
 export default function Nouveau() {
-  const { prev } = useLocalSearchParams<{ prev?: string }>();
-  const [type, setType] = useState("noel");
+  const { prev, type: t0 } = useLocalSearchParams<{ prev?: string; type?: string }>();
+  const [type, setType] = useState(t0 && TYPES.some((x) => x[0] === t0) ? t0 : "noel");
   const [ev, setEv] = useState("");
   const [budget, setBudget] = useState("20");
   const [date, setDate] = useState("");
@@ -67,7 +67,7 @@ export default function Nouveau() {
         <Carte>
           <Titre>1. L'occasion</Titre>
           <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
-            {TYPES.map(([k, n]) => <Puce key={k} titre={n} actif={type === k} onPress={() => setType(k)} />)}
+            {TYPES.map(([k, n, , e]) => <Puce key={k} titre={`${e} ${n}`} actif={type === k} onPress={() => setType(k)} />)}
           </View>
           <Etiquette>Nom du tirage (facultatif)</Etiquette>
           <Champ value={ev} onChangeText={setEv} placeholder={nomType(type)} maxLength={80} />

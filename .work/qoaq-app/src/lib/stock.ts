@@ -27,14 +27,27 @@ export async function maListe(): Promise<MaListe | null> {
 }
 export async function garderListe(l: MaListe) { await AsyncStorage.setItem(KL, JSON.stringify(l)); }
 
-export const TYPES: [string, string, string][] = [
-  ["noel", "Noël", "Père Noël secret"],
-  ["collegues", "Collègues", "Échange de cadeaux entre collègues"],
-  ["amis", "Amis", "Échange de cadeaux entre amis"],
-  ["nouvelan", "Nouvel An", "Échange de cadeaux du Nouvel An"],
-  ["anniv", "Anniversaire", "Échange de cadeaux d'anniversaire"],
-  ["ange", "Ange gardien", "Jeu de l'ange gardien"],
-  ["autre", "Autre", "Échange de cadeaux"],
+export const TYPES: [string, string, string, string][] = [
+  ["noel", "Noël", "Père Noël secret", "🎄"],
+  ["nouvelan", "Nouvel An", "Échange de cadeaux du Nouvel An", "🥂"],
+  ["stnicolas", "Saint-Nicolas", "Échange de la Saint-Nicolas", "🎅"],
+  ["anniv", "Anniversaire", "Échange de cadeaux d'anniversaire", "🎂"],
+  ["collegues", "Collègues", "Échange de cadeaux entre collègues", "💼"],
+  ["amis", "Amis", "Échange de cadeaux entre amis", "🍕"],
+  ["classe", "Classe, club, asso", "Échange de fin d'année", "🎓"],
+  ["ange", "Ange gardien", "Jeu de l'ange gardien", "😇"],
+  ["autre", "Autre", "Échange de cadeaux", "🎁"],
 ];
-export const nomType = (t: string) => (TYPES.find((x) => x[0] === t) || TYPES[6])[2];
+export const nomType = (t: string) => (TYPES.find((x) => x[0] === t) || TYPES[TYPES.length - 1])[2];
+
+// Tableaux « Qui apporte quoi » créés depuis le téléphone
+export type Repas = { id: string; titre: string; ts: number };
+const KR = "qoaq_repas_v1";
+export async function repas(): Promise<Repas[]> {
+  try { return JSON.parse((await AsyncStorage.getItem(KR)) || "[]"); } catch { return []; }
+}
+export async function garderRepas(r: Repas) {
+  const l = (await repas()).filter((x) => x.id !== r.id); l.unshift(r);
+  await AsyncStorage.setItem(KR, JSON.stringify(l.slice(0, 30)));
+}
 export const BUDGETS = ["5", "10", "15", "20", "25", "30", "40", "50", "75", "100"];
