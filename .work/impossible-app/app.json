@@ -8,14 +8,39 @@
     "scheme": "impossible",
     "userInterfaceStyle": "dark",
     "newArchEnabled": true,
-    "splash": { "image": "./assets/icon.png", "resizeMode": "contain", "backgroundColor": "#1e0b3a" },
+    "splash": {
+      "image": "./assets/icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#1e0b3a"
+    },
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.jeremstyke.impossible",
-      "infoPlist": { "ITSAppUsesNonExemptEncryption": false, "CFBundleDevelopmentRegion": "en", "CFBundleLocalizations": ["en", "fr"] }
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleDevelopmentRegion": "en",
+        "CFBundleLocalizations": [
+          "en",
+          "fr"
+        ]
+      }
     },
-    "plugins": ["expo-router", "expo-localization"],
-    "experiments": { "typedRoutes": false },
-    "web": { "output": "single", "bundler": "metro", "favicon": "./assets/icon.png" }
+    "plugins": [
+      [
+        "expo-router",
+        {
+          "asyncRoutes": false
+        }
+      ],
+      "expo-localization"
+    ],
+    "experiments": {
+      "typedRoutes": false
+    },
+    "web": {
+      "output": "single",
+      "bundler": "metro",
+      "favicon": "./assets/icon.png"
+    }
   }
 }
