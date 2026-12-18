@@ -3,7 +3,7 @@
     "name": "Qui offre à qui ?",
     "slug": "quioffreaqui",
     "scheme": "quioffreaqui",
-    "version": "1.1.0",
+    "version": "1.2",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
