@@ -107,7 +107,9 @@ export async function activerNotif(on: boolean): Promise<boolean> {
 
 // Une notification par jour de relance (9 h), avec le nombre de candidatures à relancer ce jour-là. iOS en garde 64 au maximum.
 export async function planifier() {
-  await Notifications.cancelAllScheduledNotificationsAsync().catch(() => {});
+  // 18 déc 2026 : on garde l'alerte « offres du jour » (src/lib/alerte.ts), on ne refait que les rappels de relance.
+  const prevues = await Notifications.getAllScheduledNotificationsAsync().catch(() => []);
+  for (const n of prevues) if (n.identifier !== "offres-du-jour") await Notifications.cancelScheduledNotificationAsync(n.identifier).catch(() => {});
   if (!(await notifActives())) return;
   const parJour = new Map<string, Cand[]>();
   const auj = aujourdhui(), maintenant = new Date();

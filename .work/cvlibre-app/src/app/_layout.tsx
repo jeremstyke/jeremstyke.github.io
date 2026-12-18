@@ -9,6 +9,7 @@ import { BannierePub } from "../lib/pub";
 import { appliquerTheme, C } from "../lib/theme";
 import { ProProvider } from "../lib/pro";
 import { stat } from "../lib/stats";
+import { verifierAlerte } from "../lib/alerte";
 
 
 export default function Layout() {
@@ -17,11 +18,12 @@ export default function Layout() {
   const schema = "light";
   appliquerTheme(schema);
   // Toucher la notification de relance ouvre « Mes candidatures ».
-  useEffect(() => { stat("app_open"); }, []);
+  useEffect(() => { stat("app_open"); if (Platform.OS !== "web") verifierAlerte().catch(() => {}); }, []);
   const derniere = Platform.OS === "web" ? null : Notifications.useLastNotificationResponse();
   useEffect(() => {
     const url = derniere?.notification.request.content.data?.url;
     if (typeof url === "string" && url === "/candidatures") router.push("/candidatures");
+    if (typeof url === "string" && url === "/offres") { stat("alerte_offres_ouverte"); router.push({ pathname: "/offres", params: { auto: String(Date.now()) } }); }
   }, [derniere]);
   return (
     <SafeAreaProvider>

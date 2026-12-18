@@ -4,15 +4,16 @@ import { L, EN, PAYS, PAGE } from "../lib/i18n";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Location from "expo-location";
 import * as WebBrowser from "expo-web-browser";
-import { router } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Alert, Linking, Pressable, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { aujourdhui, candidatures } from "../lib/candidatures";
 import { C, surTheme } from "../lib/theme";
 import { Bouton, Champ } from "../lib/ui";
 import { stat } from "../lib/stats";
 import { PavePub } from "../lib/pub";
+import { Alerte, changerAlerte, lireAlerte, marquerVues } from "../lib/alerte";
 
 const API = "https://cvlibre-ai-production.up.railway.app/jobs";
 const CLE = "cvlibre.offres.recherche";
@@ -30,7 +31,7 @@ function salaireFr(s: string) {
   return String(s || "").replace(/ per hour/i, " de l'heure").replace(/ per year/i, " par an").replace(/ per month/i, " par mois").replace(/ per week/i, " par semaine").replace(/ per day/i, " par jour");
 }
 
-function CarteOffre({ o }: { o: Offre }) {
+function CarteOffre({ o, nouvelle }: { o: Offre; nouvelle?: boolean }) {
   const [ouvert, setOuvert] = useState(false);
   const [ajoutee, setAjoutee] = useState(false);
   const desc = String(o.desc || "");
@@ -55,6 +56,7 @@ function CarteOffre({ o }: { o: Offre }) {
   }
   return (
     <View style={st.carte}>
+      {nouvelle ? <Text style={st.nouv}>{L("Nouvelle", "New")}</Text> : null}
       <Text style={st.titre}>{o.titre}</Text>
       <Text style={st.meta}>{[o.entreprise, o.lieu].filter(Boolean).join(" · ") || L("Entreprise non précisée", "Company not specified")}</Text>
       {tags.length ? <View style={st.tags}>{tags.map((t) => <Text key={t} style={st.tag}>{t}</Text>)}</View> : null}
@@ -72,18 +74,43 @@ function CarteOffre({ o }: { o: Offre }) {
 export default function Offres() {
   const ins = useSafeAreaInsets();
   const [q, setQ] = useState("");
+  const q0 = q;
   const [ville, setVille] = useState("");
+  const ville0 = ville;
   const [contrat, setContrat] = useState("");
+  const contrat0 = contrat;
   const [offres, setOffres] = useState<Offre[]>([]);
   const [page, setPage] = useState(0);
   const [fin, setFin] = useState(false);
   const [charge, setCharge] = useState(false);
   const [msg, setMsg] = useState("");
   const [cherche, setCherche] = useState(false);
+  // 18 déc 2026 (Jeremy) : alerte « offres du jour » chaque matin, et badge « Nouvelle » depuis la dernière visite.
+  const [alerte, setAlerte] = useState<Alerte | null>(null);
+  const [nouv, setNouv] = useState<Set<string>>(new Set());
+  const [faite, setFaite] = useState({ q: "", ville: "" });
+  const { auto } = useLocalSearchParams<{ auto?: string }>();
 
   useEffect(() => {
-    AsyncStorage.getItem(CLE).then((s) => { if (!s) return; try { const v = JSON.parse(s); setQ(v.q || ""); setVille(v.ville || ""); setContrat(v.contrat || ""); } catch {} }).catch(() => {});
-  }, []);
+    lireAlerte().then(setAlerte).catch(() => {});
+    AsyncStorage.getItem(CLE).then((s) => {
+      if (!s) return; try { const v = JSON.parse(s); setQ(v.q || ""); setVille(v.ville || ""); setContrat(v.contrat || "");
+        // ouverte depuis la notification du matin, ou recherche déjà faite : on montre tout de suite les offres
+        if (v.q || v.ville) chercher(0, { q: v.q || "", ville: v.ville || "", contrat: v.contrat || "" });
+      } catch {} }).catch(() => {});
+  }, [auto]);
+
+  const alerteIci = !!alerte && alerte.q.trim().toLowerCase() === faite.q.trim().toLowerCase() && alerte.ville.trim().toLowerCase() === faite.ville.trim().toLowerCase();
+  async function basculerAlerte(on: boolean) {
+    if (!on) { await changerAlerte(null); setAlerte(null); stat("alerte_offres_off", "/offres"); return; }
+    const a = { q: faite.q.trim(), ville: faite.ville.trim(), contrat };
+    const ok = await changerAlerte(a).catch(() => false);
+    if (!ok) {
+      Alert.alert(L("Notifications désactivées", "Notifications are off"), L("Autorisez les notifications de CVLibre dans Réglages pour recevoir les offres chaque matin.", "Allow CVLibre notifications in Settings to get jobs every morning."), [{ text: "OK", style: "cancel" }, { text: L("Réglages", "Settings"), onPress: () => Linking.openSettings().catch(() => {}) }]);
+      return;
+    }
+    setAlerte(a); stat("alerte_offres_on", "/offres");
+  }
 
   // 17 déc 2026 (Jeremy) : « Autour de moi », la position sert seulement à trouver le nom de la commune (geo.api.gouv.fr), rien n'est gardé.
   const [geo, setGeo] = useState(false);
@@ -109,7 +136,8 @@ export default function Offres() {
     setGeo(false);
   }
 
-  async function chercher(p: number) {
+  async function chercher(p: number, v?: { q: string; ville: string; contrat: string }) {
+    const q = v ? v.q : q0, ville = v ? v.ville : ville0, contrat = v ? v.contrat : contrat0;
     if (!q.trim() && !ville.trim()) { setMsg(L("Indiquez un métier ou une ville.", "Enter a job title or a city.")); return; }
     setCharge(true); setMsg(""); setCherche(true);
     if (p === 0) { stat("offre_recherche", "/offres"); }
@@ -119,6 +147,11 @@ export default function Offres() {
       const j = await r.json();
       const liste: Offre[] = Array.isArray(j.offres) ? j.offres.filter((o: any) => o && o.titre && o.url) : [];
       setOffres(p === 0 ? liste : [...offres, ...liste.filter((o) => !offres.some((x) => x.id === o.id))]);
+      if (p === 0) setFaite({ q: q.trim(), ville: ville.trim() });
+      const avant = await marquerVues((q.trim() + "|" + ville.trim()).toLowerCase(), liste.map((o) => String(o.id)));
+      const n = avant ? liste.filter((o) => !avant.has(String(o.id))).map((o) => String(o.id)) : [];
+      setNouv((old) => p === 0 ? new Set(n) : new Set([...old, ...n]));
+      if (p === 0 && n.length) stat("offres_nouvelles", "/offres", String(n.length));
       setPage(p); setFin(liste.length < 10);
       if (p === 0 && !liste.length) setMsg(j.error ? L("La recherche n'a pas marché cette fois. Réessayez.", "The search did not work this time. Please try again.") : L("Aucune offre trouvée. Essayez un autre métier ou une ville proche.", "No jobs found. Try another job title or a nearby city."));
     } catch { setMsg(L("Connexion impossible. Vérifiez votre connexion et réessayez.", "Unable to connect. Check your connection and try again.")); }
@@ -143,9 +176,19 @@ export default function Offres() {
       </View></>}
       <Bouton titre={L("Rechercher", "Search")} onPress={() => chercher(0)} charge={charge && page === 0} style={{ marginTop: 6 }} />
       {msg ? <Text style={st.msg}>{msg}</Text> : null}
+      {offres.length && (faite.q || faite.ville) ? (
+        <View style={st.alerte}>
+          <View style={{ flex: 1 }}>
+            <Text style={st.alerteT}>{L("🔔 Me prévenir chaque matin", "🔔 Notify me every morning")}</Text>
+            <Text style={st.alerteS}>{L(`Les offres ${faite.q ? "« " + faite.q + " »" : ""}${faite.ville ? " à " + faite.ville : ""}, à 8 h 45.`, `${faite.q ? "“" + faite.q + "” jobs" : "Jobs"}${faite.ville ? " near " + faite.ville : ""}, at 8:45 am.`)}</Text>
+          </View>
+          <Switch value={alerteIci} onValueChange={basculerAlerte} trackColor={{ true: C.bleu }} accessibilityLabel={L("Me prévenir chaque matin des nouvelles offres", "Notify me every morning about new jobs")} />
+        </View>
+      ) : null}
+      {nouv.size ? <Text style={st.nouvN}>{L(`${nouv.size} nouvelle${nouv.size > 1 ? "s" : ""} offre${nouv.size > 1 ? "s" : ""} depuis votre dernière visite`, `${nouv.size} new job${nouv.size > 1 ? "s" : ""} since your last visit`)}</Text> : null}
       {offres.length ? <Text style={st.nb}>{offres.length} {EN ? (offres.length > 1 ? "jobs" : "job") : "offre" + (offres.length > 1 ? "s" : "")}</Text> : null}
       {/* 17 déc 2026 (Jeremy) : un pavé pub 300 x 250 toutes les 5 offres */}
-      {offres.map((o, i) => <View key={o.id}><CarteOffre o={o} />{(i + 1) % 5 === 0 && i < offres.length - 1 ? <View style={{ marginTop: 16 }}><PavePub /></View> : null}</View>)}
+      {offres.map((o, i) => <View key={o.id}><CarteOffre o={o} nouvelle={nouv.has(String(o.id))} />{(i + 1) % 5 === 0 && i < offres.length - 1 ? <View style={{ marginTop: 16 }}><PavePub /></View> : null}</View>)}
       {offres.length && !fin ? <Bouton titre={L("Voir plus d'offres", "Show more jobs")} type="contour" onPress={() => chercher(page + 1)} charge={charge && page >= 0 && offres.length > 0} style={{ marginTop: 6 }} /> : null}
       {charge && !offres.length && cherche ? <ActivityIndicator style={{ marginTop: 20 }} color={C.bleu} /> : null}
       {offres.length ? <Text style={st.source}>{L("Offres fournies par Careerjet et La bonne alternance. CVLibre ne recrute pas et ne trie pas les candidatures.", "Jobs provided by Careerjet. CVLibre is not the employer and does not screen applications.")}</Text> : null}
@@ -170,6 +213,11 @@ const fabrique_st = () => StyleSheet.create({
   desc: { fontSize: 15, color: C.encre, marginTop: 10, lineHeight: 21 },
   lien: { fontSize: 15, color: C.bleu, fontWeight: "700", marginTop: 6 },
   date: { fontSize: 13, color: C.gris, marginTop: 8 },
+  alerte: { flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: C.bleuPale, borderRadius: 16, padding: 14, marginTop: 18 },
+  alerteT: { fontSize: 16, fontWeight: "800", color: C.encre },
+  alerteS: { fontSize: 14, color: C.encre2, marginTop: 2, lineHeight: 19 },
+  nouv: { alignSelf: "flex-start", fontSize: 12, fontWeight: "800", color: "#166534", backgroundColor: "#dff3e6", paddingHorizontal: 9, paddingVertical: 3, borderRadius: 999, overflow: "hidden", marginBottom: 6 },
+  nouvN: { marginTop: 12, fontSize: 15, fontWeight: "700", color: "#166534" },
   source: { fontSize: 13, color: C.gris, marginTop: 18, lineHeight: 18 },
 });
 let st = fabrique_st();
