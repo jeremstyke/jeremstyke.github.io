@@ -1,5 +1,5 @@
 // Idées cadeaux par l'IA : on choisit pour qui, le budget et ses goûts, on reçoit 6 idées dans le budget.
-// 18 déc 2026 (Jeremy) : écran épuré, l'essentiel d'abord, les précisions repliées.
+// 18 déc 2026 (Jeremy) : même formulaire que le site (une carte, les mêmes questions), cartes d'idées avec « Voir les prix sur Amazon ».
 import { useState } from "react";
 import { ActivityIndicator, KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -8,9 +8,9 @@ import { BUDGETS } from "../../lib/stock";
 import { C } from "../../lib/theme";
 import { Bouton, Champ, Entete } from "../../lib/ui";
 
-const GENRES: [string, string, string][] = [["une femme", "Femme", "👩"], ["un homme", "Homme", "👨"], ["un ado", "Ado", "🧑"], ["un enfant", "Enfant", "🧒"], ["un couple", "Couple", "💑"]];
-const RELATIONS: [string, string][] = [["de la même famille", "Famille"], ["amis", "Amis"], ["collègues", "Collègues"], ["en couple", "En couple"], ["tirés au sort, on se connaît peu", "On se connaît peu"]];
-const GOUTS: [string, string][] = [["cuisine", "🍳 Cuisine"], ["sport", "⚽ Sport"], ["lecture", "📚 Lecture"], ["jeux de société", "🎲 Jeux"], ["jeux vidéo", "🎮 Jeux vidéo"], ["musique", "🎵 Musique"], ["déco", "🕯️ Déco"], ["voyage", "✈️ Voyage"], ["jardin et plantes", "🌿 Plantes"], ["high-tech", "📱 High-tech"], ["beauté", "💄 Beauté"], ["thé et café", "☕ Thé, café"], ["animaux", "🐶 Animaux"], ["bricolage", "🔧 Bricolage"]];
+const GENRES: [string, string][] = [["une femme", "Une femme"], ["un homme", "Un homme"], ["un ado", "Un ado"], ["un enfant", "Un enfant"], ["un couple", "Un couple"]];
+const AGES: [string, string][] = [["", "Je ne sais pas"], ["moins de 12 ans", "- de 12 ans"], ["12 à 17 ans", "12-17"], ["18 à 25 ans", "18-25"], ["26 à 35 ans", "26-35"], ["36 à 50 ans", "36-50"], ["51 à 65 ans", "51-65"], ["plus de 65 ans", "+ de 65 ans"]];
+const RELATIONS: [string, string][] = [["de la même famille", "De la famille"], ["amis", "Amis"], ["collègues", "Collègues"], ["en couple", "En couple"], ["tirés au sort, on se connaît peu", "On se connaît peu"]];
 const STYLES = ["utile", "drôle", "gourmand", "original", "cocooning", "chic"];
 type Idee = { titre: string; pourquoi: string; recherche: string };
 
@@ -28,10 +28,10 @@ export default function Idees() {
   const [genre, setGenre] = useState<string[]>([]);
   const [relation, setRelation] = useState<string[]>([]);
   const [budget, setBudget] = useState("20");
-  const [gouts, setGouts] = useState<string[]>([]);
   const [style, setStyle] = useState<string[]>([]);
   const [eviter, setEviter] = useState("");
-  const [plus, setPlus] = useState(false);
+  const [age, setAge] = useState("");
+  const [goutsTxt, setGoutsTxt] = useState("");
   const [res, setRes] = useState<Idee[]>([]);
   const [deja, setDeja] = useState<string[]>([]);
   const [msg, setMsg] = useState("");
@@ -41,7 +41,7 @@ export default function Idees() {
   async function chercher(autres = false) {
     setMsg(""); setEncours(true);
     try {
-      const j = await idees({ pour: pour.trim(), genre, age: "", relation, budget, gouts, style, eviter: [eviter.trim(), autres && deja.length ? "ces idées déjà proposées : " + deja.join(", ") : ""].filter(Boolean).join(" ; ") });
+      const j = await idees({ pour: pour.trim(), genre, age, relation, budget, gouts: goutsTxt.trim() ? [goutsTxt.trim()] : [], style, eviter: [eviter.trim(), autres && deja.length ? "ces idées déjà proposées : " + deja.join(", ") : ""].filter(Boolean).join(" ; ") });
       if (!j.idees) setMsg(j._s === 429 ? "Tu as atteint la limite du jour (15 recherches). Reviens demain." : j._s === 503 ? "L'assistant est très demandé. Réessaie dans un moment." : "Ça n'a pas marché, réessaie.");
       else { setRes(j.idees); setDeja([...deja, ...j.idees.map((i: Idee) => i.titre)].slice(-18)); }
     } catch { setMsg("Pas de connexion. Vérifie ton réseau et réessaie."); }
@@ -51,62 +51,50 @@ export default function Idees() {
   return (
     <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1, backgroundColor: C.fond }}>
       <ScrollView contentContainerStyle={{ paddingBottom: 50 }} keyboardShouldPersistTaps="handled">
-        <Entete titre="Idées cadeaux" sous="3 choix, et l'assistant te propose 6 idées dans ton budget." />
+        <Entete titre="Idées cadeaux" sous="Quelques réponses, et l'assistant te propose des idées dans ton budget." />
         <View style={{ padding: 16, paddingTop: 4 }}>
 
-        <Text style={s.lab}>Pour qui ?</Text>
-        <View style={s.grille}>
-          {GENRES.map(([v, n, e]) => (
-            <Pressable key={v} accessibilityRole="button" accessibilityState={{ selected: genre.includes(v) }} onPress={() => setGenre(genre.includes(v) ? [] : [v])} style={[s.tuile, genre.includes(v) && s.tuileOn]}>
-              <Text style={{ fontSize: 26 }}>{e}</Text>
-              <Text style={[s.tuileT, genre.includes(v) && { color: C.blanc }]}>{n}</Text>
-            </Pressable>
-          ))}
-        </View>
+        <View style={s.carte}>
+          <Text style={s.lab}>Pour qui ? <Text style={{ fontWeight: "400", color: C.doux }}>(prénom facultatif)</Text></Text>
+          <Champ value={pour} onChangeText={setPour} placeholder="Par exemple : Léa" maxLength={40} />
 
-        <Text style={s.lab}>Budget</Text>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 16 }} style={{ marginHorizontal: -16 }}>
-          {BUDGETS.map((b) => <Mini key={b} t={b + " €"} on={budget === b} onPress={() => setBudget(b)} />)}
-        </ScrollView>
+          <Text style={s.lab}>C'est...</Text>
+          <View style={s.ligne}>{GENRES.map(([v, n]) => <Mini key={v} t={n} on={genre.includes(v)} onPress={() => setGenre(genre.includes(v) ? [] : [v])} />)}</View>
 
-        <Text style={s.lab}>Ses goûts</Text>
-        <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
-          {GOUTS.map(([v, n]) => <Mini key={v} t={n} on={gouts.includes(v)} onPress={() => bascule(gouts, setGouts, v)} />)}
-        </View>
+          <Text style={s.lab}>Son âge</Text>
+          <View style={s.ligne}>{AGES.map(([v, n]) => <Mini key={n} t={n} on={age === v} onPress={() => setAge(v)} />)}</View>
 
-        <Pressable onPress={() => setPlus(!plus)} style={{ paddingVertical: 12 }}>
-          <Text style={{ color: C.vert, fontWeight: "700", fontSize: 15 }}>{plus ? "− Moins de précisions" : "+ Plus de précisions (facultatif)"}</Text>
-        </Pressable>
-        {plus ? (
-          <View style={s.plus}>
-            <Text style={s.lab2}>Son prénom</Text>
-            <Champ value={pour} onChangeText={setPour} placeholder="Par exemple : Léa" maxLength={40} />
-            <Text style={s.lab2}>Vous êtes</Text>
-            <View style={{ flexDirection: "row", flexWrap: "wrap" }}>{RELATIONS.map(([v, n]) => <Mini key={v} t={n} on={relation.includes(v)} onPress={() => bascule(relation, setRelation, v)} />)}</View>
-            <Text style={s.lab2}>Plutôt un cadeau</Text>
-            <View style={{ flexDirection: "row", flexWrap: "wrap" }}>{STYLES.map((x) => <Mini key={x} t={x[0].toUpperCase() + x.slice(1)} on={style.includes(x)} onPress={() => bascule(style, setStyle, x)} />)}</View>
-            <Text style={s.lab2}>À éviter</Text>
-            <Champ value={eviter} onChangeText={setEviter} placeholder="Par exemple : bougies, alcool" maxLength={200} />
-          </View>
-        ) : null}
+          <Text style={s.lab}>Vous êtes...</Text>
+          <View style={s.ligne}>{RELATIONS.map(([v, n]) => <Mini key={v} t={n} on={relation.includes(v)} onPress={() => bascule(relation, setRelation, v)} />)}</View>
 
+          <Text style={s.lab}>Votre budget</Text>
+          <View style={s.ligne}>{BUDGETS.map((x) => <Mini key={x} t={x + " €"} on={budget === x} onPress={() => setBudget(x)} />)}</View>
+
+          <Text style={s.lab}>Ce qu'elle aime</Text>
+          <Champ value={goutsTxt} onChangeText={setGoutsTxt} placeholder="Par exemple : le yoga, le thé, les séries, la cuisine italienne..." maxLength={300} multiline style={{ minHeight: 70, textAlignVertical: "top" }} />
+
+          <Text style={s.lab}>Plutôt un cadeau...</Text>
+          <View style={s.ligne}>{STYLES.map((x) => <Mini key={x} t={x} on={style.includes(x)} onPress={() => bascule(style, setStyle, x)} />)}</View>
+
+          <Text style={s.lab}>À éviter <Text style={{ fontWeight: "400", color: C.doux }}>(facultatif)</Text></Text>
+          <Champ value={eviter} onChangeText={setEviter} placeholder="Par exemple : bougies, alcool" maxLength={200} />
+
+          <View style={{ height: 16 }} />
         {encours ? <ActivityIndicator color={C.vert} style={{ marginVertical: 14 }} /> : <Bouton titre="Trouver des idées ✨" onPress={() => chercher(false)} style={{ marginTop: 6 }} />}
         {msg ? <Text style={{ color: C.rouge, fontWeight: "700", marginTop: 10 }}>{msg}</Text> : null}
+        </View>
 
         {res.length ? <Text style={[s.lab, { marginTop: 24 }]}>Nos idées</Text> : null}
         {res.map((i, k) => (
           <View key={k} style={s.idee}>
-            <View style={{ flex: 1, paddingRight: 10 }}>
-              <Text style={{ fontSize: 16, fontWeight: "800", color: C.encre }}>{i.titre}</Text>
-              <Text style={{ fontSize: 14, color: C.doux, lineHeight: 20, marginTop: 4 }}>{i.pourquoi}</Text>
-            </View>
-            <Pressable accessibilityRole="link" onPress={() => Linking.openURL(amazon(i.recherche))} style={s.prix}>
-              <Text style={{ color: C.vert, fontWeight: "800", fontSize: 14 }}>Prix ›</Text>
-            </Pressable>
+            <View style={s.num}><Text style={{ color: "#b8344a", fontWeight: "900", fontSize: 14 }}>{k + 1}</Text></View>
+            <Text style={{ fontSize: 17, fontWeight: "800", color: C.encre, lineHeight: 22 }}>{i.titre}</Text>
+            <Text style={{ fontSize: 15, color: C.doux, lineHeight: 21 }}>{i.pourquoi}</Text>
+            <Bouton titre="Voir les prix sur Amazon" onPress={() => Linking.openURL(amazon(i.recherche))} style={{ marginTop: 6 }} />
           </View>
         ))}
         {res.length && !encours ? <Bouton titre="Autres idées" type="doux" onPress={() => chercher(true)} style={{ marginTop: 6 }} /> : null}
-        {res.length ? <Text style={{ color: C.doux, fontSize: 12, marginTop: 10, textAlign: "center" }}>Les liens « Prix » mènent à Amazon (lien affilié).</Text> : null}
+        {res.length ? <Text style={{ color: C.doux, fontSize: 12, marginTop: 10, textAlign: "center" }}>Les liens vers Amazon sont des liens affiliés.</Text> : null}
         </View>
       </ScrollView>
     </KeyboardAvoidingView>
@@ -122,10 +110,12 @@ const s = StyleSheet.create({
   tuile: { flex: 1, alignItems: "center", paddingVertical: 10, borderRadius: 14, backgroundColor: C.blanc, borderWidth: 1.5, borderColor: C.ligne },
   tuileOn: { backgroundColor: C.vert, borderColor: C.vert },
   tuileT: { fontSize: 13, fontWeight: "700", color: C.encre, marginTop: 4 },
-  mini: { paddingHorizontal: 12, height: 36, borderRadius: 18, borderWidth: 1.5, borderColor: C.ligne, backgroundColor: C.blanc, justifyContent: "center", marginRight: 8, marginBottom: 8 },
-  miniOn: { backgroundColor: C.vert, borderColor: C.vert },
-  miniT: { fontSize: 14, fontWeight: "600", color: C.encre },
+  carte: { backgroundColor: C.blanc, borderRadius: 20, padding: 18, paddingTop: 4, borderWidth: 1, borderColor: C.ligne, marginTop: 4 },
+  ligne: { flexDirection: "row", flexWrap: "wrap" },
+  mini: { paddingHorizontal: 16, height: 42, borderRadius: 21, borderWidth: 1.5, borderColor: C.ligne, backgroundColor: C.blanc, justifyContent: "center", marginRight: 8, marginBottom: 8 },
+  miniOn: { backgroundColor: C.nuit, borderColor: C.nuit },
+  miniT: { fontSize: 15, fontWeight: "500", color: C.encre },
   plus: { backgroundColor: C.blanc, borderRadius: 16, padding: 14, borderWidth: 1, borderColor: C.ligne, marginBottom: 10 },
-  idee: { flexDirection: "row", alignItems: "center", backgroundColor: C.blanc, borderRadius: 16, padding: 14, marginBottom: 10, borderWidth: 1, borderColor: C.ligne },
-  prix: { borderWidth: 1.5, borderColor: C.vert, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 8 },
+  idee: { backgroundColor: C.blanc, borderRadius: 16, padding: 14, marginBottom: 12, borderWidth: 1, borderColor: C.ligne, gap: 6, shadowColor: "#123d34", shadowOpacity: 0.06, shadowRadius: 12, shadowOffset: { width: 0, height: 4 } },
+  num: { width: 30, height: 30, borderRadius: 15, backgroundColor: "#fdf6e3", alignItems: "center", justifyContent: "center" },
 });
