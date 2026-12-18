@@ -51,3 +51,16 @@ export async function garderRepas(r: Repas) {
   await AsyncStorage.setItem(KR, JSON.stringify(l.slice(0, 30)));
 }
 export const BUDGETS = ["5", "10", "15", "20", "25", "30", "40", "50", "75", "100"];
+
+// Tableaux « Liste de vœux en famille » ouverts depuis le téléphone, et le prénom de l'utilisateur
+export type Famille = { id: string; titre: string; ts: number };
+const KF = "qoaq_famille_v1", KP = "qoaq_prenom_v1";
+export async function familles(): Promise<Famille[]> {
+  try { return JSON.parse((await AsyncStorage.getItem(KF)) || "[]"); } catch { return []; }
+}
+export async function garderFamille(f: Famille) {
+  const l = (await familles()).filter((x) => x.id !== f.id); l.unshift(f);
+  await AsyncStorage.setItem(KF, JSON.stringify(l.slice(0, 20)));
+}
+export const monPrenom = async () => (await AsyncStorage.getItem(KP)) || "";
+export const garderPrenom = (p: string) => AsyncStorage.setItem(KP, p);

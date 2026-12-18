@@ -1,75 +1,141 @@
-// Ma liste de souhaits : une liste de cadeaux à partager avec un lien (gardée sur le site, la clé de modification reste sur le téléphone).
+// Liste de vœux en famille (18 déc 2026, Jeremy) : un seul tableau partagé, chacun écrit ses envies sous son prénom.
+// Même tableau que la page du site (qui-offre-a-qui.fr/liste-de-voeux-en-famille/) : on peut le remplir depuis l'appli ou le lien.
 import * as Clipboard from "expo-clipboard";
-import { useEffect, useState } from "react";
-import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, Share, Text, View } from "react-native";
+import { useFocusEffect } from "expo-router";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, Share, StyleSheet, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { lienListe, listeCreer, listeMaj } from "../../lib/api";
-import { garderListe, MaListe, maListe } from "../../lib/stock";
+import { lienVoeux, repasCreer, voeuxAjouter, voeuxLire, voeuxSuppr } from "../../lib/api";
+import { Famille, familles, garderFamille, garderPrenom, monPrenom } from "../../lib/stock";
 import { C } from "../../lib/theme";
-import { Bouton, Carte, Champ, Etiquette } from "../../lib/ui";
+import { Bouton, Champ } from "../../lib/ui";
+
+type Item = { id: number; cat: string; label: string };
+type Tableau = { id: string; titre: string; items: Item[] };
 
 export default function Liste() {
   const h = useSafeAreaInsets().top;
-  const [l, setL] = useState<MaListe | null>(null);
+  const [mes, setMes] = useState<Famille[]>([]);
+  const [t, setT] = useState<Tableau | null>(null);
+  const [titre, setTitre] = useState("Les envies de la famille");
   const [prenom, setPrenom] = useState("");
-  const [items, setItems] = useState<string[]>([]);
-  const [nouveau, setNouveau] = useState("");
-  const [etat, setEtat] = useState("");
+  const [nouv, setNouv] = useState<Record<string, string>>({});
+  const [msg, setMsg] = useState("");
   const [encours, setEncours] = useState(false);
+  const minuteur = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  useEffect(() => { maListe().then((x) => { if (x) { setL(x); setPrenom(x.prenom); setItems(x.items); } }); }, []);
+  useFocusEffect(useCallback(() => { familles().then(setMes); monPrenom().then(setPrenom); }, []));
+  useEffect(() => () => { if (minuteur.current) clearInterval(minuteur.current); }, []);
 
-  async function enregistrer(lst = items) {
-    setEncours(true); setEtat("");
+  async function ouvrir(id: string) {
+    setMsg("");
     try {
-      const titre = prenom.trim() ? `La liste de ${prenom.trim()}` : "Ma liste de souhaits";
-      if (l) {
-        const j = await listeMaj(l.id, l.cle, prenom.trim(), titre, lst);
-        if (!j.ok) return setEtat("Ça n'a pas marché, réessaie.");
-        const n = { ...l, prenom: prenom.trim(), titre, items: lst }; setL(n); await garderListe(n);
-      } else {
-        const j = await listeCreer(prenom.trim(), titre, lst);
-        if (!j.id) return setEtat(j._s === 429 ? "Trop de listes créées depuis ta connexion. Réessaie dans une heure." : "Ça n'a pas marché, réessaie.");
-        const n = { id: j.id, cle: j.cle, prenom: prenom.trim(), titre, items: lst }; setL(n); await garderListe(n);
-      }
-      setEtat("Enregistré ✓");
-    } catch { setEtat("Pas de connexion. Vérifie ton réseau et réessaie."); }
+      const j = await voeuxLire(id);
+      if (!j.ok) return setMsg(j._s === 404 ? "Ce tableau n'existe plus." : "Ça n'a pas marché, réessaie.");
+      setT({ id, titre: j.liste.titre, items: j.liste.items });
+      await garderFamille({ id, titre: j.liste.titre, ts: Date.now() });
+      if (minuteur.current) clearInterval(minuteur.current);
+      minuteur.current = setInterval(() => voeuxLire(id).then((r) => { if (r.ok) setT({ id, titre: r.liste.titre, items: r.liste.items }); }).catch(() => {}), 15000);
+    } catch { setMsg("Pas de connexion. Vérifie ton réseau et réessaie."); }
+  }
+  function fermer() { if (minuteur.current) clearInterval(minuteur.current); setT(null); familles().then(setMes); }
+
+  async function creer() {
+    setMsg(""); setEncours(true);
+    try {
+      const j = await repasCreer(titre.trim() || "Les envies de la famille", "", []);
+      if (!j.ok || !j.liste?.id) return setMsg(j._s === 429 ? "Trop de tableaux créés depuis ta connexion. Réessaie dans une heure." : "La création n'a pas marché. Réessaie.");
+      await ouvrir(j.liste.id);
+    } catch { setMsg("Pas de connexion. Vérifie ton réseau et réessaie."); }
     finally { setEncours(false); }
   }
-  const ajouter = () => { const v = nouveau.trim(); if (!v) return; const n = [...items, v].slice(0, 30); setItems(n); setNouveau(""); };
-  const partager = () => l && Share.share({ message: `${l.titre} : ${lienListe(l.id)}` });
 
-  return (
-    <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1 }}>
-      <ScrollView contentContainerStyle={{ padding: 16, paddingTop: h + 12, paddingBottom: 50 }} keyboardShouldPersistTaps="handled">
-        <Text style={{ fontSize: 26, fontWeight: "900", color: C.nuit, marginBottom: 4 }}>Ma liste de souhaits 📝</Text>
-        <Text style={{ color: C.doux, fontSize: 15, lineHeight: 21, marginBottom: 14 }}>Note ce qui te ferait plaisir et partage le lien : ta famille et tes amis sauront quoi t'offrir.</Text>
-        <Carte>
-          <Etiquette>Ton prénom</Etiquette>
-          <Champ value={prenom} onChangeText={setPrenom} placeholder="Par exemple : Camille" maxLength={40} />
-          <Etiquette>Tes envies</Etiquette>
-          {items.map((it, k) => (
-            <View key={k} style={{ flexDirection: "row", alignItems: "center", backgroundColor: C.panneau, borderRadius: 12, padding: 12, marginBottom: 8 }}>
-              <Text style={{ flex: 1, fontSize: 15, color: C.encre }}>🎁 {it}</Text>
-              <Pressable accessibilityLabel={`Retirer ${it}`} onPress={() => setItems(items.filter((_, x) => x !== k))}><Text style={{ color: C.rouge, fontWeight: "800", fontSize: 18 }}>×</Text></Pressable>
+  async function ajouter(cat: string, label: string) {
+    if (!t) return;
+    const j = await voeuxAjouter(t.id, cat, label);
+    if (j.ok) setT({ ...t, items: j.liste.items }); else setMsg(j.raison === "plein" ? "Le tableau est plein." : "Pas enregistré, réessaie.");
+  }
+  async function cestMoi() {
+    const p = prenom.trim(); if (!p || !t) return;
+    await garderPrenom(p);
+    if (!t.items.some((i) => i.cat.toLowerCase() === p.toLowerCase())) await ajouter(p, "");
+  }
+  const partager = () => t && Share.share({ message: `${t.titre} : ajoute tes envies de cadeaux ici ${lienVoeux(t.id)}` });
+
+  if (t) {
+    const ordre: string[] = []; const par: Record<string, Item[]> = {};
+    t.items.forEach((i) => { if (!par[i.cat]) { par[i.cat] = []; ordre.push(i.cat); } if ((i.label || "").trim()) par[i.cat].push(i); });
+    const moi = ordre.find((c) => c.toLowerCase() === prenom.trim().toLowerCase());
+    return (
+      <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1, backgroundColor: C.fond }}>
+        <ScrollView contentContainerStyle={{ padding: 16, paddingTop: h + 10, paddingBottom: 60 }} keyboardShouldPersistTaps="handled">
+          <Pressable onPress={fermer} style={{ paddingVertical: 6 }}><Text style={{ color: C.vert, fontWeight: "700", fontSize: 15 }}>‹ Mes tableaux</Text></Pressable>
+          <Text style={s.titre}>{t.titre}</Text>
+          <View style={{ flexDirection: "row", gap: 8, marginVertical: 12 }}>
+            <Bouton titre="Inviter la famille" onPress={partager} style={{ flex: 1 }} />
+            <Bouton titre="Copier" type="doux" onPress={() => Clipboard.setStringAsync(lienVoeux(t.id)).then(() => setMsg("Lien copié ✓"))} style={{ paddingHorizontal: 16 }} />
+          </View>
+          {!moi ? (
+            <View style={s.carte}>
+              <Text style={s.lab}>Ajouter mes envies</Text>
+              <View style={{ flexDirection: "row", gap: 8 }}>
+                <Champ value={prenom} onChangeText={setPrenom} placeholder="Ton prénom" maxLength={30} style={{ flex: 1, marginBottom: 0 }} onSubmitEditing={cestMoi} returnKeyType="done" />
+                <Bouton titre="C'est moi" onPress={cestMoi} style={{ minHeight: 48 }} />
+              </View>
+            </View>
+          ) : null}
+          {!ordre.length ? <Text style={{ color: C.doux, textAlign: "center", marginTop: 10 }}>Personne n'a encore ajouté d'envies.</Text> : null}
+          {ordre.map((c) => (
+            <View key={c} style={s.carte}>
+              <Text style={s.nom}>🎁 {c}{c === moi ? " (moi)" : ""}</Text>
+              {par[c].length ? par[c].map((i) => (
+                <View key={i.id} style={s.ligne}>
+                  <Text style={{ flex: 1, fontSize: 15, color: C.encre }}>{i.label}</Text>
+                  <Pressable accessibilityLabel={`Retirer ${i.label}`} onPress={() => voeuxSuppr(t.id, i.id).then((j) => { if (j.ok) setT({ ...t, items: j.liste.items }); })} hitSlop={10}><Text style={{ color: C.rouge, fontSize: 18, fontWeight: "800" }}>×</Text></Pressable>
+                </View>
+              )) : <Text style={{ color: C.doux, marginBottom: 8 }}>Pas encore d'envie.</Text>}
+              <View style={{ flexDirection: "row", gap: 8, marginTop: 8 }}>
+                <TextInput value={nouv[c] || ""} onChangeText={(v) => setNouv({ ...nouv, [c]: v })} placeholder={`Une envie pour ${c}`} placeholderTextColor="#94a39d" maxLength={120} style={s.in}
+                  returnKeyType="done" onSubmitEditing={() => { const v = (nouv[c] || "").trim(); if (v) { setNouv({ ...nouv, [c]: "" }); ajouter(c, v); } }} />
+                <Bouton titre="Ajouter" type="doux" onPress={() => { const v = (nouv[c] || "").trim(); if (v) { setNouv({ ...nouv, [c]: "" }); ajouter(c, v); } }} style={{ minHeight: 44, paddingHorizontal: 12 }} />
+              </View>
             </View>
           ))}
-          <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 8 }}>
-            <Champ value={nouveau} onChangeText={setNouveau} placeholder="Par exemple : un livre de cuisine" maxLength={120} style={{ flex: 1 }} onSubmitEditing={ajouter} returnKeyType="done" />
-            <Bouton titre="Ajouter" type="doux" onPress={ajouter} style={{ minHeight: 48, paddingHorizontal: 12 }} />
-          </View>
-          {encours ? <ActivityIndicator color={C.vert} style={{ marginVertical: 12 }} /> : <Bouton titre={l ? "Enregistrer" : "Créer ma liste"} onPress={() => enregistrer()} desactive={!items.length} />}
-          {etat ? <Text style={{ color: etat.includes("✓") ? C.vert : C.rouge, fontWeight: "700", marginTop: 10 }}>{etat}</Text> : null}
-        </Carte>
-        {l ? (
-          <Carte>
-            <Text style={{ fontSize: 17, fontWeight: "800", color: C.encre, marginBottom: 8 }}>Partager ma liste</Text>
-            <Text style={{ fontSize: 15, color: C.doux, lineHeight: 21, marginBottom: 12 }}>Ceux qui ont le lien voient ta liste. Toi seul peux la modifier, depuis ce téléphone.</Text>
-            <Bouton titre="Envoyer le lien" onPress={partager} />
-            <Bouton titre="Copier le lien" type="doux" style={{ marginTop: 10 }} onPress={() => Clipboard.setStringAsync(lienListe(l.id)).then(() => setEtat("Lien copié ✓"))} />
-          </Carte>
-        ) : null}
+          {msg ? <Text style={{ color: msg.includes("✓") ? C.vert : C.rouge, fontWeight: "700", textAlign: "center", marginTop: 6 }}>{msg}</Text> : null}
+        </ScrollView>
+      </KeyboardAvoidingView>
+    );
+  }
+
+  return (
+    <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1, backgroundColor: C.fond }}>
+      <ScrollView contentContainerStyle={{ padding: 16, paddingTop: h + 14, paddingBottom: 50 }} keyboardShouldPersistTaps="handled">
+        <Text style={s.titre}>Liste de vœux en famille</Text>
+        <Text style={{ color: C.doux, fontSize: 15, lineHeight: 21, marginTop: 2, marginBottom: 14 }}>Un seul tableau pour toute la famille : chacun écrit ce qui lui ferait plaisir, sous son prénom.</Text>
+        <View style={s.carte}>
+          <Text style={s.lab}>Nom du tableau</Text>
+          <Champ value={titre} onChangeText={setTitre} maxLength={80} />
+          {encours ? <ActivityIndicator color={C.vert} style={{ marginVertical: 10 }} /> : <Bouton titre="Créer le tableau" onPress={creer} />}
+          {msg ? <Text style={{ color: C.rouge, fontWeight: "700", marginTop: 10 }}>{msg}</Text> : null}
+        </View>
+        {mes.length ? <Text style={[s.lab, { fontSize: 18, marginTop: 8 }]}>Mes tableaux</Text> : null}
+        {mes.map((f) => (
+          <Pressable key={f.id} onPress={() => ouvrir(f.id)} style={({ pressed }) => [s.carte, { flexDirection: "row", alignItems: "center" }, pressed && { opacity: 0.8 }]}>
+            <Text style={{ fontSize: 24, marginRight: 10 }}>📝</Text>
+            <Text style={{ flex: 1, fontSize: 16, fontWeight: "800", color: C.encre }} numberOfLines={1}>{f.titre}</Text>
+            <Text style={{ color: C.doux, fontSize: 22 }}>›</Text>
+          </Pressable>
+        ))}
       </ScrollView>
     </KeyboardAvoidingView>
   );
 }
+
+const s = StyleSheet.create({
+  titre: { fontSize: 26, fontWeight: "900", color: C.nuit },
+  lab: { fontSize: 15, fontWeight: "800", color: C.encre, marginBottom: 8 },
+  carte: { backgroundColor: C.blanc, borderRadius: 16, padding: 14, marginBottom: 12, borderWidth: 1, borderColor: C.ligne },
+  nom: { fontSize: 18, fontWeight: "900", color: C.encre, marginBottom: 6 },
+  ligne: { flexDirection: "row", alignItems: "center", paddingVertical: 9, borderBottomWidth: 1, borderBottomColor: C.ligne },
+  in: { flex: 1, minWidth: 0, backgroundColor: C.panneau, borderRadius: 12, paddingHorizontal: 12, minHeight: 44, fontSize: 15, color: C.encre },
+});

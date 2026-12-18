@@ -29,6 +29,10 @@ export const lienListe = (id: string) => `${SITE}/liste-de-noel-en-ligne/#l=${id
 
 export const repasCreer = (titre: string, date: string, items: { cat: string; label: string }[]) => post(FN, { action: "liste_creer", titre, date, lieu: "", items });
 export const repasCase = (id: string, cat: string) => post(FN, { id, action: "liste_ajouter", cat, label: "" });
+export const voeuxLire = (id: string) => post(FN, { action: "liste_lire", id });
+export const voeuxAjouter = (id: string, cat: string, label: string) => post(FN, { id, action: "liste_ajouter", cat, label, qui: "", note: "" });
+export const voeuxSuppr = (id: string, item: number) => post(FN, { id, action: "liste_suppr", item });
+export const lienVoeux = (id: string) => `${SITE}/liste-de-voeux-en-famille/#l=${id}`;
 export const lienRepas = (id: string) => `${SITE}/qui-apporte-quoi/#l=${id}`;
 
 export const amazon = (k: string) => "https://www.amazon.fr/s?k=" + encodeURIComponent(k) + "&tag=quioffreaqui-21";
