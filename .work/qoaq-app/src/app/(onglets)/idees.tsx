@@ -85,15 +85,6 @@ export default function Idees() {
         {msg ? <Text style={{ color: C.rouge, fontWeight: "700", marginTop: 10 }}>{msg}</Text> : null}
         </View>
 
-        {res.length ? <Text style={[s.lab, { marginTop: 24 }]}>Nos idées</Text> : null}
-        {res.map((i, k) => (
-          <View key={k} style={s.idee}>
-            <View style={s.num}><Text style={{ color: "#b8344a", fontWeight: "900", fontSize: 14 }}>{k + 1}</Text></View>
-            <Text style={{ fontSize: 17, fontWeight: "800", color: C.encre, lineHeight: 22 }}>{i.titre}</Text>
-            <Text style={{ fontSize: 15, color: C.doux, lineHeight: 21 }}>{i.pourquoi}</Text>
-            <Bouton titre="Voir les prix sur Amazon" onPress={() => Linking.openURL(amazon(i.recherche))} style={{ marginTop: 6 }} />
-          </View>
-        ))}
         {res.length && prods.length ? (
           <View>
             <Text style={[s.lab, { marginTop: 18, marginBottom: 2 }]}>Chez nos boutiques partenaires</Text>
@@ -110,6 +101,15 @@ export default function Idees() {
             ))}
           </View>
         ) : null}
+        {res.length ? <Text style={[s.lab, { marginTop: 24 }]}>{prods.length ? "Plus d'idées" : "Nos idées"}</Text> : null}
+        {res.map((i, k) => (
+          <View key={k} style={s.idee}>
+            <View style={s.num}><Text style={{ color: "#b8344a", fontWeight: "900", fontSize: 14 }}>{k + 1}</Text></View>
+            <Text style={{ fontSize: 17, fontWeight: "800", color: C.encre, lineHeight: 22 }}>{i.titre}</Text>
+            <Text style={{ fontSize: 15, color: C.doux, lineHeight: 21 }}>{i.pourquoi}</Text>
+            <Bouton titre="Voir les prix sur Amazon" onPress={() => Linking.openURL(amazon(i.recherche))} style={{ marginTop: 6 }} />
+          </View>
+        ))}
         {res.length && !encours ? <Bouton titre="Autres idées" type="doux" onPress={() => chercher(true)} style={{ marginTop: 6 }} /> : null}
         {res.length ? <Text style={{ color: C.doux, fontSize: 12, marginTop: 10, textAlign: "center" }}>Les liens vers Amazon et nos boutiques partenaires sont des liens affiliés.</Text> : null}
         </View>
