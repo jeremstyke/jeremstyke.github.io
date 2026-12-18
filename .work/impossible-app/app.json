@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "Impossible",
+    "slug": "impossible",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "impossible",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "splash": { "image": "./assets/icon.png", "resizeMode": "contain", "backgroundColor": "#1e0b3a" },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.jeremstyke.impossible",
+      "infoPlist": { "ITSAppUsesNonExemptEncryption": false, "CFBundleDevelopmentRegion": "en", "CFBundleLocalizations": ["en", "fr"] }
+    },
+    "plugins": ["expo-router", "expo-localization"],
+    "experiments": { "typedRoutes": false },
+    "web": { "output": "single", "bundler": "metro", "favicon": "./assets/icon.png" }
+  }
+}
