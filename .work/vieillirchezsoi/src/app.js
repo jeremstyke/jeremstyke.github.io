@@ -100,3 +100,15 @@
   upd();
 })();
 
+/* Encart Audible (18 déc 2026) : un seul par page, sur les pages de contenu, jamais si la page a déjà un lien Audible. */
+(function(){try{
+  var m=document.querySelector('main')||document.body; if(!m||document.getElementById('aud-box'))return;
+  if(document.querySelector('a[href*="audible"]'))return;
+  var ps=m.querySelectorAll('p'); if(ps.length<6)return;
+  var hs=m.querySelectorAll('h2'), ref=hs.length>=3?hs[2]:(hs.length?hs[hs.length-1]:null);
+  if(ref){var ins=m.querySelectorAll('input,select,textarea,button[type=submit]');for(var i=0;i<ins.length;i++){if(ins[i].compareDocumentPosition(ref)&4){ref=null;break;}}} /* outil avant ce titre : l'encart va en bas */
+  var d=document.createElement('aside'); d.id='aud-box';
+  d.setAttribute('style','margin:26px 0;padding:18px 20px;border-radius:14px;background:#fff7e6;border:1px solid #f3d9a4;color:#3b2a06;font-size:16px;line-height:1.55');
+  d.innerHTML='<div style="font-weight:800;font-size:18px;margin:0 0 6px">🎧 Quand lire fatigue les yeux</div><p style="margin:0 0 12px">Les livres audio prennent le relais, avec un simple téléphone ou une enceinte. Avec l&#39;essai gratuit d&#39;Audible, un livre audio est offert, c&#39;est résiliable à tout moment, et le livre reste à vous même après.</p><a href="https://www.amazon.fr/hz/audible/mlp?actionCode=AMSTM1450129210001&tag=viellirchezsoi-21" rel="sponsored nofollow noopener" target="_blank" data-aud="vieillir" style="display:inline-block;background:#f59e0b;color:#1f1300;font-weight:800;padding:11px 18px;border-radius:10px;text-decoration:none">Essayer Audible gratuitement</a><div style="font-size:12.5px;color:#7a6234;margin-top:8px">Lien partenaire Amazon : le site peut toucher une commission, sans frais pour vous.</div>';
+  if(ref&&ref.parentNode)ref.parentNode.insertBefore(d,ref); else m.appendChild(d);
+}catch(e){}})();

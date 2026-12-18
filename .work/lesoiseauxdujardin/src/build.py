@@ -288,7 +288,7 @@ def page(path, title, desc, body, schema=None, crumbs=None, prio='0.6', og=None,
 <p class="disc">{DISCLOSURE} Les prix et les offres peuvent changer : vérifiez-les avant d'acheter. © {YEAR} {SITE}</p>
 </div></footer>
 <script>try{{if(localStorage.getItem("loj_big")==="1")document.documentElement.classList.add("big")}}catch(e){{}}</script>
-<script src="{R}assets/app.js?v=2" defer></script>
+<script src="{R}assets/app.js?v=3" defer></script>
 </body>
 </html>
 '''
