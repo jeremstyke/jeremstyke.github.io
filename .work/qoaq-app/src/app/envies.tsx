@@ -36,7 +36,7 @@ export default function Envies() {
       if (!j.ok) { setMsg(messageErreur(j)); return; }
       const l: MaListe = { id: liste ? liste.id : j.id, cle: liste ? liste.cle : j.cle, prenom: prenom.trim(), titre, items };
       await garderListe(l); setListe(l);
-      setMsg(liste ? "C'est enregistré." : "Ta liste est prête, tu peux l'envoyer.");
+      setMsg(liste ? "C'est enregistré. La personne qui a ton lien voit la nouvelle liste." : "Ta liste est prête : envoie-la à la personne qui t'a tiré au sort.");
     } catch { setMsg("Pas de connexion. Vérifie ton réseau et réessaie."); }
     finally { setEncours(false); }
   }
@@ -70,6 +70,7 @@ export default function Envies() {
         {liste ? (
           <View style={[s.carte, { marginTop: 12 }]}>
             <Text style={s.lab}>Envoyer ma liste</Text>
+            <Text style={{ color: C.doux, fontSize: 14, lineHeight: 20, marginBottom: 10 }}>Envoie le lien à la personne qui t'a tiré au sort : elle verra tes envies et saura quoi t'offrir.</Text>
             <Bouton titre="Envoyer le lien" onPress={envoyer} />
             <Bouton titre={copie ? "Lien copié ✓" : "Copier le lien"} type="doux" onPress={copier} style={{ marginTop: 8 }} />
           </View>

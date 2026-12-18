@@ -8,7 +8,7 @@ import Envies from "../envies";
 export default function Liste() {
   return (
     <View style={{ flex: 1, backgroundColor: C.fond }}>
-      <Entete titre="Ma liste d'envies" sous="Écris tes envies et envoie le lien à qui t'a tiré au sort. Pour Noël, un anniversaire, une naissance..." />
+      <Entete titre="Ma liste d'envies" sous="Écris tes envies et envoie le lien : la personne qui t'a tiré au sort la voit et sait quoi t'offrir." />
       <Envies />
     </View>
   );

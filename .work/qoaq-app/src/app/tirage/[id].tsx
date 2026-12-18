@@ -71,7 +71,7 @@ export default function Suivi() {
       {parts ? (
         <Carte>
           <Titre>Et ensuite ?</Titre>
-          <Text style={{ color: C.doux, fontSize: 15, lineHeight: 21, marginBottom: 12 }}>Chaque participant peut écrire sa liste d'envies depuis son lien. Celui qui lui offre un cadeau la verra.</Text>
+          <Text style={{ color: C.doux, fontSize: 15, lineHeight: 21, marginBottom: 12 }}>Chacun peut écrire sa liste d'envies : la personne qui l'a tiré au sort la voit et sait quoi lui offrir.</Text>
           <Bouton titre="💝 Faire ma liste d'envies" onPress={() => router.push("/envies")} />
           <Bouton titre="Retirer de mes tirages" type="doux" style={{ marginTop: 10 }} onPress={() => Alert.alert("Retirer ce tirage ?", "Il disparaîtra de ton téléphone. Les participants garderont leur lien.", [{ text: "Annuler", style: "cancel" }, { text: "Retirer", style: "destructive", onPress: async () => { await oublier(t.id); router.back(); } }])} />
         </Carte>
