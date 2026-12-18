@@ -22,11 +22,7 @@ export default function Accueil() {
       </View>
       <Text style={st.intro}>Le tirage au sort de cadeaux, gratuit et sans compte. Chacun reçoit son lien privé : personne ne connaît le tirage, pas même toi.</Text>
 
-      <View style={st.hero}>
-        <Text style={st.heroT}>Organiser un tirage</Text>
-        <Text style={st.heroP}>Noël en famille, collègues, amis, ange gardien... C'est prêt en 2 minutes.</Text>
-        <Bouton titre="Nouveau tirage" type="bord" onPress={() => router.push("/nouveau")} style={{ marginTop: 12, borderColor: C.blanc }} />
-      </View>
+      <Bouton titre="Nouveau tirage" onPress={() => router.push("/nouveau")} style={{ marginBottom: 22 }} />
 
       <Text style={st.sec}>Un tirage pour chaque occasion</Text>
       <View style={{ flexDirection: "row", flexWrap: "wrap", marginBottom: 14 }}>
