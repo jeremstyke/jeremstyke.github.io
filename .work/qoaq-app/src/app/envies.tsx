@@ -47,6 +47,7 @@ export default function Envies() {
   return (
     <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1, backgroundColor: C.fond }}>
       <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 50 }} keyboardShouldPersistTaps="handled">
+        <Text style={{ color: C.doux, fontSize: 15, lineHeight: 21, marginBottom: 12 }}>Écris tes envies, puis envoie le lien à qui t'a tiré au sort. Toi seul peux modifier ta liste.</Text>
         <View style={s.carte}>
           <Text style={s.lab}>Ton prénom</Text>
           <Champ value={prenom} onChangeText={setPrenom} placeholder="Par exemple : Camille" maxLength={40} />

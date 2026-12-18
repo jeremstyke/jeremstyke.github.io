@@ -29,9 +29,13 @@ export const lienListe = (id: string) => `${SITE}/liste-d-envies/#l=${id}`;
 
 export const repasCreer = (titre: string, date: string, items: { cat: string; label: string }[]) => post(FN, { action: "liste_creer", titre, date, lieu: "", items });
 export const repasCase = (id: string, cat: string) => post(FN, { id, action: "liste_ajouter", cat, label: "" });
-export const voeuxLire = (id: string) => post(FN, { action: "liste_lire", id });
-export const voeuxAjouter = (id: string, cat: string, label: string) => post(FN, { id, action: "liste_ajouter", cat, label, qui: "", note: "" });
-export const voeuxSuppr = (id: string, item: number) => post(FN, { id, action: "liste_suppr", item });
+// 19 déc 2026 : liste de vœux en famille protégée, chacun ne modifie que sa partie (clé privée gardée sur le téléphone)
+const VX = "https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/qoaq-voeux";
+export const voeuxCreer = (titre: string) => post(VX, { action: "creer", titre });
+export const voeuxLire = (id: string) => post(VX, { action: "lire", id });
+export const voeuxMoi = (id: string, cat: string) => post(VX, { action: "moi", id, cat });
+export const voeuxAjouter = (id: string, cat: string, label: string, cle: string) => post(VX, { action: "ajouter", id, cat, label, cle });
+export const voeuxSuppr = (id: string, item: number, cle: string) => post(VX, { action: "suppr", id, item, cle });
 export const lienVoeux = (id: string) => `${SITE}/liste-de-voeux-en-famille/#l=${id}`;
 export const lienRepas = (id: string) => `${SITE}/qui-apporte-quoi/#l=${id}`;
 

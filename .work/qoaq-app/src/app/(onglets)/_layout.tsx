@@ -13,7 +13,7 @@ export default function Onglets() {
       <Tabs.Screen name="index" options={{ title: "Tirages", tabBarIcon: icone("🎁") }} />
       <Tabs.Screen name="repas" options={{ title: "Repas", tabBarIcon: icone("🍽️") }} />
       <Tabs.Screen name="idees" options={{ title: "Idées cadeaux", tabBarIcon: icone("✨") }} />
-      <Tabs.Screen name="liste" options={{ title: "Mes envies", tabBarIcon: icone("💝") }} />
+      <Tabs.Screen name="liste" options={{ title: "Envies", tabBarIcon: icone("💝") }} />
     </Tabs>
     {/* bandeau opaque sous l'heure et la batterie : le contenu ne passe plus dessous en défilant */}
     <View pointerEvents="none" style={{ position: "absolute", top: 0, left: 0, right: 0, height: h, backgroundColor: C.nuit }} />

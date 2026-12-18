@@ -64,3 +64,8 @@ export async function garderFamille(f: Famille) {
 }
 export const monPrenom = async () => (await AsyncStorage.getItem(KP)) || "";
 export const garderPrenom = (p: string) => AsyncStorage.setItem(KP, p);
+
+// Clés privées de la liste de vœux en famille : { idTableau: { prénom: clé } }
+const KVC = "qoaq_voeux_cles";
+export async function clesVoeux(): Promise<Record<string, Record<string, string>>> { try { return JSON.parse((await AsyncStorage.getItem(KVC)) || "{}"); } catch { return {}; } }
+export async function garderCleVoeux(id: string, cat: string, cle: string) { const c = await clesVoeux(); c[id] = { ...(c[id] || {}), [cat]: cle }; await AsyncStorage.setItem(KVC, JSON.stringify(c)); }
