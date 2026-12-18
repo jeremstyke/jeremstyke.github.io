@@ -1,0 +1,35 @@
+{
+  "expo": {
+    "name": "Vacances scolaires",
+    "slug": "vacances-scolaires",
+    "scheme": "vacancesscolaires",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": { "image": "./assets/splash.png", "resizeMode": "contain", "backgroundColor": "#1B4FD1" },
+    "ios": {
+      "bundleIdentifier": "com.vacancesscolaires.app",
+      "appleTeamId": "UTWPPGDHB5",
+      "supportsTablet": false,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleDevelopmentRegion": "fr",
+        "NSCalendarsUsageDescription": "Pour ajouter les dates des vacances scolaires à votre calendrier.",
+        "NSCalendarsFullAccessUsageDescription": "Pour ajouter les dates des vacances scolaires à votre calendrier.",
+        "NSCalendarsWriteOnlyAccessUsageDescription": "Pour ajouter les dates des vacances scolaires à votre calendrier.",
+        "NSRemindersUsageDescription": "Pour ajouter les dates des vacances scolaires à votre calendrier.",
+        "NSRemindersFullAccessUsageDescription": "Pour ajouter les dates des vacances scolaires à votre calendrier."
+      }
+    },
+    "web": { "output": "single" },
+    "plugins": [
+      "expo-router",
+      ["expo-notifications", { "color": "#1B4FD1" }],
+      ["expo-calendar", { "calendarPermission": "Pour ajouter les dates des vacances scolaires à votre calendrier." }],
+      "@bacons/apple-targets"
+    ],
+    "experiments": { "typedRoutes": false },
+    "owner": "folka"
+  }
+}
