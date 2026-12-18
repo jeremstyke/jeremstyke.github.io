@@ -41,6 +41,18 @@ function CarteOffre({ o }: { o: Offre }) {
     setAjoutee(true); stat("offre_postule", "/offres");
     Alert.alert(L("Ajoutée à Mes candidatures", "Added to My applications"), L("Vous aurez un rappel pour relancer dans 7 jours.", "You will get a reminder to follow up in 7 days."), [{ text: "OK", style: "cancel" }, { text: L("Voir", "View"), onPress: () => router.push("/candidatures") }]);
   }
+  // 18 déc 2026 (Jeremy) : en revenant de l'offre, on demande si la personne a postulé (voir une offre n'est pas postuler).
+  function voir() {
+    stat("offre_clic", "/offres");
+    WebBrowser.openBrowserAsync(o.url, { presentationStyle: WebBrowser.WebBrowserPresentationStyle.PAGE_SHEET, controlsColor: "#1f4fd8", dismissButtonStyle: "close" })
+      .then(() => {
+        if (ajoutee) return;
+        stat("offre_question", "/offres");
+        Alert.alert(L("Avez-vous postulé ?", "Did you apply?"),
+          L(`${o.titre}${o.entreprise ? " chez " + o.entreprise : ""}. Ajoutez-la à votre suivi : CVLibre vous rappellera de relancer dans 7 jours.`, `${o.titre}${o.entreprise ? " at " + o.entreprise : ""}. Add it to your tracker: CVLibre will remind you to follow up in 7 days.`),
+          [{ text: L("Non, pas encore", "Not yet"), style: "cancel", onPress: () => stat("offre_question_non", "/offres") }, { text: L("Oui, ajouter à mon suivi", "Yes, add to my tracker"), onPress: postule }]);
+      }).catch(() => {});
+  }
   return (
     <View style={st.carte}>
       <Text style={st.titre}>{o.titre}</Text>
@@ -50,7 +62,7 @@ function CarteOffre({ o }: { o: Offre }) {
       {desc.length > 260 ? <Pressable onPress={() => setOuvert(!ouvert)} hitSlop={6}><Text style={st.lien}>{ouvert ? L("Réduire", "Show less") : L("Lire la suite", "Read more")}</Text></Pressable> : null}
       {o.date ? <Text style={st.date}>{depuis(o.date)}</Text> : null}
       <View style={{ flexDirection: "row", gap: 10, marginTop: 12 }}>
-        <Bouton titre={L("Voir l'offre", "View job")} onPress={() => { stat("offre_clic", "/offres"); WebBrowser.openBrowserAsync(o.url, { presentationStyle: WebBrowser.WebBrowserPresentationStyle.PAGE_SHEET, controlsColor: "#1f4fd8", dismissButtonStyle: "close" }).catch(() => {}); }} style={{ flex: 1 }} />
+        <Bouton titre={L("Voir l'offre", "View job")} onPress={voir} style={{ flex: 1 }} />
         <Bouton titre={ajoutee ? L("Ajoutée", "Added") : L("J'ai postulé", "I applied")} type="contour" desactive={ajoutee} onPress={postule} style={{ flex: 1 }} />
       </View>
     </View>
