@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://jeremstyke.github.io/notecork/assets/og-fr.png"><meta property="og:image:alt" content="NoteCork"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/app.css?v=8">
+<link rel="stylesheet" href="../assets/app.css?v=9">
 <script src="../assets/stat.js?v=1"></script>
 
 </head>
@@ -27,6 +27,7 @@
 .nav{gap:8px;flex-wrap:wrap}
 .bann{display:flex;align-items:center;gap:10px;background:#fff;color:#1f2a26;border-radius:14px;padding:10px 8px 10px 12px;margin-bottom:16px;box-shadow:0 6px 18px #0003}
 .bann[hidden]{display:none}
+.limite{margin:-6px 0 14px;font-size:14px;opacity:.85}
 .instal{display:inline-flex;align-items:center;gap:12px;margin:0 0 22px;padding:8px 18px 8px 8px;border:0;border-radius:18px;background:#fff;color:#1d2b26;font:inherit;text-align:left;cursor:pointer;box-shadow:0 8px 20px #0003;transition:transform .15s}
 .instal:hover{transform:translateY(-2px)}.instal img{border-radius:11px;flex:none}
 .instal span{display:flex;flex-direction:column;line-height:1.2}.instal b{font-size:16px}.instal small{font-size:13px;color:#5b6b65;font-weight:600}
@@ -85,6 +86,7 @@ details p{margin:8px 0 0;max-width:70ch}
 <button type="button" class="instal" id="instal" aria-label="Installez l’appli sur Android et iPhone : vos murs à portée de main."><img src="../assets/icons/icon-64.png" width="40" height="40" alt=""><span><b>Installer l’appli</b><small>Gratuit sur Android et iPhone</small></span><i aria-hidden="true">↓</i></button>
 <div class="mail"><input type="email" id="email" autocomplete="email" placeholder="Votre e-mail pour recevoir le lien (facultatif)" aria-label="Votre e-mail pour recevoir le lien (facultatif)"></div>
 <h2>Choisissez un modèle</h2>
+<p class="limite">Gratuit : textes et photos illimités. Vidéos avec Premium, 4,99 € une seule fois par mur.</p>
 <div class="mods" id="mods"><button type="button" class="mod" data-m="0" style="background:#a8e6a1"><i class="ico" aria-hidden="true">🛒</i><b>Liste de courses</b><span>Toute la maison ajoute ce qu'il manque, on coche en magasin</span></button><button type="button" class="mod" data-m="1" style="background:#ffc078"><i class="ico" aria-hidden="true">🍽️</i><b>Repas de la semaine</b><span>Menus et courses à prévoir</span></button><button type="button" class="mod" data-m="2" style="background:#ffe066"><i class="ico" aria-hidden="true">🎂</i><b>Anniversaire</b><span>Messages, photos et vidéos pour fêter quelqu'un</span></button><button type="button" class="mod" data-m="3" style="background:#9fd3ff"><i class="ico" aria-hidden="true">🏖️</i><b>Vacances en famille</b><span>Avant, pendant, après le voyage</span></button><button type="button" class="mod" data-m="4" style="background:#ffa8b5"><i class="ico" aria-hidden="true">🎁</i><b>Idées cadeaux</b><span>La famille note ses envies</span></button><button type="button" class="mod" data-m="5" style="background:#ffc078"><i class="ico" aria-hidden="true">💍</i><b>Mariage</b><span>Tout organiser à plusieurs</span></button><button type="button" class="mod plus" data-m="6" style="background:#ffa8b5"><i class="ico" aria-hidden="true">📸</i><b>Souvenirs de famille</b><span>Photos et vidéos de toute la famille</span></button><button type="button" class="mod plus" data-m="7" style="background:#a8e6a1"><i class="ico" aria-hidden="true">🍼</i><b>Arrivée de bébé</b><span>Photos, vidéos et mots doux pour bébé</span></button><button type="button" class="mod plus" data-m="8" style="background:#a8e6a1"><i class="ico" aria-hidden="true">💡</i><b>Brainstorming</b><span>Trouver des idées à plusieurs</span></button><button type="button" class="mod plus" data-m="9" style="background:#9fd3ff"><i class="ico" aria-hidden="true">🗂️</i><b>Bilan de réunion</b><span>Ce qui marche, à améliorer, actions</span></button><button type="button" class="mod plus" data-m="10" style="background:#ffe066"><i class="ico" aria-hidden="true">🎒</i><b>Sortie de classe</b><span>Idées, infos pratiques, décidé</span></button><button type="button" class="mod plus" data-m="11" style="background:#d8c2ff"><i class="ico" aria-hidden="true">📝</i><b>Mur vide</b><span>Partir de zéro</span></button></div>
 <button type="button" class="voirPlus" id="voirPlus" aria-controls="mods" aria-expanded="false" data-a="Voir les 6 autres modèles" data-b="Moins de modèles">Voir les 6 autres modèles</button>
 <p id="etat" role="status"></p>

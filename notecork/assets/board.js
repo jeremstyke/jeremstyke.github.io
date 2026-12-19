@@ -45,6 +45,7 @@ async function api(o) {
   if (!r.ok && !j.err) j.err = "http";
   return j;
 }
+{ const q = new URLSearchParams(location.search); if (q.get("premium")) { const p = lsGet("nc_premium_mur", null); window.NC_PAYE = 1; history.replaceState(null, "", location.pathname + (location.hash || (p?.id ? "#" + p.id + (p.admin ? "." + p.admin : "") : ""))); } } // retour du paiement Stripe
 { const m = new URLSearchParams(location.search).get("m"); if (m && !location.hash) history.replaceState(null, "", location.pathname + "#" + m); } // lien ouvert depuis l'appli Android
 const h = location.hash.replace(/^#/, "").split(".");
 const ID = (h[0] || "").toLowerCase();
@@ -69,6 +70,9 @@ async function charger(force) {
     if (j.err === "introuvable") { $("titre").textContent = L.introuvable; mur.innerHTML = `<div class="vide"><p>${esc(L.introuvable)}</p><a class="btn acc" href="../">${esc(L.accueil)}</a></div>`; $("outils").hidden = true; $("add").hidden = true; $("share").hidden = true; stop(); return; }
     if (j.err) return;
     M = j.mur; maj = M.maj; if (!M.admin) ADMIN = "";
+    badgePremium();
+    if (window.NC_PAYE && !M.premium && !window.NC_PAYE_T) { toast(PR.dataset.merci); window.NC_PAYE_T = setInterval(() => { maj = ""; charger(true); }, 3000); setTimeout(() => clearInterval(window.NC_PAYE_T), 120000); }
+    if (window.NC_PAYE && M.premium) { window.NC_PAYE = 0; clearInterval(window.NC_PAYE_T); window.NCSTAT?.("premium_ok"); toast(PR.dataset.ok); }
     const avant = connus; connus = new Set(j.notes.map((n) => n.id));
     let neufs = 0; j.notes.forEach((n) => { if (avant && !avant.has(n.id)) { n.neuf = true; if (!cles[n.id]) neufs++; } });
     notes = j.notes; coms = j.coms;
@@ -235,7 +239,7 @@ function drawCouls() { $("couls").innerHTML = COUL.map((c, i) => `<button type="
 $("couls").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { choix = +b.dataset.i; drawCouls(); } });
 /* 19 déc 2026 (Jeremy) : vidéos compressées dans le téléphone avant l'envoi (720p), 3 minutes max, 20 vidéos max par mur */
 const MB_URL = new URL("mediabunny.min.mjs", document.currentScript?.src || location.href).href;
-const VMIN = 180, VMAX_MUR = 20, VCIBLE = 27e6;
+const VMIN = 180, VMAX_MUR = 400, VCIBLE = 27e6;
 let compression = false;
 async function compresser(f) {
   const MB = await import(MB_URL);
@@ -261,6 +265,7 @@ async function compresser(f) {
   const type = t === "fichier" && /^image\//.test(f.type) ? "image" : t === "fichier" && /^video\//.test(f.type) ? "video" : t;
   if (type !== "video") { pj = { f, type }; $("apercu").textContent = L.joint + f.name + " (" + taille(f.size) + ")"; return; }
   pj = null;
+  if (!M.premium) { e.target.value = ""; $("dlgAdd").close(); ouvrirPremium("fichier_video"); return; }
   if (notes.filter((n) => n.m?.type === "video" || n.media?.type === "video").length >= VMAX_MUR) { e.target.value = ""; $("apercu").textContent = L.vMax; window.NCSTAT?.("video_limite"); return; }
   compression = true; $("poser").disabled = true; $("apercu").textContent = L.vComp.replace("%s", 0);
   try {
@@ -300,6 +305,7 @@ $("poser").onclick = async () => {
       const f = pj.type === "image" ? await reduire(pj.f) : pj.f;
       if (f.size > MAXMO[pj.type] * 1048576) throw new Error(L.lourd.replace("%s", MAXMO[pj.type]));
       const u = await api({ action: "upload", id: ID, admin: ADMIN, type: pj.type, nom: f.name, taille: f.size });
+      if (u.err === "premium") { $("poser").disabled = false; $("poser").textContent = L.poser; $("dlgAdd").close(); ouvrirPremium("serveur"); return; }
       if (u.err) throw new Error(u.err === "lourd" ? L.lourd.replace("%s", u.max) : L.err);
       const r = await fetch(u.signed, { method: "PUT", headers: { "Content-Type": f.type || "application/octet-stream", "x-upsert": "false" }, body: f });
       if (!r.ok) throw new Error(L.err);
@@ -334,6 +340,12 @@ $("share").onclick = () => { window.NCSTAT?.("partager"); $("url").value = lienP
 function copier(inp, b) { navigator.clipboard?.writeText($(inp).value).then(() => { b.textContent = L.copie; }, () => { $(inp).select(); }); }
 $("copier").onclick = (e) => { window.NCSTAT?.("copier_lien"); copier("url", e.target); };
 $("copierAdmin").onclick = (e) => copier("urlAdmin", e.target);
+/* 19 déc 2026 (Jeremy) : Premium 4,99 € par mur (vidéos, mur gardé à vie), payé par lien Stripe */
+const PR = $("dlgPremium");
+function ouvrirPremium(src) { window.NCSTAT?.("premium_ouvrir", src); PR.showModal(); }
+$("prPayer").onclick = () => { window.NCSTAT?.("premium_payer"); lsSet("nc_premium_mur", { id: ID, admin: ADMIN, t: Date.now() }); location.href = PR.dataset.pay + "?client_reference_id=" + encodeURIComponent(ID); };
+$("fVid").addEventListener("click", (e) => { if (!M.premium) { e.preventDefault(); $("dlgAdd").close(); ouvrirPremium("video"); } });
+function badgePremium() { let b = $("badgePr"); if (M.premium && !b) { b = document.createElement("span"); b.id = "badgePr"; b.className = "badgePr"; b.textContent = PR.dataset.ok; $("titre").after(b); } }
 /* 19 déc 2026 (Jeremy) : QR code à imprimer (tables d'un mariage, d'une fête...) */
 const QR_URL = new URL("qrcode.mjs", document.currentScript?.src || location.href).href;
 let qrPng = "";

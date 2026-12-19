@@ -150,10 +150,35 @@ async function mailLiens(w: { id: string; admin: string; titre: string; lang: st
   return await mail(to, L.suj.replace("%s", w.titre), html);
 }
 
-const pub = (w: Record<string, unknown>, admin: boolean) => ({ id: w.id, titre: w.titre, mode: w.mode, cols: w.cols, moder: w.moder, ferme: w.ferme, anon: w.anon, lang: w.lang, maj: w.updated_at, admin });
+const pub = (w: Record<string, unknown>, admin: boolean) => ({ id: w.id, titre: w.titre, mode: w.mode, cols: w.cols, moder: w.moder, ferme: w.ferme, anon: w.anon, lang: w.lang, maj: w.updated_at, premium: !!w.premium, admin });
 const noteOut = (n: Record<string, unknown>, anon: boolean) => ({ id: n.id, t: n.t, a: anon ? "" : n.a, c: n.c, col: n.col, x: n.x, y: n.y, r: n.r, media: n.media, ok: n.ok, re: n.re, at: n.created_at });
 
+/* 19 déc 2026 (Jeremy) : NoteCork Premium, 4,99 € par mur, payé par lien Stripe (client_reference_id = id du mur).
+   Stripe prévient ici (webhook signé, secret dans tm_cfg 'nc_stripe_whsec') et le mur passe en Premium. */
+async function hmacHex(cle: string, msg: string) {
+  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(cle), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return [...new Uint8Array(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode(msg)))].map((x) => x.toString(16).padStart(2, "0")).join("");
+}
+async function stripeWebhook(req: Request) {
+  const brut = await req.text(), sig = req.headers.get("stripe-signature") || "";
+  const t = /t=(\d+)/.exec(sig)?.[1], v1s = [...sig.matchAll(/v1=([0-9a-f]+)/g)].map((m) => m[1]);
+  const { data } = await sb.from("tm_cfg").select("v").eq("k", "nc_stripe_whsec").maybeSingle();
+  if (!t || !data?.v || Math.abs(Date.now() / 1000 - +t) > 600) return new Response("sig", { status: 400 });
+  const attendu = await hmacHex(data.v, t + "." + brut);
+  if (!v1s.includes(attendu)) return new Response("sig", { status: 400 });
+  const ev = JSON.parse(brut), o = ev?.data?.object || {};
+  if ((ev.type === "checkout.session.completed" && o.payment_status === "paid") || ev.type === "checkout.session.async_payment_succeeded") {
+    const id = String(o.client_reference_id || "");
+    if (o.metadata?.site === "notecork" && /^[a-z0-9]{6,12}$/.test(id)) {
+      const { data: w } = await sb.from("nc_walls").update({ premium: true, premium_at: new Date().toISOString(), premium_session: String(o.id || "").slice(0, 80) }).eq("id", id).select("id,titre").maybeSingle();
+      await mail(MOI, "NoteCork : 1 vente Premium 🎉", `<p>Mur ${esc(id)} (${esc(String(w?.titre || "introuvable"))}) passé en Premium.</p><p>Montant : ${(+o.amount_total || 0) / 100} ${esc(String(o.currency || "").toUpperCase())}</p>`);
+    }
+  }
+  return new Response("ok");
+}
+
 Deno.serve(async (req) => {
+  if (req.method === "POST" && new URL(req.url).searchParams.get("stripe") === "1") return await stripeWebhook(req);
   const h = { ...cors(req), "Content-Type": "application/json" };
   if (req.method === "OPTIONS") return new Response(null, { headers: cors(req) });
   const out = (o: unknown, s = 200) => new Response(JSON.stringify(o), { status: s, headers: h });
@@ -191,6 +216,7 @@ Deno.serve(async (req) => {
         const w = await mur(b.id); if (!w) return out({ err: "introuvable" }, 404);
         if (w.ferme && !estAdmin(w, b.admin)) return out({ err: "ferme" }, 403);
         const type = TYPES[b.type] ? b.type : "fichier", taille = num(b.taille, 0, 1e9, 0);
+        if ((type === "video" || /\.(mp4|mov|m4v|webm|avi|mkv|3gp)$/i.test(ligne(b.nom, 120))) && !w.premium) return out({ err: "premium" }, 402); // vidéos : Premium seulement
         if (taille > TYPES[type] * 1048576) return out({ err: "lourd", max: TYPES[type] }, 413);
         const ext = (ligne(b.nom, 120).split(".").pop() || "bin").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 6) || "bin";
         const path = `${w.id}/${jeton(16)}.${ext}`;
@@ -209,6 +235,7 @@ Deno.serve(async (req) => {
         let media = null;
         if (b.media && typeof b.media.path === "string" && b.media.path.startsWith(w.id + "/")) {
           const type = TYPES[b.media.type] ? b.media.type : "fichier";
+          if (type === "video" && !w.premium) return out({ err: "premium" }, 402);
           media = { type, url: sb.storage.from(BUCKET).getPublicUrl(b.media.path).data.publicUrl, nom: ligne(b.media.nom, 120), taille: num(b.media.taille, 0, 1e9, 0) };
         }
         const t = court(b.t, 1000);
