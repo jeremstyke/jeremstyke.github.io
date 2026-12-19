@@ -20,7 +20,7 @@ T = {
   zm="Dézoomer", zp="Zoomer", txt_l="Texte (un lien YouTube ou web s'affiche en aperçu)", txt_ph="Votre idée, une question, un lien...", nom_l="Votre prénom (facultatif)",
   ajouter_l="Ajouter", photo="📷 Photo", image="🖼️ Image", video="🎬 Vidéo", fichier="📎 Fichier", colonne="Colonne", couleur="Couleur", poser="Poser sur le mur", annuler="Annuler",
   com_ph="Écrire un commentaire...", com_l="Votre commentaire", publier="Publier", fermer="Fermer", signaler="Signaler ce post-it",
-  sh_h="Partager ce mur", sh_p="Toute personne qui a ce lien peut ajouter des post-it et commenter, sans créer de compte.", copier="Copier", ma_t="Ajouter « %s » à l'écran d'accueil", ma_s='Revenez voir vos souvenirs en un clic, comme une appli.', ma_btn='Ajouter', ma_ios="Dans votre navigateur, touchez Partager ⬆️ puis « Sur l'écran d'accueil ».", pr_h='⭐ NoteCork Premium', pr_1='🎬 Les vidéos dans le mur, compressées automatiquement', pr_2='♾️ Le mur et tous les souvenirs gardés à vie', pr_3='💳 4,99 € une seule fois pour ce mur, sans abonnement', pr_btn='Passer en Premium', pr_merci='Merci ! Votre mur passe en Premium, ça prend quelques secondes.', pr_ok='⭐ Premium', limite='Gratuit : textes et photos illimités. Vidéos avec Premium, 4,99 € une seule fois par mur.', pr_prix='4,99 €', pay='https://buy.stripe.com/aFaaEQ3OM2ApaED9abcjS08', qr_b='📱 QR code à imprimer', qr_h='Laissez-nous un souvenir !', qr_p="Scannez avec l'appareil photo de votre téléphone pour ajouter vos mots, photos et vidéos.", qr_print='Imprimer', qr_dl="Télécharger l'image", qr_info="Parfait pour les tables d'un mariage ou d'une fête.", bientot='bientôt', vidmsg="L'envoi de vidéos arrive bientôt. En attendant, collez un lien YouTube dans le texte.", sh_plus='Plus', sh_via='Envoyer par', sh_msg='Ajoute tes idées sur notre mur « {titre} » :',
+  sh_h="Partager ce mur", sh_p="Toute personne qui a ce lien peut ajouter des post-it et commenter, sans créer de compte.", copier="Copier", ma_t="Ajouter « %s » à l'écran d'accueil", ma_s='Revenez voir vos souvenirs en un clic, comme une appli.', ma_btn='Ajouter', ma_ios="Dans votre navigateur, touchez Partager ⬆️ puis « Sur l'écran d'accueil ».", pr_h='⭐ NoteCork Premium', pr_1='🎬 Les vidéos dans le mur, compressées automatiquement', pr_2='♾️ Le mur et tous les souvenirs gardés à vie', pr_3='💳 4,99 € une seule fois pour ce mur, sans abonnement', pr_btn='Passer en Premium', pr_merci='Merci ! Votre mur passe en Premium, ça prend quelques secondes.', pr_ok='⭐ Premium', limite='Gratuit : textes et photos illimités. Vidéos avec Premium, 4,99 € une seule fois par mur.', pr_prix='4,99 €', pay='https://buy.stripe.com/aFaaEQ3OM2ApaED9abcjS08', qr_b='📱 QR code à imprimer', qr_h='Laissez-nous un souvenir !', qr_p="Visez ce code avec l'appareil photo de votre téléphone, puis ajoutez vos mots et vos photos.", qr_h2='Ajoutez votre petit mot !', qr_p2="Visez ce code avec l'appareil photo de votre téléphone, puis ajoutez votre post-it.", qr_bas='Sans appli, sans compte', qr_print='Imprimer', qr_dl="Télécharger l'image", qr_info="Parfait pour les tables d'un mariage ou d'une fête.", bientot='bientôt', vidmsg="L'envoi de vidéos arrive bientôt. En attendant, collez un lien YouTube dans le texte.", sh_plus='Plus', sh_via='Envoyer par', sh_msg='Ajoute tes idées sur notre mur « {titre} » :',
   adm_h="Votre lien privé de gestion", adm_p="Il permet de valider, fermer ou supprimer le mur. Ne le partagez pas.", adm_mail="Recevoir ce lien par e-mail", envoyer="Envoyer",
   cl_p="Réservé à la personne qui a créé le mur.", o1="Valider les post-it avant affichage", o1s="Les nouveaux post-it attendent votre accord.", o2="Fermer le mur", o2s="Tout le monde peut lire, plus personne ne peut ajouter.", o3="Masquer les prénoms", o3s="Pratique pour un sondage ou un bilan anonyme.",
   suppr_mur="Supprimer le mur", ok="OK", val_h="À valider", exp_h="Exporter le mur", exp_p="Gardez une trace du mur ou imprimez-le.", exp_pdf="PDF / imprimer", exp_csv="Tableau (Excel)",
@@ -40,7 +40,7 @@ T = {
   zm="Zoom out", zp="Zoom in", txt_l="Text (a YouTube or web link shows a preview)", txt_ph="Your idea, a question, a link...", nom_l="Your name (optional)",
   ajouter_l="Attach", photo="📷 Photo", image="🖼️ Image", video="🎬 Video", fichier="📎 File", colonne="Column", couleur="Color", poser="Add to the board", annuler="Cancel",
   com_ph="Write a comment...", com_l="Your comment", publier="Post", fermer="Close", signaler="Report this sticky note",
-  sh_h="Share this board", sh_p="Anyone with this link can add sticky notes and comment, with no account.", copier="Copy", ma_t='Add “%s” to your home screen', ma_s='Come back to your memories in one tap, like an app.', ma_btn='Add', ma_ios='In your browser, tap Share ⬆️ then “Add to Home Screen”.', pr_h='⭐ NoteCork Premium', pr_1='🎬 Videos on the board, compressed automatically', pr_2='♾️ The board and all its memories kept forever', pr_3='💳 $4.99 once for this board, no subscription', pr_btn='Go Premium', pr_merci='Thank you! Your board is switching to Premium, it takes a few seconds.', pr_ok='⭐ Premium', limite='Free: unlimited notes and photos. Videos with Premium, $4.99 once per board.', pr_prix='$4.99', pay='https://buy.stripe.com/8x200cbhefnb4gffyzcjS09', qr_b='📱 Printable QR code', qr_h='Leave us a memory!', qr_p='Scan with your phone camera to add your notes, photos and videos.', qr_print='Print', qr_dl='Download image', qr_info='Perfect for wedding or party tables.', bientot='soon', vidmsg='Video uploads are coming soon. For now, paste a YouTube link in the text.', sh_plus='More', sh_via='Send with', sh_msg='Add your ideas to our board “{titre}”:',
+  sh_h="Share this board", sh_p="Anyone with this link can add sticky notes and comment, with no account.", copier="Copy", ma_t='Add “%s” to your home screen', ma_s='Come back to your memories in one tap, like an app.', ma_btn='Add', ma_ios='In your browser, tap Share ⬆️ then “Add to Home Screen”.', pr_h='⭐ NoteCork Premium', pr_1='🎬 Videos on the board, compressed automatically', pr_2='♾️ The board and all its memories kept forever', pr_3='💳 $4.99 once for this board, no subscription', pr_btn='Go Premium', pr_merci='Thank you! Your board is switching to Premium, it takes a few seconds.', pr_ok='⭐ Premium', limite='Free: unlimited notes and photos. Videos with Premium, $4.99 once per board.', pr_prix='$4.99', pay='https://buy.stripe.com/8x200cbhefnb4gffyzcjS09', qr_b='📱 Printable QR code', qr_h='Leave us a memory!', qr_p='Point your phone camera at this code, then add your notes and photos.', qr_h2='Add your note!', qr_p2='Point your phone camera at this code, then add your sticky note.', qr_bas='No app, no account', qr_print='Print', qr_dl='Download image', qr_info='Perfect for wedding or party tables.', bientot='soon', vidmsg='Video uploads are coming soon. For now, paste a YouTube link in the text.', sh_plus='More', sh_via='Send with', sh_msg='Add your ideas to our board “{titre}”:',
   adm_h="Your private admin link", adm_p="It lets you approve, close or delete the board. Do not share it.", adm_mail="Get this link by email", envoyer="Send",
   cl_p="Only for the person who created the board.", o1="Approve sticky notes before they show", o1s="New sticky notes wait for your approval.", o2="Close the board", o2s="Everyone can read, nobody can add.", o3="Hide names", o3s="Handy for an anonymous poll or review.",
   suppr_mur="Delete the board", ok="OK", val_h="To approve", exp_h="Export the board", exp_p="Keep a copy of the board or print it.", exp_pdf="PDF / print", exp_csv="Spreadsheet (Excel)",
@@ -201,7 +201,7 @@ details p{{margin:8px 0 0;max-width:70ch}}
 <nav class="nav"><a class="logo" href="./"><img src="{up}assets/icons/icon-64.png" width="40" height="40" alt="">NoteCork</a>{choix_langue(t, up)}</nav>
 <h1>{t['h1']}</h1>
 <p class="lead">{t['lead']}</p>
-<button type="button" class="instal" id="instal" aria-label="{t['instal']}"><img src="{up}assets/icons/icon-64.png" width="40" height="40" alt=""><span><b>{t['inst_b']}</b><small>{t['inst_s']}</small></span><i aria-hidden="true">↓</i></button>
+<button type="button" class="instal" id="instal" hidden aria-label="{t['instal']}"><img src="{up}assets/icons/icon-64.png" width="40" height="40" alt=""><span><b>{t['inst_b']}</b><small>{t['inst_s']}</small></span><i aria-hidden="true">↓</i></button>
 <div class="mail"><input type="email" id="email" autocomplete="email" placeholder="{t['mail_ph']}" aria-label="{t['mail_ph']}"></div>
 <h2>{t['choisir']}</h2>
 <p class="limite">{t['limite']}</p>
@@ -221,7 +221,8 @@ details p{{margin:8px 0 0;max-width:70ch}}
 /* 19 déc 2026 (Jeremy) : bannière d'installation de l'appli (PWA) sur Android seulement, pas de bouton. Fermée = cachée 7 jours. */
 let ev=null;const bn=document.getElementById("bann"),ins=document.getElementById("instal");
 /* 19 déc 2026 : pas 2 invitations à installer en même temps */
-const montre=b=>{{bn.hidden=!b;ins.hidden=b}};
+/* 19 déc 2026 (Jeremy) : plus d'invitation à installer sur l'accueil, seulement sur chaque mur (une appli par mur) */
+const montre=b=>{{}};bn.hidden=true;ins.hidden=true;
 let f=0;try{{f=+localStorage.getItem("nc_bann_ferme")||0}}catch{{}}
 if(/Android/i.test(navigator.userAgent)&&Date.now()-f>6048e5)addEventListener("beforeinstallprompt",e=>{{e.preventDefault();ev=e;montre(true)}});
 /* iPhone : même bannière, le bouton ouvre les 3 étapes (Apple ne permet pas l'installation en 1 clic) */
@@ -360,7 +361,7 @@ def board(k):
   <div class="row"><button class="btn acc" id="prPayer" type="button">{t['pr_btn']} ({t['pr_prix']})</button></div>
   <div class="row"><button class="btn l" data-close type="button">{t['fermer']}</button></div>
 </dialog>
-<dialog id="dlgQr" data-h="{esc_attr(t['qr_h'])}" data-p="{esc_attr(t['qr_p'])}">
+<dialog id="dlgQr" data-h="{esc_attr(t['qr_h'])}" data-p="{esc_attr(t['qr_p'])}" data-h2="{esc_attr(t['qr_h2'])}" data-p2="{esc_attr(t['qr_p2'])}" data-bas="{esc_attr(t['qr_bas'])}">
   <h2>{t['qr_b'].replace('📱 ','')}</h2>
   <p class="info">{t['qr_info']}</p>
   <img id="qrImg" alt="QR code" style="width:100%;max-width:360px;display:block;margin:6px auto 12px;border-radius:12px;box-shadow:0 4px 14px #0002">
@@ -380,7 +381,7 @@ def board(k):
 <dialog id="grand"><img id="grandImg" alt=""></dialog>
 <div id="toast" role="status" hidden></div>
 <script src="{'../' * (t['dir'].count('/') + 1)}assets/compte.js?v=8"></script>
-<script src="{'../' * (t['dir'].count('/') + 1)}assets/board.js?v=19"></script>
+<script src="{'../' * (t['dir'].count('/') + 1)}assets/board.js?v=21"></script>
 <script src="{'../' * (t['dir'].count('/') + 1)}assets/notif.js?v=3"></script>
 </body>
 </html>

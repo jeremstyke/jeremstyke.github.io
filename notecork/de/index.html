@@ -83,7 +83,7 @@ details p{margin:8px 0 0;max-width:70ch}
 <nav class="nav"><a class="logo" href="./"><img src="../assets/icons/icon-64.png" width="40" height="40" alt="">NoteCork</a><details class="lgs"><summary aria-label="Sprache">🇩🇪 DE ▾</summary><div><a href="../" hreflang="en" lang="en">🇬🇧 English</a><a href="../fr/" hreflang="fr" lang="fr">🇫🇷 Français</a><a href="../es/" hreflang="es" lang="es">🇪🇸 Español</a><a href="../de/" hreflang="de" lang="de" aria-current="true">🇩🇪 Deutsch</a><a href="../it/" hreflang="it" lang="it">🇮🇹 Italiano</a><a href="../pt/" hreflang="pt" lang="pt">🇧🇷 Português</a></div></details></nav>
 <h1>Die Erinnerungswand für eure großen Momente</h1>
 <p class="lead">Hochzeit, Geburtstag, Geburt, Abschied, Gedenken: Teile einen Link oder QR-Code, und alle hinterlassen Grüße und Fotos. Kostenlos, ohne Konto, und du kannst jederzeit wieder vorbeischauen.</p>
-<button type="button" class="instal" id="instal" aria-label="Installiere die App auf Android und iPhone: deine Pinnwände immer griffbereit."><img src="../assets/icons/icon-64.png" width="40" height="40" alt=""><span><b>App installieren</b><small>Kostenlos für Android und iPhone</small></span><i aria-hidden="true">↓</i></button>
+<button type="button" class="instal" id="instal" hidden aria-label="Installiere die App auf Android und iPhone: deine Pinnwände immer griffbereit."><img src="../assets/icons/icon-64.png" width="40" height="40" alt=""><span><b>App installieren</b><small>Kostenlos für Android und iPhone</small></span><i aria-hidden="true">↓</i></button>
 <div class="mail"><input type="email" id="email" autocomplete="email" placeholder="Deine E-Mail, um den Link zu erhalten (optional)" aria-label="Deine E-Mail, um den Link zu erhalten (optional)"></div>
 <h2>Wähle deinen Moment</h2>
 <p class="limite">Kostenlos: unbegrenzt Texte und Fotos. Videos mit Premium, einmalig 4,99 € pro Pinnwand.</p>
@@ -103,7 +103,8 @@ details p{margin:8px 0 0;max-width:70ch}
 /* 19 déc 2026 (Jeremy) : bannière d'installation de l'appli (PWA) sur Android seulement, pas de bouton. Fermée = cachée 7 jours. */
 let ev=null;const bn=document.getElementById("bann"),ins=document.getElementById("instal");
 /* 19 déc 2026 : pas 2 invitations à installer en même temps */
-const montre=b=>{bn.hidden=!b;ins.hidden=b};
+/* 19 déc 2026 (Jeremy) : plus d'invitation à installer sur l'accueil, seulement sur chaque mur (une appli par mur) */
+const montre=b=>{};bn.hidden=true;ins.hidden=true;
 let f=0;try{f=+localStorage.getItem("nc_bann_ferme")||0}catch{}
 if(/Android/i.test(navigator.userAgent)&&Date.now()-f>6048e5)addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;montre(true)});
 /* iPhone : même bannière, le bouton ouvre les 3 étapes (Apple ne permet pas l'installation en 1 clic) */

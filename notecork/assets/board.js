@@ -393,20 +393,48 @@ function badgePremium() { let b = $("badgePr"); if (M.premium && !b) { b = docum
 /* 19 déc 2026 (Jeremy) : QR code à imprimer (tables d'un mariage, d'une fête...) */
 const QR_URL = new URL("qrcode.mjs", document.currentScript?.src || location.href).href;
 let qrPng = "";
-async function carteQr() {
+const SOUV = /^(livredor|guestbook|anniv|birthday|bebe|baby|depart|farewell|hommage|tribute|bapteme|christening|evjf|hen|maitresse|teacher|souvenirs|memories|vacances|holiday|mariage|wedding)$/;
+async function carteQr() { // 19 déc 2026 : carte à imprimer, post-it épinglé sur du liège
   const { default: qrcode } = await import(QR_URL);
   const q = qrcode(0, "M"); q.addData(lienPub()); q.make();
-  const W = 1200, H = 1650, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
-  x.fillStyle = "#c99a62"; x.fillRect(0, 0, W, H); x.fillStyle = "#fff8d6"; x.fillRect(60, 60, W - 120, H - 120);
-  x.fillStyle = "#1f2a26"; x.textAlign = "center";
-  const ligne = (t, y, px, w) => { x.font = `${w} ${px}px system-ui, -apple-system, Segoe UI, sans-serif`; const mots = t.split(" "); let l = "", ys = y;
-    for (const m of mots) { const e = l ? l + " " + m : m; if (x.measureText(e).width > W - 220 && l) { x.fillText(l, W / 2, ys); l = m; ys += px * 1.25; } else l = e; } x.fillText(l, W / 2, ys); return ys; };
+  try { await Promise.all(["700 120px Caveat", "800 52px Nunito", "600 38px Nunito"].map((f) => document.fonts.load(f))); } catch {}
+  const W = 1200, H = 1680, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
   const d = $("dlgQr").dataset, titre = ($("titreTxt").textContent || "NoteCork").trim();
-  let y = ligne(titre, 200, 78, "800"); y = ligne(d.h, y + 110, 56, "700");
-  const n = q.getModuleCount(), taille = 760, cell = Math.floor(taille / (n + 4)), tot = cell * (n + 4), ox = Math.round((W - tot) / 2), oy = Math.round(y + 50);
-  x.fillStyle = "#fff"; x.fillRect(ox, oy, tot, tot); x.fillStyle = "#1f2a26";
-  for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) x.fillRect(ox + (k + 2) * cell, oy + (r + 2) * cell, cell, cell);
-  y = ligne(d.p, oy + tot + 90, 40, "500"); x.fillStyle = "#6b5a3e"; ligne("notecork.com", H - 110, 34, "700");
+  const mod = (lsGet("nc_murs", {})[ID] || {}).modele || "";
+  const souv = SOUV.test(mod) || /mariage|wedding|anniv|birthday|naissance|bébé|baby|souvenir|memor|départ|retraite|farewell|hommage|mémoire|memory|baptême|evjf/i.test(titre);
+  // liège
+  x.fillStyle = "#b98552"; x.fillRect(0, 0, W, H);
+  let r = 7; const rnd = () => ((r = (r * 9301 + 49297) % 233280) / 233280);
+  for (let i = 0; i < 9000; i++) { x.fillStyle = rnd() < 0.5 ? "rgba(90,55,25,.22)" : "rgba(235,200,150,.22)"; const t = 1 + rnd() * 3; x.fillRect(rnd() * W, rnd() * H, t, t); }
+  // post-it
+  const px = 120, py = 140, pw = W - 240, ph = H - 260;
+  x.save(); x.translate(W / 2, H / 2); x.rotate(-0.012); x.translate(-W / 2, -H / 2);
+  x.shadowColor = "rgba(0,0,0,.35)"; x.shadowBlur = 40; x.shadowOffsetY = 18; x.fillStyle = "#ffe36e"; x.fillRect(px, py, pw, ph); x.shadowColor = "transparent";
+  const g = x.createLinearGradient(0, py, 0, py + ph); g.addColorStop(0, "rgba(255,255,255,.18)"); g.addColorStop(1, "rgba(180,140,0,.10)"); x.fillStyle = g; x.fillRect(px, py, pw, ph);
+  // punaise
+  const pg = x.createRadialGradient(W / 2 - 10, py + 6, 4, W / 2, py + 16, 34); pg.addColorStop(0, "#ff8a7a"); pg.addColorStop(1, "#c62f22");
+  x.fillStyle = "rgba(0,0,0,.25)"; x.beginPath(); x.arc(W / 2 + 8, py + 30, 30, 0, 7); x.fill();
+  x.fillStyle = pg; x.beginPath(); x.arc(W / 2, py + 16, 32, 0, 7); x.fill();
+  x.fillStyle = "#2a1d12"; x.textAlign = "center"; x.textBaseline = "alphabetic";
+  const ligne = (t, y, font, max, lh) => { x.font = font; const mots = t.split(" "); let l = "", ys = y, n = 0;
+    for (const m of mots) { const e = l ? l + " " + m : m; if (x.measureText(e).width > max && l) { x.fillText(l, W / 2, ys); l = m; ys += lh; n++; } else l = e; } x.fillText(l, W / 2, ys); return ys; };
+  const nbl = (t, font, max) => { x.font = font; let l = "", k = 1; for (const m of t.split(" ")) { const e = l ? l + " " + m : m; if (x.measureText(e).width > max && l) { k++; l = m; } else l = e; } return k; };
+  const fT = titre.length > 16 ? "700 92px Caveat, cursive" : "700 112px Caveat, cursive";
+  let y = ligne(titre, py + 190, fT, pw - 140, titre.length > 16 ? 88 : 104);
+  y = ligne(souv ? d.h : d.h2, y + 90, "800 52px Nunito, system-ui, sans-serif", pw - 140, 62);
+  // QR
+  const txt = souv ? d.p : d.p2, hTxt = nbl(txt, "600 38px Nunito, system-ui, sans-serif", pw - 160) * 50, bas = py + ph - 150;
+  const place = Math.max(420, Math.min(720, bas - hTxt - 70 - (y + 50)));
+  const n = q.getModuleCount(), cell = Math.floor(place / (n + 4)), tot = cell * (n + 4), ox = Math.round((W - tot) / 2), oy = Math.round(y + 50);
+  x.save(); x.setTransform(1, 0, 0, 1, 0, 0); // QR droit et net, pour qu'il se scanne bien
+  x.fillStyle = "#fff"; x.beginPath(); x.roundRect ? x.roundRect(ox - 6, oy - 6, tot + 12, tot + 12, 22) : x.rect(ox - 6, oy - 6, tot + 12, tot + 12); x.fill();
+  x.fillStyle = "#1f2a26"; x.beginPath(); for (let i = 0; i < n; i++) for (let k = 0; k < n; k++) if (q.isDark(i, k)) x.rect(ox + (k + 2) * cell, oy + (i + 2) * cell, cell, cell); x.fill(); x.restore();
+  x.fillStyle = "#3b2f10"; y = ligne(txt, oy + tot + 72, "600 38px Nunito, system-ui, sans-serif", pw - 160, 50);
+  // pied : logo + adresse
+  try { const ic = new Image(); ic.src = new URL("icons/icon-192.png", QR_URL).href; await ic.decode(); x.drawImage(ic, W / 2 - 190, py + ph - 118, 64, 64); } catch {}
+  x.textAlign = "left"; x.fillStyle = "#2a1d12"; x.font = "700 52px Caveat, cursive"; x.fillText("NoteCork", W / 2 - 110, py + ph - 78);
+  x.fillStyle = "#6b5a3e"; x.font = "600 26px Nunito, system-ui, sans-serif"; x.fillText(d.bas + "  -  notecork.com", W / 2 - 110, py + ph - 44);
+  x.restore();
   qrPng = c.toDataURL("image/png"); $("qrImg").src = qrPng;
 }
 $("qrOuvrir").onclick = async () => { window.NCSTAT?.("qr_ouvrir"); $("dlgShare").close(); $("dlgQr").showModal(); try { await carteQr(); } catch { toast(L.err); } };
