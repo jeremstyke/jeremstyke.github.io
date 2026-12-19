@@ -111,7 +111,8 @@ def accueil(k):
 .nav .logo{{font:700 34px/1 Caveat,cursive;color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}}
 .nav{{gap:8px;flex-wrap:wrap}}
 .bann{{display:flex;align-items:center;gap:10px;background:#fff;color:var(--ink);border-radius:14px;padding:10px 8px 10px 12px;margin-bottom:16px;box-shadow:0 6px 18px #0003}}
-.bann[hidden]{{display:none}}.bann img{{border-radius:9px;flex:none}}.bann p{{margin:0;flex:1;font-size:14px;line-height:1.3}}
+.bann[hidden]{{display:none}}
+.instal{{margin:-6px 0 18px;font-weight:700;color:#d7ecdf}}.bann img{{border-radius:9px;flex:none}}.bann p{{margin:0;flex:1;font-size:14px;line-height:1.3}}
 .bann .bi{{border:0;border-radius:10px;background:var(--bar);color:#fff;font-weight:800;padding:9px 14px;font-size:14px}}
 .bann .bx{{border:0;background:none;font-size:16px;min-width:36px;min-height:36px;color:var(--ink)}}
 @media (max-width:440px){{.nav .logo{{font-size:30px;flex:1 0 100%;margin-bottom:4px}}}}
@@ -155,6 +156,7 @@ details p{{margin:8px 0 0;max-width:70ch}}
 <nav class="nav"><a class="logo" href="./"><img src="{up}assets/icons/icon-64.png" width="40" height="40" alt="">NoteCork</a><a class="lg" href="{up}{t['alt_dir']}" hreflang="{t['alt_lang']}">{t['alt_nom']}</a></nav>
 <h1>{t['h1']}</h1>
 <p class="lead">{t['lead']}</p>
+<p class="instal">📱 {'Installez l’appli sur Android et iPhone : vos murs à portée de main.' if k=='fr' else 'Install the app on Android and iPhone: your boards always at hand.'}</p>
 <div class="mail"><input type="email" id="email" autocomplete="email" placeholder="{t['mail_ph']}" aria-label="{t['mail_ph']}"></div>
 <h2>{t['choisir']}</h2>
 <div class="mods" id="mods">{mods}</div>
@@ -174,7 +176,17 @@ details p{{margin:8px 0 0;max-width:70ch}}
 let ev=null;const bn=document.getElementById("bann");
 let f=0;try{{f=+localStorage.getItem("nc_bann_ferme")||0}}catch{{}}
 if(/Android/i.test(navigator.userAgent)&&Date.now()-f>6048e5)addEventListener("beforeinstallprompt",e=>{{e.preventDefault();ev=e;bn.hidden=false}});
-document.getElementById("bannOk").addEventListener("click",async()=>{{if(!ev)return;ev.prompt();await ev.userChoice.catch(()=>0);ev=null;bn.hidden=true}});
+/* iPhone : même bannière, le bouton ouvre les 3 étapes (Apple ne permet pas l'installation en 1 clic) */
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const app=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+let fiche=null;
+if(ios&&!app&&Date.now()-f>6048e5){{
+  bn.hidden=false;
+  fiche=document.createElement("div");fiche.id="ios";fiche.hidden=true;fiche.setAttribute("role","dialog");
+  fiche.innerHTML=`{t['ios_txt']}<button type="button" aria-label="{t['fermer']}">✕</button>`;
+  document.body.appendChild(fiche);fiche.querySelector("button").onclick=()=>{{fiche.hidden=true}};
+}}
+document.getElementById("bannOk").addEventListener("click",async()=>{{if(fiche){{fiche.hidden=false;return}}if(!ev)return;ev.prompt();await ev.userChoice.catch(()=>0);ev=null;bn.hidden=true}});
 document.getElementById("bannX").addEventListener("click",()=>{{bn.hidden=true;try{{localStorage.setItem("nc_bann_ferme",Date.now())}}catch{{}}}});
 /* 19 déc 2026 (Jeremy) : rien sur iPhone (pas d'aide à l'installation), une appli iOS viendra plus tard */
 }}
