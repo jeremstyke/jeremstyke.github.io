@@ -138,13 +138,15 @@ if(m.admin){if(!confirm(SUP.q))return;b.disabled=true;let ok=false;try{const r=a
 if(!m.admin)window.NCC?.retirer(id);delete murs[id];try{localStorage.setItem("nc_murs",JSON.stringify(murs))}catch{}mesMurs()});
 let enCours=false;
 {const v=document.getElementById("voirPlus"),md=document.getElementById("mods");v.addEventListener("click",()=>{const o=md.classList.toggle("tout");if(o)window.NCSTAT?.("voir_plus");v.textContent=o?v.dataset.b:v.dataset.a;v.setAttribute("aria-expanded",o)})}
+/* lien venant d'un guide : ?modele=courses&titre=... crée directement le bon mur */
+setTimeout(()=>{const q=new URLSearchParams(location.search),mm=q.get("modele");if(!mm)return;const i=MODS.findIndex(x=>x.m===mm);if(i<0)return;const t=(q.get("titre")||"").slice(0,80);if(t)window.ncTitre=t;history.replaceState(null,"",location.pathname);document.querySelector('.mod[data-m="'+i+'"]')?.click()},50);
 document.getElementById("mods").addEventListener("click",async e=>{
   const b=e.target.closest(".mod");if(!b||enCours)return;enCours=true;
   const m=MODS[+b.dataset.m],etat=document.getElementById("etat");window.NCSTAT?.("creer",m.m);etat.textContent="Criando o mural...";
   try{
-    const r=await fetch(FN,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"creer",lang:LANG,modele:m.m,titre:m.titre,cols:m.cols,mode:m.mode,email:document.getElementById("email").value.trim(),session:window.NCC?.session()||""})});
+    const r=await fetch(FN,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"creer",lang:LANG,modele:m.m,titre:window.ncTitre||m.titre,cols:m.cols,mode:m.mode,email:document.getElementById("email").value.trim(),session:window.NCC?.session()||""})});
     const j=await r.json();if(!j.id)throw 0;
-    murs[j.id]={titre:m.titre,admin:j.admin,vu:Date.now(),modele:m.m,mode:m.mode};try{localStorage.setItem("nc_murs",JSON.stringify(murs))}catch{}
+    murs[j.id]={titre:window.ncTitre||m.titre,admin:j.admin,vu:Date.now(),modele:m.m,mode:m.mode};try{localStorage.setItem("nc_murs",JSON.stringify(murs))}catch{}
     location.href="board/#"+j.id+"."+j.admin;
   }catch{etat.textContent="Algo deu errado. Tente de novo.";enCours=false}
 });

@@ -79,13 +79,17 @@ ICONES = {"courses": "🛒", "shopping": "🛒", "repas": "🍽️", "meals": "�
 COUL = ["#ffe066","#ffa8b5","#a8e6a1","#9fd3ff","#ffc078","#d8c2ff"]
 
 # 19 déc 2026 : autres langues (espagnol, allemand, italien, portugais), textes dans langues.py
-import langues
+import langues, guides
 LANGS = ["en", "fr", "es", "de", "it", "pt"]
 for _k, _v in langues.EXTRA.items(): T[_k].update(_v)
 T.update(langues.T); MODELES.update(langues.MODELES)
 NOMS = langues.NOMS
 def alts(page):
-    """Adresses de la même page dans chaque langue (page : home, board ou conf)."""
+    """Adresses de la même page dans chaque langue (page : home, board, conf, gi = index des guides, g:<id> = un guide)."""
+    if page == "gi": return {k: f"{BASE}/{T[k]['dir']}guides/" for k in ("en", "fr")}
+    if page.startswith("g:"):
+        g = next(x for x in guides.GUIDES if x["id"] == page[2:])
+        return {k: f"{BASE}/{T[k]['dir']}guides/{g[k]['slug']}/" for k in ("en", "fr")}
     return {k: f"{BASE}/{T[k]['dir']}" + ("board/" if page == "board" else T[k]["conf_dir"] if page == "conf" else "") for k in LANGS}
 def choix_langue(t, up, page="home"):
     a = alts(page)
@@ -200,7 +204,7 @@ details p{{margin:8px 0 0;max-width:70ch}}
 <section class="s"><div class="wrap"><h2>{t['pour_h']}</h2><div class="grid">{''.join(f'<div><h3>{a}</h3><p>{b}</p></div>' for a,b in t['pour'])}</div></div></section>
 <section class="s"><div class="wrap"><h2>{t['faq_h']}</h2>{''.join(f'<details><summary>{q}</summary><p>{r}</p></details>' for q,r in t['faq'])}</div></section>
 </main>
-<footer class="pied">NoteCork · <a href="{t['conf_dir']}">{t['pied_conf']}</a> · {" · ".join(f'<a href="{up}{T[x]["dir"]}" hreflang="{x}">{langues.DRAPEAUX[x]} {NOMS[x]}</a>' for x in LANGS if x != k)}</footer>
+<footer class="pied">NoteCork · <a href="{t['conf_dir']}">{t['pied_conf']}</a>{(' · <a href="guides/">' + guides.UI[k]['lien'] + '</a>') if k in guides.UI else ''} · {" · ".join(f'<a href="{up}{T[x]["dir"]}" hreflang="{x}">{langues.DRAPEAUX[x]} {NOMS[x]}</a>' for x in LANGS if x != k)}</footer>
 <script>
 {{
 /* 19 déc 2026 (Jeremy) : bannière d'installation de l'appli (PWA) sur Android seulement, pas de bouton. Fermée = cachée 7 jours. */
@@ -243,13 +247,15 @@ if(m.admin){{if(!confirm(SUP.q))return;b.disabled=true;let ok=false;try{{const r
 if(!m.admin)window.NCC?.retirer(id);delete murs[id];try{{localStorage.setItem("nc_murs",JSON.stringify(murs))}}catch{{}}mesMurs()}});
 let enCours=false;
 {{const v=document.getElementById("voirPlus"),md=document.getElementById("mods");v.addEventListener("click",()=>{{const o=md.classList.toggle("tout");if(o)window.NCSTAT?.("voir_plus");v.textContent=o?v.dataset.b:v.dataset.a;v.setAttribute("aria-expanded",o)}})}}
+/* lien venant d'un guide : ?modele=courses&titre=... crée directement le bon mur */
+setTimeout(()=>{{const q=new URLSearchParams(location.search),mm=q.get("modele");if(!mm)return;const i=MODS.findIndex(x=>x.m===mm);if(i<0)return;const t=(q.get("titre")||"").slice(0,80);if(t)window.ncTitre=t;history.replaceState(null,"",location.pathname);document.querySelector('.mod[data-m="'+i+'"]')?.click()}},50);
 document.getElementById("mods").addEventListener("click",async e=>{{
   const b=e.target.closest(".mod");if(!b||enCours)return;enCours=true;
   const m=MODS[+b.dataset.m],etat=document.getElementById("etat");window.NCSTAT?.("creer",m.m);etat.textContent="{t['creer_ok']}";
   try{{
-    const r=await fetch(FN,{{method:"POST",headers:{{"Content-Type":"application/json"}},body:JSON.stringify({{action:"creer",lang:LANG,modele:m.m,titre:m.titre,cols:m.cols,mode:m.mode,email:document.getElementById("email").value.trim(),session:window.NCC?.session()||""}})}});
+    const r=await fetch(FN,{{method:"POST",headers:{{"Content-Type":"application/json"}},body:JSON.stringify({{action:"creer",lang:LANG,modele:m.m,titre:window.ncTitre||m.titre,cols:m.cols,mode:m.mode,email:document.getElementById("email").value.trim(),session:window.NCC?.session()||""}})}});
     const j=await r.json();if(!j.id)throw 0;
-    murs[j.id]={{titre:m.titre,admin:j.admin,vu:Date.now(),modele:m.m,mode:m.mode}};try{{localStorage.setItem("nc_murs",JSON.stringify(murs))}}catch{{}}
+    murs[j.id]={{titre:window.ncTitre||m.titre,admin:j.admin,vu:Date.now(),modele:m.m,mode:m.mode}};try{{localStorage.setItem("nc_murs",JSON.stringify(murs))}}catch{{}}
     location.href="board/#"+j.id+"."+j.admin;
   }}catch{{etat.textContent="{t['err']}";enCours=false}}
 }});
@@ -412,6 +418,11 @@ def seo():
         for k in LANGS:
             img = f"\n<image:image><image:loc>{BASE}/assets/og-{k if k in OG else 'en'}.png</image:loc></image:image>" if page == "home" else ""
             u.append(f"<url><loc>{A[k]}</loc><lastmod>{jour}</lastmod><changefreq>{freq}</changefreq><priority>{prio}</priority>\n{liens}{img}</url>")
+    for page in ["gi"] + ["g:" + g["id"] for g in guides.GUIDES]:
+        A = alts(page)
+        liens = "".join(f'<xhtml:link rel="alternate" hreflang="{x}" href="{A[x]}"/>' for x in A) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{A["en"]}"/>'
+        for k in A:
+            u.append(f"<url><loc>{A[k]}</loc><lastmod>{jour}</lastmod><changefreq>monthly</changefreq><priority>{'0.6' if page == 'gi' else '0.8'}</priority>\n{liens}</url>")
     open(os.path.join(ICI, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "\n".join(u) + "\n</urlset>\n")
     open(os.path.join(ICI, "robots.txt"), "w").write(f"""User-agent: *
 Allow: /
@@ -472,6 +483,10 @@ Sitemap: {BASE}/sitemap.xml
 
 {faq("en")}
 
+## Guides
+
+""" + "\n".join(f"- {g['en']['h1']}: {BASE}/guides/{g['en']['slug']}/" for g in guides.GUIDES) + f"""
+
 ## Other languages
 
 """ + "\n".join(f"- {NOMS[x]}: {BASE}/{T[x]['dir']}" for x in LANGS if x != "en") + f"""
@@ -485,6 +500,62 @@ NoteCork : mur de post-it en ligne gratuit et sans compte, alternative à Padlet
 {faq("fr")}
 """)
 
+def idmod(k, fr_id):
+    i = [m[0] for m in MODELES["fr"]].index(fr_id)
+    return MODELES[k][i][0]
+
+STYLE_G = """<style>
+.gh{background:var(--bar);color:#fff;padding:22px 0 34px}.gh .logo{font:700 30px/1 Caveat,cursive;color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+.gh h1{font:700 clamp(36px,8vw,56px)/1.05 Caveat,cursive;margin:22px 0 12px}.gh p{max-width:640px;font-size:18px;line-height:1.55;color:#e6f2ec;margin:0 0 20px}
+.cta{display:inline-flex;flex-direction:column;align-items:flex-start;background:var(--acc);color:#fff;text-decoration:none;border-radius:16px;padding:14px 22px;font-weight:800;font-size:18px;box-shadow:0 8px 20px #0003}
+.cta small{font-weight:600;font-size:13px;opacity:.9}.gs{padding:26px 0}.gs h2{font:700 34px/1.1 Caveat,cursive;margin:0 0 14px}
+.gl{list-style:none;padding:0;margin:0;display:grid;gap:10px}.gl li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.gl li::before{content:"📌 "}.et{counter-reset:e;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.et div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;counter-increment:e}.et h3{margin:0 0 6px;font-size:18px}.et h3::before{content:counter(e) ". "}.et p{margin:0}
+.gi{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}.gi a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:inherit;text-decoration:none}
+.gi a b{display:block;font-size:17px;margin-bottom:4px}.gi a span{font-size:14px;opacity:.8}.fil{font-size:14px;margin:14px 0 0}.fil a{color:#fff}
+</style>"""
+
+def page_guide(k, g):
+    t = T[k]; u = guides.UI[k]; G = g[k]; up = "../" * (t["dir"].count("/") + 2)
+    url = f"{BASE}/{t['dir']}guides/{G['slug']}/"
+    accueil_url = up + t["dir"]
+    titre = g.get("titre", {}).get(k, "")
+    cta = f"{accueil_url}?modele={idmod(k, g['modele'])}" + (f"&titre={titre.replace(' ', '%20').replace(chr(39), '%27')}" if titre else "") + f"&src=guide_{g['id']}"
+    faq_ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in G["faq"]]}, ensure_ascii=False)
+    howto = json.dumps({"@context": "https://schema.org", "@type": "HowTo", "name": G["h1"], "step": [{"@type": "HowToStep", "name": a, "text": b} for a, b in G["etapes"]]}, ensure_ascii=False)
+    autres = "".join(f'<a href="../{x[k]["slug"]}/"><b>{x[k]["h1"]}</b><span>{x[k]["desc"][:90]}...</span></a>' for x in guides.GUIDES if x["id"] != g["id"])[:0] or "".join(f'<a href="../{x[k]["slug"]}/"><b>{x[k]["h1"]}</b></a>' for x in guides.GUIDES if x["id"] != g["id"])
+    btn = f'<a class="cta" href="{cta}" onclick="window.NCSTAT&&NCSTAT(\'guide_cta\',\'{g["id"]}\')">{u["cta"]}<small>{u["cta_s"]}</small></a>'
+    return head(t, G["title"], G["desc"], url, "g:" + g["id"], "guides/x/") + STYLE_G + f"""<body>
+<header class="gh"><div class="wrap"><a class="logo" href="{accueil_url}"><img src="{up}assets/icons/icon-64.png" width="36" height="36" alt="">NoteCork</a>
+<p class="fil"><a href="{accueil_url}">{u['accueil']}</a> › <a href="../">{u['lien']}</a></p>
+<h1>{G['h1']}</h1><p>{G['intro']}</p>{btn}</div></header>
+<main class="wrap">
+<section class="gs"><h2>{u['etapes']}</h2><div class="et">{''.join(f'<div><h3>{a}</h3><p>{b}</p></div>' for a, b in G['etapes'])}</div></section>
+<section class="gs"><h2>{u['pourquoi']}</h2><ul class="gl">{''.join(f'<li>{x}</li>' for x in G['pourquoi'])}</ul></section>
+<section class="gs"><h2>{u['idees']}</h2><ul class="gl">{''.join(f'<li>{x}</li>' for x in G['idees'])}</ul></section>
+<section class="gs"><h2>{u['faq']}</h2>{''.join(f'<details><summary>{q}</summary><p>{r}</p></details>' for q, r in G['faq'])}</section>
+<section class="gs" style="text-align:center">{btn}</section>
+<section class="gs"><h2>{u['autres']}</h2><div class="gi">{autres}</div></section>
+</main>
+<footer class="pied"><a href="{accueil_url}">NoteCork</a> · <a href="../">{u['lien']}</a> · <a href="{up}{T['fr' if k == 'en' else 'en']['dir']}guides/{g['fr' if k == 'en' else 'en']['slug']}/" hreflang="{'fr' if k == 'en' else 'en'}">{NOMS['fr' if k == 'en' else 'en']}</a></footer>
+<script type="application/ld+json">{faq_ld}</script><script type="application/ld+json">{howto}</script>
+</body>
+</html>
+"""
+
+def page_guides(k):
+    t = T[k]; u = guides.UI[k]; up = "../" * (t["dir"].count("/") + 1)
+    url = f"{BASE}/{t['dir']}guides/"
+    return head(t, u["index_title"], u["index_desc"], url, "gi", "guides/") + STYLE_G + f"""<body>
+<header class="gh"><div class="wrap"><a class="logo" href="{up}{t['dir']}"><img src="{up}assets/icons/icon-64.png" width="36" height="36" alt="">NoteCork</a>
+<h1>{u['index_h1']}</h1><p>{u['index_intro']}</p></div></header>
+<main class="wrap"><section class="gs"><div class="gi">{''.join(f'<a href="{x[k]["slug"]}/"><b>{x[k]["h1"]}</b><span>{x[k]["desc"]}</span></a>' for x in guides.GUIDES)}</div></section></main>
+<footer class="pied"><a href="{up}{t['dir']}">NoteCork</a> · <a href="{up}{T['fr' if k == 'en' else 'en']['dir']}guides/" hreflang="{'fr' if k == 'en' else 'en'}">{NOMS['fr' if k == 'en' else 'en']}</a></footer>
+</body>
+</html>
+"""
+
 def manifeste(k):
     t = T[k]
     if k == "en": return
@@ -495,6 +566,9 @@ def manifeste(k):
     os.makedirs(os.path.join(ICI, t["dir"]), exist_ok=True)
     open(os.path.join(ICI, t["dir"], "manifest.webmanifest"), "w").write(json.dumps(m, ensure_ascii=False, indent=2) + "\n")
 
+for k in ("fr", "en"):
+    ecrire(T[k]["dir"] + "guides/index.html", page_guides(k))
+    for g in guides.GUIDES: ecrire(T[k]["dir"] + "guides/" + g[k]["slug"] + "/index.html", page_guide(k, g))
 for k in LANGS:
     manifeste(k)
     t = T[k]

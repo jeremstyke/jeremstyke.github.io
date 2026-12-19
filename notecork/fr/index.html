@@ -95,7 +95,7 @@ details p{margin:8px 0 0;max-width:70ch}
 <section class="s"><div class="wrap"><h2>Pour tous les moments de la vie</h2><div class="grid"><div><h3>En famille</h3><p>Liste de courses partagée, repas de la semaine, idées cadeaux, souvenirs et photos de vacances.</p></div><div><h3>Entre amis</h3><p>Organiser une fête, un week-end, un anniversaire surprise ou un mariage à plusieurs.</p></div><div><h3>Au travail</h3><p>Brainstorming, bilan de réunion, idées d'équipe, avec validation avant affichage si besoin.</p></div><div><h3>Vous gardez la main</h3><p>Fermez le mur, masquez les prénoms, exportez en PDF ou pour Excel, supprimez quand vous voulez.</p></div></div></div></section>
 <section class="s"><div class="wrap"><h2>Questions fréquentes</h2><details><summary>C'est vraiment gratuit ?</summary><p>Oui. Créer un mur, inviter les participants et ajouter des post-it est gratuit, sans compte et sans limite de nombre de murs.</p></details><details><summary>Comment retrouver mon mur ?</summary><p>Il est gardé sur cet appareil et vous pouvez recevoir son lien par e-mail. Pour le retrouver sur tous vos appareils, connectez-vous avec un simple code reçu par e-mail, sans mot de passe.</p></details><details><summary>Qui peut voir mon mur ?</summary><p>Seules les personnes qui ont le lien. Le mur n'est pas listé publiquement.</p></details><details><summary>Quels fichiers peut-on ajouter ?</summary><p>Des photos (10 Mo), des vidéos (30 Mo) et tous types de fichiers (15 Mo), ainsi que des liens YouTube ou web.</p></details><details><summary>Est-ce une alternative à Padlet ?</summary><p>Oui : NoteCork fait des murs collaboratifs comme Padlet, gratuitement et sans limite de 3 murs.</p></details></div></section>
 </main>
-<footer class="pied">NoteCork · <a href="confidentialite/">Confidentialité</a> · <a href="../" hreflang="en">🇬🇧 English</a> · <a href="../es/" hreflang="es">🇪🇸 Español</a> · <a href="../de/" hreflang="de">🇩🇪 Deutsch</a> · <a href="../it/" hreflang="it">🇮🇹 Italiano</a> · <a href="../pt/" hreflang="pt">🇧🇷 Português</a></footer>
+<footer class="pied">NoteCork · <a href="confidentialite/">Confidentialité</a> · <a href="guides/">Guides</a> · <a href="../" hreflang="en">🇬🇧 English</a> · <a href="../es/" hreflang="es">🇪🇸 Español</a> · <a href="../de/" hreflang="de">🇩🇪 Deutsch</a> · <a href="../it/" hreflang="it">🇮🇹 Italiano</a> · <a href="../pt/" hreflang="pt">🇧🇷 Português</a></footer>
 <script>
 {
 /* 19 déc 2026 (Jeremy) : bannière d'installation de l'appli (PWA) sur Android seulement, pas de bouton. Fermée = cachée 7 jours. */
@@ -138,13 +138,15 @@ if(m.admin){if(!confirm(SUP.q))return;b.disabled=true;let ok=false;try{const r=a
 if(!m.admin)window.NCC?.retirer(id);delete murs[id];try{localStorage.setItem("nc_murs",JSON.stringify(murs))}catch{}mesMurs()});
 let enCours=false;
 {const v=document.getElementById("voirPlus"),md=document.getElementById("mods");v.addEventListener("click",()=>{const o=md.classList.toggle("tout");if(o)window.NCSTAT?.("voir_plus");v.textContent=o?v.dataset.b:v.dataset.a;v.setAttribute("aria-expanded",o)})}
+/* lien venant d'un guide : ?modele=courses&titre=... crée directement le bon mur */
+setTimeout(()=>{const q=new URLSearchParams(location.search),mm=q.get("modele");if(!mm)return;const i=MODS.findIndex(x=>x.m===mm);if(i<0)return;const t=(q.get("titre")||"").slice(0,80);if(t)window.ncTitre=t;history.replaceState(null,"",location.pathname);document.querySelector('.mod[data-m="'+i+'"]')?.click()},50);
 document.getElementById("mods").addEventListener("click",async e=>{
   const b=e.target.closest(".mod");if(!b||enCours)return;enCours=true;
   const m=MODS[+b.dataset.m],etat=document.getElementById("etat");window.NCSTAT?.("creer",m.m);etat.textContent="Création du mur...";
   try{
-    const r=await fetch(FN,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"creer",lang:LANG,modele:m.m,titre:m.titre,cols:m.cols,mode:m.mode,email:document.getElementById("email").value.trim(),session:window.NCC?.session()||""})});
+    const r=await fetch(FN,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"creer",lang:LANG,modele:m.m,titre:window.ncTitre||m.titre,cols:m.cols,mode:m.mode,email:document.getElementById("email").value.trim(),session:window.NCC?.session()||""})});
     const j=await r.json();if(!j.id)throw 0;
-    murs[j.id]={titre:m.titre,admin:j.admin,vu:Date.now(),modele:m.m,mode:m.mode};try{localStorage.setItem("nc_murs",JSON.stringify(murs))}catch{}
+    murs[j.id]={titre:window.ncTitre||m.titre,admin:j.admin,vu:Date.now(),modele:m.m,mode:m.mode};try{localStorage.setItem("nc_murs",JSON.stringify(murs))}catch{}
     location.href="board/#"+j.id+"."+j.admin;
   }catch{etat.textContent="Un problème est survenu. Réessayez.";enCours=false}
 });
