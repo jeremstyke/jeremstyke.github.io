@@ -6,7 +6,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 const SITE = "https://jeremstyke.github.io/notecork";
 const ORIGINS = ["https://jeremstyke.github.io", "https://notecork.com", "https://www.notecork.com", "http://localhost:8797"];
-const FROM = "NoteCork <notecork@qui-offre-a-qui.fr>";
+const FROM = "NoteCork <notecork@cvlibre.com>"; // 19 déc 2026 : domaine cvlibre.com déjà validé chez Resend, en attendant notecork.com
 const MOI = "juryjeremy@gmail.com";
 const BUCKET = "nc-media";
 const EMAIL = /^[^\s@<>"]{1,64}@[^\s@<>"]{1,190}\.[a-z]{2,24}$/i;
@@ -45,11 +45,37 @@ async function mur(id: unknown) {
 }
 const estAdmin = (w: { admin: string }, k: unknown) => typeof k === "string" && k.length > 10 && k === w.admin;
 
+// Comptes facultatifs (19 déc 2026) : connexion par code à 6 chiffres reçu par e-mail, pour retrouver ses murs partout.
+async function sess(t: unknown) {
+  if (typeof t !== "string" || t.length < 30) return null;
+  const { data } = await sb.from("nc_sessions").select("email").eq("h", await sha("s|" + t)).maybeSingle();
+  return data?.email as string | undefined || null;
+}
+async function listeMurs(email: string) {
+  const { data: ls } = await sb.from("nc_liens").select("wall_id,admin,vu").eq("email", email).order("vu", { ascending: false }).limit(200);
+  if (!ls?.length) return [];
+  const { data: ws } = await sb.from("nc_walls").select("id,titre,admin").in("id", ls.map((l) => l.wall_id));
+  const W = new Map((ws || []).map((w) => [w.id, w]));
+  return ls.filter((l) => W.has(l.wall_id)).map((l) => { const w = W.get(l.wall_id)!; return { id: w.id, titre: w.titre, admin: l.admin ? w.admin : "", vu: new Date(l.vu).getTime() }; });
+}
+const TC = {
+  fr: { suj: "Votre code NoteCork : %s", h: "Votre code de connexion", p: "Tapez ce code sur NoteCork pour retrouver tous vos murs. Il marche pendant 10 minutes.", pied: "Vous n'avez rien demandé ? Ignorez cet e-mail, personne ne pourra se connecter sans ce code." },
+  en: { suj: "Your NoteCork code: %s", h: "Your sign-in code", p: "Type this code on NoteCork to find all your boards. It works for 10 minutes.", pied: "Didn't ask for this? Just ignore this email: nobody can sign in without this code." },
+};
+function mailCode(code: string, lang: string) {
+  const L = lang === "en" ? TC.en : TC.fr;
+  return [L.suj.replace("%s", code), `<!doctype html><html><body style="margin:0;background:#2f5d50;padding:28px 12px"><div style="font-family:Arial,sans-serif;max-width:460px;margin:0 auto">
+<p style="margin:0 0 14px;text-align:center;font:bold 26px Georgia,serif;color:#fff">NoteCork</p>
+<div style="background:#ffe066;color:#2a1d12;padding:26px 22px;border-radius:6px 6px 22px 6px;box-shadow:0 10px 24px rgba(0,0,0,.3)">
+<h1 style="font-size:20px;margin:0 0 10px">${L.h}</h1><p style="margin:0 0 18px;font-size:15px;line-height:1.5">${L.p}</p>
+<p style="margin:0;text-align:center;font:bold 40px/1 'Courier New',monospace;letter-spacing:10px;background:#fff8d6;border-radius:12px;padding:16px 0">${code}</p></div>
+<p style="font-size:12px;color:#d7e6df;margin:18px 4px 0;line-height:1.5;text-align:center">${L.pied}</p></div></body></html>`];
+}
+
 let KEY = "";
 async function cleResend() {
   if (KEY) return KEY;
-  KEY = Deno.env.get("RESEND_QOAQ") || "";
-  if (!KEY) { const { data } = await sb.from("tm_cfg").select("v").eq("k", "resend_qoaq").maybeSingle(); KEY = data?.v || ""; }
+  const { data } = await sb.from("tm_cfg").select("v").eq("k", "resend_cvlibre").maybeSingle(); KEY = data?.v || "";
   return KEY;
 }
 async function mail(to: string, subject: string, html: string) {
@@ -64,12 +90,14 @@ const T = {
 async function mailLiens(w: { id: string; admin: string; titre: string; lang: string }, to: string) {
   const L = w.lang === "en" ? T.en : T.fr, base = SITE + (w.lang === "fr" ? "/fr" : "") + "/board/#";
   const pub = base + w.id, adm = base + w.id + "." + w.admin;
-  const html = `<!doctype html><html><body style="margin:0;background:#f4ead9"><div style="font-family:Arial,sans-serif;max-width:520px;margin:0 auto;background:#fff;color:#2a1d12;padding:24px">
-<p style="margin:0 0 4px;font-size:13px;color:#7a6650">NoteCork</p><h1 style="font-size:22px;margin:0 0 6px">${L.h}</h1><p style="margin:0 0 18px;font-size:16px"><b>${esc(w.titre)}</b></p>
-<p style="margin:0 0 6px">${L.p1}</p><p style="margin:0 0 18px"><a href="${pub}" style="color:#2f5d50">${pub}</a></p>
-<p style="margin:0 0 6px">${L.p2}</p><p style="margin:0 0 22px"><a href="${adm}" style="color:#2f5d50">${adm}</a></p>
-<p><a href="${adm}" style="display:inline-block;background:#ff5a3c;color:#fff;text-decoration:none;font-weight:bold;padding:12px 18px;border-radius:10px">${L.b1}</a></p>
-<p style="font-size:12px;color:#7a6650;margin-top:24px">${L.pied}</p></div></body></html>`;
+  const html = `<!doctype html><html><body style="margin:0;background:#2f5d50;padding:28px 12px"><div style="font-family:Arial,sans-serif;max-width:480px;margin:0 auto">
+<p style="margin:0 0 14px;text-align:center;font:bold 26px Georgia,serif;color:#fff">NoteCork</p>
+<div style="background:#ffe066;color:#2a1d12;padding:26px 22px;border-radius:6px 6px 22px 6px;box-shadow:0 10px 24px rgba(0,0,0,.3)">
+<h1 style="font-size:20px;margin:0 0 4px">${L.h}</h1><p style="margin:0 0 18px;font-size:17px"><b>${esc(w.titre)}</b></p>
+<p style="margin:0 0 6px;font-size:14px">${L.p1}</p><p style="margin:0 0 18px;font-size:14px;word-break:break-all"><a href="${pub}" style="color:#2f5d50">${pub}</a></p>
+<p style="margin:0 0 6px;font-size:14px">${L.p2}</p><p style="margin:0 0 22px;font-size:14px;word-break:break-all"><a href="${adm}" style="color:#2f5d50">${adm}</a></p>
+<p style="margin:0;text-align:center"><a href="${adm}" style="display:inline-block;background:#2f5d50;color:#fff;text-decoration:none;font-weight:bold;padding:14px 22px;border-radius:10px">${L.b1}</a></p></div>
+<p style="font-size:12px;color:#d7e6df;margin:18px 4px 0;line-height:1.5;text-align:center">${L.pied}</p></div></body></html>`;
   return await mail(to, L.suj.replace("%s", w.titre), html);
 }
 
@@ -94,6 +122,8 @@ Deno.serve(async (req) => {
         if (em && EMAIL.test(em)) w.email = em;
         const { error } = await sb.from("nc_walls").insert(w);
         if (error) return out({ err: "db" }, 500);
+        const em2 = await sess(b.session);
+        if (em2) await sb.from("nc_liens").upsert({ email: em2, wall_id: w.id, admin: true });
         let envoye = false; if (w.email) envoye = await mailLiens(w, w.email);
         return out({ id: w.id, admin: w.admin, envoye });
       }
@@ -217,6 +247,57 @@ Deno.serve(async (req) => {
         const { data: f } = await sb.storage.from(BUCKET).list(w.id, { limit: 1000 });
         if (f?.length) await sb.storage.from(BUCKET).remove(f.map((x) => `${w.id}/${x.name}`));
         await sb.from("nc_walls").delete().eq("id", w.id);
+        return out({ ok: true });
+      }
+      case "code_envoyer": {
+        const em = ligne(b.email, 200).toLowerCase(); if (!EMAIL.test(em)) return out({ err: "email" }, 400);
+        const h1 = new Date(Date.now() - 36e5).toISOString();
+        const { count: ci } = await sb.from("nc_code_log").select("id", { count: "exact", head: true }).eq("ip_hash", ip).gte("created_at", h1);
+        const { count: ce } = await sb.from("nc_code_log").select("id", { count: "exact", head: true }).eq("email", em).gte("created_at", h1);
+        if ((ci || 0) >= 10 || (ce || 0) >= 5) return out({ err: "trop" }, 429);
+        const b2 = new Uint32Array(1); crypto.getRandomValues(b2); const code = String(100000 + (b2[0] % 900000));
+        await sb.from("nc_codes").upsert({ email: em, h: await sha("c|" + em + "|" + code), exp: new Date(Date.now() + 6e5).toISOString(), essais: 0, created_at: new Date().toISOString() });
+        await sb.from("nc_code_log").insert({ email: em, ip_hash: ip });
+        const [suj, html] = mailCode(code, b.lang === "en" ? "en" : "fr");
+        return out({ envoye: await mail(em, suj, html) });
+      }
+      case "code_verifier": {
+        const em = ligne(b.email, 200).toLowerCase(), code = String(b.code ?? "").replace(/\D/g, "");
+        const { data: c } = await sb.from("nc_codes").select("*").eq("email", em).maybeSingle();
+        if (!c || new Date(c.exp).getTime() < Date.now() || c.essais >= 5) return out({ err: "expire" }, 400);
+        if (c.h !== await sha("c|" + em + "|" + code)) { await sb.from("nc_codes").update({ essais: c.essais + 1 }).eq("email", em); return out({ err: "code" }, 400); }
+        await sb.from("nc_codes").delete().eq("email", em);
+        await sb.from("nc_users").upsert({ email: em, lang: b.lang === "en" ? "en" : "fr" }, { onConflict: "email", ignoreDuplicates: true });
+        const t = jeton(40);
+        await sb.from("nc_sessions").insert({ h: await sha("s|" + t), email: em });
+        return out({ session: t, email: em });
+      }
+      case "mes_murs": {
+        const em = await sess(b.session); if (!em) return out({ err: "session" }, 401);
+        const loc = (Array.isArray(b.murs) ? b.murs : []).slice(0, 100).filter((m: any) => m && typeof m.id === "string" && /^[a-z0-9]{6,12}$/.test(m.id));
+        if (loc.length) {
+          const { data: ws } = await sb.from("nc_walls").select("id,admin").in("id", loc.map((m: any) => m.id));
+          const { data: ex } = await sb.from("nc_liens").select("wall_id,admin").eq("email", em).in("wall_id", loc.map((m: any) => m.id));
+          const A = new Map((ex || []).map((l) => [l.wall_id, l.admin])), W = new Map((ws || []).map((w) => [w.id, w]));
+          const up = loc.filter((m: any) => W.has(m.id)).map((m: any) => ({ email: em, wall_id: m.id, admin: !!A.get(m.id) || estAdmin(W.get(m.id)!, m.admin), vu: new Date(num(m.vu, 0, 9e15, Date.now()) || Date.now()).toISOString() }));
+          if (up.length) await sb.from("nc_liens").upsert(up);
+        }
+        return out({ email: em, murs: await listeMurs(em) });
+      }
+      case "retirer": {
+        const em = await sess(b.session); if (!em) return out({ err: "session" }, 401);
+        await sb.from("nc_liens").delete().eq("email", em).eq("wall_id", ligne(b.id, 12));
+        return out({ ok: true });
+      }
+      case "deconnexion": {
+        if (typeof b.session === "string") await sb.from("nc_sessions").delete().eq("h", await sha("s|" + b.session));
+        return out({ ok: true });
+      }
+      case "supprimer_compte": {
+        const em = await sess(b.session); if (!em) return out({ err: "session" }, 401);
+        await sb.from("nc_users").delete().eq("email", em);
+        await sb.from("nc_codes").delete().eq("email", em);
+        await sb.from("nc_code_log").delete().eq("email", em);
         return out({ ok: true });
       }
       default: return out({ err: "action" }, 400);

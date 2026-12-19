@@ -14,7 +14,6 @@ const L = EN ? {
   suppr: "Delete this sticky note?", supprMur: "Delete this whole board for everyone? This cannot be undone.", supprimeMur: "Board deleted.",
   lien: "Link sent by email.", ytb: "YouTube video", ytb2: "Tap to watch", ouvrir: "Open the link", anon: "Anonymous",
   nouveaux: "%s new sticky note(s)", reponse: "Reply", vous: "You", exporte: "Export downloaded",
-  don: "NoteCork is free with no ads. Your board has %s sticky notes: a small donation helps pay for photo and video storage.",
   r: ["Like", "Love", "Funny"]
 } : {
   connect: "Mur en direct, mis à jour toutes les quelques secondes", vide: "Ce mur est vide. Ajoutez le premier post-it avec le bouton + Ajouter.",
@@ -28,7 +27,6 @@ const L = EN ? {
   suppr: "Supprimer ce post-it ?", supprMur: "Supprimer tout ce mur pour tout le monde ? C'est définitif.", supprimeMur: "Mur supprimé.",
   lien: "Lien envoyé par e-mail.", ytb: "Vidéo YouTube", ytb2: "Toucher pour regarder", ouvrir: "Ouvrir le lien", anon: "Anonyme",
   nouveaux: "%s nouveau(x) post-it", reponse: "Répondre", vous: "Vous", exporte: "Export téléchargé",
-  don: "NoteCork est gratuit et sans pub. Votre mur a %s post-it : un petit don aide à payer le stockage des photos et vidéos.",
   r: ["J'aime", "J'adore", "Drôle"]
 };
 const COUL = ["#ffe066", "#ffa8b5", "#a8e6a1", "#9fd3ff", "#ffc078", "#d8c2ff"];
@@ -57,6 +55,7 @@ function souvenir() {
   if (!M) return;
   murs[ID] = { ...(murs[ID] || {}), titre: M.titre, admin: ADMIN || murs[ID]?.admin || "", vu: Date.now() };
   lsSet("nc_murs", murs);
+  if (!window.ncSync) { window.ncSync = 1; window.NCC?.sync(); } // compte : garde ce mur dans la liste du compte
 }
 async function charger(force) {
   if (enCours || d) return; enCours = true;
@@ -115,7 +114,6 @@ function dessiner() {
   else mur.innerHTML = M.cols.map((c, i) => { const ls = notes.filter((n) => Math.min(n.col, M.cols.length - 1) === i); return `<section class="col" data-col="${i}"><h3><span>${esc(c)}</span><span>${ls.length}</span></h3>${ls.map((n) => carte(n, false)).join("")}</section>`; }).join("");
   notes.forEach((n) => delete n.neuf);
   /* 19 déc 2026 (Jeremy) : demande de don seulement au créateur du mur, à partir de 20 post-it, fermable pour toujours */
-  if (M.admin && notes.length >= 20 && !lsGet("nc_don_ferme", false) && $("carteDon").hidden) { $("donTxt").textContent = L.don.replace("%s", notes.length); $("carteDon").hidden = false; }
   const att = notes.filter((n) => !n.ok).length;
   $("bValider").hidden = !M.admin || !att; $("bValider").textContent = L.valider + " (" + att + ")";
 }
@@ -138,12 +136,24 @@ mur.addEventListener("input", (e) => {
   clearTimeout(tEdit); tEdit = setTimeout(() => api({ action: "modifier", id: ID, note: n.id, cle: cles[n.id], admin: ADMIN, t: n.t }), 700);
 });
 /* déplacer */
+// En colonnes sur téléphone : on glisse le doigt pour faire défiler les colonnes, et on appuie un instant sur un post-it pour le déplacer.
+let appui = null;
+function attraper(e, a) {
+  const r = a.getBoundingClientRect(); d = { a, id: +a.dataset.id, dx: e.clientX - r.left, dy: e.clientY - r.top, sx: e.clientX, sy: e.clientY, bouge: false };
+  a.classList.add("drag"); try { a.setPointerCapture(e.pointerId); } catch {}
+}
 mur.addEventListener("pointerdown", (e) => {
   const a = e.target.closest(".n.mv"); if (!a || e.target.closest("button,p,video,a,img")) return;
-  const r = a.getBoundingClientRect(); d = { a, id: +a.dataset.id, dx: e.clientX - r.left, dy: e.clientY - r.top, sx: e.clientX, sy: e.clientY, bouge: false };
-  a.classList.add("drag"); a.setPointerCapture(e.pointerId); e.preventDefault();
+  if (vue === "cols" && e.pointerType !== "mouse") {
+    clearTimeout(appui?.t);
+    appui = { x: e.clientX, y: e.clientY, t: setTimeout(() => { a.classList.add("attrape"); navigator.vibrate?.(15); attraper({ clientX: appui.x, clientY: appui.y, pointerId: e.pointerId }, a); appui = null; }, 350) };
+    return;
+  }
+  attraper(e, a); e.preventDefault();
 });
+mur.addEventListener("touchmove", (e) => { if (d) e.preventDefault(); }, { passive: false });
 mur.addEventListener("pointermove", (e) => {
+  if (appui && Math.hypot(e.clientX - appui.x, e.clientY - appui.y) > 8) { clearTimeout(appui.t); appui = null; }
   if (!d) return; d.bouge = true;
   if (vue === "cols") {
     d.a.style.setProperty("transform", `translate(${(e.clientX - d.sx) / zoom}px,${(e.clientY - d.sy) / zoom}px)`, "important");
@@ -155,6 +165,8 @@ mur.addEventListener("pointermove", (e) => {
   d.a.style.left = x + "px"; d.a.style.top = y + "px"; d.x = x / W; d.y = y / H;
 });
 const fin = async () => {
+  if (appui) { clearTimeout(appui.t); appui = null; }
+  mur.querySelectorAll(".attrape").forEach((x) => x.classList.remove("attrape"));
   if (!d) return; const dd = d; d = null; const n = notes.find((o) => o.id === dd.id);
   if (n && dd.bouge) {
     if (vue === "cols" && dd.col != null) n.col = dd.col; if (vue === "libre" && dd.x != null) { n.x = dd.x; n.y = dd.y; }
@@ -162,7 +174,7 @@ const fin = async () => {
     await api({ action: "bouger", id: ID, note: n.id, x: n.x, y: n.y, col: n.col, cle: cles[n.id], admin: ADMIN }); maj = "";
   } else { dd.a.classList.remove("drag"); dessiner(); }
 };
-mur.addEventListener("pointerup", fin); mur.addEventListener("pointercancel", fin);
+mur.addEventListener("pointerup", fin); mur.addEventListener("pointercancel", () => { if (appui) { clearTimeout(appui.t); appui = null; } fin(); });
 /* outils */
 $("mLibre").onclick = () => { vue = "libre"; afficher(); if (M.admin) api({ action: "reglages", id: ID, admin: ADMIN, set: { mode: "libre" } }); };
 $("mCols").onclick = () => { vue = "cols"; afficher(); if (M.admin) api({ action: "reglages", id: ID, admin: ADMIN, set: { mode: "cols" } }); };
@@ -271,8 +283,6 @@ $("expCsv").onclick = () => {
   const blob = new Blob(["\ufeff" + rows.map((r) => r.map(q).join(";")).join("\r\n")], { type: "text/csv;charset=utf-8" });
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = (M.titre || "notecork").replace(/[^\w\- ]+/g, "").slice(0, 40) + ".csv"; a.click(); toast(L.exporte);
 };
-$("donFerme").onclick = () => { lsSet("nc_don_ferme", true); $("carteDon").hidden = true; };
-$("donBtn").onclick = () => lsSet("nc_don_ferme", true);
 /* direct */
 let tim = null;
 const boucle = () => { tim = setTimeout(async () => { if (!document.hidden) await charger(false); boucle(); }, 4000); };

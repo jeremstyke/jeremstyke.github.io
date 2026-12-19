@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<url><loc>https://jeremstyke.github.io/notecork/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>1.0</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://jeremstyke.github.io/notecork/"/><xhtml:link rel="alternate" hreflang="fr" href="https://jeremstyke.github.io/notecork/fr/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://jeremstyke.github.io/notecork/"/>
+<image:image><image:loc>https://jeremstyke.github.io/notecork/assets/og-en.png</image:loc></image:image></url>
+<url><loc>https://jeremstyke.github.io/notecork/fr/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>1.0</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://jeremstyke.github.io/notecork/"/><xhtml:link rel="alternate" hreflang="fr" href="https://jeremstyke.github.io/notecork/fr/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://jeremstyke.github.io/notecork/"/>
+<image:image><image:loc>https://jeremstyke.github.io/notecork/assets/og-fr.png</image:loc></image:image></url>
+<url><loc>https://jeremstyke.github.io/notecork/privacy/</loc><lastmod>2026-12-19</lastmod><changefreq>yearly</changefreq><priority>0.3</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://jeremstyke.github.io/notecork/privacy/"/><xhtml:link rel="alternate" hreflang="fr" href="https://jeremstyke.github.io/notecork/fr/confidentialite/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://jeremstyke.github.io/notecork/privacy/"/></url>
+<url><loc>https://jeremstyke.github.io/notecork/fr/confidentialite/</loc><lastmod>2026-12-19</lastmod><changefreq>yearly</changefreq><priority>0.3</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://jeremstyke.github.io/notecork/privacy/"/><xhtml:link rel="alternate" hreflang="fr" href="https://jeremstyke.github.io/notecork/fr/confidentialite/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://jeremstyke.github.io/notecork/privacy/"/></url>
+</urlset>

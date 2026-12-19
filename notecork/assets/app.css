@@ -55,6 +55,8 @@ footer.pied a{margin:0 8px}
 .vide{position:absolute;left:50%;top:80px;transform:translateX(-50%);background:#ffffffd0;color:#2a1d12;padding:16px 20px;border-radius:14px;text-align:center;width:min(90%,420px)}
 .n{position:absolute;width:min(46vw,220px);padding:20px 12px 46px;border-radius:3px 3px 14px 3px;box-shadow:0 8px 16px #0003,0 2px 3px #0002;color:#2a1d12;user-select:none;transition:box-shadow .15s}
 .n.mv{cursor:grab;touch-action:none}
+#mur.cols,.cols .n.mv{touch-action:auto}
+.n.attrape{outline:3px solid #2f5d50;outline-offset:2px}
 .cols .n{position:relative;width:auto;transform:none!important}
 .n.drag{cursor:grabbing;box-shadow:0 18px 30px #0004;z-index:999;transition:none}
 .n.attente{opacity:.6;outline:3px dashed #2a1d12}
