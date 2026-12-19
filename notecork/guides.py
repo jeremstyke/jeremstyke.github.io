@@ -41,7 +41,7 @@ GUIDES = [
    idees=["Collect ideas from a class or a team", "Make a memory or congratulations board", "Prepare a group project", "Replace a whiteboard during a meeting"],
    faq=[("Is there a board limit?", "No, you can create as many boards as you want."), ("Can I import a Padlet?", "Not automatically yet. You can copy your notes over or start from a template.")])),
 
- dict(id="livredor", modele="anniv", titre=dict(fr="Livre d'or du mariage", en="Wedding guestbook"), fr=dict(
+ dict(id="livredor", modele="livredor", fr=dict(
    slug="livre-d-or-mariage-en-ligne", title="Livre d'or de mariage en ligne, avec photos et vidéos | NoteCork",
    desc="Créez un livre d'or de mariage en ligne gratuit : les invités laissent un mot, des photos et des vidéos depuis leur téléphone, avec un simple lien ou un QR code.",
    h1="Un livre d'or de mariage en ligne",

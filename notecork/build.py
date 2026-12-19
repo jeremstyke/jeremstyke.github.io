@@ -85,6 +85,7 @@ LANGS = ["en", "fr", "es", "de", "it", "pt"]
 for _k, _v in langues.EXTRA.items(): T[_k].update(_v)
 T.update(langues.T); MODELES.update(langues.MODELES)
 NOMS = langues.NOMS
+import souvenirs; souvenirs.appliquer(T, MODELES, ICONES)  # 19 déc 2026 : recentrage « mur de souvenirs »
 def esc_attr(x): return _h.escape(x, quote=True)
 
 def alts(page):
