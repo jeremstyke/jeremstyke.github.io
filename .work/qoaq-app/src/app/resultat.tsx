@@ -2,7 +2,7 @@
 // Même lien et même serveur que le site : « vu » est envoyé à l'ouverture, les envies se lisent et s'écrivent pareil.
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { decoderResultat, enviesLire, enviesMaj, partenairesEnvies, Produit, vu } from "../lib/api";
 import { CarteEnvie } from "../lib/envie";
 import { garderPrenom } from "../lib/stock";
@@ -93,6 +93,17 @@ export default function Resultat() {
             <Text style={s.lab}>{siennes.length ? `${o.a} aimerait :` : `${o.a} n'a pas encore écrit ses envies.`}</Text>
             {siennes.map((x, k) => <CarteEnvie key={k} envie={x} produit={prods[k] || null} />)}
           </View>
+        ) : null}
+
+        {ouvert && !ange ? (
+          <Pressable accessibilityRole="link" onPress={() => Linking.openURL("https://hellojoko.app.link/tyX38HoTyP")} style={[s.carte, { marginTop: 14, flexDirection: "row", alignItems: "center", gap: 12 }]}>
+            <Text style={{ fontSize: 26 }}>💚</Text>
+            <View style={{ flex: 1 }}>
+              <Text style={{ fontSize: 16, fontWeight: "800", color: C.encre }}>Récupère de l'argent sur ce cadeau</Text>
+              <Text style={{ fontSize: 14, color: C.doux }}>Code ttadtw : 5 € offerts avec Joko. Lien parrainé.</Text>
+            </View>
+            <Text style={{ color: C.vert, fontWeight: "800", fontSize: 15 }}>Joko</Text>
+          </Pressable>
         ) : null}
 
         {ouvert && !ange ? (
