@@ -105,3 +105,11 @@ footer.pied a{margin:0 8px}
 .lvide{opacity:.7;margin:6px 2px 10px}
 @keyframes pop{from{background:#fff3b0}to{background:transparent}}
 body.modeListe .outils .sep{display:none}
+
+/* partage par réseaux, vidéo bientôt (19 déc 2026) */
+.reseaux{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 14px}
+.reseaux button{--c:#444;border:0;border-radius:12px;padding:12px 6px;font:inherit;font-weight:600;font-size:14px;color:#fff;background:var(--c);cursor:pointer}
+.reseaux button[data-r="natif"]{background:#1f2937}
+.reseaux button:focus-visible{outline:3px solid #000;outline-offset:2px}
+button.bientot{border:1px dashed #bbb;background:#f6f6f6;color:#888;border-radius:10px;padding:8px 10px;font:inherit;cursor:pointer}
+button.bientot small{font-size:11px;background:#eee;border-radius:6px;padding:1px 5px;margin-left:2px}

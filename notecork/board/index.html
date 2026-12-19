@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://jeremstyke.github.io/notecork/assets/og-en.png"><meta property="og:image:alt" content="NoteCork"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/app.css?v=6">
+<link rel="stylesheet" href="../assets/app.css?v=7">
 <script src="../assets/stat.js?v=1"></script>
 
 </head>
@@ -54,7 +54,7 @@
   <div class="pj">
     <label>📷 Photo<input type="file" id="fCam" accept="image/*" capture="environment"></label>
     <label>🖼️ Image<input type="file" id="fImg" accept="image/*"></label>
-    <label>🎬 Video<input type="file" id="fVid" accept="video/*"></label>
+    <button type="button" class="bientot" id="bVid" data-msg="Video uploads are coming soon. For now, paste a YouTube link in the text.">🎬 Video <small>soon</small></button>
     <label>📎 File<input type="file" id="fDoc"></label>
   </div>
   <p class="info" id="apercu" role="status"></p>
@@ -75,6 +75,15 @@
   <h2>Share this board</h2>
   <p>Anyone with this link can add sticky notes and comment, with no account.</p>
   <div class="row"><input type="text" id="url" readonly style="flex:1 1 200px"><button class="btn" id="copier" type="button">Copy</button></div>
+  <p class="t">Send with</p>
+  <div class="reseaux" id="reseaux" data-msg="Add your ideas to our board “{titre}”:">
+    <button type="button" data-r="natif" hidden>📤 More</button>
+    <button type="button" data-r="wa" style="--c:#25d366">WhatsApp</button>
+    <button type="button" data-r="ms" style="--c:#0084ff">Messenger</button>
+    <button type="button" data-r="sms" style="--c:#34c759">SMS</button>
+    <button type="button" data-r="mail" style="--c:#6b7280">E-mail</button>
+    <button type="button" data-r="tg" style="--c:#229ed9">Telegram</button>
+  </div>
   <div id="lienAdmin" hidden>
     <label class="t">Your private admin link</label><p class="info">It lets you approve, close or delete the board. Do not share it.</p>
     <div class="row"><input type="text" id="urlAdmin" readonly style="flex:1 1 200px"><button class="btn l" id="copierAdmin" type="button">Copy</button></div>
@@ -97,7 +106,7 @@
 <div id="toast" role="status" hidden></div>
 <script src="../assets/ouvrir.js?v=3"></script>
 <script src="../assets/compte.js?v=8"></script>
-<script src="../assets/board.js?v=12"></script>
+<script src="../assets/board.js?v=13"></script>
 <script src="../assets/notif.js?v=3"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("../sw.js").catch(()=>{}))</script>
 </body>

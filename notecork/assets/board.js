@@ -231,14 +231,17 @@ $("titre").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preve
 /* ajouter */
 function drawCouls() { $("couls").innerHTML = COUL.map((c, i) => `<button type="button" data-i="${i}" class="${i === choix ? "on" : ""}" style="background:${c}" aria-label="${i + 1}"></button>`).join(""); }
 $("couls").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { choix = +b.dataset.i; drawCouls(); } });
-[["fCam", "image"], ["fImg", "image"], ["fVid", "video"], ["fDoc", "fichier"]].forEach(([i, t]) => $(i).addEventListener("change", (e) => {
+/* 19 déc 2026 (Jeremy) : envoi de vidéos « bientôt », liens YouTube en attendant */
+$("bVid").onclick = (e) => { window.NCSTAT?.("video_bientot"); $("apercu").textContent = e.currentTarget.dataset.msg; };
+[["fCam", "image"], ["fImg", "image"], ["fDoc", "fichier"]].forEach(([i, t]) => $(i).addEventListener("change", (e) => {
   const f = e.target.files[0]; if (!f) return;
+  if (/^video\//.test(f.type) || /\.(mp4|mov|m4v|webm|avi|mkv|3gp)$/i.test(f.name)) { e.target.value = ""; pj = null; $("apercu").textContent = $("bVid").dataset.msg; return; }
   const type = t === "fichier" && /^image\//.test(f.type) ? "image" : t === "fichier" && /^video\//.test(f.type) ? "video" : t;
   pj = { f, type }; $("apercu").textContent = L.joint + f.name + " (" + taille(f.size) + ")";
 }));
 $("nom").value = lsGet("nc_nom", "");
 $("add").onclick = () => {
-  pj = null; $("apercu").textContent = ""; $("txt").value = ""; ["fCam", "fImg", "fVid", "fDoc"].forEach((i) => ($(i).value = ""));
+  pj = null; $("apercu").textContent = ""; $("txt").value = ""; ["fCam", "fImg", "fDoc"].forEach((i) => ($(i).value = ""));
   $("choixCol").hidden = vue !== "cols"; $("selCol").innerHTML = M.cols.map((c, i) => `<option value="${i}">${esc(c)}</option>`).join("");
   drawCouls(); $("poser").disabled = false; $("poser").textContent = L.poser; $("dlgAdd").showModal(); $("txt").focus();
 };
@@ -297,6 +300,24 @@ $("share").onclick = () => { window.NCSTAT?.("partager"); $("url").value = lienP
 function copier(inp, b) { navigator.clipboard?.writeText($(inp).value).then(() => { b.textContent = L.copie; }, () => { $(inp).select(); }); }
 $("copier").onclick = (e) => { window.NCSTAT?.("copier_lien"); copier("url", e.target); };
 $("copierAdmin").onclick = (e) => copier("urlAdmin", e.target);
+/* 19 déc 2026 (Jeremy) : partager par WhatsApp, Messenger, SMS, e-mail, Telegram ou le menu du téléphone */
+if (navigator.share) $("reseaux").querySelector('[data-r="natif"]').hidden = false;
+$("reseaux").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  const r = b.dataset.r, u = lienPub(), titre = ($("titre").firstChild?.textContent || "NoteCork").trim();
+  const msg = $("reseaux").dataset.msg.replace("{titre}", titre), tout = msg + " " + u, E = encodeURIComponent;
+  const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  window.NCSTAT?.("partager_" + r);
+  if (r === "natif") { navigator.share({ title: titre, text: msg, url: u }).catch(() => {}); return; }
+  const url = {
+    wa: "https://wa.me/?text=" + E(tout),
+    ms: mobile ? "fb-messenger://share/?link=" + E(u) : "https://www.facebook.com/sharer/sharer.php?u=" + E(u),
+    sms: "sms:?&body=" + E(tout),
+    mail: "mailto:?subject=" + E(titre) + "&body=" + E(tout),
+    tg: "https://t.me/share/url?url=" + E(u) + "&text=" + E(msg),
+  }[r];
+  if (r === "sms" || r === "mail" || (r === "ms" && mobile)) location.href = url; else window.open(url, "_blank", "noopener");
+});
 $("envoyerLien").onclick = async () => { const em = $("mailAdmin").value.trim(); if (!em) return; const j = await api({ action: "envoyer_lien", id: ID, admin: ADMIN, email: em }); toast(j.envoye ? L.lien : L.err); };
 /* mode classe */
 $("bClasse").onclick = () => { $("optMod").checked = M.moder; $("optFerme").checked = M.ferme; $("optAnon").checked = M.anon; $("dlgClasse").showModal(); };

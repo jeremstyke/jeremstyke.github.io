@@ -1,4 +1,5 @@
 # NoteCork : génère les pages FR et EN (accueil, mur, confidentialité). python3 build.py
+import html as _h
 import os, json
 ICI = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://jeremstyke.github.io/notecork"
@@ -12,14 +13,14 @@ T = {
   mail_ph="Votre e-mail pour recevoir le lien (facultatif)", choisir="Choisissez un modèle", mes="Mes murs", creer_ok="Création du mur...",
   how_h="Comment ça marche", how=[("Choisissez un modèle","Liste de courses, repas de la semaine, anniversaire, vacances, mariage, souvenirs de famille, idées entre amis, réunion ou mur vide."),("Partagez le lien","Par WhatsApp, SMS, e-mail ou QR code. Personne n'a besoin de compte."),("Tout le monde participe","Texte, photo, vidéo, fichier, lien YouTube, réactions et commentaires, en direct.")],
   pour_h="Pour tous les moments de la vie", pour=[("En famille","Liste de courses partagée, repas de la semaine, idées cadeaux, souvenirs et photos de vacances."),("Entre amis","Organiser une fête, un week-end, un anniversaire surprise ou un mariage à plusieurs."),("Au travail","Brainstorming, bilan de réunion, idées d'équipe, avec validation avant affichage si besoin."),("Vous gardez la main","Fermez le mur, masquez les prénoms, exportez en PDF ou pour Excel, supprimez quand vous voulez.")],
-  faq_h="Questions fréquentes", faq=[("C'est vraiment gratuit ?","Oui. Créer un mur, inviter les participants et ajouter des post-it est gratuit, sans compte et sans limite de nombre de murs."),("Comment retrouver mon mur ?","Il est gardé sur cet appareil et vous pouvez recevoir son lien par e-mail. Pour le retrouver sur tous vos appareils, connectez-vous avec un simple code reçu par e-mail, sans mot de passe."),("Qui peut voir mon mur ?","Seules les personnes qui ont le lien. Le mur n'est pas listé publiquement."),("Quels fichiers peut-on ajouter ?","Des photos (10 Mo), des vidéos (30 Mo) et tous types de fichiers (15 Mo), ainsi que des liens YouTube ou web."),("Est-ce une alternative à Padlet ?","Oui : NoteCork fait des murs collaboratifs comme Padlet, gratuitement et sans limite de 3 murs.")],
+  faq_h="Questions fréquentes", faq=[("C'est vraiment gratuit ?","Oui. Créer un mur, inviter les participants et ajouter des post-it est gratuit, sans compte et sans limite de nombre de murs."),("Comment retrouver mon mur ?","Il est gardé sur cet appareil et vous pouvez recevoir son lien par e-mail. Pour le retrouver sur tous vos appareils, connectez-vous avec un simple code reçu par e-mail, sans mot de passe."),("Qui peut voir mon mur ?","Seules les personnes qui ont le lien. Le mur n'est pas listé publiquement."),("Quels fichiers peut-on ajouter ?","Des photos (10 Mo) et tous types de fichiers (15 Mo), ainsi que des liens YouTube ou web. L'envoi de vidéos arrive bientôt : en attendant, collez un lien YouTube."),("Est-ce une alternative à Padlet ?","Oui : NoteCork fait des murs collaboratifs comme Padlet, gratuitement et sans limite de 3 murs.")],
   pied_conf="Confidentialité", conf_dir="confidentialite/", ios_txt="<b>Installer NoteCork sur votre iPhone</b><br>1. Dans votre navigateur, touchez <b>Partager</b> ⬆️.<br>2. Choisissez <b>Sur l’écran d’accueil</b>.<br>3. Touchez <b>Ajouter</b>. C’est tout !",
   # mur
   b_title="Mur NoteCork", add="+ Ajouter", share="Partager", libre="Libre", colonnes="Colonnes", classe="🛡️ Réglages", exporter="Exporter", nouveau="Nouveau mur",
   zm="Dézoomer", zp="Zoomer", txt_l="Texte (un lien YouTube ou web s'affiche en aperçu)", txt_ph="Votre idée, une question, un lien...", nom_l="Votre prénom (facultatif)",
   ajouter_l="Ajouter", photo="📷 Photo", image="🖼️ Image", video="🎬 Vidéo", fichier="📎 Fichier", colonne="Colonne", couleur="Couleur", poser="Poser sur le mur", annuler="Annuler",
   com_ph="Écrire un commentaire...", com_l="Votre commentaire", publier="Publier", fermer="Fermer", signaler="Signaler ce post-it",
-  sh_h="Partager ce mur", sh_p="Toute personne qui a ce lien peut ajouter des post-it et commenter, sans créer de compte.", copier="Copier",
+  sh_h="Partager ce mur", sh_p="Toute personne qui a ce lien peut ajouter des post-it et commenter, sans créer de compte.", copier="Copier", bientot='bientôt', vidmsg="L'envoi de vidéos arrive bientôt. En attendant, collez un lien YouTube dans le texte.", sh_plus='Plus', sh_via='Envoyer par', sh_msg='Ajoute tes idées sur notre mur « {titre} » :',
   adm_h="Votre lien privé de gestion", adm_p="Il permet de valider, fermer ou supprimer le mur. Ne le partagez pas.", adm_mail="Recevoir ce lien par e-mail", envoyer="Envoyer",
   cl_p="Réservé à la personne qui a créé le mur.", o1="Valider les post-it avant affichage", o1s="Les nouveaux post-it attendent votre accord.", o2="Fermer le mur", o2s="Tout le monde peut lire, plus personne ne peut ajouter.", o3="Masquer les prénoms", o3s="Pratique pour un sondage ou un bilan anonyme.",
   suppr_mur="Supprimer le mur", ok="OK", val_h="À valider", exp_h="Exporter le mur", exp_p="Gardez une trace du mur ou imprimez-le.", exp_pdf="PDF / imprimer", exp_csv="Tableau (Excel)",
@@ -33,13 +34,13 @@ T = {
   mail_ph="Your email to get the link (optional)", choisir="Pick a template", mes="My boards", creer_ok="Creating your board...",
   how_h="How it works", how=[("Pick a template","Shopping list, weekly meals, birthday, holiday, wedding, family memories, ideas with friends, meeting or blank board."),("Share the link","By WhatsApp, text message, email or QR code. Nobody needs an account."),("Everyone joins in","Text, photo, video, file, YouTube link, reactions and comments, live.")],
   pour_h="For every part of life", pour=[("With family","Shared shopping list, weekly meals, gift ideas, memories and holiday photos."),("With friends","Plan a party, a weekend, a surprise birthday or a wedding together."),("At work","Brainstorming, meeting review, team ideas, with approval before posting if needed."),("You stay in control","Close the board, hide names, export to PDF or Excel, delete it whenever you want.")],
-  faq_h="FAQ", faq=[("Is it really free?","Yes. Creating a board, inviting people and adding sticky notes is free, with no account and no limit on the number of boards."),("How do I find my board again?","It is kept on this device and you can get its link by email. To find it on all your devices, sign in with a simple code sent by email, no password."),("Who can see my board?","Only people who have the link. Boards are not listed publicly."),("What files can I add?","Photos (10 MB), videos (30 MB) and any file (15 MB), plus YouTube or web links."),("Is it a Padlet alternative?","Yes: NoteCork makes collaborative boards like Padlet, for free and without the 3-board limit.")],
+  faq_h="FAQ", faq=[("Is it really free?","Yes. Creating a board, inviting people and adding sticky notes is free, with no account and no limit on the number of boards."),("How do I find my board again?","It is kept on this device and you can get its link by email. To find it on all your devices, sign in with a simple code sent by email, no password."),("Who can see my board?","Only people who have the link. Boards are not listed publicly."),("What files can I add?","Photos (10 MB) and any file (15 MB), plus YouTube or web links. Video uploads are coming soon: for now, paste a YouTube link."),("Is it a Padlet alternative?","Yes: NoteCork makes collaborative boards like Padlet, for free and without the 3-board limit.")],
   pied_conf="Privacy", conf_dir="privacy/", ios_txt="<b>Install NoteCork on your iPhone</b><br>1. In your browser, tap <b>Share</b> ⬆️.<br>2. Choose <b>Add to Home Screen</b>.<br>3. Tap <b>Add</b>. That’s it!",
   b_title="NoteCork board", add="+ Add", share="Share", libre="Free", colonnes="Columns", classe="🛡️ Settings", exporter="Export", nouveau="New board",
   zm="Zoom out", zp="Zoom in", txt_l="Text (a YouTube or web link shows a preview)", txt_ph="Your idea, a question, a link...", nom_l="Your name (optional)",
   ajouter_l="Attach", photo="📷 Photo", image="🖼️ Image", video="🎬 Video", fichier="📎 File", colonne="Column", couleur="Color", poser="Add to the board", annuler="Cancel",
   com_ph="Write a comment...", com_l="Your comment", publier="Post", fermer="Close", signaler="Report this sticky note",
-  sh_h="Share this board", sh_p="Anyone with this link can add sticky notes and comment, with no account.", copier="Copy",
+  sh_h="Share this board", sh_p="Anyone with this link can add sticky notes and comment, with no account.", copier="Copy", bientot='soon', vidmsg='Video uploads are coming soon. For now, paste a YouTube link in the text.', sh_plus='More', sh_via='Send with', sh_msg='Add your ideas to our board “{titre}”:',
   adm_h="Your private admin link", adm_p="It lets you approve, close or delete the board. Do not share it.", adm_mail="Get this link by email", envoyer="Send",
   cl_p="Only for the person who created the board.", o1="Approve sticky notes before they show", o1s="New sticky notes wait for your approval.", o2="Close the board", o2s="Everyone can read, nobody can add.", o3="Hide names", o3s="Handy for an anonymous poll or review.",
   suppr_mur="Delete the board", ok="OK", val_h="To approve", exp_h="Export the board", exp_p="Keep a copy of the board or print it.", exp_pdf="PDF / print", exp_csv="Spreadsheet (Excel)",
@@ -84,6 +85,8 @@ LANGS = ["en", "fr", "es", "de", "it", "pt"]
 for _k, _v in langues.EXTRA.items(): T[_k].update(_v)
 T.update(langues.T); MODELES.update(langues.MODELES)
 NOMS = langues.NOMS
+def esc_attr(x): return _h.escape(x, quote=True)
+
 def alts(page):
     """Adresses de la même page dans chaque langue (page : home, board, conf, gi = index des guides, g:<id> = un guide)."""
     if page == "gi": return {k: f"{BASE}/{T[k]['dir']}guides/" for k in ("en", "fr")}
@@ -116,7 +119,7 @@ def head(t, titre, desc, url, alt, extra=""):
 <meta property="og:image" content="{BASE}/assets/og-{t['lang'] if t['lang'] in OG else 'en'}.png"><meta property="og:image:alt" content="NoteCork"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{pre}assets/app.css?v=6">
+<link rel="stylesheet" href="{pre}assets/app.css?v=7">
 <script src="{pre}assets/stat.js?v=1"></script>
 {('<script>window.NC_I18N=' + json.dumps(langues.JS[t['lang']], ensure_ascii=False) + '</script>') if t['lang'] in langues.JS else ''}
 </head>
@@ -301,7 +304,7 @@ def board(k):
   <div class="pj">
     <label>{t['photo']}<input type="file" id="fCam" accept="image/*" capture="environment"></label>
     <label>{t['image']}<input type="file" id="fImg" accept="image/*"></label>
-    <label>{t['video']}<input type="file" id="fVid" accept="video/*"></label>
+    <button type="button" class="bientot" id="bVid" data-msg="{esc_attr(t['vidmsg'])}">{t['video']} <small>{t['bientot']}</small></button>
     <label>{t['fichier']}<input type="file" id="fDoc"></label>
   </div>
   <p class="info" id="apercu" role="status"></p>
@@ -322,6 +325,15 @@ def board(k):
   <h2>{t['sh_h']}</h2>
   <p>{t['sh_p']}</p>
   <div class="row"><input type="text" id="url" readonly style="flex:1 1 200px"><button class="btn" id="copier" type="button">{t['copier']}</button></div>
+  <p class="t">{t['sh_via']}</p>
+  <div class="reseaux" id="reseaux" data-msg="{esc_attr(t['sh_msg'])}">
+    <button type="button" data-r="natif" hidden>📤 {t['sh_plus']}</button>
+    <button type="button" data-r="wa" style="--c:#25d366">WhatsApp</button>
+    <button type="button" data-r="ms" style="--c:#0084ff">Messenger</button>
+    <button type="button" data-r="sms" style="--c:#34c759">SMS</button>
+    <button type="button" data-r="mail" style="--c:#6b7280">E-mail</button>
+    <button type="button" data-r="tg" style="--c:#229ed9">Telegram</button>
+  </div>
   <div id="lienAdmin" hidden>
     <label class="t">{t['adm_h']}</label><p class="info">{t['adm_p']}</p>
     <div class="row"><input type="text" id="urlAdmin" readonly style="flex:1 1 200px"><button class="btn l" id="copierAdmin" type="button">{t['copier']}</button></div>
@@ -344,7 +356,7 @@ def board(k):
 <div id="toast" role="status" hidden></div>
 <script src="{'../' * (t['dir'].count('/') + 1)}assets/ouvrir.js?v=3"></script>
 <script src="{'../' * (t['dir'].count('/') + 1)}assets/compte.js?v=8"></script>
-<script src="{'../' * (t['dir'].count('/') + 1)}assets/board.js?v=12"></script>
+<script src="{'../' * (t['dir'].count('/') + 1)}assets/board.js?v=13"></script>
 <script src="{'../' * (t['dir'].count('/') + 1)}assets/notif.js?v=3"></script>
 </body>
 </html>
@@ -472,7 +484,7 @@ Sitemap: {BASE}/sitemap.xml
 ## Main features
 
 - Free layout or columns (drag sticky notes between columns)
-- Photos (10 MB), videos (30 MB), any file (15 MB), YouTube and web links
+- Photos (10 MB), any file (15 MB), YouTube and web links (video uploads coming soon)
 - Reactions and comments on each sticky note
 - Settings for the owner: approve sticky notes before they appear, close the board, hide names
 - Report button: a reported sticky note is hidden after several reports
