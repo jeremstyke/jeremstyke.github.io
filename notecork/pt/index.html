@@ -25,14 +25,14 @@
 .nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
 .nav .logo{font:700 34px/1 Caveat,cursive;color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
 .nav{gap:8px;flex-wrap:wrap}
-.bann{display:flex;align-items:center;gap:10px;background:#fff;color:var(--ink);border-radius:14px;padding:10px 8px 10px 12px;margin-bottom:16px;box-shadow:0 6px 18px #0003}
+.bann{display:flex;align-items:center;gap:10px;background:#fff;color:#1f2a26;border-radius:14px;padding:10px 8px 10px 12px;margin-bottom:16px;box-shadow:0 6px 18px #0003}
 .bann[hidden]{display:none}
 .instal{display:inline-flex;align-items:center;gap:12px;margin:0 0 22px;padding:8px 18px 8px 8px;border:0;border-radius:18px;background:#fff;color:#1d2b26;font:inherit;text-align:left;cursor:pointer;box-shadow:0 8px 20px #0003;transition:transform .15s}
 .instal:hover{transform:translateY(-2px)}.instal img{border-radius:11px;flex:none}
 .instal span{display:flex;flex-direction:column;line-height:1.2}.instal b{font-size:16px}.instal small{font-size:13px;color:#5b6b65;font-weight:600}
-.instal i{font-style:normal;margin-left:6px;width:30px;height:30px;border-radius:50%;background:#2f5d50;color:#fff;display:grid;place-items:center;font-weight:800}.bann img{border-radius:9px;flex:none}.bann p{margin:0;flex:1;font-size:14px;line-height:1.3}
+.instal i{font-style:normal;margin-left:6px;width:30px;height:30px;border-radius:50%;background:#2f5d50;color:#fff;display:grid;place-items:center;font-weight:800}.bann img{border-radius:9px;flex:none}.bann p{margin:0;flex:1;font-size:14px;line-height:1.3;color:#1f2a26;opacity:1}.bann p b{color:#1f2a26}.instal[hidden]{display:none}
 .bann .bi{border:0;border-radius:10px;background:var(--bar);color:#fff;font-weight:800;padding:9px 14px;font-size:14px}
-.bann .bx{border:0;background:none;font-size:16px;min-width:36px;min-height:36px;color:var(--ink)}
+.bann .bx{border:0;background:none;font-size:16px;min-width:36px;min-height:36px;color:#55605b}
 @media (max-width:440px){.nav .logo{font-size:30px;flex:1 0 100%;margin-bottom:4px}.lgs div{left:0;right:auto}}
 .inst{border:0;border-radius:10px;min-height:40px;padding:0 14px;font-weight:800;background:#fff;color:var(--bar)}
 #ios{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:var(--bg);color:var(--ink);border-radius:16px;padding:14px 44px 14px 16px;box-shadow:0 12px 30px #0005;font-size:15px}
@@ -99,22 +99,24 @@ details p{margin:8px 0 0;max-width:70ch}
 <script>
 {
 /* 19 déc 2026 (Jeremy) : bannière d'installation de l'appli (PWA) sur Android seulement, pas de bouton. Fermée = cachée 7 jours. */
-let ev=null;const bn=document.getElementById("bann");
+let ev=null;const bn=document.getElementById("bann"),ins=document.getElementById("instal");
+/* 19 déc 2026 : pas 2 invitations à installer en même temps */
+const montre=b=>{bn.hidden=!b;ins.hidden=b};
 let f=0;try{f=+localStorage.getItem("nc_bann_ferme")||0}catch{}
-if(/Android/i.test(navigator.userAgent)&&Date.now()-f>6048e5)addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;bn.hidden=false});
+if(/Android/i.test(navigator.userAgent)&&Date.now()-f>6048e5)addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;montre(true)});
 /* iPhone : même bannière, le bouton ouvre les 3 étapes (Apple ne permet pas l'installation en 1 clic) */
 const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 const app=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
 let fiche=null;
 if(ios&&!app){
-  if(Date.now()-f>6048e5)bn.hidden=false;
+  if(Date.now()-f>6048e5)montre(true);
   fiche=document.createElement("div");fiche.id="ios";fiche.hidden=true;fiche.setAttribute("role","dialog");
   fiche.innerHTML=`<b>Instale o NoteCork no seu iPhone</b><br>1. No seu navegador, toque em <b>Compartilhar</b> ⬆️.<br>2. Escolha <b>Adicionar à Tela de Início</b>.<br>3. Toque em <b>Adicionar</b>. Pronto!<button type="button" aria-label="Fechar">✕</button>`;
   document.body.appendChild(fiche);fiche.querySelector("button").onclick=()=>{fiche.hidden=true};
 }
-const installer=async()=>{window.NCSTAT?.("install_clic",fiche?"ios":ev?"prompt":"aide");if(fiche){fiche.hidden=false;return}if(app){alert("O NoteCork já está instalado neste aparelho.");return}if(!ev){alert("Seu aparelho não oferece a instalação direta. No menu do navegador, escolha «Instalar app» ou «Adicionar à tela inicial».");return}ev.prompt();await ev.userChoice.catch(()=>0);ev=null;bn.hidden=true};
+const installer=async()=>{window.NCSTAT?.("install_clic",fiche?"ios":ev?"prompt":"aide");if(fiche){fiche.hidden=false;return}if(app){alert("O NoteCork já está instalado neste aparelho.");return}if(!ev){alert("Seu aparelho não oferece a instalação direta. No menu do navegador, escolha «Instalar app» ou «Adicionar à tela inicial».");return}ev.prompt();await ev.userChoice.catch(()=>0);ev=null;montre(false)};
 document.getElementById("bannOk").addEventListener("click",installer);document.getElementById("instal").addEventListener("click",installer);
-document.getElementById("bannX").addEventListener("click",()=>{bn.hidden=true;try{localStorage.setItem("nc_bann_ferme",Date.now())}catch{}});
+document.getElementById("bannX").addEventListener("click",()=>{montre(false);try{localStorage.setItem("nc_bann_ferme",Date.now())}catch{}});
 /* 19 déc 2026 (Jeremy) : rien sur iPhone (pas d'aide à l'installation), une appli iOS viendra plus tard */
 }
 </script>
