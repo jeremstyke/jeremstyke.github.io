@@ -125,7 +125,7 @@ def head(t, titre, desc, url, alt, extra=""):
 <meta property="og:image" content="{BASE}/assets/og-{t['lang'] if t['lang'] in OG else 'en'}.png"><meta property="og:image:alt" content="NoteCork"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{pre}assets/app.css?v=12">
+<link rel="stylesheet" href="{pre}assets/app.css?v=13">
 <script src="{pre}assets/stat.js?v=1"></script>
 {('<script>window.NC_I18N=' + json.dumps(langues.JS[t['lang']], ensure_ascii=False) + '</script>') if t['lang'] in langues.JS else ''}
 </head>
@@ -316,7 +316,7 @@ def board(k):
   <label class="t">{t['ajouter_l']}</label>
   <div class="pj">
     <label>{t['photo']}<input type="file" id="fCam" accept="image/*" capture="environment"></label>
-    <label>{t['image']}<input type="file" id="fImg" accept="image/*"></label>
+    <label>{t['image']}<input type="file" id="fImg" accept="image/*" multiple></label>
     <label>{t['video']}<input type="file" id="fVid" accept="video/*"></label>
     <label>{t['fichier']}<input type="file" id="fDoc"></label>
   </div>
@@ -380,11 +380,11 @@ def board(k):
 </dialog>
 <dialog id="dlgVal"><h2>{t['val_h']}</h2><ul class="liste" id="valL"></ul><div class="row"><button class="btn l" data-close type="button">{t['fermer']}</button></div></dialog>
 <dialog id="dlgExport"><h2>{t['exp_h']}</h2><p>{t['exp_p']}</p><div class="row"><button class="btn" id="expPdf" type="button">{t['exp_pdf']}</button><button class="btn" id="expCsv" type="button">{t['exp_csv']}</button></div><div class="row"><button class="btn l" data-close type="button">{t['fermer']}</button></div></dialog>
-<dialog id="grand"><img id="grandImg" alt=""></dialog>
+<dialog id="grand"><img id="grandImg" alt=""><button type="button" id="grandPrec" class="gnav" aria-label="‹" hidden>‹</button><button type="button" id="grandSuiv" class="gnav" aria-label="›" hidden>›</button><span id="grandPos"></span></dialog>
 <dialog id="diapo"><div id="diapoCorps"></div><span id="diapoPos"></span><button type="button" id="diapoX" aria-label="✕">✕</button></dialog>
 <div id="toast" role="status" hidden></div>
 <script src="{'../' * (t['dir'].count('/') + 1)}assets/compte.js?v=8"></script>
-<script src="{'../' * (t['dir'].count('/') + 1)}assets/board.js?v=24"></script>
+<script src="{'../' * (t['dir'].count('/') + 1)}assets/board.js?v=25"></script>
 <script src="{'../' * (t['dir'].count('/') + 1)}assets/notif.js?v=3"></script>
 </body>
 </html>

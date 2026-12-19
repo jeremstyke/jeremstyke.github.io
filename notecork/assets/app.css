@@ -153,3 +153,11 @@ body.souv .col{background:#ffffff40}
 #diapoX{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;width:44px;height:44px;border:0;border-radius:50%;background:#ffffff22;color:#fff;font-size:20px}
 @keyframes dIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#diapoCorps *{animation:none!important}}
+/* plusieurs photos et visionneuse */
+.n .ph{position:relative}
+.n .nbph{position:absolute;right:6px;bottom:14px;background:#000000a0;color:#fff;font:700 12px/1 system-ui,sans-serif;padding:5px 7px;border-radius:20px;pointer-events:none}
+body.souv .n .ph:has(.nbph)::after{content:"";position:absolute;inset:-4px -4px 6px 4px;background:#fffdf9;box-shadow:0 2px 6px #0002;transform:rotate(3deg);z-index:-1}
+#grand{overflow:visible}
+.gnav{position:fixed;top:50%;transform:translateY(-50%);width:46px;height:46px;border:0;border-radius:50%;background:#000000a0;color:#fff;font-size:30px;line-height:1}
+#grandPrec{left:10px}#grandSuiv{right:10px}
+#grandPos{position:fixed;left:0;right:0;bottom:16px;text-align:center;color:#fff;font-size:13px;text-shadow:0 1px 3px #000}

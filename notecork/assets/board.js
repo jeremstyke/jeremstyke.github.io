@@ -12,7 +12,7 @@ const L = window.NC_I18N?.board || (EN ? {
   envoi: "Uploading...", poser: "Add to the board", vide2: "Write something or add a photo, a video or a file.",
   joint: "Attached: ", trop: "Too many sticky notes in a short time. Try again later.", plein: "This board is full (400 sticky notes).",
   suppr: "Delete this sticky note?", supprMur: "Delete this whole board for everyone? This cannot be undone.", supprimeMur: "Board deleted.",
-  diapo: "Slideshow", nSouv: "%s memories", nSouv1: "1 memory", vComp: "Compressing the video... %s%", vLong: "Video too long: 3 minutes max. Trim it or paste a YouTube link.", vMax: "This board already has 20 videos, the free limit. More videos with NoteCork Premium, coming soon.", vErr: "This video can't be compressed on this device. Try a shorter video (30 MB max) or paste a YouTube link.",
+  diapo: "Slideshow", photos: "%s photos", maxPh: "10 photos max per sticky note", nSouv: "%s memories", nSouv1: "1 memory", vComp: "Compressing the video... %s%", vLong: "Video too long: 3 minutes max. Trim it or paste a YouTube link.", vMax: "This board already has 20 videos, the free limit. More videos with NoteCork Premium, coming soon.", vErr: "This video can't be compressed on this device. Try a shorter video (30 MB max) or paste a YouTube link.",
   lien: "Link sent by email.", ytb: "YouTube video", ytb2: "Tap to watch", ouvrir: "Open the link", anon: "Anonymous",
   nouveaux: "%s new sticky note(s)", reponse: "Reply", vous: "You", exporte: "Export downloaded",
   r: ["Like", "Love", "Funny"],
@@ -27,7 +27,7 @@ const L = window.NC_I18N?.board || (EN ? {
   envoi: "Envoi en cours...", poser: "Poser sur le mur", vide2: "Écrivez un texte ou ajoutez une photo, une vidéo ou un fichier.",
   joint: "Joint : ", trop: "Trop de post-it en peu de temps. Réessayez plus tard.", plein: "Ce mur est plein (400 post-it).",
   suppr: "Supprimer ce post-it ?", supprMur: "Supprimer tout ce mur pour tout le monde ? C'est définitif.", supprimeMur: "Mur supprimé.",
-  diapo: "Diaporama", nSouv: "%s souvenirs", nSouv1: "1 souvenir", vComp: "Compression de la vidéo... %s %", vLong: "Vidéo trop longue : 3 minutes maximum. Coupez-la ou collez un lien YouTube.", vMax: "Ce mur a déjà 20 vidéos, la limite gratuite. Plus de vidéos avec NoteCork Premium, bientôt.", vErr: "Impossible de compresser cette vidéo sur cet appareil. Essayez une vidéo plus courte (30 Mo max) ou collez un lien YouTube.",
+  diapo: "Diaporama", photos: "%s photos", maxPh: "10 photos maximum par post-it", nSouv: "%s souvenirs", nSouv1: "1 souvenir", vComp: "Compression de la vidéo... %s %", vLong: "Vidéo trop longue : 3 minutes maximum. Coupez-la ou collez un lien YouTube.", vMax: "Ce mur a déjà 20 vidéos, la limite gratuite. Plus de vidéos avec NoteCork Premium, bientôt.", vErr: "Impossible de compresser cette vidéo sur cet appareil. Essayez une vidéo plus courte (30 Mo max) ou collez un lien YouTube.",
   lien: "Lien envoyé par e-mail.", ytb: "Vidéo YouTube", ytb2: "Toucher pour regarder", ouvrir: "Ouvrir le lien", anon: "Anonyme",
   nouveaux: "%s nouveau(x) post-it", reponse: "Répondre", vous: "Vous", exporte: "Export téléchargé",
   r: ["J'aime", "J'adore", "Drôle"],
@@ -103,9 +103,15 @@ function lien(t) {
   return [`<a class="fic${yt ? " yt" : ""}" href="${esc(u)}" target="_blank" rel="noopener nofollow ugc"><i>${yt ? "▶" : "🔗"}</i><span><b>${esc(yt ? L.ytb : dom)}</b>${esc(yt ? L.ytb2 : L.ouvrir)}</span></a>`, String(t).replace(u, "").trim()];
 }
 const taille = (o) => o < 1048576 ? Math.max(1, Math.round(o / 1024)) + (EN ? " KB" : " Ko") : (o / 1048576).toFixed(1).replace(".", EN ? "." : ",") + (EN ? " MB" : " Mo");
+const OKU = (u) => typeof u === "string" && /^https:\/\/txvrlvcxfnylnrpdrxtt\.supabase\.co\//.test(u);
+function photosDe(m) { // 19 déc 2026 (Jeremy) : plusieurs photos par post-it
+  if (!m || m.type !== "image") return [];
+  return [{ url: m.url, mini: OKU(m.mini) ? m.mini : m.url }].concat((Array.isArray(m.autres) ? m.autres : []).filter((a) => OKU(a?.url)).map((a) => ({ url: a.url, mini: OKU(a.mini) ? a.mini : a.url })));
+}
+function dateNote(n) { if (!n.at) return ""; const d = new Date(n.at); if (isNaN(d)) return ""; return d.toLocaleDateString(LG || "fr", { day: "numeric", month: "short", year: d.getFullYear() === new Date().getFullYear() ? undefined : "numeric" }); }
 function media(m) {
   if (!m || !/^https:\/\/txvrlvcxfnylnrpdrxtt\.supabase\.co\//.test(m.url)) return "";
-  if (m.type === "image") { const mi = m.mini && m.mini.startsWith("https://txvrlvcxfnylnrpdrxtt.supabase.co/") ? m.mini : m.url; return `<img src="${esc(mi)}" data-full="${esc(m.url)}" alt="" loading="lazy" data-grand="1">`; } // 19 déc 2026 : miniature sur le mur, grande photo au toucher
+  if (m.type === "image") { const ph = photosDe(m), mi = ph[0].mini; return `<div class="ph"><img src="${esc(mi)}" data-full="${esc(ph[0].url)}" data-i="0" alt="" loading="lazy" data-grand="1">${ph.length > 1 ? `<span class="nbph">📷 ${ph.length}</span>` : ""}</div>`; } // 19 déc 2026 : miniature sur le mur, grande photo au toucher
   if (m.type === "video") return `<video src="${esc(m.url)}" controls playsinline preload="metadata"></video>`;
   return `<a class="fic" href="${esc(m.url)}" target="_blank" rel="noopener"><i>📎</i><span><b>${esc(m.nom)}</b>${esc(taille(m.taille || 0))}</span></a>`;
 }
@@ -115,7 +121,7 @@ function carte(n, libre, W, H) {
   const R = [["l", "👍"], ["h", "❤️"], ["r", "😂"]], mod = peutModifier(n);
   const pos = libre ? `left:${Math.max(0, Math.min(n.x * W, W - Math.min(innerWidth * 0.46, 220) - 6))}px;top:${n.y * H}px;transform:rotate(${n.r}deg)` : "";
   return `<article class="n${n.neuf ? " neuf" : ""}${n.ok ? "" : " attente"}${mod && !(M.ferme && !M.admin) ? " mv" : ""}" data-id="${n.id}" style="background:${COUL[n.c] || COUL[0]};--c:${COUL[n.c] || COUL[0]};${pos}">
-${media(n.media)}${l}<p${mod ? ' contenteditable="true" spellcheck="false"' : ""}>${esc(txt)}</p><small>${n.ok ? "" : esc(L.attenteN) + " · "}${esc(n.a || (M.anon ? L.anon : ""))}</small>
+${media(n.media)}${l}<p${mod ? ' contenteditable="true" spellcheck="false"' : ""}>${esc(txt)}</p><small>${n.ok ? "" : esc(L.attenteN) + " · "}${esc([n.a || (M.anon ? L.anon : ""), dateNote(n)].filter(Boolean).join(", "))}</small>
 <div class="act">${R.map(([k, e], i) => `<button type="button" data-k="${k}" class="${mine[k] ? "on" : ""}" aria-label="${esc(L.r[i])}">${e}${re[k] || ""}</button>`).join("")}<button type="button" data-k="c" aria-label="${esc(L.coms)}">💬${nc || ""}</button>${mod ? `<button type="button" data-k="x" class="x" aria-label="✕">✕</button>` : ""}</div></article>`;
 }
 /* 19 déc 2026 (Jeremy) : vrai mode liste de courses, avec cases à cocher, partagé en direct */
@@ -173,7 +179,7 @@ mur.addEventListener("click", async (e) => {
 });
 /* clics sur les post-it */
 mur.addEventListener("click", async (e) => {
-  const img = e.target.closest("img[data-grand]"); if (img) { $("grandImg").src = img.dataset.full || img.src; $("grand").showModal(); return; }
+  const img = e.target.closest("img[data-grand]"); if (img) { const n = notes.find((o) => o.id === +img.closest(".n")?.dataset.id); gal = n ? photosDe(n.media).map((p) => p.url) : [img.dataset.full || img.src]; galI = 0; montrerGal(); $("grand").showModal(); return; }
   const b = e.target.closest(".act button"); if (!b) return;
   const id = +b.closest(".n").dataset.id, n = notes.find((o) => o.id === id), k = b.dataset.k;
   if (k === "c") { ouvrirCom(id); return; }
@@ -276,6 +282,11 @@ async function compresser(f) {
 [["fCam", "image"], ["fImg", "image"], ["fVid", "video"], ["fDoc", "fichier"]].forEach(([i, t]) => $(i).addEventListener("change", async (e) => {
   const f = e.target.files[0]; if (!f) return;
   const type = t === "fichier" && /^image\//.test(f.type) ? "image" : t === "fichier" && /^video\//.test(f.type) ? "video" : t;
+  if (type === "image") { // 19 déc 2026 : plusieurs photos (10 max), on peut en ajouter en plusieurs fois
+    const fs = [...(pj?.type === "image" ? pj.fs : []), ...[...e.target.files].filter((x) => /^image\//.test(x.type) || t === "image")];
+    pj = { f: fs[0], fs: fs.slice(0, 10), type: "image" }; e.target.value = "";
+    $("apercu").textContent = pj.fs.length > 1 ? L.joint + L.photos.replace("%s", pj.fs.length) + (fs.length > 10 ? " (" + L.maxPh + ")" : "") : L.joint + f.name + " (" + taille(f.size) + ")"; return;
+  }
   if (type !== "video") { pj = { f, type }; $("apercu").textContent = L.joint + f.name + " (" + taille(f.size) + ")"; return; }
   pj = null;
   if (!M.premium) { e.target.value = ""; $("dlgAdd").close(); ouvrirPremium("fichier_video"); return; }
@@ -340,6 +351,15 @@ $("poser").onclick = async () => {
       const r = await fetch(u.signed, { method: "PUT", headers: { "Content-Type": f.type || "application/octet-stream", "x-upsert": "false" }, body: f });
       if (!r.ok) throw new Error(L.err);
       media = { path: u.path, type: pj.type, nom: f.name, taille: f.size, mini };
+      if (pj.type === "image" && pj.fs?.length > 1) {
+        media.autres = [];
+        for (const [i, of] of pj.fs.slice(1).entries()) {
+          $("poser").textContent = L.envoi + " " + (i + 2) + "/" + pj.fs.length;
+          const g = await reduire(of); if (g.size > MAXMO.image * 1048576) continue;
+          let gm = null; const mf2 = await miniature(g); if (mf2 && mf2.size < g.size * 0.8) { const um = await envoyerFichier(mf2, "image"); if (!um.err) gm = um.path; }
+          const ug = await envoyerFichier(g, "image"); if (!ug.err) media.autres.push({ path: ug.path, mini: gm });
+        }
+      }
     }
     const k = notes.length; let x = (k % 2) * 0.48 + 0.02 + Math.random() * 0.03, y = Math.min(0.02 + Math.floor(k / 2) * 0.17, 0.85);
     if (vue === "libre" && k) { let bas = 0; mur.querySelectorAll(".n").forEach((e) => (bas = Math.max(bas, e.offsetTop + e.offsetHeight))); y = Math.min((bas + 24) / mur.clientHeight, 0.85); x = 0.05 + Math.random() * 0.4; }
@@ -514,6 +534,11 @@ const boucle = () => { tim = setTimeout(async () => { if (!document.hidden) awai
 function stop() { clearTimeout(tim); }
 document.addEventListener("visibilitychange", () => { if (!document.hidden) charger(false); });
 const ro = new ResizeObserver(() => { if (M && vue === "libre" && !d) dessiner(); }); ro.observe(mur);
+let gal = [], galI = 0;
+function montrerGal() { $("grandImg").src = gal[galI]; $("grandPos").textContent = gal.length > 1 ? (galI + 1) + " / " + gal.length : ""; $("grandPrec").hidden = $("grandSuiv").hidden = gal.length < 2; }
+$("grandPrec").onclick = (e) => { e.stopPropagation(); galI = (galI - 1 + gal.length) % gal.length; montrerGal(); };
+$("grandSuiv").onclick = (e) => { e.stopPropagation(); galI = (galI + 1) % gal.length; montrerGal(); };
+$("grandImg").onclick = (e) => { if (gal.length < 2) return; e.stopPropagation(); galI = (galI + (e.offsetX < e.target.clientWidth / 3 ? -1 : 1) + gal.length) % gal.length; montrerGal(); };
 /* 19 déc 2026 (Jeremy) : style « souvenirs » (polaroïds, cartes, couverture, diaporama) pour les murs de souvenirs */
 const TONS = { mariage: "rose", wedding: "rose", livredor: "rose", guestbook: "rose", evjf: "rose", hen: "rose", bebe: "ciel", baby: "ciel", bapteme: "ciel", christening: "ciel", hommage: "nuit", tribute: "nuit" };
 function modeleMur() { return M.modele || (lsGet("nc_murs", {})[ID] || {}).modele || ""; }
@@ -533,9 +558,9 @@ function couverture() {
 let dIdx = 0, dTimer = 0, dListe = [];
 function diapoAfficher() {
   clearTimeout(dTimer); const n = dListe[dIdx], b = $("diapoCorps"); if (!n) return;
-  const [, txt] = lien(n.t), m = n.media, auteur = n.a || (M.anon ? L.anon : "");
+  const [, txt] = lien(n.t), m = n.media, auteur = [n.a || (M.anon ? L.anon : ""), dateNote(n)].filter(Boolean).join(", ");
   let h = "";
-  if (m?.type === "image") h = `<img src="${esc(m.url)}" alt="">`;
+  if (m?.type === "image") h = `<img src="${esc(n.pu || m.url)}" alt="">`;
   else if (m?.type === "video") h = `<video src="${esc(m.url)}" autoplay playsinline controls></video>`;
   h += txt || auteur ? `<div class="dc${m && m.type !== "fichier" ? "" : " seul"}">${txt ? `<p>${esc(txt)}</p>` : ""}${auteur ? `<small>${esc(auteur)}</small>` : ""}</div>` : "";
   b.innerHTML = h; $("diapoPos").textContent = (dIdx + 1) + " / " + dListe.length;
@@ -544,7 +569,7 @@ function diapoAfficher() {
 }
 function diapoSuivant(k) { dIdx = (dIdx + k + dListe.length) % dListe.length; diapoAfficher(); }
 $("bDiapo").addEventListener("click", () => {
-  dListe = notes.filter((n) => n.ok && n.id > 0 && (n.t || n.media)).sort((a, b) => a.id - b.id); if (!dListe.length) return toast(L.vide);
+  dListe = notes.filter((n) => n.ok && n.id > 0 && (n.t || n.media)).sort((a, b) => a.id - b.id).flatMap((n) => { const ph = photosDe(n.media); return ph.length > 1 ? ph.map((p, i) => ({ ...n, pu: p.url, t: i ? "" : n.t, a: n.a })) : [n]; }); if (!dListe.length) return toast(L.vide);
   dIdx = 0; const d = $("diapo"); d.showModal(); try { d.requestFullscreen?.(); } catch (e) {} diapoAfficher(); window.NCSTAT?.("diaporama");
 });
 $("diapo").addEventListener("click", (e) => {
