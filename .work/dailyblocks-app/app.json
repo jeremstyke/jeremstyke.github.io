@@ -7,11 +7,22 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
     "newArchEnabled": true,
-    "splash": { "image": "./assets/icon.png", "resizeMode": "contain", "backgroundColor": "#1d0f30" },
+    "splash": {
+      "image": "./assets/icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#1d0f30"
+    },
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.jeremstyke.dailyblocks",
-      "infoPlist": { "ITSAppUsesNonExemptEncryption": false, "CFBundleDevelopmentRegion": "fr" }
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleDevelopmentRegion": "en",
+        "CFBundleLocalizations": [
+          "en",
+          "fr"
+        ]
+      }
     }
   }
 }
