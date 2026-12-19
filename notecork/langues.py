@@ -1,6 +1,7 @@
 # NoteCork : textes des langues en plus du français et de l'anglais (19 déc 2026 : espagnol, allemand, italien, portugais).
 # Chaque langue a les mêmes clés que T["en"] dans build.py, les modèles, la page de confidentialité et les textes des scripts.
 
+DRAPEAUX = {"en": "🇬🇧", "fr": "🇫🇷", "es": "🇪🇸", "de": "🇩🇪", "it": "🇮🇹", "pt": "🇧🇷"}
 NOMS = {"en": "English", "fr": "Français", "es": "Español", "de": "Deutsch", "it": "Italiano", "pt": "Português"}
 
 # Textes ajoutés aussi au français et à l'anglais (bannière, liens, erreurs de l'accueil)

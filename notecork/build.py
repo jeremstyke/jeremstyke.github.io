@@ -89,8 +89,8 @@ def alts(page):
     return {k: f"{BASE}/{T[k]['dir']}" + ("board/" if page == "board" else T[k]["conf_dir"] if page == "conf" else "") for k in LANGS}
 def choix_langue(t, up, page="home"):
     a = alts(page)
-    liens = "".join(f'<a href="{a[k].replace(BASE + "/", up)}" hreflang="{k}" lang="{k}"{" aria-current=\"true\"" if k == t["lang"] else ""}>{NOMS[k]}</a>' for k in LANGS)
-    return f'<details class="lgs"><summary aria-label="{t["langue"]}">🌐 {t["lang"].upper()}</summary><div>{liens}</div></details>'
+    liens = "".join(f'<a href="{a[k].replace(BASE + "/", up)}" hreflang="{k}" lang="{k}"{" aria-current=\"true\"" if k == t["lang"] else ""}>{langues.DRAPEAUX[k]} {NOMS[k]}</a>' for k in LANGS)
+    return f'<details class="lgs"><summary aria-label="{t["langue"]}">{langues.DRAPEAUX[t["lang"]]} {t["lang"].upper()} ▾</summary><div>{liens}</div></details>'
 
 OG = ["en", "fr", "es", "de", "it", "pt"]
 def head(t, titre, desc, url, alt, extra=""):
@@ -195,7 +195,7 @@ details p{{margin:8px 0 0;max-width:70ch}}
 <section class="s"><div class="wrap"><h2>{t['pour_h']}</h2><div class="grid">{''.join(f'<div><h3>{a}</h3><p>{b}</p></div>' for a,b in t['pour'])}</div></div></section>
 <section class="s"><div class="wrap"><h2>{t['faq_h']}</h2>{''.join(f'<details><summary>{q}</summary><p>{r}</p></details>' for q,r in t['faq'])}</div></section>
 </main>
-<footer class="pied">NoteCork · <a href="{t['conf_dir']}">{t['pied_conf']}</a> · {" · ".join(f'<a href="{up}{T[x]["dir"]}" hreflang="{x}">{NOMS[x]}</a>' for x in LANGS if x != k)}</footer>
+<footer class="pied">NoteCork · <a href="{t['conf_dir']}">{t['pied_conf']}</a> · {" · ".join(f'<a href="{up}{T[x]["dir"]}" hreflang="{x}">{langues.DRAPEAUX[x]} {NOMS[x]}</a>' for x in LANGS if x != k)}</footer>
 <script>
 {{
 /* 19 déc 2026 (Jeremy) : bannière d'installation de l'appli (PWA) sur Android seulement, pas de bouton. Fermée = cachée 7 jours. */
