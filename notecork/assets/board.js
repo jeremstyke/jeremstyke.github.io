@@ -72,7 +72,7 @@ async function charger(force) {
     if (j.err) return;
     M = j.mur; maj = M.maj; if (!M.admin) ADMIN = "";
     badgePremium();
-    { const mt = document.querySelector('meta[name="apple-mobile-web-app-title"]'); if (mt) mt.content = M.titre; } if (!maVu) setTimeout(montrerMurApp, 4000);
+    iconeEtNom(); if (!maVu) setTimeout(montrerMurApp, 4000);
     if (window.NC_PAYE && !M.premium && !window.NC_PAYE_T) { toast(PR.dataset.merci); window.NC_PAYE_T = setInterval(() => { maj = ""; charger(true); }, 3000); setTimeout(() => clearInterval(window.NC_PAYE_T), 120000); }
     if (window.NC_PAYE && M.premium) { window.NC_PAYE = 0; clearInterval(window.NC_PAYE_T); window.NCSTAT?.("premium_ok"); toast(PR.dataset.ok); }
     const avant = connus; connus = new Set(j.notes.map((n) => n.id));
@@ -370,6 +370,23 @@ $("share").onclick = () => { window.NCSTAT?.("partager"); $("url").value = lienP
 function copier(inp, b) { navigator.clipboard?.writeText($(inp).value).then(() => { b.textContent = L.copie; }, () => { $(inp).select(); }); }
 $("copier").onclick = (e) => { window.NCSTAT?.("copier_lien"); copier("url", e.target); };
 $("copierAdmin").onclick = (e) => copier("urlAdmin", e.target);
+/* 19 déc 2026 (Jeremy) : sur l'écran d'accueil, chaque mur a son icône (selon le type) et un nom court qui tient sous l'icône */
+const ICO_EN = { guestbook: "livredor", birthday: "anniv", baby: "bebe", farewell: "depart", tribute: "hommage", christening: "bapteme", hen: "evjf", teacher: "maitresse", memories: "souvenirs", holiday: "vacances", wedding: "mariage", shopping: "courses", meals: "repas", gifts: "cadeaux", retro: "reunion", trip: "sortie", blank: "vide" };
+const ICO_OK = /^(livredor|anniv|bebe|depart|hommage|bapteme|evjf|maitresse|souvenirs|vacances|mariage|courses|repas|cadeaux|brain|reunion|sortie|vide)$/;
+function nomCourt(t) {
+  t = t.replace(/[!?.…]+/g, "").replace(/\s+/g, " ").trim(); if (t.length <= 13) return t;
+  const w = t.split(" "), caps = w.slice(1).filter((x) => /^[A-ZÀ-Ý]/.test(x));
+  if (caps.length) { const s = caps.join(caps.length === 2 ? " & " : " "); if (s.length <= 12) return s; if (caps[0].length <= 12) return caps[0]; }
+  const stop = /^(de|du|des|la|le|les|mon|ma|mes|notre|nos|pour|et|à|a|au|aux|un|une|the|of|for|my|our|and|el|los|las|der|die|das|il|lo|o|os|as)$/i;
+  let r = ""; for (const x of w.filter((x) => !stop.test(x) && !/^[dlj][’']/i.test(x)).reverse()) { const n = r ? x + " " + r : x; if (n.length > 12) break; r = n; } // les derniers mots sont souvent les plus parlants
+  r = r || t.slice(0, 12); return r.charAt(0).toUpperCase() + r.slice(1);
+}
+function iconeEtNom() {
+  const mt = document.querySelector('meta[name="apple-mobile-web-app-title"]'); if (mt) mt.content = nomCourt(M.titre);
+  const m = M.modele || (lsGet("nc_murs", {})[ID] || {}).modele || "", k = ICO_EN[m] || m;
+  const l = document.querySelector('link[rel="apple-touch-icon"]');
+  if (l && ICO_OK.test(k)) l.href = new URL("icons/m/" + k + "-180.png", MB_URL).href;
+}
 /* 19 déc 2026 (Jeremy) : une appli par mur. Proposer d'ajouter CE mur à l'écran d'accueil (icône au nom du mur). */
 let maEv = null, maVu = false;
 addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); maEv = e; montrerMurApp(); });

@@ -150,7 +150,7 @@ async function mailLiens(w: { id: string; admin: string; titre: string; lang: st
   return await mail(to, L.suj.replace("%s", w.titre), html);
 }
 
-const pub = (w: Record<string, unknown>, admin: boolean) => ({ id: w.id, titre: w.titre, mode: w.mode, cols: w.cols, moder: w.moder, ferme: w.ferme, anon: w.anon, lang: w.lang, maj: w.updated_at, premium: !!w.premium, admin });
+const pub = (w: Record<string, unknown>, admin: boolean) => ({ id: w.id, titre: w.titre, mode: w.mode, cols: w.cols, moder: w.moder, ferme: w.ferme, anon: w.anon, lang: w.lang, maj: w.updated_at, premium: !!w.premium, modele: w.modele || "", admin });
 const noteOut = (n: Record<string, unknown>, anon: boolean) => ({ id: n.id, t: n.t, a: anon ? "" : n.a, c: n.c, col: n.col, x: n.x, y: n.y, r: n.r, media: n.media, ok: n.ok, re: n.re, at: n.created_at });
 
 /* 19 déc 2026 (Jeremy) : NoteCork Premium, 4,99 € par mur, payé par lien Stripe (client_reference_id = id du mur).
@@ -179,17 +179,30 @@ async function stripeWebhook(req: Request) {
 
 /* 19 déc 2026 (Jeremy) : une appli (PWA) par mur. La page du mur pointe vers ce manifeste :
    l'icône porte le nom du mur et ouvre directement ce mur (avec le lien de gestion si c'est l'organisateur). */
+// icône par type de mur (assets/icons/m/<id>-192.png) et nom court qui tient sous l'icône
+const ICO_EN: Record<string, string> = { guestbook: "livredor", birthday: "anniv", baby: "bebe", farewell: "depart", tribute: "hommage", christening: "bapteme", hen: "evjf", teacher: "maitresse", memories: "souvenirs", holiday: "vacances", wedding: "mariage", shopping: "courses", meals: "repas", gifts: "cadeaux", retro: "reunion", trip: "sortie", blank: "vide" };
+const ICO_OK = new Set(["livredor", "anniv", "bebe", "depart", "hommage", "bapteme", "evjf", "maitresse", "souvenirs", "vacances", "mariage", "courses", "repas", "cadeaux", "brain", "reunion", "sortie", "vide"]);
+const iconeMur = (m: string) => { const k = ICO_EN[m] || m; return ICO_OK.has(k) ? k : ""; };
+function nomCourt(t: string) {
+  t = t.replace(/[!?.…]+/g, "").replace(/\s+/g, " ").trim(); if (t.length <= 13) return t;
+  const w = t.split(" "), caps = w.slice(1).filter((x) => /^[A-ZÀ-Ý]/.test(x));
+  if (caps.length) { const s = caps.join(caps.length === 2 ? " & " : " "); if (s.length <= 12) return s; if (caps[0].length <= 12) return caps[0]; }
+  const stop = /^(de|du|des|la|le|les|mon|ma|mes|notre|nos|pour|et|à|a|au|aux|un|une|the|of|for|my|our|and|el|los|las|der|die|das|il|lo|o|os|as)$/i;
+  let r = ""; for (const x of w.filter((x) => !stop.test(x) && !/^[dlj][’']/i.test(x)).reverse()) { const n = r ? x + " " + r : x; if (n.length > 12) break; r = n; } // les derniers mots sont souvent les plus parlants
+  r = r || t.slice(0, 12); return r.charAt(0).toUpperCase() + r.slice(1);
+}
 async function manifeste(req: Request, u: URL) {
   const h = String(u.searchParams.get("manifest") || ""), [id, adm] = h.split(".");
   const w = await mur(id); const l = lg(u.searchParams.get("lang"));
   if (!w) return new Response("{}", { status: 404, headers: { ...cors(req), "Content-Type": "application/manifest+json" } });
   const ok = estAdmin(w, adm), base = SITE + dirLg(l) + "/board/";
-  const titre = String(w.titre || "NoteCork");
+  const titre = String(w.titre || "NoteCork"), ic = iconeMur(String(w.modele || ""));
   const m = {
-    id: "/board/?w=" + w.id, name: titre + " | NoteCork", short_name: titre.length > 14 ? titre.slice(0, 13) + "…" : titre,
+    id: "/board/?w=" + w.id, name: titre + " | NoteCork", short_name: nomCourt(titre),
     description: "NoteCork", lang: l, start_url: base + "?m=" + w.id + (ok ? "." + adm : "") + "&src=pwa_mur", scope: base,
     display: "standalone", background_color: "#2f5d50", theme_color: "#2f5d50",
-    icons: [{ src: SITE + "/assets/icons/icon-192.png", sizes: "192x192", type: "image/png" }, { src: SITE + "/assets/icons/icon-512.png", sizes: "512x512", type: "image/png" }, { src: SITE + "/assets/icons/maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" }],
+    icons: ic ? [{ src: SITE + "/assets/icons/m/" + ic + "-192.png", sizes: "192x192", type: "image/png" }, { src: SITE + "/assets/icons/m/" + ic + "-512.png", sizes: "512x512", type: "image/png", purpose: "any maskable" }]
+      : [{ src: SITE + "/assets/icons/icon-192.png", sizes: "192x192", type: "image/png" }, { src: SITE + "/assets/icons/icon-512.png", sizes: "512x512", type: "image/png" }, { src: SITE + "/assets/icons/maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" }],
   };
   return new Response(JSON.stringify(m), { headers: { ...cors(req), "Access-Control-Allow-Origin": "*", "Content-Type": "application/manifest+json", "Cache-Control": "public, max-age=300" } });
 }
