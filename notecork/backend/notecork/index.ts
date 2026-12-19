@@ -212,7 +212,8 @@ Deno.serve(async (req) => {
         return out({ envoye: await mailLiens(w, em) });
       }
       case "supprimer_mur": {
-        const w = await mur(b.id); if (!w || !estAdmin(w, b.admin)) return out({ err: "interdit" }, 403);
+        const w = await mur(b.id); if (!w) return out({ err: "introuvable" }, 404);
+        if (!estAdmin(w, b.admin)) return out({ err: "interdit" }, 403);
         const { data: f } = await sb.storage.from(BUCKET).list(w.id, { limit: 1000 });
         if (f?.length) await sb.storage.from(BUCKET).remove(f.map((x) => `${w.id}/${x.name}`));
         await sb.from("nc_walls").delete().eq("id", w.id);

@@ -247,7 +247,9 @@ $("bClasse").onclick = () => { $("optMod").checked = M.moder; $("optFerme").chec
   await api({ action: "reglages", id: ID, admin: ADMIN, set: { moder: $("optMod").checked, ferme: $("optFerme").checked, anon: $("optAnon").checked } });
   maj = ""; await charger(true);
 }));
-$("supprMur").onclick = async () => { if (!confirm(L.supprMur)) return; await api({ action: "supprimer_mur", id: ID, admin: ADMIN }); delete murs[ID]; lsSet("nc_murs", murs); toast(L.supprimeMur); setTimeout(() => (location.href = "../"), 900); };
+async function supprimerMur() { if (!confirm(L.supprMur)) return; const j = await api({ action: "supprimer_mur", id: ID, admin: ADMIN }); if (!j.ok) { toast(L.err); return; } delete murs[ID]; lsSet("nc_murs", murs); toast(L.supprimeMur); setTimeout(() => (location.href = "../"), 900); }
+$("supprMur").onclick = supprimerMur;
+$("bSuppr").onclick = supprimerMur;
 function drawVal() {
   const ls = notes.filter((n) => !n.ok);
   $("valL").innerHTML = ls.length ? ls.map((n) => `<li><b>${esc(n.a || L.anon)}</b><span>${esc(n.t)}</span>${n.media ? `<span>📎 ${esc(n.media.nom)}</span>` : ""}<div class="row"><button class="btn" data-ok="${n.id}" type="button">${esc(L.ok)}</button><button class="btn l" data-no="${n.id}" type="button">${esc(L.refuser)}</button></div></li>`).join("") : `<li>${esc(L.rien)}</li>`;

@@ -33,6 +33,9 @@
 .mail{max-width:520px;margin:0 0 24px}
 .mail input{border:0}
 .hero h2{font:700 30px/1.1 Caveat,cursive;margin:0 0 12px}
+.mods:not(.tout) .plus{display:none}
+.mod b{overflow-wrap:anywhere;hyphens:auto}
+.voirPlus{margin-top:14px;border:2px solid #ffffff88;background:none;color:#fff;border-radius:10px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}
 .mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
 .mod{border:0;border-radius:6px 6px 16px 6px;min-height:124px;padding:16px 14px;text-align:left;color:#2a1d12;box-shadow:0 8px 16px #0004;transition:transform .15s;position:relative}
 .mod::before{content:"";position:absolute;top:-6px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a73,#c4281a)}
@@ -43,7 +46,9 @@
 #mes{margin-top:26px}
 #mes h2{margin-bottom:8px}
 #mes ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
-#mes a{display:inline-block;background:#ffffff22;border-radius:10px;padding:8px 12px;color:#fff;text-decoration:none;font-weight:700}
+#mes li{display:inline-flex;align-items:center;background:#ffffff22;border-radius:10px}
+#mes .x{border:0;background:none;color:#fff;cursor:pointer;padding:8px 10px 8px 2px;font-size:15px;opacity:.8}
+#mes a{display:inline-block;border-radius:10px;padding:8px 12px;color:#fff;text-decoration:none;font-weight:700}
 section.s{padding:44px 0;border-bottom:1px solid var(--line)}
 section.s h2{font:700 40px/1.05 Caveat,cursive;margin:0 0 18px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
@@ -60,7 +65,8 @@ details p{margin:8px 0 0;max-width:70ch}
 <p class="lead">Free and no sign-up, even for you. Share the link: everyone adds ideas, photos, videos and files, and the board updates live for all.</p>
 <div class="mail"><input type="email" id="email" autocomplete="email" placeholder="Your email to get the link (optional)" aria-label="Your email to get the link (optional)"></div>
 <h2>Pick a template</h2>
-<div class="mods" id="mods"><button type="button" class="mod" data-m="0" style="background:#ffe066"><b>Class trip</b><span>Ideas, practical info, decided</span></button><button type="button" class="mod" data-m="1" style="background:#a8e6a1"><b>Brainstorming</b><span>Find ideas together</span></button><button type="button" class="mod" data-m="2" style="background:#9fd3ff"><b>Meeting review</b><span>What works, to improve, actions</span></button><button type="button" class="mod" data-m="3" style="background:#ffa8b5"><b>Gift ideas</b><span>The family shares wish lists</span></button><button type="button" class="mod" data-m="4" style="background:#ffc078"><b>Wedding</b><span>Plan everything together</span></button><button type="button" class="mod" data-m="5" style="background:#ffa8b5"><b>Family memories</b><span>Photos and videos from the whole family</span></button><button type="button" class="mod" data-m="6" style="background:#9fd3ff"><b>Family holiday</b><span>Before, during and after the trip</span></button><button type="button" class="mod" data-m="7" style="background:#ffe066"><b>Birthday</b><span>Messages, photos and videos to celebrate someone</span></button><button type="button" class="mod" data-m="8" style="background:#a8e6a1"><b>New baby</b><span>Photos, videos and sweet notes for the baby</span></button><button type="button" class="mod" data-m="9" style="background:#d8c2ff"><b>Blank board</b><span>Start from scratch</span></button></div>
+<div class="mods" id="mods"><button type="button" class="mod" data-m="0" style="background:#ffe066"><b>Class trip</b><span>Ideas, practical info, decided</span></button><button type="button" class="mod" data-m="1" style="background:#a8e6a1"><b>Brainstorming</b><span>Find ideas together</span></button><button type="button" class="mod" data-m="2" style="background:#9fd3ff"><b>Meeting review</b><span>What works, to improve, actions</span></button><button type="button" class="mod" data-m="3" style="background:#ffa8b5"><b>Gift ideas</b><span>The family shares wish lists</span></button><button type="button" class="mod" data-m="4" style="background:#ffc078"><b>Wedding</b><span>Plan everything together</span></button><button type="button" class="mod" data-m="5" style="background:#ffa8b5"><b>Family memories</b><span>Photos and videos from the whole family</span></button><button type="button" class="mod plus" data-m="6" style="background:#9fd3ff"><b>Family holiday</b><span>Before, during and after the trip</span></button><button type="button" class="mod plus" data-m="7" style="background:#ffe066"><b>Birthday</b><span>Messages, photos and videos to celebrate someone</span></button><button type="button" class="mod plus" data-m="8" style="background:#a8e6a1"><b>New baby</b><span>Photos, videos and sweet notes for the baby</span></button><button type="button" class="mod plus" data-m="9" style="background:#d8c2ff"><b>Blank board</b><span>Start from scratch</span></button></div>
+<button type="button" class="voirPlus" id="voirPlus" aria-controls="mods" aria-expanded="false" data-a="See 4 more templates" data-b="Fewer templates">See 4 more templates</button>
 <p id="etat" role="status"></p>
 <div id="mes" hidden><h2>My boards</h2><ul id="mesL"></ul></div>
 </div></header>
@@ -86,9 +92,14 @@ const FN="https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/notecork",LANG="
 const MODS=[{"m": "trip", "titre": "Class trip", "cols": ["Ideas", "Practical info", "Decided"], "mode": "cols"}, {"m": "brain", "titre": "Brainstorming", "cols": ["Ideas", "To explore", "Chosen"], "mode": "libre"}, {"m": "retro", "titre": "Meeting review", "cols": ["What works", "To improve", "Actions"], "mode": "cols"}, {"m": "gifts", "titre": "Family gift ideas", "cols": ["For grown-ups", "For kids", "Already given"], "mode": "cols"}, {"m": "wedding", "titre": "Wedding planning", "cols": ["To do", "Doing", "Done"], "mode": "cols"}, {"m": "memories", "titre": "Our family memories", "cols": ["Photos", "Videos", "Notes"], "mode": "libre"}, {"m": "holiday", "titre": "Our holiday", "cols": ["To plan", "On the trip", "Photos and videos"], "mode": "cols"}, {"m": "birthday", "titre": "Happy birthday!", "cols": ["Messages", "Photos", "Videos"], "mode": "libre"}, {"m": "baby", "titre": "Welcome, little one!", "cols": ["Photos", "Videos", "Sweet notes"], "mode": "libre"}, {"m": "blank", "titre": "My board", "cols": ["Column 1", "Column 2", "Column 3"], "mode": "libre"}];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let murs={};try{murs=JSON.parse(localStorage.getItem("nc_murs"))||{}}catch{}
-const ls=Object.entries(murs).sort((a,b)=>(b[1].vu||0)-(a[1].vu||0)).slice(0,12);
-if(ls.length){document.getElementById("mes").hidden=false;document.getElementById("mesL").innerHTML=ls.map(([id,m])=>`<li><a href="board/#${esc(id)}">${m.admin?"🛡️ ":""}${esc(m.titre||id)}</a></li>`).join("")}
+const SUP={"s": "Delete this board", "r": "Remove from my list", "q": "Delete this board for everyone? This cannot be undone.", "e": "Deleting failed. Please try again."};
+function mesMurs(){const ls=Object.entries(murs).sort((a,b)=>(b[1].vu||0)-(a[1].vu||0)).slice(0,12);document.getElementById("mes").hidden=!ls.length;document.getElementById("mesL").innerHTML=ls.map(([id,m])=>`<li><a href="board/#${esc(id)}">${m.admin?"🛡️ ":""}${esc(m.titre||id)}</a><button type="button" class="x" data-id="${esc(id)}" title="${m.admin?SUP.s:SUP.r}" aria-label="${m.admin?SUP.s:SUP.r}">${m.admin?"🗑️":"✕"}</button></li>`).join("")}
+mesMurs();
+document.getElementById("mesL").addEventListener("click",async e=>{const b=e.target.closest(".x");if(!b)return;const id=b.dataset.id,m=murs[id];if(!m)return;
+if(m.admin){if(!confirm(SUP.q))return;b.disabled=true;let ok=false;try{const r=await fetch(FN,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"supprimer_mur",id,admin:m.admin})});const j=await r.json().catch(()=>({}));ok=!!j.ok||j.err==="introuvable"}catch{}if(!ok){b.disabled=false;alert(SUP.e);return}}
+delete murs[id];try{localStorage.setItem("nc_murs",JSON.stringify(murs))}catch{}mesMurs()});
 let enCours=false;
+{const v=document.getElementById("voirPlus"),md=document.getElementById("mods");v.addEventListener("click",()=>{const o=md.classList.toggle("tout");v.textContent=o?v.dataset.b:v.dataset.a;v.setAttribute("aria-expanded",o)})}
 document.getElementById("mods").addEventListener("click",async e=>{
   const b=e.target.closest(".mod");if(!b||enCours)return;enCours=true;
   const m=MODS[+b.dataset.m],etat=document.getElementById("etat");etat.textContent="Creating your board...";

@@ -97,7 +97,7 @@ def head(t, titre, desc, url, alt, extra=""):
 def accueil(k):
     t = T[k]; up = "../" * t["dir"].count("/")
     url = f"{BASE}/{t['dir']}"; alt = f"{BASE}/{t['alt_dir']}"
-    mods = "".join(f'<button type="button" class="mod" data-m="{i}" style="background:{COUL[m[6]]}"><b>{m[1]}</b><span>{m[2]}</span></button>' for i, m in enumerate(MODELES[k]))
+    mods = "".join(f'<button type="button" class="mod{' plus' if i >= 6 else ''}" data-m="{i}" style="background:{COUL[m[6]]}"><b>{m[1]}</b><span>{m[2]}</span></button>' for i, m in enumerate(MODELES[k]))
     faq_ld = json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":r}} for q, r in t["faq"]]}, ensure_ascii=False)
     app_ld = json.dumps({"@context":"https://schema.org","@type":"WebApplication","name":"NoteCork","url":url,"applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":k,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":t["desc"]}, ensure_ascii=False)
     return head(t, t["title"], t["desc"], url, alt) + f"""<body>
@@ -115,6 +115,9 @@ def accueil(k):
 .mail{{max-width:520px;margin:0 0 24px}}
 .mail input{{border:0}}
 .hero h2{{font:700 30px/1.1 Caveat,cursive;margin:0 0 12px}}
+.mods:not(.tout) .plus{{display:none}}
+.mod b{{overflow-wrap:anywhere;hyphens:auto}}
+.voirPlus{{margin-top:14px;border:2px solid #ffffff88;background:none;color:#fff;border-radius:10px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}}
 .mods{{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}}
 .mod{{border:0;border-radius:6px 6px 16px 6px;min-height:124px;padding:16px 14px;text-align:left;color:#2a1d12;box-shadow:0 8px 16px #0004;transition:transform .15s;position:relative}}
 .mod::before{{content:"";position:absolute;top:-6px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a73,#c4281a)}}
@@ -125,7 +128,9 @@ def accueil(k):
 #mes{{margin-top:26px}}
 #mes h2{{margin-bottom:8px}}
 #mes ul{{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}}
-#mes a{{display:inline-block;background:#ffffff22;border-radius:10px;padding:8px 12px;color:#fff;text-decoration:none;font-weight:700}}
+#mes li{{display:inline-flex;align-items:center;background:#ffffff22;border-radius:10px}}
+#mes .x{{border:0;background:none;color:#fff;cursor:pointer;padding:8px 10px 8px 2px;font-size:15px;opacity:.8}}
+#mes a{{display:inline-block;border-radius:10px;padding:8px 12px;color:#fff;text-decoration:none;font-weight:700}}
 section.s{{padding:44px 0;border-bottom:1px solid var(--line)}}
 section.s h2{{font:700 40px/1.05 Caveat,cursive;margin:0 0 18px}}
 .grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}}
@@ -143,6 +148,7 @@ details p{{margin:8px 0 0;max-width:70ch}}
 <div class="mail"><input type="email" id="email" autocomplete="email" placeholder="{t['mail_ph']}" aria-label="{t['mail_ph']}"></div>
 <h2>{t['choisir']}</h2>
 <div class="mods" id="mods">{mods}</div>
+<button type="button" class="voirPlus" id="voirPlus" aria-controls="mods" aria-expanded="false" data-a="{('Voir les ' + str(len(MODELES[k]) - 6) + ' autres modèles') if k=='fr' else ('See ' + str(len(MODELES[k]) - 6) + ' more templates')}" data-b="{'Moins de modèles' if k=='fr' else 'Fewer templates'}">{('Voir les ' + str(len(MODELES[k]) - 6) + ' autres modèles') if k=='fr' else ('See ' + str(len(MODELES[k]) - 6) + ' more templates')}</button>
 <p id="etat" role="status"></p>
 <div id="mes" hidden><h2>{t['mes']}</h2><ul id="mesL"></ul></div>
 </div></header>
@@ -168,9 +174,14 @@ const FN="https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/notecork",LANG="
 const MODS={json.dumps([dict(m=m[0],titre=m[3],cols=m[4],mode=m[5]) for m in MODELES[k]], ensure_ascii=False)};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}}[c]));
 let murs={{}};try{{murs=JSON.parse(localStorage.getItem("nc_murs"))||{{}}}}catch{{}}
-const ls=Object.entries(murs).sort((a,b)=>(b[1].vu||0)-(a[1].vu||0)).slice(0,12);
-if(ls.length){{document.getElementById("mes").hidden=false;document.getElementById("mesL").innerHTML=ls.map(([id,m])=>`<li><a href="board/#${{esc(id)}}">${{m.admin?"🛡️ ":""}}${{esc(m.titre||id)}}</a></li>`).join("")}}
+const SUP={json.dumps(dict(fr=dict(s="Supprimer ce mur",r="Retirer de ma liste",q="Supprimer ce mur pour tout le monde ? C'est définitif.",e="La suppression n'a pas marché. Réessayez."),en=dict(s="Delete this board",r="Remove from my list",q="Delete this board for everyone? This cannot be undone.",e="Deleting failed. Please try again."))[k],ensure_ascii=False)};
+function mesMurs(){{const ls=Object.entries(murs).sort((a,b)=>(b[1].vu||0)-(a[1].vu||0)).slice(0,12);document.getElementById("mes").hidden=!ls.length;document.getElementById("mesL").innerHTML=ls.map(([id,m])=>`<li><a href="board/#${{esc(id)}}">${{m.admin?"🛡️ ":""}}${{esc(m.titre||id)}}</a><button type="button" class="x" data-id="${{esc(id)}}" title="${{m.admin?SUP.s:SUP.r}}" aria-label="${{m.admin?SUP.s:SUP.r}}">${{m.admin?"🗑️":"✕"}}</button></li>`).join("")}}
+mesMurs();
+document.getElementById("mesL").addEventListener("click",async e=>{{const b=e.target.closest(".x");if(!b)return;const id=b.dataset.id,m=murs[id];if(!m)return;
+if(m.admin){{if(!confirm(SUP.q))return;b.disabled=true;let ok=false;try{{const r=await fetch(FN,{{method:"POST",headers:{{"Content-Type":"application/json"}},body:JSON.stringify({{action:"supprimer_mur",id,admin:m.admin}})}});const j=await r.json().catch(()=>({{}}));ok=!!j.ok||j.err==="introuvable"}}catch{{}}if(!ok){{b.disabled=false;alert(SUP.e);return}}}}
+delete murs[id];try{{localStorage.setItem("nc_murs",JSON.stringify(murs))}}catch{{}}mesMurs()}});
 let enCours=false;
+{{const v=document.getElementById("voirPlus"),md=document.getElementById("mods");v.addEventListener("click",()=>{{const o=md.classList.toggle("tout");v.textContent=o?v.dataset.b:v.dataset.a;v.setAttribute("aria-expanded",o)}})}}
 document.getElementById("mods").addEventListener("click",async e=>{{
   const b=e.target.closest(".mod");if(!b||enCours)return;enCours=true;
   const m=MODS[+b.dataset.m],etat=document.getElementById("etat");etat.textContent="{t['creer_ok']}";
@@ -204,6 +215,7 @@ def board(k):
   <button type="button" id="zPlus" aria-label="{t['zp']}">+</button>
   <span class="sep"></span>
   <button type="button" id="bClasse" class="admin" hidden>{t['classe']}</button>
+  <button type="button" id="bSuppr" class="admin" hidden>🗑️ {t['suppr_mur']}</button>
   <button type="button" id="bValider" hidden></button>
   <button type="button" id="bExport">{t['exporter']}</button>
   <button type="button" onclick="location.href='../'">{t['nouveau']}</button>
