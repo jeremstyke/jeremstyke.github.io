@@ -43,6 +43,7 @@ async function api(o) {
   if (!r.ok && !j.err) j.err = "http";
   return j;
 }
+{ const m = new URLSearchParams(location.search).get("m"); if (m && !location.hash) history.replaceState(null, "", location.pathname + "#" + m); } // lien ouvert depuis l'appli Android
 const h = location.hash.replace(/^#/, "").split(".");
 const ID = (h[0] || "").toLowerCase();
 const murs = lsGet("nc_murs", {});

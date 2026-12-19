@@ -265,7 +265,8 @@ def board(k):
 <dialog id="dlgExport"><h2>{t['exp_h']}</h2><p>{t['exp_p']}</p><div class="row"><button class="btn" id="expPdf" type="button">{t['exp_pdf']}</button><button class="btn" id="expCsv" type="button">{t['exp_csv']}</button></div><div class="row"><button class="btn l" data-close type="button">{t['fermer']}</button></div></dialog>
 <dialog id="grand"><img id="grandImg" alt=""></dialog>
 <div id="toast" role="status" hidden></div>
-<script src="{'../' * (t['dir'].count('/') + 1)}assets/board.js?v=3"></script>
+<script src="{'../' * (t['dir'].count('/') + 1)}assets/ouvrir.js?v=1"></script>
+<script src="{'../' * (t['dir'].count('/') + 1)}assets/board.js?v=4"></script>
 </body>
 </html>
 """
