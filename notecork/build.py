@@ -13,7 +13,7 @@ T = {
   how_h="Comment ça marche", how=[("Choisissez un modèle","Liste de courses, repas de la semaine, anniversaire, vacances, mariage, souvenirs de famille, idées entre amis, réunion ou mur vide."),("Partagez le lien","Par WhatsApp, SMS, e-mail ou QR code. Personne n'a besoin de compte."),("Tout le monde participe","Texte, photo, vidéo, fichier, lien YouTube, réactions et commentaires, en direct.")],
   pour_h="Pour tous les moments de la vie", pour=[("En famille","Liste de courses partagée, repas de la semaine, idées cadeaux, souvenirs et photos de vacances."),("Entre amis","Organiser une fête, un week-end, un anniversaire surprise ou un mariage à plusieurs."),("Au travail","Brainstorming, bilan de réunion, idées d'équipe, avec validation avant affichage si besoin."),("Vous gardez la main","Fermez le mur, masquez les prénoms, exportez en PDF ou pour Excel, supprimez quand vous voulez.")],
   faq_h="Questions fréquentes", faq=[("C'est vraiment gratuit ?","Oui. Créer un mur, inviter les participants et ajouter des post-it est gratuit, sans compte et sans limite de nombre de murs."),("Comment retrouver mon mur ?","Il est gardé sur cet appareil et vous pouvez recevoir son lien par e-mail. Pour le retrouver sur tous vos appareils, connectez-vous avec un simple code reçu par e-mail, sans mot de passe."),("Qui peut voir mon mur ?","Seules les personnes qui ont le lien. Le mur n'est pas listé publiquement."),("Quels fichiers peut-on ajouter ?","Des photos (10 Mo), des vidéos (30 Mo) et tous types de fichiers (15 Mo), ainsi que des liens YouTube ou web."),("Est-ce une alternative à Padlet ?","Oui : NoteCork fait des murs collaboratifs comme Padlet, gratuitement et sans limite de 3 murs.")],
-  pied_conf="Confidentialité", conf_dir="confidentialite/", ios_txt="<b>Installer NoteCork sur votre iPhone</b><br>1. Touchez <b>Partager</b> ⬆️ en bas de Safari.<br>2. Choisissez <b>Sur l’écran d’accueil</b>.<br>3. Touchez <b>Ajouter</b>. C’est tout !",
+  pied_conf="Confidentialité", conf_dir="confidentialite/", ios_txt="<b>Installer NoteCork sur votre iPhone</b><br>1. Dans votre navigateur, touchez <b>Partager</b> ⬆️.<br>2. Choisissez <b>Sur l’écran d’accueil</b>.<br>3. Touchez <b>Ajouter</b>. C’est tout !",
   # mur
   b_title="Mur NoteCork", add="+ Ajouter", share="Partager", libre="Libre", colonnes="Colonnes", classe="🛡️ Réglages", exporter="Exporter", nouveau="Nouveau mur",
   zm="Dézoomer", zp="Zoomer", txt_l="Texte (un lien YouTube ou web s'affiche en aperçu)", txt_ph="Votre idée, une question, un lien...", nom_l="Votre prénom (facultatif)",
@@ -34,7 +34,7 @@ T = {
   how_h="How it works", how=[("Pick a template","Shopping list, weekly meals, birthday, holiday, wedding, family memories, ideas with friends, meeting or blank board."),("Share the link","By WhatsApp, text message, email or QR code. Nobody needs an account."),("Everyone joins in","Text, photo, video, file, YouTube link, reactions and comments, live.")],
   pour_h="For every part of life", pour=[("With family","Shared shopping list, weekly meals, gift ideas, memories and holiday photos."),("With friends","Plan a party, a weekend, a surprise birthday or a wedding together."),("At work","Brainstorming, meeting review, team ideas, with approval before posting if needed."),("You stay in control","Close the board, hide names, export to PDF or Excel, delete it whenever you want.")],
   faq_h="FAQ", faq=[("Is it really free?","Yes. Creating a board, inviting people and adding sticky notes is free, with no account and no limit on the number of boards."),("How do I find my board again?","It is kept on this device and you can get its link by email. To find it on all your devices, sign in with a simple code sent by email, no password."),("Who can see my board?","Only people who have the link. Boards are not listed publicly."),("What files can I add?","Photos (10 MB), videos (30 MB) and any file (15 MB), plus YouTube or web links."),("Is it a Padlet alternative?","Yes: NoteCork makes collaborative boards like Padlet, for free and without the 3-board limit.")],
-  pied_conf="Privacy", conf_dir="privacy/", ios_txt="<b>Install NoteCork on your iPhone</b><br>1. Tap <b>Share</b> ⬆️ at the bottom of Safari.<br>2. Choose <b>Add to Home Screen</b>.<br>3. Tap <b>Add</b>. That’s it!",
+  pied_conf="Privacy", conf_dir="privacy/", ios_txt="<b>Install NoteCork on your iPhone</b><br>1. In your browser, tap <b>Share</b> ⬆️.<br>2. Choose <b>Add to Home Screen</b>.<br>3. Tap <b>Add</b>. That’s it!",
   b_title="NoteCork board", add="+ Add", share="Share", libre="Free", colonnes="Columns", classe="🛡️ Settings", exporter="Export", nouveau="New board",
   zm="Zoom out", zp="Zoom in", txt_l="Text (a YouTube or web link shows a preview)", txt_ph="Your idea, a question, a link...", nom_l="Your name (optional)",
   ajouter_l="Attach", photo="📷 Photo", image="🖼️ Image", video="🎬 Video", fichier="📎 File", colonne="Column", couleur="Color", poser="Add to the board", annuler="Cancel",
@@ -78,6 +78,21 @@ ICONES = {"courses": "🛒", "shopping": "🛒", "repas": "🍽️", "meals": "�
           "brain": "💡", "reunion": "🗂️", "retro": "🗂️", "sortie": "🎒", "trip": "🎒", "vide": "📝", "blank": "📝"}
 COUL = ["#ffe066","#ffa8b5","#a8e6a1","#9fd3ff","#ffc078","#d8c2ff"]
 
+# 19 déc 2026 : autres langues (espagnol, allemand, italien, portugais), textes dans langues.py
+import langues
+LANGS = ["en", "fr", "es", "de", "it", "pt"]
+for _k, _v in langues.EXTRA.items(): T[_k].update(_v)
+T.update(langues.T); MODELES.update(langues.MODELES)
+NOMS = langues.NOMS
+def alts(page):
+    """Adresses de la même page dans chaque langue (page : home, board ou conf)."""
+    return {k: f"{BASE}/{T[k]['dir']}" + ("board/" if page == "board" else T[k]["conf_dir"] if page == "conf" else "") for k in LANGS}
+def choix_langue(t, up, page="home"):
+    a = alts(page)
+    liens = "".join(f'<a href="{a[k].replace(BASE + "/", up)}" hreflang="{k}" lang="{k}"{" aria-current=\"true\"" if k == t["lang"] else ""}>{NOMS[k]}</a>' for k in LANGS)
+    return f'<details class="lgs"><summary aria-label="{t["langue"]}">🌐 {t["lang"].upper()}</summary><div>{liens}</div></details>'
+
+OG = ["en", "fr", "es", "de", "it", "pt"]
 def head(t, titre, desc, url, alt, extra=""):
     pre = "../" * (t['dir'].count('/') + extra.count('/'))
     return f"""<!DOCTYPE html>
@@ -88,23 +103,23 @@ def head(t, titre, desc, url, alt, extra=""):
 <title>{titre}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
-<link rel="alternate" hreflang="{t['lang']}" href="{url}">
-<link rel="alternate" hreflang="{t['alt_lang']}" href="{alt}">
+{"".join(f'<link rel="alternate" hreflang="{k}" href="{u}">' for k, u in alts(alt).items())}<link rel="alternate" hreflang="x-default" href="{alts(alt)['en']}">
 <meta property="og:title" content="{titre}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:type" content="website">
 <link rel="icon" href="{pre}assets/icons/icon-32.png" sizes="32x32"><link rel="icon" href="{pre}assets/icons/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="{pre}assets/icons/apple-180.png">
-<link rel="manifest" href="{pre}{'fr/' if t['lang']=='fr' else ''}manifest.webmanifest">
+<link rel="manifest" href="{pre}{t['dir']}manifest.webmanifest">
 <meta name="theme-color" content="#2f5d50"><meta name="apple-mobile-web-app-title" content="NoteCork"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<meta property="og:image" content="{BASE}/assets/og-{t['lang']}.png"><meta property="og:image:alt" content="NoteCork"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="{BASE}/assets/og-{t['lang'] if t['lang'] in OG else 'en'}.png"><meta property="og:image:alt" content="NoteCork"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{pre}assets/app.css?v=6">
+{('<script>window.NC_I18N=' + json.dumps(langues.JS[t['lang']], ensure_ascii=False) + '</script>') if t['lang'] in langues.JS else ''}
 </head>
 """
 
 def accueil(k):
     t = T[k]; up = "../" * t["dir"].count("/")
-    url = f"{BASE}/{t['dir']}"; alt = f"{BASE}/{t['alt_dir']}"
+    url = f"{BASE}/{t['dir']}"; alt = "home"
     mods = "".join(f'<button type="button" class="mod{' plus' if i >= 6 else ''}" data-m="{i}" style="background:{COUL[m[6]]}"><i class="ico" aria-hidden="true">{ICONES.get(m[0], "📌")}</i><b>{m[1]}</b><span>{m[2]}</span></button>' for i, m in enumerate(MODELES[k]))
     faq_ld = json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":r}} for q, r in t["faq"]]}, ensure_ascii=False)
     app_ld = json.dumps({"@context":"https://schema.org","@type":"WebApplication","name":"NoteCork","url":url,"applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":k,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":t["desc"]}, ensure_ascii=False)
@@ -116,10 +131,10 @@ def accueil(k):
 .nav{{gap:8px;flex-wrap:wrap}}
 .bann{{display:flex;align-items:center;gap:10px;background:#fff;color:var(--ink);border-radius:14px;padding:10px 8px 10px 12px;margin-bottom:16px;box-shadow:0 6px 18px #0003}}
 .bann[hidden]{{display:none}}
-.instal{{margin:-6px 0 18px;font-weight:700;color:#d7ecdf}}.bann img{{border-radius:9px;flex:none}}.bann p{{margin:0;flex:1;font-size:14px;line-height:1.3}}
+.instal{{display:block;margin:-6px 0 18px;padding:0;border:0;background:none;font:inherit;font-weight:700;color:#d7ecdf;text-align:left;text-decoration:underline;cursor:pointer}}.bann img{{border-radius:9px;flex:none}}.bann p{{margin:0;flex:1;font-size:14px;line-height:1.3}}
 .bann .bi{{border:0;border-radius:10px;background:var(--bar);color:#fff;font-weight:800;padding:9px 14px;font-size:14px}}
 .bann .bx{{border:0;background:none;font-size:16px;min-width:36px;min-height:36px;color:var(--ink)}}
-@media (max-width:440px){{.nav .logo{{font-size:30px;flex:1 0 100%;margin-bottom:4px}}}}
+@media (max-width:440px){{.nav .logo{{font-size:30px;flex:1 0 100%;margin-bottom:4px}}.lgs div{{left:0;right:auto}}}}
 .inst{{border:0;border-radius:10px;min-height:40px;padding:0 14px;font-weight:800;background:#fff;color:var(--bar)}}
 #ios{{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:var(--bg);color:var(--ink);border-radius:16px;padding:14px 44px 14px 16px;box-shadow:0 12px 30px #0005;font-size:15px}}
 #ios button{{position:absolute;top:6px;right:6px;border:0;background:none;min-width:40px;min-height:40px;font-size:16px}}
@@ -127,7 +142,13 @@ def accueil(k):
 .hero h1{{font:700 clamp(40px,7vw,64px)/1 Caveat,cursive;margin:0 0 12px;max-width:760px}}
 .hero .lead{{font-size:18px;max-width:600px;margin:0 0 20px;opacity:.93}}
 .mail{{max-width:520px;margin:0 0 24px}}
-.mail input{{border:0}}
+.mail input{{border:0;background:#fff;color:#1d2b26}}
+.mail input::placeholder{{color:#6b7a74;opacity:1}}
+.lgs{{position:relative}}.lgs summary{{list-style:none;cursor:pointer;color:#fff;font-weight:700;font-size:14px;padding:8px 10px;border:2px solid #ffffff66;border-radius:10px}}
+.lgs summary::-webkit-details-marker{{display:none}}
+.lgs div{{position:absolute;right:0;top:110%;z-index:70;background:#fff;border-radius:12px;box-shadow:0 10px 24px #0005;padding:6px;min-width:150px}}
+.lgs div a{{display:block;padding:9px 12px;color:#1d2b26;text-decoration:none;font-weight:700;border-radius:8px}}
+.lgs div a[aria-current]{{background:#e7f0ec}}
 .hero h2{{font:700 30px/1.1 Caveat,cursive;margin:0 0 12px}}
 .mods:not(.tout) .plus{{display:none}}
 .mod b{{overflow-wrap:anywhere;hyphens:auto}}
@@ -157,15 +178,15 @@ summary{{font-weight:800;cursor:pointer}}
 details p{{margin:8px 0 0;max-width:70ch}}
 </style>
 <header class="hero"><div class="wrap">
-<div class="bann" id="bann" hidden><img src="{up}assets/icons/icon-64.png" width="36" height="36" alt=""><p>{'<b>L’appli NoteCork</b><br>Vos murs en un clic depuis l’écran d’accueil' if k=='fr' else '<b>The NoteCork app</b><br>Your boards in one tap from your home screen'}</p><button type="button" class="bi" id="bannOk">{'Installer' if k=='fr' else 'Install'}</button><button type="button" class="bx" id="bannX" aria-label="{t['fermer']}">✕</button></div>
-<nav class="nav"><a class="logo" href="./"><img src="{up}assets/icons/icon-64.png" width="40" height="40" alt="">NoteCork</a><a class="lg" href="{up}{t['alt_dir']}" hreflang="{t['alt_lang']}">{t['alt_nom']}</a></nav>
+<div class="bann" id="bann" hidden><img src="{up}assets/icons/icon-64.png" width="36" height="36" alt=""><p>{t['bann']}</p><button type="button" class="bi" id="bannOk">{t['bann_btn']}</button><button type="button" class="bx" id="bannX" aria-label="{t['fermer']}">✕</button></div>
+<nav class="nav"><a class="logo" href="./"><img src="{up}assets/icons/icon-64.png" width="40" height="40" alt="">NoteCork</a>{choix_langue(t, up)}</nav>
 <h1>{t['h1']}</h1>
 <p class="lead">{t['lead']}</p>
-<p class="instal">📱 {'Installez l’appli sur Android et iPhone : vos murs à portée de main.' if k=='fr' else 'Install the app on Android and iPhone: your boards always at hand.'}</p>
+<button type="button" class="instal" id="instal">📱 {t['instal']}</button>
 <div class="mail"><input type="email" id="email" autocomplete="email" placeholder="{t['mail_ph']}" aria-label="{t['mail_ph']}"></div>
 <h2>{t['choisir']}</h2>
 <div class="mods" id="mods">{mods}</div>
-<button type="button" class="voirPlus" id="voirPlus" aria-controls="mods" aria-expanded="false" data-a="{('Voir les ' + str(len(MODELES[k]) - 6) + ' autres modèles') if k=='fr' else ('See ' + str(len(MODELES[k]) - 6) + ' more templates')}" data-b="{'Moins de modèles' if k=='fr' else 'Fewer templates'}">{('Voir les ' + str(len(MODELES[k]) - 6) + ' autres modèles') if k=='fr' else ('See ' + str(len(MODELES[k]) - 6) + ' more templates')}</button>
+<button type="button" class="voirPlus" id="voirPlus" aria-controls="mods" aria-expanded="false" data-a="{t['voir'] % (len(MODELES[k]) - 6)}" data-b="{t['moins']}">{t['voir'] % (len(MODELES[k]) - 6)}</button>
 <p id="etat" role="status"></p>
 <div id="mes" hidden><h2>{t['mes']}</h2><ul id="mesL"></ul></div>
 </div></header>
@@ -174,7 +195,7 @@ details p{{margin:8px 0 0;max-width:70ch}}
 <section class="s"><div class="wrap"><h2>{t['pour_h']}</h2><div class="grid">{''.join(f'<div><h3>{a}</h3><p>{b}</p></div>' for a,b in t['pour'])}</div></div></section>
 <section class="s"><div class="wrap"><h2>{t['faq_h']}</h2>{''.join(f'<details><summary>{q}</summary><p>{r}</p></details>' for q,r in t['faq'])}</div></section>
 </main>
-<footer class="pied">NoteCork · <a href="{t['conf_dir']}">{t['pied_conf']}</a> · <a href="{up}{t['alt_dir']}" hreflang="{t['alt_lang']}">{t['alt_nom']}</a></footer>
+<footer class="pied">NoteCork · <a href="{t['conf_dir']}">{t['pied_conf']}</a> · {" · ".join(f'<a href="{up}{T[x]["dir"]}" hreflang="{x}">{NOMS[x]}</a>' for x in LANGS if x != k)}</footer>
 <script>
 {{
 /* 19 déc 2026 (Jeremy) : bannière d'installation de l'appli (PWA) sur Android seulement, pas de bouton. Fermée = cachée 7 jours. */
@@ -185,20 +206,21 @@ if(/Android/i.test(navigator.userAgent)&&Date.now()-f>6048e5)addEventListener("b
 const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 const app=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
 let fiche=null;
-if(ios&&!app&&Date.now()-f>6048e5){{
-  bn.hidden=false;
+if(ios&&!app){{
+  if(Date.now()-f>6048e5)bn.hidden=false;
   fiche=document.createElement("div");fiche.id="ios";fiche.hidden=true;fiche.setAttribute("role","dialog");
   fiche.innerHTML=`{t['ios_txt']}<button type="button" aria-label="{t['fermer']}">✕</button>`;
   document.body.appendChild(fiche);fiche.querySelector("button").onclick=()=>{{fiche.hidden=true}};
 }}
-document.getElementById("bannOk").addEventListener("click",async()=>{{if(fiche){{fiche.hidden=false;return}}if(!ev)return;ev.prompt();await ev.userChoice.catch(()=>0);ev=null;bn.hidden=true}});
+const installer=async()=>{{if(fiche){{fiche.hidden=false;return}}if(app){{alert({json.dumps(t['deja'],ensure_ascii=False)});return}}if(!ev){{alert({json.dumps(t['aide'],ensure_ascii=False)});return}}ev.prompt();await ev.userChoice.catch(()=>0);ev=null;bn.hidden=true}};
+document.getElementById("bannOk").addEventListener("click",installer);document.getElementById("instal").addEventListener("click",installer);
 document.getElementById("bannX").addEventListener("click",()=>{{bn.hidden=true;try{{localStorage.setItem("nc_bann_ferme",Date.now())}}catch{{}}}});
 /* 19 déc 2026 (Jeremy) : rien sur iPhone (pas d'aide à l'installation), une appli iOS viendra plus tard */
 }}
 </script>
 <script type="application/ld+json">{app_ld}</script>
 <script type="application/ld+json">{faq_ld}</script>
-<script src="{up}assets/compte.js?v=5"></script>
+<script src="{up}assets/compte.js?v=6"></script>
 {('<script>/* ancienne adresse : on emmene une fois les murs de cet appareil sur notecork.com */try{const m=localStorage.getItem("nc_murs");if(m&&m!=="{}"&&!localStorage.getItem("nc_migre")){localStorage.setItem("nc_migre","1");location.replace("https://notecork.com/' + t['dir'] + '#import="+encodeURIComponent(btoa(unescape(encodeURIComponent(m)))))}}catch(e){}</script>') if 'github.io' in BASE else ''}
 <script>
 {{
@@ -208,7 +230,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({{"&":"&amp;","<":"&lt;",">":"
 let murs={{}};try{{murs=JSON.parse(localStorage.getItem("nc_murs"))||{{}}}}catch{{}}
 const ICO={json.dumps(ICONES,ensure_ascii=False)};window.NC_ICO=ICO;
 const ico=m=>ICO[m.modele]||(m.mode==="liste"?"🛒":"📌");window.ncIco=ico;
-const SUP={json.dumps(dict(fr=dict(s="Supprimer ce mur",r="Retirer de ma liste",q="Supprimer ce mur pour tout le monde ? C'est définitif.",e="La suppression n'a pas marché. Réessayez."),en=dict(s="Delete this board",r="Remove from my list",q="Delete this board for everyone? This cannot be undone.",e="Deleting failed. Please try again."))[k],ensure_ascii=False)};
+const SUP={json.dumps(t['sup'],ensure_ascii=False)};
 function mesMurs(){{try{{murs=JSON.parse(localStorage.getItem("nc_murs"))||{{}}}}catch{{}}const ls=Object.entries(murs).sort((a,b)=>(b[1].vu||0)-(a[1].vu||0)).slice(0,12);document.getElementById("mes").hidden=!ls.length;document.getElementById("mesL").innerHTML=ls.map(([id,m])=>`<li><a href="board/#${{esc(id)}}">${{ico(m)}} ${{esc(m.titre||id)}}</a><button type="button" class="x" data-id="${{esc(id)}}" title="${{m.admin?SUP.s:SUP.r}}" aria-label="${{m.admin?SUP.s:SUP.r}}">${{m.admin?"🗑️":"✕"}}</button></li>`).join("")}}
 mesMurs();addEventListener("nc-murs",mesMurs);
 document.getElementById("mesL").addEventListener("click",async e=>{{const b=e.target.closest(".x");if(!b)return;const id=b.dataset.id,m=murs[id];if(!m)return;
@@ -224,7 +246,7 @@ document.getElementById("mods").addEventListener("click",async e=>{{
     const j=await r.json();if(!j.id)throw 0;
     murs[j.id]={{titre:m.titre,admin:j.admin,vu:Date.now(),modele:m.m,mode:m.mode}};try{{localStorage.setItem("nc_murs",JSON.stringify(murs))}}catch{{}}
     location.href="board/#"+j.id+"."+j.admin;
-  }}catch{{etat.textContent="{'Un problème est survenu. Réessayez.' if k=='fr' else 'Something went wrong. Please try again.'}";enCours=false}}
+  }}catch{{etat.textContent="{t['err']}";enCours=false}}
 }});
 }}
 </script>
@@ -233,7 +255,7 @@ document.getElementById("mods").addEventListener("click",async e=>{{
 """
 
 def board(k):
-    t = T[k]; url = f"{BASE}/{t['dir']}board/"; alt = f"{BASE}/{t['alt_dir']}board/"
+    t = T[k]; url = f"{BASE}/{t['dir']}board/"; alt = "board"
     return head(t, t["b_title"], t["desc"], url, alt, "board/").replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"') + f"""<body>
 <header class="top">
   <a class="logo" href="../"><img src="{'../' * (t['dir'].count('/') + 1)}assets/icons/icon-64.png" width="28" height="28" alt="">NoteCork</a>
@@ -255,7 +277,7 @@ def board(k):
   <button type="button" id="bExport">{t['exporter']}</button>
   <button type="button" onclick="location.href='../'">{t['nouveau']}</button>
 </nav>
-<p class="bande" id="bandeFerme" hidden>{'Mur fermé : tout le monde peut lire, plus personne ne peut ajouter.' if k=='fr' else 'Board closed: everyone can read, nobody can add.'}</p>
+<p class="bande" id="bandeFerme" hidden>{t['bande']}</p>
 <div id="zone"><main id="mur" aria-label="NoteCork"></main></div>
 
 <dialog id="dlgAdd">
@@ -309,10 +331,10 @@ def board(k):
 <dialog id="dlgExport"><h2>{t['exp_h']}</h2><p>{t['exp_p']}</p><div class="row"><button class="btn" id="expPdf" type="button">{t['exp_pdf']}</button><button class="btn" id="expCsv" type="button">{t['exp_csv']}</button></div><div class="row"><button class="btn l" data-close type="button">{t['fermer']}</button></div></dialog>
 <dialog id="grand"><img id="grandImg" alt=""></dialog>
 <div id="toast" role="status" hidden></div>
-<script src="{'../' * (t['dir'].count('/') + 1)}assets/ouvrir.js?v=1"></script>
-<script src="{'../' * (t['dir'].count('/') + 1)}assets/compte.js?v=5"></script>
-<script src="{'../' * (t['dir'].count('/') + 1)}assets/board.js?v=10"></script>
-<script src="{'../' * (t['dir'].count('/') + 1)}assets/notif.js?v=1"></script>
+<script src="{'../' * (t['dir'].count('/') + 1)}assets/ouvrir.js?v=2"></script>
+<script src="{'../' * (t['dir'].count('/') + 1)}assets/compte.js?v=6"></script>
+<script src="{'../' * (t['dir'].count('/') + 1)}assets/board.js?v=11"></script>
+<script src="{'../' * (t['dir'].count('/') + 1)}assets/notif.js?v=2"></script>
 </body>
 </html>
 """
@@ -352,9 +374,10 @@ CONF = {
 <p>The site is hosted by GitHub Pages. Data and files are stored by Supabase, in the European Union.</p>""",
 }
 
+CONF.update(langues.CONF)
 def conf(k):
-    t = T[k]; d = t["conf_dir"]; altd = T[t["alt_lang"]]["conf_dir"]
-    url = f"{BASE}/{t['dir']}{d}"; alt = f"{BASE}/{t['alt_dir']}{altd}"
+    t = T[k]; d = t["conf_dir"]
+    url = f"{BASE}/{t['dir']}{d}"; alt = "conf"
     return head(t, t["conf_title"], t["desc"], url, alt, d) + f"""<body>
 <header class="top"><a class="logo" href="../">NoteCork</a></header>
 <main class="wrap" style="max-width:760px;padding-top:20px;padding-bottom:40px">{CONF[k]}</main>
@@ -377,19 +400,18 @@ def seo():
     """robots.txt, sitemap.xml (avec hreflang et images) et llms.txt, pour Google, Bing et les IA."""
     import datetime
     jour = datetime.date.today().isoformat()
-    paires = [("", "fr/", "1.0", "weekly"), ("privacy/", "fr/confidentialite/", "0.3", "yearly")]
     u = []
-    for en, fr, prio, freq in paires:
-        for loc, img in ((en, "en"), (fr, "fr")):
-            u.append(f"""<url><loc>{BASE}/{loc}</loc><lastmod>{jour}</lastmod><changefreq>{freq}</changefreq><priority>{prio}</priority>
-<xhtml:link rel="alternate" hreflang="en" href="{BASE}/{en}"/><xhtml:link rel="alternate" hreflang="fr" href="{BASE}/{fr}"/><xhtml:link rel="alternate" hreflang="x-default" href="{BASE}/{en}"/>"""
-                     + (f"\n<image:image><image:loc>{BASE}/assets/og-{img}.png</image:loc></image:image>" if prio == "1.0" else "") + "</url>")
+    for page, prio, freq in (("home", "1.0", "weekly"), ("conf", "0.3", "yearly")):
+        A = alts(page)
+        liens = "".join(f'<xhtml:link rel="alternate" hreflang="{x}" href="{A[x]}"/>' for x in LANGS) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{A["en"]}"/>'
+        for k in LANGS:
+            img = f"\n<image:image><image:loc>{BASE}/assets/og-{k if k in OG else 'en'}.png</image:loc></image:image>" if page == "home" else ""
+            u.append(f"<url><loc>{A[k]}</loc><lastmod>{jour}</lastmod><changefreq>{freq}</changefreq><priority>{prio}</priority>\n{liens}{img}</url>")
     open(os.path.join(ICI, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "\n".join(u) + "\n</urlset>\n")
     open(os.path.join(ICI, "robots.txt"), "w").write(f"""User-agent: *
 Allow: /
 Disallow: /board/
-Disallow: /fr/board/
-
+""" + "".join(f"Disallow: /{T[x]['dir']}board/\n" for x in LANGS if x != "en") + f"""
 # IA : bienvenue (OpenAI, Anthropic, Google, Perplexity, Microsoft...)
 User-agent: GPTBot
 Allow: /
@@ -445,6 +467,10 @@ Sitemap: {BASE}/sitemap.xml
 
 {faq("en")}
 
+## Other languages
+
+""" + "\n".join(f"- {NOMS[x]}: {BASE}/{T[x]['dir']}" for x in LANGS if x != "en") + f"""
+
 ## Version française
 
 NoteCork : mur de post-it en ligne gratuit et sans compte, alternative à Padlet. {BASE}/fr/
@@ -454,7 +480,18 @@ NoteCork : mur de post-it en ligne gratuit et sans compte, alternative à Padlet
 {faq("fr")}
 """)
 
-for k in ("fr", "en"):
+def manifeste(k):
+    t = T[k]
+    if k == "en": return
+    m = json.load(open(os.path.join(ICI, "manifest.webmanifest")))
+    m.update(description=t["man"], lang=k, start_url="./?src=pwa", scope="../")
+    if "related_applications" in m: m["related_applications"] = [{"platform": "webapp", "url": f"{BASE}/{t['dir']}manifest.webmanifest"}]
+    m["icons"] = [dict(i, src="../" + i["src"].lstrip("./")) if not i["src"].startswith("../") else i for i in m["icons"]]
+    os.makedirs(os.path.join(ICI, t["dir"]), exist_ok=True)
+    open(os.path.join(ICI, t["dir"], "manifest.webmanifest"), "w").write(json.dumps(m, ensure_ascii=False, indent=2) + "\n")
+
+for k in LANGS:
+    manifeste(k)
     t = T[k]
     ecrire(t["dir"] + "index.html", accueil(k))
     ecrire(t["dir"] + "board/index.html", board(k))

@@ -6,10 +6,10 @@
   if (matchMedia("(display-mode: standalone)").matches) return; // déjà dans l'appli
   const id = location.hash.replace(/^#/, "");
   if (!id) return;
-  const EN = document.documentElement.lang === "en";
-  const T = EN
+  const EN = document.documentElement.lang !== "fr";
+  const T = window.NC_I18N?.ouvrir || (EN
     ? { q: "Open this board in", app: "The NoteCork app", inst: "Install the NoteCork app", site: "The website", note: "Your choice is kept on this phone." }
-    : { q: "Ouvrir ce mur dans", app: "L'appli NoteCork", inst: "Installer l'appli NoteCork", site: "Le site", note: "Votre choix est gardé sur ce téléphone." };
+    : { q: "Ouvrir ce mur dans", app: "L'appli NoteCork", inst: "Installer l'appli NoteCork", site: "Le site", note: "Votre choix est gardé sur ce téléphone." });
   const get = k => { try { return localStorage.getItem(k); } catch { return null; } };
   const set = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
   const choix = get("nc_ouvrir");

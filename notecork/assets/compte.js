@@ -1,8 +1,8 @@
 // NoteCork : compte facultatif, connexion par code reçu par e-mail. Sert à retrouver ses murs sur tous ses appareils.
 (() => {
   const FN = "https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/notecork";
-  const EN = document.documentElement.lang === "en";
-  const T = EN ? {
+  const LG = document.documentElement.lang, EN = LG !== "fr";
+  const T = window.NC_I18N?.compte || (EN ? {
     btn: "Find my boards on all my devices", moi: "My account", h: "Find your boards everywhere", p: "Optional. Get a code by email: no password, and your boards follow you on every device.",
     em: "Your email", envoyer: "Get my code", codeP: "Type the 6-digit code sent to %s.", code: "Code", ok: "Sign in", autre: "Use another email",
     bad: "Wrong code. Check the email and try again.", exp: "This code has expired. Ask for a new one.", trop: "Too many codes asked. Try again in an hour.",
@@ -16,7 +16,7 @@
     err: "Un problème est survenu. Réessayez.", co: "Connecté avec %s. Vos murs sont gardés dans votre compte.", out: "Se déconnecter",
     suppr: "Supprimer mon compte", supprQ: "Supprimer votre compte ? Vos murs restent en ligne pour les personnes qui ont le lien. Supprimez-les d'abord si vous voulez qu'ils disparaissent.",
     supprOk: "Compte supprimé.", fermer: "Fermer", envoi: "Envoi...", mes: "Mes murs", aucun: "Aucun mur pour l'instant. Choisissez un modèle pour en créer un."
-  };
+  });
   const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
   const set = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} };
   const api = async (o) => { try { const r = await fetch(FN, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(o) }); return await r.json(); } catch { return { err: "reseau" }; } };
@@ -88,12 +88,12 @@
       email = (d.querySelector("#cem").value || "").trim().toLowerCase();
       if (!/^\S+@\S+\.\S+$/.test(email)) return vue(1, T.em);
       btn.disabled = true; btn.textContent = T.envoi;
-      const j = await api({ action: "code_envoyer", email, lang: EN ? "en" : "fr" });
+      const j = await api({ action: "code_envoyer", email, lang: LG });
       return j.envoye ? vue(2) : vue(1, errTxt(j.err));
     }
     if (a === "ok") {
       btn.disabled = true;
-      const j = await api({ action: "code_verifier", email, code: d.querySelector("#ccode").value, lang: EN ? "en" : "fr" });
+      const j = await api({ action: "code_verifier", email, code: d.querySelector("#ccode").value, lang: LG });
       if (!j.session) return vue(2, errTxt(j.err));
       set("nc_session", { t: j.session, email: j.email }); maj(); await sync(); return vue(0);
     }

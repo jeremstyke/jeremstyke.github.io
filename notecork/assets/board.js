@@ -1,8 +1,8 @@
 // NoteCork : page du mur (lecture en direct, ajout, médias, réactions, commentaires, mode classe)
 {
 const FN = "https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/notecork";
-const EN = document.documentElement.lang === "en";
-const L = EN ? {
+const LG = document.documentElement.lang, EN = LG !== "fr"; // autres langues : textes injectés dans window.NC_I18N
+const L = window.NC_I18N?.board || (EN ? {
   connect: "Live board, updated every few seconds", vide: "This board is empty. Add the first sticky note with the + Add button.",
   introuvable: "This board does not exist or has been deleted.", accueil: "Create a board",
   ferme: "Board closed: everyone can read, nobody can add.", ajout: "Sticky note added", attente: "Sent: the board owner will approve it.",
@@ -30,7 +30,7 @@ const L = EN ? {
   nouveaux: "%s nouveau(x) post-it", reponse: "Répondre", vous: "Vous", exporte: "Export téléchargé",
   r: ["J'aime", "J'adore", "Drôle"],
   lPh: "Ajouter un article (ex : lait)", lAdd: "Ajouter", lPanier: "Dans le panier", lVider: "Vider le panier", lVide: "La liste est vide. Ajoutez le premier article juste au-dessus.", lViderQ: "Retirer tous les articles cochés ?"
-};
+});
 const COUL = ["#ffe066", "#ffa8b5", "#a8e6a1", "#9fd3ff", "#ffc078", "#d8c2ff"];
 const $ = (i) => document.getElementById(i);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

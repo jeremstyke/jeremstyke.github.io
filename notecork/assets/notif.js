@@ -1,12 +1,13 @@
-// NoteCork : notifications d'un mur (nouveaux post-it et commentaires), sur Android et ordinateur seulement.
+// NoteCork : notifications d'un mur (nouveaux post-it et commentaires), sur Android et ordinateur, et sur iPhone quand l'appli est installée (iOS 16.4 et plus).
 (() => {
   const FN = "https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/notecork";
-  const EN = document.documentElement.lang === "en";
+  const LG = document.documentElement.lang, EN = LG !== "fr";
   const b = document.getElementById("bNotif");
   const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  if (!b || ios || !("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) return;
-  const T = EN ? { on: "🔔 Notify me", off: "🔕 Notifications on", refus: "Notifications are blocked for this site. Allow them in your browser settings.", ok: "You will be notified of new sticky notes and comments on this board.", stop: "Notifications turned off for this board.", err: "Notifications could not be turned on." }
-    : { on: "🔔 Me prévenir", off: "🔕 Notifications activées", refus: "Les notifications sont bloquées pour ce site. Autorisez-les dans les réglages du navigateur.", ok: "Vous serez prévenu des nouveaux post-it et commentaires de ce mur.", stop: "Notifications coupées pour ce mur.", err: "Impossible d'activer les notifications." };
+  const installe = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  if (!b || (ios && !installe) || !("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) return;
+  const T = window.NC_I18N?.notif || (EN ? { on: "🔔 Notify me", off: "🔕 Notifications on", refus: "Notifications are blocked for this site. Allow them in your browser settings.", ok: "You will be notified of new sticky notes and comments on this board.", stop: "Notifications turned off for this board.", err: "Notifications could not be turned on." }
+    : { on: "🔔 Me prévenir", off: "🔕 Notifications activées", refus: "Les notifications sont bloquées pour ce site. Autorisez-les dans les réglages du navigateur.", ok: "Vous serez prévenu des nouveaux post-it et commentaires de ce mur.", stop: "Notifications coupées pour ce mur.", err: "Impossible d'activer les notifications." });
   const id = () => location.hash.replace(/^#/, "").split(".")[0].toLowerCase();
   const api = async (o) => { try { const r = await fetch(FN, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(o) }); return await r.json(); } catch { return {}; } };
   const get = () => { try { return JSON.parse(localStorage.getItem("nc_notif")) || {}; } catch { return {}; } };
@@ -29,7 +30,7 @@
       const reg = await navigator.serviceWorker.ready;
       let s = await reg.pushManager.getSubscription();
       if (!s) { const { cle } = await api({ action: "push_cle" }); if (!cle) throw 0; s = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(cle) }); }
-      const j = await api({ action: "push_abonner", id: w, sub: s.toJSON(), lang: EN ? "en" : "fr" });
+      const j = await api({ action: "push_abonner", id: w, sub: s.toJSON(), lang: LG });
       if (!j.ok) throw 0;
       window.ncEndpoint = s.endpoint; v[w] = 1; set(v); maj(); dire(T.ok);
     } catch { dire(T.err); }
