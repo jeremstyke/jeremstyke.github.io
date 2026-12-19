@@ -1,5 +1,18 @@
 {
-  "cli": { "version": ">= 16.0.0", "appVersionSource": "remote" },
-  "build": { "production": { "autoIncrement": true } },
-  "submit": { "production": { "ios": {} } }
+  "cli": {
+    "version": ">= 16.0.0",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "production": {
+      "autoIncrement": true
+    }
+  },
+  "submit": {
+    "production": {
+      "ios": {
+        "ascAppId": "6849673246"
+      }
+    }
+  }
 }
