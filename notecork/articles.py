@@ -134,6 +134,118 @@ ARTICLES[("livredor", "fr")] = dict(
 )
 
 
+# Départ d'un collègue : « message de départ collègue », « carte de départ collègue », « mot de départ retraite ».
+ARTICLES[("depart", "fr")] = dict(
+ title="Message de départ pour un collègue : 50 idées et une carte collective en ligne | NoteCork",
+ desc="Quoi écrire pour le départ d'un collègue ? 50 idées de messages (courts, touchants, drôles, retraite) et une carte de départ collective en ligne, gratuite.",
+ h1="Message de départ pour un collègue : 50 idées et une carte collective en ligne",
+ intro="Un collègue s'en va, pour un nouveau poste, une mutation ou la retraite, et il faut trouver les bons mots. Voici 50 idées de messages à adapter, la marche à suivre pour organiser une carte de départ collective en secret, même avec une équipe en télétravail, et des idées pour l'offrir le jour du pot.",
+ faq=[("Que mettre dans un message de départ pour un collègue ?", "Un merci précis (un dossier, un coup de main, sa bonne humeur), un souvenir partagé et un souhait pour la suite. Deux ou trois phrases sincères valent mieux qu'un long texte passe-partout."),
+      ("Comment faire une carte de départ collective quand l'équipe est en télétravail ?", "Créez un mur de départ en ligne et envoyez le lien par mail, Teams, Slack ou WhatsApp. Chacun écrit son mot depuis son téléphone ou son ordinateur, sans compte, et vous offrez le mur le dernier jour."),
+      ("Comment garder la carte secrète ?", "N'envoyez le lien qu'aux participants, jamais sur un canal où se trouve la personne qui part. Vous pouvez aussi demander à valider les messages avant qu'ils s'affichent."),
+      ("Que dire pour un départ à la retraite ?", "Saluez le parcours, racontez un souvenir de travail et parlez de la suite : les projets, le temps retrouvé, la famille. Évitez les blagues sur l'âge, sauf si vous êtes très proches."),
+      ("Peut-on imprimer la carte de départ en ligne ?", "Oui : le mur s'exporte en PDF, que vous pouvez imprimer et glisser avec le cadeau. Le lien reste aussi valable pour que la personne relise les messages quand elle veut.")],
+ article=[
+  ("Pourquoi une carte de départ collective en ligne ?", """
+<p>La carte de départ papier qui passe de bureau en bureau a ses limites : elle n'arrive jamais jusqu'aux collègues en télétravail, elle se retrouve sur le bureau de la personne qui part au mauvais moment, et les derniers à signer n'ont plus que deux centimètres de place pour écrire « Bonne continuation ! ».</p>
+<p>Une carte de départ en ligne règle tout ça. Chacun écrit depuis son téléphone ou son ordinateur, sans manquer de place, et peut ajouter une photo d'un séminaire, d'un pot ou d'une réunion mémorable. Les anciens collègues, déjà partis ailleurs, peuvent aussi laisser un mot, ce qui touche souvent beaucoup.</p>
+<p>Sur un <a href="/fr/">mur de souvenirs NoteCork</a>, les messages s'affichent comme des cartes épinglées, avec les photos en polaroïds. Le jour du départ, vous offrez le lien : la personne garde tous les mots de l'équipe au même endroit, et peut les relire quand elle veut.</p>"""),
+  ("Organiser la carte en secret, étape par étape", """
+<ul>
+<li><b>Créez le mur une à deux semaines avant le départ</b>, avec le prénom dans le titre, par exemple « Merci Nadia ! ». Choisissez le modèle « Départ ».</li>
+<li><b>Envoyez le lien aux bonnes personnes</b> : l'équipe, les services avec qui la personne travaillait, les anciens collègues. Utilisez le partage WhatsApp, le mail ou le chat de l'entreprise, mais jamais un canal où se trouve la personne fêtée.</li>
+<li><b>Relancez une fois</b>, quelques jours avant le pot. Un message du type « Il reste trois jours pour laisser un mot à Nadia » suffit.</li>
+<li><b>Gardez le contrôle</b> : en tant que créateur, vous pouvez valider les messages avant qu'ils s'affichent, corriger le titre ou fermer le mur une fois terminé.</li>
+</ul>
+<p>Si la collecte pour le cadeau se fait en parallèle, mettez simplement le lien de la cagnotte dans un post-it épinglé en haut du mur.</p>"""),
+  ("50 idées de messages de départ pour un collègue", """
+<p>Ces messages sont des points de départ : changez un mot, ajoutez un souvenir précis, et ils deviendront les vôtres.</p>
+<h3>Messages courts et sincères</h3>
+<ul>
+<li>Merci pour tout, l'équipe ne sera plus la même sans toi.</li>
+<li>Tu vas nous manquer, et ta bonne humeur encore plus.</li>
+<li>Bravo pour ce nouveau départ, tu le mérites.</li>
+<li>Merci pour ta patience et tes explications, toujours.</li>
+<li>Bonne route, et reste en contact !</li>
+<li>Ce fut un vrai plaisir de travailler avec toi.</li>
+<li>On garde ta tasse, au cas où tu reviendrais.</li>
+<li>Merci d'avoir rendu les lundis plus faciles.</li>
+<li>Plein de réussite pour la suite, on n'en doute pas.</li>
+<li>Pars tranquille, on prend le relais (on va essayer).</li>
+</ul>
+<h3>Messages plus touchants</h3>
+<ul>
+<li>Merci de m'avoir si bien accueilli à mon arrivée, je ne l'ai jamais oublié.</li>
+<li>Tu as été un collègue, puis un ami. Ça, ça ne s'arrête pas avec un départ.</li>
+<li>J'ai appris énormément à tes côtés, merci de ta générosité.</li>
+<li>Ton calme dans les moments de rush va nous manquer plus que tu ne le crois.</li>
+<li>Merci pour tous les cafés, les fous rires et les conseils.</li>
+<li>Ta nouvelle équipe a beaucoup de chance, j'espère qu'elle le sait.</li>
+<li>Tu laisses une trace, et pas seulement sur la machine à café.</li>
+<li>Merci d'avoir cru en moi quand je doutais.</li>
+<li>On a traversé de sacrés dossiers ensemble, je suis fier de ce qu'on a fait.</li>
+<li>Prends soin de toi, et n'oublie pas de faire des pauses, cette fois.</li>
+</ul>
+<h3>Messages drôles</h3>
+<ul>
+<li>Qui va maintenant réparer l'imprimante ?</li>
+<li>Tu pars avec les codes du wifi ? Il faut qu'on parle.</li>
+<li>Félicitations, tu échappes enfin à nos réunions du lundi.</li>
+<li>Promets-nous de ne pas dire à ta nouvelle équipe qu'on était les meilleurs. Ils seraient jaloux.</li>
+<li>On va enfin pouvoir récupérer ta place de parking.</li>
+<li>Merci pour toutes les réponses à « tu as deux minutes ? ». Ce n'était jamais deux minutes.</li>
+<li>Ton nouveau bureau a-t-il aussi une plante que personne n'arrose ?</li>
+<li>Tu pars, mais tes post-it restent. Ils sont partout.</li>
+<li>Bon courage à tes nouveaux collègues pour suivre ton rythme.</li>
+<li>Si tu t'ennuies, il nous reste quelques tableurs à corriger.</li>
+</ul>
+<h3>Pour un départ à la retraite</h3>
+<ul>
+<li>Bravo pour ce beau parcours, et place au temps pour vous.</li>
+<li>Merci pour toutes ces années de travail et de transmission.</li>
+<li>Profitez de chaque matin sans réveil, vous l'avez bien mérité.</li>
+<li>Vos conseils resteront dans nos têtes longtemps.</li>
+<li>Que cette nouvelle vie soit pleine de voyages, de jardin et de petits-enfants.</li>
+<li>Vous partez avec notre admiration et notre affection.</li>
+<li>Une page se tourne, et la suivante s'annonce passionnante.</li>
+<li>Merci d'avoir été la mémoire de la maison, on vous appellera pour les vieux dossiers.</li>
+<li>Bonne retraite, et pensez à nous de temps en temps un lundi matin.</li>
+<li>Vous avez montré l'exemple, à nous de continuer.</li>
+</ul>
+<h3>Pour un manager ou un responsable</h3>
+<ul>
+<li>Merci d'avoir toujours défendu l'équipe.</li>
+<li>Vous nous avez fait confiance, et ça a tout changé.</li>
+<li>Merci pour votre écoute, même les jours chargés.</li>
+<li>On a beaucoup grandi grâce à vous.</li>
+<li>Votre porte était toujours ouverte, et ça comptait énormément.</li>
+<li>Merci pour les objectifs ambitieux, et pour l'aide pour les atteindre.</li>
+<li>Vous laissez une équipe soudée, c'est votre plus belle réussite.</li>
+<li>Bonne chance dans ce nouveau défi, ils ont de la chance de vous avoir.</li>
+<li>Merci d'avoir fêté chaque réussite, même les petites.</li>
+<li>On essaiera de garder le cap que vous avez tracé.</li>
+</ul>"""),
+  ("Le jour du pot : offrir le mur", """
+<p>Le moment de la remise compte autant que les messages. Quelques idées qui marchent bien :</p>
+<ul>
+<li><b>Le diaporama</b> : lancez-le sur l'écran de la salle de réunion pendant le pot. Les photos et les mots défilent un par un, et tout le monde se retrouve à rire ou à s'émouvoir ensemble.</li>
+<li><b>La carte avec QR code</b> : imprimez la carte prête à l'emploi de NoteCork et glissez-la dans le cadeau. La personne la scanne et découvre le mur.</li>
+<li><b>Le PDF</b> : exportez le mur en PDF pour en garder une version papier.</li>
+<li><b>Le lien en message</b> : pour un départ à distance, envoyez simplement le lien le dernier jour, avec un mot de toute l'équipe.</li>
+</ul>
+<p>Le mur reste en ligne après le départ : la personne peut le relire dans six mois, un soir de nostalgie. Si l'équipe veut y ajouter des vidéos, le Premium (4,99 € une seule fois pour ce mur) les débloque.</p>"""),
+  ("Les petites erreurs à éviter", """
+<ul>
+<li><b>Le message générique</b> : « Bonne continuation » seul ne dit rien. Ajoutez toujours un détail qui vous est propre.</li>
+<li><b>Les blagues qui piquent</b> : ce qui fait rire à la machine à café peut blesser par écrit, surtout si le départ n'est pas souhaité.</li>
+<li><b>Les sujets sensibles</b> : on évite les remarques sur la direction, le salaire ou les raisons du départ.</li>
+<li><b>La relance oubliée</b> : sans rappel, beaucoup de collègues remettent à plus tard et oublient.</li>
+</ul>
+<p>Le même principe marche pour d'autres moments : un <a href="../mur-anniversaire-messages-photos/">mur d'anniversaire</a> pour un collègue qui fête ses 40 ans, ou un <a href="../livre-d-or-mariage-en-ligne/">livre d'or en ligne</a> pour le mariage d'un membre de l'équipe.</p>"""),
+ ],
+)
+
+
 def appliquer(GUIDES):
     for g in GUIDES:
         for k in ("fr", "en"):

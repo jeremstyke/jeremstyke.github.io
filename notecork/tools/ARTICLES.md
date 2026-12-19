@@ -12,7 +12,7 @@ Positionnement : NoteCork est le « mur de souvenirs » (mariage, anniversaire, 
 
 ## Liste (dans l'ordre)
 - [x] livredor : livre d'or de mariage, 60 idées de messages (19 déc 2026)
-- [ ] depart : message de départ d'un collègue, carte de départ collective, mot pour un départ à la retraite
+- [x] depart : message de départ d'un collègue, carte de départ collective, mot pour un départ à la retraite (19 déc 2026)
 - [ ] hommage : mur en hommage à un proche, livre de condoléances en ligne, messages de condoléances (ton très respectueux)
 - [ ] anniv : messages d'anniversaire, carte d'anniversaire collective en ligne
 - [ ] bebe : messages pour une naissance, souvenirs de bébé à partager en famille

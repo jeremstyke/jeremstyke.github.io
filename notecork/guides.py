@@ -192,6 +192,24 @@ GUIDES = [
    etapes=[("Create the board", "Tap the button below."), ("Turn on approval", "In the board settings."), ("Share the link", "On your school platform, by email or with a QR code.")],
    idees=["A museum visit", "A field trip", "An end of year day out", "A school trip abroad"],
    faq=[("Can students post without checks?", "Not if you turn on approval: each note waits for your OK."), ("Is the board on Google?", "No, boards are not indexed.")])),
+ dict(id="depart", modele="depart", fr=dict(
+   slug="message-depart-collegue", title="Message de départ pour un collègue : idées et carte collective | NoteCork",
+   desc="Message de départ pour un collègue : idées de mots et une carte de départ collective en ligne.",
+   h1="Message de départ pour un collègue",
+   intro="Réunissez les mots de toute l'équipe sur un seul mur de départ.",
+   pourquoi=["Toute l'équipe participe, même en télétravail", "Messages, photos et souvenirs", "Aucun compte pour les participants", "Export en PDF à offrir"],
+   etapes=[("Créez le mur de départ", "Touchez le bouton ci-dessous et mettez le prénom du collègue dans le titre."), ("Envoyez le lien en secret", "Par mail, Teams, Slack ou WhatsApp."), ("Offrez le mur", "Le jour du pot, partagez le lien ou projetez le diaporama.")],
+   idees=["Un départ à la retraite", "Une mutation ou un nouveau poste", "La fin d'un stage ou d'une alternance", "Un congé maternité ou parental"],
+   faq=[("Le collègue peut-il voir le mur avant ?", "Seulement s'il a le lien. Ne le lui envoyez que le jour du départ.")]),
+  en=dict(
+   slug="farewell-card-colleague", title="Farewell message for a colleague: ideas and group card | NoteCork",
+   desc="Farewell message ideas for a colleague and a free online group card the whole team can sign, with photos.",
+   h1="A farewell card for a colleague",
+   intro="Gather the whole team's messages on one farewell board, then give it on the last day.",
+   pourquoi=["The whole team joins, even remote", "Messages, photos and memories", "No account for participants", "Export to PDF to give"],
+   etapes=[("Create the board", "Tap the button below and put your colleague's name in the title."), ("Send the link secretly", "By email, Teams, Slack or WhatsApp."), ("Give the board", "On the last day, share the link or show the slideshow.")],
+   idees=["A retirement", "A move to a new job", "The end of an internship", "Parental leave"],
+   faq=[("Can my colleague see the board before?", "Only with the link. Send it on the last day.")])),
 ]
 
 # Textes communs des pages guides
