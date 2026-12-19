@@ -14,7 +14,8 @@ const L = EN ? {
   suppr: "Delete this sticky note?", supprMur: "Delete this whole board for everyone? This cannot be undone.", supprimeMur: "Board deleted.",
   lien: "Link sent by email.", ytb: "YouTube video", ytb2: "Tap to watch", ouvrir: "Open the link", anon: "Anonymous",
   nouveaux: "%s new sticky note(s)", reponse: "Reply", vous: "You", exporte: "Export downloaded",
-  r: ["Like", "Love", "Funny"]
+  r: ["Like", "Love", "Funny"],
+  lPh: "Add an item (e.g. milk)", lAdd: "Add", lPanier: "In the cart", lVider: "Clear the cart", lVide: "The list is empty. Add the first item above.", lViderQ: "Remove all checked items?"
 } : {
   connect: "Mur en direct, mis à jour toutes les quelques secondes", vide: "Ce mur est vide. Ajoutez le premier post-it avec le bouton + Ajouter.",
   introuvable: "Ce mur n'existe pas ou a été supprimé.", accueil: "Créer un mur",
@@ -27,7 +28,8 @@ const L = EN ? {
   suppr: "Supprimer ce post-it ?", supprMur: "Supprimer tout ce mur pour tout le monde ? C'est définitif.", supprimeMur: "Mur supprimé.",
   lien: "Lien envoyé par e-mail.", ytb: "Vidéo YouTube", ytb2: "Toucher pour regarder", ouvrir: "Ouvrir le lien", anon: "Anonyme",
   nouveaux: "%s nouveau(x) post-it", reponse: "Répondre", vous: "Vous", exporte: "Export téléchargé",
-  r: ["J'aime", "J'adore", "Drôle"]
+  r: ["J'aime", "J'adore", "Drôle"],
+  lPh: "Ajouter un article (ex : lait)", lAdd: "Ajouter", lPanier: "Dans le panier", lVider: "Vider le panier", lVide: "La liste est vide. Ajoutez le premier article juste au-dessus.", lViderQ: "Retirer tous les articles cochés ?"
 };
 const COUL = ["#ffe066", "#ffa8b5", "#a8e6a1", "#9fd3ff", "#ffc078", "#d8c2ff"];
 const $ = (i) => document.getElementById(i);
@@ -81,6 +83,7 @@ function afficher() {
   $("add").disabled = M.ferme && !M.admin;
   document.querySelectorAll(".admin").forEach((e) => (e.hidden = !M.admin));
   $("mLibre").classList.toggle("on", vue === "libre"); $("mCols").classList.toggle("on", vue === "cols");
+  const li = vue === "liste"; ["mLibre", "mCols", "zMoins", "zPlus", "add"].forEach((k) => $(k).toggleAttribute("data-liste", li)); document.body.classList.toggle("modeListe", li);
   dessiner();
 }
 function lien(t) {
@@ -105,8 +108,22 @@ function carte(n, libre, W, H) {
 ${media(n.media)}${l}<p${mod ? ' contenteditable="true" spellcheck="false"' : ""}>${esc(txt)}</p><small>${n.ok ? "" : esc(L.attenteN) + " · "}${esc(n.a || (M.anon ? L.anon : ""))}</small>
 <div class="act">${R.map(([k, e], i) => `<button type="button" data-k="${k}" class="${mine[k] ? "on" : ""}" aria-label="${esc(L.r[i])}">${e}${re[k] || ""}</button>`).join("")}<button type="button" data-k="c" aria-label="${esc(L.coms)}">💬${nc || ""}</button>${mod ? `<button type="button" data-k="x" class="x" aria-label="✕">✕</button>` : ""}</div></article>`;
 }
+/* 19 déc 2026 (Jeremy) : vrai mode liste de courses, avec cases à cocher, partagé en direct */
+function ligneListe(n) {
+  return `<li data-id="${n.id}" class="${n.col ? "pris" : ""}${n.neuf ? " neuf" : ""}"><label><input type="checkbox"${n.col ? " checked" : ""}${M.ferme && !M.admin ? " disabled" : ""}><span>${esc(n.t)}</span></label>${n.a && !M.anon ? `<small>${esc(n.a)}</small>` : ""}${M.ferme && !M.admin ? "" : `<button type="button" class="lx" aria-label="✕">✕</button>`}</li>`;
+}
+function dessinerListe() {
+  mur.classList.remove("cols"); mur.classList.add("modeL"); mur.style.zoom = 1;
+  const a = notes.filter((n) => !n.col), p = notes.filter((n) => n.col);
+  const ferme = M.ferme && !M.admin;
+  mur.innerHTML = `<div class="lc">${ferme ? "" : `<form class="lf" id="lForm"><input id="lTxt" maxlength="120" placeholder="${esc(L.lPh)}" aria-label="${esc(L.lPh)}" autocomplete="off"><button class="btn acc" type="submit">${esc(L.lAdd)}</button></form>`}
+${a.length || p.length ? "" : `<p class="lvide">${esc(L.lVide)}</p>`}<ul class="ll">${a.map(ligneListe).join("")}</ul>
+${p.length ? `<div class="lp"><h3>${esc(L.lPanier)} (${p.length})</h3>${ferme ? "" : `<button type="button" class="btn l" id="lVider">${esc(L.lVider)}</button>`}</div><ul class="ll">${p.map(ligneListe).join("")}</ul>` : ""}</div>`;
+}
 function dessiner() {
   if (!M) return;
+  if (vue === "liste") { const f = document.activeElement?.id === "lTxt", v = f ? $("lTxt").value : ""; dessinerListe(); if (f) { $("lTxt").value = v; $("lTxt").focus(); } notes.forEach((n) => delete n.neuf); return; }
+  mur.classList.remove("modeL");
   const libre = vue === "libre";
   mur.classList.toggle("cols", !libre); mur.style.zoom = zoom; mur.style.setProperty("--n", M.cols.length);
   if (!notes.length && libre) { mur.innerHTML = `<div class="vide">${esc(L.vide)}</div>`; }
@@ -117,6 +134,33 @@ function dessiner() {
   const att = notes.filter((n) => !n.ok).length;
   $("bValider").hidden = !M.admin || !att; $("bValider").textContent = L.valider + " (" + att + ")";
 }
+/* mode liste : ajouter, cocher, retirer */
+mur.addEventListener("submit", async (e) => {
+  if (e.target.id !== "lForm") return; e.preventDefault();
+  const t = $("lTxt").value.trim(); if (!t) return; $("lTxt").value = "";
+  const tmp = { id: -Date.now(), t, a: lsGet("nc_nom", ""), c: 2, col: 0, ok: true, re: {} }; notes.push(tmp); dessiner();
+  const j = await api({ action: "ajouter", moi: window.ncEndpoint, id: ID, admin: ADMIN, t, a: tmp.a, c: 2, col: 0, x: 0.1, y: 0.1, r: 0 });
+  if (j.cle) { cles[j.id] = j.cle; lsSet("nc_cles", cles); } else toast(j.err === "trop" ? L.trop : j.err === "plein" ? L.plein : L.err);
+  maj = ""; charger(true);
+});
+mur.addEventListener("change", async (e) => {
+  const c = e.target.closest(".ll input[type=checkbox]"); if (!c) return;
+  const n = notes.find((o) => o.id === +c.closest("li").dataset.id); if (!n || n.id < 0) return;
+  n.col = c.checked ? 1 : 0; dessiner();
+  await api({ action: "bouger", id: ID, note: n.id, x: n.x || 0.1, y: n.y || 0.1, col: n.col, cle: cles[n.id], admin: ADMIN }); maj = "";
+});
+mur.addEventListener("click", async (e) => {
+  if (e.target.id === "lVider") {
+    if (!confirm(L.lViderQ)) return;
+    const p = notes.filter((n) => n.col && n.id > 0); notes = notes.filter((n) => !n.col); dessiner();
+    for (const n of p) await api({ action: "suppr", id: ID, note: n.id, cle: cles[n.id], admin: ADMIN });
+    maj = ""; return;
+  }
+  const x = e.target.closest(".ll .lx"); if (!x) return;
+  const id = +x.closest("li").dataset.id; if (id < 0) return;
+  notes = notes.filter((o) => o.id !== id); dessiner();
+  await api({ action: "suppr", id: ID, note: id, admin: ADMIN, cle: cles[id] }); maj = "";
+});
 /* clics sur les post-it */
 mur.addEventListener("click", async (e) => {
   const img = e.target.closest("img[data-grand]"); if (img) { $("grandImg").src = img.src; $("grand").showModal(); return; }

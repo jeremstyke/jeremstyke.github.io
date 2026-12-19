@@ -151,7 +151,7 @@ Deno.serve(async (req) => {
         if ((await compte("nc_walls", ip, 864e5)) >= MAX_MURS_JOUR) return out({ err: "trop" }, 429);
         const lang = b.lang === "en" ? "en" : "fr";
         const cols = (Array.isArray(b.cols) ? b.cols : []).slice(0, 6).map((c: unknown) => ligne(c, 40)).filter(Boolean);
-        const w = { id: jeton(8), admin: jeton(24), titre: ligne(b.titre, 80) || (lang === "en" ? "My board" : "Mon mur"), modele: ligne(b.modele, 20), mode: b.mode === "cols" ? "cols" : "libre", cols: cols.length ? cols : ["1", "2", "3"], lang, ip_hash: ip, email: null as string | null };
+        const w = { id: jeton(8), admin: jeton(24), titre: ligne(b.titre, 80) || (lang === "en" ? "My board" : "Mon mur"), modele: ligne(b.modele, 20), mode: ["cols", "liste"].includes(b.mode) ? b.mode : "libre", cols: cols.length ? cols : ["1", "2", "3"], lang, ip_hash: ip, email: null as string | null };
         const em = ligne(b.email, 200).toLowerCase();
         if (em && EMAIL.test(em)) w.email = em;
         const { error } = await sb.from("nc_walls").insert(w);
@@ -213,7 +213,7 @@ Deno.serve(async (req) => {
         if (b.action === "bouger") {
           if (w.ferme && !adm) return out({ err: "ferme" }, 403);
           await sb.from("nc_notes").update({ x: num(b.x, 0, 0.95, 0.1), y: num(b.y, 0, 0.98, 0.1), col: num(b.col, 0, 5, 0) | 0 }).eq("id", n.id);
-        } else if (!adm && !auteur) return out({ err: "interdit" }, 403);
+        } else if (!adm && !auteur && !(w.mode === "liste" && !w.ferme)) return out({ err: "interdit" }, 403); // liste de courses : tout le monde peut retirer un article
         else if (b.action === "modifier") await sb.from("nc_notes").update({ t: court(b.t, 1000) }).eq("id", n.id);
         else {
           const { data: m } = await sb.from("nc_notes").select("media").eq("id", n.id).maybeSingle();
@@ -258,7 +258,7 @@ Deno.serve(async (req) => {
         const s = b.set || {}, up: Record<string, unknown> = { updated_at: new Date().toISOString() };
         for (const k of ["moder", "ferme", "anon"]) if (typeof s[k] === "boolean") up[k] = s[k];
         if (typeof s.titre === "string") up.titre = ligne(s.titre, 80) || w.titre;
-        if (s.mode === "cols" || s.mode === "libre") up.mode = s.mode;
+        if (["cols", "libre", "liste"].includes(s.mode)) up.mode = s.mode;
         if (Array.isArray(s.cols)) { const c = s.cols.slice(0, 6).map((x: unknown) => ligne(x, 40)).filter(Boolean); if (c.length) up.cols = c; }
         await sb.from("nc_walls").update(up).eq("id", w.id);
         return out({ ok: true });

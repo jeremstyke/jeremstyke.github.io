@@ -47,7 +47,7 @@ T = {
  ),
 }
 MODELES = {
- "fr": [("courses","Liste de courses","Toute la maison ajoute ce qu'il manque","Liste de courses",["À acheter","Dans le panier","Pour la prochaine fois"],"cols",2),
+ "fr": [("courses","Liste de courses","Toute la maison ajoute ce qu'il manque, on coche en magasin","Liste de courses",["À acheter","Dans le panier"],"liste",2),
         ("repas","Repas de la semaine","Menus et courses à prévoir","Repas de la semaine",["Menus","Courses à faire","Recettes"],"cols",4),
         ("anniv","Anniversaire","Messages, photos et vidéos pour fêter quelqu'un","Joyeux anniversaire !",["Messages","Photos","Vidéos"],"libre",0),
         ("vacances","Vacances en famille","Avant, pendant, après le voyage","Nos vacances",["À prévoir","Sur place","Photos et vidéos"],"cols",3),
@@ -59,7 +59,7 @@ MODELES = {
         ("reunion","Bilan de réunion","Ce qui marche, à améliorer, actions","Bilan de réunion",["Ce qui marche","À améliorer","Actions"],"cols",3),
         ("sortie","Sortie de classe","Idées, infos pratiques, décidé","Sortie de classe",["Idées","Infos pratiques","Décidé"],"cols",0),
         ("vide","Mur vide","Partir de zéro","Mon mur",["Colonne 1","Colonne 2","Colonne 3"],"libre",5)],
- "en": [("shopping","Shopping list","Everyone at home adds what's missing","Shopping list",["To buy","In the cart","For next time"],"cols",2),
+ "en": [("shopping","Shopping list","Everyone at home adds what's missing, tick it off in store","Shopping list",["To buy","In the cart"],"liste",2),
         ("meals","Weekly meals","Menus and groceries to plan","Weekly meals",["Menus","Groceries","Recipes"],"cols",4),
         ("birthday","Birthday","Messages, photos and videos to celebrate someone","Happy birthday!",["Messages","Photos","Videos"],"libre",0),
         ("holiday","Family holiday","Before, during and after the trip","Our holiday",["To plan","On the trip","Photos and videos"],"cols",3),
@@ -94,7 +94,7 @@ def head(t, titre, desc, url, alt, extra=""):
 <meta property="og:image" content="{BASE}/assets/og-{t['lang']}.png"><meta property="og:image:alt" content="NoteCork"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{pre}assets/app.css?v=4">
+<link rel="stylesheet" href="{pre}assets/app.css?v=6">
 </head>
 """
 
@@ -292,7 +292,7 @@ def board(k):
 <div id="toast" role="status" hidden></div>
 <script src="{'../' * (t['dir'].count('/') + 1)}assets/ouvrir.js?v=1"></script>
 <script src="{'../' * (t['dir'].count('/') + 1)}assets/compte.js?v=3"></script>
-<script src="{'../' * (t['dir'].count('/') + 1)}assets/board.js?v=6"></script>
+<script src="{'../' * (t['dir'].count('/') + 1)}assets/board.js?v=8"></script>
 <script src="{'../' * (t['dir'].count('/') + 1)}assets/notif.js?v=1"></script>
 </body>
 </html>
