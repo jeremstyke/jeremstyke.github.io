@@ -2,11 +2,11 @@
 // Même lien et même serveur que le site : « vu » est envoyé à l'ouverture, les envies se lisent et s'écrivent pareil.
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
-import { KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { Image, KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { IDEES } from "../lib/idees";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { abo, rappelOk } from "../lib/api";
-import { decoderResultat, enviesLire, enviesMaj, partenairesEnvies, Produit, vu } from "../lib/api";
+import { abo, inscrire, rappelOk } from "../lib/api";
+import { decoderResultat, enviesLire, enviesMaj, partenairesBudget, partenairesEnvies, Produit, vu } from "../lib/api";
 import { CarteEnvie } from "../lib/envie";
 import { garderPrenom } from "../lib/stock";
 import { C } from "../lib/theme";
@@ -19,12 +19,16 @@ export default function Resultat() {
   const [ouvert, setOuvert] = useState(false);
   const [siennes, setSiennes] = useState<string[]>([]);
   const [prods, setProds] = useState<(Produit | null)[]>([]);
+  const [boutiques, setBoutiques] = useState<Produit[]>([]);
   const [mes, setMes] = useState("");
   const [msg, setMsg] = useState("");
   const [encours, setEncours] = useState(false);
   const [rap, setRap] = useState<"" | "encours" | "ok" | "err">("");
   const [nlCk, setNlCk] = useState(false);
-  const [nl, setNl] = useState<"" | "encours" | "ok" | "err" | "deja">("");
+  const [nl, setNl] = useState<"" | "encours" | "ok" | "err" | "deja" | "mail">("");
+  // 19 déc 2026 (Jeremy) : un participant sans e-mail (tirage fait dans l'appli) donne le sien ici
+  const [mail, setMail] = useState(""), [demandeMail, setDemandeMail] = useState(false), [mailNl, setMailNl] = useState("");
+  const mailOk = (x: string) => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(x.trim());
   const pk = p ? String(p) : "";
   const jours = o && o.d ? Math.round((new Date(o.d + "T12:00").getTime() - Date.now()) / 864e5) : -1;
   const avecRappel = !!pk && !!o && o.t !== "ange" && jours >= 3;
@@ -34,13 +38,26 @@ export default function Resultat() {
     AsyncStorage.getItem("qoaq_nl").then((v) => { if (v === "1") setNl("deja"); }).catch(() => {});
   }, [pk]);
   const demanderRappel = async () => {
+    if (demandeMail && !mailOk(mail)) return;
     setRap("encours");
-    if (nlCk) abo(pk).then((y: any) => { if (y && y.ok) AsyncStorage.setItem("qoaq_nl", "1").catch(() => {}); }).catch(() => {});
-    try { const x: any = await rappelOk(pk); if (x && x.ok) { setRap("ok"); AsyncStorage.setItem("qoaq_rappel_" + pk, "1").catch(() => {}); } else setRap("err"); } catch { setRap("err"); }
+    try {
+      const x: any = await rappelOk(pk, demandeMail ? mail.trim() : "");
+      if (x && x.ok) {
+        setRap("ok"); AsyncStorage.setItem("qoaq_rappel_" + pk, "1").catch(() => {});
+        if (nlCk) abo(pk).then((y: any) => { if (y && y.ok) AsyncStorage.setItem("qoaq_nl", "1").catch(() => {}); }).catch(() => {});
+      } else if (x && x.raison === "email") { setDemandeMail(true); setRap(""); }
+      else setRap("err");
+    } catch { setRap("err"); }
   };
   const sInscrire = async () => {
+    if (nl === "mail") {
+      if (!mailOk(mailNl)) return;
+      setNl("encours");
+      try { const x: any = await inscrire(mailNl.trim()); setNl(x && x.ok ? "ok" : "err"); if (x && x.ok) AsyncStorage.setItem("qoaq_nl", "1").catch(() => {}); } catch { setNl("err"); }
+      return;
+    }
     setNl("encours");
-    try { const x: any = await abo(pk); if (x && x.ok) { setNl("ok"); AsyncStorage.setItem("qoaq_nl", "1").catch(() => {}); } else setNl("err"); } catch { setNl("err"); }
+    try { const x: any = await abo(pk); if (x && x.ok) { setNl("ok"); AsyncStorage.setItem("qoaq_nl", "1").catch(() => {}); } else setNl("mail"); } catch { setNl("err"); }
   };
   const ange = o?.t === "ange";
   const avecEnvies = false; // 19 déc 2026 (Jeremy) : liste d'envies retirée
@@ -63,6 +80,7 @@ export default function Resultat() {
     setOuvert(true);
     if (p) vu(String(p)).catch(() => {});
     if (avecEnvies) lire();
+    if (o && o.t !== "ange") partenairesBudget(parseInt(o.b || "", 10) || 20).then(setBoutiques).catch(() => {});
   }
 
   async function enregistrer() {
@@ -138,6 +156,21 @@ export default function Resultat() {
             <Pressable accessibilityRole="link" onPress={() => Linking.openURL(`https://www.amazon.fr/s?k=${encodeURIComponent("idée cadeau")}&rh=p_36%3A${Math.max(1, Math.round(bud * 0.6)) * 100}-${bud * 100}&tag=quioffreaqui-21`)} style={{ marginTop: 8 }}>
               <Text style={{ color: C.vert, fontWeight: "700", textDecorationLine: "underline" }}>Voir plus d'idées à {bud} € sur Amazon</Text>
             </Pressable>
+            {boutiques.length ? (
+              <View style={{ marginTop: 16 }}>
+                <Text style={[s.lab, { fontSize: 16 }]}>Chez nos boutiques partenaires</Text>
+                {boutiques.map((x, k) => (
+                  <Pressable key={k} accessibilityRole="link" onPress={() => Linking.openURL(x.u)} style={{ flexDirection: "row", alignItems: "center", gap: 10, backgroundColor: C.panneau, borderRadius: 12, padding: 8, marginTop: 8 }}>
+                    <Image source={{ uri: x.i }} style={{ width: 56, height: 56, borderRadius: 8, backgroundColor: C.blanc }} />
+                    <View style={{ flex: 1 }}>
+                      <Text numberOfLines={2} style={{ fontSize: 14, color: C.encre, fontWeight: "700" }}>{x.t}</Text>
+                      <Text style={{ fontSize: 13, color: C.doux }}>{x.m}, {String(x.p).replace(".", ",")} €</Text>
+                    </View>
+                    <Text style={{ color: C.vert, fontWeight: "800", fontSize: 15, paddingHorizontal: 6 }}>Voir</Text>
+                  </Pressable>
+                ))}
+              </View>
+            ) : null}
           </View>
         ) : null}
           {ouvert && avecRappel ? (
@@ -150,14 +183,21 @@ export default function Resultat() {
                   <Text style={{ flex: 1, fontSize: 14, color: "#46524e" }}>Et me prévenir pour Noël 2027, avec vos idées cadeaux (2 e-mails par mois au plus, désinscription en un clic)</Text>
                 </Pressable>
               ) : null}
-              <Bouton titre={rap === "ok" ? "Rappel prévu ✓" : rap === "encours" ? "Un instant..." : rap === "err" ? "Réessayer" : "Me le rappeler par e-mail"} desactive={rap === "ok" || rap === "encours"} onPress={demanderRappel} />
+              {demandeMail ? (
+                <TextInput value={mail} onChangeText={setMail} editable={rap !== "ok"} autoFocus keyboardType="email-address" autoCapitalize="none" autoCorrect={false} textContentType="emailAddress" placeholder="Ton e-mail" placeholderTextColor="#94a39d" style={s.mail} />
+              ) : null}
+              <Bouton titre={rap === "ok" ? "Rappel prévu ✓" : rap === "encours" ? "Un instant..." : rap === "err" ? "Réessayer" : demandeMail ? "Recevoir le rappel" : "Me le rappeler par e-mail"} desactive={rap === "ok" || rap === "encours" || (demandeMail && !mailOk(mail))} onPress={demanderRappel} />
             </View>
           ) : null}
           {ouvert && !avecRappel && pk && nl !== "deja" ? (
             <View style={{ marginTop: 14, padding: 14, backgroundColor: "#eef5f1", borderWidth: 1, borderColor: "#cfe3d8", borderRadius: 14 }}>
               <Text style={{ fontSize: 16, fontWeight: "800", color: C.encre }}>🎄 On te prévient pour Noël 2027 ?</Text>
               <Text style={{ fontSize: 15, color: C.encre, marginTop: 4, marginBottom: 10 }}>Un rappel l'an prochain pour refaire le tirage en 2 minutes, et nos meilleures idées cadeaux avant les fêtes. Pas plus de 2 e-mails par mois, désinscription en un clic.</Text>
-              <Bouton titre={nl === "ok" ? "C'est noté, merci !" : nl === "encours" ? "Inscription..." : nl === "err" ? "Réessayer" : "Oui, préviens-moi"} desactive={nl === "ok" || nl === "encours"} onPress={sInscrire} />
+              {nl === "mail" ? (
+                <TextInput value={mailNl} onChangeText={setMailNl} autoFocus keyboardType="email-address" autoCapitalize="none" autoCorrect={false} textContentType="emailAddress" placeholder="Ton e-mail" placeholderTextColor="#94a39d" style={s.mail} />
+              ) : null}
+              {nl === "ok" && mailNl ? <Text style={{ fontSize: 14, color: C.encre, marginBottom: 8 }}>Regarde tes e-mails : un clic pour confirmer ton inscription.</Text> : null}
+              <Bouton titre={nl === "ok" ? "C'est noté, merci !" : nl === "encours" ? "Inscription..." : nl === "err" ? "Réessayer" : nl === "mail" ? "M'inscrire" : "Oui, préviens-moi"} desactive={nl === "ok" || nl === "encours" || (nl === "mail" && !mailOk(mailNl))} onPress={sInscrire} />
             </View>
           ) : null}
 
@@ -190,5 +230,6 @@ const s = StyleSheet.create({
   titre2: { fontSize: 17, fontWeight: "800", color: C.encre, textAlign: "center" },
   sous: { fontSize: 15, color: C.doux, textAlign: "center" },
   lab: { fontSize: 17, fontWeight: "800", color: C.encre, marginBottom: 4 },
+  mail: { backgroundColor: "#fff", borderWidth: 1, borderColor: "#cfe3d8", borderRadius: 12, padding: 12, fontSize: 16, color: C.encre, marginBottom: 10 },
   zone: { minHeight: 110, backgroundColor: C.panneau, borderRadius: 12, padding: 12, fontSize: 16, color: C.encre, textAlignVertical: "top" },
 });
