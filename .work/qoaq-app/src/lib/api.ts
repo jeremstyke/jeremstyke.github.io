@@ -86,6 +86,8 @@ export async function partenaires(idees: { titre: string; recherche: string }[],
 
 // 19 déc 2026 : liens reçus (WhatsApp, SMS, e-mail) ouverts directement dans l'appli.
 export const vu = (p: string) => post(FN, { action: "vu", p });
+export const rappelOk = (p: string) => post(FN, { action: "rappel_ok", p });
+export const abo = (p: string) => post(FN, { action: "abo", p });
 export const enviesLire = (p: string) => post(FN, { action: "envies_lire", p });
 export const enviesMaj = (p: string, items: string[]) => post(FN, { action: "envies_maj", p, items });
 export const listeLire = (id: string) => post(FN, { action: "wl_lire", id });

@@ -4,6 +4,8 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { IDEES } from "../lib/idees";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { abo, rappelOk } from "../lib/api";
 import { decoderResultat, enviesLire, enviesMaj, partenairesEnvies, Produit, vu } from "../lib/api";
 import { CarteEnvie } from "../lib/envie";
 import { garderPrenom } from "../lib/stock";
@@ -20,6 +22,26 @@ export default function Resultat() {
   const [mes, setMes] = useState("");
   const [msg, setMsg] = useState("");
   const [encours, setEncours] = useState(false);
+  const [rap, setRap] = useState<"" | "encours" | "ok" | "err">("");
+  const [nlCk, setNlCk] = useState(false);
+  const [nl, setNl] = useState<"" | "encours" | "ok" | "err" | "deja">("");
+  const pk = p ? String(p) : "";
+  const jours = o && o.d ? Math.round((new Date(o.d + "T12:00").getTime() - Date.now()) / 864e5) : -1;
+  const avecRappel = !!pk && !!o && o.t !== "ange" && jours >= 3;
+  useEffect(() => {
+    if (!pk) return;
+    AsyncStorage.getItem("qoaq_rappel_" + pk).then((v) => { if (v === "1") setRap("ok"); }).catch(() => {});
+    AsyncStorage.getItem("qoaq_nl").then((v) => { if (v === "1") setNl("deja"); }).catch(() => {});
+  }, [pk]);
+  const demanderRappel = async () => {
+    setRap("encours");
+    if (nlCk) abo(pk).then((y: any) => { if (y && y.ok) AsyncStorage.setItem("qoaq_nl", "1").catch(() => {}); }).catch(() => {});
+    try { const x: any = await rappelOk(pk); if (x && x.ok) { setRap("ok"); AsyncStorage.setItem("qoaq_rappel_" + pk, "1").catch(() => {}); } else setRap("err"); } catch { setRap("err"); }
+  };
+  const sInscrire = async () => {
+    setNl("encours");
+    try { const x: any = await abo(pk); if (x && x.ok) { setNl("ok"); AsyncStorage.setItem("qoaq_nl", "1").catch(() => {}); } else setNl("err"); } catch { setNl("err"); }
+  };
   const ange = o?.t === "ange";
   const avecEnvies = false; // 19 déc 2026 (Jeremy) : liste d'envies retirée
 
@@ -118,6 +140,26 @@ export default function Resultat() {
             </Pressable>
           </View>
         ) : null}
+          {ouvert && avecRappel ? (
+            <View style={{ marginTop: 14, padding: 14, backgroundColor: "#eef5f1", borderWidth: 1, borderColor: "#cfe3d8", borderRadius: 14 }}>
+              <Text style={{ fontSize: 16, fontWeight: "800", color: C.encre }}>📅 Pas le temps d'acheter maintenant ?</Text>
+              <Text style={{ fontSize: 15, color: C.encre, marginTop: 4, marginBottom: 10 }}>Reçois un seul e-mail 7 jours avant l'échange, avec des idées dans ton budget.</Text>
+              {rap !== "ok" && nl !== "deja" ? (
+                <Pressable onPress={() => setNlCk(!nlCk)} accessibilityRole="checkbox" accessibilityState={{ checked: nlCk }} style={{ flexDirection: "row", gap: 8, marginBottom: 10 }}>
+                  <Text style={{ fontSize: 18 }}>{nlCk ? "☑️" : "⬜️"}</Text>
+                  <Text style={{ flex: 1, fontSize: 14, color: "#46524e" }}>Et me prévenir pour Noël 2027, avec vos idées cadeaux (2 e-mails par mois au plus, désinscription en un clic)</Text>
+                </Pressable>
+              ) : null}
+              <Bouton titre={rap === "ok" ? "Rappel prévu ✓" : rap === "encours" ? "Un instant..." : rap === "err" ? "Réessayer" : "Me le rappeler par e-mail"} desactive={rap === "ok" || rap === "encours"} onPress={demanderRappel} />
+            </View>
+          ) : null}
+          {ouvert && !avecRappel && pk && nl !== "deja" ? (
+            <View style={{ marginTop: 14, padding: 14, backgroundColor: "#eef5f1", borderWidth: 1, borderColor: "#cfe3d8", borderRadius: 14 }}>
+              <Text style={{ fontSize: 16, fontWeight: "800", color: C.encre }}>🎄 On te prévient pour Noël 2027 ?</Text>
+              <Text style={{ fontSize: 15, color: C.encre, marginTop: 4, marginBottom: 10 }}>Un rappel l'an prochain pour refaire le tirage en 2 minutes, et nos meilleures idées cadeaux avant les fêtes. Pas plus de 2 e-mails par mois, désinscription en un clic.</Text>
+              <Bouton titre={nl === "ok" ? "C'est noté, merci !" : nl === "encours" ? "Inscription..." : nl === "err" ? "Réessayer" : "Oui, préviens-moi"} desactive={nl === "ok" || nl === "encours"} onPress={sInscrire} />
+            </View>
+          ) : null}
 
 
         {ouvert && avecEnvies ? (
