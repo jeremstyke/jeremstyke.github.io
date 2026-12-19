@@ -3,7 +3,7 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
-import { decoderResultat, enviesLire, enviesMaj, partenairesEnvies, Produit, vu } from "../lib/api";
+import { decoderResultat, enviesLire, enviesMaj, lienIdees, partenairesEnvies, Produit, vu } from "../lib/api";
 import { CarteEnvie } from "../lib/envie";
 import { garderPrenom } from "../lib/stock";
 import { C } from "../lib/theme";
@@ -96,13 +96,13 @@ export default function Resultat() {
         ) : null}
 
         {ouvert && !ange ? (
-          <Pressable accessibilityRole="link" onPress={() => Linking.openURL("https://hellojoko.app.link/tyX38HoTyP")} style={[s.carte, { marginTop: 14, flexDirection: "row", alignItems: "center", gap: 12 }]}>
-            <Text style={{ fontSize: 26 }}>💚</Text>
+          <Pressable accessibilityRole="link" onPress={() => Linking.openURL(lienIdees(o.b))} style={[s.carte, { marginTop: 14, flexDirection: "row", alignItems: "center", gap: 12 }]}>
+            <Text style={{ fontSize: 26 }}>🎁</Text>
             <View style={{ flex: 1 }}>
-              <Text style={{ fontSize: 16, fontWeight: "800", color: C.encre }}>Récupère de l'argent sur ce cadeau</Text>
-              <Text style={{ fontSize: 14, color: C.doux }}>Code ttadtw : 5 € offerts avec Joko. Lien parrainé.</Text>
+              <Text style={{ fontSize: 16, fontWeight: "800", color: C.encre }}>{o.b ? `Des idées cadeaux à ${o.b} €` : "Des idées cadeaux"}</Text>
+              <Text style={{ fontSize: 14, color: C.doux }}>Pour trouver quoi offrir à {o.a}.</Text>
             </View>
-            <Text style={{ color: C.vert, fontWeight: "800", fontSize: 15 }}>Joko</Text>
+            <Text style={{ color: C.vert, fontWeight: "800", fontSize: 15 }}>Voir</Text>
           </Pressable>
         ) : null}
 
