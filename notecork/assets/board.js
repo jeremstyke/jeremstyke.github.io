@@ -12,7 +12,7 @@ const L = window.NC_I18N?.board || (EN ? {
   envoi: "Uploading...", poser: "Add to the board", vide2: "Write something or add a photo, a video or a file.",
   joint: "Attached: ", trop: "Too many sticky notes in a short time. Try again later.", plein: "This board is full (400 sticky notes).",
   suppr: "Delete this sticky note?", supprMur: "Delete this whole board for everyone? This cannot be undone.", supprimeMur: "Board deleted.",
-  vComp: "Compressing the video... %s%", vLong: "Video too long: 3 minutes max. Trim it or paste a YouTube link.", vMax: "This board already has 20 videos, the free limit. More videos with NoteCork Premium, coming soon.", vErr: "This video can't be compressed on this device. Try a shorter video (30 MB max) or paste a YouTube link.",
+  diapo: "Slideshow", nSouv: "%s memories", nSouv1: "1 memory", vComp: "Compressing the video... %s%", vLong: "Video too long: 3 minutes max. Trim it or paste a YouTube link.", vMax: "This board already has 20 videos, the free limit. More videos with NoteCork Premium, coming soon.", vErr: "This video can't be compressed on this device. Try a shorter video (30 MB max) or paste a YouTube link.",
   lien: "Link sent by email.", ytb: "YouTube video", ytb2: "Tap to watch", ouvrir: "Open the link", anon: "Anonymous",
   nouveaux: "%s new sticky note(s)", reponse: "Reply", vous: "You", exporte: "Export downloaded",
   r: ["Like", "Love", "Funny"],
@@ -27,7 +27,7 @@ const L = window.NC_I18N?.board || (EN ? {
   envoi: "Envoi en cours...", poser: "Poser sur le mur", vide2: "Écrivez un texte ou ajoutez une photo, une vidéo ou un fichier.",
   joint: "Joint : ", trop: "Trop de post-it en peu de temps. Réessayez plus tard.", plein: "Ce mur est plein (400 post-it).",
   suppr: "Supprimer ce post-it ?", supprMur: "Supprimer tout ce mur pour tout le monde ? C'est définitif.", supprimeMur: "Mur supprimé.",
-  vComp: "Compression de la vidéo... %s %", vLong: "Vidéo trop longue : 3 minutes maximum. Coupez-la ou collez un lien YouTube.", vMax: "Ce mur a déjà 20 vidéos, la limite gratuite. Plus de vidéos avec NoteCork Premium, bientôt.", vErr: "Impossible de compresser cette vidéo sur cet appareil. Essayez une vidéo plus courte (30 Mo max) ou collez un lien YouTube.",
+  diapo: "Diaporama", nSouv: "%s souvenirs", nSouv1: "1 souvenir", vComp: "Compression de la vidéo... %s %", vLong: "Vidéo trop longue : 3 minutes maximum. Coupez-la ou collez un lien YouTube.", vMax: "Ce mur a déjà 20 vidéos, la limite gratuite. Plus de vidéos avec NoteCork Premium, bientôt.", vErr: "Impossible de compresser cette vidéo sur cet appareil. Essayez une vidéo plus courte (30 Mo max) ou collez un lien YouTube.",
   lien: "Lien envoyé par e-mail.", ytb: "Vidéo YouTube", ytb2: "Toucher pour regarder", ouvrir: "Ouvrir le lien", anon: "Anonyme",
   nouveaux: "%s nouveau(x) post-it", reponse: "Répondre", vous: "Vous", exporte: "Export téléchargé",
   r: ["J'aime", "J'adore", "Drôle"],
@@ -72,7 +72,7 @@ async function charger(force) {
     if (j.err) return;
     M = j.mur; maj = M.maj; if (!M.admin) ADMIN = "";
     badgePremium();
-    iconeEtNom(); if (!maVu) setTimeout(montrerMurApp, 4000);
+    iconeEtNom(); themeSouv(); if (!maVu) setTimeout(montrerMurApp, 4000);
     if (window.NC_PAYE && !M.premium && !window.NC_PAYE_T) { toast(PR.dataset.merci); window.NC_PAYE_T = setInterval(() => { maj = ""; charger(true); }, 3000); setTimeout(() => clearInterval(window.NC_PAYE_T), 120000); }
     if (window.NC_PAYE && M.premium) { window.NC_PAYE = 0; clearInterval(window.NC_PAYE_T); window.NCSTAT?.("premium_ok"); toast(PR.dataset.ok); }
     const avant = connus; connus = new Set(j.notes.map((n) => n.id));
@@ -114,7 +114,7 @@ function carte(n, libre, W, H) {
   const [l, txt] = lien(n.t), mine = mesRe[n.id] || {}, re = n.re || {}, nc = coms.filter((c) => c.n === n.id).length;
   const R = [["l", "👍"], ["h", "❤️"], ["r", "😂"]], mod = peutModifier(n);
   const pos = libre ? `left:${Math.max(0, Math.min(n.x * W, W - Math.min(innerWidth * 0.46, 220) - 6))}px;top:${n.y * H}px;transform:rotate(${n.r}deg)` : "";
-  return `<article class="n${n.neuf ? " neuf" : ""}${n.ok ? "" : " attente"}${mod && !(M.ferme && !M.admin) ? " mv" : ""}" data-id="${n.id}" style="background:${COUL[n.c] || COUL[0]};${pos}">
+  return `<article class="n${n.neuf ? " neuf" : ""}${n.ok ? "" : " attente"}${mod && !(M.ferme && !M.admin) ? " mv" : ""}" data-id="${n.id}" style="background:${COUL[n.c] || COUL[0]};--c:${COUL[n.c] || COUL[0]};${pos}">
 ${media(n.media)}${l}<p${mod ? ' contenteditable="true" spellcheck="false"' : ""}>${esc(txt)}</p><small>${n.ok ? "" : esc(L.attenteN) + " · "}${esc(n.a || (M.anon ? L.anon : ""))}</small>
 <div class="act">${R.map(([k, e], i) => `<button type="button" data-k="${k}" class="${mine[k] ? "on" : ""}" aria-label="${esc(L.r[i])}">${e}${re[k] || ""}</button>`).join("")}<button type="button" data-k="c" aria-label="${esc(L.coms)}">💬${nc || ""}</button>${mod ? `<button type="button" data-k="x" class="x" aria-label="✕">✕</button>` : ""}</div></article>`;
 }
@@ -139,7 +139,7 @@ function dessiner() {
   if (!notes.length && libre) { mur.innerHTML = `<div class="vide">${esc(L.vide)}</div>`; }
   else if (libre) { const W = mur.clientWidth, H = mur.clientHeight; mur.innerHTML = notes.map((n) => carte(n, true, W, H)).join(""); }
   else mur.innerHTML = M.cols.map((c, i) => { const ls = notes.filter((n) => Math.min(n.col, M.cols.length - 1) === i); return `<section class="col" data-col="${i}"><h3><span>${esc(c)}</span><span>${ls.length}</span></h3>${ls.map((n) => carte(n, false)).join("")}</section>`; }).join("");
-  notes.forEach((n) => delete n.neuf);
+  notes.forEach((n) => delete n.neuf); couverture();
   /* 19 déc 2026 (Jeremy) : demande de don seulement au créateur du mur, à partir de 20 post-it, fermable pour toujours */
   const att = notes.filter((n) => !n.ok).length;
   $("bValider").hidden = !M.admin || !att; $("bValider").textContent = L.valider + " (" + att + ")";
@@ -514,5 +514,45 @@ const boucle = () => { tim = setTimeout(async () => { if (!document.hidden) awai
 function stop() { clearTimeout(tim); }
 document.addEventListener("visibilitychange", () => { if (!document.hidden) charger(false); });
 const ro = new ResizeObserver(() => { if (M && vue === "libre" && !d) dessiner(); }); ro.observe(mur);
+/* 19 déc 2026 (Jeremy) : style « souvenirs » (polaroïds, cartes, couverture, diaporama) pour les murs de souvenirs */
+const TONS = { mariage: "rose", wedding: "rose", livredor: "rose", guestbook: "rose", evjf: "rose", hen: "rose", bebe: "ciel", baby: "ciel", bapteme: "ciel", christening: "ciel", hommage: "nuit", tribute: "nuit" };
+function modeleMur() { return M.modele || (lsGet("nc_murs", {})[ID] || {}).modele || ""; }
+function estSouv() { return SOUV.test(modeleMur()); }
+function themeSouv() {
+  const s = estSouv(); document.body.classList.toggle("souv", s);
+  document.body.dataset.ton = s ? TONS[modeleMur()] || "creme" : "";
+  $("bDiapo").hidden = !s; $("bDiapo").textContent = "▶ " + L.diapo; couverture();
+}
+function couverture() {
+  const c = $("couv"); if (!c || !M) return;
+  const ok = notes.filter((n) => n.ok && n.id > 0), ph = ok.filter((n) => n.media?.type === "image" && /^https:\/\/txvrlvcxfnylnrpdrxtt\.supabase\.co\//.test(n.media.url)).sort((a, b) => a.id - b.id)[0];
+  if (!estSouv() || vue === "liste" || !ph) { c.hidden = true; return; }
+  c.hidden = false; c.style.backgroundImage = `url("${ph.media.url.replace(/"/g, "")}")`;
+  $("couvT").textContent = M.titre || ""; $("couvN").textContent = ok.length === 1 ? L.nSouv1 : L.nSouv.replace("%s", ok.length);
+}
+let dIdx = 0, dTimer = 0, dListe = [];
+function diapoAfficher() {
+  clearTimeout(dTimer); const n = dListe[dIdx], b = $("diapoCorps"); if (!n) return;
+  const [, txt] = lien(n.t), m = n.media, auteur = n.a || (M.anon ? L.anon : "");
+  let h = "";
+  if (m?.type === "image") h = `<img src="${esc(m.url)}" alt="">`;
+  else if (m?.type === "video") h = `<video src="${esc(m.url)}" autoplay playsinline controls></video>`;
+  h += txt || auteur ? `<div class="dc${m && m.type !== "fichier" ? "" : " seul"}">${txt ? `<p>${esc(txt)}</p>` : ""}${auteur ? `<small>${esc(auteur)}</small>` : ""}</div>` : "";
+  b.innerHTML = h; $("diapoPos").textContent = (dIdx + 1) + " / " + dListe.length;
+  const v = b.querySelector("video");
+  if (v) v.onended = () => diapoSuivant(1); else dTimer = setTimeout(() => diapoSuivant(1), m?.type === "image" ? 6000 : 7000);
+}
+function diapoSuivant(k) { dIdx = (dIdx + k + dListe.length) % dListe.length; diapoAfficher(); }
+$("bDiapo").addEventListener("click", () => {
+  dListe = notes.filter((n) => n.ok && n.id > 0 && (n.t || n.media)).sort((a, b) => a.id - b.id); if (!dListe.length) return toast(L.vide);
+  dIdx = 0; const d = $("diapo"); d.showModal(); try { d.requestFullscreen?.(); } catch (e) {} diapoAfficher(); window.NCSTAT?.("diaporama");
+});
+$("diapo").addEventListener("click", (e) => {
+  if (e.target.closest("#diapoX")) { $("diapo").close(); return; }
+  if (e.target.closest("video")) return;
+  diapoSuivant(e.clientX < innerWidth / 3 ? -1 : 1);
+});
+$("diapo").addEventListener("close", () => { clearTimeout(dTimer); $("diapoCorps").innerHTML = ""; if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {}); });
+document.addEventListener("keydown", (e) => { if (!$("diapo").open) return; if (e.key === "ArrowRight") diapoSuivant(1); if (e.key === "ArrowLeft") diapoSuivant(-1); });
 if (!/^[a-z0-9]{6,12}$/.test(ID)) location.href = "../"; else { charger(true); boucle(); }
 }

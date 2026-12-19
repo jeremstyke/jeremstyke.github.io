@@ -125,7 +125,7 @@ def head(t, titre, desc, url, alt, extra=""):
 <meta property="og:image" content="{BASE}/assets/og-{t['lang'] if t['lang'] in OG else 'en'}.png"><meta property="og:image:alt" content="NoteCork"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{pre}assets/app.css?v=11">
+<link rel="stylesheet" href="{pre}assets/app.css?v=12">
 <script src="{pre}assets/stat.js?v=1"></script>
 {('<script>window.NC_I18N=' + json.dumps(langues.JS[t['lang']], ensure_ascii=False) + '</script>') if t['lang'] in langues.JS else ''}
 </head>
@@ -298,11 +298,13 @@ def board(k):
   <button type="button" id="bClasse" class="admin" hidden>{t['classe']}</button>
   <button type="button" id="bSuppr" class="admin" hidden>🗑️ {t['suppr_mur']}</button>
   <button type="button" id="bValider" hidden></button>
+  <button type="button" id="bDiapo" hidden></button>
   <button type="button" id="bNotif" hidden>🔔</button>
   <button type="button" id="bExport">{t['exporter']}</button>
   <button type="button" onclick="location.href='../'">{t['nouveau']}</button>
 </nav>
 <p class="bande" id="bandeFerme" hidden>{t['bande']}</p>
+<div id="couv" hidden><div><h2 id="couvT"></h2><p id="couvN"></p></div></div>
 <div id="zone"><main id="mur" aria-label="NoteCork"></main></div>
 
 <dialog id="dlgAdd">
@@ -379,9 +381,10 @@ def board(k):
 <dialog id="dlgVal"><h2>{t['val_h']}</h2><ul class="liste" id="valL"></ul><div class="row"><button class="btn l" data-close type="button">{t['fermer']}</button></div></dialog>
 <dialog id="dlgExport"><h2>{t['exp_h']}</h2><p>{t['exp_p']}</p><div class="row"><button class="btn" id="expPdf" type="button">{t['exp_pdf']}</button><button class="btn" id="expCsv" type="button">{t['exp_csv']}</button></div><div class="row"><button class="btn l" data-close type="button">{t['fermer']}</button></div></dialog>
 <dialog id="grand"><img id="grandImg" alt=""></dialog>
+<dialog id="diapo"><div id="diapoCorps"></div><span id="diapoPos"></span><button type="button" id="diapoX" aria-label="✕">✕</button></dialog>
 <div id="toast" role="status" hidden></div>
 <script src="{'../' * (t['dir'].count('/') + 1)}assets/compte.js?v=8"></script>
-<script src="{'../' * (t['dir'].count('/') + 1)}assets/board.js?v=23"></script>
+<script src="{'../' * (t['dir'].count('/') + 1)}assets/board.js?v=24"></script>
 <script src="{'../' * (t['dir'].count('/') + 1)}assets/notif.js?v=3"></script>
 </body>
 </html>
