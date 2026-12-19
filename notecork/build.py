@@ -198,7 +198,7 @@ document.getElementById("bannX").addEventListener("click",()=>{{bn.hidden=true;t
 </script>
 <script type="application/ld+json">{app_ld}</script>
 <script type="application/ld+json">{faq_ld}</script>
-<script src="{up}assets/compte.js?v=4"></script>
+<script src="{up}assets/compte.js?v=5"></script>
 {('<script>/* ancienne adresse : on emmene une fois les murs de cet appareil sur notecork.com */try{const m=localStorage.getItem("nc_murs");if(m&&m!=="{}"&&!localStorage.getItem("nc_migre")){localStorage.setItem("nc_migre","1");location.replace("https://notecork.com/' + t['dir'] + '#import="+encodeURIComponent(btoa(unescape(encodeURIComponent(m)))))}}catch(e){}</script>') if 'github.io' in BASE else ''}
 <script>
 {{
@@ -206,8 +206,10 @@ const FN="https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/notecork",LANG="
 const MODS={json.dumps([dict(m=m[0],titre=m[3],cols=m[4],mode=m[5]) for m in MODELES[k]], ensure_ascii=False)};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}}[c]));
 let murs={{}};try{{murs=JSON.parse(localStorage.getItem("nc_murs"))||{{}}}}catch{{}}
+const ICO={json.dumps(ICONES,ensure_ascii=False)};window.NC_ICO=ICO;
+const ico=m=>ICO[m.modele]||(m.mode==="liste"?"🛒":"📌");window.ncIco=ico;
 const SUP={json.dumps(dict(fr=dict(s="Supprimer ce mur",r="Retirer de ma liste",q="Supprimer ce mur pour tout le monde ? C'est définitif.",e="La suppression n'a pas marché. Réessayez."),en=dict(s="Delete this board",r="Remove from my list",q="Delete this board for everyone? This cannot be undone.",e="Deleting failed. Please try again."))[k],ensure_ascii=False)};
-function mesMurs(){{try{{murs=JSON.parse(localStorage.getItem("nc_murs"))||{{}}}}catch{{}}const ls=Object.entries(murs).sort((a,b)=>(b[1].vu||0)-(a[1].vu||0)).slice(0,12);document.getElementById("mes").hidden=!ls.length;document.getElementById("mesL").innerHTML=ls.map(([id,m])=>`<li><a href="board/#${{esc(id)}}">${{m.admin?"🛡️ ":""}}${{esc(m.titre||id)}}</a><button type="button" class="x" data-id="${{esc(id)}}" title="${{m.admin?SUP.s:SUP.r}}" aria-label="${{m.admin?SUP.s:SUP.r}}">${{m.admin?"🗑️":"✕"}}</button></li>`).join("")}}
+function mesMurs(){{try{{murs=JSON.parse(localStorage.getItem("nc_murs"))||{{}}}}catch{{}}const ls=Object.entries(murs).sort((a,b)=>(b[1].vu||0)-(a[1].vu||0)).slice(0,12);document.getElementById("mes").hidden=!ls.length;document.getElementById("mesL").innerHTML=ls.map(([id,m])=>`<li><a href="board/#${{esc(id)}}">${{ico(m)}} ${{esc(m.titre||id)}}</a><button type="button" class="x" data-id="${{esc(id)}}" title="${{m.admin?SUP.s:SUP.r}}" aria-label="${{m.admin?SUP.s:SUP.r}}">${{m.admin?"🗑️":"✕"}}</button></li>`).join("")}}
 mesMurs();addEventListener("nc-murs",mesMurs);
 document.getElementById("mesL").addEventListener("click",async e=>{{const b=e.target.closest(".x");if(!b)return;const id=b.dataset.id,m=murs[id];if(!m)return;
 if(m.admin){{if(!confirm(SUP.q))return;b.disabled=true;let ok=false;try{{const r=await fetch(FN,{{method:"POST",headers:{{"Content-Type":"application/json"}},body:JSON.stringify({{action:"supprimer_mur",id,admin:m.admin}})}});const j=await r.json().catch(()=>({{}}));ok=!!j.ok||j.err==="introuvable"}}catch{{}}if(!ok){{b.disabled=false;alert(SUP.e);return}}}}
@@ -220,7 +222,7 @@ document.getElementById("mods").addEventListener("click",async e=>{{
   try{{
     const r=await fetch(FN,{{method:"POST",headers:{{"Content-Type":"application/json"}},body:JSON.stringify({{action:"creer",lang:LANG,modele:m.m,titre:m.titre,cols:m.cols,mode:m.mode,email:document.getElementById("email").value.trim(),session:window.NCC?.session()||""}})}});
     const j=await r.json();if(!j.id)throw 0;
-    murs[j.id]={{titre:m.titre,admin:j.admin,vu:Date.now()}};try{{localStorage.setItem("nc_murs",JSON.stringify(murs))}}catch{{}}
+    murs[j.id]={{titre:m.titre,admin:j.admin,vu:Date.now(),modele:m.m,mode:m.mode}};try{{localStorage.setItem("nc_murs",JSON.stringify(murs))}}catch{{}}
     location.href="board/#"+j.id+"."+j.admin;
   }}catch{{etat.textContent="{'Un problème est survenu. Réessayez.' if k=='fr' else 'Something went wrong. Please try again.'}";enCours=false}}
 }});
@@ -308,8 +310,8 @@ def board(k):
 <dialog id="grand"><img id="grandImg" alt=""></dialog>
 <div id="toast" role="status" hidden></div>
 <script src="{'../' * (t['dir'].count('/') + 1)}assets/ouvrir.js?v=1"></script>
-<script src="{'../' * (t['dir'].count('/') + 1)}assets/compte.js?v=4"></script>
-<script src="{'../' * (t['dir'].count('/') + 1)}assets/board.js?v=9"></script>
+<script src="{'../' * (t['dir'].count('/') + 1)}assets/compte.js?v=5"></script>
+<script src="{'../' * (t['dir'].count('/') + 1)}assets/board.js?v=10"></script>
 <script src="{'../' * (t['dir'].count('/') + 1)}assets/notif.js?v=1"></script>
 </body>
 </html>

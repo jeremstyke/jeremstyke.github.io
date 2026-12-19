@@ -74,7 +74,7 @@
   function vue(n, msg = "") {
     const s = S();
     const ls = Object.entries(get("nc_murs", {})).sort((a, b) => (b[1].vu || 0) - (a[1].vu || 0));
-    const liste = ls.length ? `<ul class="cl">${ls.map(([id, m]) => `<li><a href="board/#${esc(id)}">${m.admin ? "🛡️ " : ""}${esc(m.titre || id)}</a></li>`).join("")}</ul>` : `<p>${T.aucun}</p>`;
+    const liste = ls.length ? `<ul class="cl">${ls.map(([id, m]) => `<li><a href="board/#${esc(id)}">${window.ncIco ? window.ncIco(m) : "📌"} ${esc(m.titre || id)}</a></li>`).join("")}</ul>` : `<p>${T.aucun}</p>`;
     if (s) d.innerHTML = `<h2>${T.moi}</h2><p>${esc(T.co.replace("%s", s.email))}</p><h3>${T.mes}</h3>${liste}<p class="msg">${esc(msg)}</p><button type="button" data-a="out">${T.out}</button><button type="button" data-a="suppr">${T.suppr}</button><button type="button" class="lien" data-a="x">${T.fermer}</button>`;
     else if (n === 2) d.innerHTML = `<h2>${T.h}</h2><p>${esc(T.codeP.replace("%s", email))}</p><input class="code" id="ccode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="${T.code}"><p class="msg" role="alert">${esc(msg)}</p><button type="button" class="p" data-a="ok">${T.ok}</button><button type="button" class="lien" data-a="autre">${T.autre}</button>`;
     else d.innerHTML = `<h2>${T.h}</h2><p>${T.p}</p><input type="email" id="cem" autocomplete="email" placeholder="${T.em}" aria-label="${T.em}" value="${esc(email)}"><p class="msg" role="alert">${esc(msg)}</p><button type="button" class="p" data-a="envoyer">${T.envoyer}</button><button type="button" class="lien" data-a="x">${T.fermer}</button>`;

@@ -55,7 +55,7 @@ const mur = $("mur");
 
 function souvenir() {
   if (!M) return;
-  murs[ID] = { ...(murs[ID] || {}), titre: M.titre, admin: ADMIN || murs[ID]?.admin || "", vu: Date.now() };
+  murs[ID] = { ...(murs[ID] || {}), titre: M.titre, admin: ADMIN || murs[ID]?.admin || "", vu: Date.now(), mode: M.mode };
   lsSet("nc_murs", murs);
   if (!window.ncSync) { window.ncSync = 1; window.NCC?.sync(); } // compte : garde ce mur dans la liste du compte
 }
