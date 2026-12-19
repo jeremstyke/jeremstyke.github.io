@@ -237,6 +237,7 @@ Deno.serve(async (req) => {
           const type = TYPES[b.media.type] ? b.media.type : "fichier";
           if (type === "video" && !w.premium) return out({ err: "premium" }, 402);
           media = { type, url: sb.storage.from(BUCKET).getPublicUrl(b.media.path).data.publicUrl, nom: ligne(b.media.nom, 120), taille: num(b.media.taille, 0, 1e9, 0) };
+          if (type === "image" && typeof b.media.mini === "string" && b.media.mini.startsWith(w.id + "/")) (media as Record<string, unknown>).mini = sb.storage.from(BUCKET).getPublicUrl(b.media.mini).data.publicUrl; // 19 déc 2026 : miniature
         }
         const t = court(b.t, 1000);
         if (!t && !media) return out({ err: "vide" }, 400);
@@ -259,8 +260,8 @@ Deno.serve(async (req) => {
         else if (b.action === "modifier") await sb.from("nc_notes").update({ t: court(b.t, 1000) }).eq("id", n.id);
         else {
           const { data: m } = await sb.from("nc_notes").select("media").eq("id", n.id).maybeSingle();
-          const u = m?.media?.url ? String(m.media.url).split("/" + BUCKET + "/")[1] : "";
-          if (u) await sb.storage.from(BUCKET).remove([u]);
+          const u = [m?.media?.url, m?.media?.mini].filter(Boolean).map((x) => String(x).split("/" + BUCKET + "/")[1]).filter(Boolean);
+          if (u.length) await sb.storage.from(BUCKET).remove(u);
           await sb.from("nc_notes").delete().eq("id", n.id);
         }
         await touche(w.id);

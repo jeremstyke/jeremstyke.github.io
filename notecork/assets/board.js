@@ -101,7 +101,7 @@ function lien(t) {
 const taille = (o) => o < 1048576 ? Math.max(1, Math.round(o / 1024)) + (EN ? " KB" : " Ko") : (o / 1048576).toFixed(1).replace(".", EN ? "." : ",") + (EN ? " MB" : " Mo");
 function media(m) {
   if (!m || !/^https:\/\/txvrlvcxfnylnrpdrxtt\.supabase\.co\//.test(m.url)) return "";
-  if (m.type === "image") return `<img src="${esc(m.url)}" alt="" loading="lazy" data-grand="1">`;
+  if (m.type === "image") { const mi = m.mini && m.mini.startsWith("https://txvrlvcxfnylnrpdrxtt.supabase.co/") ? m.mini : m.url; return `<img src="${esc(mi)}" data-full="${esc(m.url)}" alt="" loading="lazy" data-grand="1">`; } // 19 déc 2026 : miniature sur le mur, grande photo au toucher
   if (m.type === "video") return `<video src="${esc(m.url)}" controls playsinline preload="metadata"></video>`;
   return `<a class="fic" href="${esc(m.url)}" target="_blank" rel="noopener"><i>📎</i><span><b>${esc(m.nom)}</b>${esc(taille(m.taille || 0))}</span></a>`;
 }
@@ -169,7 +169,7 @@ mur.addEventListener("click", async (e) => {
 });
 /* clics sur les post-it */
 mur.addEventListener("click", async (e) => {
-  const img = e.target.closest("img[data-grand]"); if (img) { $("grandImg").src = img.src; $("grand").showModal(); return; }
+  const img = e.target.closest("img[data-grand]"); if (img) { $("grandImg").src = img.dataset.full || img.src; $("grand").showModal(); return; }
   const b = e.target.closest(".act button"); if (!b) return;
   const id = +b.closest(".n").dataset.id, n = notes.find((o) => o.id === id), k = b.dataset.k;
   if (k === "c") { ouvrirCom(id); return; }
@@ -294,6 +294,21 @@ async function reduire(f) { // photo plus légère avant l'envoi (1600 px, JPEG)
     return b ? new File([b], f.name.replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" }) : f;
   } catch { return f; }
 }
+async function miniature(f) { // 19 déc 2026 : petite image (480 px) affichée sur le mur, pour économiser la bande passante
+  try {
+    const bm = await createImageBitmap(f), s = Math.min(1, 480 / Math.max(bm.width, bm.height));
+    const c = document.createElement("canvas"); c.width = Math.round(bm.width * s); c.height = Math.round(bm.height * s);
+    c.getContext("2d").drawImage(bm, 0, 0, c.width, c.height);
+    const b = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.72));
+    return b ? new File([b], "mini.jpg", { type: "image/jpeg" }) : null;
+  } catch { return null; }
+}
+async function envoyerFichier(f, type) {
+  const u = await api({ action: "upload", id: ID, admin: ADMIN, type, nom: f.name, taille: f.size });
+  if (u.err) return u;
+  const r = await fetch(u.signed, { method: "PUT", headers: { "Content-Type": f.type || "application/octet-stream", "x-upsert": "false" }, body: f });
+  return r.ok ? u : { err: "envoi" };
+}
 const MAXMO = { image: 10, video: 30, fichier: 15 };
 $("poser").onclick = async () => {
   const t = $("txt").value.trim(), a = $("nom").value.trim(); lsSet("nc_nom", a);
@@ -304,12 +319,14 @@ $("poser").onclick = async () => {
     if (pj) {
       const f = pj.type === "image" ? await reduire(pj.f) : pj.f;
       if (f.size > MAXMO[pj.type] * 1048576) throw new Error(L.lourd.replace("%s", MAXMO[pj.type]));
+      let mini = null;
+      if (pj.type === "image") { const mf = await miniature(f); if (mf && mf.size < f.size * 0.8) { const um = await envoyerFichier(mf, "image"); if (!um.err) mini = um.path; } }
       const u = await api({ action: "upload", id: ID, admin: ADMIN, type: pj.type, nom: f.name, taille: f.size });
       if (u.err === "premium") { $("poser").disabled = false; $("poser").textContent = L.poser; $("dlgAdd").close(); ouvrirPremium("serveur"); return; }
       if (u.err) throw new Error(u.err === "lourd" ? L.lourd.replace("%s", u.max) : L.err);
       const r = await fetch(u.signed, { method: "PUT", headers: { "Content-Type": f.type || "application/octet-stream", "x-upsert": "false" }, body: f });
       if (!r.ok) throw new Error(L.err);
-      media = { path: u.path, type: pj.type, nom: f.name, taille: f.size };
+      media = { path: u.path, type: pj.type, nom: f.name, taille: f.size, mini };
     }
     const k = notes.length; let x = (k % 2) * 0.48 + 0.02 + Math.random() * 0.03, y = Math.min(0.02 + Math.floor(k / 2) * 0.17, 0.85);
     if (vue === "libre" && k) { let bas = 0; mur.querySelectorAll(".n").forEach((e) => (bas = Math.max(bas, e.offsetTop + e.offsetHeight))); y = Math.min((bas + 24) / mur.clientHeight, 0.85); x = 0.05 + Math.random() * 0.4; }
