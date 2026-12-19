@@ -83,3 +83,53 @@ export async function partenaires(idees: { titre: string; recherche: string }[],
   }
   return out;
 }
+
+// 19 déc 2026 : liens reçus (WhatsApp, SMS, e-mail) ouverts directement dans l'appli.
+export const vu = (p: string) => post(FN, { action: "vu", p });
+export const enviesLire = (p: string) => post(FN, { action: "envies_lire", p });
+export const enviesMaj = (p: string, items: string[]) => post(FN, { action: "envies_maj", p, items });
+export const listeLire = (id: string) => post(FN, { action: "wl_lire", id });
+
+export type Resultat = { e: string; t?: string; b?: string; d?: string; de: string; a: string; l?: string };
+// Même codage que le site : base64, XOR 23, puis texte UTF-8 en JSON.
+export function decoderResultat(code: string): Resultat | null {
+  try {
+    let b = decodeURIComponent(code).replace(/-/g, "+").replace(/_/g, "/").replace(/\s/g, "");
+    while (b.length % 4) b += "=";
+    const s = atob(b);
+    const o: number[] = [];
+    for (let i = 0; i < s.length; i++) o.push(s.charCodeAt(i) ^ 23);
+    let t = "", i = 0;
+    while (i < o.length) {
+      const c = o[i];
+      let cp = c, n = 0;
+      if (c >= 0xf0) { cp = c & 7; n = 3; } else if (c >= 0xe0) { cp = c & 15; n = 2; } else if (c >= 0xc0) { cp = c & 31; n = 1; }
+      for (let k = 1; k <= n; k++) cp = (cp << 6) | (o[i + k] & 63);
+      t += String.fromCodePoint(cp); i += n + 1;
+    }
+    const r = JSON.parse(t);
+    return r && r.a && r.de ? r : null;
+  } catch { return null; }
+}
+
+// Pour une envie, un produit d'une boutique partenaire qui correspond vraiment (même règle que le site), sinon rien.
+const STOP2 = new Set(["pour", "avec", "dans", "sans", "tout", "tous", "petit", "petite", "grand", "grande", "joli", "jolie", "beau", "belle", "doux", "douce", "cadeau", "cadeaux", "envie", "nouveau", "nouvelle", "super", "bonne"]);
+const ESOT = /magique|rituel|seduction|witchcraft|encens|sorcel|chakra|oracle|pendule|envoutement|wicca|tarot/;
+const toks = (s: string) => norm(s).replace(/\bsans [a-z]+/g, " ").split(" ").filter((w) => w.length >= 3 && !STOP2.has(w)).map((w) => w.replace(/(x|s)$/, ""));
+export async function partenairesEnvies(envies: string[]): Promise<(Produit | null)[]> {
+  const ps = (await produitsAwin()).filter((x) => x.u.includes("awin1.com") && !/\b(the|of|with|and|scented|home)\b/i.test(x.t) && !ESOT.test(norm(x.t + " " + x.c)));
+  const T = ps.map((x) => toks(x.t));
+  const pris = new Set<string>();
+  return envies.map((e) => {
+    const w = toks(e).slice(0, 4);
+    if (!w.length) return null;
+    let best: Produit | null = null, bs = 0;
+    ps.forEach((x, k) => {
+      if (pris.has(x.u) || !w.every((m) => T[k].includes(m))) return;
+      const sc = w.length * 10 - T[k].length;
+      if (!best || sc > bs) { best = x; bs = sc; }
+    });
+    if (best) pris.add((best as Produit).u);
+    return best;
+  });
+}

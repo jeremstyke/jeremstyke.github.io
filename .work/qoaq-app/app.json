@@ -18,7 +18,10 @@
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "CFBundleAllowMixedLocalizations": true
-      }
+      },
+      "associatedDomains": [
+        "applinks:qui-offre-a-qui.fr"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png",
