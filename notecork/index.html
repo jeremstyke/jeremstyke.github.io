@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/app.css?v=6">
+<script src="assets/stat.js?v=1"></script>
 
 </head>
 <body>
@@ -111,7 +112,7 @@ if(ios&&!app){
   fiche.innerHTML=`<b>Install NoteCork on your iPhone</b><br>1. In your browser, tap <b>Share</b> ⬆️.<br>2. Choose <b>Add to Home Screen</b>.<br>3. Tap <b>Add</b>. That’s it!<button type="button" aria-label="Close">✕</button>`;
   document.body.appendChild(fiche);fiche.querySelector("button").onclick=()=>{fiche.hidden=true};
 }
-const installer=async()=>{if(fiche){fiche.hidden=false;return}if(app){alert("NoteCork is already installed on this device.");return}if(!ev){alert("Your device does not offer direct install. In the browser menu, choose “Install app” or “Add to Home screen”.");return}ev.prompt();await ev.userChoice.catch(()=>0);ev=null;bn.hidden=true};
+const installer=async()=>{window.NCSTAT?.("install_clic",fiche?"ios":ev?"prompt":"aide");if(fiche){fiche.hidden=false;return}if(app){alert("NoteCork is already installed on this device.");return}if(!ev){alert("Your device does not offer direct install. In the browser menu, choose “Install app” or “Add to Home screen”.");return}ev.prompt();await ev.userChoice.catch(()=>0);ev=null;bn.hidden=true};
 document.getElementById("bannOk").addEventListener("click",installer);document.getElementById("instal").addEventListener("click",installer);
 document.getElementById("bannX").addEventListener("click",()=>{bn.hidden=true;try{localStorage.setItem("nc_bann_ferme",Date.now())}catch{}});
 /* 19 déc 2026 (Jeremy) : rien sur iPhone (pas d'aide à l'installation), une appli iOS viendra plus tard */
@@ -119,7 +120,7 @@ document.getElementById("bannX").addEventListener("click",()=>{bn.hidden=true;tr
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "NoteCork", "url": "https://jeremstyke.github.io/notecork/", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Create an online sticky note board in one click, free and with no account. Shopping list, meals, birthday, holiday, wedding, work: share the link and everyone adds ideas, photos and videos."}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Creating a board, inviting people and adding sticky notes is free, with no account and no limit on the number of boards."}}, {"@type": "Question", "name": "How do I find my board again?", "acceptedAnswer": {"@type": "Answer", "text": "It is kept on this device and you can get its link by email. To find it on all your devices, sign in with a simple code sent by email, no password."}}, {"@type": "Question", "name": "Who can see my board?", "acceptedAnswer": {"@type": "Answer", "text": "Only people who have the link. Boards are not listed publicly."}}, {"@type": "Question", "name": "What files can I add?", "acceptedAnswer": {"@type": "Answer", "text": "Photos (10 MB), videos (30 MB) and any file (15 MB), plus YouTube or web links."}}, {"@type": "Question", "name": "Is it a Padlet alternative?", "acceptedAnswer": {"@type": "Answer", "text": "Yes: NoteCork makes collaborative boards like Padlet, for free and without the 3-board limit."}}]}</script>
-<script src="assets/compte.js?v=7"></script>
+<script src="assets/compte.js?v=8"></script>
 <script>/* ancienne adresse : on emmene une fois les murs de cet appareil sur notecork.com */try{const m=localStorage.getItem("nc_murs");if(m&&m!=="{}"&&!localStorage.getItem("nc_migre")){localStorage.setItem("nc_migre","1");location.replace("https://notecork.com/#import="+encodeURIComponent(btoa(unescape(encodeURIComponent(m)))))}}catch(e){}</script>
 <script>
 {
@@ -136,10 +137,10 @@ document.getElementById("mesL").addEventListener("click",async e=>{const b=e.tar
 if(m.admin){if(!confirm(SUP.q))return;b.disabled=true;let ok=false;try{const r=await fetch(FN,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"supprimer_mur",id,admin:m.admin})});const j=await r.json().catch(()=>({}));ok=!!j.ok||j.err==="introuvable"}catch{}if(!ok){b.disabled=false;alert(SUP.e);return}}
 if(!m.admin)window.NCC?.retirer(id);delete murs[id];try{localStorage.setItem("nc_murs",JSON.stringify(murs))}catch{}mesMurs()});
 let enCours=false;
-{const v=document.getElementById("voirPlus"),md=document.getElementById("mods");v.addEventListener("click",()=>{const o=md.classList.toggle("tout");v.textContent=o?v.dataset.b:v.dataset.a;v.setAttribute("aria-expanded",o)})}
+{const v=document.getElementById("voirPlus"),md=document.getElementById("mods");v.addEventListener("click",()=>{const o=md.classList.toggle("tout");if(o)window.NCSTAT?.("voir_plus");v.textContent=o?v.dataset.b:v.dataset.a;v.setAttribute("aria-expanded",o)})}
 document.getElementById("mods").addEventListener("click",async e=>{
   const b=e.target.closest(".mod");if(!b||enCours)return;enCours=true;
-  const m=MODS[+b.dataset.m],etat=document.getElementById("etat");etat.textContent="Creating your board...";
+  const m=MODS[+b.dataset.m],etat=document.getElementById("etat");window.NCSTAT?.("creer",m.m);etat.textContent="Creating your board...";
   try{
     const r=await fetch(FN,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"creer",lang:LANG,modele:m.m,titre:m.titre,cols:m.cols,mode:m.mode,email:document.getElementById("email").value.trim(),session:window.NCC?.session()||""})});
     const j=await r.json();if(!j.id)throw 0;

@@ -32,7 +32,7 @@
       const b = e.target.closest("button");
       if (!b) return;
       d.remove();
-      if (b.dataset.c === "site") { set("nc_ouvrir", "site"); return; }
+      window.NCSTAT?.("lien_choix", b.dataset.c); if (b.dataset.c === "site") { set("nc_ouvrir", "site"); return; }
       set("nc_ouvrir", "app");
       if (installer && ev) { ev.prompt(); await ev.userChoice.catch(() => 0); }
       else ouvrirAppli();

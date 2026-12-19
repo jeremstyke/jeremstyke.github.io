@@ -175,7 +175,7 @@ CONF = {
 <li>Tu correo, solo si lo das para recibir el enlace de tu muro o para iniciar sesión. Solo se usa para esos correos (enlace del muro, código de acceso), nunca para publicidad.</li>
 <li>Si inicias sesión: la lista de muros de tu cuenta. El código de acceso solo se guarda cifrado, 10 minutos como máximo.</li>
 <li>Una huella anónima de tu dirección IP, recalculada cada día, para limitar los abusos. La dirección IP en sí no se guarda.</li></ul>
-<p>Tu dispositivo guarda los enlaces de tus muros y tus preferencias (almacenamiento local del navegador). Sin cookies publicitarias ni rastreadores.</p>
+<p>Tu dispositivo guarda los enlaces de tus muros y tus preferencias (almacenamiento local del navegador). Contamos estadísticas de visitas anónimas sin cookies (páginas vistas, muros creados). Sin cookies publicitarias ni rastreadores.</p>
 <h2>Quién ve tus muros</h2>
 <p>Solo las personas que tienen el enlace de un muro pueden verlo. Los muros no se listan ni se indexan. El enlace de gestión permite validar, cerrar o borrar el muro: guárdalo para ti.</p>
 <h2>Borrar tus datos</h2>
@@ -191,7 +191,7 @@ CONF = {
 <li>Deine E-Mail-Adresse, nur wenn du sie angibst, um den Link deiner Pinnwand zu erhalten oder dich anzumelden. Sie dient nur diesen E-Mails (Link, Anmeldecode), nie der Werbung.</li>
 <li>Wenn du dich anmeldest: die Liste der Pinnwände deines Kontos. Der Anmeldecode wird nur verschlüsselt und höchstens 10 Minuten gespeichert.</li>
 <li>Einen anonymen Fingerabdruck deiner IP-Adresse, täglich neu berechnet, um Missbrauch zu begrenzen. Die IP-Adresse selbst wird nicht gespeichert.</li></ul>
-<p>Dein Gerät speichert die Links deiner Pinnwände und deine Einstellungen (lokaler Speicher des Browsers). Keine Werbe-Cookies, keine Tracker.</p>
+<p>Dein Gerät speichert die Links deiner Pinnwände und deine Einstellungen (lokaler Speicher des Browsers). Anonyme Besuchsstatistiken werden ohne Cookies gezählt (Seitenaufrufe, erstellte Pinnwände). Keine Werbe-Cookies, keine Tracker.</p>
 <h2>Wer deine Pinnwände sieht</h2>
 <p>Nur Personen mit dem Link einer Pinnwand können sie sehen. Pinnwände werden weder öffentlich aufgelistet noch indexiert. Mit dem Verwaltungslink kannst du freigeben, schließen oder löschen: behalte ihn für dich.</p>
 <h2>Deine Daten löschen</h2>
@@ -207,7 +207,7 @@ CONF = {
 <li>La tua email, solo se la inserisci per ricevere il link della bacheca o per accedere. Serve solo per queste email (link della bacheca, codice di accesso), mai per pubblicità.</li>
 <li>Se accedi: l'elenco delle bacheche del tuo account. Il codice di accesso è conservato solo cifrato, per 10 minuti al massimo.</li>
 <li>Un'impronta anonima del tuo indirizzo IP, ricalcolata ogni giorno, per limitare gli abusi. L'indirizzo IP in sé non viene conservato.</li></ul>
-<p>Il tuo dispositivo conserva i link delle tue bacheche e le tue preferenze (memoria locale del browser). Nessun cookie pubblicitario, nessun tracciamento.</p>
+<p>Il tuo dispositivo conserva i link delle tue bacheche e le tue preferenze (memoria locale del browser). Contiamo statistiche di visita anonime senza cookie (pagine viste, bacheche create). Nessun cookie pubblicitario, nessun tracciamento.</p>
 <h2>Chi vede le tue bacheche</h2>
 <p>Solo chi ha il link di una bacheca può vederla. Le bacheche non sono elencate né indicizzate. Il link di gestione permette di approvare, chiudere o eliminare la bacheca: tienilo per te.</p>
 <h2>Eliminare i tuoi dati</h2>
@@ -223,7 +223,7 @@ CONF = {
 <li>Seu e-mail, só se você o informar para receber o link do mural ou para entrar. Ele serve apenas para esses e-mails (link do mural, código de acesso), nunca para publicidade.</li>
 <li>Se você entrar: a lista de murais da sua conta. O código de acesso só fica guardado criptografado, por no máximo 10 minutos.</li>
 <li>Uma impressão anônima do seu endereço IP, recalculada todo dia, para limitar abusos. O endereço IP em si não é guardado.</li></ul>
-<p>Seu aparelho guarda os links dos seus murais e suas preferências (armazenamento local do navegador). Sem cookies de publicidade, sem rastreadores.</p>
+<p>Seu aparelho guarda os links dos seus murais e suas preferências (armazenamento local do navegador). Contamos estatísticas de visita anônimas sem cookies (páginas vistas, murais criados). Sem cookies de publicidade, sem rastreadores.</p>
 <h2>Quem vê seus murais</h2>
 <p>Só quem tem o link de um mural pode vê-lo. Os murais não são listados nem indexados. O link de gestão serve para aprovar, fechar ou apagar o mural: guarde-o para você.</p>
 <h2>Apagar seus dados</h2>

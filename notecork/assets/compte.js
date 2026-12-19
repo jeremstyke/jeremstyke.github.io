@@ -89,20 +89,20 @@
       if (!/^\S+@\S+\.\S+$/.test(email)) return vue(1, T.em);
       btn.disabled = true; btn.textContent = T.envoi;
       const j = await api({ action: "code_envoyer", email, lang: LG });
-      return j.envoye ? vue(2) : vue(1, errTxt(j.err));
+      if (j.envoye) window.NCSTAT?.("code_envoye"); return j.envoye ? vue(2) : vue(1, errTxt(j.err));
     }
     if (a === "ok") {
       btn.disabled = true;
       const j = await api({ action: "code_verifier", email, code: d.querySelector("#ccode").value, lang: LG });
       if (!j.session) return vue(2, errTxt(j.err));
-      set("nc_session", { t: j.session, email: j.email }); maj(); await sync(); return vue(0);
+      set("nc_session", { t: j.session, email: j.email }); window.NCSTAT?.("connexion"); maj(); await sync(); return vue(0);
     }
     if (a === "out") { const s = S(); set("nc_session", null); if (s) api({ action: "deconnexion", session: s.t }); maj(); return d.close(); }
     if (a === "suppr") {
       if (!confirm(T.supprQ)) return;
       const j = await api({ action: "supprimer_compte", session: S()?.t });
       if (!j.ok) return vue(0, T.err);
-      set("nc_session", null); maj(); d.close(); alert(T.supprOk);
+      set("nc_session", null); window.NCSTAT?.("compte_supprime"); maj(); d.close(); alert(T.supprOk);
     }
   }
   d.addEventListener("click", (e) => { const x = e.target.closest("button[data-a]"); if (x) action(x.dataset.a, x); else if (e.target === d) d.close(); });

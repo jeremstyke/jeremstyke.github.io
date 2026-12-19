@@ -113,6 +113,7 @@ def head(t, titre, desc, url, alt, extra=""):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{pre}assets/app.css?v=6">
+<script src="{pre}assets/stat.js?v=1"></script>
 {('<script>window.NC_I18N=' + json.dumps(langues.JS[t['lang']], ensure_ascii=False) + '</script>') if t['lang'] in langues.JS else ''}
 </head>
 """
@@ -216,7 +217,7 @@ if(ios&&!app){{
   fiche.innerHTML=`{t['ios_txt']}<button type="button" aria-label="{t['fermer']}">✕</button>`;
   document.body.appendChild(fiche);fiche.querySelector("button").onclick=()=>{{fiche.hidden=true}};
 }}
-const installer=async()=>{{if(fiche){{fiche.hidden=false;return}}if(app){{alert({json.dumps(t['deja'],ensure_ascii=False)});return}}if(!ev){{alert({json.dumps(t['aide'],ensure_ascii=False)});return}}ev.prompt();await ev.userChoice.catch(()=>0);ev=null;bn.hidden=true}};
+const installer=async()=>{{window.NCSTAT?.("install_clic",fiche?"ios":ev?"prompt":"aide");if(fiche){{fiche.hidden=false;return}}if(app){{alert({json.dumps(t['deja'],ensure_ascii=False)});return}}if(!ev){{alert({json.dumps(t['aide'],ensure_ascii=False)});return}}ev.prompt();await ev.userChoice.catch(()=>0);ev=null;bn.hidden=true}};
 document.getElementById("bannOk").addEventListener("click",installer);document.getElementById("instal").addEventListener("click",installer);
 document.getElementById("bannX").addEventListener("click",()=>{{bn.hidden=true;try{{localStorage.setItem("nc_bann_ferme",Date.now())}}catch{{}}}});
 /* 19 déc 2026 (Jeremy) : rien sur iPhone (pas d'aide à l'installation), une appli iOS viendra plus tard */
@@ -224,7 +225,7 @@ document.getElementById("bannX").addEventListener("click",()=>{{bn.hidden=true;t
 </script>
 <script type="application/ld+json">{app_ld}</script>
 <script type="application/ld+json">{faq_ld}</script>
-<script src="{up}assets/compte.js?v=7"></script>
+<script src="{up}assets/compte.js?v=8"></script>
 {('<script>/* ancienne adresse : on emmene une fois les murs de cet appareil sur notecork.com */try{const m=localStorage.getItem("nc_murs");if(m&&m!=="{}"&&!localStorage.getItem("nc_migre")){localStorage.setItem("nc_migre","1");location.replace("https://notecork.com/' + t['dir'] + '#import="+encodeURIComponent(btoa(unescape(encodeURIComponent(m)))))}}catch(e){}</script>') if 'github.io' in BASE else ''}
 <script>
 {{
@@ -241,10 +242,10 @@ document.getElementById("mesL").addEventListener("click",async e=>{{const b=e.ta
 if(m.admin){{if(!confirm(SUP.q))return;b.disabled=true;let ok=false;try{{const r=await fetch(FN,{{method:"POST",headers:{{"Content-Type":"application/json"}},body:JSON.stringify({{action:"supprimer_mur",id,admin:m.admin}})}});const j=await r.json().catch(()=>({{}}));ok=!!j.ok||j.err==="introuvable"}}catch{{}}if(!ok){{b.disabled=false;alert(SUP.e);return}}}}
 if(!m.admin)window.NCC?.retirer(id);delete murs[id];try{{localStorage.setItem("nc_murs",JSON.stringify(murs))}}catch{{}}mesMurs()}});
 let enCours=false;
-{{const v=document.getElementById("voirPlus"),md=document.getElementById("mods");v.addEventListener("click",()=>{{const o=md.classList.toggle("tout");v.textContent=o?v.dataset.b:v.dataset.a;v.setAttribute("aria-expanded",o)}})}}
+{{const v=document.getElementById("voirPlus"),md=document.getElementById("mods");v.addEventListener("click",()=>{{const o=md.classList.toggle("tout");if(o)window.NCSTAT?.("voir_plus");v.textContent=o?v.dataset.b:v.dataset.a;v.setAttribute("aria-expanded",o)}})}}
 document.getElementById("mods").addEventListener("click",async e=>{{
   const b=e.target.closest(".mod");if(!b||enCours)return;enCours=true;
-  const m=MODS[+b.dataset.m],etat=document.getElementById("etat");etat.textContent="{t['creer_ok']}";
+  const m=MODS[+b.dataset.m],etat=document.getElementById("etat");window.NCSTAT?.("creer",m.m);etat.textContent="{t['creer_ok']}";
   try{{
     const r=await fetch(FN,{{method:"POST",headers:{{"Content-Type":"application/json"}},body:JSON.stringify({{action:"creer",lang:LANG,modele:m.m,titre:m.titre,cols:m.cols,mode:m.mode,email:document.getElementById("email").value.trim(),session:window.NCC?.session()||""}})}});
     const j=await r.json();if(!j.id)throw 0;
@@ -335,10 +336,10 @@ def board(k):
 <dialog id="dlgExport"><h2>{t['exp_h']}</h2><p>{t['exp_p']}</p><div class="row"><button class="btn" id="expPdf" type="button">{t['exp_pdf']}</button><button class="btn" id="expCsv" type="button">{t['exp_csv']}</button></div><div class="row"><button class="btn l" data-close type="button">{t['fermer']}</button></div></dialog>
 <dialog id="grand"><img id="grandImg" alt=""></dialog>
 <div id="toast" role="status" hidden></div>
-<script src="{'../' * (t['dir'].count('/') + 1)}assets/ouvrir.js?v=2"></script>
-<script src="{'../' * (t['dir'].count('/') + 1)}assets/compte.js?v=7"></script>
-<script src="{'../' * (t['dir'].count('/') + 1)}assets/board.js?v=11"></script>
-<script src="{'../' * (t['dir'].count('/') + 1)}assets/notif.js?v=2"></script>
+<script src="{'../' * (t['dir'].count('/') + 1)}assets/ouvrir.js?v=3"></script>
+<script src="{'../' * (t['dir'].count('/') + 1)}assets/compte.js?v=8"></script>
+<script src="{'../' * (t['dir'].count('/') + 1)}assets/board.js?v=12"></script>
+<script src="{'../' * (t['dir'].count('/') + 1)}assets/notif.js?v=3"></script>
 </body>
 </html>
 """
@@ -351,7 +352,7 @@ CONF = {
 <li>L'adresse e-mail, seulement si vous la donnez pour recevoir le lien de votre mur ou pour vous connecter. Elle sert uniquement à ces envois (lien du mur, code de connexion), jamais à de la publicité.</li>
 <li>Si vous vous connectez : la liste des murs liés à votre compte. Le code de connexion n'est gardé que sous forme chiffrée, 10 minutes au plus.</li>
 <li>Une empreinte anonyme de l'adresse IP, recalculée chaque jour, pour limiter les abus. L'adresse IP elle-même n'est pas conservée.</li></ul>
-<p>Votre appareil garde les liens de vos murs et vos préférences (stockage local du navigateur). Aucun cookie publicitaire, aucun traceur.</p>
+<p>Votre appareil garde les liens de vos murs et vos préférences (stockage local du navigateur). Des statistiques de visite anonymes sont comptées sans cookie (pages vues, murs créés). Aucun cookie publicitaire, aucun traceur.</p>
 <h2>Qui voit vos murs</h2>
 <p>Seules les personnes qui ont le lien d'un mur peuvent le voir. Les murs ne sont pas listés publiquement ni indexés. Le lien de gestion permet de valider, fermer ou supprimer le mur : gardez-le pour vous.</p>
 <h2>Supprimer vos données</h2>
@@ -367,7 +368,7 @@ CONF = {
 <li>Your email address, only if you give it to receive your board link or to sign in. It is used only for those emails (board link, sign-in code), never for advertising.</li>
 <li>If you sign in: the list of boards linked to your account. The sign-in code is only kept encrypted, for 10 minutes at most.</li>
 <li>An anonymous fingerprint of your IP address, recomputed every day, to limit abuse. The IP address itself is not kept.</li></ul>
-<p>Your device keeps your board links and preferences (browser local storage). No advertising cookies, no trackers.</p>
+<p>Your device keeps your board links and preferences (browser local storage). Anonymous visit statistics are counted without cookies (page views, boards created). No advertising cookies, no trackers.</p>
 <h2>Who sees your boards</h2>
 <p>Only people who have a board's link can see it. Boards are not listed publicly or indexed. The admin link lets you approve, close or delete the board: keep it to yourself.</p>
 <h2>Deleting your data</h2>

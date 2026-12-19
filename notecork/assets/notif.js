@@ -22,7 +22,7 @@
     if (v[w] && Notification.permission === "granted") {
       const s = await (await navigator.serviceWorker.ready).pushManager.getSubscription();
       if (s) await api({ action: "push_desabonner", id: w, endpoint: s.endpoint });
-      delete v[w]; set(v); maj(); return dire(T.stop);
+      delete v[w]; set(v); maj(); window.NCSTAT?.("notif_off"); return dire(T.stop);
     }
     const perm = await Notification.requestPermission();
     if (perm !== "granted") return dire(T.refus);
@@ -32,7 +32,7 @@
       if (!s) { const { cle } = await api({ action: "push_cle" }); if (!cle) throw 0; s = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(cle) }); }
       const j = await api({ action: "push_abonner", id: w, sub: s.toJSON(), lang: LG });
       if (!j.ok) throw 0;
-      window.ncEndpoint = s.endpoint; v[w] = 1; set(v); maj(); dire(T.ok);
+      window.ncEndpoint = s.endpoint; v[w] = 1; set(v); maj(); dire(T.ok); window.NCSTAT?.("notif_on");
     } catch { dire(T.err); }
   });
   addEventListener("hashchange", maj);

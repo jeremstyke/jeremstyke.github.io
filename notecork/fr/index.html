@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/app.css?v=6">
+<script src="../assets/stat.js?v=1"></script>
 
 </head>
 <body>
@@ -111,7 +112,7 @@ if(ios&&!app){
   fiche.innerHTML=`<b>Installer NoteCork sur votre iPhone</b><br>1. Dans votre navigateur, touchez <b>Partager</b> ⬆️.<br>2. Choisissez <b>Sur l’écran d’accueil</b>.<br>3. Touchez <b>Ajouter</b>. C’est tout !<button type="button" aria-label="Fermer">✕</button>`;
   document.body.appendChild(fiche);fiche.querySelector("button").onclick=()=>{fiche.hidden=true};
 }
-const installer=async()=>{if(fiche){fiche.hidden=false;return}if(app){alert("NoteCork est déjà installé sur cet appareil.");return}if(!ev){alert("Votre appareil ne propose pas l’installation directe. Dans le menu du navigateur, choisissez « Installer l’appli » ou « Ajouter à l’écran d’accueil ».");return}ev.prompt();await ev.userChoice.catch(()=>0);ev=null;bn.hidden=true};
+const installer=async()=>{window.NCSTAT?.("install_clic",fiche?"ios":ev?"prompt":"aide");if(fiche){fiche.hidden=false;return}if(app){alert("NoteCork est déjà installé sur cet appareil.");return}if(!ev){alert("Votre appareil ne propose pas l’installation directe. Dans le menu du navigateur, choisissez « Installer l’appli » ou « Ajouter à l’écran d’accueil ».");return}ev.prompt();await ev.userChoice.catch(()=>0);ev=null;bn.hidden=true};
 document.getElementById("bannOk").addEventListener("click",installer);document.getElementById("instal").addEventListener("click",installer);
 document.getElementById("bannX").addEventListener("click",()=>{bn.hidden=true;try{localStorage.setItem("nc_bann_ferme",Date.now())}catch{}});
 /* 19 déc 2026 (Jeremy) : rien sur iPhone (pas d'aide à l'installation), une appli iOS viendra plus tard */
@@ -119,7 +120,7 @@ document.getElementById("bannX").addEventListener("click",()=>{bn.hidden=true;tr
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "NoteCork", "url": "https://jeremstyke.github.io/notecork/fr/", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "fr", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Créez un mur de post-it en ligne en 1 clic, gratuit et sans compte. Liste de courses, repas, anniversaire, vacances, mariage, travail : partagez le lien, chacun ajoute ses idées, photos et vidéos."}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "C'est vraiment gratuit ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Créer un mur, inviter les participants et ajouter des post-it est gratuit, sans compte et sans limite de nombre de murs."}}, {"@type": "Question", "name": "Comment retrouver mon mur ?", "acceptedAnswer": {"@type": "Answer", "text": "Il est gardé sur cet appareil et vous pouvez recevoir son lien par e-mail. Pour le retrouver sur tous vos appareils, connectez-vous avec un simple code reçu par e-mail, sans mot de passe."}}, {"@type": "Question", "name": "Qui peut voir mon mur ?", "acceptedAnswer": {"@type": "Answer", "text": "Seules les personnes qui ont le lien. Le mur n'est pas listé publiquement."}}, {"@type": "Question", "name": "Quels fichiers peut-on ajouter ?", "acceptedAnswer": {"@type": "Answer", "text": "Des photos (10 Mo), des vidéos (30 Mo) et tous types de fichiers (15 Mo), ainsi que des liens YouTube ou web."}}, {"@type": "Question", "name": "Est-ce une alternative à Padlet ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui : NoteCork fait des murs collaboratifs comme Padlet, gratuitement et sans limite de 3 murs."}}]}</script>
-<script src="../assets/compte.js?v=7"></script>
+<script src="../assets/compte.js?v=8"></script>
 <script>/* ancienne adresse : on emmene une fois les murs de cet appareil sur notecork.com */try{const m=localStorage.getItem("nc_murs");if(m&&m!=="{}"&&!localStorage.getItem("nc_migre")){localStorage.setItem("nc_migre","1");location.replace("https://notecork.com/fr/#import="+encodeURIComponent(btoa(unescape(encodeURIComponent(m)))))}}catch(e){}</script>
 <script>
 {
@@ -136,10 +137,10 @@ document.getElementById("mesL").addEventListener("click",async e=>{const b=e.tar
 if(m.admin){if(!confirm(SUP.q))return;b.disabled=true;let ok=false;try{const r=await fetch(FN,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"supprimer_mur",id,admin:m.admin})});const j=await r.json().catch(()=>({}));ok=!!j.ok||j.err==="introuvable"}catch{}if(!ok){b.disabled=false;alert(SUP.e);return}}
 if(!m.admin)window.NCC?.retirer(id);delete murs[id];try{localStorage.setItem("nc_murs",JSON.stringify(murs))}catch{}mesMurs()});
 let enCours=false;
-{const v=document.getElementById("voirPlus"),md=document.getElementById("mods");v.addEventListener("click",()=>{const o=md.classList.toggle("tout");v.textContent=o?v.dataset.b:v.dataset.a;v.setAttribute("aria-expanded",o)})}
+{const v=document.getElementById("voirPlus"),md=document.getElementById("mods");v.addEventListener("click",()=>{const o=md.classList.toggle("tout");if(o)window.NCSTAT?.("voir_plus");v.textContent=o?v.dataset.b:v.dataset.a;v.setAttribute("aria-expanded",o)})}
 document.getElementById("mods").addEventListener("click",async e=>{
   const b=e.target.closest(".mod");if(!b||enCours)return;enCours=true;
-  const m=MODS[+b.dataset.m],etat=document.getElementById("etat");etat.textContent="Création du mur...";
+  const m=MODS[+b.dataset.m],etat=document.getElementById("etat");window.NCSTAT?.("creer",m.m);etat.textContent="Création du mur...";
   try{
     const r=await fetch(FN,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"creer",lang:LANG,modele:m.m,titre:m.titre,cols:m.cols,mode:m.mode,email:document.getElementById("email").value.trim(),session:window.NCC?.session()||""})});
     const j=await r.json();if(!j.id)throw 0;

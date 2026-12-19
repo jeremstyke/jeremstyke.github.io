@@ -138,7 +138,7 @@ function dessiner() {
 mur.addEventListener("submit", async (e) => {
   if (e.target.id !== "lForm") return; e.preventDefault();
   const t = $("lTxt").value.trim(); if (!t) return; $("lTxt").value = "";
-  const tmp = { id: -Date.now(), t, a: lsGet("nc_nom", ""), c: 2, col: 0, ok: true, re: {} }; notes.push(tmp); dessiner();
+  window.NCSTAT?.("liste_ajout"); const tmp = { id: -Date.now(), t, a: lsGet("nc_nom", ""), c: 2, col: 0, ok: true, re: {} }; notes.push(tmp); dessiner();
   const j = await api({ action: "ajouter", moi: window.ncEndpoint, id: ID, admin: ADMIN, t, a: tmp.a, c: 2, col: 0, x: 0.1, y: 0.1, r: 0 });
   if (j.cle) { cles[j.id] = j.cle; lsSet("nc_cles", cles); } else toast(j.err === "trop" ? L.trop : j.err === "plein" ? L.plein : L.err);
   maj = ""; charger(true);
@@ -146,7 +146,7 @@ mur.addEventListener("submit", async (e) => {
 mur.addEventListener("change", async (e) => {
   const c = e.target.closest(".ll input[type=checkbox]"); if (!c) return;
   const n = notes.find((o) => o.id === +c.closest("li").dataset.id); if (!n || n.id < 0) return;
-  n.col = c.checked ? 1 : 0; dessiner();
+  n.col = c.checked ? 1 : 0; dessiner(); if (n.col) window.NCSTAT?.("cocher");
   await api({ action: "bouger", id: ID, note: n.id, x: n.x || 0.1, y: n.y || 0.1, col: n.col, cle: cles[n.id], admin: ADMIN }); maj = "";
 });
 mur.addEventListener("click", async (e) => {
@@ -170,7 +170,7 @@ mur.addEventListener("click", async (e) => {
   if (k === "x") { if (!confirm(L.suppr)) return; notes = notes.filter((o) => o !== n); dessiner(); await api({ action: "suppr", id: ID, note: id, cle: cles[id], admin: ADMIN }); maj = ""; return; }
   const mine = mesRe[id] = mesRe[id] || {}; mine[k] = !mine[k]; lsSet("nc_re", mesRe);
   n.re = { ...n.re, [k]: Math.max(0, (n.re?.[k] || 0) + (mine[k] ? 1 : -1)) }; dessiner();
-  const j = await api({ action: "reagir", id: ID, note: id, k, d: mine[k] ? 1 : -1 }); if (j.re) n.re = j.re;
+  if (mine[k]) window.NCSTAT?.("reaction", k); const j = await api({ action: "reagir", id: ID, note: id, k, d: mine[k] ? 1 : -1 }); if (j.re) n.re = j.re;
 });
 let tEdit = null;
 mur.addEventListener("input", (e) => {
@@ -270,6 +270,7 @@ $("poser").onclick = async () => {
     }
     const k = notes.length; let x = (k % 2) * 0.48 + 0.02 + Math.random() * 0.03, y = Math.min(0.02 + Math.floor(k / 2) * 0.17, 0.85);
     if (vue === "libre" && k) { let bas = 0; mur.querySelectorAll(".n").forEach((e) => (bas = Math.max(bas, e.offsetTop + e.offsetHeight))); y = Math.min((bas + 24) / mur.clientHeight, 0.85); x = 0.05 + Math.random() * 0.4; }
+    window.NCSTAT?.("note", pj ? pj.type || "fichier" : "texte");
     const j = await api({ action: "ajouter", moi: window.ncEndpoint, id: ID, admin: ADMIN, t, a, c: choix, col: +$("selCol").value || 0, x, y, r: Math.round(Math.random() * 6 - 3), media });
     if (j.err) throw new Error(j.err === "trop" ? L.trop : j.err === "plein" ? L.plein : j.err === "ferme" ? L.ferme : L.err);
     cles[j.id] = j.cle; lsSet("nc_cles", cles);
@@ -285,16 +286,16 @@ function ouvrirCom(id) {
 }
 $("comOk").onclick = async () => {
   const t = $("comTxt").value.trim(); if (!t) return; $("comOk").disabled = true;
-  const j = await api({ action: "commenter", moi: window.ncEndpoint, id: ID, admin: ADMIN, note: comNote, a: $("nom").value.trim(), t });
+  window.NCSTAT?.("commentaire"); const j = await api({ action: "commenter", moi: window.ncEndpoint, id: ID, admin: ADMIN, note: comNote, a: $("nom").value.trim(), t });
   $("comOk").disabled = false; if (j.err) { toast(j.err === "ferme" ? L.ferme : L.err); return; }
   maj = ""; await charger(true); ouvrirCom(comNote);
 };
 $("signaler").onclick = async () => { await api({ action: "signaler", id: ID, note: comNote }); $("dlgCom").close(); toast(L.signOk); };
 /* partage */
 const lienPub = () => location.origin + location.pathname + "#" + ID;
-$("share").onclick = () => { $("url").value = lienPub(); $("lienAdmin").hidden = !M.admin; $("urlAdmin").value = M.admin ? lienPub() + "." + ADMIN : ""; $("dlgShare").showModal(); };
+$("share").onclick = () => { window.NCSTAT?.("partager"); $("url").value = lienPub(); $("lienAdmin").hidden = !M.admin; $("urlAdmin").value = M.admin ? lienPub() + "." + ADMIN : ""; $("dlgShare").showModal(); };
 function copier(inp, b) { navigator.clipboard?.writeText($(inp).value).then(() => { b.textContent = L.copie; }, () => { $(inp).select(); }); }
-$("copier").onclick = (e) => copier("url", e.target);
+$("copier").onclick = (e) => { window.NCSTAT?.("copier_lien"); copier("url", e.target); };
 $("copierAdmin").onclick = (e) => copier("urlAdmin", e.target);
 $("envoyerLien").onclick = async () => { const em = $("mailAdmin").value.trim(); if (!em) return; const j = await api({ action: "envoyer_lien", id: ID, admin: ADMIN, email: em }); toast(j.envoye ? L.lien : L.err); };
 /* mode classe */
@@ -303,7 +304,7 @@ $("bClasse").onclick = () => { $("optMod").checked = M.moder; $("optFerme").chec
   await api({ action: "reglages", id: ID, admin: ADMIN, set: { moder: $("optMod").checked, ferme: $("optFerme").checked, anon: $("optAnon").checked } });
   maj = ""; await charger(true);
 }));
-async function supprimerMur() { if (!confirm(L.supprMur)) return; const j = await api({ action: "supprimer_mur", id: ID, admin: ADMIN }); if (!j.ok) { toast(L.err); return; } delete murs[ID]; lsSet("nc_murs", murs); toast(L.supprimeMur); setTimeout(() => (location.href = "../"), 900); }
+async function supprimerMur() { if (!confirm(L.supprMur)) return; window.NCSTAT?.("supprimer_mur"); const j = await api({ action: "supprimer_mur", id: ID, admin: ADMIN }); if (!j.ok) { toast(L.err); return; } delete murs[ID]; lsSet("nc_murs", murs); toast(L.supprimeMur); setTimeout(() => (location.href = "../"), 900); }
 $("supprMur").onclick = supprimerMur;
 $("bSuppr").onclick = supprimerMur;
 function drawVal() {
@@ -319,8 +320,8 @@ $("valL").addEventListener("click", async (e) => {
 });
 /* export */
 $("bExport").onclick = () => $("dlgExport").showModal();
-$("expPdf").onclick = () => { $("dlgExport").close(); setTimeout(() => window.print(), 200); };
-$("expCsv").onclick = () => {
+$("expPdf").onclick = () => { window.NCSTAT?.("export", "pdf"); $("dlgExport").close(); setTimeout(() => window.print(), 200); };
+$("expCsv").onclick = () => { window.NCSTAT?.("export", "csv");
   const q = (s) => '"' + String(s ?? "").replace(/"/g, '""') + '"';
   const rows = [[EN ? "Column" : "Colonne", EN ? "Text" : "Texte", EN ? "Author" : "Auteur", EN ? "File" : "Fichier", "👍", "❤️", "😂", EN ? "Comments" : "Commentaires"]]
     .concat(notes.filter((n) => n.ok).map((n) => [M.cols[n.col] || "", n.t, n.a, n.media?.url || "", n.re?.l || 0, n.re?.h || 0, n.re?.r || 0, coms.filter((c) => c.n === n.id).map((c) => (c.a ? c.a + " : " : "") + c.t).join(" | ")]));
