@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "Daily Blocks",
+    "slug": "dailyblocks",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "splash": { "image": "./assets/icon.png", "resizeMode": "contain", "backgroundColor": "#1d0f30" },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.jeremstyke.dailyblocks",
+      "infoPlist": { "ITSAppUsesNonExemptEncryption": false, "CFBundleDevelopmentRegion": "fr" }
+    }
+  }
+}
