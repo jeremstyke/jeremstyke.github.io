@@ -118,7 +118,7 @@ function dessinerListe() {
   const ferme = M.ferme && !M.admin;
   mur.innerHTML = `<div class="lc">${ferme ? "" : `<form class="lf" id="lForm"><input id="lTxt" maxlength="120" placeholder="${esc(L.lPh)}" aria-label="${esc(L.lPh)}" autocomplete="off"><button class="btn acc" type="submit">${esc(L.lAdd)}</button></form>`}
 ${a.length || p.length ? "" : `<p class="lvide">${esc(L.lVide)}</p>`}<ul class="ll">${a.map(ligneListe).join("")}</ul>
-${p.length ? `<div class="lp"><h3>${esc(L.lPanier)} (${p.length})</h3>${ferme ? "" : `<button type="button" class="btn l" id="lVider">${esc(L.lVider)}</button>`}</div><ul class="ll">${p.map(ligneListe).join("")}</ul>` : ""}</div>`;
+${p.length ? `<div class="lp"><h3>🛒 ${esc(L.lPanier)} (${p.length})</h3>${ferme ? "" : `<button type="button" class="btn l" id="lVider">${esc(L.lVider)}</button>`}</div><ul class="ll">${p.map(ligneListe).join("")}</ul>` : ""}</div>`;
 }
 function dessiner() {
   if (!M) return;

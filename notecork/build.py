@@ -72,6 +72,10 @@ MODELES = {
         ("trip","Class trip","Ideas, practical info, decided","Class trip",["Ideas","Practical info","Decided"],"cols",0),
         ("blank","Blank board","Start from scratch","My board",["Column 1","Column 2","Column 3"],"libre",5)],
 }
+# 19 déc 2026 (Jeremy) : une icône adaptée sur chaque modèle
+ICONES = {"courses": "🛒", "shopping": "🛒", "repas": "🍽️", "meals": "🍽️", "anniv": "🎂", "birthday": "🎂", "vacances": "🏖️", "holiday": "🏖️",
+          "cadeaux": "🎁", "gifts": "🎁", "mariage": "💍", "wedding": "💍", "souvenirs": "📸", "memories": "📸", "bebe": "🍼", "baby": "🍼",
+          "brain": "💡", "reunion": "🗂️", "retro": "🗂️", "sortie": "🎒", "trip": "🎒", "vide": "📝", "blank": "📝"}
 COUL = ["#ffe066","#ffa8b5","#a8e6a1","#9fd3ff","#ffc078","#d8c2ff"]
 
 def head(t, titre, desc, url, alt, extra=""):
@@ -101,7 +105,7 @@ def head(t, titre, desc, url, alt, extra=""):
 def accueil(k):
     t = T[k]; up = "../" * t["dir"].count("/")
     url = f"{BASE}/{t['dir']}"; alt = f"{BASE}/{t['alt_dir']}"
-    mods = "".join(f'<button type="button" class="mod{' plus' if i >= 6 else ''}" data-m="{i}" style="background:{COUL[m[6]]}"><b>{m[1]}</b><span>{m[2]}</span></button>' for i, m in enumerate(MODELES[k]))
+    mods = "".join(f'<button type="button" class="mod{' plus' if i >= 6 else ''}" data-m="{i}" style="background:{COUL[m[6]]}"><i class="ico" aria-hidden="true">{ICONES.get(m[0], "📌")}</i><b>{m[1]}</b><span>{m[2]}</span></button>' for i, m in enumerate(MODELES[k]))
     faq_ld = json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":r}} for q, r in t["faq"]]}, ensure_ascii=False)
     app_ld = json.dumps({"@context":"https://schema.org","@type":"WebApplication","name":"NoteCork","url":url,"applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":k,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":t["desc"]}, ensure_ascii=False)
     return head(t, t["title"], t["desc"], url, alt) + f"""<body>
@@ -129,6 +133,7 @@ def accueil(k):
 .mod b{{overflow-wrap:anywhere;hyphens:auto}}
 .voirPlus{{margin-top:14px;border:2px solid #ffffff88;background:none;color:#fff;border-radius:10px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}}
 .mods{{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}}
+.mod .ico{{display:block;font-style:normal;font-size:30px;line-height:1;margin-bottom:8px}}
 .mod{{border:0;border-radius:6px 6px 16px 6px;min-height:124px;padding:16px 14px;text-align:left;color:#2a1d12;box-shadow:0 8px 16px #0004;transition:transform .15s;position:relative}}
 .mod::before{{content:"";position:absolute;top:-6px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a73,#c4281a)}}
 .mod:hover{{transform:rotate(-1.5deg) translateY(-2px)}}
@@ -304,7 +309,7 @@ def board(k):
 <div id="toast" role="status" hidden></div>
 <script src="{'../' * (t['dir'].count('/') + 1)}assets/ouvrir.js?v=1"></script>
 <script src="{'../' * (t['dir'].count('/') + 1)}assets/compte.js?v=3"></script>
-<script src="{'../' * (t['dir'].count('/') + 1)}assets/board.js?v=8"></script>
+<script src="{'../' * (t['dir'].count('/') + 1)}assets/board.js?v=9"></script>
 <script src="{'../' * (t['dir'].count('/') + 1)}assets/notif.js?v=1"></script>
 </body>
 </html>
