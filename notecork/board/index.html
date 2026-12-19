@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mur NoteCork</title>
+<meta name="description" content="Créez un mur de post-it en ligne en 1 clic, gratuit et sans compte. Partagez le lien : chacun ajoute idées, photos, vidéos et fichiers. Idéal pour la classe et les réunions.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://jeremstyke.github.io/notecork/board/">
+<link rel="alternate" hreflang="fr" href="https://jeremstyke.github.io/notecork/board/">
+<link rel="alternate" hreflang="en" href="https://jeremstyke.github.io/notecork/en/board/">
+<meta property="og:title" content="Mur NoteCork"><meta property="og:description" content="Créez un mur de post-it en ligne en 1 clic, gratuit et sans compte. Partagez le lien : chacun ajoute idées, photos, vidéos et fichiers. Idéal pour la classe et les réunions."><meta property="og:url" content="https://jeremstyke.github.io/notecork/board/"><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='10' width='48' height='46' rx='4' fill='%23ffe066'/%3E%3Ccircle cx='32' cy='12' r='7' fill='%23e0442c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../">NoteCork</a>
+  <h1 id="titre" spellcheck="false">…</h1>
+  <button class="btn acc" id="add" type="button">+ Ajouter</button>
+  <button class="btn w" id="share" type="button">Partager</button>
+</header>
+<nav class="outils" id="outils" aria-label="Outils">
+  <button type="button" id="mLibre">Libre</button>
+  <button type="button" id="mCols">Colonnes</button>
+  <span class="sep"></span>
+  <button type="button" id="zMoins" aria-label="Dézoomer">−</button>
+  <button type="button" id="zPlus" aria-label="Zoomer">+</button>
+  <span class="sep"></span>
+  <button type="button" id="bClasse" class="admin" hidden>🛡️ Mode classe</button>
+  <button type="button" id="bValider" hidden></button>
+  <button type="button" id="bExport">Exporter</button>
+  <button type="button" onclick="location.href='../'">Nouveau mur</button>
+</nav>
+<p class="bande" id="bandeFerme" hidden>Mur fermé : tout le monde peut lire, plus personne ne peut ajouter.</p>
+<div id="zone"><main id="mur" aria-label="NoteCork"></main></div>
+
+<dialog id="dlgAdd">
+  <h2>Ajouter</h2>
+  <label class="t" for="txt">Texte (un lien YouTube ou web s'affiche en aperçu)</label>
+  <textarea id="txt" maxlength="1000" placeholder="Votre idée, une question, un lien..."></textarea>
+  <label class="t" for="nom">Votre prénom (facultatif)</label>
+  <input type="text" id="nom" maxlength="40" autocomplete="given-name">
+  <label class="t">Ajouter</label>
+  <div class="pj">
+    <label>📷 Photo<input type="file" id="fCam" accept="image/*" capture="environment"></label>
+    <label>🖼️ Image<input type="file" id="fImg" accept="image/*"></label>
+    <label>🎬 Vidéo<input type="file" id="fVid" accept="video/*"></label>
+    <label>📎 Fichier<input type="file" id="fDoc"></label>
+  </div>
+  <p class="info" id="apercu" role="status"></p>
+  <div id="choixCol"><label class="t" for="selCol">Colonne</label><select id="selCol"></select></div>
+  <label class="t">Couleur</label>
+  <div class="couls" id="couls"></div>
+  <div class="row"><button class="btn acc" id="poser" type="button">Poser sur le mur</button><button class="btn l" data-close type="button">Annuler</button></div>
+</dialog>
+<dialog id="dlgCom">
+  <h2 id="comT"></h2>
+  <ul class="liste" id="comL"></ul>
+  <label class="t" for="comTxt">Votre commentaire</label>
+  <textarea id="comTxt" maxlength="500" placeholder="Écrire un commentaire..."></textarea>
+  <div class="row"><button class="btn" id="comOk" type="button">Publier</button><button class="btn l" data-close type="button">Fermer</button></div>
+  <p class="info"><button type="button" id="signaler" style="border:0;background:none;text-decoration:underline;padding:0">Signaler ce post-it</button></p>
+</dialog>
+<dialog id="dlgShare">
+  <h2>Partager ce mur</h2>
+  <p>Toute personne qui a ce lien peut ajouter des post-it et commenter, sans créer de compte.</p>
+  <div class="row"><input type="text" id="url" readonly style="flex:1 1 200px"><button class="btn" id="copier" type="button">Copier</button></div>
+  <div id="lienAdmin" hidden>
+    <label class="t">Votre lien privé de gestion</label><p class="info">Il permet de valider, fermer ou supprimer le mur. Ne le partagez pas.</p>
+    <div class="row"><input type="text" id="urlAdmin" readonly style="flex:1 1 200px"><button class="btn l" id="copierAdmin" type="button">Copier</button></div>
+    <label class="t" for="mailAdmin">Recevoir ce lien par e-mail</label>
+    <div class="row"><input type="email" id="mailAdmin" autocomplete="email" style="flex:1 1 200px"><button class="btn l" id="envoyerLien" type="button">Envoyer</button></div>
+  </div>
+  <div class="row"><button class="btn l" data-close type="button">Fermer</button></div>
+</dialog>
+<dialog id="dlgClasse">
+  <h2>Mode classe</h2>
+  <p>Réservé à la personne qui a créé le mur.</p>
+  <label class="sw"><input type="checkbox" id="optMod"><span><b>Valider les post-it avant affichage</b><small>Les nouveaux post-it attendent votre accord.</small></span></label>
+  <label class="sw"><input type="checkbox" id="optFerme"><span><b>Fermer le mur</b><small>Tout le monde peut lire, plus personne ne peut ajouter.</small></span></label>
+  <label class="sw"><input type="checkbox" id="optAnon"><span><b>Masquer les prénoms</b><small>Pratique pour un sondage ou un bilan anonyme.</small></span></label>
+  <div class="row"><button class="btn" data-close type="button">OK</button><button class="btn l" id="supprMur" type="button">Supprimer le mur</button></div>
+</dialog>
+<dialog id="dlgVal"><h2>À valider</h2><ul class="liste" id="valL"></ul><div class="row"><button class="btn l" data-close type="button">Fermer</button></div></dialog>
+<dialog id="dlgExport"><h2>Exporter le mur</h2><p>Gardez une trace du mur ou imprimez-le.</p><div class="row"><button class="btn" id="expPdf" type="button">PDF / imprimer</button><button class="btn" id="expCsv" type="button">Tableau (Excel)</button></div><div class="row"><button class="btn l" data-close type="button">Fermer</button></div></dialog>
+<dialog id="grand"><img id="grandImg" alt=""></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="../assets/board.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+// NoteCork : murs de post-it en ligne, gratuits et sans compte (19 déc 2026, demande de Jeremy).
+// Tout passe par cette fonction (tables nc_* sans accès public). Un mur a un id public (lien de partage)
+// et un jeton admin secret (lien de gestion). Chaque post-it a une clé secrète gardée par son auteur pour le modifier.
+import { createClient } from "npm:@supabase/supabase-js@2";
+
+const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+const SITE = "https://jeremstyke.github.io/notecork";
+const ORIGINS = ["https://jeremstyke.github.io", "https://notecork.com", "https://www.notecork.com", "http://localhost:8797"];
+const FROM = "NoteCork <notecork@qui-offre-a-qui.fr>";
+const MOI = "juryjeremy@gmail.com";
+const BUCKET = "nc-media";
+const EMAIL = /^[^\s@<>"]{1,64}@[^\s@<>"]{1,190}\.[a-z]{2,24}$/i;
+const MAX_MURS_JOUR = 20, MAX_NOTES_HEURE = 120, MAX_NOTES_MUR = 400, MAX_COM_HEURE = 200;
+const TYPES: Record<string, number> = { image: 10, video: 30, fichier: 15 }; // Mo max
+
+function cors(req: Request) {
+  const o = req.headers.get("origin") || "";
+  return { "Access-Control-Allow-Origin": ORIGINS.includes(o) ? o : ORIGINS[0], "Access-Control-Allow-Headers": "content-type", "Access-Control-Allow-Methods": "POST,OPTIONS", "Vary": "Origin" };
+}
+const court = (s: unknown, n: number) => String(s ?? "").replace(/\r\n?/g, "\n").trim().slice(0, n);
+const ligne = (s: unknown, n: number) => String(s ?? "").replace(/[\r\n\t]+/g, " ").trim().slice(0, n);
+const esc = (s: string) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
+const num = (v: unknown, min: number, max: number, def: number) => { const x = Number(v); return Number.isFinite(x) ? Math.min(max, Math.max(min, x)) : def; };
+function jeton(n: number) {
+  const a = "abcdefghijkmnpqrstuvwxyz23456789", b = new Uint8Array(n); crypto.getRandomValues(b);
+  return [...b].map((x) => a[x % a.length]).join("");
+}
+async function sha(s: string) {
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+  return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
+}
+async function ipHash(req: Request) {
+  const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "?";
+  return (await sha("nc|" + ip + "|" + new Date().toISOString().slice(0, 10))).slice(0, 24);
+}
+async function compte(table: string, ip: string, depuis: number) {
+  const { count } = await sb.from(table).select("id", { count: "exact", head: true }).eq("ip_hash", ip).gte("created_at", new Date(Date.now() - depuis).toISOString());
+  return count || 0;
+}
+async function touche(id: string) { await sb.from("nc_walls").update({ updated_at: new Date().toISOString() }).eq("id", id); }
+async function mur(id: unknown) {
+  if (typeof id !== "string" || !/^[a-z0-9]{6,12}$/.test(id)) return null;
+  const { data } = await sb.from("nc_walls").select("*").eq("id", id).maybeSingle();
+  return data;
+}
+const estAdmin = (w: { admin: string }, k: unknown) => typeof k === "string" && k.length > 10 && k === w.admin;
+
+let KEY = "";
+async function cleResend() {
+  if (KEY) return KEY;
+  KEY = Deno.env.get("RESEND_QOAQ") || "";
+  if (!KEY) { const { data } = await sb.from("tm_cfg").select("v").eq("k", "resend_qoaq").maybeSingle(); KEY = data?.v || ""; }
+  return KEY;
+}
+async function mail(to: string, subject: string, html: string) {
+  const k = await cleResend(); if (!k) return false;
+  const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: "Bearer " + k, "Content-Type": "application/json" }, body: JSON.stringify({ from: FROM, to: [to], subject, html }) });
+  return r.ok;
+}
+const T = {
+  fr: { suj: "Votre mur NoteCork : « %s »", h: "Votre mur est prêt", p1: "Lien à partager (tout le monde peut ajouter des post-it) :", p2: "Votre lien privé de gestion (valider, fermer, supprimer). Ne le partagez pas :", b1: "Ouvrir le mur", pied: "Vous recevez cet e-mail car vous avez créé un mur sur NoteCork. Aucun autre e-mail ne vous sera envoyé." },
+  en: { suj: "Your NoteCork board: “%s”", h: "Your board is ready", p1: "Link to share (anyone can add sticky notes):", p2: "Your private admin link (approve, close, delete). Do not share it:", b1: "Open the board", pied: "You get this email because you created a board on NoteCork. We will not send you anything else." },
+};
+async function mailLiens(w: { id: string; admin: string; titre: string; lang: string }, to: string) {
+  const L = w.lang === "en" ? T.en : T.fr, base = SITE + (w.lang === "en" ? "/en" : "") + "/board/#";
+  const pub = base + w.id, adm = base + w.id + "." + w.admin;
+  const html = `<!doctype html><html><body style="margin:0;background:#f4ead9"><div style="font-family:Arial,sans-serif;max-width:520px;margin:0 auto;background:#fff;color:#2a1d12;padding:24px">
+<p style="margin:0 0 4px;font-size:13px;color:#7a6650">NoteCork</p><h1 style="font-size:22px;margin:0 0 6px">${L.h}</h1><p style="margin:0 0 18px;font-size:16px"><b>${esc(w.titre)}</b></p>
+<p style="margin:0 0 6px">${L.p1}</p><p style="margin:0 0 18px"><a href="${pub}" style="color:#2f5d50">${pub}</a></p>
+<p style="margin:0 0 6px">${L.p2}</p><p style="margin:0 0 22px"><a href="${adm}" style="color:#2f5d50">${adm}</a></p>
+<p><a href="${adm}" style="display:inline-block;background:#ff5a3c;color:#fff;text-decoration:none;font-weight:bold;padding:12px 18px;border-radius:10px">${L.b1}</a></p>
+<p style="font-size:12px;color:#7a6650;margin-top:24px">${L.pied}</p></div></body></html>`;
+  return await mail(to, L.suj.replace("%s", w.titre), html);
+}
+
+const pub = (w: Record<string, unknown>, admin: boolean) => ({ id: w.id, titre: w.titre, mode: w.mode, cols: w.cols, moder: w.moder, ferme: w.ferme, anon: w.anon, lang: w.lang, maj: w.updated_at, admin });
+const noteOut = (n: Record<string, unknown>, anon: boolean) => ({ id: n.id, t: n.t, a: anon ? "" : n.a, c: n.c, col: n.col, x: n.x, y: n.y, r: n.r, media: n.media, ok: n.ok, re: n.re, at: n.created_at });
+
+Deno.serve(async (req) => {
+  const h = { ...cors(req), "Content-Type": "application/json" };
+  if (req.method === "OPTIONS") return new Response(null, { headers: cors(req) });
+  const out = (o: unknown, s = 200) => new Response(JSON.stringify(o), { status: s, headers: h });
+  let b: Record<string, any> = {};
+  try { b = await req.json(); } catch { return out({ err: "json" }, 400); }
+  const ip = await ipHash(req);
+  try {
+    switch (b.action) {
+      case "creer": {
+        if ((await compte("nc_walls", ip, 864e5)) >= MAX_MURS_JOUR) return out({ err: "trop" }, 429);
+        const lang = b.lang === "en" ? "en" : "fr";
+        const cols = (Array.isArray(b.cols) ? b.cols : []).slice(0, 6).map((c: unknown) => ligne(c, 40)).filter(Boolean);
+        const w = { id: jeton(8), admin: jeton(24), titre: ligne(b.titre, 80) || (lang === "en" ? "My board" : "Mon mur"), modele: ligne(b.modele, 20), mode: b.mode === "cols" ? "cols" : "libre", cols: cols.length ? cols : ["1", "2", "3"], lang, ip_hash: ip, email: null as string | null };
+        const em = ligne(b.email, 200).toLowerCase();
+        if (em && EMAIL.test(em)) w.email = em;
+        const { error } = await sb.from("nc_walls").insert(w);
+        if (error) return out({ err: "db" }, 500);
+        let envoye = false; if (w.email) envoye = await mailLiens(w, w.email);
+        return out({ id: w.id, admin: w.admin, envoye });
+      }
+      case "lire": {
+        const w = await mur(b.id); if (!w) return out({ err: "introuvable" }, 404);
+        const adm = estAdmin(w, b.admin);
+        if (b.maj && b.maj === w.updated_at && !b.force) return out({ same: true });
+        if (!b.maj) await sb.from("nc_walls").update({ vues: (w.vues || 0) + 1 }).eq("id", w.id);
+        let q = sb.from("nc_notes").select("*").eq("wall_id", w.id).lt("signal", 3).order("id");
+        if (!adm) q = q.eq("ok", true);
+        const { data: notes } = await q;
+        const { data: coms } = await sb.from("nc_comments").select("id,note_id,a,t,created_at").eq("wall_id", w.id).order("id");
+        return out({ mur: pub(w, adm), notes: (notes || []).map((n) => noteOut(n, w.anon)), coms: (coms || []).map((c) => ({ id: c.id, n: c.note_id, a: w.anon ? "" : c.a, t: c.t })) });
+      }
+      case "upload": {
+        const w = await mur(b.id); if (!w) return out({ err: "introuvable" }, 404);
+        if (w.ferme && !estAdmin(w, b.admin)) return out({ err: "ferme" }, 403);
+        const type = TYPES[b.type] ? b.type : "fichier", taille = num(b.taille, 0, 1e9, 0);
+        if (taille > TYPES[type] * 1048576) return out({ err: "lourd", max: TYPES[type] }, 413);
+        const ext = (ligne(b.nom, 120).split(".").pop() || "bin").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 6) || "bin";
+        const path = `${w.id}/${jeton(16)}.${ext}`;
+        const { data, error } = await sb.storage.from(BUCKET).createSignedUploadUrl(path);
+        if (error || !data) return out({ err: "stockage" }, 500);
+        const url = sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+        return out({ signed: data.signedUrl, token: data.token, path, url });
+      }
+      case "ajouter": {
+        const w = await mur(b.id); if (!w) return out({ err: "introuvable" }, 404);
+        const adm = estAdmin(w, b.admin);
+        if (w.ferme && !adm) return out({ err: "ferme" }, 403);
+        if ((await compte("nc_notes", ip, 36e5)) >= MAX_NOTES_HEURE) return out({ err: "trop" }, 429);
+        const { count } = await sb.from("nc_notes").select("id", { count: "exact", head: true }).eq("wall_id", w.id);
+        if ((count || 0) >= MAX_NOTES_MUR) return out({ err: "plein" }, 403);
+        let media = null;
+        if (b.media && typeof b.media.path === "string" && b.media.path.startsWith(w.id + "/")) {
+          const type = TYPES[b.media.type] ? b.media.type : "fichier";
+          media = { type, url: sb.storage.from(BUCKET).getPublicUrl(b.media.path).data.publicUrl, nom: ligne(b.media.nom, 120), taille: num(b.media.taille, 0, 1e9, 0) };
+        }
+        const t = court(b.t, 1000);
+        if (!t && !media) return out({ err: "vide" }, 400);
+        const n = { wall_id: w.id, cle: jeton(16), t, a: ligne(b.a, 40), c: num(b.c, 0, 9, 0) | 0, col: num(b.col, 0, 5, 0) | 0, x: num(b.x, 0, 0.95, 0.1), y: num(b.y, 0, 0.98, 0.1), r: num(b.r, -4, 4, 0) | 0, media, ok: adm || !w.moder, ip_hash: ip };
+        const { data, error } = await sb.from("nc_notes").insert(n).select("id").single();
+        if (error) return out({ err: "db" }, 500);
+        await touche(w.id);
+        return out({ id: data.id, cle: n.cle, ok: n.ok });
+      }
+      case "bouger": case "modifier": case "suppr": {
+        const w = await mur(b.id); if (!w) return out({ err: "introuvable" }, 404);
+        const { data: n } = await sb.from("nc_notes").select("id,cle,wall_id").eq("id", num(b.note, 0, 1e12, 0)).eq("wall_id", w.id).maybeSingle();
+        if (!n) return out({ err: "introuvable" }, 404);
+        const adm = estAdmin(w, b.admin), auteur = typeof b.cle === "string" && b.cle === n.cle;
+        if (b.action === "bouger") {
+          if (w.ferme && !adm) return out({ err: "ferme" }, 403);
+          await sb.from("nc_notes").update({ x: num(b.x, 0, 0.95, 0.1), y: num(b.y, 0, 0.98, 0.1), col: num(b.col, 0, 5, 0) | 0 }).eq("id", n.id);
+        } else if (!adm && !auteur) return out({ err: "interdit" }, 403);
+        else if (b.action === "modifier") await sb.from("nc_notes").update({ t: court(b.t, 1000) }).eq("id", n.id);
+        else {
+          const { data: m } = await sb.from("nc_notes").select("media").eq("id", n.id).maybeSingle();
+          const u = m?.media?.url ? String(m.media.url).split("/" + BUCKET + "/")[1] : "";
+          if (u) await sb.storage.from(BUCKET).remove([u]);
+          await sb.from("nc_notes").delete().eq("id", n.id);
+        }
+        await touche(w.id);
+        return out({ ok: true });
+      }
+      case "reagir": {
+        const w = await mur(b.id); if (!w) return out({ err: "introuvable" }, 404);
+        const k = ["l", "h", "r"].includes(b.k) ? b.k : null; if (!k) return out({ err: "k" }, 400);
+        const { data: n } = await sb.from("nc_notes").select("id,re").eq("id", num(b.note, 0, 1e12, 0)).eq("wall_id", w.id).maybeSingle();
+        if (!n) return out({ err: "introuvable" }, 404);
+        const re = { l: 0, h: 0, r: 0, ...(n.re || {}) }; re[k] = Math.max(0, (re[k] || 0) + (b.d > 0 ? 1 : -1));
+        await sb.from("nc_notes").update({ re }).eq("id", n.id); await touche(w.id);
+        return out({ re });
+      }
+      case "commenter": {
+        const w = await mur(b.id); if (!w) return out({ err: "introuvable" }, 404);
+        if (w.ferme && !estAdmin(w, b.admin)) return out({ err: "ferme" }, 403);
+        if ((await compte("nc_comments", ip, 36e5)) >= MAX_COM_HEURE) return out({ err: "trop" }, 429);
+        const t = court(b.t, 500); if (!t) return out({ err: "vide" }, 400);
+        const { data: n } = await sb.from("nc_notes").select("id").eq("id", num(b.note, 0, 1e12, 0)).eq("wall_id", w.id).maybeSingle();
+        if (!n) return out({ err: "introuvable" }, 404);
+        await sb.from("nc_comments").insert({ note_id: n.id, wall_id: w.id, a: ligne(b.a, 40), t, ip_hash: ip });
+        await touche(w.id);
+        return out({ ok: true });
+      }
+      case "signaler": {
+        const w = await mur(b.id); if (!w) return out({ err: "introuvable" }, 404);
+        const { data: n } = await sb.from("nc_notes").select("id,signal,t,media").eq("id", num(b.note, 0, 1e12, 0)).eq("wall_id", w.id).maybeSingle();
+        if (!n) return out({ err: "introuvable" }, 404);
+        await sb.from("nc_notes").update({ signal: (n.signal || 0) + 1 }).eq("id", n.id); await touche(w.id);
+        if (!n.signal) await mail(MOI, "NoteCork : post-it signalé", `<p>Mur ${esc(w.id)} (${esc(w.titre)}), post-it ${n.id} :</p><p>${esc(n.t)}</p><p>${n.media ? esc(String(n.media.url)) : ""}</p><p>Masqué automatiquement à 3 signalements.</p>`);
+        return out({ ok: true });
+      }
+      case "reglages": {
+        const w = await mur(b.id); if (!w || !estAdmin(w, b.admin)) return out({ err: "interdit" }, 403);
+        const s = b.set || {}, up: Record<string, unknown> = { updated_at: new Date().toISOString() };
+        for (const k of ["moder", "ferme", "anon"]) if (typeof s[k] === "boolean") up[k] = s[k];
+        if (typeof s.titre === "string") up.titre = ligne(s.titre, 80) || w.titre;
+        if (s.mode === "cols" || s.mode === "libre") up.mode = s.mode;
+        if (Array.isArray(s.cols)) { const c = s.cols.slice(0, 6).map((x: unknown) => ligne(x, 40)).filter(Boolean); if (c.length) up.cols = c; }
+        await sb.from("nc_walls").update(up).eq("id", w.id);
+        return out({ ok: true });
+      }
+      case "valider": {
+        const w = await mur(b.id); if (!w || !estAdmin(w, b.admin)) return out({ err: "interdit" }, 403);
+        const id = num(b.note, 0, 1e12, 0);
+        if (b.ok) await sb.from("nc_notes").update({ ok: true }).eq("id", id).eq("wall_id", w.id);
+        else await sb.from("nc_notes").delete().eq("id", id).eq("wall_id", w.id);
+        await touche(w.id);
+        return out({ ok: true });
+      }
+      case "envoyer_lien": {
+        const w = await mur(b.id); if (!w || !estAdmin(w, b.admin)) return out({ err: "interdit" }, 403);
+        const em = ligne(b.email, 200).toLowerCase(); if (!EMAIL.test(em)) return out({ err: "email" }, 400);
+        await sb.from("nc_walls").update({ email: em }).eq("id", w.id);
+        return out({ envoye: await mailLiens(w, em) });
+      }
+      case "supprimer_mur": {
+        const w = await mur(b.id); if (!w || !estAdmin(w, b.admin)) return out({ err: "interdit" }, 403);
+        const { data: f } = await sb.storage.from(BUCKET).list(w.id, { limit: 1000 });
+        if (f?.length) await sb.storage.from(BUCKET).remove(f.map((x) => `${w.id}/${x.name}`));
+        await sb.from("nc_walls").delete().eq("id", w.id);
+        return out({ ok: true });
+      }
+      default: return out({ err: "action" }, 400);
+    }
+  } catch (e) {
+    console.log("erreur", String(e));
+    return out({ err: "serveur" }, 500);
+  }
+});

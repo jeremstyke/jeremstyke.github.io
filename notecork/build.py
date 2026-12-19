@@ -1,0 +1,299 @@
+# NoteCork : génère les pages FR et EN (accueil, mur, confidentialité). python3 build.py
+import os, json
+ICI = os.path.dirname(os.path.abspath(__file__))
+BASE = "https://jeremstyke.github.io/notecork"
+
+T = {
+ "fr": dict(
+  dir="", lang="fr", alt_lang="en", alt_dir="en/", alt_nom="English",
+  title="NoteCork : mur de post-it en ligne gratuit, sans compte",
+  desc="Créez un mur de post-it en ligne en 1 clic, gratuit et sans compte. Partagez le lien : chacun ajoute idées, photos, vidéos et fichiers. Idéal pour la classe et les réunions.",
+  h1="Un mur de post-it en ligne, en 1 clic", lead="Gratuit et sans compte, même pour vous. Partagez le lien : chacun ajoute ses idées, photos, vidéos et fichiers, et tout le monde voit le mur bouger en direct.",
+  mail_ph="Votre e-mail pour recevoir le lien (facultatif)", choisir="Choisissez un modèle", mes="Mes murs", creer_ok="Création du mur...",
+  how_h="Comment ça marche", how=[("Choisissez un modèle","Sortie de classe, brainstorming, réunion, idées cadeaux, mariage ou mur vide."),("Partagez le lien","Par WhatsApp, e-mail, ENT ou QR code. Personne n'a besoin de compte."),("Tout le monde participe","Texte, photo, vidéo, fichier, lien YouTube, réactions et commentaires, en direct.")],
+  pour_h="Pensé pour la classe", pour=[("Validation avant affichage","Les post-it des élèves attendent votre accord avant d'apparaître."),("Mur fermé","Tout le monde peut lire, plus personne ne peut ajouter."),("Prénoms masqués","Pour un sondage ou un bilan anonyme."),("Export","Imprimez le mur en PDF ou récupérez un tableau pour Excel.")],
+  faq_h="Questions fréquentes", faq=[("C'est vraiment gratuit ?","Oui. Créer un mur, inviter les participants et ajouter des post-it est gratuit, sans compte et sans limite de nombre de murs."),("Comment retrouver mon mur ?","Avec le lien privé de gestion : il s'affiche à la création, il est gardé sur cet appareil et vous pouvez le recevoir par e-mail."),("Qui peut voir mon mur ?","Seules les personnes qui ont le lien. Le mur n'est pas listé publiquement."),("Quels fichiers peut-on ajouter ?","Des photos (10 Mo), des vidéos (30 Mo) et tous types de fichiers (15 Mo), ainsi que des liens YouTube ou web."),("Est-ce une alternative à Padlet ?","Oui : NoteCork fait des murs collaboratifs comme Padlet, gratuitement et sans limite de 3 murs.")],
+  pied_conf="Confidentialité", conf_dir="confidentialite/",
+  # mur
+  b_title="Mur NoteCork", add="+ Ajouter", share="Partager", libre="Libre", colonnes="Colonnes", classe="🛡️ Mode classe", exporter="Exporter", nouveau="Nouveau mur",
+  zm="Dézoomer", zp="Zoomer", txt_l="Texte (un lien YouTube ou web s'affiche en aperçu)", txt_ph="Votre idée, une question, un lien...", nom_l="Votre prénom (facultatif)",
+  ajouter_l="Ajouter", photo="📷 Photo", image="🖼️ Image", video="🎬 Vidéo", fichier="📎 Fichier", colonne="Colonne", couleur="Couleur", poser="Poser sur le mur", annuler="Annuler",
+  com_ph="Écrire un commentaire...", com_l="Votre commentaire", publier="Publier", fermer="Fermer", signaler="Signaler ce post-it",
+  sh_h="Partager ce mur", sh_p="Toute personne qui a ce lien peut ajouter des post-it et commenter, sans créer de compte.", copier="Copier",
+  adm_h="Votre lien privé de gestion", adm_p="Il permet de valider, fermer ou supprimer le mur. Ne le partagez pas.", adm_mail="Recevoir ce lien par e-mail", envoyer="Envoyer",
+  cl_p="Réservé à la personne qui a créé le mur.", o1="Valider les post-it avant affichage", o1s="Les nouveaux post-it attendent votre accord.", o2="Fermer le mur", o2s="Tout le monde peut lire, plus personne ne peut ajouter.", o3="Masquer les prénoms", o3s="Pratique pour un sondage ou un bilan anonyme.",
+  suppr_mur="Supprimer le mur", ok="OK", val_h="À valider", exp_h="Exporter le mur", exp_p="Gardez une trace du mur ou imprimez-le.", exp_pdf="PDF / imprimer", exp_csv="Tableau (Excel)",
+  conf_title="Confidentialité - NoteCork",
+ ),
+ "en": dict(
+  dir="en/", lang="en", alt_lang="fr", alt_dir="", alt_nom="Français",
+  title="NoteCork: free online sticky note board, no sign-up",
+  desc="Create an online sticky note board in one click, free and with no account. Share the link: everyone adds ideas, photos, videos and files. Great for classrooms and meetings.",
+  h1="An online sticky note board in one click", lead="Free and no sign-up, even for you. Share the link: everyone adds ideas, photos, videos and files, and the board updates live for all.",
+  mail_ph="Your email to get the link (optional)", choisir="Pick a template", mes="My boards", creer_ok="Creating your board...",
+  how_h="How it works", how=[("Pick a template","Class trip, brainstorming, meeting, gift ideas, wedding or blank board."),("Share the link","By WhatsApp, email, your school platform or a QR code. Nobody needs an account."),("Everyone joins in","Text, photo, video, file, YouTube link, reactions and comments, live.")],
+  pour_h="Made for the classroom", pour=[("Approve before posting","Students' notes wait for your approval before they show."),("Close the board","Everyone can read, nobody can add."),("Hide names","For an anonymous poll or review."),("Export","Print the board as a PDF or get a spreadsheet for Excel.")],
+  faq_h="FAQ", faq=[("Is it really free?","Yes. Creating a board, inviting people and adding sticky notes is free, with no account and no limit on the number of boards."),("How do I find my board again?","With the private admin link: it shows when you create the board, it is kept on this device and you can get it by email."),("Who can see my board?","Only people who have the link. Boards are not listed publicly."),("What files can I add?","Photos (10 MB), videos (30 MB) and any file (15 MB), plus YouTube or web links."),("Is it a Padlet alternative?","Yes: NoteCork makes collaborative boards like Padlet, for free and without the 3-board limit.")],
+  pied_conf="Privacy", conf_dir="privacy/",
+  b_title="NoteCork board", add="+ Add", share="Share", libre="Free", colonnes="Columns", classe="🛡️ Classroom mode", exporter="Export", nouveau="New board",
+  zm="Zoom out", zp="Zoom in", txt_l="Text (a YouTube or web link shows a preview)", txt_ph="Your idea, a question, a link...", nom_l="Your name (optional)",
+  ajouter_l="Attach", photo="📷 Photo", image="🖼️ Image", video="🎬 Video", fichier="📎 File", colonne="Column", couleur="Color", poser="Add to the board", annuler="Cancel",
+  com_ph="Write a comment...", com_l="Your comment", publier="Post", fermer="Close", signaler="Report this sticky note",
+  sh_h="Share this board", sh_p="Anyone with this link can add sticky notes and comment, with no account.", copier="Copy",
+  adm_h="Your private admin link", adm_p="It lets you approve, close or delete the board. Do not share it.", adm_mail="Get this link by email", envoyer="Send",
+  cl_p="Only for the person who created the board.", o1="Approve sticky notes before they show", o1s="New sticky notes wait for your approval.", o2="Close the board", o2s="Everyone can read, nobody can add.", o3="Hide names", o3s="Handy for an anonymous poll or review.",
+  suppr_mur="Delete the board", ok="OK", val_h="To approve", exp_h="Export the board", exp_p="Keep a copy of the board or print it.", exp_pdf="PDF / print", exp_csv="Spreadsheet (Excel)",
+  conf_title="Privacy - NoteCork",
+ ),
+}
+MODELES = {
+ "fr": [("sortie","Sortie de classe","Idées, infos pratiques, décidé","Sortie de classe",["Idées","Infos pratiques","Décidé"],"cols",0),
+        ("brain","Brainstorming","Trouver des idées à plusieurs","Brainstorming",["Idées","À creuser","Retenu"],"libre",2),
+        ("reunion","Bilan de réunion","Ce qui marche, à améliorer, actions","Bilan de réunion",["Ce qui marche","À améliorer","Actions"],"cols",3),
+        ("cadeaux","Idées cadeaux","La famille note ses envies","Idées cadeaux de la famille",["Pour les grands","Pour les enfants","Déjà offert"],"cols",1),
+        ("mariage","Mariage","Tout organiser à plusieurs","Organisation du mariage",["À faire","En cours","Fait"],"cols",4),
+        ("vide","Mur vide","Partir de zéro","Mon mur",["Colonne 1","Colonne 2","Colonne 3"],"libre",5)],
+ "en": [("trip","Class trip","Ideas, practical info, decided","Class trip",["Ideas","Practical info","Decided"],"cols",0),
+        ("brain","Brainstorming","Find ideas together","Brainstorming",["Ideas","To explore","Chosen"],"libre",2),
+        ("retro","Meeting review","What works, to improve, actions","Meeting review",["What works","To improve","Actions"],"cols",3),
+        ("gifts","Gift ideas","The family shares wish lists","Family gift ideas",["For grown-ups","For kids","Already given"],"cols",1),
+        ("wedding","Wedding","Plan everything together","Wedding planning",["To do","Doing","Done"],"cols",4),
+        ("blank","Blank board","Start from scratch","My board",["Column 1","Column 2","Column 3"],"libre",5)],
+}
+COUL = ["#ffe066","#ffa8b5","#a8e6a1","#9fd3ff","#ffc078","#d8c2ff"]
+
+def head(t, titre, desc, url, alt, extra=""):
+    return f"""<!DOCTYPE html>
+<html lang="{t['lang']}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{titre}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{url}">
+<link rel="alternate" hreflang="{t['lang']}" href="{url}">
+<link rel="alternate" hreflang="{t['alt_lang']}" href="{alt}">
+<meta property="og:title" content="{titre}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='10' width='48' height='46' rx='4' fill='%23ffe066'/%3E%3Ccircle cx='32' cy='12' r='7' fill='%23e0442c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{'../' * (t['dir'].count('/') + extra.count('/'))}assets/app.css?v=1">
+</head>
+"""
+
+def accueil(k):
+    t = T[k]; up = "../" * t["dir"].count("/")
+    url = f"{BASE}/{t['dir']}"; alt = f"{BASE}/{t['alt_dir']}"
+    mods = "".join(f'<button type="button" class="mod" data-m="{i}" style="background:{COUL[m[6]]}"><b>{m[1]}</b><span>{m[2]}</span></button>' for i, m in enumerate(MODELES[k]))
+    faq_ld = json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":r}} for q, r in t["faq"]]}, ensure_ascii=False)
+    app_ld = json.dumps({"@context":"https://schema.org","@type":"WebApplication","name":"NoteCork","url":url,"applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":k,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":t["desc"]}, ensure_ascii=False)
+    return head(t, t["title"], t["desc"], url, alt) + f"""<body>
+<style>
+.hero{{background:var(--bar);color:#fff;padding:22px 0 44px}}
+.nav{{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}}
+.nav .logo{{font:700 34px/1 Caveat,cursive;color:#fff;text-decoration:none}}
+.nav a.lg{{color:#fff;font-weight:700;font-size:14px}}
+.hero h1{{font:700 clamp(40px,7vw,64px)/1 Caveat,cursive;margin:0 0 12px;max-width:760px}}
+.hero .lead{{font-size:18px;max-width:600px;margin:0 0 20px;opacity:.93}}
+.mail{{max-width:520px;margin:0 0 24px}}
+.mail input{{border:0}}
+.hero h2{{font:700 30px/1.1 Caveat,cursive;margin:0 0 12px}}
+.mods{{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}}
+.mod{{border:0;border-radius:6px 6px 16px 6px;min-height:124px;padding:16px 14px;text-align:left;color:#2a1d12;box-shadow:0 8px 16px #0004;transition:transform .15s;position:relative}}
+.mod::before{{content:"";position:absolute;top:-6px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a73,#c4281a)}}
+.mod:hover{{transform:rotate(-1.5deg) translateY(-2px)}}
+.mod b{{display:block;font:700 26px/1.05 Caveat,cursive;margin-bottom:6px}}
+.mod span{{font-size:14px}}
+#etat{{min-height:24px;margin:14px 0 0;font-weight:700}}
+#mes{{margin-top:26px}}
+#mes h2{{margin-bottom:8px}}
+#mes ul{{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}}
+#mes a{{display:inline-block;background:#ffffff22;border-radius:10px;padding:8px 12px;color:#fff;text-decoration:none;font-weight:700}}
+section.s{{padding:44px 0;border-bottom:1px solid var(--line)}}
+section.s h2{{font:700 40px/1.05 Caveat,cursive;margin:0 0 18px}}
+.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}}
+.grid div{{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}}
+.grid h3{{margin:0 0 6px;font-size:18px}}
+.grid p{{margin:0}}
+details{{border-bottom:1px solid var(--line);padding:12px 0}}
+summary{{font-weight:800;cursor:pointer}}
+details p{{margin:8px 0 0;max-width:70ch}}
+</style>
+<header class="hero"><div class="wrap">
+<nav class="nav"><a class="logo" href="./">NoteCork</a><a class="lg" href="{up}{t['alt_dir']}" hreflang="{t['alt_lang']}">{t['alt_nom']}</a></nav>
+<h1>{t['h1']}</h1>
+<p class="lead">{t['lead']}</p>
+<div class="mail"><input type="email" id="email" autocomplete="email" placeholder="{t['mail_ph']}" aria-label="{t['mail_ph']}"></div>
+<h2>{t['choisir']}</h2>
+<div class="mods" id="mods">{mods}</div>
+<p id="etat" role="status"></p>
+<div id="mes" hidden><h2>{t['mes']}</h2><ul id="mesL"></ul></div>
+</div></header>
+<main>
+<section class="s"><div class="wrap"><h2>{t['how_h']}</h2><div class="grid">{''.join(f'<div><h3>{a}</h3><p>{b}</p></div>' for a,b in t['how'])}</div></div></section>
+<section class="s"><div class="wrap"><h2>{t['pour_h']}</h2><div class="grid">{''.join(f'<div><h3>{a}</h3><p>{b}</p></div>' for a,b in t['pour'])}</div></div></section>
+<section class="s"><div class="wrap"><h2>{t['faq_h']}</h2>{''.join(f'<details><summary>{q}</summary><p>{r}</p></details>' for q,r in t['faq'])}</div></section>
+</main>
+<footer class="pied">NoteCork · <a href="{t['conf_dir']}">{t['pied_conf']}</a> · <a href="{up}{t['alt_dir']}" hreflang="{t['alt_lang']}">{t['alt_nom']}</a></footer>
+<script type="application/ld+json">{app_ld}</script>
+<script type="application/ld+json">{faq_ld}</script>
+<script>
+{{
+const FN="https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/notecork",LANG="{k}";
+const MODS={json.dumps([dict(m=m[0],titre=m[3],cols=m[4],mode=m[5]) for m in MODELES[k]], ensure_ascii=False)};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}}[c]));
+let murs={{}};try{{murs=JSON.parse(localStorage.getItem("nc_murs"))||{{}}}}catch{{}}
+const ls=Object.entries(murs).sort((a,b)=>(b[1].vu||0)-(a[1].vu||0)).slice(0,12);
+if(ls.length){{document.getElementById("mes").hidden=false;document.getElementById("mesL").innerHTML=ls.map(([id,m])=>`<li><a href="board/#${{esc(id)}}">${{m.admin?"🛡️ ":""}}${{esc(m.titre||id)}}</a></li>`).join("")}}
+let enCours=false;
+document.getElementById("mods").addEventListener("click",async e=>{{
+  const b=e.target.closest(".mod");if(!b||enCours)return;enCours=true;
+  const m=MODS[+b.dataset.m],etat=document.getElementById("etat");etat.textContent="{t['creer_ok']}";
+  try{{
+    const r=await fetch(FN,{{method:"POST",headers:{{"Content-Type":"application/json"}},body:JSON.stringify({{action:"creer",lang:LANG,modele:m.m,titre:m.titre,cols:m.cols,mode:m.mode,email:document.getElementById("email").value.trim()}})}});
+    const j=await r.json();if(!j.id)throw 0;
+    murs[j.id]={{titre:m.titre,admin:j.admin,vu:Date.now()}};try{{localStorage.setItem("nc_murs",JSON.stringify(murs))}}catch{{}}
+    location.href="board/#"+j.id+"."+j.admin;
+  }}catch{{etat.textContent="{'Un problème est survenu. Réessayez.' if k=='fr' else 'Something went wrong. Please try again.'}";enCours=false}}
+}});
+}}
+</script>
+</body>
+</html>
+"""
+
+def board(k):
+    t = T[k]; url = f"{BASE}/{t['dir']}board/"; alt = f"{BASE}/{t['alt_dir']}board/"
+    return head(t, t["b_title"], t["desc"], url, alt, "board/").replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"') + f"""<body>
+<header class="top">
+  <a class="logo" href="../">NoteCork</a>
+  <h1 id="titre" spellcheck="false">…</h1>
+  <button class="btn acc" id="add" type="button">{t['add']}</button>
+  <button class="btn w" id="share" type="button">{t['share']}</button>
+</header>
+<nav class="outils" id="outils" aria-label="Outils">
+  <button type="button" id="mLibre">{t['libre']}</button>
+  <button type="button" id="mCols">{t['colonnes']}</button>
+  <span class="sep"></span>
+  <button type="button" id="zMoins" aria-label="{t['zm']}">−</button>
+  <button type="button" id="zPlus" aria-label="{t['zp']}">+</button>
+  <span class="sep"></span>
+  <button type="button" id="bClasse" class="admin" hidden>{t['classe']}</button>
+  <button type="button" id="bValider" hidden></button>
+  <button type="button" id="bExport">{t['exporter']}</button>
+  <button type="button" onclick="location.href='../'">{t['nouveau']}</button>
+</nav>
+<p class="bande" id="bandeFerme" hidden>{'Mur fermé : tout le monde peut lire, plus personne ne peut ajouter.' if k=='fr' else 'Board closed: everyone can read, nobody can add.'}</p>
+<div id="zone"><main id="mur" aria-label="NoteCork"></main></div>
+
+<dialog id="dlgAdd">
+  <h2>{t['add'].replace('+ ','')}</h2>
+  <label class="t" for="txt">{t['txt_l']}</label>
+  <textarea id="txt" maxlength="1000" placeholder="{t['txt_ph']}"></textarea>
+  <label class="t" for="nom">{t['nom_l']}</label>
+  <input type="text" id="nom" maxlength="40" autocomplete="given-name">
+  <label class="t">{t['ajouter_l']}</label>
+  <div class="pj">
+    <label>{t['photo']}<input type="file" id="fCam" accept="image/*" capture="environment"></label>
+    <label>{t['image']}<input type="file" id="fImg" accept="image/*"></label>
+    <label>{t['video']}<input type="file" id="fVid" accept="video/*"></label>
+    <label>{t['fichier']}<input type="file" id="fDoc"></label>
+  </div>
+  <p class="info" id="apercu" role="status"></p>
+  <div id="choixCol"><label class="t" for="selCol">{t['colonne']}</label><select id="selCol"></select></div>
+  <label class="t">{t['couleur']}</label>
+  <div class="couls" id="couls"></div>
+  <div class="row"><button class="btn acc" id="poser" type="button">{t['poser']}</button><button class="btn l" data-close type="button">{t['annuler']}</button></div>
+</dialog>
+<dialog id="dlgCom">
+  <h2 id="comT"></h2>
+  <ul class="liste" id="comL"></ul>
+  <label class="t" for="comTxt">{t['com_l']}</label>
+  <textarea id="comTxt" maxlength="500" placeholder="{t['com_ph']}"></textarea>
+  <div class="row"><button class="btn" id="comOk" type="button">{t['publier']}</button><button class="btn l" data-close type="button">{t['fermer']}</button></div>
+  <p class="info"><button type="button" id="signaler" style="border:0;background:none;text-decoration:underline;padding:0">{t['signaler']}</button></p>
+</dialog>
+<dialog id="dlgShare">
+  <h2>{t['sh_h']}</h2>
+  <p>{t['sh_p']}</p>
+  <div class="row"><input type="text" id="url" readonly style="flex:1 1 200px"><button class="btn" id="copier" type="button">{t['copier']}</button></div>
+  <div id="lienAdmin" hidden>
+    <label class="t">{t['adm_h']}</label><p class="info">{t['adm_p']}</p>
+    <div class="row"><input type="text" id="urlAdmin" readonly style="flex:1 1 200px"><button class="btn l" id="copierAdmin" type="button">{t['copier']}</button></div>
+    <label class="t" for="mailAdmin">{t['adm_mail']}</label>
+    <div class="row"><input type="email" id="mailAdmin" autocomplete="email" style="flex:1 1 200px"><button class="btn l" id="envoyerLien" type="button">{t['envoyer']}</button></div>
+  </div>
+  <div class="row"><button class="btn l" data-close type="button">{t['fermer']}</button></div>
+</dialog>
+<dialog id="dlgClasse">
+  <h2>{t['classe'].replace('🛡️ ','')}</h2>
+  <p>{t['cl_p']}</p>
+  <label class="sw"><input type="checkbox" id="optMod"><span><b>{t['o1']}</b><small>{t['o1s']}</small></span></label>
+  <label class="sw"><input type="checkbox" id="optFerme"><span><b>{t['o2']}</b><small>{t['o2s']}</small></span></label>
+  <label class="sw"><input type="checkbox" id="optAnon"><span><b>{t['o3']}</b><small>{t['o3s']}</small></span></label>
+  <div class="row"><button class="btn" data-close type="button">{t['ok']}</button><button class="btn l" id="supprMur" type="button">{t['suppr_mur']}</button></div>
+</dialog>
+<dialog id="dlgVal"><h2>{t['val_h']}</h2><ul class="liste" id="valL"></ul><div class="row"><button class="btn l" data-close type="button">{t['fermer']}</button></div></dialog>
+<dialog id="dlgExport"><h2>{t['exp_h']}</h2><p>{t['exp_p']}</p><div class="row"><button class="btn" id="expPdf" type="button">{t['exp_pdf']}</button><button class="btn" id="expCsv" type="button">{t['exp_csv']}</button></div><div class="row"><button class="btn l" data-close type="button">{t['fermer']}</button></div></dialog>
+<dialog id="grand"><img id="grandImg" alt=""></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="{'../' * (t['dir'].count('/') + 1)}assets/board.js?v=1"></script>
+</body>
+</html>
+"""
+
+CONF = {
+ "fr": """<h1>Confidentialité et règles d'utilisation</h1>
+<p>NoteCork est un service gratuit de murs de post-it en ligne, sans compte.</p>
+<h2>Ce que nous enregistrons</h2>
+<ul><li>Le contenu de vos murs : titres, post-it, prénoms indiqués, réactions, commentaires, et les photos, vidéos et fichiers que vous ajoutez.</li>
+<li>L'adresse e-mail, seulement si vous la donnez pour recevoir le lien de votre mur. Elle sert uniquement à cet envoi.</li>
+<li>Une empreinte anonyme de l'adresse IP, recalculée chaque jour, pour limiter les abus. L'adresse IP elle-même n'est pas conservée.</li></ul>
+<p>Votre appareil garde les liens de vos murs et vos préférences (stockage local du navigateur). Aucun cookie publicitaire, aucun traceur.</p>
+<h2>Qui voit vos murs</h2>
+<p>Seules les personnes qui ont le lien d'un mur peuvent le voir. Les murs ne sont pas listés publiquement ni indexés. Le lien de gestion permet de valider, fermer ou supprimer le mur : gardez-le pour vous.</p>
+<h2>Supprimer vos données</h2>
+<p>La personne qui a créé un mur peut le supprimer à tout moment (Mode classe, Supprimer le mur) : le mur, ses post-it, ses commentaires et ses fichiers sont effacés. L'auteur d'un post-it peut le supprimer depuis l'appareil qui l'a publié.</p>
+<h2>Règles</h2>
+<p>Il est interdit de publier des contenus illégaux, haineux, violents, à caractère sexuel, ou qui portent atteinte à la vie privée ou aux droits d'autrui. Chaque post-it peut être signalé (bouton 💬, puis Signaler) : il est masqué automatiquement après plusieurs signalements et nous le vérifions.</p>
+<h2>Hébergement</h2>
+<p>Le site est hébergé par GitHub Pages. Les données et fichiers sont stockés chez Supabase, dans l'Union européenne.</p>""",
+ "en": """<h1>Privacy and terms of use</h1>
+<p>NoteCork is a free online sticky note board service, with no account.</p>
+<h2>What we store</h2>
+<ul><li>The content of your boards: titles, sticky notes, names you type, reactions, comments, and the photos, videos and files you add.</li>
+<li>Your email address, only if you give it to receive your board link. It is used only for that.</li>
+<li>An anonymous fingerprint of your IP address, recomputed every day, to limit abuse. The IP address itself is not kept.</li></ul>
+<p>Your device keeps your board links and preferences (browser local storage). No advertising cookies, no trackers.</p>
+<h2>Who sees your boards</h2>
+<p>Only people who have a board's link can see it. Boards are not listed publicly or indexed. The admin link lets you approve, close or delete the board: keep it to yourself.</p>
+<h2>Deleting your data</h2>
+<p>The person who created a board can delete it at any time (Classroom mode, Delete the board): the board, its sticky notes, comments and files are erased. The author of a sticky note can delete it from the device that posted it.</p>
+<h2>Rules</h2>
+<p>You must not post illegal, hateful, violent or sexual content, or content that breaches someone's privacy or rights. Any sticky note can be reported (💬 button, then Report): it is hidden automatically after several reports and we review it.</p>
+<h2>Hosting</h2>
+<p>The site is hosted by GitHub Pages. Data and files are stored by Supabase, in the European Union.</p>""",
+}
+
+def conf(k):
+    t = T[k]; d = t["conf_dir"]; altd = T[t["alt_lang"]]["conf_dir"]
+    url = f"{BASE}/{t['dir']}{d}"; alt = f"{BASE}/{t['alt_dir']}{altd}"
+    return head(t, t["conf_title"], t["desc"], url, alt, d) + f"""<body>
+<header class="top"><a class="logo" href="../">NoteCork</a></header>
+<main class="wrap" style="max-width:760px;padding-top:20px;padding-bottom:40px">{CONF[k]}</main>
+<footer class="pied"><a href="../">NoteCork</a></footer>
+</body>
+</html>
+"""
+
+def ecrire(p, s):
+    p = os.path.join(ICI, p); os.makedirs(os.path.dirname(p), exist_ok=True)
+    assert "\u2014" not in s and "\u2013" not in s, p
+    open(p, "w").write(s)
+
+for k in ("fr", "en"):
+    t = T[k]
+    ecrire(t["dir"] + "index.html", accueil(k))
+    ecrire(t["dir"] + "board/index.html", board(k))
+    ecrire(t["dir"] + t["conf_dir"] + "index.html", conf(k))
+print("ok")

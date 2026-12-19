@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoteCork board</title>
+<meta name="description" content="Create an online sticky note board in one click, free and with no account. Share the link: everyone adds ideas, photos, videos and files. Great for classrooms and meetings.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://jeremstyke.github.io/notecork/en/board/">
+<link rel="alternate" hreflang="en" href="https://jeremstyke.github.io/notecork/en/board/">
+<link rel="alternate" hreflang="fr" href="https://jeremstyke.github.io/notecork/board/">
+<meta property="og:title" content="NoteCork board"><meta property="og:description" content="Create an online sticky note board in one click, free and with no account. Share the link: everyone adds ideas, photos, videos and files. Great for classrooms and meetings."><meta property="og:url" content="https://jeremstyke.github.io/notecork/en/board/"><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='10' width='48' height='46' rx='4' fill='%23ffe066'/%3E%3Ccircle cx='32' cy='12' r='7' fill='%23e0442c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/app.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../">NoteCork</a>
+  <h1 id="titre" spellcheck="false">…</h1>
+  <button class="btn acc" id="add" type="button">+ Add</button>
+  <button class="btn w" id="share" type="button">Share</button>
+</header>
+<nav class="outils" id="outils" aria-label="Outils">
+  <button type="button" id="mLibre">Free</button>
+  <button type="button" id="mCols">Columns</button>
+  <span class="sep"></span>
+  <button type="button" id="zMoins" aria-label="Zoom out">−</button>
+  <button type="button" id="zPlus" aria-label="Zoom in">+</button>
+  <span class="sep"></span>
+  <button type="button" id="bClasse" class="admin" hidden>🛡️ Classroom mode</button>
+  <button type="button" id="bValider" hidden></button>
+  <button type="button" id="bExport">Export</button>
+  <button type="button" onclick="location.href='../'">New board</button>
+</nav>
+<p class="bande" id="bandeFerme" hidden>Board closed: everyone can read, nobody can add.</p>
+<div id="zone"><main id="mur" aria-label="NoteCork"></main></div>
+
+<dialog id="dlgAdd">
+  <h2>Add</h2>
+  <label class="t" for="txt">Text (a YouTube or web link shows a preview)</label>
+  <textarea id="txt" maxlength="1000" placeholder="Your idea, a question, a link..."></textarea>
+  <label class="t" for="nom">Your name (optional)</label>
+  <input type="text" id="nom" maxlength="40" autocomplete="given-name">
+  <label class="t">Attach</label>
+  <div class="pj">
+    <label>📷 Photo<input type="file" id="fCam" accept="image/*" capture="environment"></label>
+    <label>🖼️ Image<input type="file" id="fImg" accept="image/*"></label>
+    <label>🎬 Video<input type="file" id="fVid" accept="video/*"></label>
+    <label>📎 File<input type="file" id="fDoc"></label>
+  </div>
+  <p class="info" id="apercu" role="status"></p>
+  <div id="choixCol"><label class="t" for="selCol">Column</label><select id="selCol"></select></div>
+  <label class="t">Color</label>
+  <div class="couls" id="couls"></div>
+  <div class="row"><button class="btn acc" id="poser" type="button">Add to the board</button><button class="btn l" data-close type="button">Cancel</button></div>
+</dialog>
+<dialog id="dlgCom">
+  <h2 id="comT"></h2>
+  <ul class="liste" id="comL"></ul>
+  <label class="t" for="comTxt">Your comment</label>
+  <textarea id="comTxt" maxlength="500" placeholder="Write a comment..."></textarea>
+  <div class="row"><button class="btn" id="comOk" type="button">Post</button><button class="btn l" data-close type="button">Close</button></div>
+  <p class="info"><button type="button" id="signaler" style="border:0;background:none;text-decoration:underline;padding:0">Report this sticky note</button></p>
+</dialog>
+<dialog id="dlgShare">
+  <h2>Share this board</h2>
+  <p>Anyone with this link can add sticky notes and comment, with no account.</p>
+  <div class="row"><input type="text" id="url" readonly style="flex:1 1 200px"><button class="btn" id="copier" type="button">Copy</button></div>
+  <div id="lienAdmin" hidden>
+    <label class="t">Your private admin link</label><p class="info">It lets you approve, close or delete the board. Do not share it.</p>
+    <div class="row"><input type="text" id="urlAdmin" readonly style="flex:1 1 200px"><button class="btn l" id="copierAdmin" type="button">Copy</button></div>
+    <label class="t" for="mailAdmin">Get this link by email</label>
+    <div class="row"><input type="email" id="mailAdmin" autocomplete="email" style="flex:1 1 200px"><button class="btn l" id="envoyerLien" type="button">Send</button></div>
+  </div>
+  <div class="row"><button class="btn l" data-close type="button">Close</button></div>
+</dialog>
+<dialog id="dlgClasse">
+  <h2>Classroom mode</h2>
+  <p>Only for the person who created the board.</p>
+  <label class="sw"><input type="checkbox" id="optMod"><span><b>Approve sticky notes before they show</b><small>New sticky notes wait for your approval.</small></span></label>
+  <label class="sw"><input type="checkbox" id="optFerme"><span><b>Close the board</b><small>Everyone can read, nobody can add.</small></span></label>
+  <label class="sw"><input type="checkbox" id="optAnon"><span><b>Hide names</b><small>Handy for an anonymous poll or review.</small></span></label>
+  <div class="row"><button class="btn" data-close type="button">OK</button><button class="btn l" id="supprMur" type="button">Delete the board</button></div>
+</dialog>
+<dialog id="dlgVal"><h2>To approve</h2><ul class="liste" id="valL"></ul><div class="row"><button class="btn l" data-close type="button">Close</button></div></dialog>
+<dialog id="dlgExport"><h2>Export the board</h2><p>Keep a copy of the board or print it.</p><div class="row"><button class="btn" id="expPdf" type="button">PDF / print</button><button class="btn" id="expCsv" type="button">Spreadsheet (Excel)</button></div><div class="row"><button class="btn l" data-close type="button">Close</button></div></dialog>
+<dialog id="grand"><img id="grandImg" alt=""></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="../../assets/board.js?v=1"></script>
+</body>
+</html>

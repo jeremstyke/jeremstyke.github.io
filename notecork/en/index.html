@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoteCork: free online sticky note board, no sign-up</title>
+<meta name="description" content="Create an online sticky note board in one click, free and with no account. Share the link: everyone adds ideas, photos, videos and files. Great for classrooms and meetings.">
+<link rel="canonical" href="https://jeremstyke.github.io/notecork/en/">
+<link rel="alternate" hreflang="en" href="https://jeremstyke.github.io/notecork/en/">
+<link rel="alternate" hreflang="fr" href="https://jeremstyke.github.io/notecork/">
+<meta property="og:title" content="NoteCork: free online sticky note board, no sign-up"><meta property="og:description" content="Create an online sticky note board in one click, free and with no account. Share the link: everyone adds ideas, photos, videos and files. Great for classrooms and meetings."><meta property="og:url" content="https://jeremstyke.github.io/notecork/en/"><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='10' width='48' height='46' rx='4' fill='%23ffe066'/%3E%3Ccircle cx='32' cy='12' r='7' fill='%23e0442c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css?v=1">
+</head>
+<body>
+<style>
+.hero{background:var(--bar);color:#fff;padding:22px 0 44px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+.nav .logo{font:700 34px/1 Caveat,cursive;color:#fff;text-decoration:none}
+.nav a.lg{color:#fff;font-weight:700;font-size:14px}
+.hero h1{font:700 clamp(40px,7vw,64px)/1 Caveat,cursive;margin:0 0 12px;max-width:760px}
+.hero .lead{font-size:18px;max-width:600px;margin:0 0 20px;opacity:.93}
+.mail{max-width:520px;margin:0 0 24px}
+.mail input{border:0}
+.hero h2{font:700 30px/1.1 Caveat,cursive;margin:0 0 12px}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.mod{border:0;border-radius:6px 6px 16px 6px;min-height:124px;padding:16px 14px;text-align:left;color:#2a1d12;box-shadow:0 8px 16px #0004;transition:transform .15s;position:relative}
+.mod::before{content:"";position:absolute;top:-6px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a73,#c4281a)}
+.mod:hover{transform:rotate(-1.5deg) translateY(-2px)}
+.mod b{display:block;font:700 26px/1.05 Caveat,cursive;margin-bottom:6px}
+.mod span{font-size:14px}
+#etat{min-height:24px;margin:14px 0 0;font-weight:700}
+#mes{margin-top:26px}
+#mes h2{margin-bottom:8px}
+#mes ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+#mes a{display:inline-block;background:#ffffff22;border-radius:10px;padding:8px 12px;color:#fff;text-decoration:none;font-weight:700}
+section.s{padding:44px 0;border-bottom:1px solid var(--line)}
+section.s h2{font:700 40px/1.05 Caveat,cursive;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.grid div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.grid h3{margin:0 0 6px;font-size:18px}
+.grid p{margin:0}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{font-weight:800;cursor:pointer}
+details p{margin:8px 0 0;max-width:70ch}
+</style>
+<header class="hero"><div class="wrap">
+<nav class="nav"><a class="logo" href="./">NoteCork</a><a class="lg" href="../" hreflang="fr">Français</a></nav>
+<h1>An online sticky note board in one click</h1>
+<p class="lead">Free and no sign-up, even for you. Share the link: everyone adds ideas, photos, videos and files, and the board updates live for all.</p>
+<div class="mail"><input type="email" id="email" autocomplete="email" placeholder="Your email to get the link (optional)" aria-label="Your email to get the link (optional)"></div>
+<h2>Pick a template</h2>
+<div class="mods" id="mods"><button type="button" class="mod" data-m="0" style="background:#ffe066"><b>Class trip</b><span>Ideas, practical info, decided</span></button><button type="button" class="mod" data-m="1" style="background:#a8e6a1"><b>Brainstorming</b><span>Find ideas together</span></button><button type="button" class="mod" data-m="2" style="background:#9fd3ff"><b>Meeting review</b><span>What works, to improve, actions</span></button><button type="button" class="mod" data-m="3" style="background:#ffa8b5"><b>Gift ideas</b><span>The family shares wish lists</span></button><button type="button" class="mod" data-m="4" style="background:#ffc078"><b>Wedding</b><span>Plan everything together</span></button><button type="button" class="mod" data-m="5" style="background:#d8c2ff"><b>Blank board</b><span>Start from scratch</span></button></div>
+<p id="etat" role="status"></p>
+<div id="mes" hidden><h2>My boards</h2><ul id="mesL"></ul></div>
+</div></header>
+<main>
+<section class="s"><div class="wrap"><h2>How it works</h2><div class="grid"><div><h3>Pick a template</h3><p>Class trip, brainstorming, meeting, gift ideas, wedding or blank board.</p></div><div><h3>Share the link</h3><p>By WhatsApp, email, your school platform or a QR code. Nobody needs an account.</p></div><div><h3>Everyone joins in</h3><p>Text, photo, video, file, YouTube link, reactions and comments, live.</p></div></div></div></section>
+<section class="s"><div class="wrap"><h2>Made for the classroom</h2><div class="grid"><div><h3>Approve before posting</h3><p>Students' notes wait for your approval before they show.</p></div><div><h3>Close the board</h3><p>Everyone can read, nobody can add.</p></div><div><h3>Hide names</h3><p>For an anonymous poll or review.</p></div><div><h3>Export</h3><p>Print the board as a PDF or get a spreadsheet for Excel.</p></div></div></div></section>
+<section class="s"><div class="wrap"><h2>FAQ</h2><details><summary>Is it really free?</summary><p>Yes. Creating a board, inviting people and adding sticky notes is free, with no account and no limit on the number of boards.</p></details><details><summary>How do I find my board again?</summary><p>With the private admin link: it shows when you create the board, it is kept on this device and you can get it by email.</p></details><details><summary>Who can see my board?</summary><p>Only people who have the link. Boards are not listed publicly.</p></details><details><summary>What files can I add?</summary><p>Photos (10 MB), videos (30 MB) and any file (15 MB), plus YouTube or web links.</p></details><details><summary>Is it a Padlet alternative?</summary><p>Yes: NoteCork makes collaborative boards like Padlet, for free and without the 3-board limit.</p></details></div></section>
+</main>
+<footer class="pied">NoteCork · <a href="privacy/">Privacy</a> · <a href="../" hreflang="fr">Français</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "NoteCork", "url": "https://jeremstyke.github.io/notecork/en/", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Create an online sticky note board in one click, free and with no account. Share the link: everyone adds ideas, photos, videos and files. Great for classrooms and meetings."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Creating a board, inviting people and adding sticky notes is free, with no account and no limit on the number of boards."}}, {"@type": "Question", "name": "How do I find my board again?", "acceptedAnswer": {"@type": "Answer", "text": "With the private admin link: it shows when you create the board, it is kept on this device and you can get it by email."}}, {"@type": "Question", "name": "Who can see my board?", "acceptedAnswer": {"@type": "Answer", "text": "Only people who have the link. Boards are not listed publicly."}}, {"@type": "Question", "name": "What files can I add?", "acceptedAnswer": {"@type": "Answer", "text": "Photos (10 MB), videos (30 MB) and any file (15 MB), plus YouTube or web links."}}, {"@type": "Question", "name": "Is it a Padlet alternative?", "acceptedAnswer": {"@type": "Answer", "text": "Yes: NoteCork makes collaborative boards like Padlet, for free and without the 3-board limit."}}]}</script>
+<script>
+{
+const FN="https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/notecork",LANG="en";
+const MODS=[{"m": "trip", "titre": "Class trip", "cols": ["Ideas", "Practical info", "Decided"], "mode": "cols"}, {"m": "brain", "titre": "Brainstorming", "cols": ["Ideas", "To explore", "Chosen"], "mode": "libre"}, {"m": "retro", "titre": "Meeting review", "cols": ["What works", "To improve", "Actions"], "mode": "cols"}, {"m": "gifts", "titre": "Family gift ideas", "cols": ["For grown-ups", "For kids", "Already given"], "mode": "cols"}, {"m": "wedding", "titre": "Wedding planning", "cols": ["To do", "Doing", "Done"], "mode": "cols"}, {"m": "blank", "titre": "My board", "cols": ["Column 1", "Column 2", "Column 3"], "mode": "libre"}];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let murs={};try{murs=JSON.parse(localStorage.getItem("nc_murs"))||{}}catch{}
+const ls=Object.entries(murs).sort((a,b)=>(b[1].vu||0)-(a[1].vu||0)).slice(0,12);
+if(ls.length){document.getElementById("mes").hidden=false;document.getElementById("mesL").innerHTML=ls.map(([id,m])=>`<li><a href="board/#${esc(id)}">${m.admin?"🛡️ ":""}${esc(m.titre||id)}</a></li>`).join("")}
+let enCours=false;
+document.getElementById("mods").addEventListener("click",async e=>{
+  const b=e.target.closest(".mod");if(!b||enCours)return;enCours=true;
+  const m=MODS[+b.dataset.m],etat=document.getElementById("etat");etat.textContent="Creating your board...";
+  try{
+    const r=await fetch(FN,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"creer",lang:LANG,modele:m.m,titre:m.titre,cols:m.cols,mode:m.mode,email:document.getElementById("email").value.trim()})});
+    const j=await r.json();if(!j.id)throw 0;
+    murs[j.id]={titre:m.titre,admin:j.admin,vu:Date.now()};try{localStorage.setItem("nc_murs",JSON.stringify(murs))}catch{}
+    location.href="board/#"+j.id+"."+j.admin;
+  }catch{etat.textContent="Something went wrong. Please try again.";enCours=false}
+});
+}
+</script>
+</body>
+</html>

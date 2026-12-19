@@ -1,0 +1,274 @@
+// NoteCork : page du mur (lecture en direct, ajout, médias, réactions, commentaires, mode classe)
+{
+const FN = "https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/notecork";
+const EN = document.documentElement.lang === "en";
+const L = EN ? {
+  connect: "Live board, updated every few seconds", vide: "This board is empty. Add the first sticky note with the + Add button.",
+  introuvable: "This board does not exist or has been deleted.", accueil: "Create a board",
+  ferme: "Board closed: everyone can read, nobody can add.", ajout: "Sticky note added", attente: "Sent: the board owner will approve it.",
+  attenteN: "Waiting for approval", valider: "To approve", rien: "Nothing to approve.", ok: "Approve", refuser: "Refuse",
+  coms: "Comments", aucun: "No comments yet.", sign: "Report this sticky note", signOk: "Thanks, the sticky note has been reported.",
+  copie: "Copied", err: "Something went wrong. Please try again.", lourd: "This file is too big (max %s MB).",
+  envoi: "Uploading...", poser: "Add to the board", vide2: "Write something or add a photo, a video or a file.",
+  joint: "Attached: ", trop: "Too many sticky notes in a short time. Try again later.", plein: "This board is full (400 sticky notes).",
+  suppr: "Delete this sticky note?", supprMur: "Delete this whole board for everyone? This cannot be undone.", supprimeMur: "Board deleted.",
+  lien: "Link sent by email.", ytb: "YouTube video", ytb2: "Tap to watch", ouvrir: "Open the link", anon: "Anonymous",
+  nouveaux: "%s new sticky note(s)", reponse: "Reply", vous: "You", exporte: "Export downloaded",
+  r: ["Like", "Love", "Funny"]
+} : {
+  connect: "Mur en direct, mis à jour toutes les quelques secondes", vide: "Ce mur est vide. Ajoutez le premier post-it avec le bouton + Ajouter.",
+  introuvable: "Ce mur n'existe pas ou a été supprimé.", accueil: "Créer un mur",
+  ferme: "Mur fermé : tout le monde peut lire, plus personne ne peut ajouter.", ajout: "Post-it ajouté", attente: "Envoyé : la personne qui gère le mur va le valider.",
+  attenteN: "En attente de validation", valider: "À valider", rien: "Plus rien à valider.", ok: "Valider", refuser: "Refuser",
+  coms: "Commentaires", aucun: "Aucun commentaire pour l'instant.", sign: "Signaler ce post-it", signOk: "Merci, le post-it a été signalé.",
+  copie: "Copié", err: "Un problème est survenu. Réessayez.", lourd: "Ce fichier est trop lourd (%s Mo maximum).",
+  envoi: "Envoi en cours...", poser: "Poser sur le mur", vide2: "Écrivez un texte ou ajoutez une photo, une vidéo ou un fichier.",
+  joint: "Joint : ", trop: "Trop de post-it en peu de temps. Réessayez plus tard.", plein: "Ce mur est plein (400 post-it).",
+  suppr: "Supprimer ce post-it ?", supprMur: "Supprimer tout ce mur pour tout le monde ? C'est définitif.", supprimeMur: "Mur supprimé.",
+  lien: "Lien envoyé par e-mail.", ytb: "Vidéo YouTube", ytb2: "Toucher pour regarder", ouvrir: "Ouvrir le lien", anon: "Anonyme",
+  nouveaux: "%s nouveau(x) post-it", reponse: "Répondre", vous: "Vous", exporte: "Export téléchargé",
+  r: ["J'aime", "J'adore", "Drôle"]
+};
+const COUL = ["#ffe066", "#ffa8b5", "#a8e6a1", "#9fd3ff", "#ffc078", "#d8c2ff"];
+const $ = (i) => document.getElementById(i);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const lsGet = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+function toast(t) { const e = $("toast"); e.textContent = t; e.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => (e.hidden = true), 3500); }
+async function api(o) {
+  const r = await fetch(FN, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(o) });
+  const j = await r.json().catch(() => ({ err: "json" }));
+  if (!r.ok && !j.err) j.err = "http";
+  return j;
+}
+const h = location.hash.replace(/^#/, "").split(".");
+const ID = (h[0] || "").toLowerCase();
+const murs = lsGet("nc_murs", {});
+let ADMIN = h[1] || murs[ID]?.admin || "";
+if (h[1]) history.replaceState(null, "", location.pathname + "#" + ID); // le lien de gestion ne reste pas dans la barre
+const cles = lsGet("nc_cles", {}), mesRe = lsGet("nc_re", {});
+let M = null, notes = [], coms = [], maj = "", zoom = 1, vue = null, choix = 0, pj = null, comNote = 0, connus = null, d = null, enCours = false;
+const mur = $("mur");
+
+function souvenir() {
+  if (!M) return;
+  murs[ID] = { ...(murs[ID] || {}), titre: M.titre, admin: ADMIN || murs[ID]?.admin || "", vu: Date.now() };
+  lsSet("nc_murs", murs);
+}
+async function charger(force) {
+  if (enCours || d) return; enCours = true;
+  try {
+    const j = await api({ action: "lire", id: ID, admin: ADMIN, maj: force ? "" : maj, force });
+    if (j.same) return;
+    if (j.err === "introuvable") { $("titre").textContent = L.introuvable; mur.innerHTML = `<div class="vide"><p>${esc(L.introuvable)}</p><a class="btn acc" href="../">${esc(L.accueil)}</a></div>`; $("outils").hidden = true; $("add").hidden = true; $("share").hidden = true; stop(); return; }
+    if (j.err) return;
+    M = j.mur; maj = M.maj; if (!M.admin) ADMIN = "";
+    const avant = connus; connus = new Set(j.notes.map((n) => n.id));
+    let neufs = 0; j.notes.forEach((n) => { if (avant && !avant.has(n.id)) { n.neuf = true; if (!cles[n.id]) neufs++; } });
+    notes = j.notes; coms = j.coms;
+    if (neufs) toast(L.nouveaux.replace("%s", neufs));
+    if (!vue) vue = M.mode;
+    souvenir(); afficher();
+  } catch { } finally { enCours = false; }
+}
+function afficher() {
+  document.title = M.titre + " - NoteCork";
+  $("titre").innerHTML = esc(M.titre) + `<small>${esc(L.connect)}</small>`;
+  $("titre").contentEditable = M.admin ? "true" : "false";
+  $("bandeFerme").hidden = !M.ferme;
+  $("add").disabled = M.ferme && !M.admin;
+  document.querySelectorAll(".admin").forEach((e) => (e.hidden = !M.admin));
+  $("mLibre").classList.toggle("on", vue === "libre"); $("mCols").classList.toggle("on", vue === "cols");
+  dessiner();
+}
+function lien(t) {
+  const u = (String(t).match(/https?:\/\/[^\s<>"]+/) || [])[0]; if (!u) return ["", t];
+  const yt = /(^|\.)youtu(\.be|be\.com)/.test(u.replace(/^https?:\/\//, "").split("/")[0]);
+  const dom = u.replace(/^https?:\/\/(www\.)?/, "").split("/")[0];
+  return [`<a class="fic${yt ? " yt" : ""}" href="${esc(u)}" target="_blank" rel="noopener nofollow ugc"><i>${yt ? "▶" : "🔗"}</i><span><b>${esc(yt ? L.ytb : dom)}</b>${esc(yt ? L.ytb2 : L.ouvrir)}</span></a>`, String(t).replace(u, "").trim()];
+}
+const taille = (o) => o < 1048576 ? Math.max(1, Math.round(o / 1024)) + (EN ? " KB" : " Ko") : (o / 1048576).toFixed(1).replace(".", EN ? "." : ",") + (EN ? " MB" : " Mo");
+function media(m) {
+  if (!m || !/^https:\/\/txvrlvcxfnylnrpdrxtt\.supabase\.co\//.test(m.url)) return "";
+  if (m.type === "image") return `<img src="${esc(m.url)}" alt="" loading="lazy" data-grand="1">`;
+  if (m.type === "video") return `<video src="${esc(m.url)}" controls playsinline preload="metadata"></video>`;
+  return `<a class="fic" href="${esc(m.url)}" target="_blank" rel="noopener"><i>📎</i><span><b>${esc(m.nom)}</b>${esc(taille(m.taille || 0))}</span></a>`;
+}
+const peutModifier = (n) => !!(M.admin || cles[n.id]);
+function carte(n, libre, W, H) {
+  const [l, txt] = lien(n.t), mine = mesRe[n.id] || {}, re = n.re || {}, nc = coms.filter((c) => c.n === n.id).length;
+  const R = [["l", "👍"], ["h", "❤️"], ["r", "😂"]], mod = peutModifier(n);
+  const pos = libre ? `left:${Math.max(0, Math.min(n.x * W, W - Math.min(innerWidth * 0.46, 220) - 6))}px;top:${n.y * H}px;transform:rotate(${n.r}deg)` : "";
+  return `<article class="n${n.neuf ? " neuf" : ""}${n.ok ? "" : " attente"}${mod && !(M.ferme && !M.admin) ? " mv" : ""}" data-id="${n.id}" style="background:${COUL[n.c] || COUL[0]};${pos}">
+${media(n.media)}${l}<p${mod ? ' contenteditable="true" spellcheck="false"' : ""}>${esc(txt)}</p><small>${n.ok ? "" : esc(L.attenteN) + " · "}${esc(n.a || (M.anon ? L.anon : ""))}</small>
+<div class="act">${R.map(([k, e], i) => `<button type="button" data-k="${k}" class="${mine[k] ? "on" : ""}" aria-label="${esc(L.r[i])}">${e}${re[k] || ""}</button>`).join("")}<button type="button" data-k="c" aria-label="${esc(L.coms)}">💬${nc || ""}</button>${mod ? `<button type="button" data-k="x" class="x" aria-label="✕">✕</button>` : ""}</div></article>`;
+}
+function dessiner() {
+  if (!M) return;
+  const libre = vue === "libre";
+  mur.classList.toggle("cols", !libre); mur.style.zoom = zoom; mur.style.setProperty("--n", M.cols.length);
+  if (!notes.length && libre) { mur.innerHTML = `<div class="vide">${esc(L.vide)}</div>`; }
+  else if (libre) { const W = mur.clientWidth, H = mur.clientHeight; mur.innerHTML = notes.map((n) => carte(n, true, W, H)).join(""); }
+  else mur.innerHTML = M.cols.map((c, i) => { const ls = notes.filter((n) => Math.min(n.col, M.cols.length - 1) === i); return `<section class="col" data-col="${i}"><h3><span>${esc(c)}</span><span>${ls.length}</span></h3>${ls.map((n) => carte(n, false)).join("")}</section>`; }).join("");
+  notes.forEach((n) => delete n.neuf);
+  const att = notes.filter((n) => !n.ok).length;
+  $("bValider").hidden = !M.admin || !att; $("bValider").textContent = L.valider + " (" + att + ")";
+}
+/* clics sur les post-it */
+mur.addEventListener("click", async (e) => {
+  const img = e.target.closest("img[data-grand]"); if (img) { $("grandImg").src = img.src; $("grand").showModal(); return; }
+  const b = e.target.closest(".act button"); if (!b) return;
+  const id = +b.closest(".n").dataset.id, n = notes.find((o) => o.id === id), k = b.dataset.k;
+  if (k === "c") { ouvrirCom(id); return; }
+  if (k === "x") { if (!confirm(L.suppr)) return; notes = notes.filter((o) => o !== n); dessiner(); await api({ action: "suppr", id: ID, note: id, cle: cles[id], admin: ADMIN }); maj = ""; return; }
+  const mine = mesRe[id] = mesRe[id] || {}; mine[k] = !mine[k]; lsSet("nc_re", mesRe);
+  n.re = { ...n.re, [k]: Math.max(0, (n.re?.[k] || 0) + (mine[k] ? 1 : -1)) }; dessiner();
+  const j = await api({ action: "reagir", id: ID, note: id, k, d: mine[k] ? 1 : -1 }); if (j.re) n.re = j.re;
+});
+let tEdit = null;
+mur.addEventListener("input", (e) => {
+  const a = e.target.closest(".n"); if (!a) return;
+  const n = notes.find((o) => o.id === +a.dataset.id), u = (n.t.match(/https?:\/\/[^\s<>"]+/) || [""])[0];
+  n.t = (e.target.innerText.trim() + (u ? " " + u : "")).trim();
+  clearTimeout(tEdit); tEdit = setTimeout(() => api({ action: "modifier", id: ID, note: n.id, cle: cles[n.id], admin: ADMIN, t: n.t }), 700);
+});
+/* déplacer */
+mur.addEventListener("pointerdown", (e) => {
+  const a = e.target.closest(".n.mv"); if (!a || e.target.closest("button,p,video,a,img")) return;
+  const r = a.getBoundingClientRect(); d = { a, id: +a.dataset.id, dx: e.clientX - r.left, dy: e.clientY - r.top, sx: e.clientX, sy: e.clientY, bouge: false };
+  a.classList.add("drag"); a.setPointerCapture(e.pointerId); e.preventDefault();
+});
+mur.addEventListener("pointermove", (e) => {
+  if (!d) return; d.bouge = true;
+  if (vue === "cols") {
+    d.a.style.setProperty("transform", `translate(${(e.clientX - d.sx) / zoom}px,${(e.clientY - d.sy) / zoom}px)`, "important");
+    const c = document.elementsFromPoint(e.clientX, e.clientY).find((x) => x.classList?.contains("col"));
+    mur.querySelectorAll(".col").forEach((x) => x.classList.toggle("vise", x === c)); d.col = c ? +c.dataset.col : null; return;
+  }
+  const m = mur.getBoundingClientRect(), W = mur.clientWidth, H = mur.clientHeight;
+  const x = Math.max(0, Math.min((e.clientX - m.left - d.dx) / zoom, W - d.a.offsetWidth)), y = Math.max(0, Math.min((e.clientY - m.top - d.dy) / zoom, H - d.a.offsetHeight));
+  d.a.style.left = x + "px"; d.a.style.top = y + "px"; d.x = x / W; d.y = y / H;
+});
+const fin = async () => {
+  if (!d) return; const dd = d; d = null; const n = notes.find((o) => o.id === dd.id);
+  if (n && dd.bouge) {
+    if (vue === "cols" && dd.col != null) n.col = dd.col; if (vue === "libre" && dd.x != null) { n.x = dd.x; n.y = dd.y; }
+    notes = notes.filter((o) => o !== n).concat(n); dessiner();
+    await api({ action: "bouger", id: ID, note: n.id, x: n.x, y: n.y, col: n.col, cle: cles[n.id], admin: ADMIN }); maj = "";
+  } else { dd.a.classList.remove("drag"); dessiner(); }
+};
+mur.addEventListener("pointerup", fin); mur.addEventListener("pointercancel", fin);
+/* outils */
+$("mLibre").onclick = () => { vue = "libre"; afficher(); if (M.admin) api({ action: "reglages", id: ID, admin: ADMIN, set: { mode: "libre" } }); };
+$("mCols").onclick = () => { vue = "cols"; afficher(); if (M.admin) api({ action: "reglages", id: ID, admin: ADMIN, set: { mode: "cols" } }); };
+$("zMoins").onclick = () => { zoom = Math.max(0.5, +(zoom - 0.15).toFixed(2)); dessiner(); };
+$("zPlus").onclick = () => { zoom = Math.min(1.5, +(zoom + 0.15).toFixed(2)); dessiner(); };
+document.querySelectorAll("dialog").forEach((g) => g.addEventListener("click", (e) => { if (e.target === g || e.target.closest("[data-close]")) g.close(); }));
+let tTitre = null;
+$("titre").addEventListener("input", () => { clearTimeout(tTitre); tTitre = setTimeout(() => api({ action: "reglages", id: ID, admin: ADMIN, set: { titre: $("titre").firstChild?.textContent || "" } }), 800); });
+$("titre").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } });
+/* ajouter */
+function drawCouls() { $("couls").innerHTML = COUL.map((c, i) => `<button type="button" data-i="${i}" class="${i === choix ? "on" : ""}" style="background:${c}" aria-label="${i + 1}"></button>`).join(""); }
+$("couls").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { choix = +b.dataset.i; drawCouls(); } });
+[["fCam", "image"], ["fImg", "image"], ["fVid", "video"], ["fDoc", "fichier"]].forEach(([i, t]) => $(i).addEventListener("change", (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  const type = t === "fichier" && /^image\//.test(f.type) ? "image" : t === "fichier" && /^video\//.test(f.type) ? "video" : t;
+  pj = { f, type }; $("apercu").textContent = L.joint + f.name + " (" + taille(f.size) + ")";
+}));
+$("nom").value = lsGet("nc_nom", "");
+$("add").onclick = () => {
+  pj = null; $("apercu").textContent = ""; $("txt").value = ""; ["fCam", "fImg", "fVid", "fDoc"].forEach((i) => ($(i).value = ""));
+  $("choixCol").hidden = vue !== "cols"; $("selCol").innerHTML = M.cols.map((c, i) => `<option value="${i}">${esc(c)}</option>`).join("");
+  drawCouls(); $("poser").disabled = false; $("poser").textContent = L.poser; $("dlgAdd").showModal(); $("txt").focus();
+};
+async function reduire(f) { // photo plus légère avant l'envoi (1600 px, JPEG)
+  if (!/^image\/(jpeg|png|webp|heic|heif)/.test(f.type) || f.size < 600000) return f;
+  try {
+    const bm = await createImageBitmap(f), s = Math.min(1, 1600 / Math.max(bm.width, bm.height));
+    const c = document.createElement("canvas"); c.width = Math.round(bm.width * s); c.height = Math.round(bm.height * s);
+    c.getContext("2d").drawImage(bm, 0, 0, c.width, c.height);
+    const b = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.85));
+    return b ? new File([b], f.name.replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" }) : f;
+  } catch { return f; }
+}
+const MAXMO = { image: 10, video: 30, fichier: 15 };
+$("poser").onclick = async () => {
+  const t = $("txt").value.trim(), a = $("nom").value.trim(); lsSet("nc_nom", a);
+  if (!t && !pj) { $("apercu").textContent = L.vide2; return; }
+  $("poser").disabled = true; $("poser").textContent = L.envoi;
+  try {
+    let media = null;
+    if (pj) {
+      const f = pj.type === "image" ? await reduire(pj.f) : pj.f;
+      if (f.size > MAXMO[pj.type] * 1048576) throw new Error(L.lourd.replace("%s", MAXMO[pj.type]));
+      const u = await api({ action: "upload", id: ID, admin: ADMIN, type: pj.type, nom: f.name, taille: f.size });
+      if (u.err) throw new Error(u.err === "lourd" ? L.lourd.replace("%s", u.max) : L.err);
+      const r = await fetch(u.signed, { method: "PUT", headers: { "Content-Type": f.type || "application/octet-stream", "x-upsert": "false" }, body: f });
+      if (!r.ok) throw new Error(L.err);
+      media = { path: u.path, type: pj.type, nom: f.name, taille: f.size };
+    }
+    const k = notes.length; let x = (k % 2) * 0.48 + 0.02 + Math.random() * 0.03, y = Math.min(0.02 + Math.floor(k / 2) * 0.17, 0.85);
+    if (vue === "libre" && k) { let bas = 0; mur.querySelectorAll(".n").forEach((e) => (bas = Math.max(bas, e.offsetTop + e.offsetHeight))); y = Math.min((bas + 24) / mur.clientHeight, 0.85); x = 0.05 + Math.random() * 0.4; }
+    const j = await api({ action: "ajouter", id: ID, admin: ADMIN, t, a, c: choix, col: +$("selCol").value || 0, x, y, r: Math.round(Math.random() * 6 - 3), media });
+    if (j.err) throw new Error(j.err === "trop" ? L.trop : j.err === "plein" ? L.plein : j.err === "ferme" ? L.ferme : L.err);
+    cles[j.id] = j.cle; lsSet("nc_cles", cles);
+    $("dlgAdd").close(); toast(j.ok ? L.ajout : L.attente); maj = ""; await charger(true);
+  } catch (err) { $("apercu").textContent = err.message || L.err; $("poser").disabled = false; $("poser").textContent = L.poser; }
+};
+/* commentaires */
+function ouvrirCom(id) {
+  comNote = id; const ls = coms.filter((c) => c.n === id);
+  $("comT").textContent = L.coms + " (" + ls.length + ")";
+  $("comL").innerHTML = ls.length ? ls.map((c) => `<li><b>${esc(c.a || L.anon)}</b><span>${esc(c.t)}</span></li>`).join("") : `<li>${esc(L.aucun)}</li>`;
+  $("comTxt").value = ""; if (!$("dlgCom").open) $("dlgCom").showModal();
+}
+$("comOk").onclick = async () => {
+  const t = $("comTxt").value.trim(); if (!t) return; $("comOk").disabled = true;
+  const j = await api({ action: "commenter", id: ID, admin: ADMIN, note: comNote, a: $("nom").value.trim(), t });
+  $("comOk").disabled = false; if (j.err) { toast(j.err === "ferme" ? L.ferme : L.err); return; }
+  maj = ""; await charger(true); ouvrirCom(comNote);
+};
+$("signaler").onclick = async () => { await api({ action: "signaler", id: ID, note: comNote }); $("dlgCom").close(); toast(L.signOk); };
+/* partage */
+const lienPub = () => location.origin + location.pathname + "#" + ID;
+$("share").onclick = () => { $("url").value = lienPub(); $("lienAdmin").hidden = !M.admin; $("urlAdmin").value = M.admin ? lienPub() + "." + ADMIN : ""; $("dlgShare").showModal(); };
+function copier(inp, b) { navigator.clipboard?.writeText($(inp).value).then(() => { b.textContent = L.copie; }, () => { $(inp).select(); }); }
+$("copier").onclick = (e) => copier("url", e.target);
+$("copierAdmin").onclick = (e) => copier("urlAdmin", e.target);
+$("envoyerLien").onclick = async () => { const em = $("mailAdmin").value.trim(); if (!em) return; const j = await api({ action: "envoyer_lien", id: ID, admin: ADMIN, email: em }); toast(j.envoye ? L.lien : L.err); };
+/* mode classe */
+$("bClasse").onclick = () => { $("optMod").checked = M.moder; $("optFerme").checked = M.ferme; $("optAnon").checked = M.anon; $("dlgClasse").showModal(); };
+["optMod", "optFerme", "optAnon"].forEach((i) => $(i).addEventListener("change", async () => {
+  await api({ action: "reglages", id: ID, admin: ADMIN, set: { moder: $("optMod").checked, ferme: $("optFerme").checked, anon: $("optAnon").checked } });
+  maj = ""; await charger(true);
+}));
+$("supprMur").onclick = async () => { if (!confirm(L.supprMur)) return; await api({ action: "supprimer_mur", id: ID, admin: ADMIN }); delete murs[ID]; lsSet("nc_murs", murs); toast(L.supprimeMur); setTimeout(() => (location.href = "../"), 900); };
+function drawVal() {
+  const ls = notes.filter((n) => !n.ok);
+  $("valL").innerHTML = ls.length ? ls.map((n) => `<li><b>${esc(n.a || L.anon)}</b><span>${esc(n.t)}</span>${n.media ? `<span>📎 ${esc(n.media.nom)}</span>` : ""}<div class="row"><button class="btn" data-ok="${n.id}" type="button">${esc(L.ok)}</button><button class="btn l" data-no="${n.id}" type="button">${esc(L.refuser)}</button></div></li>`).join("") : `<li>${esc(L.rien)}</li>`;
+}
+$("bValider").onclick = () => { drawVal(); $("dlgVal").showModal(); };
+$("valL").addEventListener("click", async (e) => {
+  const ok = e.target.dataset.ok, no = e.target.dataset.no; if (!ok && !no) return;
+  const id = +(ok || no); await api({ action: "valider", id: ID, admin: ADMIN, note: id, ok: !!ok });
+  if (ok) notes.find((n) => n.id === id).ok = true; else notes = notes.filter((n) => n.id !== id);
+  drawVal(); dessiner(); maj = "";
+});
+/* export */
+$("bExport").onclick = () => $("dlgExport").showModal();
+$("expPdf").onclick = () => { $("dlgExport").close(); setTimeout(() => window.print(), 200); };
+$("expCsv").onclick = () => {
+  const q = (s) => '"' + String(s ?? "").replace(/"/g, '""') + '"';
+  const rows = [[EN ? "Column" : "Colonne", EN ? "Text" : "Texte", EN ? "Author" : "Auteur", EN ? "File" : "Fichier", "👍", "❤️", "😂", EN ? "Comments" : "Commentaires"]]
+    .concat(notes.filter((n) => n.ok).map((n) => [M.cols[n.col] || "", n.t, n.a, n.media?.url || "", n.re?.l || 0, n.re?.h || 0, n.re?.r || 0, coms.filter((c) => c.n === n.id).map((c) => (c.a ? c.a + " : " : "") + c.t).join(" | ")]));
+  const blob = new Blob(["\ufeff" + rows.map((r) => r.map(q).join(";")).join("\r\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = (M.titre || "notecork").replace(/[^\w\- ]+/g, "").slice(0, 40) + ".csv"; a.click(); toast(L.exporte);
+};
+/* direct */
+let tim = null;
+const boucle = () => { tim = setTimeout(async () => { if (!document.hidden) await charger(false); boucle(); }, 4000); };
+function stop() { clearTimeout(tim); }
+document.addEventListener("visibilitychange", () => { if (!document.hidden) charger(false); });
+const ro = new ResizeObserver(() => { if (M && vue === "libre" && !d) dessiner(); }); ro.observe(mur);
+if (!/^[a-z0-9]{6,12}$/.test(ID)) location.href = "../"; else { charger(true); boucle(); }
+}
