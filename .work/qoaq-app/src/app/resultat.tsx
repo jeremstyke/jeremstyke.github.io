@@ -3,6 +3,7 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { IDEES } from "../lib/idees";
 import { decoderResultat, enviesLire, enviesMaj, partenairesEnvies, Produit, vu } from "../lib/api";
 import { CarteEnvie } from "../lib/envie";
 import { garderPrenom } from "../lib/stock";
@@ -64,6 +65,9 @@ export default function Resultat() {
 
   const date = o.d ? new Date(o.d + "T12:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" }) : "";
 
+  const bud = parseInt((o && o.b) || "", 10) || 20;
+  const cle = IDEES[String(bud)] ? String(bud) : String(Object.keys(IDEES).map(Number).sort((a, c) => a - c).reduce((acc, x) => (x <= bud ? x : acc), 5));
+  const idees = (IDEES[cle] || []).slice(0, 3);
   return (
     <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1, backgroundColor: C.fond }}>
       <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 50 }} keyboardShouldPersistTaps="handled">
@@ -96,14 +100,23 @@ export default function Resultat() {
         ) : null}
 
         {ouvert && !ange ? (
-          <Pressable accessibilityRole="link" onPress={() => { const bb = parseInt(o.b || "", 10) || 20; Linking.openURL(`https://www.amazon.fr/s?k=${encodeURIComponent("idée cadeau")}&rh=p_36%3A${Math.max(1, Math.round(bb * 0.6)) * 100}-${bb * 100}&tag=quioffreaqui-21`); }} style={[s.carte, { marginTop: 14, flexDirection: "row", alignItems: "center", gap: 12 }]}>
-            <Text style={{ fontSize: 26 }}>🎁</Text>
-            <View style={{ flex: 1 }}>
-              <Text style={{ fontSize: 16, fontWeight: "800", color: C.encre }}>{`Des idées cadeaux à ${parseInt(o.b || "", 10) || 20} €`}</Text>
-              <Text style={{ fontSize: 14, color: C.doux }}>Sur Amazon, dans ton budget, pour {o.a}.</Text>
-            </View>
-            <Text style={{ color: C.vert, fontWeight: "800", fontSize: 15 }}>Amazon</Text>
-          </Pressable>
+          <View style={[s.carte, { marginTop: 14, alignItems: "stretch" }]}>
+            <Text style={[s.lab, { fontSize: 18 }]}>Des idées autour de {bud} €</Text>
+            {idees.map((x, k) => (
+              <View key={k} style={{ flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 10, borderTopWidth: k ? 1 : 0, borderTopColor: "#edf0ee" }}>
+                <View style={{ flex: 1 }}>
+                  <Text style={{ fontSize: 16, fontWeight: "800", color: C.encre }}>{x[0]}</Text>
+                  <Text style={{ fontSize: 14, color: C.doux }}>{x[1]}</Text>
+                </View>
+                <Pressable accessibilityRole="link" onPress={() => Linking.openURL(`https://www.amazon.fr/s?k=${encodeURIComponent(x[2])}&tag=quioffreaqui-21`)} style={{ backgroundColor: "#eef3f0", paddingHorizontal: 14, paddingVertical: 8, borderRadius: 10 }}>
+                  <Text style={{ fontWeight: "800", color: C.encre }}>Amazon</Text>
+                </Pressable>
+              </View>
+            ))}
+            <Pressable accessibilityRole="link" onPress={() => Linking.openURL(`https://www.amazon.fr/s?k=${encodeURIComponent("idée cadeau")}&rh=p_36%3A${Math.max(1, Math.round(bud * 0.6)) * 100}-${bud * 100}&tag=quioffreaqui-21`)} style={{ marginTop: 8 }}>
+              <Text style={{ color: C.vert, fontWeight: "700", textDecorationLine: "underline" }}>Voir plus d'idées à {bud} € sur Amazon</Text>
+            </Pressable>
+          </View>
         ) : null}
 
 
