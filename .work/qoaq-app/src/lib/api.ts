@@ -84,15 +84,6 @@ export async function partenaires(idees: { titre: string; recherche: string }[],
   return out;
 }
 
-// 19 déc 2026 (Jeremy) : produits des boutiques partenaires dans le budget, sous les idées du résultat (1 par boutique, 3 au plus)
-export async function partenairesBudget(budget: number): Promise<Produit[]> {
-  const ps = (await produitsAwin()).filter((x) => x.u.includes("awin1.com") && x.i && x.p >= budget * 0.4 && x.p <= budget * 1.1 && !ESOT.test(norm(x.t + " " + x.c)));
-  const melange = ps.map((x) => [Math.random(), x] as [number, Produit]).sort((a, b) => a[0] - b[0]).map((y) => y[1]);
-  const out: Produit[] = [], vus = new Set<string>();
-  for (const x of melange) { if (vus.has(x.m) || out.length >= 3) continue; vus.add(x.m); out.push(x); }
-  return out;
-}
-
 // 19 déc 2026 : liens reçus (WhatsApp, SMS, e-mail) ouverts directement dans l'appli.
 export const vu = (p: string) => post(FN, { action: "vu", p });
 export const rappelOk = (p: string, email = "") => post(FN, { action: "rappel_ok", p, email });

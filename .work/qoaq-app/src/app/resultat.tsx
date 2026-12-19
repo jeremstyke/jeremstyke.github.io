@@ -2,15 +2,21 @@
 // Même lien et même serveur que le site : « vu » est envoyé à l'ouverture, les envies se lisent et s'écrivent pareil.
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
-import { Image, KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { IDEES } from "../lib/idees";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { abo, inscrire, rappelOk } from "../lib/api";
-import { decoderResultat, enviesLire, enviesMaj, partenairesBudget, partenairesEnvies, Produit, vu } from "../lib/api";
+import { decoderResultat, enviesLire, enviesMaj, partenairesEnvies, Produit, vu } from "../lib/api";
 import { CarteEnvie } from "../lib/envie";
 import { garderPrenom } from "../lib/stock";
 import { C } from "../lib/theme";
 import { Bouton } from "../lib/ui";
+
+// 19 déc 2026 (Jeremy) : les boutiques partenaires Awin plutôt que des produits au hasard (Bonheur de lune retirée, peu adaptée)
+const BOUTIQUES = [
+  { nom: "Ici Présent", e: "🧺", desc: "Coffrets gourmands, apéro et cadeaux artisanaux", url: "https://www.awin1.com/cread.php?awinmid=15685&awinaffid=3158017" },
+  { nom: "Anita & Zaha", e: "💝", desc: "Coffrets beauté, parfums et accessoires", url: "https://www.awin1.com/cread.php?awinmid=115393&awinaffid=3158017" },
+];
 
 export default function Resultat() {
   const { r, p } = useLocalSearchParams<{ r: string; p?: string }>();
@@ -19,7 +25,6 @@ export default function Resultat() {
   const [ouvert, setOuvert] = useState(false);
   const [siennes, setSiennes] = useState<string[]>([]);
   const [prods, setProds] = useState<(Produit | null)[]>([]);
-  const [boutiques, setBoutiques] = useState<Produit[]>([]);
   const [mes, setMes] = useState("");
   const [msg, setMsg] = useState("");
   const [encours, setEncours] = useState(false);
@@ -80,7 +85,6 @@ export default function Resultat() {
     setOuvert(true);
     if (p) vu(String(p)).catch(() => {});
     if (avecEnvies) lire();
-    if (o && o.t !== "ange") partenairesBudget(parseInt(o.b || "", 10) || 20).then(setBoutiques).catch(() => {});
   }
 
   async function enregistrer() {
@@ -156,21 +160,19 @@ export default function Resultat() {
             <Pressable accessibilityRole="link" onPress={() => Linking.openURL(`https://www.amazon.fr/s?k=${encodeURIComponent("idée cadeau")}&rh=p_36%3A${Math.max(1, Math.round(bud * 0.6)) * 100}-${bud * 100}&tag=quioffreaqui-21`)} style={{ marginTop: 8 }}>
               <Text style={{ color: C.vert, fontWeight: "700", textDecorationLine: "underline" }}>Voir plus d'idées à {bud} € sur Amazon</Text>
             </Pressable>
-            {boutiques.length ? (
-              <View style={{ marginTop: 16 }}>
-                <Text style={[s.lab, { fontSize: 16 }]}>Chez nos boutiques partenaires</Text>
-                {boutiques.map((x, k) => (
-                  <Pressable key={k} accessibilityRole="link" onPress={() => Linking.openURL(x.u)} style={{ flexDirection: "row", alignItems: "center", gap: 10, backgroundColor: C.panneau, borderRadius: 12, padding: 8, marginTop: 8 }}>
-                    <Image source={{ uri: x.i }} style={{ width: 56, height: 56, borderRadius: 8, backgroundColor: C.blanc }} />
-                    <View style={{ flex: 1 }}>
-                      <Text numberOfLines={2} style={{ fontSize: 14, color: C.encre, fontWeight: "700" }}>{x.t}</Text>
-                      <Text style={{ fontSize: 13, color: C.doux }}>{x.m}, {String(x.p).replace(".", ",")} €</Text>
-                    </View>
-                    <Text style={{ color: C.vert, fontWeight: "800", fontSize: 15, paddingHorizontal: 6 }}>Voir</Text>
-                  </Pressable>
-                ))}
-              </View>
-            ) : null}
+            <View style={{ marginTop: 16 }}>
+              <Text style={[s.lab, { fontSize: 16 }]}>Chez nos boutiques partenaires</Text>
+              {BOUTIQUES.map((x) => (
+                <Pressable key={x.nom} accessibilityRole="link" onPress={() => Linking.openURL(x.url)} style={{ flexDirection: "row", alignItems: "center", gap: 10, backgroundColor: C.panneau, borderRadius: 12, padding: 12, marginTop: 8 }}>
+                  <Text style={{ fontSize: 26 }}>{x.e}</Text>
+                  <View style={{ flex: 1 }}>
+                    <Text style={{ fontSize: 15, color: C.encre, fontWeight: "800" }}>{x.nom}</Text>
+                    <Text style={{ fontSize: 13, color: C.doux }}>{x.desc}</Text>
+                  </View>
+                  <Text style={{ color: C.vert, fontWeight: "800", fontSize: 15, paddingHorizontal: 4 }}>Voir</Text>
+                </Pressable>
+              ))}
+            </View>
           </View>
         ) : null}
           {ouvert && avecRappel ? (
