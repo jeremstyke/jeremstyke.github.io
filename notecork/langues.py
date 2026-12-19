@@ -6,11 +6,11 @@ NOMS = {"en": "English", "fr": "Français", "es": "Español", "de": "Deutsch", "
 
 # Textes ajoutés aussi au français et à l'anglais (bannière, liens, erreurs de l'accueil)
 EXTRA = {
- "fr": dict(aide="Votre appareil ne propose pas l’installation directe. Dans le menu du navigateur, choisissez « Installer l’appli » ou « Ajouter à l’écran d’accueil ».", deja="NoteCork est déjà installé sur cet appareil.", bann="<b>L’appli NoteCork</b><br>Vos murs en un clic depuis l’écran d’accueil", bann_btn="Installer", instal="Installez l’appli sur Android et iPhone : vos murs à portée de main.",
+ "fr": dict(inst_b="Installer l’appli", inst_s="Gratuit sur Android et iPhone", aide="Votre appareil ne propose pas l’installation directe. Dans le menu du navigateur, choisissez « Installer l’appli » ou « Ajouter à l’écran d’accueil ».", deja="NoteCork est déjà installé sur cet appareil.", bann="<b>L’appli NoteCork</b><br>Vos murs en un clic depuis l’écran d’accueil", bann_btn="Installer", instal="Installez l’appli sur Android et iPhone : vos murs à portée de main.",
             voir="Voir les %d autres modèles", moins="Moins de modèles", err="Un problème est survenu. Réessayez.", bande="Mur fermé : tout le monde peut lire, plus personne ne peut ajouter.",
             sup=dict(s="Supprimer ce mur", r="Retirer de ma liste", q="Supprimer ce mur pour tout le monde ? C'est définitif.", e="La suppression n'a pas marché. Réessayez."),
             man="Murs de post-it en ligne, gratuits et sans compte.", langue="Langue"),
- "en": dict(aide="Your device does not offer direct install. In the browser menu, choose “Install app” or “Add to Home screen”.", deja="NoteCork is already installed on this device.", bann="<b>The NoteCork app</b><br>Your boards in one tap from your home screen", bann_btn="Install", instal="Install the app on Android and iPhone: your boards always at hand.",
+ "en": dict(inst_b="Install the app", inst_s="Free on Android and iPhone", aide="Your device does not offer direct install. In the browser menu, choose “Install app” or “Add to Home screen”.", deja="NoteCork is already installed on this device.", bann="<b>The NoteCork app</b><br>Your boards in one tap from your home screen", bann_btn="Install", instal="Install the app on Android and iPhone: your boards always at hand.",
             voir="See %d more templates", moins="Fewer templates", err="Something went wrong. Please try again.", bande="Board closed: everyone can read, nobody can add.",
             sup=dict(s="Delete this board", r="Remove from my list", q="Delete this board for everyone? This cannot be undone.", e="Deleting failed. Please try again."),
             man="Free online sticky note boards, no sign-up.", langue="Language"),
@@ -18,7 +18,7 @@ EXTRA = {
 
 T = {
  "es": dict(
-  dir="es/", lang="es", aide="Tu dispositivo no ofrece la instalación directa. En el menú del navegador, elige «Instalar app» o «Añadir a pantalla de inicio».", deja="NoteCork ya está instalado en este dispositivo.",
+  dir="es/", lang="es", inst_b="Instalar la app", inst_s="Gratis en Android e iPhone", aide="Tu dispositivo no ofrece la instalación directa. En el menú del navegador, elige «Instalar app» o «Añadir a pantalla de inicio».", deja="NoteCork ya está instalado en este dispositivo.",
   title="NoteCork: muro de notas adhesivas online gratis, sin registro",
   desc="Crea un muro de notas adhesivas online en un clic, gratis y sin cuenta. Lista de la compra, comidas, cumpleaños, vacaciones, boda, trabajo: comparte el enlace y cada uno añade ideas, fotos y vídeos.",
   h1="Un muro de notas adhesivas online, en un clic", lead="Gratis y sin cuenta, también para ti. Comparte el enlace: cada uno añade sus ideas, fotos, vídeos y archivos, y todos ven el muro cambiar en directo.",
@@ -42,7 +42,7 @@ T = {
   sup=dict(s="Borrar este muro", r="Quitar de mi lista", q="¿Borrar este muro para todos? No se puede deshacer.", e="No se ha podido borrar. Inténtalo de nuevo."),
   man="Muros de notas adhesivas online, gratis y sin registro.", langue="Idioma"),
  "de": dict(
-  dir="de/", lang="de", aide="Dein Gerät bietet keine direkte Installation an. Wähle im Browsermenü „App installieren“ oder „Zum Startbildschirm hinzufügen“.", deja="NoteCork ist auf diesem Gerät bereits installiert.",
+  dir="de/", lang="de", inst_b="App installieren", inst_s="Kostenlos für Android und iPhone", aide="Dein Gerät bietet keine direkte Installation an. Wähle im Browsermenü „App installieren“ oder „Zum Startbildschirm hinzufügen“.", deja="NoteCork ist auf diesem Gerät bereits installiert.",
   title="NoteCork: kostenlose Online-Pinnwand mit Haftnotizen, ohne Anmeldung",
   desc="Erstelle mit einem Klick eine Online-Pinnwand mit Haftnotizen, kostenlos und ohne Konto. Einkaufsliste, Essensplan, Geburtstag, Urlaub, Hochzeit, Arbeit: Link teilen, und alle fügen Ideen, Fotos und Videos hinzu.",
   h1="Eine Online-Pinnwand mit Haftnotizen, mit einem Klick", lead="Kostenlos und ohne Konto, auch für dich. Teile den Link: Alle fügen Ideen, Fotos, Videos und Dateien hinzu, und jeder sieht die Pinnwand live.",
@@ -66,7 +66,7 @@ T = {
   sup=dict(s="Diese Pinnwand löschen", r="Aus meiner Liste entfernen", q="Diese Pinnwand für alle löschen? Das kann nicht rückgängig gemacht werden.", e="Löschen hat nicht geklappt. Bitte versuche es erneut."),
   man="Kostenlose Online-Pinnwände mit Haftnotizen, ohne Anmeldung.", langue="Sprache"),
  "it": dict(
-  dir="it/", lang="it", aide="Il tuo dispositivo non offre l’installazione diretta. Nel menu del browser, scegli «Installa app» o «Aggiungi alla schermata Home».", deja="NoteCork è già installato su questo dispositivo.",
+  dir="it/", lang="it", inst_b="Installa l’app", inst_s="Gratis su Android e iPhone", aide="Il tuo dispositivo non offre l’installazione diretta. Nel menu del browser, scegli «Installa app» o «Aggiungi alla schermata Home».", deja="NoteCork è già installato su questo dispositivo.",
   title="NoteCork: bacheca di post-it online gratis, senza registrazione",
   desc="Crea una bacheca di post-it online in un clic, gratis e senza account. Lista della spesa, pasti, compleanno, vacanze, matrimonio, lavoro: condividi il link e ognuno aggiunge idee, foto e video.",
   h1="Una bacheca di post-it online, in un clic", lead="Gratis e senza account, anche per te. Condividi il link: ognuno aggiunge idee, foto, video e file, e tutti vedono la bacheca aggiornarsi in diretta.",
@@ -90,7 +90,7 @@ T = {
   sup=dict(s="Elimina questa bacheca", r="Togli dalla mia lista", q="Eliminare questa bacheca per tutti? Non si può annullare.", e="L'eliminazione non è riuscita. Riprova."),
   man="Bacheche di post-it online, gratis e senza registrazione.", langue="Lingua"),
  "pt": dict(
-  dir="pt/", lang="pt", aide="Seu aparelho não oferece a instalação direta. No menu do navegador, escolha «Instalar app» ou «Adicionar à tela inicial».", deja="O NoteCork já está instalado neste aparelho.",
+  dir="pt/", lang="pt", inst_b="Instalar o app", inst_s="Grátis no Android e no iPhone", aide="Seu aparelho não oferece a instalação direta. No menu do navegador, escolha «Instalar app» ou «Adicionar à tela inicial».", deja="O NoteCork já está instalado neste aparelho.",
   title="NoteCork: mural de post-its online grátis, sem cadastro",
   desc="Crie um mural de post-its online em um clique, grátis e sem conta. Lista de compras, refeições, aniversário, férias, casamento, trabalho: compartilhe o link e cada um adiciona ideias, fotos e vídeos.",
   h1="Um mural de post-its online, em um clique", lead="Grátis e sem conta, até para você. Compartilhe o link: cada um adiciona ideias, fotos, vídeos e arquivos, e todos veem o mural mudar ao vivo.",

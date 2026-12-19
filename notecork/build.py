@@ -131,7 +131,10 @@ def accueil(k):
 .nav{{gap:8px;flex-wrap:wrap}}
 .bann{{display:flex;align-items:center;gap:10px;background:#fff;color:var(--ink);border-radius:14px;padding:10px 8px 10px 12px;margin-bottom:16px;box-shadow:0 6px 18px #0003}}
 .bann[hidden]{{display:none}}
-.instal{{display:block;margin:-6px 0 18px;padding:0;border:0;background:none;font:inherit;font-weight:700;color:#d7ecdf;text-align:left;text-decoration:underline;cursor:pointer}}.bann img{{border-radius:9px;flex:none}}.bann p{{margin:0;flex:1;font-size:14px;line-height:1.3}}
+.instal{{display:inline-flex;align-items:center;gap:12px;margin:0 0 22px;padding:8px 18px 8px 8px;border:0;border-radius:18px;background:#fff;color:#1d2b26;font:inherit;text-align:left;cursor:pointer;box-shadow:0 8px 20px #0003;transition:transform .15s}}
+.instal:hover{{transform:translateY(-2px)}}.instal img{{border-radius:11px;flex:none}}
+.instal span{{display:flex;flex-direction:column;line-height:1.2}}.instal b{{font-size:16px}}.instal small{{font-size:13px;color:#5b6b65;font-weight:600}}
+.instal i{{font-style:normal;margin-left:6px;width:30px;height:30px;border-radius:50%;background:#2f5d50;color:#fff;display:grid;place-items:center;font-weight:800}}.bann img{{border-radius:9px;flex:none}}.bann p{{margin:0;flex:1;font-size:14px;line-height:1.3}}
 .bann .bi{{border:0;border-radius:10px;background:var(--bar);color:#fff;font-weight:800;padding:9px 14px;font-size:14px}}
 .bann .bx{{border:0;background:none;font-size:16px;min-width:36px;min-height:36px;color:var(--ink)}}
 @media (max-width:440px){{.nav .logo{{font-size:30px;flex:1 0 100%;margin-bottom:4px}}.lgs div{{left:0;right:auto}}}}
@@ -183,7 +186,7 @@ details p{{margin:8px 0 0;max-width:70ch}}
 <nav class="nav"><a class="logo" href="./"><img src="{up}assets/icons/icon-64.png" width="40" height="40" alt="">NoteCork</a>{choix_langue(t, up)}</nav>
 <h1>{t['h1']}</h1>
 <p class="lead">{t['lead']}</p>
-<button type="button" class="instal" id="instal">📱 {t['instal']}</button>
+<button type="button" class="instal" id="instal" aria-label="{t['instal']}"><img src="{up}assets/icons/icon-64.png" width="40" height="40" alt=""><span><b>{t['inst_b']}</b><small>{t['inst_s']}</small></span><i aria-hidden="true">↓</i></button>
 <div class="mail"><input type="email" id="email" autocomplete="email" placeholder="{t['mail_ph']}" aria-label="{t['mail_ph']}"></div>
 <h2>{t['choisir']}</h2>
 <div class="mods" id="mods">{mods}</div>
