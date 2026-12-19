@@ -8,19 +8,29 @@
     bad: "Wrong code. Check the email and try again.", exp: "This code has expired. Ask for a new one.", trop: "Too many codes asked. Try again in an hour.",
     err: "Something went wrong. Please try again.", co: "Signed in as %s. Your boards are saved to your account.", out: "Sign out",
     suppr: "Delete my account", supprQ: "Delete your account? Your boards stay online for people who have the link. Delete them first if you want them gone.",
-    supprOk: "Account deleted.", fermer: "Close", envoi: "Sending..."
+    supprOk: "Account deleted.", fermer: "Close", envoi: "Sending...", mes: "My boards", aucun: "No boards yet. Pick a template to create one."
   } : {
     btn: "Connexion", moi: "Mon compte", h: "Retrouvez vos murs partout", p: "Facultatif. Recevez un code par e-mail : pas de mot de passe, et vos murs vous suivent sur tous vos appareils.",
     em: "Votre e-mail", envoyer: "Recevoir mon code", codeP: "Tapez le code à 6 chiffres envoyé à %s.", code: "Code", ok: "Se connecter", autre: "Changer d'e-mail",
     bad: "Code incorrect. Vérifiez l'e-mail et réessayez.", exp: "Ce code a expiré. Demandez-en un nouveau.", trop: "Trop de codes demandés. Réessayez dans une heure.",
     err: "Un problème est survenu. Réessayez.", co: "Connecté avec %s. Vos murs sont gardés dans votre compte.", out: "Se déconnecter",
     suppr: "Supprimer mon compte", supprQ: "Supprimer votre compte ? Vos murs restent en ligne pour les personnes qui ont le lien. Supprimez-les d'abord si vous voulez qu'ils disparaissent.",
-    supprOk: "Compte supprimé.", fermer: "Fermer", envoi: "Envoi..."
+    supprOk: "Compte supprimé.", fermer: "Fermer", envoi: "Envoi...", mes: "Mes murs", aucun: "Aucun mur pour l'instant. Choisissez un modèle pour en créer un."
   };
   const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
   const set = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} };
   const api = async (o) => { try { const r = await fetch(FN, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(o) }); return await r.json(); } catch { return { err: "reseau" }; } };
   const S = () => get("nc_session", null);
+  // Murs créés sur l'ancienne adresse (jeremstyke.github.io/notecork) : ils arrivent dans le lien #import=...
+  if (location.hash.startsWith("#import=")) {
+    try {
+      const v = JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(location.hash.slice(8))))));
+      const murs = get("nc_murs", {});
+      for (const [id, m] of Object.entries(v || {})) if (/^[a-z0-9]{6,12}$/.test(id) && m) murs[id] = { titre: String(m.titre || id).slice(0, 80), admin: String(m.admin || murs[id]?.admin || ""), vu: Math.max(+m.vu || 0, murs[id]?.vu || 0) };
+      set("nc_murs", murs);
+    } catch {}
+    history.replaceState(null, "", location.pathname + location.search);
+  }
   async function sync() {
     const s = S(); if (!s) return;
     const murs = get("nc_murs", {});
@@ -30,6 +40,7 @@
     for (const m of j.murs) murs[m.id] = { ...(murs[m.id] || {}), titre: m.titre, admin: m.admin || murs[m.id]?.admin || "", vu: Math.max(m.vu || 0, murs[m.id]?.vu || 0) };
     set("nc_murs", murs);
     dispatchEvent(new Event("nc-murs"));
+    if (window.ncCompteOuvert?.()) vue(0);
   }
   async function retirer(id) { const s = S(); if (s) await api({ action: "retirer", session: s.t, id }); }
   window.NCC = { session: () => S()?.t || "", sync, retirer };
@@ -50,14 +61,19 @@
 .compteD input.code{font:700 26px/1 monospace;letter-spacing:8px;text-align:center}
 .compteD button{display:block;width:100%;font:inherit;font-weight:700;padding:12px;border-radius:10px;border:2px solid #2f5d50;background:#fff;color:#2f5d50;margin-top:8px;cursor:pointer}
 .compteD button.p{background:#2f5d50;color:#fff}.compteD .lien{border:0;background:none;text-decoration:underline;font-weight:400;padding:6px}
+.compteD h3{margin:6px 0 8px;font-size:17px}.compteD .cl{list-style:none;padding:0;margin:0 0 10px;max-height:40vh;overflow:auto}
+.compteD .cl li{border-bottom:1px solid #e3e9e6}.compteD .cl a{display:block;padding:10px 4px;color:#2f5d50;font-weight:700;text-decoration:none}
 .compteD .msg{color:#b3261e;min-height:1.2em;margin:0 0 6px}`;
   document.head.appendChild(st);
   const esc = (x) => String(x ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   let email = "";
+  window.ncCompteOuvert = () => d.open && !!S();
   function maj() { b.textContent = S() ? "👤 " + T.moi : T.btn; const f = document.getElementById("email"); if (f && S() && !f.value) f.value = S().email; }
   function vue(n, msg = "") {
     const s = S();
-    if (s) d.innerHTML = `<h2>${T.moi}</h2><p>${esc(T.co.replace("%s", s.email))}</p><p class="msg">${esc(msg)}</p><button type="button" data-a="out">${T.out}</button><button type="button" data-a="suppr">${T.suppr}</button><button type="button" class="lien" data-a="x">${T.fermer}</button>`;
+    const ls = Object.entries(get("nc_murs", {})).sort((a, b) => (b[1].vu || 0) - (a[1].vu || 0));
+    const liste = ls.length ? `<ul class="cl">${ls.map(([id, m]) => `<li><a href="board/#${esc(id)}">${m.admin ? "🛡️ " : ""}${esc(m.titre || id)}</a></li>`).join("")}</ul>` : `<p>${T.aucun}</p>`;
+    if (s) d.innerHTML = `<h2>${T.moi}</h2><p>${esc(T.co.replace("%s", s.email))}</p><h3>${T.mes}</h3>${liste}<p class="msg">${esc(msg)}</p><button type="button" data-a="out">${T.out}</button><button type="button" data-a="suppr">${T.suppr}</button><button type="button" class="lien" data-a="x">${T.fermer}</button>`;
     else if (n === 2) d.innerHTML = `<h2>${T.h}</h2><p>${esc(T.codeP.replace("%s", email))}</p><input class="code" id="ccode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="${T.code}"><p class="msg" role="alert">${esc(msg)}</p><button type="button" class="p" data-a="ok">${T.ok}</button><button type="button" class="lien" data-a="autre">${T.autre}</button>`;
     else d.innerHTML = `<h2>${T.h}</h2><p>${T.p}</p><input type="email" id="cem" autocomplete="email" placeholder="${T.em}" aria-label="${T.em}" value="${esc(email)}"><p class="msg" role="alert">${esc(msg)}</p><button type="button" class="p" data-a="envoyer">${T.envoyer}</button><button type="button" class="lien" data-a="x">${T.fermer}</button>`;
     d.querySelector("input")?.focus();
