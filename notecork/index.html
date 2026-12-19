@@ -9,16 +9,24 @@
 <link rel="alternate" hreflang="en" href="https://jeremstyke.github.io/notecork/">
 <link rel="alternate" hreflang="fr" href="https://jeremstyke.github.io/notecork/fr/">
 <meta property="og:title" content="NoteCork: free online sticky note board, no sign-up"><meta property="og:description" content="Create an online sticky note board in one click, free and with no account. Share the link: everyone adds ideas, photos, videos and files. Great for classrooms and meetings."><meta property="og:url" content="https://jeremstyke.github.io/notecork/"><meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='10' width='48' height='46' rx='4' fill='%23ffe066'/%3E%3Ccircle cx='32' cy='12' r='7' fill='%23e0442c'/%3E%3C/svg%3E">
+<link rel="icon" href="assets/icons/icon-32.png" sizes="32x32"><link rel="icon" href="assets/icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/icons/apple-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2f5d50"><meta name="apple-mobile-web-app-title" content="NoteCork"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta property="og:image" content="https://jeremstyke.github.io/notecork/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/app.css?v=2">
+<link rel="stylesheet" href="assets/app.css?v=3">
 </head>
 <body>
 <style>
 .hero{background:var(--bar);color:#fff;padding:22px 0 44px}
 .nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
-.nav .logo{font:700 34px/1 Caveat,cursive;color:#fff;text-decoration:none}
+.nav .logo{font:700 34px/1 Caveat,cursive;color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
+.nav{gap:12px}
+.inst{border:0;border-radius:10px;min-height:40px;padding:0 14px;font-weight:800;background:#fff;color:var(--bar)}
+#ios{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:var(--bg);color:var(--ink);border-radius:16px;padding:14px 44px 14px 16px;box-shadow:0 12px 30px #0005;font-size:15px}
+#ios button{position:absolute;top:6px;right:6px;border:0;background:none;min-width:40px;min-height:40px;font-size:16px}
 .nav a.lg{color:#fff;font-weight:700;font-size:14px}
 .hero h1{font:700 clamp(40px,7vw,64px)/1 Caveat,cursive;margin:0 0 12px;max-width:760px}
 .hero .lead{font-size:18px;max-width:600px;margin:0 0 20px;opacity:.93}
@@ -47,7 +55,7 @@ summary{font-weight:800;cursor:pointer}
 details p{margin:8px 0 0;max-width:70ch}
 </style>
 <header class="hero"><div class="wrap">
-<nav class="nav"><a class="logo" href="./">NoteCork</a><a class="lg" href="fr/" hreflang="fr">Français</a></nav>
+<nav class="nav"><a class="logo" href="./"><img src="assets/icons/icon-64.png" width="40" height="40" alt="">NoteCork</a><button type="button" class="inst" id="inst" hidden>Install the app</button><a class="lg" href="fr/" hreflang="fr">Français</a></nav>
 <h1>An online sticky note board in one click</h1>
 <p class="lead">Free and no sign-up, even for you. Share the link: everyone adds ideas, photos, videos and files, and the board updates live for all.</p>
 <div class="mail"><input type="email" id="email" autocomplete="email" placeholder="Your email to get the link (optional)" aria-label="Your email to get the link (optional)"></div>
@@ -62,6 +70,18 @@ details p{margin:8px 0 0;max-width:70ch}
 <section class="s"><div class="wrap"><h2>FAQ</h2><details><summary>Is it really free?</summary><p>Yes. Creating a board, inviting people and adding sticky notes is free, with no account and no limit on the number of boards.</p></details><details><summary>How do I find my board again?</summary><p>With the private admin link: it shows when you create the board, it is kept on this device and you can get it by email.</p></details><details><summary>Who can see my board?</summary><p>Only people who have the link. Boards are not listed publicly.</p></details><details><summary>What files can I add?</summary><p>Photos (10 MB), videos (30 MB) and any file (15 MB), plus YouTube or web links.</p></details><details><summary>Is it a Padlet alternative?</summary><p>Yes: NoteCork makes collaborative boards like Padlet, for free and without the 3-board limit.</p></details></div></section>
 </main>
 <footer class="pied">NoteCork · <a href="privacy/">Privacy</a> · <a href="https://donate.stripe.com/14A4gsetq7UJ1433PRcjS07" rel="noopener">❤️ Support NoteCork</a> · <a href="fr/" hreflang="fr">Français</a></footer>
+<div id="ios" hidden role="dialog" aria-label="NoteCork"><button type="button" id="iosX" aria-label="✕">✕</button>📲 Install NoteCork like an app: tap Safari’s Share button, then “Add to Home Screen”.</div>
+<script>
+{
+let ev=null;const b=document.getElementById("inst");
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;b.hidden=false});
+b.addEventListener("click",async()=>{if(!ev)return;ev.prompt();await ev.userChoice.catch(()=>0);ev=null;b.hidden=true});
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!navigator.standalone;
+let vu=0;try{vu=+localStorage.getItem("nc_ios")||0}catch{}
+if(ios&&vu<2){setTimeout(()=>{document.getElementById("ios").hidden=false;try{localStorage.setItem("nc_ios",vu+1)}catch{}},4000)}
+document.getElementById("iosX").onclick=()=>{document.getElementById("ios").hidden=true;try{localStorage.setItem("nc_ios",9)}catch{}};
+}
+</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "NoteCork", "url": "https://jeremstyke.github.io/notecork/", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Create an online sticky note board in one click, free and with no account. Share the link: everyone adds ideas, photos, videos and files. Great for classrooms and meetings."}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Creating a board, inviting people and adding sticky notes is free, with no account and no limit on the number of boards."}}, {"@type": "Question", "name": "How do I find my board again?", "acceptedAnswer": {"@type": "Answer", "text": "With the private admin link: it shows when you create the board, it is kept on this device and you can get it by email."}}, {"@type": "Question", "name": "Who can see my board?", "acceptedAnswer": {"@type": "Answer", "text": "Only people who have the link. Boards are not listed publicly."}}, {"@type": "Question", "name": "What files can I add?", "acceptedAnswer": {"@type": "Answer", "text": "Photos (10 MB), videos (30 MB) and any file (15 MB), plus YouTube or web links."}}, {"@type": "Question", "name": "Is it a Padlet alternative?", "acceptedAnswer": {"@type": "Answer", "text": "Yes: NoteCork makes collaborative boards like Padlet, for free and without the 3-board limit."}}]}</script>
 <script>
@@ -85,5 +105,6 @@ document.getElementById("mods").addEventListener("click",async e=>{
 });
 }
 </script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body>
 </html>

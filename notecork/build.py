@@ -71,6 +71,7 @@ MODELES = {
 COUL = ["#ffe066","#ffa8b5","#a8e6a1","#9fd3ff","#ffc078","#d8c2ff"]
 
 def head(t, titre, desc, url, alt, extra=""):
+    pre = "../" * (t['dir'].count('/') + extra.count('/'))
     return f"""<!DOCTYPE html>
 <html lang="{t['lang']}">
 <head>
@@ -82,10 +83,14 @@ def head(t, titre, desc, url, alt, extra=""):
 <link rel="alternate" hreflang="{t['lang']}" href="{url}">
 <link rel="alternate" hreflang="{t['alt_lang']}" href="{alt}">
 <meta property="og:title" content="{titre}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='10' width='48' height='46' rx='4' fill='%23ffe066'/%3E%3Ccircle cx='32' cy='12' r='7' fill='%23e0442c'/%3E%3C/svg%3E">
+<link rel="icon" href="{pre}assets/icons/icon-32.png" sizes="32x32"><link rel="icon" href="{pre}assets/icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="{pre}assets/icons/apple-180.png">
+<link rel="manifest" href="{pre}{'fr/' if t['lang']=='fr' else ''}manifest.webmanifest">
+<meta name="theme-color" content="#2f5d50"><meta name="apple-mobile-web-app-title" content="NoteCork"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta property="og:image" content="{BASE}/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{'../' * (t['dir'].count('/') + extra.count('/'))}assets/app.css?v=2">
+<link rel="stylesheet" href="{pre}assets/app.css?v=3">
 </head>
 """
 
@@ -99,7 +104,11 @@ def accueil(k):
 <style>
 .hero{{background:var(--bar);color:#fff;padding:22px 0 44px}}
 .nav{{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}}
-.nav .logo{{font:700 34px/1 Caveat,cursive;color:#fff;text-decoration:none}}
+.nav .logo{{font:700 34px/1 Caveat,cursive;color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}}
+.nav{{gap:12px}}
+.inst{{border:0;border-radius:10px;min-height:40px;padding:0 14px;font-weight:800;background:#fff;color:var(--bar)}}
+#ios{{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:var(--bg);color:var(--ink);border-radius:16px;padding:14px 44px 14px 16px;box-shadow:0 12px 30px #0005;font-size:15px}}
+#ios button{{position:absolute;top:6px;right:6px;border:0;background:none;min-width:40px;min-height:40px;font-size:16px}}
 .nav a.lg{{color:#fff;font-weight:700;font-size:14px}}
 .hero h1{{font:700 clamp(40px,7vw,64px)/1 Caveat,cursive;margin:0 0 12px;max-width:760px}}
 .hero .lead{{font-size:18px;max-width:600px;margin:0 0 20px;opacity:.93}}
@@ -128,7 +137,7 @@ summary{{font-weight:800;cursor:pointer}}
 details p{{margin:8px 0 0;max-width:70ch}}
 </style>
 <header class="hero"><div class="wrap">
-<nav class="nav"><a class="logo" href="./">NoteCork</a><a class="lg" href="{up}{t['alt_dir']}" hreflang="{t['alt_lang']}">{t['alt_nom']}</a></nav>
+<nav class="nav"><a class="logo" href="./"><img src="{up}assets/icons/icon-64.png" width="40" height="40" alt="">NoteCork</a><button type="button" class="inst" id="inst" hidden>{'Installer l’appli' if k=='fr' else 'Install the app'}</button><a class="lg" href="{up}{t['alt_dir']}" hreflang="{t['alt_lang']}">{t['alt_nom']}</a></nav>
 <h1>{t['h1']}</h1>
 <p class="lead">{t['lead']}</p>
 <div class="mail"><input type="email" id="email" autocomplete="email" placeholder="{t['mail_ph']}" aria-label="{t['mail_ph']}"></div>
@@ -143,6 +152,18 @@ details p{{margin:8px 0 0;max-width:70ch}}
 <section class="s"><div class="wrap"><h2>{t['faq_h']}</h2>{''.join(f'<details><summary>{q}</summary><p>{r}</p></details>' for q,r in t['faq'])}</div></section>
 </main>
 <footer class="pied">NoteCork · <a href="{t['conf_dir']}">{t['pied_conf']}</a> · <a href="{t['don_url']}" rel="noopener">❤️ {t['don']}</a> · <a href="{up}{t['alt_dir']}" hreflang="{t['alt_lang']}">{t['alt_nom']}</a></footer>
+<div id="ios" hidden role="dialog" aria-label="NoteCork"><button type="button" id="iosX" aria-label="✕">✕</button>{'📲 Installez NoteCork comme une appli : touchez le bouton Partager de Safari, puis « Sur l’écran d’accueil ».' if k=='fr' else '📲 Install NoteCork like an app: tap Safari’s Share button, then “Add to Home Screen”.'}</div>
+<script>
+{{
+let ev=null;const b=document.getElementById("inst");
+addEventListener("beforeinstallprompt",e=>{{e.preventDefault();ev=e;b.hidden=false}});
+b.addEventListener("click",async()=>{{if(!ev)return;ev.prompt();await ev.userChoice.catch(()=>0);ev=null;b.hidden=true}});
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!navigator.standalone;
+let vu=0;try{{vu=+localStorage.getItem("nc_ios")||0}}catch{{}}
+if(ios&&vu<2){{setTimeout(()=>{{document.getElementById("ios").hidden=false;try{{localStorage.setItem("nc_ios",vu+1)}}catch{{}}}},4000)}}
+document.getElementById("iosX").onclick=()=>{{document.getElementById("ios").hidden=true;try{{localStorage.setItem("nc_ios",9)}}catch{{}}}};
+}}
+</script>
 <script type="application/ld+json">{app_ld}</script>
 <script type="application/ld+json">{faq_ld}</script>
 <script>
@@ -174,7 +195,7 @@ def board(k):
     t = T[k]; url = f"{BASE}/{t['dir']}board/"; alt = f"{BASE}/{t['alt_dir']}board/"
     return head(t, t["b_title"], t["desc"], url, alt, "board/").replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"') + f"""<body>
 <header class="top">
-  <a class="logo" href="../">NoteCork</a>
+  <a class="logo" href="../"><img src="{'../' * (t['dir'].count('/') + 1)}assets/icons/icon-64.png" width="28" height="28" alt="">NoteCork</a>
   <h1 id="titre" spellcheck="false">…</h1>
   <button class="btn acc" id="add" type="button">{t['add']}</button>
   <button class="btn w" id="share" type="button">{t['share']}</button>
@@ -248,7 +269,7 @@ def board(k):
 <dialog id="dlgExport"><h2>{t['exp_h']}</h2><p>{t['exp_p']}</p><div class="row"><button class="btn" id="expPdf" type="button">{t['exp_pdf']}</button><button class="btn" id="expCsv" type="button">{t['exp_csv']}</button></div><div class="row"><button class="btn l" data-close type="button">{t['fermer']}</button></div></dialog>
 <dialog id="grand"><img id="grandImg" alt=""></dialog>
 <div id="toast" role="status" hidden></div>
-<script src="{'../' * (t['dir'].count('/') + 1)}assets/board.js?v=2"></script>
+<script src="{'../' * (t['dir'].count('/') + 1)}assets/board.js?v=3"></script>
 </body>
 </html>
 """
@@ -297,7 +318,12 @@ def conf(k):
 </html>
 """
 
+def sw(s, p):
+    pre = "../" * p.count("/")
+    return s.replace("</body>", f'<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("{pre}sw.js").catch(()=>{{}}))</script>\n</body>')
+
 def ecrire(p, s):
+    s = sw(s, p)
     p = os.path.join(ICI, p); os.makedirs(os.path.dirname(p), exist_ok=True)
     assert "\u2014" not in s and "\u2013" not in s, p
     open(p, "w").write(s)

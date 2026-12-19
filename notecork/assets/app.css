@@ -36,7 +36,7 @@ footer.pied a{margin:0 8px}
 
 /* Mur */
 .top{background:var(--bar);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.top .logo{font:700 24px/1 Caveat,cursive;color:#fff;text-decoration:none;opacity:.85}
+.top .logo{font:700 24px/1 Caveat,cursive;color:#fff;text-decoration:none;opacity:.9;display:inline-flex;align-items:center;gap:6px}
 @media(max-width:600px){.top .logo{font-size:18px;flex-basis:100%}.top h1{font-size:26px}}
 .top h1{margin:0;font:700 30px/1.05 Caveat,cursive;flex:1 1 200px;outline:0}
 .top h1 small{display:block;font:600 13px Nunito,sans-serif;opacity:.8}
