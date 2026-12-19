@@ -37,6 +37,7 @@
 .hero h1{font:700 clamp(40px,7vw,64px)/1 Caveat,cursive;margin:0 0 12px;max-width:760px}
 .hero .lead{font-size:18px;max-width:600px;margin:0 0 20px;opacity:.93}
 .mail{max-width:520px;margin:0 0 24px}
+.mail[hidden]{display:none}
 .mail input{border:0;background:#fff;color:#1d2b26}
 .mail input::placeholder{color:#6b7a74;opacity:1}
 .lgs{position:relative}.lgs summary{list-style:none;cursor:pointer;color:#fff;font-weight:700;font-size:14px;padding:8px 10px;border:2px solid #ffffff66;border-radius:10px}
@@ -115,7 +116,7 @@ document.getElementById("bannX").addEventListener("click",()=>{bn.hidden=true;tr
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "NoteCork", "url": "https://jeremstyke.github.io/notecork/it/", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "it", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Crea una bacheca di post-it online in un clic, gratis e senza account. Lista della spesa, pasti, compleanno, vacanze, matrimonio, lavoro: condividi il link e ognuno aggiunge idee, foto e video."}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "È davvero gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Sì. Creare una bacheca, invitare i partecipanti e aggiungere post-it è gratis, senza account e senza limite di bacheche."}}, {"@type": "Question", "name": "Come ritrovo la mia bacheca?", "acceptedAnswer": {"@type": "Answer", "text": "Viene salvata su questo dispositivo e puoi ricevere il suo link via email. Per ritrovarla su tutti i tuoi dispositivi, accedi con un semplice codice ricevuto via email, senza password."}}, {"@type": "Question", "name": "Chi può vedere la mia bacheca?", "acceptedAnswer": {"@type": "Answer", "text": "Solo le persone che hanno il link. Le bacheche non sono elencate pubblicamente."}}, {"@type": "Question", "name": "Quali file posso aggiungere?", "acceptedAnswer": {"@type": "Answer", "text": "Foto (10 MB), video (30 MB) e qualsiasi file (15 MB), oltre a link YouTube o web."}}, {"@type": "Question", "name": "È un'alternativa a Padlet?", "acceptedAnswer": {"@type": "Answer", "text": "Sì: NoteCork crea bacheche collaborative come Padlet, gratis e senza il limite di 3 bacheche."}}]}</script>
-<script src="../assets/compte.js?v=6"></script>
+<script src="../assets/compte.js?v=7"></script>
 <script>/* ancienne adresse : on emmene une fois les murs de cet appareil sur notecork.com */try{const m=localStorage.getItem("nc_murs");if(m&&m!=="{}"&&!localStorage.getItem("nc_migre")){localStorage.setItem("nc_migre","1");location.replace("https://notecork.com/it/#import="+encodeURIComponent(btoa(unescape(encodeURIComponent(m)))))}}catch(e){}</script>
 <script>
 {

@@ -142,6 +142,7 @@ def accueil(k):
 .hero h1{{font:700 clamp(40px,7vw,64px)/1 Caveat,cursive;margin:0 0 12px;max-width:760px}}
 .hero .lead{{font-size:18px;max-width:600px;margin:0 0 20px;opacity:.93}}
 .mail{{max-width:520px;margin:0 0 24px}}
+.mail[hidden]{{display:none}}
 .mail input{{border:0;background:#fff;color:#1d2b26}}
 .mail input::placeholder{{color:#6b7a74;opacity:1}}
 .lgs{{position:relative}}.lgs summary{{list-style:none;cursor:pointer;color:#fff;font-weight:700;font-size:14px;padding:8px 10px;border:2px solid #ffffff66;border-radius:10px}}
@@ -220,7 +221,7 @@ document.getElementById("bannX").addEventListener("click",()=>{{bn.hidden=true;t
 </script>
 <script type="application/ld+json">{app_ld}</script>
 <script type="application/ld+json">{faq_ld}</script>
-<script src="{up}assets/compte.js?v=6"></script>
+<script src="{up}assets/compte.js?v=7"></script>
 {('<script>/* ancienne adresse : on emmene une fois les murs de cet appareil sur notecork.com */try{const m=localStorage.getItem("nc_murs");if(m&&m!=="{}"&&!localStorage.getItem("nc_migre")){localStorage.setItem("nc_migre","1");location.replace("https://notecork.com/' + t['dir'] + '#import="+encodeURIComponent(btoa(unescape(encodeURIComponent(m)))))}}catch(e){}</script>') if 'github.io' in BASE else ''}
 <script>
 {{
@@ -332,7 +333,7 @@ def board(k):
 <dialog id="grand"><img id="grandImg" alt=""></dialog>
 <div id="toast" role="status" hidden></div>
 <script src="{'../' * (t['dir'].count('/') + 1)}assets/ouvrir.js?v=2"></script>
-<script src="{'../' * (t['dir'].count('/') + 1)}assets/compte.js?v=6"></script>
+<script src="{'../' * (t['dir'].count('/') + 1)}assets/compte.js?v=7"></script>
 <script src="{'../' * (t['dir'].count('/') + 1)}assets/board.js?v=11"></script>
 <script src="{'../' * (t['dir'].count('/') + 1)}assets/notif.js?v=2"></script>
 </body>

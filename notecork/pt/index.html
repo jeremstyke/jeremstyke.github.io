@@ -37,6 +37,7 @@
 .hero h1{font:700 clamp(40px,7vw,64px)/1 Caveat,cursive;margin:0 0 12px;max-width:760px}
 .hero .lead{font-size:18px;max-width:600px;margin:0 0 20px;opacity:.93}
 .mail{max-width:520px;margin:0 0 24px}
+.mail[hidden]{display:none}
 .mail input{border:0;background:#fff;color:#1d2b26}
 .mail input::placeholder{color:#6b7a74;opacity:1}
 .lgs{position:relative}.lgs summary{list-style:none;cursor:pointer;color:#fff;font-weight:700;font-size:14px;padding:8px 10px;border:2px solid #ffffff66;border-radius:10px}
@@ -115,7 +116,7 @@ document.getElementById("bannX").addEventListener("click",()=>{bn.hidden=true;tr
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "NoteCork", "url": "https://jeremstyke.github.io/notecork/pt/", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "pt", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Crie um mural de post-its online em um clique, grátis e sem conta. Lista de compras, refeições, aniversário, férias, casamento, trabalho: compartilhe o link e cada um adiciona ideias, fotos e vídeos."}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "É grátis mesmo?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Criar um mural, convidar participantes e adicionar post-its é grátis, sem conta e sem limite de murais."}}, {"@type": "Question", "name": "Como encontro meu mural de novo?", "acceptedAnswer": {"@type": "Answer", "text": "Ele fica salvo neste aparelho e você pode receber o link por e-mail. Para encontrá-lo em todos os seus aparelhos, entre com um código simples recebido por e-mail, sem senha."}}, {"@type": "Question", "name": "Quem pode ver meu mural?", "acceptedAnswer": {"@type": "Answer", "text": "Só quem tem o link. Os murais não são listados publicamente."}}, {"@type": "Question", "name": "Que arquivos posso adicionar?", "acceptedAnswer": {"@type": "Answer", "text": "Fotos (10 MB), vídeos (30 MB) e qualquer arquivo (15 MB), além de links do YouTube ou da web."}}, {"@type": "Question", "name": "É uma alternativa ao Padlet?", "acceptedAnswer": {"@type": "Answer", "text": "Sim: o NoteCork cria murais colaborativos como o Padlet, grátis e sem o limite de 3 murais."}}]}</script>
-<script src="../assets/compte.js?v=6"></script>
+<script src="../assets/compte.js?v=7"></script>
 <script>/* ancienne adresse : on emmene une fois les murs de cet appareil sur notecork.com */try{const m=localStorage.getItem("nc_murs");if(m&&m!=="{}"&&!localStorage.getItem("nc_migre")){localStorage.setItem("nc_migre","1");location.replace("https://notecork.com/pt/#import="+encodeURIComponent(btoa(unescape(encodeURIComponent(m)))))}}catch(e){}</script>
 <script>
 {

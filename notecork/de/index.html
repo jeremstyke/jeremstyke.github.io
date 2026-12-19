@@ -37,6 +37,7 @@
 .hero h1{font:700 clamp(40px,7vw,64px)/1 Caveat,cursive;margin:0 0 12px;max-width:760px}
 .hero .lead{font-size:18px;max-width:600px;margin:0 0 20px;opacity:.93}
 .mail{max-width:520px;margin:0 0 24px}
+.mail[hidden]{display:none}
 .mail input{border:0;background:#fff;color:#1d2b26}
 .mail input::placeholder{color:#6b7a74;opacity:1}
 .lgs{position:relative}.lgs summary{list-style:none;cursor:pointer;color:#fff;font-weight:700;font-size:14px;padding:8px 10px;border:2px solid #ffffff66;border-radius:10px}
@@ -115,7 +116,7 @@ document.getElementById("bannX").addEventListener("click",()=>{bn.hidden=true;tr
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "NoteCork", "url": "https://jeremstyke.github.io/notecork/de/", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "de", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Erstelle mit einem Klick eine Online-Pinnwand mit Haftnotizen, kostenlos und ohne Konto. Einkaufsliste, Essensplan, Geburtstag, Urlaub, Hochzeit, Arbeit: Link teilen, und alle fügen Ideen, Fotos und Videos hinzu."}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ist es wirklich kostenlos?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Eine Pinnwand erstellen, Leute einladen und Notizen hinzufügen ist kostenlos, ohne Konto und ohne Begrenzung der Anzahl."}}, {"@type": "Question", "name": "Wie finde ich meine Pinnwand wieder?", "acceptedAnswer": {"@type": "Answer", "text": "Sie wird auf diesem Gerät gespeichert, und du kannst ihren Link per E-Mail erhalten. Um sie auf allen Geräten zu finden, melde dich mit einem einfachen Code per E-Mail an, ohne Passwort."}}, {"@type": "Question", "name": "Wer kann meine Pinnwand sehen?", "acceptedAnswer": {"@type": "Answer", "text": "Nur Personen, die den Link haben. Pinnwände werden nicht öffentlich aufgelistet."}}, {"@type": "Question", "name": "Welche Dateien kann ich hinzufügen?", "acceptedAnswer": {"@type": "Answer", "text": "Fotos (10 MB), Videos (30 MB) und beliebige Dateien (15 MB), dazu YouTube- oder Weblinks."}}, {"@type": "Question", "name": "Ist es eine Alternative zu Padlet?", "acceptedAnswer": {"@type": "Answer", "text": "Ja: NoteCork erstellt gemeinsame Pinnwände wie Padlet, kostenlos und ohne die Grenze von 3 Pinnwänden."}}]}</script>
-<script src="../assets/compte.js?v=6"></script>
+<script src="../assets/compte.js?v=7"></script>
 <script>/* ancienne adresse : on emmene une fois les murs de cet appareil sur notecork.com */try{const m=localStorage.getItem("nc_murs");if(m&&m!=="{}"&&!localStorage.getItem("nc_migre")){localStorage.setItem("nc_migre","1");location.replace("https://notecork.com/de/#import="+encodeURIComponent(btoa(unescape(encodeURIComponent(m)))))}}catch(e){}</script>
 <script>
 {

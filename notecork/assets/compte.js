@@ -70,7 +70,7 @@
   const esc = (x) => String(x ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   let email = "";
   window.ncCompteOuvert = () => d.open && !!S();
-  function maj() { b.textContent = S() ? "👤 " + T.moi : "🔑 " + T.btn; const f = document.getElementById("email"); if (f && S() && !f.value) f.value = S().email; }
+  function maj() { b.textContent = S() ? "👤 " + T.moi : "🔑 " + T.btn; const f = document.getElementById("email"), z = document.querySelector(".mail"); if (z) z.hidden = !!S(); if (f && S()) f.value = ""; } // connecté : les murs vont dans le compte, plus besoin de la case e-mail
   function vue(n, msg = "") {
     const s = S();
     const ls = Object.entries(get("nc_murs", {})).sort((a, b) => (b[1].vu || 0) - (a[1].vu || 0));
