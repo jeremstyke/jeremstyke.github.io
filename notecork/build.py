@@ -381,7 +381,7 @@ def board(k):
 <dialog id="grand"><img id="grandImg" alt=""></dialog>
 <div id="toast" role="status" hidden></div>
 <script src="{'../' * (t['dir'].count('/') + 1)}assets/compte.js?v=8"></script>
-<script src="{'../' * (t['dir'].count('/') + 1)}assets/board.js?v=21"></script>
+<script src="{'../' * (t['dir'].count('/') + 1)}assets/board.js?v=22"></script>
 <script src="{'../' * (t['dir'].count('/') + 1)}assets/notif.js?v=3"></script>
 </body>
 </html>

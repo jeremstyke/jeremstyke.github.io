@@ -63,7 +63,8 @@ function souvenir() {
   if (!window.ncSync) { window.ncSync = 1; window.NCC?.sync(); } // compte : garde ce mur dans la liste du compte
 }
 async function charger(force) {
-  if (enCours || d) return; enCours = true;
+  if (enCours || d) return; if (!force && document.activeElement === $("titreTxt")) return; // pas de mise à jour pendant qu'on modifie le titre
+  enCours = true;
   try {
     const j = await api({ action: "lire", id: ID, admin: ADMIN, maj: force ? "" : maj, force });
     if (j.same) return;
@@ -86,8 +87,8 @@ function afficher() {
   document.title = M.titre + " - NoteCork";
   /* 19 déc 2026 : on ne réécrit pas le titre pendant que l'organisateur le modifie (sinon le curseur saute) */
   if (document.activeElement !== $("titreTxt")) $("titreTxt").textContent = M.titre;
-  $("titreSous").textContent = L.connect;
-  $("titreTxt").contentEditable = M.admin ? "true" : "false";
+  if ($("titreSous").textContent !== L.connect) $("titreSous").textContent = L.connect;
+  { const ce = M.admin ? "true" : "false"; if ($("titreTxt").contentEditable !== ce) $("titreTxt").contentEditable = ce; } // le réassigner remet le curseur au début sur iPhone
   $("bandeFerme").hidden = !M.ferme;
   $("add").disabled = M.ferme && !M.admin;
   document.querySelectorAll(".admin").forEach((e) => (e.hidden = !M.admin));
@@ -242,7 +243,7 @@ function sauverTitre() {
   M.titre = t; document.title = t + " - NoteCork";
   api({ action: "reglages", id: ID, admin: ADMIN, set: { titre: t } }).then(() => { const ms = lsGet("nc_murs", {}); if (ms[ID]) { ms[ID].titre = t; lsSet("nc_murs", ms); } });
 }
-$("titreTxt").addEventListener("input", () => { clearTimeout(tTitre); tTitre = setTimeout(sauverTitre, 1500); });
+// enregistré quand on valide (Entrée) ou qu'on quitte le titre, pas pendant la frappe
 $("titreTxt").addEventListener("blur", sauverTitre);
 $("titreTxt").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } });
 $("titreTxt").addEventListener("paste", (e) => { e.preventDefault(); document.execCommand("insertText", false, (e.clipboardData?.getData("text/plain") || "").replace(/\s+/g, " ")); });
