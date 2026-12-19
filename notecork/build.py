@@ -86,6 +86,7 @@ for _k, _v in langues.EXTRA.items(): T[_k].update(_v)
 T.update(langues.T); MODELES.update(langues.MODELES)
 NOMS = langues.NOMS
 import souvenirs; souvenirs.appliquer(T, MODELES, ICONES)  # 19 déc 2026 : recentrage « mur de souvenirs »
+import articles; articles.appliquer(guides.GUIDES)  # 19 déc 2026 : vrais articles SEO
 def esc_attr(x): return _h.escape(x, quote=True)
 
 def alts(page):
@@ -544,6 +545,7 @@ STYLE_G = """<style>
 .gl li::before{content:"📌 "}.et{counter-reset:e;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .et div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;counter-increment:e}.et h3{margin:0 0 6px;font-size:18px}.et h3::before{content:counter(e) ". "}.et p{margin:0}
 .gi{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}.gi a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:inherit;text-decoration:none}
+.art p,.art li{font-size:17px;line-height:1.65}.art ul{padding-left:20px}.art li{margin:6px 0}.art h3{margin:22px 0 8px;font-size:19px}.art blockquote{margin:10px 0;padding:10px 14px;background:var(--card);border-left:4px solid #e2b33c;border-radius:8px}
 .gi a b{display:block;font-size:17px;margin-bottom:4px}.gi a span{font-size:14px;opacity:.8}.fil{font-size:14px;margin:14px 0 0}.fil a{color:#fff}
 </style>"""
 
@@ -562,6 +564,7 @@ def page_guide(k, g):
 <p class="fil"><a href="{accueil_url}">{u['accueil']}</a> › <a href="../">{u['lien']}</a></p>
 <h1>{G['h1']}</h1><p>{G['intro']}</p>{btn}</div></header>
 <main class="wrap">
+{''.join(f'<section class="gs art"><h2>{a}</h2>{h}</section>' for a, h in G.get('article', []))}
 <section class="gs"><h2>{u['etapes']}</h2><div class="et">{''.join(f'<div><h3>{a}</h3><p>{b}</p></div>' for a, b in G['etapes'])}</div></section>
 <section class="gs"><h2>{u['pourquoi']}</h2><ul class="gl">{''.join(f'<li>{x}</li>' for x in G['pourquoi'])}</ul></section>
 <section class="gs"><h2>{u['idees']}</h2><ul class="gl">{''.join(f'<li>{x}</li>' for x in G['idees'])}</ul></section>
