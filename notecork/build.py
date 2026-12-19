@@ -198,7 +198,7 @@ document.getElementById("bannX").addEventListener("click",()=>{{bn.hidden=true;t
 </script>
 <script type="application/ld+json">{app_ld}</script>
 <script type="application/ld+json">{faq_ld}</script>
-<script src="{up}assets/compte.js?v=3"></script>
+<script src="{up}assets/compte.js?v=4"></script>
 {('<script>/* ancienne adresse : on emmene une fois les murs de cet appareil sur notecork.com */try{const m=localStorage.getItem("nc_murs");if(m&&m!=="{}"&&!localStorage.getItem("nc_migre")){localStorage.setItem("nc_migre","1");location.replace("https://notecork.com/' + t['dir'] + '#import="+encodeURIComponent(btoa(unescape(encodeURIComponent(m)))))}}catch(e){}</script>') if 'github.io' in BASE else ''}
 <script>
 {{
@@ -308,7 +308,7 @@ def board(k):
 <dialog id="grand"><img id="grandImg" alt=""></dialog>
 <div id="toast" role="status" hidden></div>
 <script src="{'../' * (t['dir'].count('/') + 1)}assets/ouvrir.js?v=1"></script>
-<script src="{'../' * (t['dir'].count('/') + 1)}assets/compte.js?v=3"></script>
+<script src="{'../' * (t['dir'].count('/') + 1)}assets/compte.js?v=4"></script>
 <script src="{'../' * (t['dir'].count('/') + 1)}assets/board.js?v=9"></script>
 <script src="{'../' * (t['dir'].count('/') + 1)}assets/notif.js?v=1"></script>
 </body>

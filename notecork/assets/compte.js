@@ -3,14 +3,14 @@
   const FN = "https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/notecork";
   const EN = document.documentElement.lang === "en";
   const T = EN ? {
-    btn: "Sign in", moi: "My account", h: "Find your boards everywhere", p: "Optional. Get a code by email: no password, and your boards follow you on every device.",
+    btn: "Find my boards on all my devices", moi: "My account", h: "Find your boards everywhere", p: "Optional. Get a code by email: no password, and your boards follow you on every device.",
     em: "Your email", envoyer: "Get my code", codeP: "Type the 6-digit code sent to %s.", code: "Code", ok: "Sign in", autre: "Use another email",
     bad: "Wrong code. Check the email and try again.", exp: "This code has expired. Ask for a new one.", trop: "Too many codes asked. Try again in an hour.",
     err: "Something went wrong. Please try again.", co: "Signed in as %s. Your boards are saved to your account.", out: "Sign out",
     suppr: "Delete my account", supprQ: "Delete your account? Your boards stay online for people who have the link. Delete them first if you want them gone.",
     supprOk: "Account deleted.", fermer: "Close", envoi: "Sending...", mes: "My boards", aucun: "No boards yet. Pick a template to create one."
   } : {
-    btn: "Connexion", moi: "Mon compte", h: "Retrouvez vos murs partout", p: "Facultatif. Recevez un code par e-mail : pas de mot de passe, et vos murs vous suivent sur tous vos appareils.",
+    btn: "Retrouver mes murs sur tous mes appareils", moi: "Mon compte", h: "Retrouvez vos murs partout", p: "Facultatif. Recevez un code par e-mail : pas de mot de passe, et vos murs vous suivent sur tous vos appareils.",
     em: "Votre e-mail", envoyer: "Recevoir mon code", codeP: "Tapez le code à 6 chiffres envoyé à %s.", code: "Code", ok: "Se connecter", autre: "Changer d'e-mail",
     bad: "Code incorrect. Vérifiez l'e-mail et réessayez.", exp: "Ce code a expiré. Demandez-en un nouveau.", trop: "Trop de codes demandés. Réessayez dans une heure.",
     err: "Un problème est survenu. Réessayez.", co: "Connecté avec %s. Vos murs sont gardés dans votre compte.", out: "Se déconnecter",
@@ -47,14 +47,16 @@
 
   const nav = document.querySelector(".nav");
   if (!nav) { sync(); return; } // page du mur : on garde juste le compte à jour
+  // 19 déc 2026 : la connexion reste discrète, en lien sous « Mes murs » (le site se présente sans compte)
   const b = document.createElement("button");
-  b.type = "button"; b.className = "inst compteB";
-  nav.insertBefore(b, nav.querySelector(".lg"));
+  b.type = "button"; b.className = "compteB";
+  const ou = document.getElementById("mes") || nav;
+  ou.parentNode.insertBefore(b, ou.nextSibling);
   const d = document.createElement("dialog");
   d.className = "compteD";
   document.body.appendChild(d);
   const st = document.createElement("style");
-  st.textContent = `.compteB{background:none!important;color:#fff!important;border:2px solid #ffffff99!important}
+  st.textContent = `.compteB{display:block;margin:12px 0 0;padding:6px 0;border:0;background:none;color:#fff;font:inherit;font-size:14px;font-weight:700;text-decoration:underline;opacity:.9;cursor:pointer}
 .compteD{border:0;border-radius:18px;padding:22px;max-width:400px;width:calc(100% - 32px);color:#1d2b26}
 .compteD::backdrop{background:#0008}.compteD h2{margin:0 0 8px;font-size:22px}.compteD p{margin:0 0 14px;line-height:1.45}
 .compteD input{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:12px;border:2px solid #c9d4cf;border-radius:10px;margin-bottom:12px}
@@ -68,7 +70,7 @@
   const esc = (x) => String(x ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   let email = "";
   window.ncCompteOuvert = () => d.open && !!S();
-  function maj() { b.textContent = S() ? "👤 " + T.moi : T.btn; const f = document.getElementById("email"); if (f && S() && !f.value) f.value = S().email; }
+  function maj() { b.textContent = S() ? "👤 " + T.moi : "🔑 " + T.btn; const f = document.getElementById("email"); if (f && S() && !f.value) f.value = S().email; }
   function vue(n, msg = "") {
     const s = S();
     const ls = Object.entries(get("nc_murs", {})).sort((a, b) => (b[1].vu || 0) - (a[1].vu || 0));
