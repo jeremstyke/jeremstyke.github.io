@@ -152,16 +152,12 @@ details p{{margin:8px 0 0;max-width:70ch}}
 <section class="s"><div class="wrap"><h2>{t['faq_h']}</h2>{''.join(f'<details><summary>{q}</summary><p>{r}</p></details>' for q,r in t['faq'])}</div></section>
 </main>
 <footer class="pied">NoteCork · <a href="{t['conf_dir']}">{t['pied_conf']}</a> · <a href="{t['don_url']}" rel="noopener">❤️ {t['don']}</a> · <a href="{up}{t['alt_dir']}" hreflang="{t['alt_lang']}">{t['alt_nom']}</a></footer>
-<div id="ios" hidden role="dialog" aria-label="NoteCork"><button type="button" id="iosX" aria-label="✕">✕</button>{'📲 Installez NoteCork comme une appli : touchez le bouton Partager de Safari, puis « Sur l’écran d’accueil ».' if k=='fr' else '📲 Install NoteCork like an app: tap Safari’s Share button, then “Add to Home Screen”.'}</div>
 <script>
 {{
 let ev=null;const b=document.getElementById("inst");
 addEventListener("beforeinstallprompt",e=>{{e.preventDefault();ev=e;b.hidden=false}});
 b.addEventListener("click",async()=>{{if(!ev)return;ev.prompt();await ev.userChoice.catch(()=>0);ev=null;b.hidden=true}});
-const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!navigator.standalone;
-let vu=0;try{{vu=+localStorage.getItem("nc_ios")||0}}catch{{}}
-if(ios&&vu<2){{setTimeout(()=>{{document.getElementById("ios").hidden=false;try{{localStorage.setItem("nc_ios",vu+1)}}catch{{}}}},4000)}}
-document.getElementById("iosX").onclick=()=>{{document.getElementById("ios").hidden=true;try{{localStorage.setItem("nc_ios",9)}}catch{{}}}};
+/* 19 déc 2026 (Jeremy) : pas d'aide à l'installation sur iPhone, une vraie appli iOS viendra plus tard */
 }}
 </script>
 <script type="application/ld+json">{app_ld}</script>

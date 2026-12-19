@@ -70,16 +70,12 @@ details p{margin:8px 0 0;max-width:70ch}
 <section class="s"><div class="wrap"><h2>FAQ</h2><details><summary>Is it really free?</summary><p>Yes. Creating a board, inviting people and adding sticky notes is free, with no account and no limit on the number of boards.</p></details><details><summary>How do I find my board again?</summary><p>With the private admin link: it shows when you create the board, it is kept on this device and you can get it by email.</p></details><details><summary>Who can see my board?</summary><p>Only people who have the link. Boards are not listed publicly.</p></details><details><summary>What files can I add?</summary><p>Photos (10 MB), videos (30 MB) and any file (15 MB), plus YouTube or web links.</p></details><details><summary>Is it a Padlet alternative?</summary><p>Yes: NoteCork makes collaborative boards like Padlet, for free and without the 3-board limit.</p></details></div></section>
 </main>
 <footer class="pied">NoteCork · <a href="privacy/">Privacy</a> · <a href="https://donate.stripe.com/14A4gsetq7UJ1433PRcjS07" rel="noopener">❤️ Support NoteCork</a> · <a href="fr/" hreflang="fr">Français</a></footer>
-<div id="ios" hidden role="dialog" aria-label="NoteCork"><button type="button" id="iosX" aria-label="✕">✕</button>📲 Install NoteCork like an app: tap Safari’s Share button, then “Add to Home Screen”.</div>
 <script>
 {
 let ev=null;const b=document.getElementById("inst");
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;b.hidden=false});
 b.addEventListener("click",async()=>{if(!ev)return;ev.prompt();await ev.userChoice.catch(()=>0);ev=null;b.hidden=true});
-const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!navigator.standalone;
-let vu=0;try{vu=+localStorage.getItem("nc_ios")||0}catch{}
-if(ios&&vu<2){setTimeout(()=>{document.getElementById("ios").hidden=false;try{localStorage.setItem("nc_ios",vu+1)}catch{}},4000)}
-document.getElementById("iosX").onclick=()=>{document.getElementById("ios").hidden=true;try{localStorage.setItem("nc_ios",9)}catch{}};
+/* 19 déc 2026 (Jeremy) : pas d'aide à l'installation sur iPhone, une vraie appli iOS viendra plus tard */
 }
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "NoteCork", "url": "https://jeremstyke.github.io/notecork/", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Create an online sticky note board in one click, free and with no account. Share the link: everyone adds ideas, photos, videos and files. Great for classrooms and meetings."}</script>
