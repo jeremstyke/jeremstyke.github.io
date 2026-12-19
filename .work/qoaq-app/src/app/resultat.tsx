@@ -3,7 +3,7 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
-import { decoderResultat, enviesLire, enviesMaj, lienIdees, partenairesEnvies, Produit, vu } from "../lib/api";
+import { decoderResultat, enviesLire, enviesMaj, partenairesEnvies, Produit, vu } from "../lib/api";
 import { CarteEnvie } from "../lib/envie";
 import { garderPrenom } from "../lib/stock";
 import { C } from "../lib/theme";
@@ -96,13 +96,13 @@ export default function Resultat() {
         ) : null}
 
         {ouvert && !ange ? (
-          <Pressable accessibilityRole="link" onPress={() => Linking.openURL(lienIdees(o.b))} style={[s.carte, { marginTop: 14, flexDirection: "row", alignItems: "center", gap: 12 }]}>
+          <Pressable accessibilityRole="link" onPress={() => { const bb = parseInt(o.b || "", 10) || 20; Linking.openURL(`https://www.amazon.fr/s?k=${encodeURIComponent("idée cadeau")}&rh=p_36%3A${Math.max(1, Math.round(bb * 0.6)) * 100}-${bb * 100}&tag=quioffreaqui-21`); }} style={[s.carte, { marginTop: 14, flexDirection: "row", alignItems: "center", gap: 12 }]}>
             <Text style={{ fontSize: 26 }}>🎁</Text>
             <View style={{ flex: 1 }}>
-              <Text style={{ fontSize: 16, fontWeight: "800", color: C.encre }}>{o.b ? `Des idées cadeaux à ${o.b} €` : "Des idées cadeaux"}</Text>
-              <Text style={{ fontSize: 14, color: C.doux }}>Pour trouver quoi offrir à {o.a}.</Text>
+              <Text style={{ fontSize: 16, fontWeight: "800", color: C.encre }}>{`Des idées cadeaux à ${parseInt(o.b || "", 10) || 20} €`}</Text>
+              <Text style={{ fontSize: 14, color: C.doux }}>Sur Amazon, dans ton budget, pour {o.a}.</Text>
             </View>
-            <Text style={{ color: C.vert, fontWeight: "800", fontSize: 15 }}>Voir</Text>
+            <Text style={{ color: C.vert, fontWeight: "800", fontSize: 15 }}>Amazon</Text>
           </Pressable>
         ) : null}
 
