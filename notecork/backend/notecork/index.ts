@@ -177,8 +177,26 @@ async function stripeWebhook(req: Request) {
   return new Response("ok");
 }
 
+/* 19 déc 2026 (Jeremy) : une appli (PWA) par mur. La page du mur pointe vers ce manifeste :
+   l'icône porte le nom du mur et ouvre directement ce mur (avec le lien de gestion si c'est l'organisateur). */
+async function manifeste(req: Request, u: URL) {
+  const h = String(u.searchParams.get("manifest") || ""), [id, adm] = h.split(".");
+  const w = await mur(id); const l = lg(u.searchParams.get("lang"));
+  if (!w) return new Response("{}", { status: 404, headers: { ...cors(req), "Content-Type": "application/manifest+json" } });
+  const ok = estAdmin(w, adm), base = SITE + dirLg(l) + "/board/";
+  const titre = String(w.titre || "NoteCork");
+  const m = {
+    id: "/board/?w=" + w.id, name: titre + " | NoteCork", short_name: titre.length > 14 ? titre.slice(0, 13) + "…" : titre,
+    description: "NoteCork", lang: l, start_url: base + "?m=" + w.id + (ok ? "." + adm : "") + "&src=pwa_mur", scope: base,
+    display: "standalone", background_color: "#2f5d50", theme_color: "#2f5d50",
+    icons: [{ src: SITE + "/assets/icons/icon-192.png", sizes: "192x192", type: "image/png" }, { src: SITE + "/assets/icons/icon-512.png", sizes: "512x512", type: "image/png" }, { src: SITE + "/assets/icons/maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" }],
+  };
+  return new Response(JSON.stringify(m), { headers: { ...cors(req), "Access-Control-Allow-Origin": "*", "Content-Type": "application/manifest+json", "Cache-Control": "public, max-age=300" } });
+}
+
 Deno.serve(async (req) => {
   if (req.method === "POST" && new URL(req.url).searchParams.get("stripe") === "1") return await stripeWebhook(req);
+  { const u = new URL(req.url); if (req.method === "GET" && u.searchParams.get("manifest")) return await manifeste(req, u); }
   const h = { ...cors(req), "Content-Type": "application/json" };
   if (req.method === "OPTIONS") return new Response(null, { headers: cors(req) });
   const out = (o: unknown, s = 200) => new Response(JSON.stringify(o), { status: s, headers: h });

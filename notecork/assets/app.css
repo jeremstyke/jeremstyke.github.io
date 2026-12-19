@@ -116,3 +116,8 @@ button.bientot small{font-size:11px;background:#eee;border-radius:6px;padding:1p
 .qrb{width:100%;margin:0 0 12px}
 .prem{list-style:none;padding:0;margin:6px 0 16px;display:grid;gap:10px;font-size:15px}
 .badgePr{display:inline-block;margin-left:8px;padding:3px 9px;border-radius:999px;background:#ffe066;color:#3b2f10;font-size:13px;font-weight:800;vertical-align:middle}
+.murapp{position:fixed;left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:10px;background:#fff;color:#1f2a26;border-radius:16px;padding:10px 8px 10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:520px;margin:0 auto}
+.murapp[hidden]{display:none}.murapp img{border-radius:10px;flex:none}.murapp p{margin:0;flex:1;font-size:14px;line-height:1.3}.murapp b{display:block;font-size:15px}.murapp span{color:#55605b}
+.murapp .btn{flex:none}.maX{border:0;background:none;font-size:16px;min-width:36px;min-height:36px;color:#55605b;cursor:pointer}
+#titreTxt{outline:0;border-radius:8px;padding:0 4px;margin-left:-4px}#titreTxt[contenteditable=true]{cursor:text;border-bottom:2px dashed rgba(255,255,255,.35)}
+#titreTxt[contenteditable=true]:focus{background:rgba(255,255,255,.12);border-bottom-color:#ffe066;outline:0}

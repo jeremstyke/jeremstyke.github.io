@@ -67,10 +67,11 @@ async function charger(force) {
   try {
     const j = await api({ action: "lire", id: ID, admin: ADMIN, maj: force ? "" : maj, force });
     if (j.same) return;
-    if (j.err === "introuvable") { $("titre").textContent = L.introuvable; mur.innerHTML = `<div class="vide"><p>${esc(L.introuvable)}</p><a class="btn acc" href="../">${esc(L.accueil)}</a></div>`; $("outils").hidden = true; $("add").hidden = true; $("share").hidden = true; stop(); return; }
+    if (j.err === "introuvable") { $("titreTxt").textContent = L.introuvable; mur.innerHTML = `<div class="vide"><p>${esc(L.introuvable)}</p><a class="btn acc" href="../">${esc(L.accueil)}</a></div>`; $("outils").hidden = true; $("add").hidden = true; $("share").hidden = true; stop(); return; }
     if (j.err) return;
     M = j.mur; maj = M.maj; if (!M.admin) ADMIN = "";
     badgePremium();
+    { const mt = document.querySelector('meta[name="apple-mobile-web-app-title"]'); if (mt) mt.content = M.titre; } if (!maVu) setTimeout(montrerMurApp, 4000);
     if (window.NC_PAYE && !M.premium && !window.NC_PAYE_T) { toast(PR.dataset.merci); window.NC_PAYE_T = setInterval(() => { maj = ""; charger(true); }, 3000); setTimeout(() => clearInterval(window.NC_PAYE_T), 120000); }
     if (window.NC_PAYE && M.premium) { window.NC_PAYE = 0; clearInterval(window.NC_PAYE_T); window.NCSTAT?.("premium_ok"); toast(PR.dataset.ok); }
     const avant = connus; connus = new Set(j.notes.map((n) => n.id));
@@ -83,8 +84,10 @@ async function charger(force) {
 }
 function afficher() {
   document.title = M.titre + " - NoteCork";
-  $("titre").innerHTML = esc(M.titre) + `<small>${esc(L.connect)}</small>`;
-  $("titre").contentEditable = M.admin ? "true" : "false";
+  /* 19 déc 2026 : on ne réécrit pas le titre pendant que l'organisateur le modifie (sinon le curseur saute) */
+  if (document.activeElement !== $("titreTxt")) $("titreTxt").textContent = M.titre;
+  $("titreSous").textContent = L.connect;
+  $("titreTxt").contentEditable = M.admin ? "true" : "false";
   $("bandeFerme").hidden = !M.ferme;
   $("add").disabled = M.ferme && !M.admin;
   document.querySelectorAll(".admin").forEach((e) => (e.hidden = !M.admin));
@@ -232,8 +235,17 @@ $("zMoins").onclick = () => { zoom = Math.max(0.5, +(zoom - 0.15).toFixed(2)); d
 $("zPlus").onclick = () => { zoom = Math.min(1.5, +(zoom + 0.15).toFixed(2)); dessiner(); };
 document.querySelectorAll("dialog").forEach((g) => g.addEventListener("click", (e) => { if (e.target === g || e.target.closest("[data-close]")) g.close(); }));
 let tTitre = null;
-$("titre").addEventListener("input", () => { clearTimeout(tTitre); tTitre = setTimeout(() => api({ action: "reglages", id: ID, admin: ADMIN, set: { titre: $("titre").firstChild?.textContent || "" } }), 800); });
-$("titre").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } });
+function sauverTitre() {
+  clearTimeout(tTitre); const t = $("titreTxt").textContent.replace(/\s+/g, " ").trim().slice(0, 80);
+  if (!t) { $("titreTxt").textContent = M.titre; return; }
+  if (t === M.titre) return;
+  M.titre = t; document.title = t + " - NoteCork";
+  api({ action: "reglages", id: ID, admin: ADMIN, set: { titre: t } }).then(() => { const ms = lsGet("nc_murs", {}); if (ms[ID]) { ms[ID].titre = t; lsSet("nc_murs", ms); } });
+}
+$("titreTxt").addEventListener("input", () => { clearTimeout(tTitre); tTitre = setTimeout(sauverTitre, 1500); });
+$("titreTxt").addEventListener("blur", sauverTitre);
+$("titreTxt").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } });
+$("titreTxt").addEventListener("paste", (e) => { e.preventDefault(); document.execCommand("insertText", false, (e.clipboardData?.getData("text/plain") || "").replace(/\s+/g, " ")); });
 /* ajouter */
 function drawCouls() { $("couls").innerHTML = COUL.map((c, i) => `<button type="button" data-i="${i}" class="${i === choix ? "on" : ""}" style="background:${c}" aria-label="${i + 1}"></button>`).join(""); }
 $("couls").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { choix = +b.dataset.i; drawCouls(); } });
@@ -357,12 +369,27 @@ $("share").onclick = () => { window.NCSTAT?.("partager"); $("url").value = lienP
 function copier(inp, b) { navigator.clipboard?.writeText($(inp).value).then(() => { b.textContent = L.copie; }, () => { $(inp).select(); }); }
 $("copier").onclick = (e) => { window.NCSTAT?.("copier_lien"); copier("url", e.target); };
 $("copierAdmin").onclick = (e) => copier("urlAdmin", e.target);
+/* 19 déc 2026 (Jeremy) : une appli par mur. Proposer d'ajouter CE mur à l'écran d'accueil (icône au nom du mur). */
+let maEv = null, maVu = false;
+addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); maEv = e; montrerMurApp(); });
+const maCle = () => "nc_murapp_" + ID;
+function montrerMurApp() {
+  if (maVu || !M?.titre || matchMedia("(display-mode: standalone)").matches || lsGet(maCle(), 0)) return;
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) && !window.MSStream;
+  if (!maEv && !ios) return;
+  maVu = true; const d = $("murApp");
+  $("maT").textContent = d.dataset.t.replace("%s", M.titre.length > 40 ? M.titre.slice(0, 39) + "…" : M.titre);
+  if (ios) { $("maS").textContent = d.dataset.ios; $("maBtn").hidden = true; }
+  d.hidden = false; window.NCSTAT?.("murapp_vu", ios ? "ios" : "android");
+}
+$("maBtn").onclick = async () => { if (!maEv) return; window.NCSTAT?.("murapp_clic"); $("murApp").hidden = true; maEv.prompt(); const r = await maEv.userChoice.catch(() => null); if (r?.outcome === "accepted") { window.NCSTAT?.("murapp_ok"); lsSet(maCle(), 1); } maEv = null; };
+$("maX").onclick = () => { $("murApp").hidden = true; lsSet(maCle(), 1); window.NCSTAT?.("murapp_ferme"); };
 /* 19 déc 2026 (Jeremy) : Premium 4,99 € par mur (vidéos, mur gardé à vie), payé par lien Stripe */
 const PR = $("dlgPremium");
 function ouvrirPremium(src) { window.NCSTAT?.("premium_ouvrir", src); PR.showModal(); }
 $("prPayer").onclick = () => { window.NCSTAT?.("premium_payer"); lsSet("nc_premium_mur", { id: ID, admin: ADMIN, t: Date.now() }); location.href = PR.dataset.pay + "?client_reference_id=" + encodeURIComponent(ID); };
 $("fVid").addEventListener("click", (e) => { if (!M.premium) { e.preventDefault(); $("dlgAdd").close(); ouvrirPremium("video"); } });
-function badgePremium() { let b = $("badgePr"); if (M.premium && !b) { b = document.createElement("span"); b.id = "badgePr"; b.className = "badgePr"; b.textContent = PR.dataset.ok; $("titre").after(b); } }
+function badgePremium() { let b = $("badgePr"); if (M.premium && !b) { b = document.createElement("span"); b.id = "badgePr"; b.className = "badgePr"; b.textContent = PR.dataset.ok; $("titreTxt").after(b); } }
 /* 19 déc 2026 (Jeremy) : QR code à imprimer (tables d'un mariage, d'une fête...) */
 const QR_URL = new URL("qrcode.mjs", document.currentScript?.src || location.href).href;
 let qrPng = "";
@@ -374,7 +401,7 @@ async function carteQr() {
   x.fillStyle = "#1f2a26"; x.textAlign = "center";
   const ligne = (t, y, px, w) => { x.font = `${w} ${px}px system-ui, -apple-system, Segoe UI, sans-serif`; const mots = t.split(" "); let l = "", ys = y;
     for (const m of mots) { const e = l ? l + " " + m : m; if (x.measureText(e).width > W - 220 && l) { x.fillText(l, W / 2, ys); l = m; ys += px * 1.25; } else l = e; } x.fillText(l, W / 2, ys); return ys; };
-  const d = $("dlgQr").dataset, titre = ($("titre").firstChild?.textContent || "NoteCork").trim();
+  const d = $("dlgQr").dataset, titre = ($("titreTxt").textContent || "NoteCork").trim();
   let y = ligne(titre, 200, 78, "800"); y = ligne(d.h, y + 110, 56, "700");
   const n = q.getModuleCount(), taille = 760, cell = Math.floor(taille / (n + 4)), tot = cell * (n + 4), ox = Math.round((W - tot) / 2), oy = Math.round(y + 50);
   x.fillStyle = "#fff"; x.fillRect(ox, oy, tot, tot); x.fillStyle = "#1f2a26";
@@ -390,7 +417,7 @@ $("qrPrint").onclick = () => { if (!qrPng) return; window.NCSTAT?.("qr_print"); 
 if (navigator.share) $("reseaux").querySelector('[data-r="natif"]').hidden = false;
 $("reseaux").addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
-  const r = b.dataset.r, u = lienPub(), titre = ($("titre").firstChild?.textContent || "NoteCork").trim();
+  const r = b.dataset.r, u = lienPub(), titre = ($("titreTxt").textContent || "NoteCork").trim();
   const msg = $("reseaux").dataset.msg.replace("{titre}", titre), tout = msg + " " + u, E = encodeURIComponent;
   const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
   window.NCSTAT?.("partager_" + r);
