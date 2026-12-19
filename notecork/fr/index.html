@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoteCork : mur de post-it en ligne gratuit, sans compte</title>
+<meta name="description" content="Créez un mur de post-it en ligne en 1 clic, gratuit et sans compte. Partagez le lien : chacun ajoute idées, photos, vidéos et fichiers. Idéal pour la classe et les réunions.">
+<link rel="canonical" href="https://jeremstyke.github.io/notecork/fr/">
+<link rel="alternate" hreflang="fr" href="https://jeremstyke.github.io/notecork/fr/">
+<link rel="alternate" hreflang="en" href="https://jeremstyke.github.io/notecork/">
+<meta property="og:title" content="NoteCork : mur de post-it en ligne gratuit, sans compte"><meta property="og:description" content="Créez un mur de post-it en ligne en 1 clic, gratuit et sans compte. Partagez le lien : chacun ajoute idées, photos, vidéos et fichiers. Idéal pour la classe et les réunions."><meta property="og:url" content="https://jeremstyke.github.io/notecork/fr/"><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='10' width='48' height='46' rx='4' fill='%23ffe066'/%3E%3Ccircle cx='32' cy='12' r='7' fill='%23e0442c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css?v=1">
+</head>
+<body>
+<style>
+.hero{background:var(--bar);color:#fff;padding:22px 0 44px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+.nav .logo{font:700 34px/1 Caveat,cursive;color:#fff;text-decoration:none}
+.nav a.lg{color:#fff;font-weight:700;font-size:14px}
+.hero h1{font:700 clamp(40px,7vw,64px)/1 Caveat,cursive;margin:0 0 12px;max-width:760px}
+.hero .lead{font-size:18px;max-width:600px;margin:0 0 20px;opacity:.93}
+.mail{max-width:520px;margin:0 0 24px}
+.mail input{border:0}
+.hero h2{font:700 30px/1.1 Caveat,cursive;margin:0 0 12px}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.mod{border:0;border-radius:6px 6px 16px 6px;min-height:124px;padding:16px 14px;text-align:left;color:#2a1d12;box-shadow:0 8px 16px #0004;transition:transform .15s;position:relative}
+.mod::before{content:"";position:absolute;top:-6px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a73,#c4281a)}
+.mod:hover{transform:rotate(-1.5deg) translateY(-2px)}
+.mod b{display:block;font:700 26px/1.05 Caveat,cursive;margin-bottom:6px}
+.mod span{font-size:14px}
+#etat{min-height:24px;margin:14px 0 0;font-weight:700}
+#mes{margin-top:26px}
+#mes h2{margin-bottom:8px}
+#mes ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+#mes a{display:inline-block;background:#ffffff22;border-radius:10px;padding:8px 12px;color:#fff;text-decoration:none;font-weight:700}
+section.s{padding:44px 0;border-bottom:1px solid var(--line)}
+section.s h2{font:700 40px/1.05 Caveat,cursive;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.grid div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.grid h3{margin:0 0 6px;font-size:18px}
+.grid p{margin:0}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{font-weight:800;cursor:pointer}
+details p{margin:8px 0 0;max-width:70ch}
+</style>
+<header class="hero"><div class="wrap">
+<nav class="nav"><a class="logo" href="./">NoteCork</a><a class="lg" href="../" hreflang="en">English</a></nav>
+<h1>Un mur de post-it en ligne, en 1 clic</h1>
+<p class="lead">Gratuit et sans compte, même pour vous. Partagez le lien : chacun ajoute ses idées, photos, vidéos et fichiers, et tout le monde voit le mur bouger en direct.</p>
+<div class="mail"><input type="email" id="email" autocomplete="email" placeholder="Votre e-mail pour recevoir le lien (facultatif)" aria-label="Votre e-mail pour recevoir le lien (facultatif)"></div>
+<h2>Choisissez un modèle</h2>
+<div class="mods" id="mods"><button type="button" class="mod" data-m="0" style="background:#ffe066"><b>Sortie de classe</b><span>Idées, infos pratiques, décidé</span></button><button type="button" class="mod" data-m="1" style="background:#a8e6a1"><b>Brainstorming</b><span>Trouver des idées à plusieurs</span></button><button type="button" class="mod" data-m="2" style="background:#9fd3ff"><b>Bilan de réunion</b><span>Ce qui marche, à améliorer, actions</span></button><button type="button" class="mod" data-m="3" style="background:#ffa8b5"><b>Idées cadeaux</b><span>La famille note ses envies</span></button><button type="button" class="mod" data-m="4" style="background:#ffc078"><b>Mariage</b><span>Tout organiser à plusieurs</span></button><button type="button" class="mod" data-m="5" style="background:#d8c2ff"><b>Mur vide</b><span>Partir de zéro</span></button></div>
+<p id="etat" role="status"></p>
+<div id="mes" hidden><h2>Mes murs</h2><ul id="mesL"></ul></div>
+</div></header>
+<main>
+<section class="s"><div class="wrap"><h2>Comment ça marche</h2><div class="grid"><div><h3>Choisissez un modèle</h3><p>Sortie de classe, brainstorming, réunion, idées cadeaux, mariage ou mur vide.</p></div><div><h3>Partagez le lien</h3><p>Par WhatsApp, e-mail, ENT ou QR code. Personne n'a besoin de compte.</p></div><div><h3>Tout le monde participe</h3><p>Texte, photo, vidéo, fichier, lien YouTube, réactions et commentaires, en direct.</p></div></div></div></section>
+<section class="s"><div class="wrap"><h2>Pensé pour la classe</h2><div class="grid"><div><h3>Validation avant affichage</h3><p>Les post-it des élèves attendent votre accord avant d'apparaître.</p></div><div><h3>Mur fermé</h3><p>Tout le monde peut lire, plus personne ne peut ajouter.</p></div><div><h3>Prénoms masqués</h3><p>Pour un sondage ou un bilan anonyme.</p></div><div><h3>Export</h3><p>Imprimez le mur en PDF ou récupérez un tableau pour Excel.</p></div></div></div></section>
+<section class="s"><div class="wrap"><h2>Questions fréquentes</h2><details><summary>C'est vraiment gratuit ?</summary><p>Oui. Créer un mur, inviter les participants et ajouter des post-it est gratuit, sans compte et sans limite de nombre de murs.</p></details><details><summary>Comment retrouver mon mur ?</summary><p>Avec le lien privé de gestion : il s'affiche à la création, il est gardé sur cet appareil et vous pouvez le recevoir par e-mail.</p></details><details><summary>Qui peut voir mon mur ?</summary><p>Seules les personnes qui ont le lien. Le mur n'est pas listé publiquement.</p></details><details><summary>Quels fichiers peut-on ajouter ?</summary><p>Des photos (10 Mo), des vidéos (30 Mo) et tous types de fichiers (15 Mo), ainsi que des liens YouTube ou web.</p></details><details><summary>Est-ce une alternative à Padlet ?</summary><p>Oui : NoteCork fait des murs collaboratifs comme Padlet, gratuitement et sans limite de 3 murs.</p></details></div></section>
+</main>
+<footer class="pied">NoteCork · <a href="confidentialite/">Confidentialité</a> · <a href="../" hreflang="en">English</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "NoteCork", "url": "https://jeremstyke.github.io/notecork/fr/", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "fr", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Créez un mur de post-it en ligne en 1 clic, gratuit et sans compte. Partagez le lien : chacun ajoute idées, photos, vidéos et fichiers. Idéal pour la classe et les réunions."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "C'est vraiment gratuit ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Créer un mur, inviter les participants et ajouter des post-it est gratuit, sans compte et sans limite de nombre de murs."}}, {"@type": "Question", "name": "Comment retrouver mon mur ?", "acceptedAnswer": {"@type": "Answer", "text": "Avec le lien privé de gestion : il s'affiche à la création, il est gardé sur cet appareil et vous pouvez le recevoir par e-mail."}}, {"@type": "Question", "name": "Qui peut voir mon mur ?", "acceptedAnswer": {"@type": "Answer", "text": "Seules les personnes qui ont le lien. Le mur n'est pas listé publiquement."}}, {"@type": "Question", "name": "Quels fichiers peut-on ajouter ?", "acceptedAnswer": {"@type": "Answer", "text": "Des photos (10 Mo), des vidéos (30 Mo) et tous types de fichiers (15 Mo), ainsi que des liens YouTube ou web."}}, {"@type": "Question", "name": "Est-ce une alternative à Padlet ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui : NoteCork fait des murs collaboratifs comme Padlet, gratuitement et sans limite de 3 murs."}}]}</script>
+<script>
+{
+const FN="https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/notecork",LANG="fr";
+const MODS=[{"m": "sortie", "titre": "Sortie de classe", "cols": ["Idées", "Infos pratiques", "Décidé"], "mode": "cols"}, {"m": "brain", "titre": "Brainstorming", "cols": ["Idées", "À creuser", "Retenu"], "mode": "libre"}, {"m": "reunion", "titre": "Bilan de réunion", "cols": ["Ce qui marche", "À améliorer", "Actions"], "mode": "cols"}, {"m": "cadeaux", "titre": "Idées cadeaux de la famille", "cols": ["Pour les grands", "Pour les enfants", "Déjà offert"], "mode": "cols"}, {"m": "mariage", "titre": "Organisation du mariage", "cols": ["À faire", "En cours", "Fait"], "mode": "cols"}, {"m": "vide", "titre": "Mon mur", "cols": ["Colonne 1", "Colonne 2", "Colonne 3"], "mode": "libre"}];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let murs={};try{murs=JSON.parse(localStorage.getItem("nc_murs"))||{}}catch{}
+const ls=Object.entries(murs).sort((a,b)=>(b[1].vu||0)-(a[1].vu||0)).slice(0,12);
+if(ls.length){document.getElementById("mes").hidden=false;document.getElementById("mesL").innerHTML=ls.map(([id,m])=>`<li><a href="board/#${esc(id)}">${m.admin?"🛡️ ":""}${esc(m.titre||id)}</a></li>`).join("")}
+let enCours=false;
+document.getElementById("mods").addEventListener("click",async e=>{
+  const b=e.target.closest(".mod");if(!b||enCours)return;enCours=true;
+  const m=MODS[+b.dataset.m],etat=document.getElementById("etat");etat.textContent="Création du mur...";
+  try{
+    const r=await fetch(FN,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"creer",lang:LANG,modele:m.m,titre:m.titre,cols:m.cols,mode:m.mode,email:document.getElementById("email").value.trim()})});
+    const j=await r.json();if(!j.id)throw 0;
+    murs[j.id]={titre:m.titre,admin:j.admin,vu:Date.now()};try{localStorage.setItem("nc_murs",JSON.stringify(murs))}catch{}
+    location.href="board/#"+j.id+"."+j.admin;
+  }catch{etat.textContent="Un problème est survenu. Réessayez.";enCours=false}
+});
+}
+</script>
+</body>
+</html>

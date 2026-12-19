@@ -62,7 +62,7 @@ const T = {
   en: { suj: "Your NoteCork board: “%s”", h: "Your board is ready", p1: "Link to share (anyone can add sticky notes):", p2: "Your private admin link (approve, close, delete). Do not share it:", b1: "Open the board", pied: "You get this email because you created a board on NoteCork. We will not send you anything else." },
 };
 async function mailLiens(w: { id: string; admin: string; titre: string; lang: string }, to: string) {
-  const L = w.lang === "en" ? T.en : T.fr, base = SITE + (w.lang === "en" ? "/en" : "") + "/board/#";
+  const L = w.lang === "en" ? T.en : T.fr, base = SITE + (w.lang === "fr" ? "/fr" : "") + "/board/#";
   const pub = base + w.id, adm = base + w.id + "." + w.admin;
   const html = `<!doctype html><html><body style="margin:0;background:#f4ead9"><div style="font-family:Arial,sans-serif;max-width:520px;margin:0 auto;background:#fff;color:#2a1d12;padding:24px">
 <p style="margin:0 0 4px;font-size:13px;color:#7a6650">NoteCork</p><h1 style="font-size:22px;margin:0 0 6px">${L.h}</h1><p style="margin:0 0 18px;font-size:16px"><b>${esc(w.titre)}</b></p>

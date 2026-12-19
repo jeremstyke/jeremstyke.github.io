@@ -5,7 +5,7 @@ BASE = "https://jeremstyke.github.io/notecork"
 
 T = {
  "fr": dict(
-  dir="", lang="fr", alt_lang="en", alt_dir="en/", alt_nom="English",
+  dir="fr/", lang="fr", alt_lang="en", alt_dir="", alt_nom="English",
   title="NoteCork : mur de post-it en ligne gratuit, sans compte",
   desc="Créez un mur de post-it en ligne en 1 clic, gratuit et sans compte. Partagez le lien : chacun ajoute idées, photos, vidéos et fichiers. Idéal pour la classe et les réunions.",
   h1="Un mur de post-it en ligne, en 1 clic", lead="Gratuit et sans compte, même pour vous. Partagez le lien : chacun ajoute ses idées, photos, vidéos et fichiers, et tout le monde voit le mur bouger en direct.",
@@ -26,7 +26,7 @@ T = {
   conf_title="Confidentialité - NoteCork",
  ),
  "en": dict(
-  dir="en/", lang="en", alt_lang="fr", alt_dir="", alt_nom="Français",
+  dir="", lang="en", alt_lang="fr", alt_dir="fr/", alt_nom="Français",
   title="NoteCork: free online sticky note board, no sign-up",
   desc="Create an online sticky note board in one click, free and with no account. Share the link: everyone adds ideas, photos, videos and files. Great for classrooms and meetings.",
   h1="An online sticky note board in one click", lead="Free and no sign-up, even for you. Share the link: everyone adds ideas, photos, videos and files, and the board updates live for all.",
