@@ -5,6 +5,7 @@ import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollVie
 import { messageErreur, nouveauTirage, refaire } from "../lib/api";
 import { BUDGETS, garder, nomType, tirages, TYPES } from "../lib/stock";
 import { C } from "../lib/theme";
+import { montrerInter, prechargerInter } from "../lib/pub";
 import { Bouton, Carte, Champ, Etiquette, Puce, Titre } from "../lib/ui";
 
 const versISO = (s: string) => { const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(s.trim()); return m ? `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}` : ""; };
@@ -18,6 +19,7 @@ export default function Nouveau() {
   const [noms, setNoms] = useState<string[]>(["", "", ""]);
   const [excl, setExcl] = useState<number[][]>([]);
   const [choix, setChoix] = useState<number | null>(null);
+  useEffect(() => { prechargerInter(); }, []);
   const [erreur, setErreur] = useState("");
   const [encours, setEncours] = useState(false);
 
@@ -57,6 +59,7 @@ export default function Nouveau() {
       if (!j.id) return setErreur(messageErreur(j));
       await garder({ id: j.id, g: j.g, ev: nom, t: type, b: budget, d, n: liste.length, ts: Date.now() });
       router.replace(`/tirage/${j.id}?neuf=1`);
+      montrerInter();
     } catch { setErreur(messageErreur({})); }
     finally { setEncours(false); }
   }

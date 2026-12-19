@@ -3,7 +3,7 @@
     "name": "Qui offre à qui ?",
     "slug": "quioffreaqui",
     "scheme": "quioffreaqui",
-    "version": "1.2",
+    "version": "1.3",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -28,7 +28,23 @@
       "output": "single"
     },
     "plugins": [
-      "expo-router"
+      "expo-router",
+      [
+        "react-native-google-mobile-ads",
+        {
+          "iosAppId": "ca-app-pub-8638687738606649~5302465859",
+          "userTrackingUsageDescription": "Cela permet d'afficher des pubs plus adaptées à tes goûts. L'appli reste gratuite grâce à la pub.",
+          "skAdNetworkItems": [
+            "cstr6suwn9.skadnetwork"
+          ]
+        }
+      ],
+      [
+        "expo-tracking-transparency",
+        {
+          "userTrackingPermission": "Cela permet d'afficher des pubs plus adaptées à tes goûts. L'appli reste gratuite grâce à la pub."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": false
