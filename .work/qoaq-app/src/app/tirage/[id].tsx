@@ -3,7 +3,7 @@ import { router, useLocalSearchParams, useNavigation } from "expo-router";
 import * as Clipboard from "expo-clipboard";
 import { useCallback, useEffect, useLayoutEffect, useState } from "react";
 import { ActivityIndicator, Alert, Linking, RefreshControl, ScrollView, Share, Text, View } from "react-native";
-import { etat, Participant } from "../../lib/api";
+import { etat, lienIdees, Participant } from "../../lib/api";
 import { nomType, oublier, Tirage, tirages } from "../../lib/stock";
 import { C } from "../../lib/theme";
 import { Bouton, Carte, Titre } from "../../lib/ui";
@@ -70,7 +70,7 @@ export default function Suivi() {
       ))}
       {parts ? (
         <Carte>
-          <Bouton titre="✨ Des idées cadeaux" onPress={() => router.push("/idees")} />
+          <Bouton titre="🎁 Des idées cadeaux" onPress={() => Linking.openURL(lienIdees(t.b))} />
           <Bouton titre="Retirer de mes tirages" type="doux" style={{ marginTop: 10 }} onPress={() => Alert.alert("Retirer ce tirage ?", "Il disparaîtra de ton téléphone. Les participants garderont leur lien.", [{ text: "Annuler", style: "cancel" }, { text: "Retirer", style: "destructive", onPress: async () => { await oublier(t.id); router.back(); } }])} />
         </Carte>
       ) : null}

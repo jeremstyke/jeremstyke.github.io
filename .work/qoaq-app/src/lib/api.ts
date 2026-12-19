@@ -133,3 +133,12 @@ export async function partenairesEnvies(envies: string[]): Promise<(Produit | nu
     return best;
   });
 }
+
+// 19 déc 2026 (Jeremy) : plus d'assistant IA, on renvoie vers le guide d'idées du site pour le budget.
+const BUDGETS_GUIDES = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100];
+export function lienIdees(budget?: string): string {
+  const b = parseInt(budget || "", 10);
+  if (!b) return `${SITE}/guides/`;
+  const g = BUDGETS_GUIDES.reduce((k, x) => (x <= b ? x : k), 5);
+  return `${SITE}/idee-cadeau-${g}-euros/`;
+}

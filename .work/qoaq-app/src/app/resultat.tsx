@@ -3,7 +3,7 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
-import { decoderResultat, enviesLire, enviesMaj, partenairesEnvies, Produit, vu } from "../lib/api";
+import { decoderResultat, lienIdees, enviesLire, enviesMaj, partenairesEnvies, Produit, vu } from "../lib/api";
 import { CarteEnvie } from "../lib/envie";
 import { garderPrenom } from "../lib/stock";
 import { C } from "../lib/theme";
@@ -107,7 +107,7 @@ export default function Resultat() {
         ) : null}
 
         {ouvert && !ange ? (
-          <Bouton titre={`✨ Des idées cadeaux pour ${o.a}`} onPress={() => router.push("/idees")} style={{ marginTop: 14 }} />
+          <Bouton titre={`🎁 Des idées cadeaux${o.b ? ` à ${o.b} €` : ""}`} onPress={() => Linking.openURL(lienIdees(o.b))} style={{ marginTop: 14 }} />
         ) : null}
 
         {ouvert && avecEnvies ? (
