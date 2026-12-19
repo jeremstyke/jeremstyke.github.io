@@ -12,6 +12,7 @@ const L = window.NC_I18N?.board || (EN ? {
   envoi: "Uploading...", poser: "Add to the board", vide2: "Write something or add a photo, a video or a file.",
   joint: "Attached: ", trop: "Too many sticky notes in a short time. Try again later.", plein: "This board is full (400 sticky notes).",
   suppr: "Delete this sticky note?", supprMur: "Delete this whole board for everyone? This cannot be undone.", supprimeMur: "Board deleted.",
+  vComp: "Compressing the video... %s%", vLong: "Video too long: 3 minutes max. Trim it or paste a YouTube link.", vMax: "This board already has 20 videos, the free limit. More videos with NoteCork Premium, coming soon.", vErr: "This video can't be compressed on this device. Try a shorter video (30 MB max) or paste a YouTube link.",
   lien: "Link sent by email.", ytb: "YouTube video", ytb2: "Tap to watch", ouvrir: "Open the link", anon: "Anonymous",
   nouveaux: "%s new sticky note(s)", reponse: "Reply", vous: "You", exporte: "Export downloaded",
   r: ["Like", "Love", "Funny"],
@@ -26,6 +27,7 @@ const L = window.NC_I18N?.board || (EN ? {
   envoi: "Envoi en cours...", poser: "Poser sur le mur", vide2: "Écrivez un texte ou ajoutez une photo, une vidéo ou un fichier.",
   joint: "Joint : ", trop: "Trop de post-it en peu de temps. Réessayez plus tard.", plein: "Ce mur est plein (400 post-it).",
   suppr: "Supprimer ce post-it ?", supprMur: "Supprimer tout ce mur pour tout le monde ? C'est définitif.", supprimeMur: "Mur supprimé.",
+  vComp: "Compression de la vidéo... %s %", vLong: "Vidéo trop longue : 3 minutes maximum. Coupez-la ou collez un lien YouTube.", vMax: "Ce mur a déjà 20 vidéos, la limite gratuite. Plus de vidéos avec NoteCork Premium, bientôt.", vErr: "Impossible de compresser cette vidéo sur cet appareil. Essayez une vidéo plus courte (30 Mo max) ou collez un lien YouTube.",
   lien: "Lien envoyé par e-mail.", ytb: "Vidéo YouTube", ytb2: "Toucher pour regarder", ouvrir: "Ouvrir le lien", anon: "Anonyme",
   nouveaux: "%s nouveau(x) post-it", reponse: "Répondre", vous: "Vous", exporte: "Export téléchargé",
   r: ["J'aime", "J'adore", "Drôle"],
@@ -231,17 +233,49 @@ $("titre").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preve
 /* ajouter */
 function drawCouls() { $("couls").innerHTML = COUL.map((c, i) => `<button type="button" data-i="${i}" class="${i === choix ? "on" : ""}" style="background:${c}" aria-label="${i + 1}"></button>`).join(""); }
 $("couls").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { choix = +b.dataset.i; drawCouls(); } });
-/* 19 déc 2026 (Jeremy) : envoi de vidéos « bientôt », liens YouTube en attendant */
-$("bVid").onclick = (e) => { window.NCSTAT?.("video_bientot"); $("apercu").textContent = e.currentTarget.dataset.msg; };
-[["fCam", "image"], ["fImg", "image"], ["fDoc", "fichier"]].forEach(([i, t]) => $(i).addEventListener("change", (e) => {
+/* 19 déc 2026 (Jeremy) : vidéos compressées dans le téléphone avant l'envoi (720p), 3 minutes max, 20 vidéos max par mur */
+const MB_URL = new URL("mediabunny.min.mjs", document.currentScript?.src || location.href).href;
+const VMIN = 180, VMAX_MUR = 20, VCIBLE = 27e6;
+let compression = false;
+async function compresser(f) {
+  const MB = await import(MB_URL);
+  const input = new MB.Input({ source: new MB.BlobSource(f), formats: MB.ALL_FORMATS });
+  const dur = await input.computeDuration();
+  if (dur > VMIN + 1) throw new Error(L.vLong);
+  if (f.size <= 12e6 && /mp4|quicktime/.test(f.type)) return f; // déjà légère
+  const total = Math.floor((VCIBLE * 8) / Math.max(dur, 1));
+  const vbit = Math.max(350e3, Math.min(2.2e6, total - 96e3));
+  const output = new MB.Output({ format: new MB.Mp4OutputFormat({ fastStart: "in-memory" }), target: new MB.BufferTarget() });
+  const conv = await MB.Conversion.init({ input, output,
+    video: (tr) => { const w = tr.displayWidth, h = tr.displayHeight, s = Math.min(1, 1280 / Math.max(w, h));
+      const o = { codec: "avc", bitrate: vbit, frameRate: 30 }; if (w >= h) o.width = Math.round(w * s / 2) * 2; else o.height = Math.round(h * s / 2) * 2; return o; },
+    audio: { codec: "aac", bitrate: 96e3 } });
+  if (!conv.isValid) throw new Error(L.vErr);
+  conv.onProgress = (p) => { $("apercu").textContent = L.vComp.replace("%s", Math.round(p * 100)); };
+  await conv.execute();
+  const out = new File([output.target.buffer], f.name.replace(/\.\w+$/, "") + ".mp4", { type: "video/mp4" });
+  return out.size < f.size ? out : f;
+}
+[["fCam", "image"], ["fImg", "image"], ["fVid", "video"], ["fDoc", "fichier"]].forEach(([i, t]) => $(i).addEventListener("change", async (e) => {
   const f = e.target.files[0]; if (!f) return;
-  if (/^video\//.test(f.type) || /\.(mp4|mov|m4v|webm|avi|mkv|3gp)$/i.test(f.name)) { e.target.value = ""; pj = null; $("apercu").textContent = $("bVid").dataset.msg; return; }
   const type = t === "fichier" && /^image\//.test(f.type) ? "image" : t === "fichier" && /^video\//.test(f.type) ? "video" : t;
-  pj = { f, type }; $("apercu").textContent = L.joint + f.name + " (" + taille(f.size) + ")";
+  if (type !== "video") { pj = { f, type }; $("apercu").textContent = L.joint + f.name + " (" + taille(f.size) + ")"; return; }
+  pj = null;
+  if (notes.filter((n) => n.m?.type === "video" || n.media?.type === "video").length >= VMAX_MUR) { e.target.value = ""; $("apercu").textContent = L.vMax; window.NCSTAT?.("video_limite"); return; }
+  compression = true; $("poser").disabled = true; $("apercu").textContent = L.vComp.replace("%s", 0);
+  try {
+    const v = await compresser(f);
+    if (v.size > MAXMO.video * 1048576) throw new Error(L.vErr);
+    pj = { f: v, type: "video" }; $("apercu").textContent = L.joint + f.name + " (" + taille(v.size) + ")";
+    window.NCSTAT?.("video_ok", Math.round(f.size / 1048576) + ">" + Math.round(v.size / 1048576));
+  } catch (err) {
+    e.target.value = ""; window.NCSTAT?.("video_err", String(err?.message || err).slice(0, 60));
+    $("apercu").textContent = err?.message === L.vLong ? L.vLong : f.size <= MAXMO.video * 1048576 ? (pj = { f, type: "video" }, L.joint + f.name + " (" + taille(f.size) + ")") : L.vErr;
+  } finally { compression = false; $("poser").disabled = false; }
 }));
 $("nom").value = lsGet("nc_nom", "");
 $("add").onclick = () => {
-  pj = null; $("apercu").textContent = ""; $("txt").value = ""; ["fCam", "fImg", "fDoc"].forEach((i) => ($(i).value = ""));
+  pj = null; $("apercu").textContent = ""; $("txt").value = ""; ["fCam", "fImg", "fVid", "fDoc"].forEach((i) => ($(i).value = ""));
   $("choixCol").hidden = vue !== "cols"; $("selCol").innerHTML = M.cols.map((c, i) => `<option value="${i}">${esc(c)}</option>`).join("");
   drawCouls(); $("poser").disabled = false; $("poser").textContent = L.poser; $("dlgAdd").showModal(); $("txt").focus();
 };

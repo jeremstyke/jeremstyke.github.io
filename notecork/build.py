@@ -13,7 +13,7 @@ T = {
   mail_ph="Votre e-mail pour recevoir le lien (facultatif)", choisir="Choisissez un modèle", mes="Mes murs", creer_ok="Création du mur...",
   how_h="Comment ça marche", how=[("Choisissez un modèle","Liste de courses, repas de la semaine, anniversaire, vacances, mariage, souvenirs de famille, idées entre amis, réunion ou mur vide."),("Partagez le lien","Par WhatsApp, SMS, e-mail ou QR code. Personne n'a besoin de compte."),("Tout le monde participe","Texte, photo, vidéo, fichier, lien YouTube, réactions et commentaires, en direct.")],
   pour_h="Pour tous les moments de la vie", pour=[("En famille","Liste de courses partagée, repas de la semaine, idées cadeaux, souvenirs et photos de vacances."),("Entre amis","Organiser une fête, un week-end, un anniversaire surprise ou un mariage à plusieurs."),("Au travail","Brainstorming, bilan de réunion, idées d'équipe, avec validation avant affichage si besoin."),("Vous gardez la main","Fermez le mur, masquez les prénoms, exportez en PDF ou pour Excel, supprimez quand vous voulez.")],
-  faq_h="Questions fréquentes", faq=[("C'est vraiment gratuit ?","Oui. Créer un mur, inviter les participants et ajouter des post-it est gratuit, sans compte et sans limite de nombre de murs."),("Comment retrouver mon mur ?","Il est gardé sur cet appareil et vous pouvez recevoir son lien par e-mail. Pour le retrouver sur tous vos appareils, connectez-vous avec un simple code reçu par e-mail, sans mot de passe."),("Qui peut voir mon mur ?","Seules les personnes qui ont le lien. Le mur n'est pas listé publiquement."),("Quels fichiers peut-on ajouter ?","Des photos (10 Mo) et tous types de fichiers (15 Mo), ainsi que des liens YouTube ou web. L'envoi de vidéos arrive bientôt : en attendant, collez un lien YouTube."),("Est-ce une alternative à Padlet ?","Oui : NoteCork fait des murs collaboratifs comme Padlet, gratuitement et sans limite de 3 murs.")],
+  faq_h="Questions fréquentes", faq=[("C'est vraiment gratuit ?","Oui. Créer un mur, inviter les participants et ajouter des post-it est gratuit, sans compte et sans limite de nombre de murs."),("Comment retrouver mon mur ?","Il est gardé sur cet appareil et vous pouvez recevoir son lien par e-mail. Pour le retrouver sur tous vos appareils, connectez-vous avec un simple code reçu par e-mail, sans mot de passe."),("Qui peut voir mon mur ?","Seules les personnes qui ont le lien. Le mur n'est pas listé publiquement."),("Quels fichiers peut-on ajouter ?","Des photos (10 Mo), des vidéos jusqu'à 3 minutes (compressées automatiquement, 20 par mur) et tous types de fichiers (15 Mo), ainsi que des liens YouTube ou web."),("Est-ce une alternative à Padlet ?","Oui : NoteCork fait des murs collaboratifs comme Padlet, gratuitement et sans limite de 3 murs.")],
   pied_conf="Confidentialité", conf_dir="confidentialite/", ios_txt="<b>Installer NoteCork sur votre iPhone</b><br>1. Dans votre navigateur, touchez <b>Partager</b> ⬆️.<br>2. Choisissez <b>Sur l’écran d’accueil</b>.<br>3. Touchez <b>Ajouter</b>. C’est tout !",
   # mur
   b_title="Mur NoteCork", add="+ Ajouter", share="Partager", libre="Libre", colonnes="Colonnes", classe="🛡️ Réglages", exporter="Exporter", nouveau="Nouveau mur",
@@ -34,7 +34,7 @@ T = {
   mail_ph="Your email to get the link (optional)", choisir="Pick a template", mes="My boards", creer_ok="Creating your board...",
   how_h="How it works", how=[("Pick a template","Shopping list, weekly meals, birthday, holiday, wedding, family memories, ideas with friends, meeting or blank board."),("Share the link","By WhatsApp, text message, email or QR code. Nobody needs an account."),("Everyone joins in","Text, photo, video, file, YouTube link, reactions and comments, live.")],
   pour_h="For every part of life", pour=[("With family","Shared shopping list, weekly meals, gift ideas, memories and holiday photos."),("With friends","Plan a party, a weekend, a surprise birthday or a wedding together."),("At work","Brainstorming, meeting review, team ideas, with approval before posting if needed."),("You stay in control","Close the board, hide names, export to PDF or Excel, delete it whenever you want.")],
-  faq_h="FAQ", faq=[("Is it really free?","Yes. Creating a board, inviting people and adding sticky notes is free, with no account and no limit on the number of boards."),("How do I find my board again?","It is kept on this device and you can get its link by email. To find it on all your devices, sign in with a simple code sent by email, no password."),("Who can see my board?","Only people who have the link. Boards are not listed publicly."),("What files can I add?","Photos (10 MB) and any file (15 MB), plus YouTube or web links. Video uploads are coming soon: for now, paste a YouTube link."),("Is it a Padlet alternative?","Yes: NoteCork makes collaborative boards like Padlet, for free and without the 3-board limit.")],
+  faq_h="FAQ", faq=[("Is it really free?","Yes. Creating a board, inviting people and adding sticky notes is free, with no account and no limit on the number of boards."),("How do I find my board again?","It is kept on this device and you can get its link by email. To find it on all your devices, sign in with a simple code sent by email, no password."),("Who can see my board?","Only people who have the link. Boards are not listed publicly."),("What files can I add?","Photos (10 MB), videos up to 3 minutes (compressed automatically, 20 per board) and any file (15 MB), plus YouTube or web links."),("Is it a Padlet alternative?","Yes: NoteCork makes collaborative boards like Padlet, for free and without the 3-board limit.")],
   pied_conf="Privacy", conf_dir="privacy/", ios_txt="<b>Install NoteCork on your iPhone</b><br>1. In your browser, tap <b>Share</b> ⬆️.<br>2. Choose <b>Add to Home Screen</b>.<br>3. Tap <b>Add</b>. That’s it!",
   b_title="NoteCork board", add="+ Add", share="Share", libre="Free", colonnes="Columns", classe="🛡️ Settings", exporter="Export", nouveau="New board",
   zm="Zoom out", zp="Zoom in", txt_l="Text (a YouTube or web link shows a preview)", txt_ph="Your idea, a question, a link...", nom_l="Your name (optional)",
@@ -306,7 +306,7 @@ def board(k):
   <div class="pj">
     <label>{t['photo']}<input type="file" id="fCam" accept="image/*" capture="environment"></label>
     <label>{t['image']}<input type="file" id="fImg" accept="image/*"></label>
-    <button type="button" class="bientot" id="bVid" data-msg="{esc_attr(t['vidmsg'])}">{t['video']} <small>{t['bientot']}</small></button>
+    <label>{t['video']}<input type="file" id="fVid" accept="video/*"></label>
     <label>{t['fichier']}<input type="file" id="fDoc"></label>
   </div>
   <p class="info" id="apercu" role="status"></p>
@@ -358,7 +358,7 @@ def board(k):
 <div id="toast" role="status" hidden></div>
 <script src="{'../' * (t['dir'].count('/') + 1)}assets/ouvrir.js?v=3"></script>
 <script src="{'../' * (t['dir'].count('/') + 1)}assets/compte.js?v=8"></script>
-<script src="{'../' * (t['dir'].count('/') + 1)}assets/board.js?v=13"></script>
+<script src="{'../' * (t['dir'].count('/') + 1)}assets/board.js?v=14"></script>
 <script src="{'../' * (t['dir'].count('/') + 1)}assets/notif.js?v=3"></script>
 </body>
 </html>
@@ -486,7 +486,7 @@ Sitemap: {BASE}/sitemap.xml
 ## Main features
 
 - Free layout or columns (drag sticky notes between columns)
-- Photos (10 MB), any file (15 MB), YouTube and web links (video uploads coming soon)
+- Photos (10 MB), videos up to 3 minutes (compressed automatically), any file (15 MB), YouTube and web links
 - Reactions and comments on each sticky note
 - Settings for the owner: approve sticky notes before they appear, close the board, hide names
 - Report button: a reported sticky note is hidden after several reports
