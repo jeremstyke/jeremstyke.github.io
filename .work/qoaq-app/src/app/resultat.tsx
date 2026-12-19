@@ -20,7 +20,7 @@ export default function Resultat() {
   const [msg, setMsg] = useState("");
   const [encours, setEncours] = useState(false);
   const ange = o?.t === "ange";
-  const avecEnvies = !!p && !ange;
+  const avecEnvies = false; // 19 déc 2026 (Jeremy) : liste d'envies retirée
 
   function lire() {
     if (!p) return;

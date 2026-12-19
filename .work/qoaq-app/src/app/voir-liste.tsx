@@ -41,7 +41,6 @@ export default function VoirListe() {
         <Text style={s.t}>{titre}</Text>
         {items.length ? items.map((x, k) => <CarteEnvie key={k} envie={x} produit={prods[k] || null} />) : <Text style={{ color: C.doux, fontSize: 15, marginTop: 8 }}>Liste vide pour l'instant.</Text>}
       </View>
-      <Bouton titre="💝 Faire ma liste d'envies" type="bord" onPress={() => router.push("/envies")} style={{ marginTop: 16 }} />
       <Text style={{ color: C.doux, fontSize: 12, marginTop: 10, textAlign: "center" }}>Les liens vers Amazon et nos boutiques partenaires sont des liens affiliés.</Text>
     </ScrollView>
   );
