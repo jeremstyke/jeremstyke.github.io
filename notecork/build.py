@@ -169,19 +169,7 @@ details p{{margin:8px 0 0;max-width:70ch}}
 let ev=null;const b=document.getElementById("inst");
 addEventListener("beforeinstallprompt",e=>{{e.preventDefault();ev=e;b.hidden=false}});
 b.addEventListener("click",async()=>{{if(!ev)return;ev.prompt();await ev.userChoice.catch(()=>0);ev=null;b.hidden=true}});
-/* 19 déc 2026 (Jeremy) : sur iPhone, on explique simplement comment ajouter NoteCork à l'écran d'accueil */
-const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-const app=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
-if(ios&&!app){{
-  const c=document.createElement("div");c.id="ios";c.setAttribute("role","dialog");c.hidden=true;
-  c.innerHTML=`{t['ios_txt']}<button type="button" aria-label="{t['fermer']}">✕</button>`;
-  document.body.appendChild(c);
-  const voir=()=>{{c.hidden=false}};
-  c.querySelector("button").onclick=()=>{{c.hidden=true;try{{localStorage.setItem("nc_ios_ferme","1")}}catch{{}}}};
-  b.hidden=false;b.addEventListener("click",voir);
-  let vu=null;try{{vu=localStorage.getItem("nc_ios_ferme")}}catch{{}}
-  if(!vu)setTimeout(voir,4000);
-}}
+/* 19 déc 2026 (Jeremy) : rien sur iPhone (pas d'aide à l'installation), une appli iOS viendra plus tard */
 }}
 </script>
 <script type="application/ld+json">{app_ld}</script>
