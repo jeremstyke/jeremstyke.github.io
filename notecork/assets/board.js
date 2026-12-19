@@ -334,6 +334,29 @@ $("share").onclick = () => { window.NCSTAT?.("partager"); $("url").value = lienP
 function copier(inp, b) { navigator.clipboard?.writeText($(inp).value).then(() => { b.textContent = L.copie; }, () => { $(inp).select(); }); }
 $("copier").onclick = (e) => { window.NCSTAT?.("copier_lien"); copier("url", e.target); };
 $("copierAdmin").onclick = (e) => copier("urlAdmin", e.target);
+/* 19 déc 2026 (Jeremy) : QR code à imprimer (tables d'un mariage, d'une fête...) */
+const QR_URL = new URL("qrcode.mjs", document.currentScript?.src || location.href).href;
+let qrPng = "";
+async function carteQr() {
+  const { default: qrcode } = await import(QR_URL);
+  const q = qrcode(0, "M"); q.addData(lienPub()); q.make();
+  const W = 1200, H = 1650, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
+  x.fillStyle = "#c99a62"; x.fillRect(0, 0, W, H); x.fillStyle = "#fff8d6"; x.fillRect(60, 60, W - 120, H - 120);
+  x.fillStyle = "#1f2a26"; x.textAlign = "center";
+  const ligne = (t, y, px, w) => { x.font = `${w} ${px}px system-ui, -apple-system, Segoe UI, sans-serif`; const mots = t.split(" "); let l = "", ys = y;
+    for (const m of mots) { const e = l ? l + " " + m : m; if (x.measureText(e).width > W - 220 && l) { x.fillText(l, W / 2, ys); l = m; ys += px * 1.25; } else l = e; } x.fillText(l, W / 2, ys); return ys; };
+  const d = $("dlgQr").dataset, titre = ($("titre").firstChild?.textContent || "NoteCork").trim();
+  let y = ligne(titre, 200, 78, "800"); y = ligne(d.h, y + 110, 56, "700");
+  const n = q.getModuleCount(), taille = 760, cell = Math.floor(taille / (n + 4)), tot = cell * (n + 4), ox = Math.round((W - tot) / 2), oy = Math.round(y + 50);
+  x.fillStyle = "#fff"; x.fillRect(ox, oy, tot, tot); x.fillStyle = "#1f2a26";
+  for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) x.fillRect(ox + (k + 2) * cell, oy + (r + 2) * cell, cell, cell);
+  y = ligne(d.p, oy + tot + 90, 40, "500"); x.fillStyle = "#6b5a3e"; ligne("notecork.com", H - 110, 34, "700");
+  qrPng = c.toDataURL("image/png"); $("qrImg").src = qrPng;
+}
+$("qrOuvrir").onclick = async () => { window.NCSTAT?.("qr_ouvrir"); $("dlgShare").close(); $("dlgQr").showModal(); try { await carteQr(); } catch { toast(L.err); } };
+$("qrDl").onclick = () => { if (!qrPng) return; window.NCSTAT?.("qr_dl"); const a = document.createElement("a"); a.href = qrPng; a.download = "notecork-qr.png"; document.body.appendChild(a); a.click(); a.remove(); };
+$("qrPrint").onclick = () => { if (!qrPng) return; window.NCSTAT?.("qr_print"); const w = window.open("", "_blank"); if (!w) { $("qrDl").click(); return; }
+  w.document.write(`<!doctype html><title>QR</title><style>@page{margin:10mm}body{margin:0;display:grid;place-items:center;min-height:100vh}img{max-width:100%;max-height:96vh}</style><img src="${qrPng}" onload="setTimeout(()=>print(),200)">`); w.document.close(); };
 /* 19 déc 2026 (Jeremy) : partager par WhatsApp, Messenger, SMS, e-mail, Telegram ou le menu du téléphone */
 if (navigator.share) $("reseaux").querySelector('[data-r="natif"]').hidden = false;
 $("reseaux").addEventListener("click", (e) => {

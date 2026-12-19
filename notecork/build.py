@@ -20,7 +20,7 @@ T = {
   zm="Dézoomer", zp="Zoomer", txt_l="Texte (un lien YouTube ou web s'affiche en aperçu)", txt_ph="Votre idée, une question, un lien...", nom_l="Votre prénom (facultatif)",
   ajouter_l="Ajouter", photo="📷 Photo", image="🖼️ Image", video="🎬 Vidéo", fichier="📎 Fichier", colonne="Colonne", couleur="Couleur", poser="Poser sur le mur", annuler="Annuler",
   com_ph="Écrire un commentaire...", com_l="Votre commentaire", publier="Publier", fermer="Fermer", signaler="Signaler ce post-it",
-  sh_h="Partager ce mur", sh_p="Toute personne qui a ce lien peut ajouter des post-it et commenter, sans créer de compte.", copier="Copier", bientot='bientôt', vidmsg="L'envoi de vidéos arrive bientôt. En attendant, collez un lien YouTube dans le texte.", sh_plus='Plus', sh_via='Envoyer par', sh_msg='Ajoute tes idées sur notre mur « {titre} » :',
+  sh_h="Partager ce mur", sh_p="Toute personne qui a ce lien peut ajouter des post-it et commenter, sans créer de compte.", copier="Copier", qr_b='📱 QR code à imprimer', qr_h='Laissez-nous un souvenir !', qr_p="Scannez avec l'appareil photo de votre téléphone pour ajouter vos mots, photos et vidéos.", qr_print='Imprimer', qr_dl="Télécharger l'image", qr_info="Parfait pour les tables d'un mariage ou d'une fête.", bientot='bientôt', vidmsg="L'envoi de vidéos arrive bientôt. En attendant, collez un lien YouTube dans le texte.", sh_plus='Plus', sh_via='Envoyer par', sh_msg='Ajoute tes idées sur notre mur « {titre} » :',
   adm_h="Votre lien privé de gestion", adm_p="Il permet de valider, fermer ou supprimer le mur. Ne le partagez pas.", adm_mail="Recevoir ce lien par e-mail", envoyer="Envoyer",
   cl_p="Réservé à la personne qui a créé le mur.", o1="Valider les post-it avant affichage", o1s="Les nouveaux post-it attendent votre accord.", o2="Fermer le mur", o2s="Tout le monde peut lire, plus personne ne peut ajouter.", o3="Masquer les prénoms", o3s="Pratique pour un sondage ou un bilan anonyme.",
   suppr_mur="Supprimer le mur", ok="OK", val_h="À valider", exp_h="Exporter le mur", exp_p="Gardez une trace du mur ou imprimez-le.", exp_pdf="PDF / imprimer", exp_csv="Tableau (Excel)",
@@ -40,7 +40,7 @@ T = {
   zm="Zoom out", zp="Zoom in", txt_l="Text (a YouTube or web link shows a preview)", txt_ph="Your idea, a question, a link...", nom_l="Your name (optional)",
   ajouter_l="Attach", photo="📷 Photo", image="🖼️ Image", video="🎬 Video", fichier="📎 File", colonne="Column", couleur="Color", poser="Add to the board", annuler="Cancel",
   com_ph="Write a comment...", com_l="Your comment", publier="Post", fermer="Close", signaler="Report this sticky note",
-  sh_h="Share this board", sh_p="Anyone with this link can add sticky notes and comment, with no account.", copier="Copy", bientot='soon', vidmsg='Video uploads are coming soon. For now, paste a YouTube link in the text.', sh_plus='More', sh_via='Send with', sh_msg='Add your ideas to our board “{titre}”:',
+  sh_h="Share this board", sh_p="Anyone with this link can add sticky notes and comment, with no account.", copier="Copy", qr_b='📱 Printable QR code', qr_h='Leave us a memory!', qr_p='Scan with your phone camera to add your notes, photos and videos.', qr_print='Print', qr_dl='Download image', qr_info='Perfect for wedding or party tables.', bientot='soon', vidmsg='Video uploads are coming soon. For now, paste a YouTube link in the text.', sh_plus='More', sh_via='Send with', sh_msg='Add your ideas to our board “{titre}”:',
   adm_h="Your private admin link", adm_p="It lets you approve, close or delete the board. Do not share it.", adm_mail="Get this link by email", envoyer="Send",
   cl_p="Only for the person who created the board.", o1="Approve sticky notes before they show", o1s="New sticky notes wait for your approval.", o2="Close the board", o2s="Everyone can read, nobody can add.", o3="Hide names", o3s="Handy for an anonymous poll or review.",
   suppr_mur="Delete the board", ok="OK", val_h="To approve", exp_h="Export the board", exp_p="Keep a copy of the board or print it.", exp_pdf="PDF / print", exp_csv="Spreadsheet (Excel)",
@@ -119,7 +119,7 @@ def head(t, titre, desc, url, alt, extra=""):
 <meta property="og:image" content="{BASE}/assets/og-{t['lang'] if t['lang'] in OG else 'en'}.png"><meta property="og:image:alt" content="NoteCork"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{pre}assets/app.css?v=7">
+<link rel="stylesheet" href="{pre}assets/app.css?v=8">
 <script src="{pre}assets/stat.js?v=1"></script>
 {('<script>window.NC_I18N=' + json.dumps(langues.JS[t['lang']], ensure_ascii=False) + '</script>') if t['lang'] in langues.JS else ''}
 </head>
@@ -336,12 +336,20 @@ def board(k):
     <button type="button" data-r="mail" style="--c:#6b7280">E-mail</button>
     <button type="button" data-r="tg" style="--c:#229ed9">Telegram</button>
   </div>
+  <button type="button" class="btn l qrb" id="qrOuvrir">{t['qr_b']}</button>
   <div id="lienAdmin" hidden>
     <label class="t">{t['adm_h']}</label><p class="info">{t['adm_p']}</p>
     <div class="row"><input type="text" id="urlAdmin" readonly style="flex:1 1 200px"><button class="btn l" id="copierAdmin" type="button">{t['copier']}</button></div>
     <label class="t" for="mailAdmin">{t['adm_mail']}</label>
     <div class="row"><input type="email" id="mailAdmin" autocomplete="email" style="flex:1 1 200px"><button class="btn l" id="envoyerLien" type="button">{t['envoyer']}</button></div>
   </div>
+  <div class="row"><button class="btn l" data-close type="button">{t['fermer']}</button></div>
+</dialog>
+<dialog id="dlgQr" data-h="{esc_attr(t['qr_h'])}" data-p="{esc_attr(t['qr_p'])}">
+  <h2>{t['qr_b'].replace('📱 ','')}</h2>
+  <p class="info">{t['qr_info']}</p>
+  <img id="qrImg" alt="QR code" style="width:100%;max-width:360px;display:block;margin:6px auto 12px;border-radius:12px;box-shadow:0 4px 14px #0002">
+  <div class="row"><button class="btn" id="qrPrint" type="button">🖨️ {t['qr_print']}</button><button class="btn l" id="qrDl" type="button">⬇️ {t['qr_dl']}</button></div>
   <div class="row"><button class="btn l" data-close type="button">{t['fermer']}</button></div>
 </dialog>
 <dialog id="dlgClasse">
@@ -358,7 +366,7 @@ def board(k):
 <div id="toast" role="status" hidden></div>
 <script src="{'../' * (t['dir'].count('/') + 1)}assets/ouvrir.js?v=3"></script>
 <script src="{'../' * (t['dir'].count('/') + 1)}assets/compte.js?v=8"></script>
-<script src="{'../' * (t['dir'].count('/') + 1)}assets/board.js?v=14"></script>
+<script src="{'../' * (t['dir'].count('/') + 1)}assets/board.js?v=15"></script>
 <script src="{'../' * (t['dir'].count('/') + 1)}assets/notif.js?v=3"></script>
 </body>
 </html>
