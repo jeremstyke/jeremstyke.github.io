@@ -226,7 +226,7 @@ $("poser").onclick = async () => {
     }
     const k = notes.length; let x = (k % 2) * 0.48 + 0.02 + Math.random() * 0.03, y = Math.min(0.02 + Math.floor(k / 2) * 0.17, 0.85);
     if (vue === "libre" && k) { let bas = 0; mur.querySelectorAll(".n").forEach((e) => (bas = Math.max(bas, e.offsetTop + e.offsetHeight))); y = Math.min((bas + 24) / mur.clientHeight, 0.85); x = 0.05 + Math.random() * 0.4; }
-    const j = await api({ action: "ajouter", id: ID, admin: ADMIN, t, a, c: choix, col: +$("selCol").value || 0, x, y, r: Math.round(Math.random() * 6 - 3), media });
+    const j = await api({ action: "ajouter", moi: window.ncEndpoint, id: ID, admin: ADMIN, t, a, c: choix, col: +$("selCol").value || 0, x, y, r: Math.round(Math.random() * 6 - 3), media });
     if (j.err) throw new Error(j.err === "trop" ? L.trop : j.err === "plein" ? L.plein : j.err === "ferme" ? L.ferme : L.err);
     cles[j.id] = j.cle; lsSet("nc_cles", cles);
     $("dlgAdd").close(); toast(j.ok ? L.ajout : L.attente); maj = ""; await charger(true);
@@ -241,7 +241,7 @@ function ouvrirCom(id) {
 }
 $("comOk").onclick = async () => {
   const t = $("comTxt").value.trim(); if (!t) return; $("comOk").disabled = true;
-  const j = await api({ action: "commenter", id: ID, admin: ADMIN, note: comNote, a: $("nom").value.trim(), t });
+  const j = await api({ action: "commenter", moi: window.ncEndpoint, id: ID, admin: ADMIN, note: comNote, a: $("nom").value.trim(), t });
   $("comOk").disabled = false; if (j.err) { toast(j.err === "ferme" ? L.ferme : L.err); return; }
   maj = ""; await charger(true); ouvrirCom(comNote);
 };

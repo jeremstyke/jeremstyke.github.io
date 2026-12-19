@@ -7,15 +7,15 @@ T = {
  "fr": dict(
   dir="fr/", lang="fr", alt_lang="en", alt_dir="", alt_nom="English",
   title="NoteCork : mur de post-it en ligne gratuit, sans compte",
-  desc="Créez un mur de post-it en ligne en 1 clic, gratuit et sans compte. Partagez le lien : chacun ajoute idées, photos, vidéos et fichiers. Idéal pour la classe et les réunions.",
+  desc="Créez un mur de post-it en ligne en 1 clic, gratuit et sans compte. Liste de courses, repas, anniversaire, vacances, mariage, travail : partagez le lien, chacun ajoute ses idées, photos et vidéos.",
   h1="Un mur de post-it en ligne, en 1 clic", lead="Gratuit et sans compte, même pour vous. Partagez le lien : chacun ajoute ses idées, photos, vidéos et fichiers, et tout le monde voit le mur bouger en direct.",
   mail_ph="Votre e-mail pour recevoir le lien (facultatif)", choisir="Choisissez un modèle", mes="Mes murs", creer_ok="Création du mur...",
-  how_h="Comment ça marche", how=[("Choisissez un modèle","Classe, réunion, liste de courses, repas de la semaine, souvenirs de famille, vacances, anniversaire, mariage ou mur vide."),("Partagez le lien","Par WhatsApp, e-mail, ENT ou QR code. Personne n'a besoin de compte."),("Tout le monde participe","Texte, photo, vidéo, fichier, lien YouTube, réactions et commentaires, en direct.")],
-  pour_h="Pensé pour la classe", pour=[("Validation avant affichage","Les post-it des élèves attendent votre accord avant d'apparaître."),("Mur fermé","Tout le monde peut lire, plus personne ne peut ajouter."),("Prénoms masqués","Pour un sondage ou un bilan anonyme."),("Export","Imprimez le mur en PDF ou récupérez un tableau pour Excel.")],
+  how_h="Comment ça marche", how=[("Choisissez un modèle","Liste de courses, repas de la semaine, anniversaire, vacances, mariage, souvenirs de famille, idées entre amis, réunion ou mur vide."),("Partagez le lien","Par WhatsApp, SMS, e-mail ou QR code. Personne n'a besoin de compte."),("Tout le monde participe","Texte, photo, vidéo, fichier, lien YouTube, réactions et commentaires, en direct.")],
+  pour_h="Pour tous les moments de la vie", pour=[("En famille","Liste de courses partagée, repas de la semaine, idées cadeaux, souvenirs et photos de vacances."),("Entre amis","Organiser une fête, un week-end, un anniversaire surprise ou un mariage à plusieurs."),("Au travail","Brainstorming, bilan de réunion, idées d'équipe, avec validation avant affichage si besoin."),("Vous gardez la main","Fermez le mur, masquez les prénoms, exportez en PDF ou pour Excel, supprimez quand vous voulez.")],
   faq_h="Questions fréquentes", faq=[("C'est vraiment gratuit ?","Oui. Créer un mur, inviter les participants et ajouter des post-it est gratuit, sans compte et sans limite de nombre de murs."),("Comment retrouver mon mur ?","Il est gardé sur cet appareil et vous pouvez recevoir son lien par e-mail. Pour le retrouver sur tous vos appareils, connectez-vous avec un simple code reçu par e-mail, sans mot de passe."),("Qui peut voir mon mur ?","Seules les personnes qui ont le lien. Le mur n'est pas listé publiquement."),("Quels fichiers peut-on ajouter ?","Des photos (10 Mo), des vidéos (30 Mo) et tous types de fichiers (15 Mo), ainsi que des liens YouTube ou web."),("Est-ce une alternative à Padlet ?","Oui : NoteCork fait des murs collaboratifs comme Padlet, gratuitement et sans limite de 3 murs.")],
   pied_conf="Confidentialité", conf_dir="confidentialite/", ios_txt="<b>Installer NoteCork sur votre iPhone</b><br>1. Touchez <b>Partager</b> ⬆️ en bas de Safari.<br>2. Choisissez <b>Sur l’écran d’accueil</b>.<br>3. Touchez <b>Ajouter</b>. C’est tout !",
   # mur
-  b_title="Mur NoteCork", add="+ Ajouter", share="Partager", libre="Libre", colonnes="Colonnes", classe="🛡️ Mode classe", exporter="Exporter", nouveau="Nouveau mur",
+  b_title="Mur NoteCork", add="+ Ajouter", share="Partager", libre="Libre", colonnes="Colonnes", classe="🛡️ Réglages", exporter="Exporter", nouveau="Nouveau mur",
   zm="Dézoomer", zp="Zoomer", txt_l="Texte (un lien YouTube ou web s'affiche en aperçu)", txt_ph="Votre idée, une question, un lien...", nom_l="Votre prénom (facultatif)",
   ajouter_l="Ajouter", photo="📷 Photo", image="🖼️ Image", video="🎬 Vidéo", fichier="📎 Fichier", colonne="Colonne", couleur="Couleur", poser="Poser sur le mur", annuler="Annuler",
   com_ph="Écrire un commentaire...", com_l="Votre commentaire", publier="Publier", fermer="Fermer", signaler="Signaler ce post-it",
@@ -28,14 +28,14 @@ T = {
  "en": dict(
   dir="", lang="en", alt_lang="fr", alt_dir="fr/", alt_nom="Français",
   title="NoteCork: free online sticky note board, no sign-up",
-  desc="Create an online sticky note board in one click, free and with no account. Share the link: everyone adds ideas, photos, videos and files. Great for classrooms and meetings.",
+  desc="Create an online sticky note board in one click, free and with no account. Shopping list, meals, birthday, holiday, wedding, work: share the link and everyone adds ideas, photos and videos.",
   h1="An online sticky note board in one click", lead="Free and no sign-up, even for you. Share the link: everyone adds ideas, photos, videos and files, and the board updates live for all.",
   mail_ph="Your email to get the link (optional)", choisir="Pick a template", mes="My boards", creer_ok="Creating your board...",
-  how_h="How it works", how=[("Pick a template","Class trip, meeting, shopping list, weekly meals, family memories, holiday, birthday, wedding or blank board."),("Share the link","By WhatsApp, email, your school platform or a QR code. Nobody needs an account."),("Everyone joins in","Text, photo, video, file, YouTube link, reactions and comments, live.")],
-  pour_h="Made for the classroom", pour=[("Approve before posting","Students' notes wait for your approval before they show."),("Close the board","Everyone can read, nobody can add."),("Hide names","For an anonymous poll or review."),("Export","Print the board as a PDF or get a spreadsheet for Excel.")],
+  how_h="How it works", how=[("Pick a template","Shopping list, weekly meals, birthday, holiday, wedding, family memories, ideas with friends, meeting or blank board."),("Share the link","By WhatsApp, text message, email or QR code. Nobody needs an account."),("Everyone joins in","Text, photo, video, file, YouTube link, reactions and comments, live.")],
+  pour_h="For every part of life", pour=[("With family","Shared shopping list, weekly meals, gift ideas, memories and holiday photos."),("With friends","Plan a party, a weekend, a surprise birthday or a wedding together."),("At work","Brainstorming, meeting review, team ideas, with approval before posting if needed."),("You stay in control","Close the board, hide names, export to PDF or Excel, delete it whenever you want.")],
   faq_h="FAQ", faq=[("Is it really free?","Yes. Creating a board, inviting people and adding sticky notes is free, with no account and no limit on the number of boards."),("How do I find my board again?","It is kept on this device and you can get its link by email. To find it on all your devices, sign in with a simple code sent by email, no password."),("Who can see my board?","Only people who have the link. Boards are not listed publicly."),("What files can I add?","Photos (10 MB), videos (30 MB) and any file (15 MB), plus YouTube or web links."),("Is it a Padlet alternative?","Yes: NoteCork makes collaborative boards like Padlet, for free and without the 3-board limit.")],
   pied_conf="Privacy", conf_dir="privacy/", ios_txt="<b>Install NoteCork on your iPhone</b><br>1. Tap <b>Share</b> ⬆️ at the bottom of Safari.<br>2. Choose <b>Add to Home Screen</b>.<br>3. Tap <b>Add</b>. That’s it!",
-  b_title="NoteCork board", add="+ Add", share="Share", libre="Free", colonnes="Columns", classe="🛡️ Classroom mode", exporter="Export", nouveau="New board",
+  b_title="NoteCork board", add="+ Add", share="Share", libre="Free", colonnes="Columns", classe="🛡️ Settings", exporter="Export", nouveau="New board",
   zm="Zoom out", zp="Zoom in", txt_l="Text (a YouTube or web link shows a preview)", txt_ph="Your idea, a question, a link...", nom_l="Your name (optional)",
   ajouter_l="Attach", photo="📷 Photo", image="🖼️ Image", video="🎬 Video", fichier="📎 File", colonne="Column", couleur="Color", poser="Add to the board", annuler="Cancel",
   com_ph="Write a comment...", com_l="Your comment", publier="Post", fermer="Close", signaler="Report this sticky note",
@@ -47,29 +47,29 @@ T = {
  ),
 }
 MODELES = {
- "fr": [("sortie","Sortie de classe","Idées, infos pratiques, décidé","Sortie de classe",["Idées","Infos pratiques","Décidé"],"cols",0),
-        ("brain","Brainstorming","Trouver des idées à plusieurs","Brainstorming",["Idées","À creuser","Retenu"],"libre",2),
-        ("courses","Liste de courses","Toute la maison ajoute ce qu'il manque","Liste de courses",["À acheter","Dans le panier","Pour la prochaine fois"],"cols",2),
+ "fr": [("courses","Liste de courses","Toute la maison ajoute ce qu'il manque","Liste de courses",["À acheter","Dans le panier","Pour la prochaine fois"],"cols",2),
         ("repas","Repas de la semaine","Menus et courses à prévoir","Repas de la semaine",["Menus","Courses à faire","Recettes"],"cols",4),
-        ("reunion","Bilan de réunion","Ce qui marche, à améliorer, actions","Bilan de réunion",["Ce qui marche","À améliorer","Actions"],"cols",3),
+        ("anniv","Anniversaire","Messages, photos et vidéos pour fêter quelqu'un","Joyeux anniversaire !",["Messages","Photos","Vidéos"],"libre",0),
+        ("vacances","Vacances en famille","Avant, pendant, après le voyage","Nos vacances",["À prévoir","Sur place","Photos et vidéos"],"cols",3),
         ("cadeaux","Idées cadeaux","La famille note ses envies","Idées cadeaux de la famille",["Pour les grands","Pour les enfants","Déjà offert"],"cols",1),
         ("mariage","Mariage","Tout organiser à plusieurs","Organisation du mariage",["À faire","En cours","Fait"],"cols",4),
         ("souvenirs","Souvenirs de famille","Photos et vidéos de toute la famille","Nos souvenirs de famille",["Photos","Vidéos","Petits mots"],"libre",1),
-        ("vacances","Vacances en famille","Avant, pendant, après le voyage","Nos vacances",["À prévoir","Sur place","Photos et vidéos"],"cols",3),
-        ("anniv","Anniversaire","Messages, photos et vidéos pour fêter quelqu'un","Joyeux anniversaire !",["Messages","Photos","Vidéos"],"libre",0),
         ("bebe","Arrivée de bébé","Photos, vidéos et mots doux pour bébé","Bienvenue bébé !",["Photos","Vidéos","Mots doux"],"libre",2),
+        ("brain","Brainstorming","Trouver des idées à plusieurs","Brainstorming",["Idées","À creuser","Retenu"],"libre",2),
+        ("reunion","Bilan de réunion","Ce qui marche, à améliorer, actions","Bilan de réunion",["Ce qui marche","À améliorer","Actions"],"cols",3),
+        ("sortie","Sortie de classe","Idées, infos pratiques, décidé","Sortie de classe",["Idées","Infos pratiques","Décidé"],"cols",0),
         ("vide","Mur vide","Partir de zéro","Mon mur",["Colonne 1","Colonne 2","Colonne 3"],"libre",5)],
- "en": [("trip","Class trip","Ideas, practical info, decided","Class trip",["Ideas","Practical info","Decided"],"cols",0),
-        ("brain","Brainstorming","Find ideas together","Brainstorming",["Ideas","To explore","Chosen"],"libre",2),
-        ("shopping","Shopping list","Everyone at home adds what's missing","Shopping list",["To buy","In the cart","For next time"],"cols",2),
+ "en": [("shopping","Shopping list","Everyone at home adds what's missing","Shopping list",["To buy","In the cart","For next time"],"cols",2),
         ("meals","Weekly meals","Menus and groceries to plan","Weekly meals",["Menus","Groceries","Recipes"],"cols",4),
-        ("retro","Meeting review","What works, to improve, actions","Meeting review",["What works","To improve","Actions"],"cols",3),
+        ("birthday","Birthday","Messages, photos and videos to celebrate someone","Happy birthday!",["Messages","Photos","Videos"],"libre",0),
+        ("holiday","Family holiday","Before, during and after the trip","Our holiday",["To plan","On the trip","Photos and videos"],"cols",3),
         ("gifts","Gift ideas","The family shares wish lists","Family gift ideas",["For grown-ups","For kids","Already given"],"cols",1),
         ("wedding","Wedding","Plan everything together","Wedding planning",["To do","Doing","Done"],"cols",4),
         ("memories","Family memories","Photos and videos from the whole family","Our family memories",["Photos","Videos","Notes"],"libre",1),
-        ("holiday","Family holiday","Before, during and after the trip","Our holiday",["To plan","On the trip","Photos and videos"],"cols",3),
-        ("birthday","Birthday","Messages, photos and videos to celebrate someone","Happy birthday!",["Messages","Photos","Videos"],"libre",0),
         ("baby","New baby","Photos, videos and sweet notes for the baby","Welcome, little one!",["Photos","Videos","Sweet notes"],"libre",2),
+        ("brain","Brainstorming","Find ideas together","Brainstorming",["Ideas","To explore","Chosen"],"libre",2),
+        ("retro","Meeting review","What works, to improve, actions","Meeting review",["What works","To improve","Actions"],"cols",3),
+        ("trip","Class trip","Ideas, practical info, decided","Class trip",["Ideas","Practical info","Decided"],"cols",0),
         ("blank","Blank board","Start from scratch","My board",["Column 1","Column 2","Column 3"],"libre",5)],
 }
 COUL = ["#ffe066","#ffa8b5","#a8e6a1","#9fd3ff","#ffc078","#d8c2ff"]
@@ -232,6 +232,7 @@ def board(k):
   <button type="button" id="bClasse" class="admin" hidden>{t['classe']}</button>
   <button type="button" id="bSuppr" class="admin" hidden>🗑️ {t['suppr_mur']}</button>
   <button type="button" id="bValider" hidden></button>
+  <button type="button" id="bNotif" hidden>🔔</button>
   <button type="button" id="bExport">{t['exporter']}</button>
   <button type="button" onclick="location.href='../'">{t['nouveau']}</button>
 </nav>
@@ -291,7 +292,8 @@ def board(k):
 <div id="toast" role="status" hidden></div>
 <script src="{'../' * (t['dir'].count('/') + 1)}assets/ouvrir.js?v=1"></script>
 <script src="{'../' * (t['dir'].count('/') + 1)}assets/compte.js?v=3"></script>
-<script src="{'../' * (t['dir'].count('/') + 1)}assets/board.js?v=5"></script>
+<script src="{'../' * (t['dir'].count('/') + 1)}assets/board.js?v=6"></script>
+<script src="{'../' * (t['dir'].count('/') + 1)}assets/notif.js?v=1"></script>
 </body>
 </html>
 """
@@ -415,7 +417,7 @@ Sitemap: {BASE}/sitemap.xml
 - Free layout or columns (drag sticky notes between columns)
 - Photos (10 MB), videos (30 MB), any file (15 MB), YouTube and web links
 - Reactions and comments on each sticky note
-- Class mode: approve sticky notes before they appear, close the board, hide names
+- Settings for the owner: approve sticky notes before they appear, close the board, hide names
 - Report button: a reported sticky note is hidden after several reports
 - Export as PDF or spreadsheet
 - The board owner can delete the whole board at any time

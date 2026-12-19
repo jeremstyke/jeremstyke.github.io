@@ -2,9 +2,10 @@
 // Tout passe par cette fonction (tables nc_* sans accès public). Un mur a un id public (lien de partage)
 // et un jeton admin secret (lien de gestion). Chaque post-it a une clé secrète gardée par son auteur pour le modifier.
 import { createClient } from "npm:@supabase/supabase-js@2";
+import webpush from "npm:web-push@3.6.7";
 
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
-const SITE = "https://jeremstyke.github.io/notecork";
+const SITE = "https://notecork.com";
 const ORIGINS = ["https://jeremstyke.github.io", "https://notecork.com", "https://www.notecork.com", "http://localhost:8797"];
 const FROM = "NoteCork <notecork@cvlibre.com>"; // 19 déc 2026 : domaine cvlibre.com déjà validé chez Resend, en attendant notecork.com
 const MOI = "juryjeremy@gmail.com";
@@ -71,6 +72,39 @@ function mailCode(code: string, lang: string) {
 <p style="margin:0;text-align:center;font:bold 40px/1 'Courier New',monospace;letter-spacing:10px;background:#fff8d6;border-radius:12px;padding:16px 0">${code}</p></div>
 <p style="font-size:12px;color:#d7e6df;margin:18px 4px 0;line-height:1.5;text-align:center">${L.pied}</p></div></body></html>`];
 }
+
+// Notifications (19 déc 2026) : sur Android et ordinateur, on peut être prévenu des nouveaux post-it et commentaires d'un mur.
+let VAPID: { publicKey: string; privateKey: string } | null = null;
+async function vapid() {
+  if (VAPID) return VAPID;
+  const { data } = await sb.from("tm_cfg").select("v").eq("k", "nc_vapid").maybeSingle();
+  VAPID = data?.v ? JSON.parse(data.v) : null;
+  if (VAPID) webpush.setVapidDetails("mailto:" + MOI, VAPID.publicKey, VAPID.privateKey);
+  return VAPID;
+}
+const TN = {
+  fr: { note: "Nouveau post-it", com: "Nouveau commentaire", media: "📎 Photo, vidéo ou fichier" },
+  en: { note: "New sticky note", com: "New comment", media: "📎 Photo, video or file" },
+};
+async function notifier(w: { id: string; titre: string }, type: "note" | "com", texte: string, sauf: unknown) {
+  if (!(await vapid())) return;
+  const pause = new Date(Date.now() - 120000).toISOString(); // au plus une notification toutes les 2 minutes par mur et par appareil
+  const { data: ls } = await sb.from("nc_push").select("endpoint,sub,lang,dernier").eq("wall_id", w.id).or(`dernier.is.null,dernier.lt.${pause}`).limit(500);
+  for (const p of ls || []) {
+    if (typeof sauf === "string" && p.endpoint === sauf) continue;
+    const L = p.lang === "fr" ? TN.fr : TN.en;
+    const corps = (L[type] + (p.lang === "fr" ? " : " : ": ") + (texte || L.media)).slice(0, 140);
+    const url = SITE + (p.lang === "fr" ? "/fr" : "") + "/board/#" + w.id;
+    try {
+      await webpush.sendNotification(p.sub, JSON.stringify({ titre: w.titre, corps, url, tag: w.id }), { TTL: 86400 });
+      await sb.from("nc_push").update({ dernier: new Date().toISOString() }).eq("endpoint", p.endpoint).eq("wall_id", w.id);
+    } catch (e) {
+      const c = (e as { statusCode?: number }).statusCode;
+      if (c === 404 || c === 410) await sb.from("nc_push").delete().eq("endpoint", p.endpoint);
+    }
+  }
+}
+const enFond = (p: Promise<unknown>) => { const q = p.catch((e) => console.log("notif", String(e))); try { (globalThis as any).EdgeRuntime?.waitUntil(q); } catch { /* rien */ } };
 
 let KEY = "";
 async function cleResend() {
@@ -168,6 +202,7 @@ Deno.serve(async (req) => {
         const { data, error } = await sb.from("nc_notes").insert(n).select("id").single();
         if (error) return out({ err: "db" }, 500);
         await touche(w.id);
+        if (n.ok) enFond(notifier(w, "note", ligne(t, 100), b.moi));
         return out({ id: data.id, cle: n.cle, ok: n.ok });
       }
       case "bouger": case "modifier": case "suppr": {
@@ -207,6 +242,7 @@ Deno.serve(async (req) => {
         if (!n) return out({ err: "introuvable" }, 404);
         await sb.from("nc_comments").insert({ note_id: n.id, wall_id: w.id, a: ligne(b.a, 40), t, ip_hash: ip });
         await touche(w.id);
+        enFond(notifier(w, "com", ligne(t, 100), b.moi));
         return out({ ok: true });
       }
       case "signaler": {
@@ -298,6 +334,20 @@ Deno.serve(async (req) => {
         await sb.from("nc_users").delete().eq("email", em);
         await sb.from("nc_codes").delete().eq("email", em);
         await sb.from("nc_code_log").delete().eq("email", em);
+        return out({ ok: true });
+      }
+      case "push_cle": return out({ cle: (await vapid())?.publicKey || "" });
+      case "push_abonner": {
+        const w = await mur(b.id); if (!w) return out({ err: "introuvable" }, 404);
+        const sub = b.sub || {};
+        if (typeof sub.endpoint !== "string" || !/^https:\/\//.test(sub.endpoint) || sub.endpoint.length > 800 || !sub.keys?.p256dh || !sub.keys?.auth) return out({ err: "sub" }, 400);
+        const { count } = await sb.from("nc_push").select("endpoint", { count: "exact", head: true }).eq("endpoint", sub.endpoint);
+        if ((count || 0) >= 200) return out({ err: "trop" }, 429);
+        await sb.from("nc_push").upsert({ endpoint: sub.endpoint, wall_id: w.id, sub: { endpoint: sub.endpoint, keys: { p256dh: ligne(sub.keys.p256dh, 200), auth: ligne(sub.keys.auth, 100) } }, lang: b.lang === "fr" ? "fr" : "en" });
+        return out({ ok: true });
+      }
+      case "push_desabonner": {
+        if (typeof b.endpoint === "string") { let q = sb.from("nc_push").delete().eq("endpoint", b.endpoint); if (typeof b.id === "string") q = q.eq("wall_id", b.id); await q; }
         return out({ ok: true });
       }
       default: return out({ err: "action" }, 400);

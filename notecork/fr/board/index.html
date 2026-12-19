@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mur NoteCork</title>
-<meta name="description" content="Créez un mur de post-it en ligne en 1 clic, gratuit et sans compte. Partagez le lien : chacun ajoute idées, photos, vidéos et fichiers. Idéal pour la classe et les réunions.">
+<meta name="description" content="Créez un mur de post-it en ligne en 1 clic, gratuit et sans compte. Liste de courses, repas, anniversaire, vacances, mariage, travail : partagez le lien, chacun ajoute ses idées, photos et vidéos.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://jeremstyke.github.io/notecork/fr/board/">
 <link rel="alternate" hreflang="fr" href="https://jeremstyke.github.io/notecork/fr/board/">
 <link rel="alternate" hreflang="en" href="https://jeremstyke.github.io/notecork/board/">
-<meta property="og:title" content="Mur NoteCork"><meta property="og:description" content="Créez un mur de post-it en ligne en 1 clic, gratuit et sans compte. Partagez le lien : chacun ajoute idées, photos, vidéos et fichiers. Idéal pour la classe et les réunions."><meta property="og:url" content="https://jeremstyke.github.io/notecork/fr/board/"><meta property="og:type" content="website">
+<meta property="og:title" content="Mur NoteCork"><meta property="og:description" content="Créez un mur de post-it en ligne en 1 clic, gratuit et sans compte. Liste de courses, repas, anniversaire, vacances, mariage, travail : partagez le lien, chacun ajoute ses idées, photos et vidéos."><meta property="og:url" content="https://jeremstyke.github.io/notecork/fr/board/"><meta property="og:type" content="website">
 <link rel="icon" href="../../assets/icons/icon-32.png" sizes="32x32"><link rel="icon" href="../../assets/icons/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="../../assets/icons/apple-180.png">
 <link rel="manifest" href="../../fr/manifest.webmanifest">
@@ -33,9 +33,10 @@
   <button type="button" id="zMoins" aria-label="Dézoomer">−</button>
   <button type="button" id="zPlus" aria-label="Zoomer">+</button>
   <span class="sep"></span>
-  <button type="button" id="bClasse" class="admin" hidden>🛡️ Mode classe</button>
+  <button type="button" id="bClasse" class="admin" hidden>🛡️ Réglages</button>
   <button type="button" id="bSuppr" class="admin" hidden>🗑️ Supprimer le mur</button>
   <button type="button" id="bValider" hidden></button>
+  <button type="button" id="bNotif" hidden>🔔</button>
   <button type="button" id="bExport">Exporter</button>
   <button type="button" onclick="location.href='../'">Nouveau mur</button>
 </nav>
@@ -82,7 +83,7 @@
   <div class="row"><button class="btn l" data-close type="button">Fermer</button></div>
 </dialog>
 <dialog id="dlgClasse">
-  <h2>Mode classe</h2>
+  <h2>Réglages</h2>
   <p>Réservé à la personne qui a créé le mur.</p>
   <label class="sw"><input type="checkbox" id="optMod"><span><b>Valider les post-it avant affichage</b><small>Les nouveaux post-it attendent votre accord.</small></span></label>
   <label class="sw"><input type="checkbox" id="optFerme"><span><b>Fermer le mur</b><small>Tout le monde peut lire, plus personne ne peut ajouter.</small></span></label>
@@ -95,7 +96,8 @@
 <div id="toast" role="status" hidden></div>
 <script src="../../assets/ouvrir.js?v=1"></script>
 <script src="../../assets/compte.js?v=3"></script>
-<script src="../../assets/board.js?v=5"></script>
+<script src="../../assets/board.js?v=6"></script>
+<script src="../../assets/notif.js?v=1"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("../../sw.js").catch(()=>{}))</script>
 </body>
 </html>
