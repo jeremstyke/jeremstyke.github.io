@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='10' width='48' height='46' rx='4' fill='%23ffe066'/%3E%3Ccircle cx='32' cy='12' r='7' fill='%23e0442c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/app.css?v=1">
+<link rel="stylesheet" href="../../assets/app.css?v=2">
 </head>
 <body>
 <header class="top">
@@ -33,7 +33,10 @@
   <button type="button" id="bValider" hidden></button>
   <button type="button" id="bExport">Exporter</button>
   <button type="button" onclick="location.href='../'">Nouveau mur</button>
+  <span class="sep"></span>
+  <a class="don" href="https://donate.stripe.com/eVqeV6adafnb143bijcjS06" rel="noopener">❤️ Soutenir NoteCork</a>
 </nav>
+<aside class="carteDon" id="carteDon" hidden><button type="button" class="ferme" id="donFerme" aria-label="Fermer">✕</button><p id="donTxt"></p><a class="btn acc" href="https://donate.stripe.com/eVqeV6adafnb143bijcjS06" rel="noopener" id="donBtn">❤️ Soutenir NoteCork</a></aside>
 <p class="bande" id="bandeFerme" hidden>Mur fermé : tout le monde peut lire, plus personne ne peut ajouter.</p>
 <div id="zone"><main id="mur" aria-label="NoteCork"></main></div>
 
@@ -88,6 +91,6 @@
 <dialog id="dlgExport"><h2>Exporter le mur</h2><p>Gardez une trace du mur ou imprimez-le.</p><div class="row"><button class="btn" id="expPdf" type="button">PDF / imprimer</button><button class="btn" id="expCsv" type="button">Tableau (Excel)</button></div><div class="row"><button class="btn l" data-close type="button">Fermer</button></div></dialog>
 <dialog id="grand"><img id="grandImg" alt=""></dialog>
 <div id="toast" role="status" hidden></div>
-<script src="../../assets/board.js?v=1"></script>
+<script src="../../assets/board.js?v=2"></script>
 </body>
 </html>

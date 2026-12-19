@@ -14,6 +14,7 @@ const L = EN ? {
   suppr: "Delete this sticky note?", supprMur: "Delete this whole board for everyone? This cannot be undone.", supprimeMur: "Board deleted.",
   lien: "Link sent by email.", ytb: "YouTube video", ytb2: "Tap to watch", ouvrir: "Open the link", anon: "Anonymous",
   nouveaux: "%s new sticky note(s)", reponse: "Reply", vous: "You", exporte: "Export downloaded",
+  don: "NoteCork is free with no ads. Your board has %s sticky notes: a small donation helps pay for photo and video storage.",
   r: ["Like", "Love", "Funny"]
 } : {
   connect: "Mur en direct, mis à jour toutes les quelques secondes", vide: "Ce mur est vide. Ajoutez le premier post-it avec le bouton + Ajouter.",
@@ -27,6 +28,7 @@ const L = EN ? {
   suppr: "Supprimer ce post-it ?", supprMur: "Supprimer tout ce mur pour tout le monde ? C'est définitif.", supprimeMur: "Mur supprimé.",
   lien: "Lien envoyé par e-mail.", ytb: "Vidéo YouTube", ytb2: "Toucher pour regarder", ouvrir: "Ouvrir le lien", anon: "Anonyme",
   nouveaux: "%s nouveau(x) post-it", reponse: "Répondre", vous: "Vous", exporte: "Export téléchargé",
+  don: "NoteCork est gratuit et sans pub. Votre mur a %s post-it : un petit don aide à payer le stockage des photos et vidéos.",
   r: ["J'aime", "J'adore", "Drôle"]
 };
 const COUL = ["#ffe066", "#ffa8b5", "#a8e6a1", "#9fd3ff", "#ffc078", "#d8c2ff"];
@@ -111,6 +113,8 @@ function dessiner() {
   else if (libre) { const W = mur.clientWidth, H = mur.clientHeight; mur.innerHTML = notes.map((n) => carte(n, true, W, H)).join(""); }
   else mur.innerHTML = M.cols.map((c, i) => { const ls = notes.filter((n) => Math.min(n.col, M.cols.length - 1) === i); return `<section class="col" data-col="${i}"><h3><span>${esc(c)}</span><span>${ls.length}</span></h3>${ls.map((n) => carte(n, false)).join("")}</section>`; }).join("");
   notes.forEach((n) => delete n.neuf);
+  /* 19 déc 2026 (Jeremy) : demande de don seulement au créateur du mur, à partir de 20 post-it, fermable pour toujours */
+  if (M.admin && notes.length >= 20 && !lsGet("nc_don_ferme", false) && $("carteDon").hidden) { $("donTxt").textContent = L.don.replace("%s", notes.length); $("carteDon").hidden = false; }
   const att = notes.filter((n) => !n.ok).length;
   $("bValider").hidden = !M.admin || !att; $("bValider").textContent = L.valider + " (" + att + ")";
 }
@@ -264,6 +268,8 @@ $("expCsv").onclick = () => {
   const blob = new Blob(["\ufeff" + rows.map((r) => r.map(q).join(";")).join("\r\n")], { type: "text/csv;charset=utf-8" });
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = (M.titre || "notecork").replace(/[^\w\- ]+/g, "").slice(0, 40) + ".csv"; a.click(); toast(L.exporte);
 };
+$("donFerme").onclick = () => { lsSet("nc_don_ferme", true); $("carteDon").hidden = true; };
+$("donBtn").onclick = () => lsSet("nc_don_ferme", true);
 /* direct */
 let tim = null;
 const boucle = () => { tim = setTimeout(async () => { if (!document.hidden) await charger(false); boucle(); }, 4000); };

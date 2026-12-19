@@ -13,7 +13,7 @@ T = {
   how_h="Comment ça marche", how=[("Choisissez un modèle","Classe, réunion, souvenirs de famille, vacances, anniversaire, mariage ou mur vide."),("Partagez le lien","Par WhatsApp, e-mail, ENT ou QR code. Personne n'a besoin de compte."),("Tout le monde participe","Texte, photo, vidéo, fichier, lien YouTube, réactions et commentaires, en direct.")],
   pour_h="Pensé pour la classe", pour=[("Validation avant affichage","Les post-it des élèves attendent votre accord avant d'apparaître."),("Mur fermé","Tout le monde peut lire, plus personne ne peut ajouter."),("Prénoms masqués","Pour un sondage ou un bilan anonyme."),("Export","Imprimez le mur en PDF ou récupérez un tableau pour Excel.")],
   faq_h="Questions fréquentes", faq=[("C'est vraiment gratuit ?","Oui. Créer un mur, inviter les participants et ajouter des post-it est gratuit, sans compte et sans limite de nombre de murs."),("Comment retrouver mon mur ?","Avec le lien privé de gestion : il s'affiche à la création, il est gardé sur cet appareil et vous pouvez le recevoir par e-mail."),("Qui peut voir mon mur ?","Seules les personnes qui ont le lien. Le mur n'est pas listé publiquement."),("Quels fichiers peut-on ajouter ?","Des photos (10 Mo), des vidéos (30 Mo) et tous types de fichiers (15 Mo), ainsi que des liens YouTube ou web."),("Est-ce une alternative à Padlet ?","Oui : NoteCork fait des murs collaboratifs comme Padlet, gratuitement et sans limite de 3 murs.")],
-  pied_conf="Confidentialité", conf_dir="confidentialite/",
+  pied_conf="Confidentialité", conf_dir="confidentialite/", don="Soutenir NoteCork", don_url="https://donate.stripe.com/eVqeV6adafnb143bijcjS06",
   # mur
   b_title="Mur NoteCork", add="+ Ajouter", share="Partager", libre="Libre", colonnes="Colonnes", classe="🛡️ Mode classe", exporter="Exporter", nouveau="Nouveau mur",
   zm="Dézoomer", zp="Zoomer", txt_l="Texte (un lien YouTube ou web s'affiche en aperçu)", txt_ph="Votre idée, une question, un lien...", nom_l="Votre prénom (facultatif)",
@@ -34,7 +34,7 @@ T = {
   how_h="How it works", how=[("Pick a template","Class trip, meeting, family memories, holiday, birthday, wedding or blank board."),("Share the link","By WhatsApp, email, your school platform or a QR code. Nobody needs an account."),("Everyone joins in","Text, photo, video, file, YouTube link, reactions and comments, live.")],
   pour_h="Made for the classroom", pour=[("Approve before posting","Students' notes wait for your approval before they show."),("Close the board","Everyone can read, nobody can add."),("Hide names","For an anonymous poll or review."),("Export","Print the board as a PDF or get a spreadsheet for Excel.")],
   faq_h="FAQ", faq=[("Is it really free?","Yes. Creating a board, inviting people and adding sticky notes is free, with no account and no limit on the number of boards."),("How do I find my board again?","With the private admin link: it shows when you create the board, it is kept on this device and you can get it by email."),("Who can see my board?","Only people who have the link. Boards are not listed publicly."),("What files can I add?","Photos (10 MB), videos (30 MB) and any file (15 MB), plus YouTube or web links."),("Is it a Padlet alternative?","Yes: NoteCork makes collaborative boards like Padlet, for free and without the 3-board limit.")],
-  pied_conf="Privacy", conf_dir="privacy/",
+  pied_conf="Privacy", conf_dir="privacy/", don="Support NoteCork", don_url="https://donate.stripe.com/14A4gsetq7UJ1433PRcjS07",
   b_title="NoteCork board", add="+ Add", share="Share", libre="Free", colonnes="Columns", classe="🛡️ Classroom mode", exporter="Export", nouveau="New board",
   zm="Zoom out", zp="Zoom in", txt_l="Text (a YouTube or web link shows a preview)", txt_ph="Your idea, a question, a link...", nom_l="Your name (optional)",
   ajouter_l="Attach", photo="📷 Photo", image="🖼️ Image", video="🎬 Video", fichier="📎 File", colonne="Column", couleur="Color", poser="Add to the board", annuler="Cancel",
@@ -85,7 +85,7 @@ def head(t, titre, desc, url, alt, extra=""):
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='10' width='48' height='46' rx='4' fill='%23ffe066'/%3E%3Ccircle cx='32' cy='12' r='7' fill='%23e0442c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{'../' * (t['dir'].count('/') + extra.count('/'))}assets/app.css?v=1">
+<link rel="stylesheet" href="{'../' * (t['dir'].count('/') + extra.count('/'))}assets/app.css?v=2">
 </head>
 """
 
@@ -142,7 +142,7 @@ details p{{margin:8px 0 0;max-width:70ch}}
 <section class="s"><div class="wrap"><h2>{t['pour_h']}</h2><div class="grid">{''.join(f'<div><h3>{a}</h3><p>{b}</p></div>' for a,b in t['pour'])}</div></div></section>
 <section class="s"><div class="wrap"><h2>{t['faq_h']}</h2>{''.join(f'<details><summary>{q}</summary><p>{r}</p></details>' for q,r in t['faq'])}</div></section>
 </main>
-<footer class="pied">NoteCork · <a href="{t['conf_dir']}">{t['pied_conf']}</a> · <a href="{up}{t['alt_dir']}" hreflang="{t['alt_lang']}">{t['alt_nom']}</a></footer>
+<footer class="pied">NoteCork · <a href="{t['conf_dir']}">{t['pied_conf']}</a> · <a href="{t['don_url']}" rel="noopener">❤️ {t['don']}</a> · <a href="{up}{t['alt_dir']}" hreflang="{t['alt_lang']}">{t['alt_nom']}</a></footer>
 <script type="application/ld+json">{app_ld}</script>
 <script type="application/ld+json">{faq_ld}</script>
 <script>
@@ -190,7 +190,10 @@ def board(k):
   <button type="button" id="bValider" hidden></button>
   <button type="button" id="bExport">{t['exporter']}</button>
   <button type="button" onclick="location.href='../'">{t['nouveau']}</button>
+  <span class="sep"></span>
+  <a class="don" href="{t['don_url']}" rel="noopener">❤️ {t['don']}</a>
 </nav>
+<aside class="carteDon" id="carteDon" hidden><button type="button" class="ferme" id="donFerme" aria-label="{t['fermer']}">✕</button><p id="donTxt"></p><a class="btn acc" href="{t['don_url']}" rel="noopener" id="donBtn">❤️ {t['don']}</a></aside>
 <p class="bande" id="bandeFerme" hidden>{'Mur fermé : tout le monde peut lire, plus personne ne peut ajouter.' if k=='fr' else 'Board closed: everyone can read, nobody can add.'}</p>
 <div id="zone"><main id="mur" aria-label="NoteCork"></main></div>
 
@@ -245,7 +248,7 @@ def board(k):
 <dialog id="dlgExport"><h2>{t['exp_h']}</h2><p>{t['exp_p']}</p><div class="row"><button class="btn" id="expPdf" type="button">{t['exp_pdf']}</button><button class="btn" id="expCsv" type="button">{t['exp_csv']}</button></div><div class="row"><button class="btn l" data-close type="button">{t['fermer']}</button></div></dialog>
 <dialog id="grand"><img id="grandImg" alt=""></dialog>
 <div id="toast" role="status" hidden></div>
-<script src="{'../' * (t['dir'].count('/') + 1)}assets/board.js?v=1"></script>
+<script src="{'../' * (t['dir'].count('/') + 1)}assets/board.js?v=2"></script>
 </body>
 </html>
 """
@@ -289,7 +292,7 @@ def conf(k):
     return head(t, t["conf_title"], t["desc"], url, alt, d) + f"""<body>
 <header class="top"><a class="logo" href="../">NoteCork</a></header>
 <main class="wrap" style="max-width:760px;padding-top:20px;padding-bottom:40px">{CONF[k]}</main>
-<footer class="pied"><a href="../">NoteCork</a></footer>
+<footer class="pied"><a href="../">NoteCork</a> · <a href="{t['don_url']}" rel="noopener">❤️ {t['don']}</a></footer>
 </body>
 </html>
 """
