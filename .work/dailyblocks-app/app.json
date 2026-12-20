@@ -27,22 +27,6 @@
     },
     "plugins": [
       [
-        "react-native-google-mobile-ads",
-        {
-          "iosAppId": "ca-app-pub-3940256099942544~1458002511",
-          "userTrackingUsageDescription": "Cela permet d'afficher des pubs plus adaptées. Le jeu reste gratuit grâce à la pub.",
-          "skAdNetworkItems": [
-            "cstr6suwn9.skadnetwork"
-          ]
-        }
-      ],
-      [
-        "expo-tracking-transparency",
-        {
-          "userTrackingPermission": "Cela permet d'afficher des pubs plus adaptées. Le jeu reste gratuit grâce à la pub."
-        }
-      ],
-      [
         "expo-notifications",
         {
           "icon": "./assets/icon.png"
