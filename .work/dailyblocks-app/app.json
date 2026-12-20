@@ -2,7 +2,7 @@
   "expo": {
     "name": "Daily Blocks",
     "slug": "dailyblocks",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
@@ -34,6 +34,22 @@
         "expo-notifications",
         {
           "icon": "./assets/icon.png"
+        }
+      ],
+      [
+        "react-native-google-mobile-ads",
+        {
+          "iosAppId": "ca-app-pub-8638687738606649~9772641011",
+          "userTrackingUsageDescription": "This lets us show ads that better match your interests. The game stays free thanks to ads.",
+          "skAdNetworkItems": [
+            "cstr6suwn9.skadnetwork"
+          ]
+        }
+      ],
+      [
+        "expo-tracking-transparency",
+        {
+          "userTrackingPermission": "This lets us show ads that better match your interests. The game stays free thanks to ads."
         }
       ]
     ],

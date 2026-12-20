@@ -1,6 +1,8 @@
 // Daily Blocks : le jeu (src/jeu.js, généré depuis le jeu web par tools/gen.py) tourne dans une WebView.
-// Pubs AdMob retirées le 20 déc 2026 : l'appli plantait au lancement avec react-native-google-mobile-ads (à réintégrer après analyse du plantage).
-import { useEffect, useRef } from "react";
+// Pubs AdMob (20 déc 2026, 1.2) : bannière en bas et vidéo avec récompense (une bombe) quand le joueur est bloqué.
+import { useEffect, useRef, useState } from "react";
+import mobileAds, { AdEventType, AdsConsent, BannerAd, BannerAdSize, InterstitialAd, RewardedAd, RewardedAdEventType, TestIds } from "react-native-google-mobile-ads";
+import { getTrackingPermissionsAsync, requestTrackingPermissionsAsync } from "expo-tracking-transparency";
 import { StatusBar } from "expo-status-bar";
 import * as Haptics from "expo-haptics";
 import * as StoreReview from "expo-store-review";
@@ -10,6 +12,21 @@ import { WebView } from "react-native-webview";
 import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
 import JEU from "./src/jeu";
 import GC from "./modules/game-center";
+
+const IDS = __DEV__ ? { banniere: TestIds.ADAPTIVE_BANNER, video: TestIds.REWARDED, inter: TestIds.INTERSTITIAL } : { banniere: "ca-app-pub-8638687738606649/9002484825", video: "ca-app-pub-8638687738606649/8100466698", inter: "ca-app-pub-8638687738606649/9908372380" };
+let pretPub = null;
+// Ordre imposé : consentement RGPD (Google), puis autorisation de suivi Apple, puis la pub. Rien ne doit faire planter l'appli.
+function demarrerPub() {
+  pretPub ??= (async () => {
+    let ok = true;
+    try { ok = (await AdsConsent.gatherConsent()).canRequestAds; } catch {}
+    try { const t = await getTrackingPermissionsAsync(); if (t.status === "undetermined") await requestTrackingPermissionsAsync(); } catch {}
+    if (!ok) return false;
+    try { await mobileAds().initialize(); } catch { return false; }
+    return true;
+  })();
+  return pretPub;
+}
 
 // Game Center (20 déc 2026, Jeremy : il remplace le classement maison dans l'appli). Identifiants des classements créés dans App Store Connect.
 const CLASSEMENTS = { jour: "dailyblocks.jour", libre: "dailyblocks.record" };
@@ -44,6 +61,49 @@ async function rappels({ joue, serie, en, demander }) {
 function Ecran() {
   const i = useSafeAreaInsets();
   const web = useRef(null);
+  const [pubOk, setPubOk] = useState(false);
+  useEffect(() => { const t = setTimeout(() => { demarrerPub().then(setPubOk).catch(() => {}); }, 1500); return () => clearTimeout(t); }, []);
+  const video = useRef({ ad: null, pret: false });
+  const chargerVideo = () => {
+    try {
+      const ad = RewardedAd.createForAdRequest(IDS.video);
+      video.current = { ad, pret: false };
+      ad.addAdEventListener(RewardedAdEventType.LOADED, () => { video.current.pret = true; });
+      ad.addAdEventListener(AdEventType.ERROR, () => { video.current.pret = false; });
+      ad.load();
+    } catch {}
+  };
+  // Interstitiel : une fin de partie sur deux (le jeu le demande), chargé à l'avance
+  const inter = useRef({ ad: null, pret: false });
+  const chargerInter = () => {
+    try {
+      const ad = InterstitialAd.createForAdRequest(IDS.inter);
+      inter.current = { ad, pret: false };
+      ad.addAdEventListener(AdEventType.LOADED, () => { inter.current.pret = true; });
+      ad.addAdEventListener(AdEventType.ERROR, () => { inter.current.pret = false; });
+      ad.load();
+    } catch {}
+  };
+  const montrerInter = () => {
+    const { ad, pret } = inter.current;
+    if (!ad || !pret) { if (pubOk) chargerInter(); return; }
+    try {
+      const b = ad.addAdEventListener(AdEventType.CLOSED, () => { b(); chargerInter(); });
+      ad.show().catch(() => { b(); chargerInter(); });
+    } catch {}
+  };
+  useEffect(() => { if (pubOk) { chargerVideo(); chargerInter(); } }, [pubOk]);
+  const repondre = (r) => web.current?.injectJavaScript(`window.__pub&&window.__pub(${JSON.stringify(r)});true;`);
+  const montrerVideo = () => {
+    const { ad, pret } = video.current;
+    if (!ad || !pret) { repondre("non"); if (pubOk) chargerVideo(); return; }
+    let gagne = false;
+    try {
+      const a = ad.addAdEventListener(RewardedAdEventType.EARNED_REWARD, () => { gagne = true; });
+      const b = ad.addAdEventListener(AdEventType.CLOSED, () => { a(); b(); repondre(gagne ? "ok" : "non"); chargerVideo(); });
+      ad.show().catch(() => { a(); b(); repondre("non"); chargerVideo(); });
+    } catch { repondre("non"); }
+  };
   // Défi entre amis : lien dailyblocks://defi?s=...&p=...&n=... ouvert depuis la page jeremstyke.github.io/dailyblocks/d/
   const pret = useRef(false), attente = useRef(null);
   const envoieDefi = () => {
@@ -78,7 +138,7 @@ function Ecran() {
         onMessage={(e) => {
           try {
             const d = JSON.parse(e.nativeEvent.data);
-            if (d.ad) return;
+            if (d.ad) { if (d.ad === "reward") montrerVideo(); else if (d.ad === "inter") montrerInter(); return; }
             if (d.cloud) { clearTimeout(Ecran.t); Ecran.t = setTimeout(() => { try { GC && GC.ecrire(JSON.stringify(d.cloud)); } catch {} }, 2000); return; }
             if (d.gcSync) {
               if (!GC) return;
@@ -108,6 +168,11 @@ function Ecran() {
         mediaPlaybackRequiresUserAction={false}
         style={{ backgroundColor: "#1d0f30" }}
       />
+      {pubOk && (
+        <View style={{ alignItems: "center", backgroundColor: "#1d0f30", paddingBottom: i.bottom }}>
+          <BannerAd unitId={IDS.banniere} size={BannerAdSize.ANCHORED_ADAPTIVE_BANNER} />
+        </View>
+      )}
     </View>
   );
 }
