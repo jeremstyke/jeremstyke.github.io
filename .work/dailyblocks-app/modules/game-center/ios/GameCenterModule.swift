@@ -40,12 +40,22 @@ public class GameCenterModule: Module {
       }
     }
 
+    // Classement : si le joueur n'est pas (encore) reconnu, on relance la connexion Game Center
+    // (fenêtre Apple si besoin), puis on ouvre le classement dès que c'est bon.
     AsyncFunction("voir") { (id: String, promise: Promise) in
-      guard GKLocalPlayer.local.isAuthenticated else { promise.resolve(false); return }
-      let vc = GKGameCenterViewController(leaderboardID: id, playerScope: .global, timeScope: .allTime)
-      vc.gameCenterDelegate = GCFermeture.shared
-      self.haut()?.present(vc, animated: true)
-      promise.resolve(true)
+      let ouvrir = { [weak self] in
+        let vc = GKGameCenterViewController(leaderboardID: id, playerScope: .global, timeScope: .allTime)
+        vc.gameCenterDelegate = GCFermeture.shared
+        self?.haut()?.present(vc, animated: true)
+      }
+      if GKLocalPlayer.local.isAuthenticated { ouvrir(); promise.resolve(true); return }
+      var fini = false
+      GKLocalPlayer.local.authenticateHandler = { [weak self] vc, _ in
+        if let vc = vc { self?.haut()?.present(vc, animated: true); return }
+        if fini { return }
+        fini = true
+        if GKLocalPlayer.local.isAuthenticated { ouvrir(); promise.resolve(true) } else { promise.resolve(false) }
+      }
     }.runOnQueue(.main)
 
     // Succès : envoyés une seule fois (gardés dans les réglages de l'appli après un envoi réussi)

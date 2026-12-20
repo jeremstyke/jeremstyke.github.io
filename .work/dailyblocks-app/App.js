@@ -5,7 +5,7 @@ import { StatusBar } from "expo-status-bar";
 import * as Haptics from "expo-haptics";
 import * as StoreReview from "expo-store-review";
 import * as Notifications from "expo-notifications";
-import { View, Linking, Share } from "react-native";
+import { View, Linking, Share, AppState } from "react-native";
 import { WebView } from "react-native-webview";
 import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
 import JEU from "./src/jeu";
@@ -58,7 +58,14 @@ function Ecran() {
   useEffect(() => {
     Linking.getInitialURL().then((u) => { if (u && u.includes("defi")) { attente.current = u; envoieDefi(); } }).catch(() => {});
     const s = Linking.addEventListener("url", ({ url }) => { if (url && url.includes("defi")) { attente.current = url; envoieDefi(); } });
-    return () => s.remove();
+    // 20 déc 2026 : au retour dans l'appli (par exemple après Réglages > Game Center), on relance la connexion
+    // Game Center puis on renvoie scores et succès
+    const a = AppState.addEventListener("change", (st) => {
+      if (st !== "active" || !GC) return;
+      try { GC.connecter(); } catch {}
+      setTimeout(() => { try { web.current && web.current.injectJavaScript("try{typeof gcSync==='function'&&gcSync()}catch(e){}true;"); } catch {} }, 3000);
+    });
+    return () => { s.remove(); a.remove(); };
   }, []);
   return (
     <View style={{ flex: 1, backgroundColor: "#1d0f30", paddingTop: i.top }}>
