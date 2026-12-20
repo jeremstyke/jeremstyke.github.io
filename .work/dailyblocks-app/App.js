@@ -21,7 +21,7 @@ function Ecran() {
         onMessage={(e) => {
           try {
             const d = JSON.parse(e.nativeEvent.data);
-            Haptics.impactAsync(d.v > 1 ? Haptics.ImpactFeedbackStyle.Medium : Haptics.ImpactFeedbackStyle.Light);
+            Haptics.impactAsync(d.v >= 3 ? Haptics.ImpactFeedbackStyle.Heavy : d.v === 2 ? Haptics.ImpactFeedbackStyle.Medium : Haptics.ImpactFeedbackStyle.Light);
           } catch {}
         }}
         bounces={false}
