@@ -17,7 +17,11 @@ try { GC && GC.connecter(); } catch {}
 
 
 // Les vibrations du jeu passent par le retour haptique de l'iPhone
-const PONT = `window.__app=1;window.__gc=${GC ? 1 : 0};navigator.vibrate=function(p){try{window.ReactNativeWebView.postMessage(JSON.stringify({v:Array.isArray(p)?p.length:1}))}catch(e){}return true};true;`;
+// iCloud : la progression enregistrée sur un autre iPhone (ou avant une réinstallation) est remise avant le chargement du jeu
+let CLOUD = null;
+try { CLOUD = GC ? GC.lire() : null; } catch {}
+const RESTAURE = `try{var c=${JSON.stringify(CLOUD || "")};if(c){c=JSON.parse(c);var l=JSON.parse(localStorage.getItem("bdj2")||"{}");if(c.p&&(c.p.parties||0)>(l.parties||0))localStorage.setItem("bdj2",JSON.stringify(c.p));if(c.k&&c.v!=null&&localStorage.getItem(c.k)==null)localStorage.setItem(c.k,JSON.stringify(c.v))}}catch(e){}`;
+const PONT = `window.__app=1;window.__gc=${GC ? 1 : 0};window.__icloud=${GC ? 1 : 0};${RESTAURE};navigator.vibrate=function(p){try{window.ReactNativeWebView.postMessage(JSON.stringify({v:Array.isArray(p)?p.length:1}))}catch(e){}return true};true;`;
 
 // Rappels locaux (rien n'est envoyé par un serveur) : le défi du jour à 18h, pour garder sa série
 Notifications.setNotificationHandler({ handleNotification: async () => ({ shouldShowBanner: true, shouldShowList: true, shouldPlaySound: false, shouldSetBadge: false }) });
@@ -68,6 +72,15 @@ function Ecran() {
           try {
             const d = JSON.parse(e.nativeEvent.data);
             if (d.ad) return;
+            if (d.cloud) { clearTimeout(Ecran.t); Ecran.t = setTimeout(() => { try { GC && GC.ecrire(JSON.stringify(d.cloud)); } catch {} }, 2000); return; }
+            if (d.gcSync) {
+              if (!GC) return;
+              const g = d.gcSync;
+              if (g.succes && g.succes.length) GC.succes(g.succes).catch(() => {});
+              if (g.record > 0) GC.envoyer(Math.round(g.record), [CLASSEMENTS.libre]).catch(() => {});
+              if (g.jour > 0) GC.envoyer(Math.round(g.jour), [CLASSEMENTS.jour]).catch(() => {});
+              return;
+            }
             if (d.gc) { const id = CLASSEMENTS[d.gc.mode]; if (GC && id) GC.envoyer(Math.round(d.gc.score), [id]).catch(() => {}); return; }
             if (d.gcVoir) {
               const id = CLASSEMENTS[d.gcVoir] || CLASSEMENTS.jour;

@@ -47,5 +47,37 @@ public class GameCenterModule: Module {
       self.haut()?.present(vc, animated: true)
       promise.resolve(true)
     }.runOnQueue(.main)
+
+    // Succès : envoyés une seule fois (gardés dans les réglages de l'appli après un envoi réussi)
+    AsyncFunction("succes") { (ids: [String], promise: Promise) in
+      guard GKLocalPlayer.local.isAuthenticated else { promise.resolve(0); return }
+      let d = UserDefaults.standard
+      let deja = Set(d.stringArray(forKey: "gc_succes") ?? [])
+      let nouveaux = ids.filter { !deja.contains($0) }
+      if nouveaux.isEmpty { promise.resolve(0); return }
+      let liste = nouveaux.map { id -> GKAchievement in
+        let a = GKAchievement(identifier: id)
+        a.percentComplete = 100
+        a.showsCompletionBanner = true
+        return a
+      }
+      GKAchievement.report(liste) { err in
+        if err == nil { d.set(Array(deja.union(nouveaux)), forKey: "gc_succes") }
+        promise.resolve(err == nil ? nouveaux.count : -1)
+      }
+    }
+
+    // Sauvegarde iCloud de la progression (clé-valeur, sans compte)
+    Function("lire") { () -> String? in
+      let k = NSUbiquitousKeyValueStore.default
+      k.synchronize()
+      return k.string(forKey: "progression")
+    }
+
+    Function("ecrire") { (v: String) in
+      let k = NSUbiquitousKeyValueStore.default
+      k.set(v, forKey: "progression")
+      k.synchronize()
+    }
   }
 }
