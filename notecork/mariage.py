@@ -220,6 +220,10 @@ TEXTES = {
 }
 
 
+# 20 déc 2026 : fenêtre « ajouter un mot » plus simple et plus jolie
+AJOUT = {'fr': ('Laisser un mot', 'Votre message', 'Un mot doux, un souvenir, un vœu pour les mariés...', 'Votre prénom', '🖼️ Galerie', 'Publier mon mot'), 'en': ('Leave a note', 'Your message', 'A kind word, a memory, a wish for the couple...', 'Your first name', '🖼️ Gallery', 'Post my note'), 'es': ('Dejar un mensaje', 'Tu mensaje', 'Unas palabras bonitas, un recuerdo, un deseo para los novios...', 'Tu nombre', '🖼️ Galería', 'Publicar mi mensaje'), 'de': ('Gruß hinterlassen', 'Deine Nachricht', 'Ein liebes Wort, eine Erinnerung, ein Wunsch für das Brautpaar...', 'Dein Vorname', '🖼️ Galerie', 'Gruß posten'), 'it': ('Lascia un messaggio', 'Il tuo messaggio', 'Una parola dolce, un ricordo, un augurio per gli sposi...', 'Il tuo nome', '🖼️ Galleria', 'Pubblica il messaggio'), 'pt': ('Deixar um recado', 'Seu recado', 'Uma palavra carinhosa, uma lembrança, um desejo para os noivos...', 'Seu nome', '🖼️ Galeria', 'Publicar meu recado')}
+
+
 def appliquer(T, MODELES, ICO):
     ICO.update(ICONES)
     for k in MODELES:
@@ -230,3 +234,5 @@ def appliquer(T, MODELES, ICO):
         MODELES[k] = [neuf[i] for i in ids] + reste
         T[k].update(TEXTES[k])
         T[k]["pay"] = PAY[k]
+        a, b, c, d, e, f = AJOUT[k]
+        T[k].update(add_h=a, txt_l=b, txt_ph=c, image=e, poser=f)  # d (prénom) : on garde « facultatif »

@@ -19,7 +19,29 @@
 <script src="../assets/stat.js?v=1"></script>
 
 </head>
-<body>
+<body class="mur-noces">
+<style>
+.mur-noces{--acc:#8a6a35}
+.mur-noces .top .logo{font:600 24px/1 "Cormorant Garamond",Georgia,serif}
+.mur-noces dialog{background:#fbf8f4;color:#22332c;border-radius:8px;padding:24px 22px;font-family:Jost,Nunito,sans-serif;box-shadow:0 24px 60px #22332c40}
+.mur-noces dialog h2{font:600 32px/1.05 "Cormorant Garamond",Georgia,serif;margin:0 0 14px}
+.mur-noces dialog label.t{font:500 14px Jost,sans-serif;color:#55635d;margin:16px 0 6px}
+.mur-noces dialog input[type=text],.mur-noces dialog input[type=email],.mur-noces dialog textarea,.mur-noces dialog select{font-family:Jost,sans-serif;border:1px solid #e3d9c8;border-radius:6px;background:#fff;color:#22332c}
+.mur-noces #txt{font:600 24px/1.25 Caveat,cursive;min-height:130px;padding:14px;resize:vertical}
+.mur-noces #txt::placeholder{color:#9aa49f}
+.mur-noces dialog :focus-visible{outline:2px solid #b08c50;outline-offset:2px}
+.mur-noces .pj{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mur-noces .pj label{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:74px;padding:8px 4px;border:1px solid #e3d9c8;border-radius:8px;background:#fff;font:500 13px Jost,sans-serif;color:#22332c;text-align:center;transition:border-color .15s,background .15s}
+.mur-noces .pj label:hover,.mur-noces .pj label:focus-within{border-color:#b08c50;background:#fffdf8}
+.mur-noces .pj label i{font-style:normal;font-size:24px;line-height:1}
+.mur-noces .couls{gap:12px}.mur-noces .couls button{width:36px;height:36px;border:2px solid #fff;box-shadow:0 0 0 1px #e3d9c8}
+.mur-noces .couls button.on{box-shadow:0 0 0 2px #22332c}
+.mur-noces dialog .row{display:flex;flex-direction:column;gap:6px;margin-top:22px}
+.mur-noces dialog .btn{border-radius:6px;font-family:Jost,sans-serif;font-weight:600}
+.mur-noces dialog .btn.acc{background:#22332c;min-height:52px;font-size:17px}
+.mur-noces dialog .btn.l{border:0;background:none;color:#55635d;text-decoration:underline;min-height:40px}
+.mur-noces dialog .info{color:#55635d}
+</style>
 <header class="top"><a class="logo" href="../">NoteCork</a></header>
 <main class="wrap" style="max-width:760px;padding-top:20px;padding-bottom:40px"><h1>Privacy and terms of use</h1>
 <p>NoteCork is a free online sticky note board service. No account is needed; an optional account lets you find your boards on all your devices.</p>

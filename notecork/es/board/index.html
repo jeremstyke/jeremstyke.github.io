@@ -21,7 +21,29 @@ l.href=/^[a-z0-9]{6,12}(\.[a-z0-9]{10,40})?$/.test(h)?"https://txvrlvcxfnylnrpdr
 <script src="../../assets/stat.js?v=1"></script>
 <script>window.NC_I18N={"board": {"connect": "Muro en directo, actualizado cada pocos segundos", "vide": "Este muro está vacío. Añade la primera nota con el botón + Añadir.", "introuvable": "Este muro no existe o ha sido borrado.", "accueil": "Crear un muro", "ferme": "Muro cerrado: todos pueden leer, nadie puede añadir.", "ajout": "Nota añadida", "attente": "Enviada: quien gestiona el muro la validará.", "attenteN": "Esperando validación", "valider": "Por validar", "rien": "Nada por validar.", "ok": "Validar", "refuser": "Rechazar", "coms": "Comentarios", "aucun": "Todavía no hay comentarios.", "sign": "Denunciar esta nota", "signOk": "Gracias, la nota ha sido denunciada.", "copie": "Copiado", "err": "Algo ha fallado. Inténtalo de nuevo.", "lourd": "Este archivo es demasiado grande (%s MB como máximo).", "envoi": "Enviando...", "poser": "Poner en el muro", "vide2": "Escribe un texto o añade una foto, un vídeo o un archivo.", "joint": "Adjunto: ", "trop": "Demasiadas notas en poco tiempo. Inténtalo más tarde.", "plein": "Este muro está lleno (400 notas).", "diapo": "Presentación", "nSouv": "%s recuerdos", "nSouv1": "1 recuerdo", "vComp": "Comprimiendo el vídeo... %s %", "vLong": "Vídeo demasiado largo: 3 minutos como máximo. Recórtalo o pega un enlace de YouTube.", "vMax": "Este muro ya tiene 20 vídeos, el límite gratuito. Más vídeos con NoteCork Premium, muy pronto.", "vErr": "No se puede comprimir este vídeo en este dispositivo. Prueba un vídeo más corto (30 MB máx.) o pega un enlace de YouTube.", "suppr": "¿Borrar esta nota?", "supprMur": "¿Borrar todo este muro para todos? No se puede deshacer.", "supprimeMur": "Muro borrado.", "lien": "Enlace enviado por correo.", "ytb": "Vídeo de YouTube", "ytb2": "Toca para verlo", "ouvrir": "Abrir el enlace", "anon": "Anónimo", "nouveaux": "%s nota(s) nueva(s)", "reponse": "Responder", "vous": "Tú", "exporte": "Exportación descargada", "r": ["Me gusta", "Me encanta", "Divertido"], "lPh": "Añadir un artículo (ej.: leche)", "lAdd": "Añadir", "lPanier": "En el carrito", "lVider": "Vaciar el carrito", "lVide": "La lista está vacía. Añade el primer artículo arriba.", "lViderQ": "¿Quitar todos los artículos marcados?"}, "compte": {"btn": "Encontrar mis muros en todos mis dispositivos", "moi": "Mi cuenta", "h": "Encuentra tus muros en todas partes", "p": "Opcional. Recibe un código por correo: sin contraseña, y tus muros te siguen en todos tus dispositivos.", "em": "Tu correo", "envoyer": "Recibir mi código", "codeP": "Escribe el código de 6 cifras enviado a %s.", "code": "Código", "ok": "Entrar", "autre": "Usar otro correo", "bad": "Código incorrecto. Revisa el correo e inténtalo de nuevo.", "exp": "Este código ha caducado. Pide uno nuevo.", "trop": "Demasiados códigos pedidos. Inténtalo dentro de una hora.", "err": "Algo ha fallado. Inténtalo de nuevo.", "co": "Has entrado con %s. Tus muros se guardan en tu cuenta.", "out": "Cerrar sesión", "suppr": "Borrar mi cuenta", "supprQ": "¿Borrar tu cuenta? Tus muros siguen en línea para quien tenga el enlace. Bórralos antes si quieres que desaparezcan.", "supprOk": "Cuenta borrada.", "fermer": "Cerrar", "envoi": "Enviando...", "mes": "Mis muros", "aucun": "Todavía no hay muros. Elige una plantilla para crear uno."}, "notif": {"on": "🔔 Avisarme", "off": "🔕 Avisos activados", "refus": "Los avisos están bloqueados para este sitio. Permítelos en los ajustes del navegador.", "ok": "Recibirás un aviso con cada nueva nota y comentario de este muro.", "stop": "Avisos desactivados para este muro.", "err": "No se han podido activar los avisos."}, "ouvrir": {"q": "Abrir este muro en", "app": "La app NoteCork", "inst": "Instalar la app NoteCork", "site": "El sitio web", "note": "Tu elección se guarda en este teléfono."}}</script>
 </head>
-<body>
+<body class="mur-noces">
+<style>
+.mur-noces{--acc:#8a6a35}
+.mur-noces .top .logo{font:600 24px/1 "Cormorant Garamond",Georgia,serif}
+.mur-noces dialog{background:#fbf8f4;color:#22332c;border-radius:8px;padding:24px 22px;font-family:Jost,Nunito,sans-serif;box-shadow:0 24px 60px #22332c40}
+.mur-noces dialog h2{font:600 32px/1.05 "Cormorant Garamond",Georgia,serif;margin:0 0 14px}
+.mur-noces dialog label.t{font:500 14px Jost,sans-serif;color:#55635d;margin:16px 0 6px}
+.mur-noces dialog input[type=text],.mur-noces dialog input[type=email],.mur-noces dialog textarea,.mur-noces dialog select{font-family:Jost,sans-serif;border:1px solid #e3d9c8;border-radius:6px;background:#fff;color:#22332c}
+.mur-noces #txt{font:600 24px/1.25 Caveat,cursive;min-height:130px;padding:14px;resize:vertical}
+.mur-noces #txt::placeholder{color:#9aa49f}
+.mur-noces dialog :focus-visible{outline:2px solid #b08c50;outline-offset:2px}
+.mur-noces .pj{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mur-noces .pj label{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:74px;padding:8px 4px;border:1px solid #e3d9c8;border-radius:8px;background:#fff;font:500 13px Jost,sans-serif;color:#22332c;text-align:center;transition:border-color .15s,background .15s}
+.mur-noces .pj label:hover,.mur-noces .pj label:focus-within{border-color:#b08c50;background:#fffdf8}
+.mur-noces .pj label i{font-style:normal;font-size:24px;line-height:1}
+.mur-noces .couls{gap:12px}.mur-noces .couls button{width:36px;height:36px;border:2px solid #fff;box-shadow:0 0 0 1px #e3d9c8}
+.mur-noces .couls button.on{box-shadow:0 0 0 2px #22332c}
+.mur-noces dialog .row{display:flex;flex-direction:column;gap:6px;margin-top:22px}
+.mur-noces dialog .btn{border-radius:6px;font-family:Jost,sans-serif;font-weight:600}
+.mur-noces dialog .btn.acc{background:#22332c;min-height:52px;font-size:17px}
+.mur-noces dialog .btn.l{border:0;background:none;color:#55635d;text-decoration:underline;min-height:40px}
+.mur-noces dialog .info{color:#55635d}
+</style>
 <header class="top">
   <a class="logo" href="../"><img src="../../assets/icons/icon-64.png" width="28" height="28" alt="">NoteCork</a>
   <h1 id="titre"><span id="titreTxt" spellcheck="false">…</span><small id="titreSous"></small></h1>
@@ -48,23 +70,23 @@ l.href=/^[a-z0-9]{6,12}(\.[a-z0-9]{10,40})?$/.test(h)?"https://txvrlvcxfnylnrpdr
 <div id="zone"><main id="mur" aria-label="NoteCork"></main></div>
 
 <dialog id="dlgAdd">
-  <h2>Añadir</h2>
-  <label class="t" for="txt">Texto (un enlace de YouTube o web muestra una vista previa)</label>
-  <textarea id="txt" maxlength="1000" placeholder="Tu idea, una pregunta, un enlace..."></textarea>
+  <h2>Dejar un mensaje</h2>
+  <label class="t" for="txt">Tu mensaje</label>
+  <textarea id="txt" maxlength="1000" placeholder="Unas palabras bonitas, un recuerdo, un deseo para los novios..."></textarea>
   <label class="t" for="nom">Tu nombre (opcional)</label>
   <input type="text" id="nom" maxlength="40" autocomplete="given-name">
   <label class="t">Adjuntar</label>
   <div class="pj">
-    <label>📷 Foto<input type="file" id="fCam" accept="image/*" capture="environment"></label>
-    <label>🖼️ Imagen<input type="file" id="fImg" accept="image/*" multiple></label>
-    <label>🎬 Vídeo<input type="file" id="fVid" accept="video/*"></label>
-    <label>📎 Archivo<input type="file" id="fDoc"></label>
+    <label><i aria-hidden="true">📷</i><span>Foto</span><input type="file" id="fCam" accept="image/*" capture="environment"></label>
+    <label><i aria-hidden="true">🖼️</i><span>Galería</span><input type="file" id="fImg" accept="image/*" multiple></label>
+    <label><i aria-hidden="true">🎬</i><span>Vídeo</span><input type="file" id="fVid" accept="video/*"></label>
+    <label><i aria-hidden="true">📎</i><span>Archivo</span><input type="file" id="fDoc"></label>
   </div>
   <p class="info" id="apercu" role="status"></p>
   <div id="choixCol"><label class="t" for="selCol">Columna</label><select id="selCol"></select></div>
   <label class="t">Color</label>
   <div class="couls" id="couls"></div>
-  <div class="row"><button class="btn acc" id="poser" type="button">Poner en el muro</button><button class="btn l" data-close type="button">Cancelar</button></div>
+  <div class="row"><button class="btn acc" id="poser" type="button" data-t="Publicar mi mensaje">Publicar mi mensaje</button><button class="btn l" data-close type="button">Cancelar</button></div>
 </dialog>
 <dialog id="dlgCom">
   <h2 id="comT"></h2>
@@ -124,7 +146,7 @@ l.href=/^[a-z0-9]{6,12}(\.[a-z0-9]{10,40})?$/.test(h)?"https://txvrlvcxfnylnrpdr
 <dialog id="diapo"><div id="diapoCorps"></div><span id="diapoPos"></span><button type="button" id="diapoX" aria-label="✕">✕</button></dialog>
 <div id="toast" role="status" hidden></div>
 <script src="../../assets/compte.js?v=8"></script>
-<script src="../../assets/board.js?v=26"></script>
+<script src="../../assets/board.js?v=27"></script>
 <script src="../../assets/notif.js?v=3"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("../../sw.js").catch(()=>{}))</script>
 </body>

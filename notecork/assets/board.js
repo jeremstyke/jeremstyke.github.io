@@ -306,7 +306,7 @@ $("nom").value = lsGet("nc_nom", "");
 $("add").onclick = () => {
   pj = null; $("apercu").textContent = ""; $("txt").value = ""; ["fCam", "fImg", "fVid", "fDoc"].forEach((i) => ($(i).value = ""));
   $("choixCol").hidden = vue !== "cols"; $("selCol").innerHTML = M.cols.map((c, i) => `<option value="${i}">${esc(c)}</option>`).join("");
-  drawCouls(); $("poser").disabled = false; $("poser").textContent = L.poser; $("dlgAdd").showModal(); $("txt").focus();
+  drawCouls(); $("poser").disabled = false; $("poser").textContent = $("poser").dataset.t || L.poser; $("dlgAdd").showModal(); $("txt").focus();
 };
 async function reduire(f) { // photo plus légère avant l'envoi (1600 px, JPEG)
   if (!/^image\/(jpeg|png|webp|heic|heif)/.test(f.type) || f.size < 600000) return f;
@@ -346,7 +346,7 @@ $("poser").onclick = async () => {
       let mini = null;
       if (pj.type === "image") { const mf = await miniature(f); if (mf && mf.size < f.size * 0.8) { const um = await envoyerFichier(mf, "image"); if (!um.err) mini = um.path; } }
       const u = await api({ action: "upload", id: ID, admin: ADMIN, type: pj.type, nom: f.name, taille: f.size });
-      if (u.err === "premium") { $("poser").disabled = false; $("poser").textContent = L.poser; $("dlgAdd").close(); ouvrirPremium("serveur"); return; }
+      if (u.err === "premium") { $("poser").disabled = false; $("poser").textContent = $("poser").dataset.t || L.poser; $("dlgAdd").close(); ouvrirPremium("serveur"); return; }
       if (u.err) throw new Error(u.err === "lourd" ? L.lourd.replace("%s", u.max) : L.err);
       const r = await fetch(u.signed, { method: "PUT", headers: { "Content-Type": f.type || "application/octet-stream", "x-upsert": "false" }, body: f });
       if (!r.ok) throw new Error(L.err);
@@ -368,7 +368,7 @@ $("poser").onclick = async () => {
     if (j.err) throw new Error(j.err === "trop" ? L.trop : j.err === "plein" ? L.plein : j.err === "ferme" ? L.ferme : L.err);
     cles[j.id] = j.cle; lsSet("nc_cles", cles);
     $("dlgAdd").close(); toast(j.ok ? L.ajout : L.attente); maj = ""; await charger(true);
-  } catch (err) { $("apercu").textContent = err.message || L.err; $("poser").disabled = false; $("poser").textContent = L.poser; }
+  } catch (err) { $("apercu").textContent = err.message || L.err; $("poser").disabled = false; $("poser").textContent = $("poser").dataset.t || L.poser; }
 };
 /* commentaires */
 function ouvrirCom(id) {

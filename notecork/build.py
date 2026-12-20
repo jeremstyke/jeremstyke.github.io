@@ -302,7 +302,29 @@ document.getElementById("mods").addEventListener("click",async e=>{{
 
 def board(k):
     t = T[k]; url = f"{BASE}/{t['dir']}board/"; alt = "board"
-    return head(t, t["b_title"], t["desc"], url, alt, "board/").replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"') + f"""<body>
+    return head(t, t["b_title"], t["desc"], url, alt, "board/").replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"') + f"""<body class="mur-noces">
+<style>
+.mur-noces{{--acc:#8a6a35}}
+.mur-noces .top .logo{{font:600 24px/1 "Cormorant Garamond",Georgia,serif}}
+.mur-noces dialog{{background:#fbf8f4;color:#22332c;border-radius:8px;padding:24px 22px;font-family:Jost,Nunito,sans-serif;box-shadow:0 24px 60px #22332c40}}
+.mur-noces dialog h2{{font:600 32px/1.05 "Cormorant Garamond",Georgia,serif;margin:0 0 14px}}
+.mur-noces dialog label.t{{font:500 14px Jost,sans-serif;color:#55635d;margin:16px 0 6px}}
+.mur-noces dialog input[type=text],.mur-noces dialog input[type=email],.mur-noces dialog textarea,.mur-noces dialog select{{font-family:Jost,sans-serif;border:1px solid #e3d9c8;border-radius:6px;background:#fff;color:#22332c}}
+.mur-noces #txt{{font:600 24px/1.25 Caveat,cursive;min-height:130px;padding:14px;resize:vertical}}
+.mur-noces #txt::placeholder{{color:#9aa49f}}
+.mur-noces dialog :focus-visible{{outline:2px solid #b08c50;outline-offset:2px}}
+.mur-noces .pj{{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}}
+.mur-noces .pj label{{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:74px;padding:8px 4px;border:1px solid #e3d9c8;border-radius:8px;background:#fff;font:500 13px Jost,sans-serif;color:#22332c;text-align:center;transition:border-color .15s,background .15s}}
+.mur-noces .pj label:hover,.mur-noces .pj label:focus-within{{border-color:#b08c50;background:#fffdf8}}
+.mur-noces .pj label i{{font-style:normal;font-size:24px;line-height:1}}
+.mur-noces .couls{{gap:12px}}.mur-noces .couls button{{width:36px;height:36px;border:2px solid #fff;box-shadow:0 0 0 1px #e3d9c8}}
+.mur-noces .couls button.on{{box-shadow:0 0 0 2px #22332c}}
+.mur-noces dialog .row{{display:flex;flex-direction:column;gap:6px;margin-top:22px}}
+.mur-noces dialog .btn{{border-radius:6px;font-family:Jost,sans-serif;font-weight:600}}
+.mur-noces dialog .btn.acc{{background:#22332c;min-height:52px;font-size:17px}}
+.mur-noces dialog .btn.l{{border:0;background:none;color:#55635d;text-decoration:underline;min-height:40px}}
+.mur-noces dialog .info{{color:#55635d}}
+</style>
 <header class="top">
   <a class="logo" href="../"><img src="{'../' * (t['dir'].count('/') + 1)}assets/icons/icon-64.png" width="28" height="28" alt="">NoteCork</a>
   <h1 id="titre"><span id="titreTxt" spellcheck="false">…</span><small id="titreSous"></small></h1>
@@ -329,23 +351,23 @@ def board(k):
 <div id="zone"><main id="mur" aria-label="NoteCork"></main></div>
 
 <dialog id="dlgAdd">
-  <h2>{t['add'].replace('+ ','')}</h2>
+  <h2>{t.get('add_h', t['add'].replace('+ ',''))}</h2>
   <label class="t" for="txt">{t['txt_l']}</label>
   <textarea id="txt" maxlength="1000" placeholder="{t['txt_ph']}"></textarea>
   <label class="t" for="nom">{t['nom_l']}</label>
   <input type="text" id="nom" maxlength="40" autocomplete="given-name">
   <label class="t">{t['ajouter_l']}</label>
   <div class="pj">
-    <label>{t['photo']}<input type="file" id="fCam" accept="image/*" capture="environment"></label>
-    <label>{t['image']}<input type="file" id="fImg" accept="image/*" multiple></label>
-    <label>{t['video']}<input type="file" id="fVid" accept="video/*"></label>
-    <label>{t['fichier']}<input type="file" id="fDoc"></label>
+    <label><i aria-hidden="true">{t['photo'].split(' ',1)[0]}</i><span>{t['photo'].split(' ',1)[1]}</span><input type="file" id="fCam" accept="image/*" capture="environment"></label>
+    <label><i aria-hidden="true">{t['image'].split(' ',1)[0]}</i><span>{t['image'].split(' ',1)[1]}</span><input type="file" id="fImg" accept="image/*" multiple></label>
+    <label><i aria-hidden="true">{t['video'].split(' ',1)[0]}</i><span>{t['video'].split(' ',1)[1]}</span><input type="file" id="fVid" accept="video/*"></label>
+    <label><i aria-hidden="true">{t['fichier'].split(' ',1)[0]}</i><span>{t['fichier'].split(' ',1)[1]}</span><input type="file" id="fDoc"></label>
   </div>
   <p class="info" id="apercu" role="status"></p>
   <div id="choixCol"><label class="t" for="selCol">{t['colonne']}</label><select id="selCol"></select></div>
   <label class="t">{t['couleur']}</label>
   <div class="couls" id="couls"></div>
-  <div class="row"><button class="btn acc" id="poser" type="button">{t['poser']}</button><button class="btn l" data-close type="button">{t['annuler']}</button></div>
+  <div class="row"><button class="btn acc" id="poser" type="button" data-t="{esc_attr(t['poser'])}">{t['poser']}</button><button class="btn l" data-close type="button">{t['annuler']}</button></div>
 </dialog>
 <dialog id="dlgCom">
   <h2 id="comT"></h2>
@@ -405,7 +427,7 @@ def board(k):
 <dialog id="diapo"><div id="diapoCorps"></div><span id="diapoPos"></span><button type="button" id="diapoX" aria-label="✕">✕</button></dialog>
 <div id="toast" role="status" hidden></div>
 <script src="{'../' * (t['dir'].count('/') + 1)}assets/compte.js?v=8"></script>
-<script src="{'../' * (t['dir'].count('/') + 1)}assets/board.js?v=26"></script>
+<script src="{'../' * (t['dir'].count('/') + 1)}assets/board.js?v=27"></script>
 <script src="{'../' * (t['dir'].count('/') + 1)}assets/notif.js?v=3"></script>
 </body>
 </html>
@@ -450,7 +472,29 @@ CONF.update(langues.CONF)
 def conf(k):
     t = T[k]; d = t["conf_dir"]
     url = f"{BASE}/{t['dir']}{d}"; alt = "conf"
-    return head(t, t["conf_title"], t["desc"], url, alt, d) + f"""<body>
+    return head(t, t["conf_title"], t["desc"], url, alt, d) + f"""<body class="mur-noces">
+<style>
+.mur-noces{{--acc:#8a6a35}}
+.mur-noces .top .logo{{font:600 24px/1 "Cormorant Garamond",Georgia,serif}}
+.mur-noces dialog{{background:#fbf8f4;color:#22332c;border-radius:8px;padding:24px 22px;font-family:Jost,Nunito,sans-serif;box-shadow:0 24px 60px #22332c40}}
+.mur-noces dialog h2{{font:600 32px/1.05 "Cormorant Garamond",Georgia,serif;margin:0 0 14px}}
+.mur-noces dialog label.t{{font:500 14px Jost,sans-serif;color:#55635d;margin:16px 0 6px}}
+.mur-noces dialog input[type=text],.mur-noces dialog input[type=email],.mur-noces dialog textarea,.mur-noces dialog select{{font-family:Jost,sans-serif;border:1px solid #e3d9c8;border-radius:6px;background:#fff;color:#22332c}}
+.mur-noces #txt{{font:600 24px/1.25 Caveat,cursive;min-height:130px;padding:14px;resize:vertical}}
+.mur-noces #txt::placeholder{{color:#9aa49f}}
+.mur-noces dialog :focus-visible{{outline:2px solid #b08c50;outline-offset:2px}}
+.mur-noces .pj{{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}}
+.mur-noces .pj label{{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:74px;padding:8px 4px;border:1px solid #e3d9c8;border-radius:8px;background:#fff;font:500 13px Jost,sans-serif;color:#22332c;text-align:center;transition:border-color .15s,background .15s}}
+.mur-noces .pj label:hover,.mur-noces .pj label:focus-within{{border-color:#b08c50;background:#fffdf8}}
+.mur-noces .pj label i{{font-style:normal;font-size:24px;line-height:1}}
+.mur-noces .couls{{gap:12px}}.mur-noces .couls button{{width:36px;height:36px;border:2px solid #fff;box-shadow:0 0 0 1px #e3d9c8}}
+.mur-noces .couls button.on{{box-shadow:0 0 0 2px #22332c}}
+.mur-noces dialog .row{{display:flex;flex-direction:column;gap:6px;margin-top:22px}}
+.mur-noces dialog .btn{{border-radius:6px;font-family:Jost,sans-serif;font-weight:600}}
+.mur-noces dialog .btn.acc{{background:#22332c;min-height:52px;font-size:17px}}
+.mur-noces dialog .btn.l{{border:0;background:none;color:#55635d;text-decoration:underline;min-height:40px}}
+.mur-noces dialog .info{{color:#55635d}}
+</style>
 <header class="top"><a class="logo" href="../">NoteCork</a></header>
 <main class="wrap" style="max-width:760px;padding-top:20px;padding-bottom:40px">{CONF[k]}</main>
 <footer class="pied"><a href="../">NoteCork</a></footer>

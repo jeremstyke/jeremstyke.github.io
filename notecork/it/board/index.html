@@ -21,7 +21,29 @@ l.href=/^[a-z0-9]{6,12}(\.[a-z0-9]{10,40})?$/.test(h)?"https://txvrlvcxfnylnrpdr
 <script src="../../assets/stat.js?v=1"></script>
 <script>window.NC_I18N={"board": {"connect": "Bacheca in diretta, aggiornata ogni pochi secondi", "vide": "Questa bacheca è vuota. Aggiungi il primo post-it con il pulsante + Aggiungi.", "introuvable": "Questa bacheca non esiste o è stata eliminata.", "accueil": "Crea una bacheca", "ferme": "Bacheca chiusa: tutti possono leggere, nessuno può aggiungere.", "ajout": "Post-it aggiunto", "attente": "Inviato: chi gestisce la bacheca lo approverà.", "attenteN": "In attesa di approvazione", "valider": "Da approvare", "rien": "Niente da approvare.", "ok": "Approva", "refuser": "Rifiuta", "coms": "Commenti", "aucun": "Ancora nessun commento.", "sign": "Segnala questo post-it", "signOk": "Grazie, il post-it è stato segnalato.", "copie": "Copiato", "err": "Qualcosa è andato storto. Riprova.", "lourd": "Questo file è troppo pesante (massimo %s MB).", "envoi": "Invio in corso...", "poser": "Metti sulla bacheca", "vide2": "Scrivi un testo o aggiungi una foto, un video o un file.", "joint": "Allegato: ", "trop": "Troppi post-it in poco tempo. Riprova più tardi.", "plein": "Questa bacheca è piena (400 post-it).", "diapo": "Presentazione", "nSouv": "%s ricordi", "nSouv1": "1 ricordo", "vComp": "Compressione del video... %s%", "vLong": "Video troppo lungo: massimo 3 minuti. Taglialo o incolla un link YouTube.", "vMax": "Questa bacheca ha già 20 video, il limite gratuito. Più video con NoteCork Premium, presto.", "vErr": "Impossibile comprimere questo video su questo dispositivo. Prova un video più corto (max 30 MB) o incolla un link YouTube.", "suppr": "Eliminare questo post-it?", "supprMur": "Eliminare tutta questa bacheca per tutti? Non si può annullare.", "supprimeMur": "Bacheca eliminata.", "lien": "Link inviato via email.", "ytb": "Video YouTube", "ytb2": "Tocca per guardare", "ouvrir": "Apri il link", "anon": "Anonimo", "nouveaux": "%s nuovi post-it", "reponse": "Rispondi", "vous": "Tu", "exporte": "Esportazione scaricata", "r": ["Mi piace", "Lo adoro", "Divertente"], "lPh": "Aggiungi un articolo (es.: latte)", "lAdd": "Aggiungi", "lPanier": "Nel carrello", "lVider": "Svuota il carrello", "lVide": "La lista è vuota. Aggiungi il primo articolo qui sopra.", "lViderQ": "Togliere tutti gli articoli spuntati?"}, "compte": {"btn": "Ritrova le mie bacheche su tutti i miei dispositivi", "moi": "Il mio account", "h": "Ritrova le tue bacheche ovunque", "p": "Facoltativo. Ricevi un codice via email: nessuna password, e le tue bacheche ti seguono su tutti i dispositivi.", "em": "La tua email", "envoyer": "Ricevi il codice", "codeP": "Inserisci il codice di 6 cifre inviato a %s.", "code": "Codice", "ok": "Accedi", "autre": "Usa un'altra email", "bad": "Codice errato. Controlla l'email e riprova.", "exp": "Questo codice è scaduto. Chiedine uno nuovo.", "trop": "Troppi codici richiesti. Riprova tra un'ora.", "err": "Qualcosa è andato storto. Riprova.", "co": "Accesso effettuato con %s. Le tue bacheche sono salvate nel tuo account.", "out": "Esci", "suppr": "Elimina il mio account", "supprQ": "Eliminare il tuo account? Le tue bacheche restano online per chi ha il link. Eliminale prima se vuoi che spariscano.", "supprOk": "Account eliminato.", "fermer": "Chiudi", "envoi": "Invio...", "mes": "Le mie bacheche", "aucun": "Ancora nessuna bacheca. Scegli un modello per crearne una."}, "notif": {"on": "🔔 Avvisami", "off": "🔕 Notifiche attive", "refus": "Le notifiche sono bloccate per questo sito. Consentile nelle impostazioni del browser.", "ok": "Riceverai una notifica per ogni nuovo post-it e commento di questa bacheca.", "stop": "Notifiche disattivate per questa bacheca.", "err": "Impossibile attivare le notifiche."}, "ouvrir": {"q": "Apri questa bacheca in", "app": "L'app NoteCork", "inst": "Installa l'app NoteCork", "site": "Il sito", "note": "La tua scelta resta salvata su questo telefono."}}</script>
 </head>
-<body>
+<body class="mur-noces">
+<style>
+.mur-noces{--acc:#8a6a35}
+.mur-noces .top .logo{font:600 24px/1 "Cormorant Garamond",Georgia,serif}
+.mur-noces dialog{background:#fbf8f4;color:#22332c;border-radius:8px;padding:24px 22px;font-family:Jost,Nunito,sans-serif;box-shadow:0 24px 60px #22332c40}
+.mur-noces dialog h2{font:600 32px/1.05 "Cormorant Garamond",Georgia,serif;margin:0 0 14px}
+.mur-noces dialog label.t{font:500 14px Jost,sans-serif;color:#55635d;margin:16px 0 6px}
+.mur-noces dialog input[type=text],.mur-noces dialog input[type=email],.mur-noces dialog textarea,.mur-noces dialog select{font-family:Jost,sans-serif;border:1px solid #e3d9c8;border-radius:6px;background:#fff;color:#22332c}
+.mur-noces #txt{font:600 24px/1.25 Caveat,cursive;min-height:130px;padding:14px;resize:vertical}
+.mur-noces #txt::placeholder{color:#9aa49f}
+.mur-noces dialog :focus-visible{outline:2px solid #b08c50;outline-offset:2px}
+.mur-noces .pj{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mur-noces .pj label{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:74px;padding:8px 4px;border:1px solid #e3d9c8;border-radius:8px;background:#fff;font:500 13px Jost,sans-serif;color:#22332c;text-align:center;transition:border-color .15s,background .15s}
+.mur-noces .pj label:hover,.mur-noces .pj label:focus-within{border-color:#b08c50;background:#fffdf8}
+.mur-noces .pj label i{font-style:normal;font-size:24px;line-height:1}
+.mur-noces .couls{gap:12px}.mur-noces .couls button{width:36px;height:36px;border:2px solid #fff;box-shadow:0 0 0 1px #e3d9c8}
+.mur-noces .couls button.on{box-shadow:0 0 0 2px #22332c}
+.mur-noces dialog .row{display:flex;flex-direction:column;gap:6px;margin-top:22px}
+.mur-noces dialog .btn{border-radius:6px;font-family:Jost,sans-serif;font-weight:600}
+.mur-noces dialog .btn.acc{background:#22332c;min-height:52px;font-size:17px}
+.mur-noces dialog .btn.l{border:0;background:none;color:#55635d;text-decoration:underline;min-height:40px}
+.mur-noces dialog .info{color:#55635d}
+</style>
 <header class="top">
   <a class="logo" href="../"><img src="../../assets/icons/icon-64.png" width="28" height="28" alt="">NoteCork</a>
   <h1 id="titre"><span id="titreTxt" spellcheck="false">…</span><small id="titreSous"></small></h1>
@@ -48,23 +70,23 @@ l.href=/^[a-z0-9]{6,12}(\.[a-z0-9]{10,40})?$/.test(h)?"https://txvrlvcxfnylnrpdr
 <div id="zone"><main id="mur" aria-label="NoteCork"></main></div>
 
 <dialog id="dlgAdd">
-  <h2>Aggiungi</h2>
-  <label class="t" for="txt">Testo (un link YouTube o web mostra un'anteprima)</label>
-  <textarea id="txt" maxlength="1000" placeholder="La tua idea, una domanda, un link..."></textarea>
+  <h2>Lascia un messaggio</h2>
+  <label class="t" for="txt">Il tuo messaggio</label>
+  <textarea id="txt" maxlength="1000" placeholder="Una parola dolce, un ricordo, un augurio per gli sposi..."></textarea>
   <label class="t" for="nom">Il tuo nome (facoltativo)</label>
   <input type="text" id="nom" maxlength="40" autocomplete="given-name">
   <label class="t">Allega</label>
   <div class="pj">
-    <label>📷 Foto<input type="file" id="fCam" accept="image/*" capture="environment"></label>
-    <label>🖼️ Immagine<input type="file" id="fImg" accept="image/*" multiple></label>
-    <label>🎬 Video<input type="file" id="fVid" accept="video/*"></label>
-    <label>📎 File<input type="file" id="fDoc"></label>
+    <label><i aria-hidden="true">📷</i><span>Foto</span><input type="file" id="fCam" accept="image/*" capture="environment"></label>
+    <label><i aria-hidden="true">🖼️</i><span>Galleria</span><input type="file" id="fImg" accept="image/*" multiple></label>
+    <label><i aria-hidden="true">🎬</i><span>Video</span><input type="file" id="fVid" accept="video/*"></label>
+    <label><i aria-hidden="true">📎</i><span>File</span><input type="file" id="fDoc"></label>
   </div>
   <p class="info" id="apercu" role="status"></p>
   <div id="choixCol"><label class="t" for="selCol">Colonna</label><select id="selCol"></select></div>
   <label class="t">Colore</label>
   <div class="couls" id="couls"></div>
-  <div class="row"><button class="btn acc" id="poser" type="button">Metti sulla bacheca</button><button class="btn l" data-close type="button">Annulla</button></div>
+  <div class="row"><button class="btn acc" id="poser" type="button" data-t="Pubblica il messaggio">Pubblica il messaggio</button><button class="btn l" data-close type="button">Annulla</button></div>
 </dialog>
 <dialog id="dlgCom">
   <h2 id="comT"></h2>
@@ -124,7 +146,7 @@ l.href=/^[a-z0-9]{6,12}(\.[a-z0-9]{10,40})?$/.test(h)?"https://txvrlvcxfnylnrpdr
 <dialog id="diapo"><div id="diapoCorps"></div><span id="diapoPos"></span><button type="button" id="diapoX" aria-label="✕">✕</button></dialog>
 <div id="toast" role="status" hidden></div>
 <script src="../../assets/compte.js?v=8"></script>
-<script src="../../assets/board.js?v=26"></script>
+<script src="../../assets/board.js?v=27"></script>
 <script src="../../assets/notif.js?v=3"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("../../sw.js").catch(()=>{}))</script>
 </body>
