@@ -93,7 +93,7 @@ function Ecran() {
       ad.show().catch(() => { b(); chargerInter(); });
     } catch {}
   };
-  useEffect(() => { if (pubOk) { chargerVideo(); chargerInter(); } }, [pubOk]);
+  useEffect(() => { if (pubOk) { chargerVideo(); chargerInter(); web.current?.injectJavaScript("window.__pubs=1;true;"); } }, [pubOk]);
   const repondre = (r) => web.current?.injectJavaScript(`window.__pub&&window.__pub(${JSON.stringify(r)});true;`);
   const montrerVideo = () => {
     const { ad, pret } = video.current;
