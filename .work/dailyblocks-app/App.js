@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from "react";
 import { StatusBar } from "expo-status-bar";
 import * as Haptics from "expo-haptics";
+import * as StoreReview from "expo-store-review";
 import { View } from "react-native";
 import { WebView } from "react-native-webview";
 import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
@@ -81,6 +82,7 @@ function Ecran() {
             const d = JSON.parse(e.nativeEvent.data);
             if (d.ad === "reward") return montrerVideo();
             if (d.ad === "inter") return montrerInter();
+            if (d.avis) { StoreReview.isAvailableAsync().then((o) => o && StoreReview.requestReview()).catch(() => {}); return; }
             Haptics.impactAsync(d.v >= 3 ? Haptics.ImpactFeedbackStyle.Heavy : d.v === 2 ? Haptics.ImpactFeedbackStyle.Medium : Haptics.ImpactFeedbackStyle.Light);
           } catch {}
         }}
