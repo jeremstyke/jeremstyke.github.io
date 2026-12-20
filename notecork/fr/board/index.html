@@ -52,7 +52,22 @@ body.avecPub #zone{padding-bottom:56px}
 .mur-noces .pj label i{font-style:normal;font-size:24px;line-height:1}
 .mur-noces .couls{gap:12px}.mur-noces .couls button{width:36px;height:36px;border:2px solid #fff;box-shadow:0 0 0 1px #e3d9c8}
 .mur-noces .couls button.on{box-shadow:0 0 0 2px #22332c}
-.mur-noces dialog .row{display:flex;flex-direction:column;gap:6px;margin-top:22px}
+.mur-noces dialog .row{display:flex;gap:8px;align-items:stretch}
+.mur-noces #dlgAdd .row,.mur-noces #dlgPremium .row{flex-direction:column;gap:6px;margin-top:22px}
+.mur-noces #dlgShare p{margin:0 0 14px;color:#55635d}
+.mur-noces #url,.mur-noces #urlAdmin,.mur-noces #mailAdmin{flex:1 1 auto!important;min-width:0;height:48px;font-size:15px;padding:0 12px}
+.mur-noces #copier{background:#22332c;min-height:48px;padding:0 16px;flex:none}
+.mur-noces #dlgShare .row{flex-wrap:nowrap}
+.mur-noces #copierAdmin,.mur-noces #envoyerLien{flex:none;min-height:48px;border:1px solid #e3d9c8!important;background:#fff!important;text-decoration:none!important;color:#22332c!important;padding:0 14px}
+.mur-noces #dlgShare p.t{font:500 14px Jost,sans-serif;color:#55635d;margin:20px 0 8px}
+.mur-noces .reseaux{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mur-noces .reseaux button{background:#fff!important;color:#22332c!important;border:1px solid #e3d9c8!important;border-radius:8px!important;min-height:48px;font:500 14px Jost,sans-serif!important;display:flex;align-items:center;justify-content:center;gap:7px;box-shadow:none!important}
+.mur-noces .reseaux button::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c,#b08c50);flex:none}
+.mur-noces .reseaux button[data-r=natif]::before{display:none}
+.mur-noces .reseaux button:hover{border-color:#b08c50!important}
+.mur-noces .qrb{display:flex!important;width:100%;justify-content:center;margin:16px 0 4px!important;min-height:52px;border:1px solid #b08c50!important;background:#fffdf8!important;color:#22332c!important;text-decoration:none!important;font:600 16px Jost,sans-serif!important;border-radius:8px!important}
+.mur-noces #lienAdmin{margin-top:18px;padding-top:14px;border-top:1px solid #e3d9c8}
+.mur-noces #dlgShare > .row:last-child .btn.l{width:100%;margin-top:10px}
 .mur-noces dialog .btn{border-radius:6px;font-family:Jost,sans-serif;font-weight:600}
 .mur-noces dialog .btn.acc{background:#22332c;min-height:52px;font-size:17px}
 .mur-noces dialog .btn.l{border:0;background:none;color:#55635d;text-decoration:underline;min-height:40px}
@@ -113,8 +128,8 @@ body.avecPub #zone{padding-bottom:56px}
   <p class="info"><button type="button" id="signaler" style="border:0;background:none;text-decoration:underline;padding:0">Signaler ce post-it</button></p>
 </dialog>
 <dialog id="dlgShare">
-  <h2>Partager ce mur</h2>
-  <p>Toute personne qui a ce lien peut ajouter des post-it et commenter, sans créer de compte.</p>
+  <h2>Partager le livre d'or</h2>
+  <p>Envoyez ce lien à vos invités : ils pourront laisser un mot et leurs photos, sans application ni compte.</p>
   <div class="row"><input type="text" id="url" readonly style="flex:1 1 200px"><button class="btn" id="copier" type="button">Copier</button></div>
   <p class="t">Envoyer par</p>
   <div class="reseaux" id="reseaux" data-msg="Ajoute tes idées sur notre mur « {titre} » :">
