@@ -26,6 +26,13 @@ l.href=/^[a-z0-9]{6,12}(\.[a-z0-9]{10,40})?$/.test(h)?"https://txvrlvcxfnylnrpdr
 .mur-noces{--acc:#8a6a35;--bar:#22332c}
 .mur-noces #zone,.mur-noces #mur{background-color:#fbf8f4;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22220%22%20height%3D%22220%22%3E%3Cg%20fill%3D%22%237d9479%22%20stroke%3D%22%237d9479%22%20opacity%3D%22.13%22%3E%3Cg%20transform%3D%22rotate%28-25%2040%2070%29%22%3E%3Cpath%20d%3D%22M40%20122C42%2090%2036%2050%2042%2018%22%20fill%3D%22none%22%20stroke-width%3D%221.4%22/%3E%3Cg%20stroke%3D%22none%22%3E%3Cellipse%20cx%3D%2231%22%20cy%3D%22110%22%20rx%3D%228%22%20ry%3D%224.6%22%20transform%3D%22rotate%2830%2031%20110%29%22/%3E%3Cellipse%20cx%3D%2249%22%20cy%3D%2295%22%20rx%3D%228%22%20ry%3D%224.6%22%20transform%3D%22rotate%28-30%2049%2095%29%22/%3E%3Cellipse%20cx%3D%2231%22%20cy%3D%2280%22%20rx%3D%228%22%20ry%3D%224.6%22%20transform%3D%22rotate%2830%2031%2080%29%22/%3E%3Cellipse%20cx%3D%2249%22%20cy%3D%2265%22%20rx%3D%228%22%20ry%3D%224.6%22%20transform%3D%22rotate%28-30%2049%2065%29%22/%3E%3Cellipse%20cx%3D%2231%22%20cy%3D%2250%22%20rx%3D%228%22%20ry%3D%224.6%22%20transform%3D%22rotate%2830%2031%2050%29%22/%3E%3Cellipse%20cx%3D%2249%22%20cy%3D%2235%22%20rx%3D%228%22%20ry%3D%224.6%22%20transform%3D%22rotate%28-30%2049%2035%29%22/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%22translate%28120%20105%29%20rotate%2835%2040%2070%29%20scale%28.8%29%22%3E%3Cpath%20d%3D%22M40%20122C42%2090%2036%2050%2042%2018%22%20fill%3D%22none%22%20stroke-width%3D%221.4%22/%3E%3Cg%20stroke%3D%22none%22%3E%3Cellipse%20cx%3D%2231%22%20cy%3D%22110%22%20rx%3D%228%22%20ry%3D%224.6%22%20transform%3D%22rotate%2830%2031%20110%29%22/%3E%3Cellipse%20cx%3D%2249%22%20cy%3D%2295%22%20rx%3D%228%22%20ry%3D%224.6%22%20transform%3D%22rotate%28-30%2049%2095%29%22/%3E%3Cellipse%20cx%3D%2231%22%20cy%3D%2280%22%20rx%3D%228%22%20ry%3D%224.6%22%20transform%3D%22rotate%2830%2031%2080%29%22/%3E%3Cellipse%20cx%3D%2249%22%20cy%3D%2265%22%20rx%3D%228%22%20ry%3D%224.6%22%20transform%3D%22rotate%28-30%2049%2065%29%22/%3E%3Cellipse%20cx%3D%2231%22%20cy%3D%2250%22%20rx%3D%228%22%20ry%3D%224.6%22%20transform%3D%22rotate%2830%2031%2050%29%22/%3E%3Cellipse%20cx%3D%2249%22%20cy%3D%2235%22%20rx%3D%228%22%20ry%3D%224.6%22%20transform%3D%22rotate%28-30%2049%2035%29%22/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),radial-gradient(70% 50% at 100% 0,#e7ede3 0,transparent 70%),radial-gradient(60% 45% at 0 100%,#f6e7e1 0,transparent 70%);background-size:220px 220px,100% 100%,100% 100%;background-attachment:local,scroll,scroll}
 .mur-noces .outils{background:#f3eee6}
+.limBar{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:0;padding:10px 16px;background:#f6e7e1;color:#22332c;font:500 15px Jost,sans-serif}
+.limBar[hidden],.pubMur[hidden]{display:none}
+.limBar button{border:0;border-radius:6px;background:#22332c;color:#fff;font:600 14px Jost,sans-serif;padding:8px 14px}
+.pubMur{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#fffdf8;border-top:1px solid #e3d9c8;font:500 13px Jost,sans-serif;box-shadow:0 -6px 18px #22332c12}
+.pubMur a,.pubMur #pubLien{color:#22332c;text-decoration:none;border:0;background:none;font:inherit;text-align:left}
+.pubMur #pubX{flex:none;border:1px solid #e3d9c8;background:#fff;border-radius:999px;padding:5px 10px;font:500 12px Jost,sans-serif;color:#55635d}
+body.avecPub #zone{padding-bottom:56px}
 .mur-noces .col{background:#22332c0a;border:1px solid #b08c5033}
 .mur-noces .col h3{background:#fff;color:#22332c;font:600 22px/1.1 "Cormorant Garamond",Georgia,serif;border-radius:6px}
 .mur-noces .vide{background:#fff;color:#22332c;border:1px solid #b08c5059;border-radius:6px;box-shadow:0 12px 30px #22332c14}
@@ -74,7 +81,9 @@ l.href=/^[a-z0-9]{6,12}(\.[a-z0-9]{10,40})?$/.test(h)?"https://txvrlvcxfnylnrpdr
 </nav>
 <p class="bande" id="bandeFerme" hidden>Bacheca chiusa: tutti possono leggere, nessuno può aggiungere.</p>
 <div id="couv" hidden><div><h2 id="couvT"></h2><p id="couvN"></p></div></div>
+<p class="limBar" id="limBar" hidden><span id="limTxt" data-t="%s messaggi vi aspettano"></span><button type="button" id="limBtn">Sbloccali tutti</button></p>
 <div id="zone"><main id="mur" aria-label="NoteCork"></main></div>
+<aside class="pubMur" id="pubMur" hidden data-ok="Grazie! Il tuo messaggio è salvato, gli sposi lo vedranno presto."><button type="button" id="pubLien">💍 Pacchetto Matrimonio NoteCork: messaggi illimitati, video degli invitati, niente pubblicità</button><button type="button" id="pubX">Togli la pubblicità</button></aside>
 
 <dialog id="dlgAdd">
   <h2>Lascia un messaggio</h2>
@@ -126,10 +135,10 @@ l.href=/^[a-z0-9]{6,12}(\.[a-z0-9]{10,40})?$/.test(h)?"https://txvrlvcxfnylnrpdr
   <div class="row"><button class="btn l" data-close type="button">Chiudi</button></div>
 </dialog>
 <div id="murApp" class="murapp" hidden data-t="Aggiungi «%s» alla schermata Home" data-ios="Nel browser, tocca Condividi ⬆️ e poi «Aggiungi alla schermata Home»."><img src="../../assets/icons/icon-192.png" width="44" height="44" alt=""><p><b id="maT"></b><span id="maS">Torna ai tuoi ricordi con un tocco, come un'app.</span></p><button type="button" class="btn acc" id="maBtn">Aggiungi</button><button type="button" class="maX" id="maX" aria-label="Chiudi">✕</button></div>
-<dialog id="dlgPremium" data-pay="https://buy.stripe.com/4gM8wIfxu8YN8wvdqrcjS0i" data-merci="Grazie! Il vostro guestbook passa al pacchetto Matrimonio, ci vuole qualche secondo." data-ok="💍 Matrimonio">
+<dialog id="dlgPremium" data-pay="https://buy.stripe.com/cNi3coada3Et9AzbijcjS0o" data-merci="Grazie! Il vostro guestbook passa al pacchetto Matrimonio, ci vuole qualche secondo." data-ok="💍 Matrimonio">
   <h2>💍 Pacchetto Matrimonio</h2>
-  <ul class="prem"><li>🎬 I video degli invitati nel guestbook</li><li>♾️ Il guestbook e tutti i ricordi conservati per sempre</li><li>💳 14,99 € una sola volta, senza abbonamento</li></ul>
-  <div class="row"><button class="btn acc" id="prPayer" type="button">Scegli il pacchetto Matrimonio (14,99 €)</button></div>
+  <ul class="prem"><li>♾️ Messaggi illimitati (50 gratis)</li><li>🎬 I video degli invitati, e niente più pubblicità</li><li>💳 4,99 € invece di 14,99 € fino al 30 aprile una sola volta, senza abbonamento</li></ul>
+  <div class="row"><button class="btn acc" id="prPayer" type="button">Scegli il pacchetto Matrimonio (4,99 €)</button></div>
   <div class="row"><button class="btn l" data-close type="button">Chiudi</button></div>
 </dialog>
 <dialog id="dlgQr" data-h="Lasciateci un ricordo!" data-p="Inquadra questo codice con la fotocamera e aggiungi messaggi e foto." data-h2="Aggiungi il tuo post-it!" data-p2="Inquadra questo codice con la fotocamera e aggiungi il tuo post-it." data-bas="Senza app, senza account">
@@ -153,7 +162,7 @@ l.href=/^[a-z0-9]{6,12}(\.[a-z0-9]{10,40})?$/.test(h)?"https://txvrlvcxfnylnrpdr
 <dialog id="diapo"><div id="diapoCorps"></div><span id="diapoPos"></span><button type="button" id="diapoX" aria-label="✕">✕</button></dialog>
 <div id="toast" role="status" hidden></div>
 <script src="../../assets/compte.js?v=8"></script>
-<script src="../../assets/board.js?v=27"></script>
+<script src="../../assets/board.js?v=28"></script>
 <script src="../../assets/notif.js?v=3"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("../../sw.js").catch(()=>{}))</script>
 </body>

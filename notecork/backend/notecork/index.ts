@@ -150,6 +150,7 @@ async function mailLiens(w: { id: string; admin: string; titre: string; lang: st
   return await mail(to, L.suj.replace("%s", w.titre), html);
 }
 
+const LIMITE_GRATUIT = 50; // 20 déc 2026 : messages visibles en gratuit
 const pub = (w: Record<string, unknown>, admin: boolean) => ({ id: w.id, titre: w.titre, mode: w.mode, cols: w.cols, moder: w.moder, ferme: w.ferme, anon: w.anon, lang: w.lang, maj: w.updated_at, premium: !!w.premium, modele: w.modele || "", admin });
 const noteOut = (n: Record<string, unknown>, anon: boolean) => ({ id: n.id, t: n.t, a: anon ? "" : n.a, c: n.c, col: n.col, x: n.x, y: n.y, r: n.r, media: n.media, ok: n.ok, re: n.re, at: n.created_at });
 
@@ -239,9 +240,12 @@ Deno.serve(async (req) => {
         if (!b.maj) await sb.from("nc_walls").update({ vues: (w.vues || 0) + 1 }).eq("id", w.id);
         let q = sb.from("nc_notes").select("*").eq("wall_id", w.id).lt("signal", 3).order("id");
         if (!adm) q = q.eq("ok", true);
-        const { data: notes } = await q;
+        let { data: notes } = await q;
+        // 20 déc 2026 (Jeremy) : en gratuit, seuls les 50 premiers messages validés sont visibles ; les suivants sont gardés mais cachés
+        let caches = 0;
+        if (!w.premium && notes) { let k = 0; notes = notes.filter((n) => { if (!n.ok) return true; k++; if (k > LIMITE_GRATUIT) { caches++; return false; } return true; }); }
         const { data: coms } = await sb.from("nc_comments").select("id,note_id,a,t,created_at").eq("wall_id", w.id).order("id");
-        return out({ mur: pub(w, adm), notes: (notes || []).map((n) => noteOut(n, w.anon)), coms: (coms || []).map((c) => ({ id: c.id, n: c.note_id, a: w.anon ? "" : c.a, t: c.t })) });
+        return out({ caches, mur: pub(w, adm), notes: (notes || []).map((n) => noteOut(n, w.anon)), coms: (coms || []).map((c) => ({ id: c.id, n: c.note_id, a: w.anon ? "" : c.a, t: c.t })) });
       }
       case "upload": {
         const w = await mur(b.id); if (!w) return out({ err: "introuvable" }, 404);
@@ -282,7 +286,7 @@ Deno.serve(async (req) => {
         if (error) return out({ err: "db" }, 500);
         await touche(w.id);
         if (n.ok) enFond(notifier(w, "note", ligne(t, 100), b.moi));
-        return out({ id: data.id, cle: n.cle, ok: n.ok });
+        return out({ id: data.id, cle: n.cle, ok: n.ok, cache: !w.premium && (count || 0) >= LIMITE_GRATUIT });
       }
       case "bouger": case "modifier": case "suppr": {
         const w = await mur(b.id); if (!w) return out({ err: "introuvable" }, 404);

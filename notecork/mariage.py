@@ -250,3 +250,74 @@ def appliquer(T, MODELES, ICO):
         T[k]["pay"] = PAY[k]
         a, b, c, d, e, f = AJOUT[k]
         T[k].update(add_h=a, txt_l=b, txt_ph=c, image=e, poser=f)  # d (prénom) : on garde « facultatif »
+
+
+# 20 déc 2026 (Jeremy, 13h36-13h38) : gratuit = 50 messages visibles (les suivants sont gardés mais cachés), petite pub
+# en bas du mur, livre d'or gardé à vie. Formule Mariage = messages illimités, vidéos des invités, sans pub.
+LIMITE = 50
+OFFRE = {
+ "fr": dict(limite="Gratuit : 50 messages avec photos, livre d'or gardé à vie. Formule Mariage à 14,99 €, une seule fois : messages illimités, vidéos des invités et sans pub.",
+            pr_1="♾️ Messages illimités (50 en gratuit)", pr_2="🎬 Les vidéos des invités, et plus aucune pub",
+            faq0="Oui. Créer le livre d'or, partager le QR code et recevoir 50 messages avec photos est gratuit, et le livre d'or est gardé à vie. La formule Mariage (14,99 € une seule fois, sans abonnement) débloque les messages illimités et les vidéos des invités, et retire la pub.",
+            faq4="Oui, il est gardé à vie, même en gratuit, et vous pouvez l'exporter en PDF à tout moment pour l'imprimer ou en faire un album.",
+            lim_bar="%s messages vous attendent", lim_btn="Tout débloquer", lim_ok="Merci ! Votre message est bien enregistré, les mariés vont le découvrir.",
+            pub_txt="💍 Votre liste de mariage : idées et inspirations sur Ma liste mariage", pub_url="https://malistedemariage.fr/?src=notecork", pub_x="Retirer la pub"),
+ "en": dict(limite="Free: 50 messages with photos, guestbook kept forever. Wedding plan at $14.99, one time: unlimited messages, guest videos and no ads.",
+            pr_1="♾️ Unlimited messages (50 on the free plan)", pr_2="🎬 Your guests' videos, and no more ads",
+            faq0="Yes. Creating the guestbook, sharing the QR code and receiving 50 messages with photos is free, and the guestbook is kept forever. The Wedding plan ($14.99 one time, no subscription) unlocks unlimited messages and guest videos, and removes the ads.",
+            faq4="Yes, it is kept forever, even on the free plan, and you can export it as a PDF at any time to print it or make an album.",
+            lim_bar="%s messages are waiting for you", lim_btn="Unlock them all", lim_ok="Thank you! Your message is saved, the couple will see it soon.",
+            pub_txt="💍 NoteCork Wedding plan: unlimited messages, guest videos, no ads", pub_url="", pub_x="Remove ads"),
+ "es": dict(limite="Gratis: 50 mensajes con fotos, libro de firmas guardado para siempre. Plan Boda a 14,99 €, un solo pago: mensajes ilimitados, vídeos de los invitados y sin anuncios.",
+            pr_1="♾️ Mensajes ilimitados (50 en gratis)", pr_2="🎬 Los vídeos de los invitados, y sin anuncios",
+            faq0="Sí. Crear el libro de firmas, compartir el código QR y recibir 50 mensajes con fotos es gratis, y el libro se guarda para siempre. El plan Boda (14,99 € un solo pago, sin suscripción) desbloquea mensajes ilimitados y vídeos de los invitados, y quita los anuncios.",
+            faq4="Sí, se guarda para siempre, incluso en gratis, y puedes exportarlo en PDF en cualquier momento para imprimirlo o hacer un álbum.",
+            lim_bar="%s mensajes te esperan", lim_btn="Desbloquearlos todos", lim_ok="¡Gracias! Tu mensaje está guardado, los novios lo verán pronto.",
+            pub_txt="💍 Plan Boda NoteCork: mensajes ilimitados, vídeos de los invitados, sin anuncios", pub_url="", pub_x="Quitar anuncios"),
+ "de": dict(limite="Kostenlos: 50 Grüße mit Fotos, Gästebuch für immer gespeichert. Hochzeitspaket für 14,99 €, einmalig: unbegrenzt Grüße, Videos der Gäste und keine Werbung.",
+            pr_1="♾️ Unbegrenzt Grüße (50 kostenlos)", pr_2="🎬 Die Videos der Gäste, und keine Werbung mehr",
+            faq0="Ja. Das Gästebuch erstellen, den QR-Code teilen und 50 Grüße mit Fotos erhalten ist kostenlos, und das Gästebuch bleibt für immer gespeichert. Das Hochzeitspaket (einmalig 14,99 €, kein Abo) schaltet unbegrenzt Grüße und die Videos der Gäste frei und entfernt die Werbung.",
+            faq4="Ja, es bleibt für immer gespeichert, auch kostenlos, und ihr könnt es jederzeit als PDF exportieren, zum Drucken oder für ein Album.",
+            lim_bar="%s Grüße warten auf euch", lim_btn="Alle freischalten", lim_ok="Danke! Dein Gruß ist gespeichert, das Brautpaar sieht ihn bald.",
+            pub_txt="💍 NoteCork Hochzeitspaket: unbegrenzt Grüße, Videos der Gäste, keine Werbung", pub_url="", pub_x="Werbung entfernen"),
+ "it": dict(limite="Gratis: 50 messaggi con foto, guestbook conservato per sempre. Pacchetto Matrimonio a 14,99 €, una sola volta: messaggi illimitati, video degli invitati e niente pubblicità.",
+            pr_1="♾️ Messaggi illimitati (50 gratis)", pr_2="🎬 I video degli invitati, e niente più pubblicità",
+            faq0="Sì. Creare il guestbook, condividere il codice QR e ricevere 50 messaggi con foto è gratis, e il guestbook è conservato per sempre. Il pacchetto Matrimonio (14,99 € una sola volta, senza abbonamento) sblocca messaggi illimitati e video degli invitati e toglie la pubblicità.",
+            faq4="Sì, è conservato per sempre, anche gratis, e potete esportarlo in PDF in qualsiasi momento per stamparlo o farne un album.",
+            lim_bar="%s messaggi vi aspettano", lim_btn="Sbloccali tutti", lim_ok="Grazie! Il tuo messaggio è salvato, gli sposi lo vedranno presto.",
+            pub_txt="💍 Pacchetto Matrimonio NoteCork: messaggi illimitati, video degli invitati, niente pubblicità", pub_url="", pub_x="Togli la pubblicità"),
+ "pt": dict(limite="Grátis: 50 recados com fotos, livro guardado para sempre. Plano Casamento por R$ 74,90, pagamento único: recados ilimitados, vídeos dos convidados e sem anúncios.",
+            pr_1="♾️ Recados ilimitados (50 no grátis)", pr_2="🎬 Os vídeos dos convidados, e sem anúncios",
+            faq0="Sim. Criar o livro de mensagens, compartilhar o QR code e receber 50 recados com fotos é grátis, e o livro fica guardado para sempre. O plano Casamento (R$ 74,90 pagamento único, sem assinatura) libera recados ilimitados e vídeos dos convidados e tira os anúncios.",
+            faq4="Sim, ele fica guardado para sempre, mesmo no grátis, e você pode exportar em PDF a qualquer momento para imprimir ou fazer um álbum.",
+            lim_bar="%s recados esperam por vocês", lim_btn="Liberar todos", lim_ok="Obrigado! Seu recado está salvo, os noivos vão vê-lo em breve.",
+            pub_txt="💍 Plano Casamento NoteCork: recados ilimitados, vídeos dos convidados, sem anúncios", pub_url="", pub_x="Tirar anúncios"),
+}
+
+# Prix de lancement (Jeremy, 20 déc 2026) : 4,99 € jusqu'au 30 avril 2027 inclus, puis 14,99 €.
+# Le site est reconstruit tous les jours (article de 19h31) : il repasse tout seul à 14,99 € le 1er mai.
+import datetime as _dt
+FIN_LANCEMENT = _dt.date(2027, 4, 30)
+PRIX = {"fr": "14,99 €", "en": "$14.99", "es": "14,99 €", "de": "14,99 €", "it": "14,99 €", "pt": "R$ 74,90"}
+PROMO = {"fr": ("4,99 €", "4,99 € au lieu de 14,99 € jusqu'au 30 avril"), "en": ("$4.99", "$4.99 instead of $14.99 until April 30"),
+         "es": ("4,99 €", "4,99 € en lugar de 14,99 € hasta el 30 de abril"), "de": ("4,99 €", "4,99 € statt 14,99 € bis 30. April"),
+         "it": ("4,99 €", "4,99 € invece di 14,99 € fino al 30 aprile"), "pt": ("R$ 24,90", "R$ 24,90 em vez de R$ 74,90 até 30 de abril")}
+PAY_LANCEMENT = {"fr": "https://buy.stripe.com/7sY00cgBycaZbIH9abcjS0k", "en": "https://buy.stripe.com/eVq8wI8527UJ2873PRcjS0l",
+                 "es": "https://buy.stripe.com/6oU6oA852grf5kj1HJcjS0m", "de": "https://buy.stripe.com/00w7sEcli0shbIH867cjS0n",
+                 "it": "https://buy.stripe.com/cNi3coada3Et9AzbijcjS0o", "pt": "https://buy.stripe.com/3cI9AMetqfnb7sr5XZcjS0p"}
+
+
+def offre(T):
+    lance = _dt.date.today() <= FIN_LANCEMENT
+    for k in T:
+        o = OFFRE[k]; t = T[k]
+        t.update(limite=o["limite"], pr_1=o["pr_1"], pr_2=o["pr_2"], lim_bar=o["lim_bar"], lim_btn=o["lim_btn"], lim_ok=o["lim_ok"],
+                 pub_txt=o["pub_txt"], pub_url=o["pub_url"], pub_x=o["pub_x"], limite_n=LIMITE)
+        t["faq"] = [(t["faq"][0][0], o["faq0"])] + t["faq"][1:4] + [(t["faq"][4][0], o["faq4"])]
+        if lance:
+            court, long_ = PROMO[k]
+            t["limite"] = t["limite"].replace(PRIX[k], long_)
+            t["faq"] = [(q, r.replace(PRIX[k], long_)) for q, r in t["faq"]]
+            t["pr_3"] = t["pr_3"].replace(PRIX[k], long_)
+            t["pr_prix"] = court
+            t["pay"] = PAY_LANCEMENT[k]

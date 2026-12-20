@@ -86,7 +86,7 @@ for _k, _v in langues.EXTRA.items(): T[_k].update(_v)
 T.update(langues.T); MODELES.update(langues.MODELES)
 NOMS = langues.NOMS
 import souvenirs; souvenirs.appliquer(T, MODELES, ICONES)  # 19 déc 2026 : recentrage « mur de souvenirs »
-import mariage; mariage.appliquer(T, MODELES, ICONES)  # 20 déc 2026 : NoteCork 100 % mariage, formule Mariage 14,99 €
+import mariage; mariage.appliquer(T, MODELES, ICONES); mariage.offre(T)  # 20 déc 2026 : NoteCork 100 % mariage, formule Mariage (prix de lancement jusqu'au 30 avril)
 import articles; articles.appliquer(guides.GUIDES)  # 19 déc 2026 : vrais articles SEO
 # 20 déc 2026 (Jeremy) : on retire tous les guides qui ne parlent pas de mariage ; leurs adresses renvoient vers l'accueil
 GUIDES_RETIRES = [g for g in guides.GUIDES if g["id"] in mariage.GUIDES_HORS]
@@ -312,6 +312,13 @@ def board(k):
 .mur-noces{{--acc:#8a6a35;--bar:#22332c}}
 .mur-noces #zone,.mur-noces #mur{{background-color:#fbf8f4;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22220%22%20height%3D%22220%22%3E%3Cg%20fill%3D%22%237d9479%22%20stroke%3D%22%237d9479%22%20opacity%3D%22.13%22%3E%3Cg%20transform%3D%22rotate%28-25%2040%2070%29%22%3E%3Cpath%20d%3D%22M40%20122C42%2090%2036%2050%2042%2018%22%20fill%3D%22none%22%20stroke-width%3D%221.4%22/%3E%3Cg%20stroke%3D%22none%22%3E%3Cellipse%20cx%3D%2231%22%20cy%3D%22110%22%20rx%3D%228%22%20ry%3D%224.6%22%20transform%3D%22rotate%2830%2031%20110%29%22/%3E%3Cellipse%20cx%3D%2249%22%20cy%3D%2295%22%20rx%3D%228%22%20ry%3D%224.6%22%20transform%3D%22rotate%28-30%2049%2095%29%22/%3E%3Cellipse%20cx%3D%2231%22%20cy%3D%2280%22%20rx%3D%228%22%20ry%3D%224.6%22%20transform%3D%22rotate%2830%2031%2080%29%22/%3E%3Cellipse%20cx%3D%2249%22%20cy%3D%2265%22%20rx%3D%228%22%20ry%3D%224.6%22%20transform%3D%22rotate%28-30%2049%2065%29%22/%3E%3Cellipse%20cx%3D%2231%22%20cy%3D%2250%22%20rx%3D%228%22%20ry%3D%224.6%22%20transform%3D%22rotate%2830%2031%2050%29%22/%3E%3Cellipse%20cx%3D%2249%22%20cy%3D%2235%22%20rx%3D%228%22%20ry%3D%224.6%22%20transform%3D%22rotate%28-30%2049%2035%29%22/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%22translate%28120%20105%29%20rotate%2835%2040%2070%29%20scale%28.8%29%22%3E%3Cpath%20d%3D%22M40%20122C42%2090%2036%2050%2042%2018%22%20fill%3D%22none%22%20stroke-width%3D%221.4%22/%3E%3Cg%20stroke%3D%22none%22%3E%3Cellipse%20cx%3D%2231%22%20cy%3D%22110%22%20rx%3D%228%22%20ry%3D%224.6%22%20transform%3D%22rotate%2830%2031%20110%29%22/%3E%3Cellipse%20cx%3D%2249%22%20cy%3D%2295%22%20rx%3D%228%22%20ry%3D%224.6%22%20transform%3D%22rotate%28-30%2049%2095%29%22/%3E%3Cellipse%20cx%3D%2231%22%20cy%3D%2280%22%20rx%3D%228%22%20ry%3D%224.6%22%20transform%3D%22rotate%2830%2031%2080%29%22/%3E%3Cellipse%20cx%3D%2249%22%20cy%3D%2265%22%20rx%3D%228%22%20ry%3D%224.6%22%20transform%3D%22rotate%28-30%2049%2065%29%22/%3E%3Cellipse%20cx%3D%2231%22%20cy%3D%2250%22%20rx%3D%228%22%20ry%3D%224.6%22%20transform%3D%22rotate%2830%2031%2050%29%22/%3E%3Cellipse%20cx%3D%2249%22%20cy%3D%2235%22%20rx%3D%228%22%20ry%3D%224.6%22%20transform%3D%22rotate%28-30%2049%2035%29%22/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),radial-gradient(70% 50% at 100% 0,#e7ede3 0,transparent 70%),radial-gradient(60% 45% at 0 100%,#f6e7e1 0,transparent 70%);background-size:220px 220px,100% 100%,100% 100%;background-attachment:local,scroll,scroll}}
 .mur-noces .outils{{background:#f3eee6}}
+.limBar{{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:0;padding:10px 16px;background:#f6e7e1;color:#22332c;font:500 15px Jost,sans-serif}}
+.limBar[hidden],.pubMur[hidden]{{display:none}}
+.limBar button{{border:0;border-radius:6px;background:#22332c;color:#fff;font:600 14px Jost,sans-serif;padding:8px 14px}}
+.pubMur{{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#fffdf8;border-top:1px solid #e3d9c8;font:500 13px Jost,sans-serif;box-shadow:0 -6px 18px #22332c12}}
+.pubMur a,.pubMur #pubLien{{color:#22332c;text-decoration:none;border:0;background:none;font:inherit;text-align:left}}
+.pubMur #pubX{{flex:none;border:1px solid #e3d9c8;background:#fff;border-radius:999px;padding:5px 10px;font:500 12px Jost,sans-serif;color:#55635d}}
+body.avecPub #zone{{padding-bottom:56px}}
 .mur-noces .col{{background:#22332c0a;border:1px solid #b08c5033}}
 .mur-noces .col h3{{background:#fff;color:#22332c;font:600 22px/1.1 "Cormorant Garamond",Georgia,serif;border-radius:6px}}
 .mur-noces .vide{{background:#fff;color:#22332c;border:1px solid #b08c5059;border-radius:6px;box-shadow:0 12px 30px #22332c14}}
@@ -360,7 +367,9 @@ def board(k):
 </nav>
 <p class="bande" id="bandeFerme" hidden>{t['bande']}</p>
 <div id="couv" hidden><div><h2 id="couvT"></h2><p id="couvN"></p></div></div>
+<p class="limBar" id="limBar" hidden><span id="limTxt" data-t="{esc_attr(t['lim_bar'])}"></span><button type="button" id="limBtn">{t['lim_btn']}</button></p>
 <div id="zone"><main id="mur" aria-label="NoteCork"></main></div>
+<aside class="pubMur" id="pubMur" hidden data-ok="{esc_attr(t['lim_ok'])}">{f'<a href="{t["pub_url"]}" target="_blank" rel="noopener sponsored" id="pubLien">{t["pub_txt"]}</a>' if t['pub_url'] else f'<button type="button" id="pubLien">{t["pub_txt"]}</button>'}<button type="button" id="pubX">{t['pub_x']}</button></aside>
 
 <dialog id="dlgAdd">
   <h2>{t.get('add_h', t['add'].replace('+ ',''))}</h2>
@@ -439,7 +448,7 @@ def board(k):
 <dialog id="diapo"><div id="diapoCorps"></div><span id="diapoPos"></span><button type="button" id="diapoX" aria-label="✕">✕</button></dialog>
 <div id="toast" role="status" hidden></div>
 <script src="{'../' * (t['dir'].count('/') + 1)}assets/compte.js?v=8"></script>
-<script src="{'../' * (t['dir'].count('/') + 1)}assets/board.js?v=27"></script>
+<script src="{'../' * (t['dir'].count('/') + 1)}assets/board.js?v=28"></script>
 <script src="{'../' * (t['dir'].count('/') + 1)}assets/notif.js?v=3"></script>
 </body>
 </html>

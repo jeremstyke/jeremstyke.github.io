@@ -72,6 +72,11 @@ async function charger(force) {
     if (j.err) return;
     M = j.mur; maj = M.maj; if (!M.admin) ADMIN = "";
     badgePremium();
+    { // 20 déc 2026 (Jeremy) : gratuit = 50 messages visibles + petite pub en bas du mur ; formule Mariage = illimité, sans pub
+      const pubOk = !M.premium; $("pubMur").hidden = !pubOk; document.body.classList.toggle("avecPub", pubOk);
+      const nc = +j.caches || 0; $("limBar").hidden = !(nc > 0 && ADMIN && !M.premium);
+      if (nc > 0) $("limTxt").textContent = $("limTxt").dataset.t.replace("%s", nc);
+    }
     iconeEtNom(); themeSouv(); if (!maVu) setTimeout(montrerMurApp, 4000);
     if (window.NC_PAYE && !M.premium && !window.NC_PAYE_T) { toast(PR.dataset.merci); window.NC_PAYE_T = setInterval(() => { maj = ""; charger(true); }, 3000); setTimeout(() => clearInterval(window.NC_PAYE_T), 120000); }
     if (window.NC_PAYE && M.premium) { window.NC_PAYE = 0; clearInterval(window.NC_PAYE_T); window.NCSTAT?.("premium_ok"); toast(PR.dataset.ok); }
@@ -367,7 +372,7 @@ $("poser").onclick = async () => {
     const j = await api({ action: "ajouter", moi: window.ncEndpoint, id: ID, admin: ADMIN, t, a, c: choix, col: +$("selCol").value || 0, x, y, r: Math.round(Math.random() * 6 - 3), media });
     if (j.err) throw new Error(j.err === "trop" ? L.trop : j.err === "plein" ? L.plein : j.err === "ferme" ? L.ferme : L.err);
     cles[j.id] = j.cle; lsSet("nc_cles", cles);
-    $("dlgAdd").close(); toast(j.ok ? L.ajout : L.attente); maj = ""; await charger(true);
+    $("dlgAdd").close(); toast(j.cache ? $("pubMur").dataset.ok : j.ok ? L.ajout : L.attente); maj = ""; await charger(true);
   } catch (err) { $("apercu").textContent = err.message || L.err; $("poser").disabled = false; $("poser").textContent = $("poser").dataset.t || L.poser; }
 };
 /* commentaires */
@@ -426,6 +431,9 @@ $("maX").onclick = () => { $("murApp").hidden = true; lsSet(maCle(), 1); window.
 const PR = $("dlgPremium");
 function ouvrirPremium(src) { window.NCSTAT?.("premium_ouvrir", src); PR.showModal(); }
 $("prPayer").onclick = () => { window.NCSTAT?.("premium_payer"); lsSet("nc_premium_mur", { id: ID, admin: ADMIN, t: Date.now() }); location.href = PR.dataset.pay + "?client_reference_id=" + encodeURIComponent(ID); };
+$("limBtn").onclick = () => ouvrirPremium("caches");
+$("pubX").onclick = () => ouvrirPremium("pub");
+if ($("pubLien").tagName === "BUTTON") $("pubLien").onclick = () => ouvrirPremium("pub_lien"); else $("pubLien").addEventListener("click", () => window.NCSTAT?.("pub_clic"));
 $("fVid").addEventListener("click", (e) => { if (!M.premium) { e.preventDefault(); $("dlgAdd").close(); ouvrirPremium("video"); } });
 function badgePremium() { let b = $("badgePr"); if (M.premium && !b) { b = document.createElement("span"); b.id = "badgePr"; b.className = "badgePr"; b.textContent = PR.dataset.ok; $("titreTxt").after(b); } }
 /* 19 déc 2026 (Jeremy) : QR code à imprimer (tables d'un mariage, d'une fête...) */
