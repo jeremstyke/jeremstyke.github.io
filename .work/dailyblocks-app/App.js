@@ -1,11 +1,11 @@
 // Daily Blocks : le jeu (src/jeu.js, généré depuis le jeu web par tools/gen.py) tourne dans une WebView.
 // Pubs AdMob retirées le 20 déc 2026 : l'appli plantait au lancement avec react-native-google-mobile-ads (à réintégrer après analyse du plantage).
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { StatusBar } from "expo-status-bar";
 import * as Haptics from "expo-haptics";
 import * as StoreReview from "expo-store-review";
 import * as Notifications from "expo-notifications";
-import { View } from "react-native";
+import { View, Linking, Share } from "react-native";
 import { WebView } from "react-native-webview";
 import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
 import JEU from "./src/jeu";
@@ -35,6 +35,22 @@ async function rappels({ joue, serie, en, demander }) {
 function Ecran() {
   const i = useSafeAreaInsets();
   const web = useRef(null);
+  // Défi entre amis : lien dailyblocks://defi?s=...&p=...&n=... ouvert depuis la page jeremstyke.github.io/dailyblocks/d/
+  const pret = useRef(false), attente = useRef(null);
+  const envoieDefi = () => {
+    if (!pret.current || !attente.current || !web.current) return;
+    try {
+      const u = new URL(attente.current.replace("dailyblocks://", "https://x/"));
+      const d = { s: u.searchParams.get("s"), p: u.searchParams.get("p"), n: u.searchParams.get("n") };
+      web.current.injectJavaScript(`window.ouvreDefi&&window.ouvreDefi(${JSON.stringify(d)});true;`);
+    } catch {}
+    attente.current = null;
+  };
+  useEffect(() => {
+    Linking.getInitialURL().then((u) => { if (u && u.includes("defi")) { attente.current = u; envoieDefi(); } }).catch(() => {});
+    const s = Linking.addEventListener("url", ({ url }) => { if (url && url.includes("defi")) { attente.current = url; envoieDefi(); } });
+    return () => s.remove();
+  }, []);
   return (
     <View style={{ flex: 1, backgroundColor: "#1d0f30", paddingTop: i.top }}>
       <StatusBar style="light" />
@@ -47,6 +63,8 @@ function Ecran() {
           try {
             const d = JSON.parse(e.nativeEvent.data);
             if (d.ad) return;
+            if (d.pret) { pret.current = true; return void envoieDefi(); }
+            if (d.share) { const t = d.share.text + "\n" + d.share.url; Share.share(d.share.image ? { message: t, url: d.share.image } : { message: t }).catch(() => {}); return; }
             if (d.notif) return void rappels(d.notif);
             if (d.avis) { StoreReview.isAvailableAsync().then((o) => o && StoreReview.requestReview()).catch(() => {}); return; }
             Haptics.impactAsync(d.v >= 3 ? Haptics.ImpactFeedbackStyle.Heavy : d.v === 2 ? Haptics.ImpactFeedbackStyle.Medium : Haptics.ImpactFeedbackStyle.Light);

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Daily Blocks : un ami te défie !</title>
+<meta name="description" content="Un ami te défie sur Daily Blocks : mêmes pièces, même image cachée. Feras-tu mieux ?">
+<meta property="og:title" content="⚔️ Un ami te défie sur Daily Blocks">
+<meta property="og:description" content="Mêmes pièces, même image cachée. Feras-tu mieux ?">
+<meta property="og:image" content="https://jeremstyke.github.io/dailyblocks/icon.png">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d0f30">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;font-family:-apple-system,"SF Pro Rounded","Segoe UI",Roboto,sans-serif;color:#fff;background:radial-gradient(circle at 50% 0,#4a1f8c,#1d0f30 60%,#12082a)}
+.c{width:100%;max-width:420px;text-align:center}
+.logo{display:flex;justify-content:center;gap:8px;margin-bottom:14px}
+.logo i{width:30px;height:30px;border-radius:8px;box-shadow:inset 0 -4px 0 #0003,inset 0 3px 0 #fff6}
+h1{margin:0 0 4px;font-size:34px;font-weight:900}
+.qui{font-size:22px;font-weight:800;color:#ffd75e;margin:22px 0 6px}
+.score{font-size:76px;font-weight:900;line-height:1}
+.sous{color:#ffffffb0;font-weight:700;margin:6px 0 26px}
+.btn{display:block;width:100%;min-height:58px;border:0;border-radius:16px;font:900 19px/58px inherit;font-family:inherit;text-decoration:none;color:#4a2200;background:linear-gradient(#ffd75e,#ffbe0b);box-shadow:inset 0 -5px 0 #0002,0 10px 24px #ffbe0b44;cursor:pointer}
+.btn:focus-visible,.store:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.store{display:none;margin-top:16px;padding:16px;border-radius:16px;background:#ffffff10;color:#fff;font-weight:800;text-decoration:none}
+.store.on{display:block}
+.store small{display:block;color:#ffffffa0;font-weight:700;margin-top:4px}
+.note{margin-top:22px;color:#ffffff80;font-size:13px;font-weight:700}
+</style>
+</head>
+<body>
+<main class="c">
+  <div class="logo" aria-hidden="true"><i style="background:#ff3d63"></i><i style="background:#ffbe0b"></i><i style="background:#1fd1a5"></i><i style="background:#3b8bff"></i></div>
+  <h1>Daily Blocks</h1>
+  <p class="qui" id="qui"></p>
+  <div class="score" id="score"></div>
+  <p class="sous" id="sous"></p>
+  <a class="btn" id="go" href="#"></a>
+  <a class="store" id="store" href="https://apps.apple.com/app/id6849673246"><span id="storeT"></span><small id="storeS"></small></a>
+  <p class="note" id="note"></p>
+</main>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search);
+  var EN=(q.get("l")||navigator.language||"fr").slice(0,2)!=="fr";
+  var T=function(fr,en){return EN?en:fr};
+  document.documentElement.lang=EN?"en":"fr";
+  var s=q.get("s")||"",p=parseInt(q.get("p"),10)||0,n=(q.get("n")||"").replace(/[^\p{L}\p{N} _.\-]/gu,"").slice(0,16);
+  var ok=/^(bloc-\d{4}-\d{2}-\d{2}|libre-0\.\d{4,20})$/.test(s);
+  var qui=n||T("Un ami","A friend");
+  document.title=T("Daily Blocks : "+qui+" te défie !","Daily Blocks: "+qui+" challenges you!");
+  document.getElementById("qui").textContent="⚔️ "+qui+" "+T("te défie","challenges you");
+  document.getElementById("score").textContent=p.toLocaleString(EN?"en-US":"fr-FR");
+  document.getElementById("sous").textContent=T("points à battre. Mêmes pièces, même image cachée : feras-tu mieux ?","points to beat. Same pieces, same hidden picture: can you do better?");
+  var go=document.getElementById("go"),store=document.getElementById("store");
+  go.textContent=T("Relever le défi","Accept the challenge");
+  document.getElementById("storeT").textContent=T("Pas encore le jeu ? Télécharge Daily Blocks sur l'App Store","Don't have the game? Get Daily Blocks on the App Store");
+  document.getElementById("storeS").textContent=T("Gratuit sur iPhone et iPad. Reviens ensuite sur ce lien pour jouer le défi.","Free on iPhone and iPad. Then come back to this link to play the challenge.");
+  var ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  var app="dailyblocks://defi?s="+encodeURIComponent(s)+"&p="+p+"&n="+encodeURIComponent(n);
+  if(!ok){go.style.display="none";document.getElementById("sous").textContent=T("Ce lien de défi n'est pas valide.","This challenge link is not valid.");store.classList.add("on");return}
+  if(!ios){go.style.display="none";store.classList.add("on");document.getElementById("note").textContent=T("Daily Blocks est disponible sur iPhone et iPad : ouvre ce lien depuis ton iPhone.","Daily Blocks is available on iPhone and iPad: open this link on your iPhone.");return}
+  go.href=app;
+  go.addEventListener("click",function(){setTimeout(function(){if(!document.hidden)store.classList.add("on")},1400)});
+})();
+</script>
+</body>
+</html>
