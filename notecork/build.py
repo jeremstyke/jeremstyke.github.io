@@ -128,7 +128,7 @@ def head(t, titre, desc, url, alt, extra=""):
 <link rel="apple-touch-icon" href="{pre}assets/icons/apple-180.png">
 {MANIF_MUR.replace("LANGUE", t['lang']) if extra == "board/" else f'<link rel="manifest" href="{pre}{t[chr(100)+"ir"]}manifest.webmanifest">'}
 <meta name="theme-color" content="#2f5d50"><meta name="apple-mobile-web-app-title" content="NoteCork"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<meta property="og:image" content="{BASE}/assets/og-{t['lang'] if t['lang'] in OG else 'en'}.png"><meta property="og:image:alt" content="NoteCork"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="{BASE}/assets/og-{t['lang'] if t['lang'] in OG else 'en'}.png?v=2"><meta property="og:image:alt" content="NoteCork, {t.get('sur', 'NoteCork')}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;700;800{'&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&family=Pinyon+Script' if alt == 'home' or extra == 'board/' or extra.startswith('guides') else ''}&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{pre}assets/app.css?v=13">
@@ -586,8 +586,10 @@ Sitemap: {BASE}/sitemap.xml
 > NoteCork is a free digital wedding guestbook. The couple creates a guestbook in one click, with no account, prints the QR code for the tables, and guests leave a message, their photos and videos from their phone, with no app. Available in English, French, Spanish, German, Italian and Portuguese.
 
 - Website: {BASE}/
-- French version: {BASE}/fr/
-- Price: free (messages and photos). Optional Wedding plan $14.99 one time. No account needed to create or join a board. Optional sign-in with a 6-digit code sent by email (no password) to find your boards on every device.
+- Other languages: French {BASE}/fr/, Spanish {BASE}/es/, German {BASE}/de/, Italian {BASE}/it/, Portuguese {BASE}/pt/
+- Free plan: guestbook kept forever, 50 messages with photos shown (later messages are kept and unlocked with the Wedding plan), a small ad at the bottom of the guestbook.
+- Wedding plan: one payment per guestbook, no subscription: unlimited messages, guest videos, no ads. {'Launch price: $4.99 or 4.99 EUR until April 30, 2027, then $14.99 or 14.99 EUR.' if mariage._dt.date.today() <= mariage.FIN_LANCEMENT else 'Price: $14.99 or 14.99 EUR.'}
+- No account needed to create or join a board. Optional sign-in with a 6-digit code sent by email (no password) to find your boards on every device.
 - Works on phone, tablet and computer, in the browser. Can be installed as an app (PWA) on Android, iPhone and computer.
 - Privacy: boards are only visible to people who have the link. Data is stored in the European Union. Privacy policy: {BASE}/privacy/
 
@@ -597,9 +599,12 @@ Sitemap: {BASE}/sitemap.xml
 
 ## Main features
 
-- Free layout or columns (drag sticky notes between columns)
+- Guests need no app and no account: they scan the QR code or open the link
+- Free layout or columns (drag notes between columns)
 - Photos (10 MB), any file (15 MB), YouTube and web links, free
-- Guest videos up to 3 minutes with the Wedding plan ($14.99 or 14.99 EUR one time per guestbook, no subscription), guestbook kept forever
+- Printable QR code card for the tables, in a wedding style
+- Guest videos up to 3 minutes with the Wedding plan
+- Slideshow of all photos
 - Reactions and comments on each sticky note
 - Settings for the owner: approve sticky notes before they appear, close the board, hide names
 - Report button: a reported sticky note is hidden after several reports
