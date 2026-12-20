@@ -696,6 +696,7 @@ def idmod(k, fr_id):
     return MODELES[k][i][0]
 
 STYLE_G = """<style>
+:root{color-scheme:light}
 .gh{background:var(--bar);color:#fff;padding:22px 0 34px}.gh .logo{font:700 30px/1 Caveat,cursive;color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:10px}
 .gh h1{font:700 clamp(36px,8vw,56px)/1.05 Caveat,cursive;margin:22px 0 12px}.gh p{max-width:640px;font-size:18px;line-height:1.55;color:#e6f2ec;margin:0 0 20px}
 .cta{display:inline-flex;flex-direction:column;align-items:flex-start;background:var(--acc);color:#fff;text-decoration:none;border-radius:16px;padding:14px 22px;font-weight:800;font-size:18px;box-shadow:0 8px 20px #0003}
