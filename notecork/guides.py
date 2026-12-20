@@ -210,6 +210,26 @@ GUIDES = [
    etapes=[("Create the board", "Tap the button below and put your colleague's name in the title."), ("Send the link secretly", "By email, Teams, Slack or WhatsApp."), ("Give the board", "On the last day, share the link or show the slideshow.")],
    idees=["A retirement", "A move to a new job", "The end of an internship", "Parental leave"],
    faq=[("Can my colleague see the board before?", "Only with the link. Send it on the last day.")])),
+ # 20 déc 2026 : guide mariage (QR code sur les tables)
+ dict(id="qrcode", modele="livredor", fr=dict(
+   slug="qr-code-mariage", title="QR code mariage : le livre d'or sur les tables | NoteCork",
+   desc="Un QR code de mariage sur chaque table : les invités laissent un mot, une photo ou une vidéo depuis leur téléphone. Carte à imprimer prête, gratuit.",
+   h1="Un QR code de mariage pour le livre d'or",
+   intro="Posez un QR code sur chaque table : les invités le flashent avec leur téléphone et laissent un mot ou une photo dans votre livre d'or en ligne, sans appli ni compte.",
+   pourquoi=["Les invités participent depuis leur table", "Pas d'appli à installer, pas de compte", "Une carte QR code prête à imprimer", "Les mots et les photos gardés au même endroit"],
+   etapes=[["Créez le livre d'or", "Donnez-lui le nom des mariés."], ["Imprimez la carte QR code", "Une par table, ou une à l'entrée."], ["Lisez les messages", "Pendant la soirée ou le lendemain, et exportez-les en PDF."]],
+   idees=["Une carte QR code dans chaque marque-place", "Un panneau à l'entrée de la salle", "Le QR code au dos du menu", "Le lien dans le message de remerciement"],
+   faq=[["Faut-il une appli pour lire le QR code ?", "Non, l'appareil photo du téléphone suffit."], ["Le QR code expire-t-il ?", "Non, il mène toujours à votre livre d'or."]]),
+  en=dict(
+   slug="wedding-qr-code", title="Wedding QR code for your guestbook | NoteCork",
+   desc="A wedding QR code on every table: guests leave a note, a photo or a video from their phone. Ready-to-print card, free.",
+   h1="A wedding QR code for your guestbook",
+   intro="Put a QR code on every table: guests scan it with their phone and leave a note or a photo in your online guestbook, no app or account.",
+   pourquoi=["Guests join from their table", "No app, no account", "A ready-to-print QR code card", "Notes and photos kept in one place"],
+   etapes=[["Create the guestbook", "Name it after the couple."], ["Print the QR code card", "One per table, or one at the entrance."], ["Read the messages", "During the party or the day after, and export them to PDF."]],
+   idees=["A QR code card in every place card", "A sign at the entrance", "The QR code on the back of the menu", "The link in your thank-you message"],
+   faq=[["Do guests need an app to scan it?", "No, the phone camera is enough."], ["Does the QR code expire?", "No, it always opens your guestbook."]])),
+
 ]
 
 # Textes communs des pages guides

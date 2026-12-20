@@ -251,3 +251,97 @@ def appliquer(GUIDES):
         for k in ("fr", "en"):
             a = ARTICLES.get((g["id"], k))
             if a: g[k].update(a)
+
+# 20 déc 2026 : QR code de mariage (guide qrcode), article original
+ARTICLES[("qrcode", "fr")] = dict(
+ title="QR code mariage : le livre d'or sur les tables, idées et carte à imprimer | NoteCork",
+ desc="Comment utiliser un QR code au mariage pour le livre d'or : où le placer, quoi écrire sur la carte, 30 idées de phrases et une carte à imprimer prête, gratuite.",
+ h1="QR code de mariage : le livre d'or sur chaque table",
+ intro="Un petit carré imprimé sur la table, et chaque invité peut laisser un mot, une photo ou une vidéo aux mariés depuis son téléphone. Voici comment bien utiliser le QR code de mariage pour le livre d'or : où le poser, quoi écrire à côté, comment l'imprimer, et des idées de phrases pour donner envie de participer.",
+ faq=[("Comment faire un QR code pour un livre d'or de mariage ?", "Créez votre livre d'or en ligne sur NoteCork, puis touchez « QR code » : une carte aux couleurs du mariage, avec le nom des mariés et le QR code, est prête à imprimer. Le QR code mène directement à votre livre d'or."),
+      ("Les invités doivent-ils télécharger une appli ?", "Non. Ils ouvrent l'appareil photo de leur téléphone, visent le carré et touchent le lien qui apparaît. Le livre d'or s'ouvre dans le navigateur, sans compte ni mot de passe."),
+      ("Où placer le QR code le jour du mariage ?", "Sur chaque table, dans un petit cadre ou glissé dans le marque-place, et une fois à l'entrée ou près du bar. Les tables restent le meilleur endroit : c'est là que les invités ont le temps d'écrire."),
+      ("Les messages laissés par QR code sont-ils publics ?", "Non. Seules les personnes qui ont le lien ou le QR code peuvent voir le livre d'or. Vous pouvez aussi choisir de valider chaque message avant qu'il s'affiche."),
+      ("Peut-on garder le livre d'or après le mariage ?", "Oui. Le livre d'or est gardé à vie, même en gratuit, et vous pouvez l'exporter en PDF pour l'imprimer ou en faire un album.")],
+ article=[
+  ("Pourquoi un QR code pour le livre d'or ?", """
+<p>Le livre d'or papier posé sur une table à l'entrée a un problème que beaucoup de mariés découvrent le lendemain : il reste souvent à moitié vide. Les invités passent devant en arrivant, ils n'ont pas encore d'idée, il y a la queue, et ils se disent qu'ils reviendront plus tard. Puis la soirée passe.</p>
+<p>Le QR code renverse la situation. Au lieu d'attendre que les invités aillent au livre d'or, c'est le livre d'or qui vient à eux, à leur table, au moment où ils ont le temps : entre deux plats, pendant les discours, au dessert. Chacun écrit depuis son propre téléphone, sans attendre son tour, et peut ajouter une photo prise dans la journée.</p>
+<p>Autre avantage : les invités qui écrivent mal ou qui sont timides devant une page blanche se lancent plus facilement sur un écran. Et les messages arrivent tous au même endroit, lisibles, classés, prêts à être relus. Pour les mariés, c'est l'assurance de retrouver des dizaines de petits mots au lieu de quelques signatures.</p>
+<p>Le QR code ne remplace pas forcément le livre papier. Beaucoup de couples gardent un joli carnet à l'entrée pour ceux qui aiment écrire à la main, et ajoutent un QR code sur chaque table pour tous les autres. Les deux se complètent très bien.</p>"""),
+  ("Où placer le QR code le jour J", """
+<p>L'endroit compte autant que le QR code lui-même. Un carré caché derrière un bouquet ne sera jamais flashé. Voici les emplacements qui marchent le mieux.</p>
+<ul>
+<li><b>Sur chaque table</b>, dans un petit cadre doré ou sur un chevalet. C'est l'emplacement le plus efficace, parce que les invités y restent longtemps assis.</li>
+<li><b>Dans le marque-place</b> : une petite carte glissée sous la serviette ou à côté du prénom de chaque invité. Personne ne peut la manquer.</li>
+<li><b>Au dos du menu</b> : les invités le lisent forcément, et le QR code y trouve naturellement sa place.</li>
+<li><b>À l'entrée de la salle ou près du bar</b>, sur un panneau plus grand, pour ceux qui attendent pendant le vin d'honneur.</li>
+<li><b>Près de la table des photos</b>, si vous avez un coin photo ou un photobooth : c'est le moment idéal pour partager une photo dans le livre d'or.</li>
+<li><b>Dans le message de remerciement</b> envoyé après le mariage, pour les invités qui n'ont pas eu le temps d'écrire pendant la fête et pour ceux qui n'ont pas pu venir.</li>
+</ul>
+<p>Un conseil : demandez aux témoins de rappeler l'existence du livre d'or au moment du dessert ou juste après les discours. Une phrase au micro suffit, et c'est souvent à ce moment-là que les plus beaux messages arrivent.</p>"""),
+  ("Quoi écrire à côté du QR code : 30 idées de phrases", """
+<p>Un QR code seul ne dit pas ce qu'il cache. Une petite phrase à côté donne envie de le flasher et explique quoi faire. Choisissez le ton qui vous ressemble.</p>
+<h3>Phrases simples et claires</h3>
+<ul>
+<li>Laissez-nous un petit mot !</li>
+<li>Flashez-moi pour signer notre livre d'or.</li>
+<li>Un mot, une photo, un souvenir : c'est par ici.</li>
+<li>Notre livre d'or est dans votre téléphone.</li>
+<li>Visez le carré avec votre appareil photo, et écrivez-nous.</li>
+<li>Partagez vos photos de la journée avec nous.</li>
+<li>Votre message compte pour nous, laissez-le ici.</li>
+<li>Signez notre livre d'or sans quitter votre chaise.</li>
+<li>Un petit mot pour les mariés ? Scannez ici.</li>
+<li>Vos photos et vos mots, tous au même endroit.</li>
+</ul>
+<h3>Phrases tendres</h3>
+<ul>
+<li>Vos mots resteront avec nous pour toujours.</li>
+<li>Aidez-nous à garder ce jour en mémoire.</li>
+<li>Un souvenir, un vœu, un conseil : on lira tout, promis.</li>
+<li>Écrivez-nous ce que vous nous souhaitez pour la suite.</li>
+<li>Laissez une trace de ce beau jour dans notre histoire.</li>
+<li>Dans quelques années, on relira vos messages avec émotion.</li>
+<li>Merci d'être là. Racontez-nous votre plus beau moment de la journée.</li>
+<li>Chaque mot sera un trésor pour nous.</li>
+<li>Votre présence est notre plus beau cadeau, votre message sera le deuxième.</li>
+<li>Partagez votre souvenir préféré avec nous.</li>
+</ul>
+<h3>Phrases drôles</h3>
+<ul>
+<li>Ce carré ne mord pas. Flashez-le.</li>
+<li>Pas de stylo ? Pas d'excuse !</li>
+<li>Votre téléphone sert enfin à quelque chose de beau.</li>
+<li>Promis, on ne corrigera pas les fautes.</li>
+<li>Conseils conjugaux bienvenus, même les mauvais.</li>
+<li>Photos floues acceptées, surtout après minuit.</li>
+<li>Scannez avant le dessert, après on ne garantit rien.</li>
+<li>Le seul livre d'or où on peut écrire en dansant.</li>
+<li>Vos pronostics pour nos 10 ans de mariage ? On les garde précieusement.</li>
+<li>Livre d'or 2.0 : même mamie peut le faire !</li>
+</ul>
+<p>Pour aller plus loin, notre guide <a href="../livre-d-or-mariage-en-ligne/">livre d'or de mariage en ligne</a> propose aussi des idées de messages à donner aux invités qui sèchent devant leur écran.</p>"""),
+  ("Créer et imprimer la carte QR code", """
+<p>Avec NoteCork, tout se fait en quelques minutes depuis votre téléphone ou votre ordinateur.</p>
+<ul>
+<li><b>Créez le livre d'or</b> depuis l'<a href="/fr/">accueil de NoteCork</a> et donnez-lui le nom des mariés. Aucun compte n'est obligatoire.</li>
+<li><b>Touchez « QR code »</b> : une carte prête à imprimer apparaît, aux couleurs d'un faire-part de mariage, avec vos prénoms, une petite phrase et le QR code.</li>
+<li><b>Téléchargez-la</b> et imprimez-la chez vous ou chez un imprimeur, en autant d'exemplaires que de tables.</li>
+<li><b>Gardez le lien de gestion</b> que vous recevez à la création : il vous permet de valider les messages, de changer les réglages et d'exporter le livre d'or.</li>
+</ul>
+<h3>Les bons réflexes pour l'impression</h3>
+<ul>
+<li>Ne réduisez pas trop le QR code : un carré bien visible se lit tout de suite, même dans une salle un peu sombre.</li>
+<li>Gardez un fort contraste : un QR code foncé sur fond clair se lit beaucoup mieux qu'un dessin pastel sur fond doré.</li>
+<li>Évitez le papier très brillant, qui fait des reflets sous les lumières de la salle.</li>
+<li>Testez une carte imprimée avec plusieurs téléphones avant d'imprimer toute la série.</li>
+<li>Ajoutez une petite ligne pour les moins habitués : « Ouvrez l'appareil photo et visez le carré ».</li>
+</ul>"""),
+  ("Pendant et après le mariage", """
+<p>Le soir même, vous pouvez jeter un œil aux premiers messages depuis votre téléphone, ou laisser la surprise pour le lendemain. Beaucoup de couples aiment projeter le livre d'or en diaporama pendant la soirée : chaque nouveau message apparaît à l'écran, et cela encourage les autres invités à participer.</p>
+<p>Si vous préférez garder le contrôle, activez la validation des messages : rien ne s'affiche tant que vous n'avez pas accepté. C'est utile pour les grands mariages, où tout le monde ne se connaît pas.</p>
+<p>Après la fête, le QR code continue de marcher. Les invités qui rentrent tard peuvent écrire le lendemain, et le lien peut être ajouté à votre message de remerciement. Les proches qui n'ont pas pu venir, comme un grand-parent malade ou un ami à l'étranger, peuvent eux aussi laisser un mot.</p>
+<p>Enfin, pensez au souvenir. Le livre d'or est gardé à vie, même en gratuit, et vous pouvez l'exporter en PDF pour l'imprimer et le relier, à côté de l'album photo. Si vous voulez aussi recevoir les vidéos des invités, ou plus de 50 messages, la formule Mariage les débloque en une seule fois, sans abonnement.</p>
+<p>Un QR code, une jolie carte et une phrase qui donne envie : il n'en faut pas plus pour que votre livre d'or se remplisse de vrais souvenirs.</p>"""),
+ ])

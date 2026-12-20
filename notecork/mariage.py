@@ -231,7 +231,7 @@ PHOTOS = {
  "anneaux": ("Deux alliances en or entrelacées", "Two interlocked gold wedding rings"),
 }
 # photo d'en-tête puis photo au milieu de l'article, par guide (sinon : invites puis alliances)
-PHOTOS_GUIDE = {"livredor": ("invites", "alliances")}
+PHOTOS_GUIDE = {"livredor": ("invites", "alliances"), "qrcode": ("anneaux", "invites")}
 
 
 # 20 déc 2026 : fenêtre « ajouter un mot » plus simple et plus jolie
