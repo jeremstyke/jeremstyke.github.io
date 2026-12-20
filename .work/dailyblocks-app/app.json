@@ -41,6 +41,12 @@
         {
           "userTrackingPermission": "Cela permet d'afficher des pubs plus adaptées. Le jeu reste gratuit grâce à la pub."
         }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/icon.png"
+        }
       ]
     ]
   }
