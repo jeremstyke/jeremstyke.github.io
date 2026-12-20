@@ -1,5 +1,5 @@
 // Daily Blocks : le jeu (src/jeu.js, généré depuis le jeu web par tools/gen.py) tourne dans une WebView.
-// Pubs AdMob (20 déc 2026, 1.2) : bannière en bas et vidéo avec récompense (une bombe) quand le joueur est bloqué.
+// Pubs AdMob (20 déc 2026, 1.1) : bannière en bas et vidéo avec récompense (une bombe) quand le joueur est bloqué.
 import { useEffect, useRef, useState } from "react";
 import mobileAds, { AdEventType, AdsConsent, BannerAd, BannerAdSize, InterstitialAd, RewardedAd, RewardedAdEventType, TestIds } from "react-native-google-mobile-ads";
 import { getTrackingPermissionsAsync, requestTrackingPermissionsAsync } from "expo-tracking-transparency";
