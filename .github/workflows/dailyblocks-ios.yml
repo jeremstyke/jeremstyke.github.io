@@ -62,6 +62,10 @@ jobs:
       - run: npm ci
       - name: Lier le projet Expo
         run: npx --yes eas-cli@28.3.1 init --non-interactive --force
+      - name: Capacités Apple (Game Center, iCloud)
+        run: |
+          python3 -m pip install --quiet pyjwt cryptography 2>/dev/null || python3 -m pip install --quiet --break-system-packages pyjwt cryptography
+          python3 tools/capacites.py
       - name: Certificats Apple (créés la première fois, gardés ensuite chez Expo)
         run: |
           python3 -m pip install --quiet pexpect 2>/dev/null || python3 -m pip install --quiet --break-system-packages pexpect
