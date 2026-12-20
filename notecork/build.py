@@ -86,6 +86,7 @@ for _k, _v in langues.EXTRA.items(): T[_k].update(_v)
 T.update(langues.T); MODELES.update(langues.MODELES)
 NOMS = langues.NOMS
 import souvenirs; souvenirs.appliquer(T, MODELES, ICONES)  # 19 déc 2026 : recentrage « mur de souvenirs »
+import mariage; mariage.appliquer(T, MODELES, ICONES)  # 20 déc 2026 : NoteCork 100 % mariage, formule Mariage 14,99 €
 import articles; articles.appliquer(guides.GUIDES)  # 19 déc 2026 : vrais articles SEO
 def esc_attr(x): return _h.escape(x, quote=True)
 
@@ -124,7 +125,7 @@ def head(t, titre, desc, url, alt, extra=""):
 <meta name="theme-color" content="#2f5d50"><meta name="apple-mobile-web-app-title" content="NoteCork"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta property="og:image" content="{BASE}/assets/og-{t['lang'] if t['lang'] in OG else 'en'}.png"><meta property="og:image:alt" content="NoteCork"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;700;800{'&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&family=Pinyon+Script' if alt == 'home' else ''}&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{pre}assets/app.css?v=13">
 <script src="{pre}assets/stat.js?v=1"></script>
 {('<script>window.NC_I18N=' + json.dumps(langues.JS[t['lang']], ensure_ascii=False) + '</script>') if t['lang'] in langues.JS else ''}
@@ -134,88 +135,108 @@ def head(t, titre, desc, url, alt, extra=""):
 def accueil(k):
     t = T[k]; up = "../" * t["dir"].count("/")
     url = f"{BASE}/{t['dir']}"; alt = "home"
-    mods = "".join(f'<button type="button" class="mod{' plus' if i >= 6 else ''}" data-m="{i}" style="background:{COUL[m[6]]}"><i class="ico" aria-hidden="true">{ICONES.get(m[0], "📌")}</i><b>{m[1]}</b><span>{m[2]}</span></button>' for i, m in enumerate(MODELES[k]))
+    mods = "".join(f'<button type="button" class="mod{' plus' if i >= mariage.NB else ''}" data-m="{i}"><i class="ico" aria-hidden="true">{ICONES.get(m[0], "📌")}</i><b>{m[1]}</b><span>{m[2]}</span></button>' for i, m in enumerate(MODELES[k]))
     faq_ld = json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":r}} for q, r in t["faq"]]}, ensure_ascii=False)
     app_ld = json.dumps({"@context":"https://schema.org","@type":"WebApplication","name":"NoteCork","url":url,"applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":k,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":t["desc"]}, ensure_ascii=False)
-    return head(t, t["title"], t["desc"], url, alt) + f"""<body>
+    branche = '<svg class="brin" viewBox="0 0 120 300" aria-hidden="true"><path d="M60 298C58 230 66 160 52 90 46 60 50 30 62 4" fill="none" stroke="currentColor" stroke-width="2"/>' + "".join(f'<ellipse cx="{60 + (16 if j % 2 else -16)}" cy="{280 - j * 26}" rx="{15 - j * .7:.1f}" ry="{9 - j * .35:.1f}" transform="rotate({-28 if j % 2 else 28} {60 + (16 if j % 2 else -16)} {280 - j * 26})" fill="currentColor" opacity="{.55 + (j % 3) * .15:.2f}"/>' for j in range(11)) + '</svg>'
+    notes = "".join(f'<figure class="carte c{i}"><blockquote>{m}</blockquote><figcaption>{n}</figcaption></figure>' for i, (m, n) in enumerate(t["ex"]))
+    return head(t, t["title"], t["desc"], url, alt) + f"""<body class="noces">
 <style>
-.hero{{background:var(--bar);color:#fff;padding:22px 0 44px}}
-.nav{{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}}
-.nav .logo{{font:700 34px/1 Caveat,cursive;color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}}
-.nav{{gap:8px;flex-wrap:wrap}}
-.bann{{display:flex;align-items:center;gap:10px;background:#fff;color:#1f2a26;border-radius:14px;padding:10px 8px 10px 12px;margin-bottom:16px;box-shadow:0 6px 18px #0003}}
-.bann[hidden]{{display:none}}
-.limite{{margin:-6px 0 14px;font-size:14px;opacity:.85}}
-.instal{{display:inline-flex;align-items:center;gap:12px;margin:0 0 22px;padding:8px 18px 8px 8px;border:0;border-radius:18px;background:#fff;color:#1d2b26;font:inherit;text-align:left;cursor:pointer;box-shadow:0 8px 20px #0003;transition:transform .15s}}
-.instal:hover{{transform:translateY(-2px)}}.instal img{{border-radius:11px;flex:none}}
-.instal span{{display:flex;flex-direction:column;line-height:1.2}}.instal b{{font-size:16px}}.instal small{{font-size:13px;color:#5b6b65;font-weight:600}}
-.instal i{{font-style:normal;margin-left:6px;width:30px;height:30px;border-radius:50%;background:#2f5d50;color:#fff;display:grid;place-items:center;font-weight:800}}.bann img{{border-radius:9px;flex:none}}.bann p{{margin:0;flex:1;font-size:14px;line-height:1.3;color:#1f2a26;opacity:1}}.bann p b{{color:#1f2a26}}.instal[hidden]{{display:none}}
-.bann .bi{{border:0;border-radius:10px;background:var(--bar);color:#fff;font-weight:800;padding:9px 14px;font-size:14px}}
-.bann .bx{{border:0;background:none;font-size:16px;min-width:36px;min-height:36px;color:#55605b}}
-@media (max-width:440px){{.nav .logo{{font-size:30px;flex:1 0 100%;margin-bottom:4px}}.lgs div{{left:0;right:auto}}}}
-.inst{{border:0;border-radius:10px;min-height:40px;padding:0 14px;font-weight:800;background:#fff;color:var(--bar)}}
-#ios{{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:var(--bg);color:var(--ink);border-radius:16px;padding:14px 44px 14px 16px;box-shadow:0 12px 30px #0005;font-size:15px}}
-#ios button{{position:absolute;top:6px;right:6px;border:0;background:none;min-width:40px;min-height:40px;font-size:16px}}
-.nav a.lg{{color:#fff;font-weight:700;font-size:14px}}
-.hero h1{{font:700 clamp(40px,7vw,64px)/1 Caveat,cursive;margin:0 0 12px;max-width:760px}}
-.hero .lead{{font-size:18px;max-width:600px;margin:0 0 20px;opacity:.93}}
-.mail{{max-width:520px;margin:0 0 24px}}
-.mail[hidden]{{display:none}}
-.mail input{{border:0;background:#fff;color:#1d2b26}}
-.mail input::placeholder{{color:#6b7a74;opacity:1}}
-.lgs{{position:relative}}.lgs summary{{list-style:none;cursor:pointer;color:#fff;font-weight:700;font-size:14px;padding:8px 10px;border:2px solid #ffffff66;border-radius:10px}}
+:root{{color-scheme:light}}
+.noces{{--iv:#fbf8f4;--en:#22332c;--sa:#7d9479;--ro:#ecd6cd;--or:#b08c50;--pa:#fff;background:var(--iv);color:var(--en);font-family:Jost,Nunito,system-ui,sans-serif}}
+.noces h1,.noces h2,.noces h3,.noces summary{{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:-.01em}}
+.hero{{position:relative;overflow:hidden;padding:22px 0 56px;background:radial-gradient(120% 80% at 100% 0,#e7ede3 0,transparent 60%),radial-gradient(90% 70% at 0 100%,#f6e7e1 0,transparent 55%)}}
+.nav{{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:30px}}
+.nav .logo{{font:600 30px/1 "Cormorant Garamond",Georgia,serif;color:var(--en);text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}}
+.nav .logo img{{border-radius:10px}}
+.lgs{{position:relative}}.lgs summary{{list-style:none;cursor:pointer;color:var(--en);font:500 14px Jost,sans-serif;padding:8px 12px;border:1px solid #22332c33;border-radius:999px}}
 .lgs summary::-webkit-details-marker{{display:none}}
-.lgs div{{position:absolute;right:0;top:110%;z-index:70;background:#fff;border-radius:12px;box-shadow:0 10px 24px #0005;padding:6px;min-width:150px}}
-.lgs div a{{display:block;padding:9px 12px;color:#1d2b26;text-decoration:none;font-weight:700;border-radius:8px}}
-.lgs div a[aria-current]{{background:#e7f0ec}}
-.hero h2{{font:700 30px/1.1 Caveat,cursive;margin:0 0 12px}}
-.mods:not(.tout) .plus{{display:none}}
-.mod b{{overflow-wrap:anywhere;hyphens:auto}}
-.voirPlus{{margin-top:14px;border:2px solid #ffffff88;background:none;color:#fff;border-radius:10px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}}
-.mods{{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}}
-.mod .ico{{display:block;font-style:normal;font-size:30px;line-height:1;margin-bottom:8px}}
-.mod{{border:0;border-radius:6px 6px 16px 6px;min-height:124px;padding:16px 14px;text-align:left;color:#2a1d12;box-shadow:0 8px 16px #0004;transition:transform .15s;position:relative}}
-.mod::before{{content:"";position:absolute;top:-6px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a73,#c4281a)}}
-.mod:hover{{transform:rotate(-1.5deg) translateY(-2px)}}
-.mod b{{display:block;font:700 26px/1.05 Caveat,cursive;margin-bottom:6px}}
-.mod span{{font-size:14px}}
-#etat{{min-height:24px;margin:14px 0 0;font-weight:700}}
-#mes{{margin-top:26px}}
-#mes h2{{margin-bottom:8px}}
-#mes ul{{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}}
-#mes li{{display:inline-flex;align-items:center;background:#ffffff22;border-radius:10px}}
-#mes .x{{border:0;background:none;color:#fff;cursor:pointer;padding:8px 10px 8px 2px;font-size:15px;opacity:.8}}
-#mes a{{display:inline-block;border-radius:10px;padding:8px 12px;color:#fff;text-decoration:none;font-weight:700}}
-section.s{{padding:44px 0;border-bottom:1px solid var(--line)}}
-section.s h2{{font:700 40px/1.05 Caveat,cursive;margin:0 0 18px}}
-.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}}
-.grid div{{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}}
-.grid h3{{margin:0 0 6px;font-size:18px}}
-.grid p{{margin:0}}
-details{{border-bottom:1px solid var(--line);padding:12px 0}}
-summary{{font-weight:800;cursor:pointer}}
-details p{{margin:8px 0 0;max-width:70ch}}
+.lgs div{{position:absolute;right:0;top:110%;z-index:70;background:#fff;border-radius:12px;box-shadow:0 10px 24px #0002;padding:6px;min-width:150px}}
+.lgs div a{{display:block;padding:9px 12px;color:var(--en);text-decoration:none;font-weight:500;border-radius:8px}}.lgs div a[aria-current]{{background:#eef2ec}}
+.bann,.instal{{display:none!important}}
+.duo{{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}}
+.sur{{font:400 clamp(30px,4.4vw,42px)/1 "Pinyon Script",cursive;color:var(--or);margin:0 0 10px}}
+.hero h1{{font-size:clamp(38px,5.6vw,66px);line-height:1.02;margin:0 0 18px;max-width:15ch;font-weight:500}}
+.hero .lead{{font-size:18px;line-height:1.6;max-width:46ch;margin:0 0 26px;color:#3d4d46}}
+.mail{{max-width:440px;margin:0}}.mail[hidden]{{display:none}}
+.mail input{{border:1px solid #22332c2e;background:#fff;color:var(--en);border-radius:999px;padding:12px 18px;font-family:Jost,sans-serif}}
+.mail input::placeholder{{color:#6c7a73;opacity:1}}
+.table{{position:relative;min-height:430px}}
+.brin{{position:absolute;color:var(--sa);width:96px;height:auto;pointer-events:none}}
+.table .brin{{right:-6px;top:-30px;transform:rotate(18deg)}}
+.carte{{position:absolute;margin:0;width:min(78%,300px);background:var(--pa);padding:26px 24px 18px;box-shadow:0 1px 0 #0000000a,0 18px 40px #22332c1f;border-radius:4px}}
+.carte::before{{content:"";position:absolute;inset:8px;border:1px solid #b08c5059;border-radius:2px;pointer-events:none}}
+.carte::after{{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f3dfa9,#a9853f);box-shadow:0 2px 3px #0003}}
+.carte blockquote{{margin:0;font:600 23px/1.2 Caveat,cursive;color:#2c3a33}}
+.carte figcaption{{margin-top:10px;font:italic 500 16px "Cormorant Garamond",serif;color:var(--or)}}
+.c0{{left:0;top:10px;transform:rotate(-4deg)}}.c1{{right:4%;top:150px;transform:rotate(3deg);background:#fdf3ef}}.c2{{left:8%;top:282px;transform:rotate(-1.5deg)}}
+.choix{{margin-top:54px;text-align:center}}
+.choix h2{{font-size:clamp(32px,4vw,44px);margin:0 0 6px;font-weight:500}}
+.limite{{margin:0 auto 26px;font-size:15px;max-width:60ch;color:#4c5b54}}
+.mods{{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;text-align:center}}
+.mods .plus{{display:none}}
+.mod{{display:flex;flex-direction:column;align-items:center;position:relative;border:0;background:var(--pa)!important;border-radius:3px;min-height:170px;padding:26px 18px 22px;color:var(--en);box-shadow:0 10px 30px #22332c14;transition:transform .2s,box-shadow .2s}}
+.mod::before{{content:"";position:absolute;inset:7px;border:1px solid #b08c5066;pointer-events:none}}
+.mod:hover{{transform:translateY(-3px);box-shadow:0 16px 36px #22332c24}}
+.mod .ico{{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 12px;border-radius:50%;background:#eef2ec;font-style:normal;font-size:24px}}
+.mod b{{display:block;font:600 25px/1.1 "Cormorant Garamond",serif;margin-bottom:6px;overflow-wrap:anywhere;hyphens:auto}}
+.mod span{{font-size:14px;color:#55635d;line-height:1.45}}
+#etat{{min-height:24px;margin:16px 0 0;font-weight:500}}
+#mes{{margin-top:30px;text-align:center}}#mes h2{{font-size:28px;margin:0 0 10px}}
+#mes ul{{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}}
+#mes li{{display:inline-flex;align-items:center;background:#fff;border:1px solid #22332c1f;border-radius:999px}}
+#mes a{{display:inline-block;padding:8px 6px 8px 14px;color:var(--en);text-decoration:none;font-weight:500}}
+#mes .x{{border:0;background:none;color:var(--en);cursor:pointer;padding:8px 12px 8px 4px;font-size:14px;opacity:.6}}
+section.s{{padding:70px 0}}
+section.s h2{{font-size:clamp(32px,4vw,46px);font-weight:500;margin:0 0 28px;text-align:center}}
+.etapes{{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:34px;counter-reset:e}}
+.etapes li{{counter-increment:e;text-align:center}}
+.etapes li::before{{content:counter(e);display:block;font:italic 500 54px/1 "Cormorant Garamond",serif;color:var(--or);margin-bottom:10px}}
+.etapes h3,.atouts h3{{font-size:25px;margin:0 0 8px}}.etapes p,.atouts p{{margin:0;color:#4c5b54;line-height:1.6}}
+.vert{{background:var(--en);color:#f3efe8}}.vert h2{{color:#fff}}
+.atouts{{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid #ffffff26}}
+.atouts div{{padding:26px 28px;border-bottom:1px solid #ffffff26}}.atouts div:nth-child(odd){{border-right:1px solid #ffffff26}}
+.vert .atouts p{{color:#cfd8d2}}.vert .atouts h3{{color:#fff}}
+.faq{{max-width:760px;margin:0 auto}}
+.faq details{{border-bottom:1px solid #22332c1f;padding:16px 0}}
+.faq summary{{font-size:22px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}}
+.faq summary::-webkit-details-marker{{display:none}}.faq summary::after{{content:"+";color:var(--or);font-size:26px;line-height:1}}
+.faq details[open] summary::after{{content:"−"}}
+.faq details p{{margin:10px 0 0;color:#4c5b54;line-height:1.65}}
+.noces footer.pied{{opacity:1;color:#5b6862}}.noces footer.pied a{{color:var(--en)}}
+.noces :focus-visible{{outline:2px solid var(--or);outline-offset:3px}}
+body.noces .compteB{{color:var(--en);margin:14px auto 0;font-weight:500;opacity:.75}}
+#ios{{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:#fff;color:var(--en);border-radius:16px;padding:14px 44px 14px 16px;box-shadow:0 12px 30px #0003;font-size:15px}}
+#ios button{{position:absolute;top:6px;right:6px;border:0;background:none;min-width:40px;min-height:40px;font-size:16px}}
+@media (max-width:860px){{.duo{{grid-template-columns:1fr;gap:20px}}.table{{min-height:330px;max-width:460px}}.c1{{top:150px}}.c2{{top:250px}}.carte blockquote{{font-size:21px}}.table .brin{{width:70px;top:-10px}}.mods{{grid-template-columns:repeat(2,1fr);gap:12px}}.etapes{{grid-template-columns:1fr;gap:26px}}.atouts{{grid-template-columns:1fr}}.atouts div:nth-child(odd){{border-right:0}}section.s{{padding:50px 0}}}}
+@media (max-width:440px){{.nav .logo{{font-size:26px}}.mod{{min-height:150px;padding:22px 10px 16px}}.mod b{{font-size:21px}}.mod span{{font-size:13px}}.carte{{width:84%;padding:20px 18px 14px}}.c2{{display:none}}.table{{min-height:290px}}.c1{{top:140px}}}}
+@media (prefers-reduced-motion:reduce){{.mod{{transition:none}}}}
 </style>
 <header class="hero"><div class="wrap">
 <div class="bann" id="bann" hidden><img src="{up}assets/icons/icon-64.png" width="36" height="36" alt=""><p>{t['bann']}</p><button type="button" class="bi" id="bannOk">{t['bann_btn']}</button><button type="button" class="bx" id="bannX" aria-label="{t['fermer']}">✕</button></div>
-<nav class="nav"><a class="logo" href="./"><img src="{up}assets/icons/icon-64.png" width="40" height="40" alt="">NoteCork</a>{choix_langue(t, up)}</nav>
+<nav class="nav"><a class="logo" href="./"><img src="{up}assets/icons/icon-64.png" width="38" height="38" alt="">NoteCork</a>{choix_langue(t, up)}</nav>
+<div class="duo"><div>
+<p class="sur">{t['sur']}</p>
 <h1>{t['h1']}</h1>
 <p class="lead">{t['lead']}</p>
-<button type="button" class="instal" id="instal" hidden aria-label="{t['instal']}"><img src="{up}assets/icons/icon-64.png" width="40" height="40" alt=""><span><b>{t['inst_b']}</b><small>{t['inst_s']}</small></span><i aria-hidden="true">↓</i></button>
+<button type="button" class="instal" id="instal" hidden aria-label="{t['instal']}"></button>
 <div class="mail"><input type="email" id="email" autocomplete="email" placeholder="{t['mail_ph']}" aria-label="{t['mail_ph']}"></div>
+</div>
+<div class="table" aria-hidden="true">{branche}{notes}</div></div>
+<div class="choix">
 <h2>{t['choisir']}</h2>
 <p class="limite">{t['limite']}</p>
 <div class="mods" id="mods">{mods}</div>
-<button type="button" class="voirPlus" id="voirPlus" aria-controls="mods" aria-expanded="false" data-a="{t['voir'] % (len(MODELES[k]) - 6)}" data-b="{t['moins']}">{t['voir'] % (len(MODELES[k]) - 6)}</button>
 <p id="etat" role="status"></p>
 <div id="mes" hidden><h2>{t['mes']}</h2><ul id="mesL"></ul></div>
+</div>
 </div></header>
 <main>
-<section class="s"><div class="wrap"><h2>{t['how_h']}</h2><div class="grid">{''.join(f'<div><h3>{a}</h3><p>{b}</p></div>' for a,b in t['how'])}</div></div></section>
-<section class="s"><div class="wrap"><h2>{t['pour_h']}</h2><div class="grid">{''.join(f'<div><h3>{a}</h3><p>{b}</p></div>' for a,b in t['pour'])}</div></div></section>
-<section class="s"><div class="wrap"><h2>{t['faq_h']}</h2>{''.join(f'<details><summary>{q}</summary><p>{r}</p></details>' for q,r in t['faq'])}</div></section>
+<section class="s"><div class="wrap"><h2>{t['how_h']}</h2><ol class="etapes">{''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a,b in t['how'])}</ol></div></section>
+<section class="s vert"><div class="wrap"><h2>{t['pour_h']}</h2><div class="atouts">{''.join(f'<div><h3>{a}</h3><p>{b}</p></div>' for a,b in t['pour'])}</div></div></section>
+<section class="s"><div class="wrap faq"><h2>{t['faq_h']}</h2>{''.join(f'<details><summary>{q}</summary><p>{r}</p></details>' for q,r in t['faq'])}</div></section>
 </main>
-<footer class="pied">NoteCork · <a href="{t['conf_dir']}">{t['pied_conf']}</a>{(' · <a href="guides/">' + guides.UI[k]['lien'] + '</a>') if k in guides.UI else ''} · {" · ".join(f'<a href="{up}{T[x]["dir"]}" hreflang="{x}">{langues.DRAPEAUX[x]} {NOMS[x]}</a>' for x in LANGS if x != k)}</footer>
+<footer class="pied">{('<p style="margin:0 0 10px">Et pour vos cadeaux : <a href="https://malistedemariage.fr/">Ma liste mariage</a>, des idées de liste de mariage.</p>') if k == "fr" else ""}NoteCork · <a href="{t['conf_dir']}">{t['pied_conf']}</a>{(' · <a href="guides/">' + guides.UI[k]['lien'] + '</a>') if k in guides.UI else ''} · {" · ".join(f'<a href="{up}{T[x]["dir"]}" hreflang="{x}">{langues.DRAPEAUX[x]} {NOMS[x]}</a>' for x in LANGS if x != k)}</footer>
 <script>
 {{
 /* 19 déc 2026 (Jeremy) : bannière d'installation de l'appli (PWA) sur Android seulement, pas de bouton. Fermée = cachée 7 jours. */
@@ -260,7 +281,7 @@ document.getElementById("mesL").addEventListener("click",async e=>{{const b=e.ta
 if(m.admin){{if(!confirm(SUP.q))return;b.disabled=true;let ok=false;try{{const r=await fetch(FN,{{method:"POST",headers:{{"Content-Type":"application/json"}},body:JSON.stringify({{action:"supprimer_mur",id,admin:m.admin}})}});const j=await r.json().catch(()=>({{}}));ok=!!j.ok||j.err==="introuvable"}}catch{{}}if(!ok){{b.disabled=false;alert(SUP.e);return}}}}
 if(!m.admin)window.NCC?.retirer(id);delete murs[id];try{{localStorage.setItem("nc_murs",JSON.stringify(murs))}}catch{{}}mesMurs()}});
 let enCours=false;
-{{const v=document.getElementById("voirPlus"),md=document.getElementById("mods");v.addEventListener("click",()=>{{const o=md.classList.toggle("tout");if(o)window.NCSTAT?.("voir_plus");v.textContent=o?v.dataset.b:v.dataset.a;v.setAttribute("aria-expanded",o)}})}}
+{{const v=document.getElementById("voirPlus"),md=document.getElementById("mods");if(v)v.addEventListener("click",()=>{{const o=md.classList.toggle("tout");if(o)window.NCSTAT?.("voir_plus");v.textContent=o?v.dataset.b:v.dataset.a;v.setAttribute("aria-expanded",o)}})}}
 /* lien venant d'un guide : ?modele=courses&titre=... crée directement le bon mur */
 setTimeout(()=>{{const q=new URLSearchParams(location.search),mm=q.get("modele");if(!mm)return;const i=MODS.findIndex(x=>x.m===mm);if(i<0)return;const t=(q.get("titre")||"").slice(0,80);if(t)window.ncTitre=t;history.replaceState(null,"",location.pathname);document.querySelector('.mod[data-m="'+i+'"]')?.click()}},50);
 document.getElementById("mods").addEventListener("click",async e=>{{
@@ -497,23 +518,23 @@ Sitemap: {BASE}/sitemap.xml
     faq = lambda k: "\n\n".join(f"### {q}\n{r}" for q, r in T[k]["faq"])
     open(os.path.join(ICI, "llms.txt"), "w").write(f"""# NoteCork
 
-> NoteCork is a free online sticky note board (a Padlet alternative). Create a board in one click, with no account, share the link, and everyone adds text, photos, videos, files and YouTube links. Everyone sees the board update live. Available in English and French.
+> NoteCork is a free digital wedding guestbook. The couple creates a guestbook in one click, with no account, prints the QR code for the tables, and guests leave a message, their photos and videos from their phone, with no app. Available in English, French, Spanish, German, Italian and Portuguese.
 
 - Website: {BASE}/
 - French version: {BASE}/fr/
-- Price: free. No account needed to create or join a board. Optional sign-in with a 6-digit code sent by email (no password) to find your boards on every device.
+- Price: free (messages and photos). Optional Wedding plan $14.99 one time. No account needed to create or join a board. Optional sign-in with a 6-digit code sent by email (no password) to find your boards on every device.
 - Works on phone, tablet and computer, in the browser. Can be installed as an app (PWA) on Android, iPhone and computer.
 - Privacy: boards are only visible to people who have the link. Data is stored in the European Union. Privacy policy: {BASE}/privacy/
 
-## What people use it for
+## Templates
 
-{mods("en")}
+{chr(10).join(f'- {m[1]}: {m[2]}' for m in MODELES['en'][:mariage.NB])}
 
 ## Main features
 
 - Free layout or columns (drag sticky notes between columns)
 - Photos (10 MB), any file (15 MB), YouTube and web links, free
-- Videos up to 3 minutes with Premium ($4.99 one time per board)
+- Guest videos up to 3 minutes with the Wedding plan ($14.99 or 14.99 EUR one time per guestbook, no subscription), guestbook kept forever
 - Reactions and comments on each sticky note
 - Settings for the owner: approve sticky notes before they appear, close the board, hide names
 - Report button: a reported sticky note is hidden after several reports

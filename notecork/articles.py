@@ -15,7 +15,7 @@ ARTICLES[("livredor", "fr")] = dict(
       ("Comment faire un livre d'or de mariage original ?", "Posez une question aux invités (un conseil pour les mariés, un pronostic pour dans 10 ans), demandez une photo avec les mariés, ou utilisez un livre d'or en ligne avec QR code pour récolter mots, photos et vidéos."),
       ("Le livre d'or en ligne remplace-t-il le livre papier ?", "Il peut le remplacer ou le compléter. Beaucoup de couples gardent un petit livre papier à l'entrée et ajoutent un QR code sur les tables pour les photos et les invités qui préfèrent écrire sur leur téléphone."),
       ("Les invités doivent-ils installer une appli ?", "Non. Ils flashent le QR code avec l'appareil photo de leur téléphone et le mur s'ouvre dans le navigateur, sans compte."),
-      ("Peut-on imprimer le livre d'or en ligne ?", "Oui : le mur s'exporte en PDF, que vous pouvez imprimer ou faire relier. Avec Premium, le mur est gardé à vie et accepte aussi les vidéos.")],
+      ("Peut-on imprimer le livre d'or en ligne ?", "Oui : le mur s'exporte en PDF, que vous pouvez imprimer ou faire relier. Avec la formule Mariage (14,99 € une seule fois), il est gardé à vie et accepte aussi les vidéos.")],
  article=[
   ("Livre d'or papier ou livre d'or en ligne ?", """
 <p>Le livre d'or papier a un charme fou, mais il a deux défauts que tous les mariés connaissent : à la fin de la soirée, il reste souvent à moitié vide, et la moitié des messages ressemblent à « Félicitations aux mariés ! ». Les invités passent devant entre deux verres, n'ont pas d'idée, et la file d'attente décourage.</p>
@@ -127,7 +127,7 @@ ARTICLES[("livredor", "fr")] = dict(
 <ul>
 <li><b>Exportez le mur en PDF</b> pour l'imprimer ou le faire relier avec votre album.</li>
 <li><b>Fermez le mur</b> quand vous voulez : il reste visible, mais plus personne ne peut ajouter de message.</li>
-<li><b>Passez en Premium</b> (4,99 € une seule fois) si vous voulez aussi les vidéos des invités et garder le mur à vie.</li>
+<li><b>Choisissez la formule Mariage</b> (14,99 € une seule fois) si vous voulez aussi les vidéos des invités et garder le livre d'or à vie.</li>
 </ul>
 <p>Le mur de souvenirs fonctionne aussi pour la suite : un <a href="../mur-anniversaire-messages-photos/">mur d'anniversaire</a>, ou un mur pour l'<a href="../souvenirs-de-bebe-en-ligne/">arrivée de bébé</a> quelques années plus tard.</p>"""),
  ],
@@ -233,7 +233,7 @@ ARTICLES[("depart", "fr")] = dict(
 <li><b>Le PDF</b> : exportez le mur en PDF pour en garder une version papier.</li>
 <li><b>Le lien en message</b> : pour un départ à distance, envoyez simplement le lien le dernier jour, avec un mot de toute l'équipe.</li>
 </ul>
-<p>Le mur reste en ligne après le départ : la personne peut le relire dans six mois, un soir de nostalgie. Si l'équipe veut y ajouter des vidéos, le Premium (4,99 € une seule fois pour ce mur) les débloque.</p>"""),
+<p>Le mur reste en ligne après le départ : la personne peut le relire dans six mois, un soir de nostalgie. Si l'équipe veut y ajouter des vidéos, la formule payante (14,99 € une seule fois pour ce mur) les débloque.</p>"""),
   ("Les petites erreurs à éviter", """
 <ul>
 <li><b>Le message générique</b> : « Bonne continuation » seul ne dit rien. Ajoutez toujours un détail qui vous est propre.</li>
