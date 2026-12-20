@@ -9,10 +9,15 @@ import { View, Linking, Share } from "react-native";
 import { WebView } from "react-native-webview";
 import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
 import JEU from "./src/jeu";
+import GC from "./modules/game-center";
+
+// Game Center (20 déc 2026, Jeremy : il remplace le classement maison dans l'appli). Identifiants des classements créés dans App Store Connect.
+const CLASSEMENTS = { jour: "dailyblocks.jour", libre: "dailyblocks.record" };
+try { GC && GC.connecter(); } catch {}
 
 
 // Les vibrations du jeu passent par le retour haptique de l'iPhone
-const PONT = `window.__app=1;navigator.vibrate=function(p){try{window.ReactNativeWebView.postMessage(JSON.stringify({v:Array.isArray(p)?p.length:1}))}catch(e){}return true};true;`;
+const PONT = `window.__app=1;window.__gc=${GC ? 1 : 0};navigator.vibrate=function(p){try{window.ReactNativeWebView.postMessage(JSON.stringify({v:Array.isArray(p)?p.length:1}))}catch(e){}return true};true;`;
 
 // Rappels locaux (rien n'est envoyé par un serveur) : le défi du jour à 18h, pour garder sa série
 Notifications.setNotificationHandler({ handleNotification: async () => ({ shouldShowBanner: true, shouldShowList: true, shouldPlaySound: false, shouldSetBadge: false }) });
@@ -63,6 +68,12 @@ function Ecran() {
           try {
             const d = JSON.parse(e.nativeEvent.data);
             if (d.ad) return;
+            if (d.gc) { const id = CLASSEMENTS[d.gc.mode]; if (GC && id) GC.envoyer(Math.round(d.gc.score), [id]).catch(() => {}); return; }
+            if (d.gcVoir) {
+              const id = CLASSEMENTS[d.gcVoir] || CLASSEMENTS.jour;
+              if (GC) GC.voir(id).then((ok) => { if (!ok) web.current && web.current.injectJavaScript("try{window.__gcNon&&window.__gcNon()}catch(e){}true;"); }).catch(() => {});
+              return;
+            }
             if (d.pret) { pret.current = true; return void envoieDefi(); }
             if (d.share) { const t = d.share.text + "\n" + d.share.url; Share.share(d.share.image ? { message: t, url: d.share.image } : { message: t }).catch(() => {}); return; }
             if (d.notif) return void rappels(d.notif);
