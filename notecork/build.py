@@ -88,6 +88,11 @@ NOMS = langues.NOMS
 import souvenirs; souvenirs.appliquer(T, MODELES, ICONES)  # 19 déc 2026 : recentrage « mur de souvenirs »
 import mariage; mariage.appliquer(T, MODELES, ICONES)  # 20 déc 2026 : NoteCork 100 % mariage, formule Mariage 14,99 €
 import articles; articles.appliquer(guides.GUIDES)  # 19 déc 2026 : vrais articles SEO
+# 20 déc 2026 (Jeremy) : on retire tous les guides qui ne parlent pas de mariage ; leurs adresses renvoient vers l'accueil
+GUIDES_RETIRES = [g for g in guides.GUIDES if g["id"] in mariage.GUIDES_HORS]
+guides.UI["fr"].update(index_title="Guides du mariage : livre d'or, messages, idées | NoteCork", index_desc="Des guides pour réussir le livre d'or de votre mariage : idées de messages, QR code sur les tables, photos des invités et souvenirs à garder.", index_h1="Guides du mariage", index_intro="Des idées et des conseils pour un livre d'or de mariage que vous relirez toute votre vie.", cta="Créer mon livre d'or gratuitement")
+guides.UI["en"].update(index_title="Wedding guides: guestbook, messages, ideas | NoteCork", index_desc="Guides for a great wedding guestbook: message ideas, a QR code on the tables, guest photos and memories to keep.", index_h1="Wedding guides", index_intro="Ideas and tips for a wedding guestbook you will reread all your life.", cta="Create my guestbook for free")
+guides.GUIDES[:] = [g for g in guides.GUIDES if g["id"] not in mariage.GUIDES_HORS]
 def esc_attr(x): return _h.escape(x, quote=True)
 
 def alts(page):
@@ -125,7 +130,7 @@ def head(t, titre, desc, url, alt, extra=""):
 <meta name="theme-color" content="#2f5d50"><meta name="apple-mobile-web-app-title" content="NoteCork"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta property="og:image" content="{BASE}/assets/og-{t['lang'] if t['lang'] in OG else 'en'}.png"><meta property="og:image:alt" content="NoteCork"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;700;800{'&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&family=Pinyon+Script' if alt == 'home' or extra == 'board/' else ''}&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;700;800{'&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&family=Pinyon+Script' if alt == 'home' or extra == 'board/' or extra.startswith('guides') else ''}&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{pre}assets/app.css?v=13">
 <script src="{pre}assets/stat.js?v=1"></script>
 {('<script>window.NC_I18N=' + json.dumps(langues.JS[t['lang']], ensure_ascii=False) + '</script>') if t['lang'] in langues.JS else ''}
@@ -304,7 +309,14 @@ def board(k):
     t = T[k]; url = f"{BASE}/{t['dir']}board/"; alt = "board"
     return head(t, t["b_title"], t["desc"], url, alt, "board/").replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"') + f"""<body class="mur-noces">
 <style>
-.mur-noces{{--acc:#8a6a35}}
+.mur-noces{{--acc:#8a6a35;--bar:#22332c}}
+.mur-noces #zone,.mur-noces #mur{{background-color:#fbf8f4;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22220%22%20height%3D%22220%22%3E%3Cg%20fill%3D%22%237d9479%22%20stroke%3D%22%237d9479%22%20opacity%3D%22.13%22%3E%3Cg%20transform%3D%22rotate%28-25%2040%2070%29%22%3E%3Cpath%20d%3D%22M40%20122C42%2090%2036%2050%2042%2018%22%20fill%3D%22none%22%20stroke-width%3D%221.4%22/%3E%3Cg%20stroke%3D%22none%22%3E%3Cellipse%20cx%3D%2231%22%20cy%3D%22110%22%20rx%3D%228%22%20ry%3D%224.6%22%20transform%3D%22rotate%2830%2031%20110%29%22/%3E%3Cellipse%20cx%3D%2249%22%20cy%3D%2295%22%20rx%3D%228%22%20ry%3D%224.6%22%20transform%3D%22rotate%28-30%2049%2095%29%22/%3E%3Cellipse%20cx%3D%2231%22%20cy%3D%2280%22%20rx%3D%228%22%20ry%3D%224.6%22%20transform%3D%22rotate%2830%2031%2080%29%22/%3E%3Cellipse%20cx%3D%2249%22%20cy%3D%2265%22%20rx%3D%228%22%20ry%3D%224.6%22%20transform%3D%22rotate%28-30%2049%2065%29%22/%3E%3Cellipse%20cx%3D%2231%22%20cy%3D%2250%22%20rx%3D%228%22%20ry%3D%224.6%22%20transform%3D%22rotate%2830%2031%2050%29%22/%3E%3Cellipse%20cx%3D%2249%22%20cy%3D%2235%22%20rx%3D%228%22%20ry%3D%224.6%22%20transform%3D%22rotate%28-30%2049%2035%29%22/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%22translate%28120%20105%29%20rotate%2835%2040%2070%29%20scale%28.8%29%22%3E%3Cpath%20d%3D%22M40%20122C42%2090%2036%2050%2042%2018%22%20fill%3D%22none%22%20stroke-width%3D%221.4%22/%3E%3Cg%20stroke%3D%22none%22%3E%3Cellipse%20cx%3D%2231%22%20cy%3D%22110%22%20rx%3D%228%22%20ry%3D%224.6%22%20transform%3D%22rotate%2830%2031%20110%29%22/%3E%3Cellipse%20cx%3D%2249%22%20cy%3D%2295%22%20rx%3D%228%22%20ry%3D%224.6%22%20transform%3D%22rotate%28-30%2049%2095%29%22/%3E%3Cellipse%20cx%3D%2231%22%20cy%3D%2280%22%20rx%3D%228%22%20ry%3D%224.6%22%20transform%3D%22rotate%2830%2031%2080%29%22/%3E%3Cellipse%20cx%3D%2249%22%20cy%3D%2265%22%20rx%3D%228%22%20ry%3D%224.6%22%20transform%3D%22rotate%28-30%2049%2065%29%22/%3E%3Cellipse%20cx%3D%2231%22%20cy%3D%2250%22%20rx%3D%228%22%20ry%3D%224.6%22%20transform%3D%22rotate%2830%2031%2050%29%22/%3E%3Cellipse%20cx%3D%2249%22%20cy%3D%2235%22%20rx%3D%228%22%20ry%3D%224.6%22%20transform%3D%22rotate%28-30%2049%2035%29%22/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),radial-gradient(70% 50% at 100% 0,#e7ede3 0,transparent 70%),radial-gradient(60% 45% at 0 100%,#f6e7e1 0,transparent 70%);background-size:220px 220px,100% 100%,100% 100%;background-attachment:local,scroll,scroll}}
+.mur-noces .outils{{background:#f3eee6}}
+.mur-noces .col{{background:#22332c0a;border:1px solid #b08c5033}}
+.mur-noces .col h3{{background:#fff;color:#22332c;font:600 22px/1.1 "Cormorant Garamond",Georgia,serif;border-radius:6px}}
+.mur-noces .vide{{background:#fff;color:#22332c;border:1px solid #b08c5059;border-radius:6px;box-shadow:0 12px 30px #22332c14}}
+.mur-noces .n::before,.mur-noces .mod::before{{background:radial-gradient(circle at 35% 35%,#f3dfa9,#a9853f)}}
+.mur-noces .n{{box-shadow:0 10px 24px #22332c1f,0 1px 2px #22332c14}}
 .mur-noces .top .logo{{font:600 24px/1 "Cormorant Garamond",Georgia,serif}}
 .mur-noces dialog{{background:#fbf8f4;color:#22332c;border-radius:8px;padding:24px 22px;font-family:Jost,Nunito,sans-serif;box-shadow:0 24px 60px #22332c40}}
 .mur-noces dialog h2{{font:600 32px/1.05 "Cormorant Garamond",Georgia,serif;margin:0 0 14px}}
@@ -620,8 +632,17 @@ STYLE_G = """<style>
 .et div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;counter-increment:e}.et h3{margin:0 0 6px;font-size:18px}.et h3::before{content:counter(e) ". "}.et p{margin:0}
 .gi{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}.gi a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:inherit;text-decoration:none}
 .art p,.art li{font-size:17px;line-height:1.65}.art ul{padding-left:20px}.art li{margin:6px 0}.art h3{margin:22px 0 8px;font-size:19px}.art blockquote{margin:10px 0;padding:10px 14px;background:var(--card);border-left:4px solid #e2b33c;border-radius:8px}
+.ph{margin:26px 0 6px}.ph img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:6px;box-shadow:0 14px 34px #22332c22}.ph.haut{margin-top:-30px}
+body{background:#fbf8f4;color:#22332c;font-family:Jost,Nunito,sans-serif}.gh{background:#22332c!important}.gh .logo{font:600 28px/1 "Cormorant Garamond",Georgia,serif!important}
+.gh h1,.gs h2{font-family:"Cormorant Garamond",Georgia,serif!important;font-weight:600!important;letter-spacing:-.01em}.gh h1{font-size:clamp(34px,6vw,52px)!important}.gs h2{font-size:32px!important}
+.cta{background:#b08c50!important;border-radius:6px!important}.art blockquote{border-left-color:#b08c50!important}.gl li::before{content:"♡ "!important;color:#b08c50}
 .gi a b{display:block;font-size:17px;margin-bottom:4px}.gi a span{font-size:14px;opacity:.8}.fil{font-size:14px;margin:14px 0 0}.fil a{color:#fff}
 </style>"""
+
+def photo(nom, k, up, haut=False):
+    alt = mariage.PHOTOS[nom][0 if k == "fr" else 1]
+    return (f'<figure class="ph{" haut" if haut else ""}"><img src="{up}assets/photos/{nom}.jpg" srcset="{up}assets/photos/{nom}-640.jpg 640w, {up}assets/photos/{nom}.jpg 1280w" '
+            f'sizes="(max-width:900px) 100vw, 860px" alt="{alt}" width="1280" height="840" {"fetchpriority=\"high\"" if haut else "loading=\"lazy\""} decoding="async"></figure>')
 
 def page_guide(k, g):
     t = T[k]; u = guides.UI[k]; G = g[k]; up = "../" * (t["dir"].count("/") + 2)
@@ -632,19 +653,21 @@ def page_guide(k, g):
     faq_ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in G["faq"]]}, ensure_ascii=False)
     howto = json.dumps({"@context": "https://schema.org", "@type": "HowTo", "name": G["h1"], "step": [{"@type": "HowToStep", "name": a, "text": b} for a, b in G["etapes"]]}, ensure_ascii=False)
     autres = "".join(f'<a href="../{x[k]["slug"]}/"><b>{x[k]["h1"]}</b><span>{x[k]["desc"][:90]}...</span></a>' for x in guides.GUIDES if x["id"] != g["id"])[:0] or "".join(f'<a href="../{x[k]["slug"]}/"><b>{x[k]["h1"]}</b></a>' for x in guides.GUIDES if x["id"] != g["id"])
+    ph = mariage.PHOTOS_GUIDE.get(g["id"], ("invites", "alliances"))
     btn = f'<a class="cta" href="{cta}" onclick="window.NCSTAT&&NCSTAT(\'guide_cta\',\'{g["id"]}\')">{u["cta"]}<small>{u["cta_s"]}</small></a>'
     return head(t, G["title"], G["desc"], url, "g:" + g["id"], "guides/x/") + STYLE_G + f"""<body>
 <header class="gh"><div class="wrap"><a class="logo" href="{accueil_url}"><img src="{up}assets/icons/icon-64.png" width="36" height="36" alt="">NoteCork</a>
 <p class="fil"><a href="{accueil_url}">{u['accueil']}</a> › <a href="../">{u['lien']}</a></p>
 <h1>{G['h1']}</h1><p>{G['intro']}</p>{btn}</div></header>
 <main class="wrap">
-{''.join(f'<section class="gs art"><h2>{a}</h2>{h}</section>' for a, h in G.get('article', []))}
+{photo(ph[0], k, up, True)}
+{''.join(f'<section class="gs art"><h2>{a}</h2>{h}</section>' + (photo(ph[1], k, up) if i == 1 else '') for i, (a, h) in enumerate(G.get('article', [])))}
 <section class="gs"><h2>{u['etapes']}</h2><div class="et">{''.join(f'<div><h3>{a}</h3><p>{b}</p></div>' for a, b in G['etapes'])}</div></section>
 <section class="gs"><h2>{u['pourquoi']}</h2><ul class="gl">{''.join(f'<li>{x}</li>' for x in G['pourquoi'])}</ul></section>
 <section class="gs"><h2>{u['idees']}</h2><ul class="gl">{''.join(f'<li>{x}</li>' for x in G['idees'])}</ul></section>
 <section class="gs"><h2>{u['faq']}</h2>{''.join(f'<details><summary>{q}</summary><p>{r}</p></details>' for q, r in G['faq'])}</section>
 <section class="gs" style="text-align:center">{btn}</section>
-<section class="gs"><h2>{u['autres']}</h2><div class="gi">{autres}</div></section>
+{f'<section class="gs"><h2>{u["autres"]}</h2><div class="gi">{autres}</div></section>' if autres else ''}
 </main>
 <footer class="pied"><a href="{accueil_url}">NoteCork</a> · <a href="../">{u['lien']}</a> · <a href="{up}{T['fr' if k == 'en' else 'en']['dir']}guides/{g['fr' if k == 'en' else 'en']['slug']}/" hreflang="{'fr' if k == 'en' else 'en'}">{NOMS['fr' if k == 'en' else 'en']}</a></footer>
 <script type="application/ld+json">{faq_ld}</script><script type="application/ld+json">{howto}</script>
@@ -658,7 +681,7 @@ def page_guides(k):
     return head(t, u["index_title"], u["index_desc"], url, "gi", "guides/") + STYLE_G + f"""<body>
 <header class="gh"><div class="wrap"><a class="logo" href="{up}{t['dir']}"><img src="{up}assets/icons/icon-64.png" width="36" height="36" alt="">NoteCork</a>
 <h1>{u['index_h1']}</h1><p>{u['index_intro']}</p></div></header>
-<main class="wrap"><section class="gs"><div class="gi">{''.join(f'<a href="{x[k]["slug"]}/"><b>{x[k]["h1"]}</b><span>{x[k]["desc"]}</span></a>' for x in guides.GUIDES)}</div></section></main>
+<main class="wrap"><section class="gs"><div class="gi">{''.join(f'<a href="{x[k]["slug"]}/"><img src="{up}assets/photos/{mariage.PHOTOS_GUIDE.get(x["id"], ("invites",))[0]}-640.jpg" alt="" width="640" height="420" loading="lazy" style="display:block;width:calc(100% + 32px);margin:-14px -16px 12px;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:14px 14px 0 0"><b>{x[k]["h1"]}</b><span>{x[k]["desc"]}</span></a>' for x in guides.GUIDES)}</div></section></main>
 <footer class="pied"><a href="{up}{t['dir']}">NoteCork</a> · <a href="{up}{T['fr' if k == 'en' else 'en']['dir']}guides/" hreflang="{'fr' if k == 'en' else 'en'}">{NOMS['fr' if k == 'en' else 'en']}</a></footer>
 </body>
 </html>
@@ -677,6 +700,9 @@ def manifeste(k):
 for k in ("fr", "en"):
     ecrire(T[k]["dir"] + "guides/index.html", page_guides(k))
     for g in guides.GUIDES: ecrire(T[k]["dir"] + "guides/" + g[k]["slug"] + "/index.html", page_guide(k, g))
+    for g in GUIDES_RETIRES:
+        acc = "../../" + ("" if k == "fr" else "")
+        ecrire(T[k]["dir"] + "guides/" + g[k]["slug"] + "/index.html", f'<!DOCTYPE html><html lang="{k}"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>NoteCork</title><link rel="canonical" href="{BASE}/{T[k]["dir"]}"><meta http-equiv="refresh" content="0;url=../../"></head><body><a href="../../">NoteCork</a></body></html>\n')
 for k in LANGS:
     manifeste(k)
     t = T[k]

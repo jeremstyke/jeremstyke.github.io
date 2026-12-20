@@ -7,6 +7,9 @@ ORDRE = [("livredor", "guestbook"), ("photosmariage", "weddingphotos"), ("mariag
          ("evjf", "hen"), ("fiancailles", "engagement"), ("noces", "anniversary")]
 NB = len(ORDRE)
 
+# Guides retirés le 20 déc 2026 (pas sur le mariage) : leurs adresses renvoient vers l'accueil
+GUIDES_HORS = {"courses", "padlet", "anniv", "brain", "repas", "voyage", "bebe", "retro", "sortie", "depart"}
+
 ICONES = {"livredor": "💌", "guestbook": "💌", "photosmariage": "📸", "weddingphotos": "📸", "mariage": "📋", "wedding": "📋",
           "evjf": "🥂", "hen": "🥂", "fiancailles": "💍", "engagement": "💍", "noces": "🕊️", "anniversary": "🕊️"}
 
@@ -218,6 +221,17 @@ TEXTES = {
   pr_3="💳 R$ 74,90 pagamento único, sem assinatura", pr_btn="Escolher o plano Casamento", pr_prix="R$ 74,90",
   pr_merci="Obrigado! Seu livro de mensagens está passando para o plano Casamento, leva alguns segundos.", pr_ok="💍 Casamento"),
 }
+
+
+# 20 déc 2026 (Jeremy) : vraies photos libres de droits (licence Pixabay, sans attribution) dans les guides.
+# Pour un nouveau guide : ajouter la photo dans assets/photos/ (1200 px + version -640) et ici.
+PHOTOS = {
+ "invites": ("Des invités applaudissent les mariés à la sortie de la cérémonie", "Guests cheering the newlyweds as they leave the ceremony"),
+ "alliances": ("Deux alliances dorées posées côte à côte", "Two gold wedding rings side by side"),
+ "anneaux": ("Deux alliances en or entrelacées", "Two interlocked gold wedding rings"),
+}
+# photo d'en-tête puis photo au milieu de l'article, par guide (sinon : invites puis alliances)
+PHOTOS_GUIDE = {"livredor": ("invites", "alliances")}
 
 
 # 20 déc 2026 : fenêtre « ajouter un mot » plus simple et plus jolie

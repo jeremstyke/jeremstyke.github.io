@@ -129,7 +129,7 @@ ARTICLES[("livredor", "fr")] = dict(
 <li><b>Fermez le mur</b> quand vous voulez : il reste visible, mais plus personne ne peut ajouter de message.</li>
 <li><b>Choisissez la formule Mariage</b> (14,99 € une seule fois) si vous voulez aussi les vidéos des invités et garder le livre d'or à vie.</li>
 </ul>
-<p>Le mur de souvenirs fonctionne aussi pour la suite : un <a href="../mur-anniversaire-messages-photos/">mur d'anniversaire</a>, ou un mur pour l'<a href="../souvenirs-de-bebe-en-ligne/">arrivée de bébé</a> quelques années plus tard.</p>"""),
+<p>Le livre d'or vous suit aussi après le grand jour : vous pourrez en créer un pour fêter votre premier anniversaire de mariage, et y ajouter les photos d'hier et d'aujourd'hui.</p>"""),
  ],
 )
 
