@@ -267,7 +267,7 @@ OFFRE = {
             faq0="Oui. Créer le livre d'or, partager le QR code et recevoir 50 messages avec photos est gratuit, et le livre d'or est gardé à vie. La formule Mariage (14,99 € une seule fois, sans abonnement) débloque les messages illimités et les vidéos des invités, et retire la pub.",
             faq4="Oui, il est gardé à vie, même en gratuit, et vous pouvez l'exporter en PDF à tout moment pour l'imprimer ou en faire un album.",
             lim_bar="%s messages vous attendent", lim_btn="Tout débloquer", lim_ok="Merci ! Votre message est bien enregistré, les mariés vont le découvrir.",
-            pub_txt="💍 Créez votre liste de mariage sur Ma liste mariage", pub_url="https://malistedemariage.fr/?src=notecork", pub_x="Retirer la pub"),
+            pub_txt="💍 Créez votre liste de mariage sur Amazon", pub_url="https://www.amazon.fr/wedding?tag=malistemariage-21", pub_x="Retirer la pub"),
  "en": dict(limite="Free: 50 messages with photos, guestbook kept forever. Wedding plan at $14.99, one time: unlimited messages, guest videos and no ads.",
             pr_1="♾️ Unlimited messages (50 on the free plan)", pr_2="🎬 Your guests' videos, and no more ads",
             faq0="Yes. Creating the guestbook, sharing the QR code and receiving 50 messages with photos is free, and the guestbook is kept forever. The Wedding plan ($14.99 one time, no subscription) unlocks unlimited messages and guest videos, and removes the ads.",
