@@ -63,21 +63,23 @@ async function listeMurs(email: string) {
   return ls.filter((l) => W.has(l.wall_id)).map((l) => { const w = W.get(l.wall_id)!; return { id: w.id, titre: w.titre, admin: l.admin ? w.admin : "", vu: new Date(l.vu).getTime() }; });
 }
 const TC: Record<string, { suj: string; h: string; p: string; pied: string }> = {
-  fr: { suj: "Votre code NoteCork : %s", h: "Votre code de connexion", p: "Tapez ce code sur NoteCork pour retrouver tous vos murs. Il marche pendant 10 minutes.", pied: "Vous n'avez rien demandé ? Ignorez cet e-mail, personne ne pourra se connecter sans ce code." },
-  en: { suj: "Your NoteCork code: %s", h: "Your sign-in code", p: "Type this code on NoteCork to find all your boards. It works for 10 minutes.", pied: "Didn't ask for this? Just ignore this email: nobody can sign in without this code." },
-  es: { suj: "Tu código NoteCork: %s", h: "Tu código de acceso", p: "Escribe este código en NoteCork para encontrar todos tus muros. Sirve durante 10 minutos.", pied: "¿No lo has pedido? Ignora este correo: nadie puede entrar sin este código." },
-  de: { suj: "Dein NoteCork-Code: %s", h: "Dein Anmeldecode", p: "Gib diesen Code bei NoteCork ein, um alle deine Pinnwände zu finden. Er gilt 10 Minuten.", pied: "Nicht angefordert? Ignoriere diese E-Mail: Ohne diesen Code kann sich niemand anmelden." },
-  it: { suj: "Il tuo codice NoteCork: %s", h: "Il tuo codice di accesso", p: "Inserisci questo codice su NoteCork per ritrovare tutte le tue bacheche. Vale 10 minuti.", pied: "Non l'hai chiesto? Ignora questa email: nessuno può accedere senza questo codice." },
-  pt: { suj: "Seu código NoteCork: %s", h: "Seu código de acesso", p: "Digite este código no NoteCork para encontrar todos os seus murais. Ele vale por 10 minutos.", pied: "Não pediu? Ignore este e-mail: ninguém consegue entrar sem este código." },
+  fr: { suj: "Votre code NoteCork : %s", h: "Votre code de connexion", p: "Tapez ce code sur NoteCork pour retrouver tous vos livres d'or. Il marche pendant 10 minutes.", pied: "Vous n'avez rien demandé ? Ignorez cet e-mail, personne ne pourra se connecter sans ce code." },
+  en: { suj: "Your NoteCork code: %s", h: "Your sign-in code", p: "Type this code on NoteCork to find all your guestbooks. It works for 10 minutes.", pied: "Didn't ask for this? Just ignore this email: nobody can sign in without this code." },
+  es: { suj: "Tu código NoteCork: %s", h: "Tu código de acceso", p: "Escribe este código en NoteCork para encontrar todos tus libros de firmas. Sirve durante 10 minutos.", pied: "¿No lo has pedido? Ignora este correo: nadie puede entrar sin este código." },
+  de: { suj: "Dein NoteCork-Code: %s", h: "Dein Anmeldecode", p: "Gib diesen Code bei NoteCork ein, um alle deine Gästebücher zu finden. Er gilt 10 Minuten.", pied: "Nicht angefordert? Ignoriere diese E-Mail: Ohne diesen Code kann sich niemand anmelden." },
+  it: { suj: "Il tuo codice NoteCork: %s", h: "Il tuo codice di accesso", p: "Inserisci questo codice su NoteCork per ritrovare tutti i tuoi guestbook. Vale 10 minuti.", pied: "Non l'hai chiesto? Ignora questa email: nessuno può accedere senza questo codice." },
+  pt: { suj: "Seu código NoteCork: %s", h: "Seu código de acesso", p: "Digite este código no NoteCork para encontrar todos os seus livros de mensagens. Ele vale por 10 minutos.", pied: "Não pediu? Ignore este e-mail: ninguém consegue entrar sem este código." },
 };
+// 20 déc 2026 (Jeremy) : e-mails au style mariage (ivoire, cadre doré, vert eucalyptus)
+const CADRE = (corps: string, pied: string) => `<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#f3eee6;padding:30px 12px"><div style="font-family:Arial,Helvetica,sans-serif;max-width:480px;margin:0 auto">
+<p style="margin:0 0 18px;text-align:center;font:normal 30px Georgia,serif;color:#22332c">NoteCork</p>
+<div style="background:#ffffff;padding:8px;border:1px solid #e3d9c8"><div style="border:1px solid #b08c50;padding:30px 24px">${corps}</div></div>
+<p style="font-size:12px;color:#6c7a73;margin:18px 4px 0;line-height:1.5;text-align:center">${pied}</p></div></body></html>`;
 function mailCode(code: string, lang: string) {
   const L = TC[lang] || TC.en;
-  return [L.suj.replace("%s", code), `<!doctype html><html><body style="margin:0;background:#2f5d50;padding:28px 12px"><div style="font-family:Arial,sans-serif;max-width:460px;margin:0 auto">
-<p style="margin:0 0 14px;text-align:center;font:bold 26px Georgia,serif;color:#fff">NoteCork</p>
-<div style="background:#ffe066;color:#2a1d12;padding:26px 22px;border-radius:6px 6px 22px 6px;box-shadow:0 10px 24px rgba(0,0,0,.3)">
-<h1 style="font-size:20px;margin:0 0 10px">${L.h}</h1><p style="margin:0 0 18px;font-size:15px;line-height:1.5">${L.p}</p>
-<p style="margin:0;text-align:center;font:bold 40px/1 'Courier New',monospace;letter-spacing:10px;background:#fff8d6;border-radius:12px;padding:16px 0">${code}</p></div>
-<p style="font-size:12px;color:#d7e6df;margin:18px 4px 0;line-height:1.5;text-align:center">${L.pied}</p></div></body></html>`];
+  return [L.suj.replace("%s", code), CADRE(`<h1 style="font:normal 28px/1.2 Georgia,'Times New Roman',serif;color:#22332c;margin:0 0 10px;text-align:center">${L.h}</h1>
+<p style="margin:0 0 22px;font-size:15px;line-height:1.6;color:#4c5b54;text-align:center">${L.p}</p>
+<p style="margin:0 auto;text-align:center;font:normal 38px/1 Georgia,serif;letter-spacing:12px;color:#22332c;background:#fbf8f4;border:1px solid #e3d9c8;padding:18px 0 18px 12px">${code}</p>`, L.pied)];
 }
 
 // Notifications (19 déc 2026) : sur Android et ordinateur, on peut être prévenu des nouveaux post-it et commentaires d'un mur.
@@ -129,24 +131,21 @@ async function mail(to: string, subject: string, html: string) {
   return r.ok;
 }
 const T: Record<string, { suj: string; h: string; p1: string; p2: string; b1: string; pied: string }> = {
-  fr: { suj: "Votre mur NoteCork : « %s »", h: "Votre mur est prêt", p1: "Lien à partager (tout le monde peut ajouter des post-it) :", p2: "Votre lien privé de gestion (valider, fermer, supprimer). Ne le partagez pas :", b1: "Ouvrir le mur", pied: "Vous recevez cet e-mail car vous avez créé un mur sur NoteCork. Aucun autre e-mail ne vous sera envoyé." },
-  en: { suj: "Your NoteCork board: “%s”", h: "Your board is ready", p1: "Link to share (anyone can add sticky notes):", p2: "Your private admin link (approve, close, delete). Do not share it:", b1: "Open the board", pied: "You get this email because you created a board on NoteCork. We will not send you anything else." },
-  es: { suj: "Tu muro NoteCork: «%s»", h: "Tu muro está listo", p1: "Enlace para compartir (todos pueden añadir notas):", p2: "Tu enlace privado de gestión (validar, cerrar, borrar). No lo compartas:", b1: "Abrir el muro", pied: "Recibes este correo porque creaste un muro en NoteCork. No te enviaremos nada más." },
-  de: { suj: "Deine NoteCork-Pinnwand: „%s“", h: "Deine Pinnwand ist bereit", p1: "Link zum Teilen (alle können Notizen hinzufügen):", p2: "Dein privater Verwaltungslink (freigeben, schließen, löschen). Nicht teilen:", b1: "Pinnwand öffnen", pied: "Du erhältst diese E-Mail, weil du eine Pinnwand auf NoteCork erstellt hast. Wir senden dir sonst nichts." },
-  it: { suj: "La tua bacheca NoteCork: «%s»", h: "La tua bacheca è pronta", p1: "Link da condividere (tutti possono aggiungere post-it):", p2: "Il tuo link privato di gestione (approvare, chiudere, eliminare). Non condividerlo:", b1: "Apri la bacheca", pied: "Ricevi questa email perché hai creato una bacheca su NoteCork. Non ti invieremo altro." },
-  pt: { suj: "Seu mural NoteCork: «%s»", h: "Seu mural está pronto", p1: "Link para compartilhar (todos podem adicionar post-its):", p2: "Seu link privado de gestão (aprovar, fechar, apagar). Não compartilhe:", b1: "Abrir o mural", pied: "Você recebe este e-mail porque criou um mural no NoteCork. Não enviaremos mais nada." },
+  fr: { suj: "Votre livre d'or NoteCork : « %s »", h: "Votre livre d'or est prêt", p1: "Le lien à partager avec vos invités (ou le QR code à imprimer depuis le livre d'or) :", p2: "Votre lien privé de gestion (valider, fermer, supprimer). Ne le partagez pas :", b1: "Ouvrir mon livre d'or", pied: "Vous recevez cet e-mail car vous avez créé un livre d'or sur NoteCork. Aucun autre e-mail ne vous sera envoyé." },
+  en: { suj: "Your NoteCork guestbook: “%s”", h: "Your guestbook is ready", p1: "The link to share with your guests (or print the QR code from the guestbook):", p2: "Your private admin link (approve, close, delete). Do not share it:", b1: "Open my guestbook", pied: "You get this email because you created a guestbook on NoteCork. We will not send you anything else." },
+  es: { suj: "Tu libro de firmas NoteCork: «%s»", h: "Tu libro de firmas está listo", p1: "El enlace para compartir con tus invitados (o imprime el código QR desde el libro):", p2: "Tu enlace privado de gestión (validar, cerrar, borrar). No lo compartas:", b1: "Abrir mi libro de firmas", pied: "Recibes este correo porque creaste un libro de firmas en NoteCork. No te enviaremos nada más." },
+  de: { suj: "Euer NoteCork-Gästebuch: „%s“", h: "Euer Gästebuch ist bereit", p1: "Der Link für eure Gäste (oder druckt den QR-Code im Gästebuch aus):", p2: "Euer privater Verwaltungslink (freigeben, schließen, löschen). Nicht teilen:", b1: "Gästebuch öffnen", pied: "Ihr erhaltet diese E-Mail, weil ihr ein Gästebuch auf NoteCork erstellt habt. Wir senden euch sonst nichts." },
+  it: { suj: "Il vostro guestbook NoteCork: «%s»", h: "Il vostro guestbook è pronto", p1: "Il link da condividere con gli invitati (o stampate il codice QR dal guestbook):", p2: "Il vostro link privato di gestione (approvare, chiudere, eliminare). Non condividetelo:", b1: "Apri il guestbook", pied: "Ricevete questa email perché avete creato un guestbook su NoteCork. Non vi invieremo altro." },
+  pt: { suj: "Seu livro de mensagens NoteCork: «%s»", h: "Seu livro de mensagens está pronto", p1: "O link para compartilhar com os convidados (ou imprima o QR code no livro):", p2: "Seu link privado de gestão (aprovar, fechar, apagar). Não compartilhe:", b1: "Abrir meu livro de mensagens", pied: "Você recebe este e-mail porque criou um livro de mensagens no NoteCork. Não enviaremos mais nada." },
 };
 async function mailLiens(w: { id: string; admin: string; titre: string; lang: string }, to: string) {
   const L = T[w.lang] || T.en, base = SITE + dirLg(lg(w.lang)) + "/board/#";
   const pub = base + w.id, adm = base + w.id + "." + w.admin;
-  const html = `<!doctype html><html><body style="margin:0;background:#2f5d50;padding:28px 12px"><div style="font-family:Arial,sans-serif;max-width:480px;margin:0 auto">
-<p style="margin:0 0 14px;text-align:center;font:bold 26px Georgia,serif;color:#fff">NoteCork</p>
-<div style="background:#ffe066;color:#2a1d12;padding:26px 22px;border-radius:6px 6px 22px 6px;box-shadow:0 10px 24px rgba(0,0,0,.3)">
-<h1 style="font-size:20px;margin:0 0 4px">${L.h}</h1><p style="margin:0 0 18px;font-size:17px"><b>${esc(w.titre)}</b></p>
-<p style="margin:0 0 6px;font-size:14px">${L.p1}</p><p style="margin:0 0 18px;font-size:14px;word-break:break-all"><a href="${pub}" style="color:#2f5d50">${pub}</a></p>
-<p style="margin:0 0 6px;font-size:14px">${L.p2}</p><p style="margin:0 0 22px;font-size:14px;word-break:break-all"><a href="${adm}" style="color:#2f5d50">${adm}</a></p>
-<p style="margin:0;text-align:center"><a href="${adm}" style="display:inline-block;background:#2f5d50;color:#fff;text-decoration:none;font-weight:bold;padding:14px 22px;border-radius:10px">${L.b1}</a></p></div>
-<p style="font-size:12px;color:#d7e6df;margin:18px 4px 0;line-height:1.5;text-align:center">${L.pied}</p></div></body></html>`;
+  const html = CADRE(`<h1 style="font:normal 28px/1.2 Georgia,'Times New Roman',serif;color:#22332c;margin:0 0 4px;text-align:center">${L.h}</h1>
+<p style="margin:0 0 22px;font:italic 19px Georgia,serif;color:#b08c50;text-align:center">${esc(w.titre)}</p>
+<p style="margin:0 0 6px;font-size:14px;color:#4c5b54">${L.p1}</p><p style="margin:0 0 18px;font-size:14px;word-break:break-all"><a href="${pub}" style="color:#22332c">${pub}</a></p>
+<p style="margin:0 0 6px;font-size:14px;color:#4c5b54">${L.p2}</p><p style="margin:0 0 24px;font-size:14px;word-break:break-all"><a href="${adm}" style="color:#22332c">${adm}</a></p>
+<p style="margin:0;text-align:center"><a href="${adm}" style="display:inline-block;background:#22332c;color:#fff;text-decoration:none;font-weight:bold;padding:14px 26px;border-radius:6px">${L.b1}</a></p>`, L.pied);
   return await mail(to, L.suj.replace("%s", w.titre), html);
 }
 

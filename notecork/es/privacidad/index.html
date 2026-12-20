@@ -22,7 +22,21 @@
 <body class="mur-noces">
 <style>
 .mur-noces{--acc:#8a6a35}
-.mur-noces .top .logo{font:600 24px/1 "Cormorant Garamond",Georgia,serif}
+.mur-noces .top{background:#fbf8f4;color:#22332c;border-bottom:1px solid #e3d9c8;padding:12px 16px 14px;display:grid;grid-template-columns:1fr auto;grid-template-areas:"logo share" "titre titre" "add add";gap:10px 12px;align-items:center}
+.mur-noces .top .logo{grid-area:logo;font:600 20px/1 "Cormorant Garamond",Georgia,serif;color:#55635d;opacity:1;flex-basis:auto}
+.mur-noces .top .logo img{width:24px;height:24px;border-radius:6px}
+.mur-noces .top h1{grid-area:titre;font:600 34px/1.05 "Cormorant Garamond",Georgia,serif;color:#22332c;text-align:center;margin:4px 0 0}
+.mur-noces .top h1 small{font:400 13px/1.4 Jost,sans-serif;color:#6c7a73;opacity:1;margin-top:6px}
+.mur-noces #titreTxt[contenteditable=true]{border-bottom:1px dashed #b08c5088}
+.mur-noces #titreTxt[contenteditable=true]:focus{background:#fff;border-bottom-color:#b08c50}
+.mur-noces .top #add{grid-area:add;width:100%;min-height:50px;border-radius:999px;background:#22332c;color:#fff;font:600 17px Jost,sans-serif}
+.mur-noces .top #share{grid-area:share;min-height:38px;padding:0 16px;border-radius:999px;background:#fff;color:#22332c;border:1px solid #e3d9c8;font:500 14px Jost,sans-serif}
+@media (min-width:760px){.mur-noces .top{grid-template-columns:auto 1fr auto auto;grid-template-areas:"logo titre share add"}.mur-noces .top #add{width:auto;padding:0 24px}.mur-noces .top h1{margin:0}}
+.mur-noces .outils{padding:8px 12px;border-bottom:1px solid #e3d9c8;gap:6px}
+.mur-noces .outils button{min-height:34px;padding:0 12px;border:1px solid #e3d9c8;border-radius:999px;background:#fff;font:500 13px Jost,sans-serif;color:#22332c}
+.mur-noces .outils button.on{background:#22332c;border-color:#22332c;color:#fff}
+.mur-noces .outils .sep{height:20px;background:#e3d9c8}
+.mur-noces .vide{font-family:Jost,sans-serif;font-size:16px}
 .mur-noces dialog{background:#fbf8f4;color:#22332c;border-radius:8px;padding:24px 22px;font-family:Jost,Nunito,sans-serif;box-shadow:0 24px 60px #22332c40}
 .mur-noces dialog h2{font:600 32px/1.05 "Cormorant Garamond",Georgia,serif;margin:0 0 14px}
 .mur-noces dialog label.t{font:500 14px Jost,sans-serif;color:#55635d;margin:16px 0 6px}

@@ -254,6 +254,7 @@ def appliquer(T, MODELES, ICO):
         T[k]["pay"] = PAY[k]
         a, b, c, d, e, f = AJOUT[k]
         T[k].update(sh_h=PARTAGE[k][0], sh_p=PARTAGE[k][1])
+        T[k]["add"] = {"fr": "+ Laisser un mot", "en": "+ Leave a note", "es": "+ Dejar un mensaje", "de": "+ Gruß hinterlassen", "it": "+ Lascia un messaggio", "pt": "+ Deixar um recado"}[k]
         T[k].update(add_h=a, txt_l=b, txt_ph=c, image=e, poser=f)  # d (prénom) : on garde « facultatif »
 
 
