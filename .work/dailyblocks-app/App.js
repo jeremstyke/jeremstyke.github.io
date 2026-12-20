@@ -62,7 +62,8 @@ function Ecran() {
   const i = useSafeAreaInsets();
   const web = useRef(null);
   const [pubOk, setPubOk] = useState(false);
-  useEffect(() => { const t = setTimeout(() => { demarrerPub().then(setPubOk).catch(() => {}); }, 1500); return () => clearTimeout(t); }, []);
+  // Consentement, suivi et pubs seulement après la 1re partie (le jeu envoie { pubs: 1 })
+  const lancerPubs = () => { demarrerPub().then(setPubOk).catch(() => {}); };
   const video = useRef({ ad: null, pret: false });
   const chargerVideo = () => {
     try {
@@ -138,6 +139,7 @@ function Ecran() {
         onMessage={(e) => {
           try {
             const d = JSON.parse(e.nativeEvent.data);
+            if (d.pubs) return void lancerPubs();
             if (d.ad) { if (d.ad === "reward") montrerVideo(); else if (d.ad === "inter") montrerInter(); return; }
             if (d.cloud) { clearTimeout(Ecran.t); Ecran.t = setTimeout(() => { try { GC && GC.ecrire(JSON.stringify(d.cloud)); } catch {} }, 2000); return; }
             if (d.gcSync) {
