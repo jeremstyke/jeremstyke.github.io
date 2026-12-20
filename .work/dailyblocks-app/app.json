@@ -13,7 +13,7 @@
       "backgroundColor": "#1d0f30"
     },
     "ios": {
-      "supportsTablet": false,
+      "supportsTablet": true,
       "bundleIdentifier": "com.jeremstyke.dailyblocks",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
@@ -22,7 +22,8 @@
           "en",
           "fr"
         ]
-      }
+      },
+      "requireFullScreen": true
     },
     "plugins": [
       [
