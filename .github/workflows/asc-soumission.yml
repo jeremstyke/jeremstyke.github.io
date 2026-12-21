@@ -1,0 +1,67 @@
+# Soumission App Store par l'API App Store Connect (21 déc 2026, demande de Jeremy : « Envoie »)
+# Ajoute la version en attente au brouillon de soumission (avec les classements Game Center) puis l'envoie à Apple.
+# envoyer=false : lecture seule, affiche l'état.
+name: Soumission App Store (API)
+on:
+  workflow_dispatch:
+    inputs:
+      app_id:
+        description: "Identifiant Apple de l'appli"
+        required: true
+        default: "6849673246"
+      envoyer:
+        description: "Envoyer vraiment à Apple"
+        type: boolean
+        default: false
+jobs:
+  asc:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Soumettre
+        env:
+          P8: ${{ secrets.ASC_KEY_P8 }}
+          KID: ${{ secrets.ASC_KEY_ID }}
+          ISS: 115b0a76-a046-4ed2-a27a-64c1b4d82daa
+          APP: ${{ inputs.app_id }}
+          ENVOYER: ${{ inputs.envoyer }}
+        run: |
+          pip install -q pyjwt cryptography requests
+          python3 - <<'EOF'
+          import os, time, json, textwrap, jwt, requests
+          corps = "".join(l for l in os.environ["P8"].replace("\\n", "\n").splitlines() if "PRIVATE KEY" not in l).replace(" ", "")
+          cle = "-----BEGIN PRIVATE KEY-----\n" + "\n".join(textwrap.wrap(corps, 64)) + "\n-----END PRIVATE KEY-----\n"
+          tok = jwt.encode({"iss": os.environ["ISS"], "iat": int(time.time()), "exp": int(time.time()) + 1100, "aud": "appstoreconnect-v1"}, cle, algorithm="ES256", headers={"kid": os.environ["KID"]})
+          H = {"Authorization": "Bearer " + tok, "Content-Type": "application/json"}
+          B = "https://api.appstoreconnect.apple.com"
+          app = os.environ["APP"]; envoyer = os.environ["ENVOYER"] == "true"
+          def g(p):
+              r = requests.get(B + p, headers=H); print("GET", p, r.status_code)
+              if r.status_code >= 400: print(r.text[:800])
+              return r.json()
+          def w(m, p, d):
+              r = requests.request(m, B + p, headers=H, data=json.dumps(d)); print(m, p, r.status_code); print(r.text[:1500]); return r
+          vs = g(f"/v1/apps/{app}/appStoreVersions?filter[platform]=IOS&include=build&limit=5")
+          for v in vs.get("data", []): print("VERSION", v["id"], v["attributes"].get("versionString"), v["attributes"].get("appStoreState") or v["attributes"].get("appVersionState"), "build:", (v["relationships"]["build"].get("data") or {}).get("id"))
+          for b in vs.get("included", []): print("BUILD", b["id"], b["attributes"].get("version"), b["attributes"].get("processingState"))
+          cible = [v for v in vs.get("data", []) if (v["attributes"].get("appStoreState") or "") in ("PREPARE_FOR_SUBMISSION", "READY_FOR_REVIEW", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED")]
+          infos = g(f"/v1/apps/{app}/appInfos")
+          for i in infos.get("data", []):
+              a = g(f"/v1/appInfos/{i['id']}/ageRatingDeclaration")
+              d = a.get("data") or {}
+              print("AGE", i["attributes"].get("appStoreState") or i["attributes"].get("state"), json.dumps(d.get("attributes", {}))[:1200])
+              if envoyer and d and (d.get("attributes") or {}).get("advertising") is not True and (i["attributes"].get("state") or i["attributes"].get("appStoreState") or "") not in ("READY_FOR_DISTRIBUTION",):
+                  w("PATCH", f"/v1/ageRatingDeclarations/{d['id']}", {"data": {"type": "ageRatingDeclarations", "id": d["id"], "attributes": {"advertising": True}}})
+          subs = g(f"/v1/reviewSubmissions?filter[app]={app}&include=items&limit=10")
+          for s in subs.get("data", []): print("SOUMISSION", s["id"], s["attributes"].get("state"), s["attributes"].get("platform"))
+          for it in subs.get("included", []): print("ELEMENT", it["id"], it["attributes"].get("state"), json.dumps(it.get("relationships", {}))[:300])
+          if not envoyer: raise SystemExit(0)
+          if not cible: raise SystemExit("Aucune version à envoyer")
+          v = cible[0]
+          brouillon = [s for s in subs.get("data", []) if s["attributes"].get("state") == "READY_FOR_REVIEW" and s["attributes"].get("platform") in ("IOS", None)]
+          if not brouillon: raise SystemExit("Aucun brouillon de soumission")
+          sid = brouillon[0]["id"]
+          w("POST", "/v1/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems", "relationships": {"reviewSubmission": {"data": {"type": "reviewSubmissions", "id": sid}}, "appStoreVersion": {"data": {"type": "appStoreVersions", "id": v["id"]}}}}})
+          r = w("PATCH", f"/v1/reviewSubmissions/{sid}", {"data": {"type": "reviewSubmissions", "id": sid, "attributes": {"submitted": True}}})
+          if r.status_code >= 400: raise SystemExit("Envoi refusé par Apple")
+          print("ENVOYE")
+          EOF
