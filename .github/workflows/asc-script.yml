@@ -1,0 +1,29 @@
+# Lance un script de tools/asc/ avec la clé App Store Connect (21 déc 2026).
+name: Script App Store Connect
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: "Nom du script dans tools/asc/"
+        required: true
+      app_id:
+        description: "Identifiant Apple de l'appli"
+        default: "6849673246"
+jobs:
+  asc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/asc
+            .work/dailyblocks-app/succes
+      - name: Lancer
+        env:
+          P8: ${{ secrets.ASC_KEY_P8 }}
+          KID: ${{ secrets.ASC_KEY_ID }}
+          ISS: 115b0a76-a046-4ed2-a27a-64c1b4d82daa
+          APP: ${{ inputs.app_id }}
+        run: |
+          pip install -q pyjwt cryptography requests
+          cd tools/asc && python3 "${{ inputs.script }}"
