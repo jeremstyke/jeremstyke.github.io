@@ -60,6 +60,14 @@ jobs:
           brouillon = [s for s in subs.get("data", []) if s["attributes"].get("state") == "READY_FOR_REVIEW" and s["attributes"].get("platform") in ("IOS", None)]
           if not brouillon: raise SystemExit("Aucun brouillon de soumission")
           sid = brouillon[0]["id"]
+          # La version peut encore être dans une ancienne soumission (annulée ou à problèmes) : on l'en retire d'abord.
+          import base64
+          for it in subs.get("included", []):
+              try: dec = base64.b64decode(it["id"] + "==").decode()
+              except Exception: continue
+              parts = dec.split("|")
+              if parts[0] != sid and len(parts) == 3 and parts[1] == "6":
+                  w("DELETE", f"/v1/reviewSubmissionItems/{it['id']}", {})
           w("POST", "/v1/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems", "relationships": {"reviewSubmission": {"data": {"type": "reviewSubmissions", "id": sid}}, "appStoreVersion": {"data": {"type": "appStoreVersions", "id": v["id"]}}}}})
           r = w("PATCH", f"/v1/reviewSubmissions/{sid}", {"data": {"type": "reviewSubmissions", "id": sid, "attributes": {"submitted": True}}})
           if r.status_code >= 400: raise SystemExit("Envoi refusé par Apple")
