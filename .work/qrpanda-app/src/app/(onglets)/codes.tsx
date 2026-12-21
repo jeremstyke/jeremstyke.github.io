@@ -16,7 +16,6 @@ export default function MesCodes() {
   const pied = (
     <View style={{ paddingTop: 10, gap: 10, alignItems: "center" }}>
       <Text style={{ color: C.bleu, fontWeight: "700" }} onPress={() => StoreReview.requestReview().catch(() => {})}>⭐ {t("noterApp")}</Text>
-      <Text style={{ color: C.bleu, fontWeight: "700" }} onPress={() => Linking.openURL(LANGUE === "fr" ? "https://qrcodegratuit.org/?src=app" : "https://qrcodegratuit.org/en/?src=app")}>{t("site")}</Text>
       <Text style={{ color: C.doux, fontSize: 13 }} onPress={() => Linking.openURL(LANGUE === "fr" ? "https://qrcodegratuit.org/confidentialite/?src=app" : "https://qrcodegratuit.org/en/privacy/?src=app")}>{t("confidentialite")}</Text>
     </View>
   );

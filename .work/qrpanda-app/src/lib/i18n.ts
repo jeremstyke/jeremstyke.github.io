@@ -107,9 +107,7 @@ export type Cle = keyof typeof T.fr;
 export type Langue = keyof typeof T;
 // 14 déc 2026 (Jeremy) : appli bilingue. Français si le téléphone est en français, anglais partout ailleurs.
 // (Les textes es, de, it, pt ci-dessus ne sont pas activés : il leur manque des clés.)
-// 15 déc 2026 (Jeremy) : appli en français seulement, quelle que soit la langue du téléphone.
-export const LANGUE: Langue = "fr";
-void getLocales;
+export const LANGUE: Langue = getLocales()[0]?.languageCode === "fr" ? "fr" : "en";
 export function t(k: Cle, v?: Record<string, string>) {
   let s = (T[LANGUE] as Record<string, string>)[k] || (T.en as Record<string, string>)[k] || T.fr[k];
   if (v) for (const [a, b] of Object.entries(v)) s = s.replace("{" + a + "}", b);
