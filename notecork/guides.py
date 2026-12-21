@@ -230,6 +230,25 @@ GUIDES = [
    idees=["A QR code card in every place card", "A sign at the entrance", "The QR code on the back of the menu", "The link in your thank-you message"],
    faq=[["Do guests need an app to scan it?", "No, the phone camera is enough."], ["Does the QR code expire?", "No, it always opens your guestbook."]])),
 
+ dict(id="photosmariage", modele="photosmariage", fr=dict(
+   slug="recuperer-photos-invites-mariage", title="Récupérer les photos des invités du mariage : album partagé | NoteCork",
+   desc="Récupérez toutes les photos prises par les invités de votre mariage dans un album partagé, avec un QR code sur les tables. Sans appli, gratuit.",
+   h1="Récupérer les photos des invités après le mariage",
+   intro="Un album partagé avec un QR code sur les tables : chaque invité y dépose ses photos depuis son téléphone, et vous retrouvez tout au même endroit.",
+   pourquoi=["Toutes les photos au même endroit", "Pas d'appli ni de compte pour les invités", "Un QR code à poser sur les tables", "Des colonnes par moment de la journée"],
+   etapes=[["Créez l'album photos", "Avec le nom des mariés."], ["Partagez le QR code ou le lien", "Sur les tables, par WhatsApp ou dans le message de remerciement."], ["Récupérez les photos", "Pendant la soirée et les jours qui suivent."]],
+   idees=["Une colonne par moment : cérémonie, vin d'honneur, soirée", "Le QR code à côté du livre d'or", "Le lien envoyé aux invités le lendemain", "Un rappel dans le message de remerciement"],
+   faq=[["Les invités doivent-ils installer une appli ?", "Non, le QR code s'ouvre dans le navigateur du téléphone."], ["Les photos gardent-elles leur qualité ?", "Elles sont enregistrées dans l'album et peuvent être revues à tout moment."]]),
+  en=dict(
+   slug="collect-wedding-guest-photos", title="Collect your wedding guests' photos in a shared album | NoteCork",
+   desc="Collect every photo your wedding guests take in one shared album, with a QR code on the tables. No app, free.",
+   h1="Collect your guests' wedding photos",
+   intro="A shared album with a QR code on the tables: every guest adds their photos from their phone, and you get everything in one place.",
+   pourquoi=["Every photo in one place", "No app or account for guests", "A QR code for the tables", "Columns for each part of the day"],
+   etapes=[["Create the photo album", "Name it after the couple."], ["Share the QR code or link", "On the tables, by WhatsApp or in your thank-you message."], ["Collect the photos", "During the party and the days after."]],
+   idees=["One column per moment: ceremony, cocktail hour, party", "The QR code next to the guestbook", "The link sent to guests the next day", "A reminder in your thank-you message"],
+   faq=[["Do guests need an app?", "No, the QR code opens in the phone's browser."], ["Can we look at the photos later?", "Yes, they stay in the album and you can come back any time."]])),
+
 ]
 
 # Textes communs des pages guides

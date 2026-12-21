@@ -345,3 +345,76 @@ ARTICLES[("qrcode", "fr")] = dict(
 <p>Enfin, pensez au souvenir. Le livre d'or est gardé à vie, même en gratuit, et vous pouvez l'exporter en PDF pour l'imprimer et le relier, à côté de l'album photo. Si vous voulez aussi recevoir les vidéos des invités, ou plus de 50 messages, la formule Mariage les débloque en une seule fois, sans abonnement.</p>
 <p>Un QR code, une jolie carte et une phrase qui donne envie : il n'en faut pas plus pour que votre livre d'or se remplisse de vrais souvenirs.</p>"""),
  ])
+
+ARTICLES[("photosmariage", "fr")] = dict(
+ title="Récupérer les photos des invités du mariage : album partagé et QR code | NoteCork",
+ desc="Comment récupérer toutes les photos prises par les invités de votre mariage : album partagé, QR code sur les tables, message de relance et 25 idées de phrases.",
+ h1="Récupérer les photos des invités du mariage",
+ intro="Le soir du mariage, des centaines de photos dorment dans les téléphones des invités : les fous rires du vin d'honneur, la piste de danse, la grand-mère qui ouvre le bal. Le photographe ne peut pas être partout. Voici comment récupérer toutes ces photos simplement, au même endroit, sans relancer chaque invité un par un.",
+ faq=[
+  ("Comment récupérer les photos des invités après un mariage ?", "Le plus simple est de créer un album partagé avant le jour J, puis de donner son lien à tout le monde : un QR code sur les tables pendant la fête, et un message WhatsApp ou un e-mail le lendemain. Chaque invité dépose ses photos depuis son téléphone, sans compte."),
+  ("Faut-il une application pour un album photo de mariage ?", "Non. Avec NoteCork, le QR code ou le lien s'ouvre dans le navigateur du téléphone. Les invités n'installent rien, ce qui évite de perdre ceux qui ne veulent pas créer de compte."),
+  ("Quand envoyer le lien de l'album aux invités ?", "Deux fois : pendant la fête, grâce au QR code sur les tables, puis le lendemain ou dans les deux jours, quand les invités regardent leurs photos. C'est souvent à ce moment-là qu'ils en ajoutent le plus."),
+  ("Peut-on séparer les photos par moment de la journée ?", "Oui. Le modèle « Photos des invités » propose une colonne par moment : cérémonie, vin d'honneur, soirée. Vous pouvez les renommer ou en ajouter, par exemple pour la mairie ou le brunch du lendemain."),
+  ("Peut-on mettre les photos et le livre d'or au même endroit ?", "Oui. Vous pouvez garder un livre d'or pour les messages et un album pour les photos, ou laisser les invités joindre une photo à leur message dans le livre d'or. Les deux se partagent avec un QR code."),
+ ],
+ article=[
+  ("Pourquoi les photos des invités se perdent", """<p>Le lendemain d'un mariage, beaucoup de couples font le même constat : tout le monde a pris des photos, mais personne ne les a envoyées. Certaines arrivent dans un groupe WhatsApp, d'autres sur les réseaux sociaux, d'autres restent pour toujours dans la galerie d'un téléphone. Et quand on les demande trois semaines plus tard, la moitié des invités ont oublié, ou ne savent plus lesquelles ils ont prises.</p>
+<p>Ces photos ont pourtant une valeur particulière. Le photographe s'occupe des grands moments et des portraits. Les invités, eux, captent tout le reste : la table des cousins, le discours raté du témoin, les enfants sous la nappe, les amis de longue date qui se retrouvent. Ce sont souvent les images qui font le plus rire, des années après.</p>
+<p>Pour les récupérer, il faut deux choses : un seul endroit où tout le monde dépose ses photos, et un moyen très simple d'y accéder, au bon moment.</p>"""),
+  ("Les solutions possibles, et leurs limites", """<p>Plusieurs méthodes existent, chacune avec ses défauts :</p>
+<ul><li><strong>Le groupe WhatsApp</strong> : pratique sur le moment, mais les photos sont compressées, noyées dans les messages, et tout le monde n'est pas dans le groupe.</li>
+<li><strong>Le mot-dièse sur les réseaux sociaux</strong> : seuls les invités qui publient en public y participent, et les photos ne vous appartiennent pas vraiment.</li>
+<li><strong>Les appareils jetables sur les tables</strong> : charmants, mais il faut faire développer les pellicules, et beaucoup de photos sont ratées.</li>
+<li><strong>Les dossiers partagés</strong> : efficaces, mais ils demandent souvent un compte, et beaucoup d'invités abandonnent avant d'arriver au bout.</li></ul>
+<p>Le plus important est que l'ajout d'une photo prenne quelques secondes, sans compte ni application. Chaque étape en plus fait perdre des invités, surtout les plus âgés.</p>"""),
+  ("Créer un album photo partagé pour le mariage", """<p>Sur NoteCork, créez un mur à partir du modèle « Photos des invités ». Il est déjà prêt avec trois colonnes : cérémonie, vin d'honneur et soirée. Donnez-lui le nom des mariés, par exemple « Les photos de Léa et Thomas ». Vous pouvez renommer les colonnes ou en ajouter une pour la mairie, les préparatifs ou le brunch du lendemain.</p>
+<p>Une fois l'album créé, vous obtenez un lien et un QR code. Les invités les ouvrent dans le navigateur de leur téléphone, choisissent la colonne et ajoutent leurs photos, avec un petit mot s'ils le souhaitent. Ils n'ont rien à installer, et vous voyez les photos arriver au fur et à mesure.</p>
+<p>Si vous avez aussi un <a href="../livre-d-or-mariage-en-ligne/">livre d'or en ligne</a>, vous pouvez garder les deux côte à côte : un pour les messages, un pour les photos. Ou bien laisser les invités joindre une photo à leur message dans le livre d'or.</p>"""),
+  ("Où placer le QR code le jour J", """<p>Le QR code est la clé : il transforme l'envie de partager en geste immédiat. Quelques emplacements qui marchent bien :</p>
+<ul><li>Sur chaque table, dans un petit cadre ou au dos du marque-place.</li>
+<li>À côté du livre d'or ou du photobooth, là où les invités prennent déjà des photos.</li>
+<li>Au bar ou près du buffet du vin d'honneur, où l'on attend quelques minutes.</li>
+<li>Sur le menu ou le plan de table.</li>
+<li>Sur un panneau à l'entrée de la salle, avec une phrase courte.</li></ul>
+<p>Pour aller plus loin sur l'impression et la carte, notre guide sur le <a href="../qr-code-mariage/">QR code de mariage</a> explique comment préparer une carte aux couleurs du mariage.</p>"""),
+  ("25 idées de phrases pour inviter à partager les photos", """<p>Une phrase sympathique à côté du QR code fait toute la différence. Voici des idées originales à reprendre ou à adapter :</p>
+<ol><li>Vos photos, nos souvenirs : partagez-les ici.</li>
+<li>Vous avez saisi un joli moment ? Déposez-le dans notre album.</li>
+<li>Le photographe ne peut pas être partout. Vous, si.</li>
+<li>Flashez, ajoutez vos photos, c'est tout.</li>
+<li>Nos plus beaux souvenirs sont peut-être dans votre téléphone.</li>
+<li>Une photo floue, une photo drôle, une photo ratée : on les veut toutes.</li>
+<li>Aidez-nous à revivre la soirée : partagez vos photos.</li>
+<li>Pas besoin d'appli : visez, flashez, partagez.</li>
+<li>Vous êtes nos photographes officiels ce soir.</li>
+<li>Chaque photo compte, même celle de la piste de danse à 2 h du matin.</li>
+<li>Envoyez-nous vos plus beaux clichés de la cérémonie.</li>
+<li>Le vin d'honneur en images : à vous de jouer.</li>
+<li>Un selfie avec les mariés ? Il a sa place dans l'album.</li>
+<li>Partagez vos photos ce soir ou demain matin, l'album reste ouvert.</li>
+<li>On a hâte de voir la soirée à travers vos yeux.</li>
+<li>Votre meilleure photo de la journée, c'est par ici.</li>
+<li>Photographes amateurs bienvenus.</li>
+<li>Gardez vos photos, mais partagez-en une copie avec nous.</li>
+<li>Ce soir, l'album, c'est vous qui le faites.</li>
+<li>Un QR code, quelques secondes, des souvenirs pour toujours.</li>
+<li>Les enfants aussi peuvent déposer leurs dessins et leurs photos.</li>
+<li>De la mairie au dessert : déposez toutes vos photos ici.</li>
+<li>Pour nous, vos photos valent tous les cadeaux.</li>
+<li>Les plus belles photos seront peut-être dans notre album papier.</li>
+<li>Merci de partager ces moments avec nous, en vrai et en photos.</li></ol>"""),
+  ("Les moments que les invités photographient le mieux", """<p>Les invités ont un avantage sur le photographe : ils sont partout à la fois, et les gens ne posent pas devant eux. Vous pouvez leur glisser quelques idées, sur la carte du QR code ou dans le programme de la journée, pour que l'album couvre toute la fête :</p>
+<ul><li>Les préparatifs, du côté de la mariée comme du marié, que le photographe ne voit pas toujours.</li>
+<li>L'arrivée des invités et les retrouvailles devant la mairie ou l'église.</li>
+<li>Les tables pendant le repas, avec les voisins de table et les enfants.</li>
+<li>Les coulisses : les témoins qui répètent leur discours, le traiteur, la décoration.</li>
+<li>La piste de danse, tard dans la soirée, quand le photographe est déjà parti.</li>
+<li>Le lendemain, si un brunch ou un déjeuner est prévu.</li></ul>
+<p>Un conseil simple à transmettre : tenir le téléphone à l'horizontale, s'approcher plutôt que zoomer, et ne pas hésiter à multiplier les prises. Rappelez aussi, gentiment, que pendant la cérémonie les téléphones restent discrets, pour laisser le photographe travailler et profiter du moment. L'album, lui, reste ouvert toute la soirée et les jours suivants : il n'y a aucune urgence à partager tout de suite.</p>"""),
+  ("Après le mariage : relancer et garder les photos", """<p>Le lendemain, beaucoup d'invités font défiler leurs photos et en découvrent de très belles. C'est le moment idéal pour envoyer un message court dans le groupe WhatsApp ou par e-mail, avec le lien de l'album. Par exemple : « Merci pour cette journée magique ! Si vous avez des photos, déposez-les ici, on serait si heureux de les voir. » Vous pouvez reprendre ce message dans vos remerciements, quelques jours plus tard.</p>
+<p>Pensez aussi aux invités qui n'ont pas pu venir : avec le lien, ils découvrent les photos et peuvent laisser un mot dans le livre d'or.</p>
+<p>Enfin, gardez une trace. Prenez le temps de trier les photos, choisissez vos préférées pour un album papier ou un mur de cadres, et conservez l'album en ligne comme un souvenir commun. Si vous voulez aussi recevoir les vidéos des invités, la formule Mariage les débloque en une seule fois, sans abonnement.</p>
+<p>Un album prêt avant le jour J, un QR code sur les tables, un petit message le lendemain : c'est souvent suffisant pour retrouver, au même endroit, la journée vue par tous ceux qui l'ont partagée avec vous.</p>"""),
+ ],
+)
