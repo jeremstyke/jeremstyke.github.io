@@ -7,8 +7,9 @@ v = [x for x in vs["data"] if x["attributes"]["appStoreState"] in ("PREPARE_FOR_
 print("VERSION", v["id"], v["attributes"]["versionString"], v["attributes"]["appStoreState"])
 st, bs = req("GET", f"/v1/builds?filter[app]={APP}&sort=-uploadedDate&limit=3&include=preReleaseVersion", quiet=True)
 for b in bs["data"]: print("BUILD", b["id"], b["attributes"]["version"], b["attributes"]["processingState"])
-b = bs["data"][0]
-if b["attributes"]["processingState"] != "VALID": raise SystemExit("Build pas encore prêt")
+b = [x for x in bs["data"] if x["attributes"]["version"] == NB] if NB else bs["data"][:1]
+if not b or b[0]["attributes"]["processingState"] != "VALID": raise SystemExit("Build pas encore prêt")
+b = b[0]
 req("PATCH", f"/v1/appStoreVersions/{v['id']}/relationships/build", {"data": {"type": "builds", "id": b["id"]}}, quiet=True)
 # conformité export (pas de chiffrement non exempté)
 if b["attributes"].get("usesNonExemptEncryption") is None:

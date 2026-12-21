@@ -9,6 +9,9 @@ on:
       app_id:
         description: "Identifiant Apple de l'appli"
         default: "6849673246"
+      build:
+        description: "Numéro de build attendu (facultatif)"
+        default: ""
 jobs:
   asc:
     runs-on: ubuntu-latest
@@ -24,6 +27,7 @@ jobs:
           KID: ${{ secrets.ASC_KEY_ID }}
           ISS: 115b0a76-a046-4ed2-a27a-64c1b4d82daa
           APP: ${{ inputs.app_id }}
+          BUILD: ${{ inputs.build }}
         run: |
           pip install -q pyjwt cryptography requests
           cd tools/asc && python3 "${{ inputs.script }}"
