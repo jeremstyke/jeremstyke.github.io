@@ -1,0 +1,19 @@
+# Daily Blocks 1.1 : succès Game Center (décision de Jeremy, 21 déc 2026, 1h44)
+
+Pas dans la 1.0 : la 1.0 sort d'abord, les succès viennent dans la 1.1.
+
+Liste proposée (à valider avec Jeremy au moment de faire la 1.1) :
+1. Premier pas : finir sa première partie
+2. Défi relevé : finir un défi du jour
+3. Semaine parfaite : 7 jours de série
+4. Mois parfait : 30 jours de série
+5. Combo : effacer 3 lignes en un coup
+6. 1 000 points en une partie Classique
+7. 5 000 points en une partie Classique
+8. Niveau 10
+9. Niveau 25
+10. Devin : trouver 10 mots
+11. Collectionneur : trouver 10 images
+
+À faire par Claude : textes FR et EN de chaque succès, images 1024 x 1024, code (GameKit reportAchievements dans modules/game-center, message {succes:id} depuis le jeu).
+À faire par Jeremy : créer chaque succès dans App Store Connect (Game Center), puis les ajouter dans la partie Game Center de la version 1.1.
