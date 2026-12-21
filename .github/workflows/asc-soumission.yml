@@ -97,7 +97,16 @@ jobs:
               parts = dec.split("|")
               if parts[0] != sid and len(parts) == 3 and parts[1] == "6":
                   w("DELETE", f"/v1/reviewSubmissionItems/{it['id']}", {})
-          w("POST", "/v1/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems", "relationships": {"reviewSubmission": {"data": {"type": "reviewSubmissions", "id": sid}}, "appStoreVersion": {"data": {"type": "appStoreVersions", "id": v["id"]}}}}})
+          corps_v = {"data": {"type": "reviewSubmissionItems", "relationships": {"reviewSubmission": {"data": {"type": "reviewSubmissions", "id": sid}}, "appStoreVersion": {"data": {"type": "appStoreVersions", "id": v["id"]}}}}}
+          r = w("POST", "/v1/reviewSubmissionItems", corps_v)
+          if r.status_code == 409 and "ITEM_PART_OF_ANOTHER_SUBMISSION" in r.text:
+              import re
+              autre = re.search(r"reviewSubmission with id ([0-9a-f-]{36})", r.text).group(1)
+              w("PATCH", f"/v1/reviewSubmissions/{autre}", {"data": {"type": "reviewSubmissions", "id": autre, "attributes": {"canceled": True}}})
+              for _ in range(12):
+                  time.sleep(10)
+                  r = w("POST", "/v1/reviewSubmissionItems", corps_v)
+                  if r.status_code < 300: break
           r = w("PATCH", f"/v1/reviewSubmissions/{sid}", {"data": {"type": "reviewSubmissions", "id": sid, "attributes": {"submitted": True}}})
           if r.status_code >= 400: raise SystemExit("Envoi refusé par Apple")
           print("ENVOYE")
