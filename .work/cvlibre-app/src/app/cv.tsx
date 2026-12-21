@@ -42,9 +42,10 @@ export default function EcranCV() {
   const [signaux, setSignaux] = useState<Record<string, number>>({});
   const note = useMemo(() => noterCV(cv), [cv]);
   const noteVue = useRef(false);
+  const [conseilsOuverts, setConseilsOuverts] = useState(false);
   useEffect(() => { if (note && !noteVue.current) { noteVue.current = true; stat("score_vu", "/cv", String(note.n)); } }, [note]);
   function allerA(z: Zone) {
-    stat("score_conseil", "/cv");
+    stat("score_conseil", "/cv"); setConseilsOuverts(false);
     setSignaux((x) => ({ ...x, [z]: (x[z] || 0) + 1 }));
     setTimeout(() => { const y = posY.current[z]; if (y != null) scroll.current?.scrollTo({ y: Math.max(0, y - 8), animated: true }); }, 120);
   }
@@ -92,27 +93,6 @@ export default function EcranCV() {
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined} keyboardVerticalOffset={90}>
       <ScrollView ref={scroll} contentContainerStyle={{ padding: 16, paddingBottom: 24 }} keyboardShouldPersistTaps="handled">
-        {note ? (
-          <Carte>
-            <View style={{ flexDirection: "row", alignItems: "center", gap: 14 }} accessible accessibilityLabel={L("Note de votre CV : ", "Your resume score: ") + note.n + L(" sur 100. ", " out of 100. ") + note.avis}>
-              <View style={{ width: 64, height: 64, borderRadius: 32, borderWidth: 7, borderColor: note.n >= 80 ? C.vert : note.n >= 55 ? C.alerte : C.rouge, alignItems: "center", justifyContent: "center" }}>
-                <Text style={{ fontSize: 19, fontWeight: "800", color: C.encre }}>{note.n}</Text>
-                <Text style={{ fontSize: 10, fontWeight: "600", color: C.encre2, marginTop: -2 }}>/100</Text>
-              </View>
-              <View style={{ flex: 1 }}>
-                <Text style={{ fontSize: 17, fontWeight: "800", color: C.encre }}>{L("La note de votre CV", "Your resume score")}</Text>
-                <Text style={{ fontSize: 15, color: C.encre2, marginTop: 2 }}>{note.avis}</Text>
-              </View>
-            </View>
-            {note.conseils.length ? note.conseils.map((c, i) => (
-              <Pressable key={i} accessibilityRole="button" accessibilityHint={L("Ouvre la partie à compléter", "Opens the part to complete")} onPress={() => allerA(c.zone)} style={({ pressed }) => ({ flexDirection: "row", gap: 8, marginTop: i ? 6 : 12, padding: 10, borderRadius: 10, backgroundColor: pressed ? C.bleuPale : C.appui })}>
-                <Text style={{ fontWeight: "800", color: C.alerte, fontSize: 15 }}>{i + 1}.</Text>
-                <Text style={{ flex: 1, fontSize: 15, lineHeight: 21, color: C.encre }}>{c.texte}</Text>
-              </Pressable>
-            )) : <Text style={{ marginTop: 10, fontSize: 15, fontWeight: "700", color: C.vert }}>{L("Rien à signaler : tout l'essentiel est là. Relisez-le une dernière fois pour les fautes, puis téléchargez-le.", "Nothing to flag: all the essentials are there. Proofread it one last time, then download it.")}</Text>}
-          </Carte>
-        ) : null}
-
         <Carte style={{ borderColor: C.bleu, backgroundColor: C.bleuPale }}>
           <Text style={{ fontSize: 19, fontWeight: "800", color: C.encre }}>{L("Vous avez déjà un CV ? Importez-le", "Already have a resume? Import it")}</Text>
           <Aide style={{ marginBottom: 12 }}>{L("Il est lu automatiquement et remplit les cases. Gratuit, 10 fois par jour. Votre ancien CV est lu par une IA, puis il n'est pas conservé.", "It is read automatically and fills in the form. Free, 10 times a day. Your old resume is read by an AI, then it is not kept.")}</Aide>
@@ -216,6 +196,27 @@ export default function EcranCV() {
         <Bouton titre={L("Tout effacer et recommencer", "Clear everything and start over")} type="danger" onPress={() => Alert.alert(L("Tout effacer ?", "Clear everything?"), L("Votre CV sera vidé sur ce téléphone.", "Your resume will be cleared on this phone."), [{ text: L("Annuler", "Cancel"), style: "cancel" }, { text: L("Effacer", "Clear"), style: "destructive", onPress: () => cvStore.remplacer({ ...cvStore.get(), name: "", title: "", email: "", phone: "", city: "", link: "", summary: "", photo: "", exp: [blankExp()], edu: [blankEdu()], skills: "", langs: [blankLang()], hobbies: "" }) }])} style={{ marginTop: 6 }} />
       </ScrollView>
       <View style={{ paddingHorizontal: 16, paddingTop: 10, paddingBottom: ban ? 10 : ins.bottom + 10, backgroundColor: C.fond, borderTopWidth: 1, borderTopColor: C.traitFort }}>
+        {/* 1.5 (21 déc 2026, Jeremy) : la note reste visible en bas, au-dessus du bouton ; toucher ouvre les conseils. */}
+        {note ? (
+          <View style={{ marginBottom: 10 }}>
+            <Pressable accessibilityRole="button" accessibilityState={{ expanded: conseilsOuverts }} accessibilityLabel={L("Note de votre CV : ", "Your resume score: ") + note.n + L(" sur 100. ", " out of 100. ") + note.avis} onPress={() => setConseilsOuverts(!conseilsOuverts)} style={{ flexDirection: "row", alignItems: "center", gap: 10, minHeight: 40 }}>
+              <View style={{ width: 40, height: 40, borderRadius: 20, borderWidth: 4, borderColor: note.n >= 80 ? C.vert : note.n >= 55 ? C.alerte : C.rouge, alignItems: "center", justifyContent: "center" }}>
+                <Text style={{ fontSize: 14, fontWeight: "800", color: C.encre }}>{note.n}</Text>
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={{ fontSize: 15, fontWeight: "800", color: C.encre }} numberOfLines={1}>{L("Note du CV : ", "Resume score: ") + note.n + "/100"}</Text>
+                <Text style={{ fontSize: 13, color: C.encre2 }} numberOfLines={1}>{note.conseils.length ? (note.conseils.length + L(note.conseils.length > 1 ? " conseils pour l'améliorer" : " conseil pour l'améliorer", note.conseils.length > 1 ? " tips to improve it" : " tip to improve it")) : note.avis}</Text>
+              </View>
+              {note.conseils.length ? <Text style={{ fontSize: 20, color: C.bleu, fontWeight: "700" }}>{conseilsOuverts ? "▾" : "▴"}</Text> : null}
+            </Pressable>
+            {conseilsOuverts ? note.conseils.map((c, i) => (
+              <Pressable key={i} accessibilityRole="button" accessibilityHint={L("Ouvre la partie à compléter", "Opens the part to complete")} onPress={() => allerA(c.zone)} style={({ pressed }) => ({ flexDirection: "row", gap: 8, marginTop: 6, padding: 10, borderRadius: 10, backgroundColor: pressed ? C.bleuPale : C.appui })}>
+                <Text style={{ fontWeight: "800", color: C.alerte, fontSize: 15 }}>{i + 1}.</Text>
+                <Text style={{ flex: 1, fontSize: 15, lineHeight: 21, color: C.encre }}>{c.texte}</Text>
+              </Pressable>
+            )) : null}
+          </View>
+        ) : null}
         <Bouton titre={L("Voir l'aperçu et le PDF", "Preview and download")} onPress={() => router.push("/apercu")} />
       </View>
     </KeyboardAvoidingView>
