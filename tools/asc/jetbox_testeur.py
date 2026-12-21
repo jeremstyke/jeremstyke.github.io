@@ -5,7 +5,7 @@ gid = g["data"][0]["id"]
 s, u = req("GET", "/v1/users?limit=20", quiet=True)
 for x in u.get("data", []): print("USER", x["attributes"].get("username"), x["attributes"].get("roles"))
 s, t = req("GET", "/v1/betaTesters?filter[email]=jbe.jury@icloud.com", quiet=True)
-if t.get("data"):
+if False:
     req("POST", f"/v1/betaGroups/{gid}/relationships/betaTesters", {"data": [{"type": "betaTesters", "id": t["data"][0]["id"]}]})
 else:
     req("POST", "/v1/betaTesters", {"data": {"type": "betaTesters", "attributes": {"email": "jbe.jury@icloud.com", "firstName": "Jeremy", "lastName": "Jury"},
