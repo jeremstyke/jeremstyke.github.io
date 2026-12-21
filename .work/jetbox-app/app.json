@@ -3,7 +3,7 @@
     "name": "Jetbox Mail",
     "slug": "jetboxmail",
     "scheme": "jetboxmail",
-    "version": "1.0.2",
+    "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -13,7 +13,7 @@
       "backgroundColor": "#16213b"
     },
     "ios": {
-      "bundleIdentifier": "com.jetboxmail.app",
+      "bundleIdentifier": "com.jetboxmail.mail",
       "supportsTablet": true,
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,

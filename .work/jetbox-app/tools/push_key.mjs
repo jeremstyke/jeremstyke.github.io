@@ -1,7 +1,7 @@
 // Ajoute la clé push Apple (APNs) aux identifiants Expo de Jetbox Mail, sans rebuild.
 // Lancé par le workflow "Jetbox Mail : clé push" avec EXPO_TOKEN et le contenu du .p8 (secret APNS_KEY_P8).
 const T = process.env.EXPO_TOKEN, P8 = process.env.P8_FILE ? (await import("fs")).readFileSync(process.env.P8_FILE, "utf8") : "";
-const KEY_ID = process.env.KEY_ID, TEAM = process.env.TEAM, FULL = "@folka/jetboxmail", BUNDLE = "com.jetboxmail.app";
+const KEY_ID = process.env.KEY_ID, TEAM = process.env.TEAM, FULL = "@folka/jetboxmail", BUNDLE = "com.jetboxmail.mail";
 async function q(query, variables = {}) {
   const r = await fetch("https://api.expo.dev/graphql", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + T }, body: JSON.stringify({ query, variables }) });
   const j = await r.json();
