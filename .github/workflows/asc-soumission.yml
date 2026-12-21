@@ -9,6 +9,10 @@ on:
         description: "Identifiant Apple de l'appli"
         required: true
         default: "6849673246"
+      deplacer:
+        description: "Déplacer les éléments du brouillon dans la soumission à problèmes, puis la renvoyer"
+        type: boolean
+        default: false
       envoyer:
         description: "Envoyer vraiment à Apple"
         type: boolean
@@ -24,6 +28,7 @@ jobs:
           ISS: 115b0a76-a046-4ed2-a27a-64c1b4d82daa
           APP: ${{ inputs.app_id }}
           ENVOYER: ${{ inputs.envoyer }}
+          DEPLACER: ${{ inputs.deplacer }}
         run: |
           pip install -q pyjwt cryptography requests
           python3 - <<'EOF'
@@ -54,6 +59,30 @@ jobs:
           subs = g(f"/v1/reviewSubmissions?filter[app]={app}&include=items&limit=10")
           for s in subs.get("data", []): print("SOUMISSION", s["id"], s["attributes"].get("state"), s["attributes"].get("platform"))
           for it in subs.get("included", []): print("ELEMENT", it["id"], it["attributes"].get("state"), json.dumps(it.get("relationships", {}))[:300])
+          if os.environ.get("DEPLACER") == "true":
+              import base64
+              ouverte = [s for s in subs.get("data", []) if s["attributes"].get("state") == "UNRESOLVED_ISSUES"]
+              brou = [s for s in subs.get("data", []) if s["attributes"].get("state") == "READY_FOR_REVIEW"]
+              if not ouverte or not brou: raise SystemExit("Rien à déplacer")
+              oid, bid = ouverte[0]["id"], brou[0]["id"]
+              lbs = []
+              for it in subs.get("included", []):
+                  dec = base64.b64decode(it["id"] + "==").decode().split("|")
+                  if dec[0] == bid: lbs.append((it["id"], dec[1], dec[2]))
+              for _, t, lid in lbs:
+                  for path in (f"/v2/gameCenterLeaderboardVersions/{lid}", f"/v1/gameCenterLeaderboards/{lid}"): g(path)
+              def ajout(sub, lid):
+                  for rel, typ in (("gameCenterLeaderboardVersion", "gameCenterLeaderboardVersions"), ("gameCenterLeaderboard", "gameCenterLeaderboards")):
+                      r = w("POST", "/v1/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems", "relationships": {"reviewSubmission": {"data": {"type": "reviewSubmissions", "id": sub}}, rel: {"data": {"type": typ, "id": lid}}}}})
+                      if r.status_code < 300: return True
+                  return False
+              for iid, _, lid in lbs:
+                  w("DELETE", f"/v1/reviewSubmissionItems/{iid}", {})
+                  if not ajout(oid, lid):
+                      ajout(bid, lid); raise SystemExit("Ajout impossible, remis dans le brouillon")
+              r = w("PATCH", f"/v1/reviewSubmissions/{oid}", {"data": {"type": "reviewSubmissions", "id": oid, "attributes": {"submitted": True}}})
+              if r.status_code >= 400: raise SystemExit("Renvoi refusé")
+              print("ENVOYE"); raise SystemExit(0)
           if not envoyer: raise SystemExit(0)
           if not cible: raise SystemExit("Aucune version à envoyer")
           v = cible[0]
