@@ -6,3 +6,4 @@ Les QR codes modifiables restent sur le site qrcodegratuit.org. Plus tard, ils p
 - App Store Connect > Confidentialité : aucune donnée collectée (tout reste sur le téléphone).
 
 22 déc 2026 : relance en français et anglais. L'ancienne fiche (6846724620, bundle fr.qrcodegratuit.panda) a été supprimée le 16 déc. Nouvel identifiant com.qrcodepanda.app, version 1.0.0. Lien vers le site retiré (qrcodegratuit.org fermé), pages de confidentialité de l'appli refaites (FR /confidentialite/, EN /en/privacy/).
+Nouvelle fiche créée : 6850423748 (langue principale anglais).
