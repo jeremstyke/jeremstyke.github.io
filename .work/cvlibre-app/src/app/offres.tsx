@@ -18,6 +18,8 @@ import { Alerte, changerAlerte, lireAlerte, marquerVues } from "../lib/alerte";
 const API = "https://cvlibre-ai-production.up.railway.app/jobs";
 const CLE = "cvlibre.offres.recherche";
 type Offre = { id: string; titre: string; entreprise: string; lieu: string; contrat: string; duree: string; salaire: string; date: string; desc: string; url: string };
+// 1.5 (21 déc 2026, Jeremy) : temps de travail, comme sur le site (f temps plein, p temps partiel, m mi-temps).
+const TEMPS: [string, string][] = EN ? [["", "All"], ["f", "Full-time"], ["p", "Part-time"]] : [["", "Tous"], ["f", "Temps plein"], ["p", "Temps partiel"], ["m", "Mi-temps"]];
 const CONTRATS: [string, string][] = [["", "Tous"], ["CDI", "CDI"], ["CDD", "CDD"], ["MIS", "Intérim"], ["SAI", "Saisonnier"], ["ALT", "Alternance"]];
 
 function depuis(iso: string) {
@@ -79,6 +81,8 @@ export default function Offres() {
   const ville0 = ville;
   const [contrat, setContrat] = useState("");
   const contrat0 = contrat;
+  const [temps, setTemps] = useState("");
+  const temps0 = temps;
   const [offres, setOffres] = useState<Offre[]>([]);
   const [page, setPage] = useState(0);
   const [fin, setFin] = useState(false);
@@ -94,9 +98,9 @@ export default function Offres() {
   useEffect(() => {
     lireAlerte().then(setAlerte).catch(() => {});
     AsyncStorage.getItem(CLE).then((s) => {
-      if (!s) return; try { const v = JSON.parse(s); setQ(v.q || ""); setVille(v.ville || ""); setContrat(v.contrat || "");
+      if (!s) return; try { const v = JSON.parse(s); setQ(v.q || ""); setVille(v.ville || ""); setContrat(v.contrat || ""); setTemps(v.temps || "");
         // ouverte depuis la notification du matin, ou recherche déjà faite : on montre tout de suite les offres
-        if (v.q || v.ville) chercher(0, { q: v.q || "", ville: v.ville || "", contrat: v.contrat || "" });
+        if (v.q || v.ville) chercher(0, { q: v.q || "", ville: v.ville || "", contrat: v.contrat || "", temps: v.temps || "" });
       } catch {} }).catch(() => {});
   }, [auto]);
 
@@ -136,14 +140,14 @@ export default function Offres() {
     setGeo(false);
   }
 
-  async function chercher(p: number, v?: { q: string; ville: string; contrat: string }) {
-    const q = v ? v.q : q0, ville = v ? v.ville : ville0, contrat = v ? v.contrat : contrat0;
+  async function chercher(p: number, v?: { q: string; ville: string; contrat: string; temps?: string }) {
+    const q = v ? v.q : q0, ville = v ? v.ville : ville0, contrat = v ? v.contrat : contrat0, temps = v ? v.temps || "" : temps0;
     if (!q.trim() && !ville.trim()) { setMsg(L("Indiquez un métier ou une ville.", "Enter a job title or a city.")); return; }
     setCharge(true); setMsg(""); setCherche(true);
     if (p === 0) { stat("offre_recherche", "/offres"); }
-    if (p === 0) AsyncStorage.setItem(CLE, JSON.stringify({ q, ville, contrat })).catch(() => {});
+    if (p === 0) AsyncStorage.setItem(CLE, JSON.stringify({ q, ville, contrat, temps })).catch(() => {});
     try {
-      const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json", Origin: "https://cvlibre.com" }, body: JSON.stringify(EN ? { q: q.trim(), ville: ville.trim(), contrat: "", page: p, lang: "en", cc: "US" } : { q: q.trim(), ville: ville.trim(), contrat, page: p }) });
+      const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json", Origin: "https://cvlibre.com" }, body: JSON.stringify(EN ? { q: q.trim(), ville: ville.trim(), contrat: "", temps: temps === "m" ? "p" : temps, page: p, lang: "en", cc: "US" } : { q: q.trim(), ville: ville.trim(), contrat, temps, page: p }) });
       const j = await r.json();
       const liste: Offre[] = Array.isArray(j.offres) ? j.offres.filter((o: any) => o && o.titre && o.url) : [];
       setOffres(p === 0 ? liste : [...offres, ...liste.filter((o) => !offres.some((x) => x.id === o.id))]);
@@ -153,6 +157,7 @@ export default function Offres() {
       setNouv((old) => p === 0 ? new Set(n) : new Set([...old, ...n]));
       if (p === 0 && n.length) stat("offres_nouvelles", "/offres", String(n.length));
       setPage(p); setFin(liste.length < 10);
+      if (p === 0 && j.repli === "p" && liste.length) setMsg("Aucune offre marquée mi-temps : voici les offres à temps partiel.");
       if (p === 0 && !liste.length) setMsg(j.error ? L("La recherche n'a pas marché cette fois. Réessayez.", "The search did not work this time. Please try again.") : L("Aucune offre trouvée. Essayez un autre métier ou une ville proche.", "No jobs found. Try another job title or a nearby city."));
     } catch { setMsg(L("Connexion impossible. Vérifiez votre connexion et réessayez.", "Unable to connect. Check your connection and try again.")); }
     setCharge(false);
@@ -174,6 +179,14 @@ export default function Offres() {
           </Pressable>
         ))}
       </View></>}
+      <Text style={st.label}>{L("Temps de travail", "Hours")}</Text>
+      <View style={st.puces}>
+        {TEMPS.map(([v, l]) => (
+          <Pressable key={v || "tous"} accessibilityRole="button" accessibilityState={{ selected: temps === v }} onPress={() => setTemps(v)} style={[st.puce, temps === v && st.puceOn]}>
+            <Text style={[st.puceT, temps === v && { color: C.blanc }]}>{l}</Text>
+          </Pressable>
+        ))}
+      </View>
       <Bouton titre={L("Rechercher", "Search")} onPress={() => chercher(0)} charge={charge && page === 0} style={{ marginTop: 6 }} />
       {msg ? <Text style={st.msg}>{msg}</Text> : null}
       {offres.length && (faite.q || faite.ville) ? (

@@ -1,6 +1,6 @@
 // Composants communs : boutons, champs, sections repliables
 import { L, EN, PAYS, PAGE } from "./i18n";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { ActivityIndicator, Linking, Platform, Pressable, StyleSheet, Text, TextInput, View, type TextInputProps, type ViewStyle } from "react-native";
 import Constants from "expo-constants";
 import Svg, { Path } from "react-native-svg";
@@ -27,10 +27,12 @@ export function Champ({ label, aide, ...p }: { label: string; aide?: string } & 
   );
 }
 
-export function Section({ titre, ouvert = false, children }: { titre: string; ouvert?: boolean; children: ReactNode }) {
+export function Section({ titre, ouvert = false, children, signal, onLayout }: { titre: string; ouvert?: boolean; children: ReactNode; signal?: number; onLayout?: (y: number) => void }) {
   const [o, setO] = useState(ouvert);
+  // 1.5 : un conseil de la note du CV ouvre la section concernée
+  useEffect(() => { if (signal) setO(true); }, [signal]);
   return (
-    <View style={s.carte}>
+    <View style={s.carte} onLayout={onLayout ? (e) => onLayout(e.nativeEvent.layout.y) : undefined}>
       <Pressable accessibilityRole="button" accessibilityState={{ expanded: o }} onPress={() => setO(!o)} style={s.sectionH}>
         <Text style={s.sectionT}>{titre}</Text><Text style={s.sectionI}>{o ? "−" : "+"}</Text>
       </Pressable>

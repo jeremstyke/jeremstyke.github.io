@@ -5,7 +5,7 @@ import * as ImagePicker from "expo-image-picker";
 import { ImageManipulator, SaveFormat } from "expo-image-manipulator";
 import { File } from "expo-file-system";
 import { router } from "expo-router";
-import { useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Alert, Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View, useColorScheme } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { TEMPLATES, TEMPLATES_TOUS } from "../lib/cvgen";
@@ -14,6 +14,8 @@ import { blankEdu, blankExp, blankLang, cvStore, type CV } from "../lib/store";
 import { useBanniereVisible } from "../lib/pub";
 import { C, COULEURS, COULEURS_TOUTES } from "../lib/theme";
 import { Aide, Bouton, Carte, Champ, Section } from "../lib/ui";
+import { noterCV, type Zone } from "../lib/score";
+import { stat } from "../lib/stats";
 
 async function reduire(uri: string, w?: number) {
   const ctx = ImageManipulator.manipulate(uri);
@@ -34,6 +36,19 @@ export default function EcranCV() {
   const [msg, setMsg] = useState("");
   const avant = useRef<CV | null>(null);
   const [annulable, setAnnulable] = useState(false);
+  // 1.5 (21 déc 2026, Jeremy) : note du CV sur 100 et 3 conseils, comme sur cvlibre.com. Toucher un conseil ouvre la bonne section.
+  const scroll = useRef<any>(null);
+  const posY = useRef<Record<string, number>>({});
+  const [signaux, setSignaux] = useState<Record<string, number>>({});
+  const note = useMemo(() => noterCV(cv), [cv]);
+  const noteVue = useRef(false);
+  useEffect(() => { if (note && !noteVue.current) { noteVue.current = true; stat("score_vu", "/cv", String(note.n)); } }, [note]);
+  function allerA(z: Zone) {
+    stat("score_conseil", "/cv");
+    setSignaux((x) => ({ ...x, [z]: (x[z] || 0) + 1 }));
+    setTimeout(() => { const y = posY.current[z]; if (y != null) scroll.current?.scrollTo({ y: Math.max(0, y - 8), animated: true }); }, 120);
+  }
+  const zone = (z: Zone) => ({ signal: signaux[z], onLayout: (y: number) => { posY.current[z] = y; } });
 
   async function importer(source: "fichier" | "photo") {
     try {
@@ -76,7 +91,28 @@ export default function EcranCV() {
 
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined} keyboardVerticalOffset={90}>
-      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 24 }} keyboardShouldPersistTaps="handled">
+      <ScrollView ref={scroll} contentContainerStyle={{ padding: 16, paddingBottom: 24 }} keyboardShouldPersistTaps="handled">
+        {note ? (
+          <Carte>
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 14 }} accessible accessibilityLabel={L("Note de votre CV : ", "Your resume score: ") + note.n + L(" sur 100. ", " out of 100. ") + note.avis}>
+              <View style={{ width: 64, height: 64, borderRadius: 32, borderWidth: 7, borderColor: note.n >= 80 ? C.vert : note.n >= 55 ? C.alerte : C.rouge, alignItems: "center", justifyContent: "center" }}>
+                <Text style={{ fontSize: 19, fontWeight: "800", color: C.encre }}>{note.n}</Text>
+                <Text style={{ fontSize: 10, fontWeight: "600", color: C.encre2, marginTop: -2 }}>/100</Text>
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={{ fontSize: 17, fontWeight: "800", color: C.encre }}>{L("La note de votre CV", "Your resume score")}</Text>
+                <Text style={{ fontSize: 15, color: C.encre2, marginTop: 2 }}>{note.avis}</Text>
+              </View>
+            </View>
+            {note.conseils.length ? note.conseils.map((c, i) => (
+              <Pressable key={i} accessibilityRole="button" accessibilityHint={L("Ouvre la partie à compléter", "Opens the part to complete")} onPress={() => allerA(c.zone)} style={({ pressed }) => ({ flexDirection: "row", gap: 8, marginTop: i ? 6 : 12, padding: 10, borderRadius: 10, backgroundColor: pressed ? C.bleuPale : C.appui })}>
+                <Text style={{ fontWeight: "800", color: C.alerte, fontSize: 15 }}>{i + 1}.</Text>
+                <Text style={{ flex: 1, fontSize: 15, lineHeight: 21, color: C.encre }}>{c.texte}</Text>
+              </Pressable>
+            )) : <Text style={{ marginTop: 10, fontSize: 15, fontWeight: "700", color: C.vert }}>{L("Rien à signaler : tout l'essentiel est là. Relisez-le une dernière fois pour les fautes, puis téléchargez-le.", "Nothing to flag: all the essentials are there. Proofread it one last time, then download it.")}</Text>}
+          </Carte>
+        ) : null}
+
         <Carte style={{ borderColor: C.bleu, backgroundColor: C.bleuPale }}>
           <Text style={{ fontSize: 19, fontWeight: "800", color: C.encre }}>{L("Vous avez déjà un CV ? Importez-le", "Already have a resume? Import it")}</Text>
           <Aide style={{ marginBottom: 12 }}>{L("Il est lu automatiquement et remplit les cases. Gratuit, 10 fois par jour. Votre ancien CV est lu par une IA, puis il n'est pas conservé.", "It is read automatically and fills in the form. Free, 10 times a day. Your old resume is read by an AI, then it is not kept.")}</Aide>
@@ -102,7 +138,7 @@ export default function EcranCV() {
           </View>
         </Carte>
 
-        <Section titre={L("1. Vos coordonnées", "1. Contact details")} ouvert>
+        <Section titre={L("1. Vos coordonnées", "1. Contact details")} ouvert {...zone("coord")}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 14, marginBottom: 14 }}>
             {cv.photo ? <Image source={{ uri: cv.photo }} style={{ width: 64, height: 64, borderRadius: 32 }} /> : <View style={{ width: 64, height: 64, borderRadius: 32, backgroundColor: C.champ }} />}
             <Bouton titre={cv.photo ? L("Changer la photo", "Change photo") : L("Ajouter une photo", "Add a photo")} type="contour" onPress={photoProfil} style={{ flex: 1, minHeight: 44 }} />
@@ -116,11 +152,11 @@ export default function EcranCV() {
           <Champ label={L("Lien LinkedIn (facultatif)", "LinkedIn link (optional)")} value={cv.link} onChangeText={(v) => maj({ link: v })} placeholder={L("Ex. linkedin.com/in/camille-martin", "E.g. linkedin.com/in/jordan-taylor")} autoCapitalize="none" />
         </Section>
 
-        <Section titre={L("2. En quelques mots", "2. Summary")} ouvert>
+        <Section titre={L("2. En quelques mots", "2. Summary")} ouvert {...zone("resume")}>
           <Champ label={L("Présentez-vous en 2 ou 3 phrases", "Describe yourself in 2 or 3 sentences")} value={cv.summary} onChangeText={(v) => maj({ summary: v })} multiline placeholder={L("Ex. Vendeuse depuis 3 ans, j'aime le contact client. Je cherche un CDI dans le commerce.", "E.g. Sales associate with 3 years of experience who enjoys helping customers. Looking for a full-time retail job.")} />
         </Section>
 
-        <Section titre={L("3. Vos expériences", "3. Work experience")} ouvert>
+        <Section titre={L("3. Vos expériences", "3. Work experience")} ouvert {...zone("exp")}>
           {cv.exp.map((e, i) => (
             <View key={i} style={{ borderTopWidth: i ? 1 : 0, borderColor: C.trait, paddingTop: i ? 14 : 0 }}>
               <Champ label={L("Poste", "Job title")} value={e.role} onChangeText={(v) => majListe("exp", i, "role", v)} placeholder={L("Ex. Vendeur, Serveuse", "E.g. Sales Associate, Server")} />
@@ -137,7 +173,7 @@ export default function EcranCV() {
           <Bouton titre={L("+ Ajouter une expérience", "+ Add a job")} type="contour" onPress={() => ajouter("exp")} />
         </Section>
 
-        <Section titre={L("4. Vos diplômes", "4. Education")} ouvert>
+        <Section titre={L("4. Vos diplômes", "4. Education")} ouvert {...zone("edu")}>
           {cv.edu.map((e, i) => (
             <View key={i} style={{ borderTopWidth: i ? 1 : 0, borderColor: C.trait, paddingTop: i ? 14 : 0 }}>
               <Champ label={L("Diplôme ou formation", "Degree or diploma")} value={e.degree} onChangeText={(v) => majListe("edu", i, "degree", v)} placeholder={L("Ex. Bac pro commerce, BTS", "E.g. High School Diploma, Associate Degree")} />
@@ -152,11 +188,11 @@ export default function EcranCV() {
           <Bouton titre={L("+ Ajouter un diplôme", "+ Add a degree")} type="contour" onPress={() => ajouter("edu")} />
         </Section>
 
-        <Section titre={L("5. Ce que vous savez faire", "5. Skills")} ouvert>
+        <Section titre={L("5. Ce que vous savez faire", "5. Skills")} ouvert {...zone("skills")}>
           <Champ label={L("Vos compétences, séparées par des virgules", "Your skills, separated by commas")} value={cv.skills} onChangeText={(v) => maj({ skills: v })} multiline placeholder={L("Ex. Accueil client, Caisse, Excel, Permis B", "E.g. Customer service, Cash handling, Excel, Bilingual Spanish")} />
         </Section>
 
-        <Section titre={L("6. Langues (facultatif)", "6. Languages (optional)")}>
+        <Section titre={L("6. Langues (facultatif)", "6. Languages (optional)")} {...zone("langs")}>
           {cv.langs.map((l, i) => (
             <View key={i} style={{ marginBottom: 14 }}>
               <Champ label={L("Langue", "Language")} value={l.name} onChangeText={(v) => majListe("langs", i, "name", v)} placeholder={L("Ex. Anglais", "E.g. Spanish")} />
