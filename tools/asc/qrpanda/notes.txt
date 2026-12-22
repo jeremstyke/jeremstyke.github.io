@@ -1,0 +1,11 @@
+1. The app has no account, no login, no user-generated content shared with other users, no ads and no paid content. A screen recording can be provided on request.
+
+2. Purpose and audience: QR Code Panda lets anyone create QR codes (links, text, Wi-Fi, contact cards, email, SMS, phone numbers) with their own colors, dot shape and an optional logo or photo, and scan QR codes with the camera. It is useful for small businesses (menus, Wi-Fi for guests, business cards) and for anyone who needs a QR code quickly, for free.
+
+3. How to use it: open the app, tap a type (for example Link), type or paste the content, choose the colors and style, then tap Save, Share or the Photos button. Saved codes are in the My QR codes tab. The Scan tab opens the camera to read a QR code (camera permission requested on first use).
+
+4. External services: none. Everything is generated and stored on the device. No server, no AI service, no payment processor, no authentication service, no analytics.
+
+5. Regions: the app works the same way in every region where it is available. It is in English, and in French when the device language is French.
+
+6. Regulated industries: not applicable.
