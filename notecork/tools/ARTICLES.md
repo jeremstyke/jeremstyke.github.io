@@ -15,7 +15,7 @@ Positionnement (20 déc 2026, Jeremy) : NoteCork est 100 % mariage, le livre d'o
 - [x] livredor : livre d'or de mariage, 60 idées de messages (19 déc 2026)
 - [x] qrcode : QR code pour mariage, livre d'or avec QR code sur les tables (modele livredor) (20 déc 2026)
 - [x] photosmariage : récupérer les photos des invités après le mariage, album photo partagé (modele photosmariage) (21 déc 2026)
-- [ ] messages-maries : messages et vœux pour les mariés, que écrire sur une carte de mariage (modele livredor)
+- [x] messages-maries : messages et vœux pour les mariés, que écrire sur une carte de mariage (modele livredor) (22 déc 2026)
 - [ ] evjf : idées et défis pour un EVJF ou un EVG, souvenirs de la fête (modele evjf)
 - [ ] retroplanning : rétroplanning et liste des préparatifs du mariage à partager avec les témoins (modele mariage)
 - [ ] fiancailles : messages de félicitations pour des fiançailles (modele fiancailles)

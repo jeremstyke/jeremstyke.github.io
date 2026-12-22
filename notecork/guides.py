@@ -249,6 +249,25 @@ GUIDES = [
    idees=["One column per moment: ceremony, cocktail hour, party", "The QR code next to the guestbook", "The link sent to guests the next day", "A reminder in your thank-you message"],
    faq=[["Do guests need an app?", "No, the QR code opens in the phone's browser."], ["Can we look at the photos later?", "Yes, they stay in the album and you can come back any time."]])),
 
+ dict(id="messagesmaries", modele="livredor", fr=dict(
+   slug="messages-maries", title="Messages pour les mariés : quoi écrire sur une carte de mariage | NoteCork",
+   desc="Que écrire aux mariés ? Plus de 40 idées de messages et de vœux pour une carte ou un livre d'or de mariage : touchants, drôles, courts, pour un ami ou la famille.",
+   h1="Messages pour les mariés : quoi écrire",
+   intro="Une carte, un livre d'or, un mot au dos d'une photo : voici des idées de messages pour les mariés, du plus simple au plus personnel.",
+   pourquoi=["Des idées pour chaque lien avec les mariés", "Des messages courts, touchants ou drôles", "Un livre d'or en ligne avec QR code", "Les mots gardés à vie"],
+   etapes=[["Choisissez le ton", "Touchant, drôle ou simple, selon votre lien avec les mariés."], ["Ajoutez un souvenir", "Une anecdote ou un détail de la journée."], ["Terminez par un vœu", "Pour la suite de leur vie à deux."]],
+   idees=["Un vœu pour les dix ans de mariage", "Un souvenir de la rencontre", "Un conseil de couple marié", "Une phrase écrite par les enfants"],
+   faq=[["Que écrire sur une carte de mariage ?", "Des félicitations, un souvenir partagé avec les mariés et un vœu pour leur avenir. Trois ou quatre phrases suffisent."], ["Peut-on écrire un message drôle ?", "Oui, si vous connaissez bien les mariés. Gardez toujours une phrase sincère à la fin."]]),
+  en=dict(
+   slug="wedding-wishes", title="Wedding wishes: what to write in a wedding card | NoteCork",
+   desc="What to write to the newlyweds? Ideas for wedding card and guestbook messages: heartfelt, funny or short.",
+   h1="Wedding wishes: what to write",
+   intro="A card, a guestbook, a note on the back of a photo: ideas for messages to the newlyweds, from simple to personal.",
+   pourquoi=["Ideas for every kind of guest", "Short, heartfelt or funny messages", "An online guestbook with a QR code", "Every word kept for life"],
+   etapes=[["Pick a tone", "Heartfelt, funny or simple, depending on how well you know them."], ["Add a memory", "A story or a detail from the day."], ["End with a wish", "For their life together."]],
+   idees=["A wish for their tenth anniversary", "A memory of how they met", "Advice from a married couple", "A line written by the kids"],
+   faq=[["What do you write in a wedding card?", "Congratulations, a shared memory and a wish for their future. Three or four sentences are enough."], ["Can I write something funny?", "Yes, if you know the couple well. Always end with a sincere line."]])),
+
 ]
 
 # Textes communs des pages guides

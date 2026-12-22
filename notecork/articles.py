@@ -418,3 +418,83 @@ ARTICLES[("photosmariage", "fr")] = dict(
 <p>Un album prêt avant le jour J, un QR code sur les tables, un petit message le lendemain : c'est souvent suffisant pour retrouver, au même endroit, la journée vue par tous ceux qui l'ont partagée avec vous.</p>"""),
  ],
 )
+
+ARTICLES[("messagesmaries", "fr")] = dict(
+ title="Messages pour les mariés : 40 idées de vœux pour une carte de mariage | NoteCork",
+ desc="Que écrire aux mariés sur une carte ou dans le livre d'or ? 40 idées de messages de mariage : touchants, drôles, courts, pour un ami, la famille ou un collègue.",
+ h1="Messages pour les mariés : que écrire sur une carte de mariage",
+ intro="Le stylo au-dessus de la carte, la file qui attend derrière vous au livre d'or, et rien ne vient. C'est la situation la plus courante des mariages. Pourtant, un bon message pour les mariés tient en trois phrases : des félicitations, un souvenir, un vœu. Voici une méthode simple et 40 idées de messages à reprendre ou à adapter, selon votre lien avec les mariés.",
+ faq=[
+  ("Que écrire sur une carte de mariage ?", "Commencez par des félicitations, ajoutez un souvenir ou un détail qui vous lie aux mariés, puis terminez par un vœu pour leur vie à deux. Trois ou quatre phrases suffisent, et le message gagne toujours à être signé de votre prénom."),
+  ("Quelle est la phrase la plus simple à écrire aux mariés ?", "« Félicitations à tous les deux, et tout notre bonheur pour la suite ! » fonctionne dans toutes les situations, même pour un collègue ou un invité que vous connaissez peu."),
+  ("Peut-on écrire un message drôle pour un mariage ?", "Oui, si vous connaissez bien les mariés et que la blague ne vise personne. Évitez les allusions aux ex, au divorce ou à l'argent, et gardez une phrase sincère pour finir."),
+  ("Faut-il tutoyer ou vouvoyer les mariés ?", "Faites comme d'habitude avec eux. Si vous vouvoyez l'un des deux, vous pouvez écrire « à vous deux », qui marche dans les deux cas."),
+  ("Peut-on laisser un message aux mariés sans être présent ?", "Oui. Avec un livre d'or en ligne, les invités absents ouvrent le lien et laissent leur mot, avec une photo s'ils le veulent. Les mariés retrouvent tous les messages au même endroit."),
+ ],
+ article=[
+  ("La méthode en trois temps", """<p>Un message de mariage n'a pas besoin d'être long ni très original. Ce que les mariés relisent avec émotion, des années après, ce sont les mots qui leur ressemblent. La méthode la plus sûre tient en trois temps :</p>
+<ul><li><strong>Les félicitations</strong> : une première phrase simple, « Félicitations à vous deux ! » ou « Quelle belle journée ! ».</li>
+<li><strong>Le souvenir</strong> : un détail qui vous lie aux mariés, ou un moment de la journée. C'est ce qui rend le message unique.</li>
+<li><strong>Le vœu</strong> : une phrase tournée vers l'avenir, pour leur couple, leurs projets, leur maison ou leurs voyages.</li></ul>
+<p>Terminez par votre prénom, et ceux de votre famille si vous écrivez à plusieurs. Dans un livre d'or, une signature vague comme « tes amis » devient vite un mystère dix ans plus tard.</p>
+<p>Un conseil pratique : préparez votre message avant d'arriver au mariage. Une phrase notée dans le téléphone, et vous n'aurez plus qu'à l'adapter avec un détail de la journée, la robe, le discours du témoin ou la première danse.</p>"""),
+  ("Messages courts et simples", """<p>Parfaits pour une carte jointe au cadeau, un collègue ou un mot rapide dans le livre d'or :</p>
+<ul><li>Félicitations à tous les deux, et tout notre bonheur pour la suite !</li>
+<li>Merci pour cette journée magnifique. Longue vie aux mariés !</li>
+<li>Tous nos vœux de bonheur pour cette nouvelle aventure à deux.</li>
+<li>Que cette belle journée soit la première d'une longue série.</li>
+<li>Un grand oui, et une belle vie devant vous. Félicitations !</li>
+<li>Vous étiez rayonnants aujourd'hui. Restez comme ça !</li>
+<li>Plein d'amour, de rires et de voyages pour la suite.</li>
+<li>Deux prénoms, une même histoire. Tous nos vœux !</li>
+<li>Que votre amour grandisse un peu plus chaque année.</li>
+<li>Merci pour la fête, la danse et le gâteau. Tout notre bonheur !</li></ul>"""),
+  ("Messages touchants pour les mariés", """<p>Pour la famille proche, les amis de longue date ou quand on veut simplement dire les choses :</p>
+<ul><li>Vous voir vous dire oui aujourd'hui, c'était voir deux personnes que l'on aime se trouver pour de bon.</li>
+<li>On savait depuis le premier jour que vous étiez faits l'un pour l'autre. Aujourd'hui, c'est officiel.</li>
+<li>Que votre maison soit toujours pleine de rires, d'amis et de bons repas.</li>
+<li>Le plus beau dans votre histoire, c'est la façon dont vous vous regardez. Gardez ce regard.</li>
+<li>Merci de nous avoir laissés être témoins de ce moment. Nous ne l'oublierons pas.</li>
+<li>Puissiez-vous traverser les années main dans la main, les jours de soleil comme les jours de pluie.</li>
+<li>Aujourd'hui commence le plus beau des voyages. Bonne route à vous deux.</li>
+<li>Que chaque anniversaire de mariage vous rappelle à quel point ce jour était beau.</li>
+<li>Il y a des couples qui donnent envie de croire à l'amour. Vous en faites partie.</li>
+<li>Nous vous souhaitons une vie simple et pleine, faite de petits bonheurs et de grands projets.</li></ul>"""),
+  ("Messages drôles et légers", """<p>À réserver aux mariés que vous connaissez bien, et toujours avec une phrase sincère pour finir :</p>
+<ul><li>Félicitations ! Maintenant, vous avez quelqu'un avec qui partager la télécommande pour toujours.</li>
+<li>Le mariage, c'est comme le Wi-Fi : invisible, mais on s'en rend compte quand il manque. Restez connectés !</li>
+<li>Vous avez dit oui devant témoins, impossible de revenir en arrière. Tous nos vœux !</li>
+<li>Conseil d'expert : dites « tu as raison » souvent, et « je t'aime » encore plus souvent.</li>
+<li>Merci pour la fête. Nos pieds ne vous remercient pas, mais nous si !</li>
+<li>Rendez-vous dans 50 ans pour les noces d'or. On réserve déjà la piste de danse.</li>
+<li>Qu'il y ait toujours du chocolat dans les placards et du rire à la maison.</li>
+<li>Félicitations ! Vous avez officiellement trouvé quelqu'un qui supporte vos chansons sous la douche.</li>
+<li>Que votre amour dure plus longtemps que le discours du témoin.</li>
+<li>Pour info, on a pris trois parts de gâteau. Tout notre bonheur aux mariés !</li></ul>"""),
+  ("Messages selon votre lien avec les mariés", """<p><strong>Pour un ami ou une amie</strong> :</p>
+<ul><li>On a tout vécu ensemble, et aujourd'hui je te vois heureux comme jamais. Merci de m'avoir laissé une place dans cette journée.</li>
+<li>Des soirées étudiantes à ton mariage, quel chemin ! Je suis tellement fier de toi. Tout mon bonheur à vous deux.</li>
+<li>Tu m'as parlé de lui (ou d'elle) dès le premier rendez-vous, et je savais déjà. Félicitations, mon ami.</li>
+<li>Promis, je serai toujours là pour les dîners du samedi et les coups de main pour les déménagements.</li></ul>
+<p><strong>Pour la famille</strong> :</p>
+<ul><li>Te voir dire oui aujourd'hui a ému toute la famille. Bienvenue à (prénom), qui fait désormais partie des nôtres.</li>
+<li>Ma petite sœur s'est mariée, et je ne m'en remets pas. Je vous souhaite tout le bonheur du monde.</li>
+<li>Grand-père et grand-mère seraient si fiers de vous voir aujourd'hui. Nous le sommes pour eux.</li>
+<li>Mon fils, ma belle-fille : que votre vie soit aussi belle que cette journée.</li></ul>
+<p><strong>Pour un collègue ou une connaissance</strong> :</p>
+<ul><li>Félicitations pour votre mariage ! Toute l'équipe vous souhaite beaucoup de bonheur.</li>
+<li>Merci pour l'invitation et pour cette belle fête. Tous nos vœux de bonheur aux mariés.</li></ul>
+"""),
+  ("Ce qu'il vaut mieux éviter", """<p>Quelques pièges reviennent souvent dans les livres d'or :</p>
+<ul><li><strong>Les allusions aux ex, au divorce ou aux statistiques</strong> : même en plaisantant, elles tombent mal le jour J.</li>
+<li><strong>Les blagues privées incompréhensibles</strong> : l'un des deux mariés, ou les familles, risquent de ne pas comprendre.</li>
+<li><strong>Les questions sur les enfants</strong> : « Et maintenant, le bébé ? » met souvent mal à l'aise.</li>
+<li><strong>Le message sans signature</strong> : dans dix ans, personne ne saura qui a écrit « Bravo, c'était top ».</li>
+<li><strong>Le roman</strong> : un livre d'or se partage, et la file attend derrière vous. Gardez les longues déclarations pour une lettre.</li></ul>
+<p>En cas de doute, la phrase la plus simple reste la meilleure. Les mariés retiendront surtout que vous avez pris le temps d'écrire.</p>"""),
+  ("Recueillir tous les messages dans un livre d'or en ligne", """<p>Le livre d'or papier a un défaut : beaucoup d'invités ne le voient jamais, ou passent devant au moment où la file est trop longue. Un <a href="../livre-d-or-mariage-en-ligne/">livre d'or de mariage en ligne</a> règle le problème. Chaque invité scanne un QR code posé sur sa table et écrit son message depuis son téléphone, quand il en a envie, avec une photo s'il le souhaite.</p>
+<p>Sur NoteCork, le modèle « Livre d'or de mariage » est prêt en un clic, sans compte pour les invités. Les mariés voient les messages arriver pendant la soirée, et les invités absents peuvent aussi laisser leur mot grâce au lien. Notre guide sur le <a href="../qr-code-mariage/">QR code de mariage</a> explique où le placer pour que tout le monde participe.</p>
+<p>Pour aider les invités qui ne savent pas quoi écrire, une astuce marche très bien : glissez deux ou trois idées de cette page sur la carte du QR code, ou une question simple, comme « Un vœu pour nos dix ans de mariage ? ». Les messages deviennent plus personnels, et plus nombreux.</p>
+<p>Le livre d'or reste gardé à vie, même en gratuit, et peut être exporté en PDF pour l'imprimer à côté de l'album photo. La formule Mariage débloque en une seule fois les vidéos et plus de 50 messages, sans abonnement. Et pour les photos de la journée, pensez aussi à <a href="../recuperer-photos-invites-mariage/">récupérer les photos des invités</a> dans un album partagé.</p>"""),
+ ],
+)
