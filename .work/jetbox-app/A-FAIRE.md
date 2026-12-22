@@ -12,3 +12,5 @@ Reste à faire :
 - Créer l'appli dans App Store Connect (bundle com.jetboxmail.app) : fait le 14 déc 2026, identifiant Apple 6847031185 (dans eas.json).
 
 21 déc 2026 : l'ancienne fiche (6847031185, bundle com.jetboxmail.app) a été supprimée le 16 déc et Apple ne permet pas de réutiliser son identifiant. Nouvel identifiant enregistré par l'API : com.jetboxmail.mail. Version remise à 1.0.0. Jeremy doit créer la nouvelle fiche dans App Store Connect, puis mettre son identifiant Apple dans eas.json (ascAppId). Nouvelle fiche créée : 6850404964.
+
+22 déc 2026 (Jeremy) : une fois l'appli validée par Apple, ajouter la pub AdMob. À faire en même temps : créer l'appli et les blocs dans AdMob, message de consentement, ATT, app-ads.txt, classement par âge Publicité = oui, et refaire la confidentialité App Store (la pub collecte des données : identifiants, données d'usage).
