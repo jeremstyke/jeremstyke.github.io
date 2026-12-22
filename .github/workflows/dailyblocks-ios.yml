@@ -24,7 +24,7 @@ on:
         default: true
 jobs:
   ios:
-    runs-on: ${{ inputs.sur_github && 'macos-15-intel' || 'ubuntu-latest' }}
+    runs-on: ${{ inputs.sur_github && 'macos-26' || 'ubuntu-latest' }}
     timeout-minutes: 120
     defaults:
       run:
