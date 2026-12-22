@@ -1,0 +1,11 @@
+1. Screen recording: attached to our reply in App Review (recorded on an iPhone with the latest iOS). The app has no account, no login, no user-generated content shared with other users and no paid content.
+
+2. Purpose and audience: Jetbox Mail gives anyone a free temporary, receive-only email address. People use it when a website asks for an email to sign up, download a guide or get a code, so their real inbox stays free of spam and they do not share their personal address.
+
+3. How to use it: open the app. A random @jetboxmail.com address is created at once, no setup and no login. Tap Copy, then send any email to that address from any mail app: it appears in the inbox within seconds. Tap it to read it. The Addresses tab lets you choose a custom name or keep several addresses. Notifications (optional) alert you when an email arrives. Emails are deleted after 10 days.
+
+4. External services: our own backend on Supabase (receives the emails for jetboxmail.com and serves the inbox) and Cloudflare Email Routing (receives mail for the domain). Apple Push Notification service for the optional alerts. No AI service, no payment processor, no authentication service, no ads, no analytics.
+
+5. Regions: the app works the same way in every region where it is available.
+
+6. Regulated industries: not applicable. The app is not in a regulated industry and handles no health, financial or legal data. It only receives emails; it cannot send emails.
