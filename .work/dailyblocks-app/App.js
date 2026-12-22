@@ -170,11 +170,8 @@ function Ecran() {
         mediaPlaybackRequiresUserAction={false}
         style={{ backgroundColor: "#1d0f30" }}
       />
-      {pubOk && (
-        <View style={{ alignItems: "center", backgroundColor: "#1d0f30", paddingBottom: i.bottom }}>
-          <BannerAd unitId={IDS.banniere} size={BannerAdSize.ANCHORED_ADAPTIVE_BANNER} />
-        </View>
-      )}
+      {/* 22 déc 2026 (Jeremy) : plus de bannière en bas du jeu. */}
+      <View style={{ backgroundColor: "#1d0f30", height: i.bottom }} />
     </View>
   );
 }
