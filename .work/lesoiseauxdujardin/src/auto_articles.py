@@ -4571,7 +4571,7 @@ g("faut-il-nourrir-les-oiseaux-en-hiver/",
 <tbody>
 <tr><td>« Ils vont devenir dépendants »</td><td>C'est surtout vrai au printemps et en été : la LPO déconseille de nourrir à ces saisons, pour que les jeunes apprennent à chercher leur nourriture.</td></tr>
 <tr><td>« Les mangeoires transmettent des maladies »</td><td>C'est un vrai risque quand elles sont sales : la LPO décrit la salmonellose et la trichomonase, transmises par la nourriture ou l'eau souillées.</td></tr>
-<tr><td>« On attire les chats »</td><td>Oui si la mangeoire est mal placée. Mettez-la à découvert, avec une vue dégagée, près d'un arbre où se percher.</td></tr>
+<tr><td>« On attire les chats »</td><td>Oui si la mangeoire est mal placée. Mettez-la à découvert, avec une vue dégagée, près d'un arbre où se percher. Voir comment <a href="{R}proteger-la-mangeoire-des-chats/">protéger la mangeoire des chats</a>.</td></tr>
 <tr><td>« Le pain, c'est bien »</td><td>Non : le pain, le lait et les aliments salés ne conviennent pas aux oiseaux.</td></tr>
 </tbody>
 </table>
@@ -4666,3 +4666,67 @@ g("accenteur-mouchet/",
        ("Pourquoi l'accenteur mouchet reste-t-il au sol ?",
         "C'est son mode de vie : il cherche sa nourriture au pied des buissons et ramasse les graines tombées des mangeoires, prêt à se réfugier dans la végétation.")],
   short="Accenteur mouchet", cat="Observer")
+
+# ---------------------------------------------------------------- 22 déc 2026 : protéger la mangeoire des chats (tâche 2 articles par semaine)
+AUTO_META['proteger-la-mangeoire-des-chats/'] = ('🐈', 'mousse')
+g("proteger-la-mangeoire-des-chats/",
+  "Protéger la mangeoire des chats : emplacement et astuces",
+  "Protéger la mangeoire des chats : où la placer et quelles astuces marchent",
+  "Protéger la mangeoire des chats : hauteur, abords dégagés, grille à picots, obstacle sur le tronc et collerette. Les conseils de la LPO pour nourrir sans danger.",
+  """
+<p><strong>En bref</strong> : une mangeoire mal placée devient un piège. Pour protéger les oiseaux, suspendez-la à une branche ou fixez-la sur un poteau, dégagez ses abords pour qu'aucun chat ne puisse se cacher tout près, et protégez le pied ou le tronc si un chat peut grimper. La LPO rappelle qu'il faut souvent combiner plusieurs moyens.</p>
+<p>En hiver, les oiseaux passent de longs moments à la mangeoire, concentrés sur les graines. C'est justement là qu'un chat à l'affût a le plus de chances. Voici comment installer votre mangeoire pour que les oiseaux s'y nourrissent tranquilles, que le chat soit le vôtre ou celui des voisins.</p>
+{CTA}
+
+<h2>Le bon emplacement, la première protection</h2>
+<p>La LPO Alsace conseille de suspendre la mangeoire à une branche ou de la fixer sur un poteau, et surtout de <strong>dégager ses abords immédiats</strong>, pour que les chats ne puissent pas se tapir à proximité. Un buisson épais juste à côté, une haie basse ou un muret offrent une cachette parfaite au chat.</p>
+<p>L'idéal : une mangeoire à découvert, avec une vue bien dégagée tout autour, et un arbre ou un arbuste à quelques mètres où les oiseaux peuvent se réfugier en cas d'alerte. Évitez aussi de la poser au sol ou sur un rebord bas : posée trop bas, elle est à portée de patte.</p>
+<table>
+<thead><tr><th>Situation</th><th>Risque</th><th>Que faire</th></tr></thead>
+<tbody>
+<tr><td>Mangeoire au sol ou sur un muret bas</td><td>Le chat attrape les oiseaux sans effort</td><td>La suspendre ou la fixer sur un poteau</td></tr>
+<tr><td>Buisson dense juste à côté</td><td>Le chat se cache et bondit</td><td>Éloigner la mangeoire ou dégager les abords</td></tr>
+<tr><td>Mangeoire dans un arbre</td><td>Le chat grimpe par le tronc</td><td>Poser un obstacle sur le tronc</td></tr>
+<tr><td>Rebord de fenêtre</td><td>Le chat monte par l'appui</td><td>Protéger l'appui avec une grille à picots</td></tr>
+</tbody>
+</table>
+
+<h2>Empêcher le chat de grimper</h2>
+<p>Un guide des solutions de la LPO Tarn rappelle qu'un chat peut bondir jusqu'à 2 mètres. Si votre mangeoire est dans un arbre, l'obstacle doit donc être posé à au moins 1,5 à 2 mètres de haut, juste sous la première branche. Un entonnoir ou un matériau lisse, sans prise pour les griffes, peut convenir, sans abîmer l'arbre.</p>
+<p>Le même guide présente la <strong>grille à picots</strong>, en plastique : elle ne blesse pas le chat mais le dérange fortement. Elle peut se placer au pied d'une mangeoire sur poteau, autour d'une branche, en haut d'un tronc ou sur un appui de fenêtre. Du grillage à poule ou des branches épineuses peuvent la remplacer.</p>
+<p><a href="{AMZ:grille anti chat picots}" """ + A + """>Voir les grilles à picots sur Amazon</a></p>
+<p>En revanche, n'utilisez jamais de fil de fer barbelé : la LPO Alsace le déconseille, car il peut blesser les chats et d'autres animaux.</p>
+
+<h2>Choisir une mangeoire plus sûre</h2>
+<p>Une mangeoire suspendue, qui bouge un peu au vent, est plus difficile à atteindre qu'un plateau posé. Un modèle en silo, avec un toit, garde aussi les graines propres, ce qui compte autant pour la santé des oiseaux. Pour comparer les modèles, voyez notre sélection des <a href="{R}meilleure-mangeoire-oiseaux/">meilleures mangeoires pour oiseaux</a>.</p>
+<p><a href="{AMZ:mangeoire oiseaux suspendre silo}" """ + A + """>Voir les mangeoires à suspendre sur Amazon</a></p>
+<p>Vous habitez en appartement ? Une <a href="{R}meilleure-mangeoire-fenetre/">mangeoire de fenêtre</a> fixée en hauteur, loin d'un appui où un chat peut se poser, reste une bonne solution pour observer les oiseaux de près.</p>
+
+<h2>Si le chat est le vôtre</h2>
+<p>Le guide de la LPO Tarn liste plusieurs gestes pour les propriétaires de chats :</p>
+<ul>
+<li><strong>Un collier de sécurité avec deux clochettes</strong>, ou une <strong>collerette colorée</strong> glissée sur le collier : ils peuvent diminuer le nombre de captures, sans garantie.</li>
+<li><strong>Le garder à la maison</strong> aux moments sensibles : quand les jeunes oiseaux quittent le nid, par grand froid, forte pluie, ou quand vous êtes absent.</li>
+<li><strong>Bien le nourrir et jouer avec lui</strong> : une alimentation variée et des jeux réduisent son besoin de chasser.</li>
+<li><strong>La stérilisation</strong>, conseillée dès 4 mois, limite aussi la prolifération des chats.</li>
+</ul>
+<p><a href="{AMZ:collerette chat oiseaux}" """ + A + """>Voir les collerettes pour chat sur Amazon</a></p>
+<p>Si c'est le chat des voisins, parlez-en simplement avec eux : beaucoup ne savent pas que leur chat chasse au jardin.</p>
+
+<h2>Les répulsifs : utiles, mais pas miracles</h2>
+<p>Le guide de la LPO Tarn cite plusieurs répulsifs, avec prudence. Une plante comme le Coleus canina, dont l'odeur déplaît à la plupart des chats, réduit leurs passages mais ne les empêche pas. Un répulsif maison à base d'eau, de citron et d'huile essentielle d'eucalyptus est vaporisé autour de la zone à protéger, sans efficacité chiffrée. Quant aux appareils à ultrasons, l'étude citée par la LPO montre surtout un effet sur les renards et les rongeurs, et des réactions variables chez les chats.</p>
+<p>Ces moyens peuvent compléter un bon emplacement, jamais le remplacer. Le guide insiste : il faut cumuler plusieurs solutions, adaptées à votre chat et à votre jardin.</p>
+
+<h2>Un jardin refuge, la meilleure défense</h2>
+<p>Les oiseaux se défendent mieux quand ils ont des abris tout près : haie épineuse, buissons, herbes hautes, tas de bois. La LPO conseille de garder ces zones refuges, à quelques mètres de la mangeoire mais pas collées contre elle. Notre guide <a href="{R}abri-pour-oiseaux-en-hiver/">abri pour oiseaux en hiver</a> donne des idées simples.</p>
+<p>N'oubliez pas les mêmes règles pour le point d'eau : un abreuvoir à découvert, aux abords dégagés. Voir notre page <a href="{R}eau-pour-les-oiseaux-en-hiver/">de l'eau pour les oiseaux en hiver</a>, et pour tout le reste, notre guide complet pour <a href="{R}nourrir-les-oiseaux-du-jardin/">nourrir les oiseaux du jardin</a>.</p>
+
+<p class="sources"><strong>Sources</strong> : <a href="https://tarn.lpo.fr/wp-content/uploads/2020/10/ressource_1_-_guide_des_solutions.pdf" target="_blank" rel="noopener">LPO Tarn : les solutions pour limiter la prédation du chat domestique</a> ; <a href="https://alsace.lpo.fr/images/stories/Articles/docLPO/chats-et-oiseaux.pdf" target="_blank" rel="noopener">LPO Alsace : chats et oiseaux</a> (vérifié le 22 décembre 2026).</p>
+""",
+  faq=[("À quelle hauteur placer une mangeoire pour éviter les chats ?",
+        "Suspendez-la ou fixez-la sur un poteau, hors de portée de saut. Un chat pouvant bondir jusqu'à 2 mètres selon la LPO, un obstacle sur un tronc doit être posé à au moins 1,5 à 2 mètres."),
+       ("Faut-il mettre la mangeoire près d'une haie ?",
+        "Pas collée contre : un buisson tout proche sert de cachette au chat. Placez-la à découvert, avec un arbre ou une haie à quelques mètres pour que les oiseaux puissent s'y réfugier."),
+       ("Une clochette sur le collier du chat suffit-elle ?",
+        "Non. La LPO indique qu'un collier à clochettes ou une collerette colorée peut diminuer les captures, mais qu'il faut cumuler plusieurs moyens, à commencer par un bon emplacement.")],
+  short="Protéger la mangeoire des chats", cat="Mangeoires")

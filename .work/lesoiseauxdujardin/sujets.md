@@ -14,7 +14,7 @@
 - [ ] mangeoire-balcon/ | mangeoire pour balcon | Mangeoires | ventouse, fenêtre, petit espace
 - [ ] mangeoire-sur-balcon-en-ville/ | mangeoire sur balcon en appartement | Mangeoires | règlement de copropriété, mangeoire de fenêtre, propreté, espèces de ville
 - [ ] bain-pour-oiseaux/ | bain pour oiseaux | Nourrir | utilité, profondeur, emplacement à l'abri des chats, entretien, hiver ; lien vers le top abreuvoirs
-- [ ] proteger-la-mangeoire-des-chats/ | protéger la mangeoire des chats | Mangeoires | hauteur, emplacement, collerette
+- [x] proteger-la-mangeoire-des-chats/ | protéger la mangeoire des chats | Mangeoires | hauteur, emplacement, collerette (22 déc 2026)
 - [ ] mangeoire-envahie-par-les-pigeons/ | mangeoire envahie par les pigeons | Mangeoires | grilles, mangeoires à cage, nourrir petit, nettoyer le sol
 - [ ] nettoyer-une-mangeoire/ | nettoyer une mangeoire | Mangeoires | fréquence, produits, maladies (salmonellose, trichomonose)
 - [ ] difference-hirondelle-martinet/ | différence hirondelle martinet | Observer | silhouette, cri, vol, période de présence, où ils nichent ; tableau comparatif
