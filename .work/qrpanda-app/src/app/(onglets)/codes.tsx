@@ -8,6 +8,7 @@ import QR from "../../composants/QR";
 import { Bouton, s, I } from "../../composants/ui";
 import { t, LANGUE, Cle } from "../../lib/i18n";
 import { C } from "../../lib/theme";
+import { choixPubDisponibles, ouvrirChoixPub } from "../../lib/pub";
 import { codes, abonner, Code, contenu, resume } from "../../lib/qr";
 
 export default function MesCodes() {
@@ -17,6 +18,7 @@ export default function MesCodes() {
     <View style={{ paddingTop: 10, gap: 10, alignItems: "center" }}>
       <Text style={{ color: C.bleu, fontWeight: "700" }} onPress={() => StoreReview.requestReview().catch(() => {})}>⭐ {t("noterApp")}</Text>
       <Text style={{ color: C.doux, fontSize: 13 }} onPress={() => Linking.openURL(LANGUE === "fr" ? "https://qrcodegratuit.org/confidentialite/?src=app" : "https://qrcodegratuit.org/en/privacy/?src=app")}>{t("confidentialite")}</Text>
+      {choixPubDisponibles() ? <Text style={{ color: C.doux, fontSize: 13 }} onPress={ouvrirChoixPub}>{t("choixPub")}</Text> : null}
     </View>
   );
   return (

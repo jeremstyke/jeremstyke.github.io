@@ -9,6 +9,7 @@ import QR from "../composants/QR";
 import { Bouton, Champ, Puce, Onglets, Icone, s, I } from "../composants/ui";
 import { t, Cle } from "../lib/i18n";
 import { C, PALETTE, FONDS } from "../lib/theme";
+import { interstitiel } from "../lib/pub";
 import { TYPES, TypeQR, Champs, Style, STYLE_DEFAUT, contenu, reseau, RESEAUX, LOGOS, CATEGORIES_LOGOS, code, enregistrer, nouvelId } from "../lib/qr";
 import { partager, dansPhotos } from "../lib/export";
 import { ICONES, CATEGORIES_ICONES } from "../lib/icones";
@@ -55,7 +56,10 @@ export default function Creer() {
     setCid(nid); return nid;
   }
   async function action(a: "garder" | "partager" | "photos") {
+    const nouveauCode = !cid;
     const nid = await garder(); if (!nid) return;
+    // 23 déc 2026 (Jeremy) : pub plein écran juste après la création d'un nouveau QR code (3 min minimum entre deux)
+    if (nouveauCode) await interstitiel();
     try { Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success); } catch {}
     if (a === "garder") flash(t("enregistre"));
     if (a === "partager") await partager(ref, t("titreCreer"));

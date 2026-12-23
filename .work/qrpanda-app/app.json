@@ -3,7 +3,7 @@
     "name": "QR Code Panda",
     "slug": "qrcodepanda",
     "scheme": "qrcodepanda",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -48,6 +48,22 @@
         "expo-image-picker",
         {
           "photosPermission": "Photo access lets you pick a logo for your QR code."
+        }
+      ],
+      [
+        "react-native-google-mobile-ads",
+        {
+          "iosAppId": "ca-app-pub-8638687738606649~7842062346",
+          "userTrackingUsageDescription": "This lets us show you more relevant ads, which keep QR Code Panda free.",
+          "skAdNetworkItems": [
+            "cstr6suwn9.skadnetwork"
+          ]
+        }
+      ],
+      [
+        "expo-tracking-transparency",
+        {
+          "userTrackingPermission": "This lets us show you more relevant ads, which keep QR Code Panda free."
         }
       ]
     ],

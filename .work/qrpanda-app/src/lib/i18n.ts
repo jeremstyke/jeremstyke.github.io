@@ -16,7 +16,7 @@ const T = {
     vide: "Aucun QR code pour l'instant.", videSous: "Crée ton premier QR code : il apparaîtra ici.", creerPremier: "Créer un QR code",
     modifier: "Modifier", supprimer: "Supprimer", supprimerQ: "Supprimer ce QR code ?", annuler: "Annuler", ouvrir: "Ouvrir", copier: "Copier", copie: "Copié !",
     pointer: "Vise un QR code avec la caméra", historique: "Historique", effacerHisto: "Effacer l'historique", autoriserCam: "Autorise la caméra pour scanner.", autoriser: "Autoriser",
-    reseauWifi: "Réseau Wi-Fi", noterApp: "Noter l'app", site: "Le site QR Code Gratuit", confidentialite: "Confidentialité",
+    reseauWifi: "Réseau Wi-Fi", noterApp: "Noter l'app", site: "Le site QR Code Gratuit", confidentialite: "Confidentialité", choixPub: "Mes choix sur la publicité",
     testerAvant: "Teste toujours ton QR code avant de l'imprimer.",
     gratuit: "Gratuit", heroSous: "Collez un lien : le logo du réseau social se met tout seul.", commencer: "Commencer", couleurLogo: "Couleur du logo", avisT: "Soutenez QR Code Panda", avisS: "L'appli est gratuite. Un avis sur l'App Store nous aide énormément, ça prend 10 secondes.", avisBtn: "Laisser un avis", retour: "Retour",
   },
@@ -33,7 +33,7 @@ const T = {
     vide: "No QR codes yet.", videSous: "Create your first QR code: it will show up here.", creerPremier: "Create a QR code",
     modifier: "Edit", supprimer: "Delete", supprimerQ: "Delete this QR code?", annuler: "Cancel", ouvrir: "Open", copier: "Copy", copie: "Copied!",
     pointer: "Point the camera at a QR code", historique: "History", effacerHisto: "Clear history", autoriserCam: "Allow the camera to scan.", autoriser: "Allow",
-    reseauWifi: "Wi-Fi network", noterApp: "Rate the app", site: "QR Code Panda website", confidentialite: "Privacy",
+    reseauWifi: "Wi-Fi network", noterApp: "Rate the app", site: "QR Code Panda website", confidentialite: "Privacy", choixPub: "My ad choices",
     testerAvant: "Always test your QR code before printing it.",
     quoiPartager: "What do you want to share?", accroche: "Free, beautiful QR codes with your logo. No account.", modTitre: "Editable QR code", modSous: "Change the link after printing and see the scans. Free.", recents: "My latest QR codes", voirTout: "See all", reseauSocial: "Social", styleQR: "Style", couleurs: "Colors", tabLogo: "Logo", tabForme: "Shape", couleurQR: "QR code color", fondQR: "Background", nouveau: "New", toutGratuit: "Your QR codes stay on your phone.",
     gratuit: "Free", heroSous: "Paste a link: the social network logo is added for you.", commencer: "Get started", couleurLogo: "Logo color", avisT: "Support QR Code Panda", avisS: "The app is free. A review on the App Store helps us a lot, and it takes 10 seconds.", avisBtn: "Leave a review", retour: "Back",
@@ -51,7 +51,7 @@ const T = {
     vide: "Aún no hay códigos QR.", videSous: "Crea tu primer código QR: aparecerá aquí.", creerPremier: "Crear un código QR",
     modifier: "Editar", supprimer: "Eliminar", supprimerQ: "¿Eliminar este código QR?", annuler: "Cancelar", ouvrir: "Abrir", copier: "Copiar", copie: "¡Copiado!",
     pointer: "Apunta la cámara a un código QR", historique: "Historial", effacerHisto: "Borrar historial", autoriserCam: "Permite la cámara para escanear.", autoriser: "Permitir",
-    reseauWifi: "Red Wi-Fi", noterApp: "Valorar la app", site: "Sitio QR Code Gratuit", confidentialite: "Privacidad",
+    reseauWifi: "Red Wi-Fi", noterApp: "Valorar la app", site: "Sitio QR Code Gratuit", confidentialite: "Privacidad", choixPub: "Mis opciones de publicidad",
     testerAvant: "Prueba siempre tu código QR antes de imprimirlo.",
   },
   de: {
@@ -67,7 +67,7 @@ const T = {
     vide: "Noch keine QR-Codes.", videSous: "Erstelle deinen ersten QR-Code: Er erscheint hier.", creerPremier: "QR-Code erstellen",
     modifier: "Bearbeiten", supprimer: "Löschen", supprimerQ: "Diesen QR-Code löschen?", annuler: "Abbrechen", ouvrir: "Öffnen", copier: "Kopieren", copie: "Kopiert!",
     pointer: "Richte die Kamera auf einen QR-Code", historique: "Verlauf", effacerHisto: "Verlauf löschen", autoriserCam: "Erlaube die Kamera zum Scannen.", autoriser: "Erlauben",
-    reseauWifi: "WLAN-Netz", noterApp: "App bewerten", site: "Website QR Code Gratuit", confidentialite: "Datenschutz",
+    reseauWifi: "WLAN-Netz", noterApp: "App bewerten", site: "Website QR Code Gratuit", confidentialite: "Datenschutz", choixPub: "Meine Werbeeinstellungen",
     testerAvant: "Teste deinen QR-Code immer vor dem Drucken.",
   },
   it: {
@@ -83,7 +83,7 @@ const T = {
     vide: "Ancora nessun QR code.", videSous: "Crea il tuo primo QR code: apparirà qui.", creerPremier: "Crea un QR code",
     modifier: "Modifica", supprimer: "Elimina", supprimerQ: "Eliminare questo QR code?", annuler: "Annulla", ouvrir: "Apri", copier: "Copia", copie: "Copiato!",
     pointer: "Inquadra un QR code con la fotocamera", historique: "Cronologia", effacerHisto: "Cancella cronologia", autoriserCam: "Consenti la fotocamera per scansionare.", autoriser: "Consenti",
-    reseauWifi: "Rete Wi-Fi", noterApp: "Valuta l'app", site: "Sito QR Code Gratuit", confidentialite: "Privacy",
+    reseauWifi: "Rete Wi-Fi", noterApp: "Valuta l'app", site: "Sito QR Code Gratuit", confidentialite: "Privacy", choixPub: "Le mie scelte sulla pubblicità",
     testerAvant: "Prova sempre il QR code prima di stamparlo.",
   },
   pt: {
@@ -99,7 +99,7 @@ const T = {
     vide: "Nenhum QR code ainda.", videSous: "Crie seu primeiro QR code: ele aparecerá aqui.", creerPremier: "Criar um QR code",
     modifier: "Editar", supprimer: "Excluir", supprimerQ: "Excluir este QR code?", annuler: "Cancelar", ouvrir: "Abrir", copier: "Copiar", copie: "Copiado!",
     pointer: "Aponte a câmera para um QR code", historique: "Histórico", effacerHisto: "Limpar histórico", autoriserCam: "Permita a câmera para ler.", autoriser: "Permitir",
-    reseauWifi: "Rede Wi-Fi", noterApp: "Avaliar o app", site: "Site QR Code Gratuit", confidentialite: "Privacidade",
+    reseauWifi: "Rede Wi-Fi", noterApp: "Avaliar o app", site: "Site QR Code Gratuit", confidentialite: "Privacidade", choixPub: "Minhas escolhas de anúncios",
     testerAvant: "Teste sempre seu QR code antes de imprimir.",
   },
 };

@@ -9,3 +9,8 @@ Les QR codes modifiables restent sur le site qrcodegratuit.org. Plus tard, ils p
 Nouvelle fiche créée : 6850423748 (langue principale anglais).
 
 22 déc 2026 (Jeremy) : une fois l'appli validée par Apple, ajouter la pub AdMob. À faire en même temps : créer l'appli et les blocs dans AdMob, message de consentement, ATT, app-ads.txt, classement par âge Publicité = oui, et refaire la confidentialité App Store (la pub collecte des données : identifiants, données d'usage).
+
+23 déc 2026 (1h29) : appli validée par Apple (https://apps.apple.com/app/id6850423748). AdMob :
+- ID appli : ca-app-pub-8638687738606649~7842062346
+- Bannière : ca-app-pub-8638687738606649/3929728334
+- Interstitiel : ca-app-pub-8638687738606649/3738156646
