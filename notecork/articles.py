@@ -498,3 +498,82 @@ ARTICLES[("messagesmaries", "fr")] = dict(
 <p>Le livre d'or reste gardé à vie, même en gratuit, et peut être exporté en PDF pour l'imprimer à côté de l'album photo. La formule Mariage débloque en une seule fois les vidéos et plus de 50 messages, sans abonnement. Et pour les photos de la journée, pensez aussi à <a href="../recuperer-photos-invites-mariage/">récupérer les photos des invités</a> dans un album partagé.</p>"""),
  ],
 )
+
+ARTICLES[("evjf", "fr")] = dict(
+    title="Idées EVJF et EVG : 40 activités, défis et souvenirs | NoteCork",
+    desc="Idées d'EVJF et d'EVG pour tous les budgets : activités, défis drôles mais bienveillants, organisation pas à pas et un mur de souvenirs à offrir aux mariés.",
+    h1="Idées EVJF et EVG : activités, défis et souvenirs de la fête",
+    intro="Un enterrement de vie de jeune fille ou de garçon réussi ne se mesure ni au budget ni au nombre de défis. Il réussit quand la personne fêtée se sent entourée, rit beaucoup et repart avec des souvenirs qu'elle a envie de garder. Voici une méthode simple pour l'organiser, plus de 40 idées d'activités et de défis, et une façon de rassembler toutes les photos et les petits mots des amis.",
+    faq=[
+        ("Combien de temps avant le mariage organiser l'EVJF ?", "L'idéal est un à deux mois avant le mariage. Cela laisse le temps de récupérer après la fête et évite de mélanger l'EVJF avec les derniers préparatifs, souvent stressants."),
+        ("Qui paie l'EVJF ou l'EVG ?", "En général, les participants se partagent les frais et la personne fêtée ne paie rien. Annoncez un budget par personne dès le départ pour que chacun puisse dire oui ou non sans gêne."),
+        ("Combien de personnes inviter ?", "Entre 6 et 12 personnes, c'est souvent le plus simple à organiser. Au-delà, les réservations deviennent compliquées et il est plus difficile que chacun passe du temps avec la personne fêtée."),
+        ("Faut-il garder la surprise ?", "Gardez la surprise sur le programme, mais pas forcément sur la date. Prévenez la personne fêtée de bloquer le week-end, et demandez discrètement à son entourage ce qu'elle n'aimerait surtout pas faire."),
+        ("Comment garder un souvenir de l'EVJF ?", "Créez un mur de souvenirs partagé avant la fête. Chaque participant y dépose ses photos et un petit mot, et vous offrez le lien à la personne fêtée, par exemple le jour du mariage."),
+    ],
+    article=[
+        ("Organiser un EVJF en 5 étapes", """<p>La plupart des EVJF ratés le sont pour la même raison : un programme pensé pour le groupe, et pas pour la personne fêtée. Avant de réserver quoi que ce soit, prenez dix minutes pour poser les bases.</p>
+<ul><li><strong>Fixez la date tôt</strong> : un sondage entre les participants, deux ou trois dates possibles, et on garde celle qui convient au plus grand nombre.</li>
+<li><strong>Annoncez un budget par personne</strong> : 50 €, 150 € ou 300 €, peu importe, mais dites-le dès le départ. C'est la meilleure façon d'éviter les tensions.</li>
+<li><strong>Interrogez l'entourage</strong> : le ou la partenaire, la famille proche. Ce que la personne adore, ce qu'elle déteste, ce qui la mettrait mal à l'aise.</li>
+<li><strong>Choisissez un fil rouge</strong> : un thème, une couleur, une destination ou un souvenir commun. Cela donne une cohérence à la journée sans demander beaucoup d'efforts.</li>
+<li><strong>Prévoyez un endroit pour les souvenirs</strong> : un mur partagé où chacun dépose photos et messages, créé avant la fête pour que même les absents puissent participer.</li></ul>"""),
+        ("Des idées d'activités pour tous les budgets", """<p>Mélangez une activité qui fait bouger, un moment calme et un bon repas : c'est la recette d'une journée équilibrée. Voici des idées classées par budget.</p>
+<p><strong>Petit budget (moins de 50 € par personne)</strong></p>
+<ul><li>Pique-nique géant dans un parc, avec nappe, fleurs et jeux en bois</li>
+<li>Soirée karaoké à la maison avec les chansons de son adolescence</li>
+<li>Rallye photo dans sa ville, avec une liste de clichés à réaliser</li>
+<li>Atelier fait maison : couronnes de fleurs, bougies ou bracelets</li>
+<li>Randonnée suivie d'un apéro au coucher du soleil</li>
+<li>Soirée jeux de société et pizzas maison</li>
+<li>Blind test sur les films et séries préférés de la personne fêtée</li></ul>
+<p><strong>Budget moyen (50 à 150 € par personne)</strong></p>
+<ul><li>Cours de cuisine, de pâtisserie ou de cocktails</li>
+<li>Escape game, suivi d'un dîner au restaurant</li>
+<li>Après-midi au spa ou au hammam</li>
+<li>Initiation au paddle, au kayak ou à l'accrobranche</li>
+<li>Atelier de dégustation de vins ou de bières artisanales</li>
+<li>Séance photo avec un photographe, en tenue assortie</li>
+<li>Cours de danse : salsa, pole dance, claquettes ou danse de salon</li></ul>
+<p><strong>Gros budget (plus de 150 € par personne)</strong></p>
+<ul><li>Week-end dans un gîte avec piscine, à la campagne ou à la mer</li>
+<li>City trip dans une capitale européenne</li>
+<li>Journée au parc d'attractions avec nuit à l'hôtel</li>
+<li>Croisière ou location d'un bateau à la journée</li>
+<li>Stage de pilotage ou baptême de parachute en tandem</li>
+<li>Séjour au ski ou en chalet</li></ul>"""),
+        ("Des défis drôles et bienveillants", """<p>Les défis font partie de la tradition, mais ils doivent faire rire la personne fêtée, pas la mettre mal à l'aise. Une bonne règle : chaque défi doit pouvoir être refusé sans conséquence, et rien ne doit être publié sans son accord.</p>
+<ul><li>Obtenir un conseil de mariage auprès d'un couple marié depuis plus de 30 ans</li>
+<li>Faire une photo avec cinq inconnus qui forment un cœur avec leurs mains</li>
+<li>Convaincre un serveur de chanter « joyeux anniversaire »... de mariage</li>
+<li>Réciter les prénoms de tous les invités du mariage sans se tromper</li>
+<li>Deviner trois anecdotes sur son ou sa partenaire, recueillies à l'avance</li>
+<li>Apprendre une phrase d'amour dans cinq langues auprès de passants</li>
+<li>Imiter la demande en mariage devant tout le groupe</li>
+<li>Collectionner les signatures d'inconnus sur un t-shirt ou un voile</li>
+<li>Prendre un selfie avec quelqu'un qui porte le même prénom que son ou sa partenaire</li>
+<li>Faire goûter un plat à l'aveugle et deviner tous les ingrédients</li>
+<li>Envoyer un message vocal tendre à son ou sa partenaire devant tout le monde</li>
+<li>Trouver un objet de chaque couleur de l'arc-en-ciel en moins de 20 minutes</li>
+<li>Répondre au quiz des amis : « Qui la connaît le mieux ? »</li>
+<li>Danser trente secondes sur la chanson choisie par le groupe</li></ul>
+<p>Pour un EVG, les mêmes idées fonctionnent très bien. Ajoutez un petit tournoi sportif, un concours de pétanque ou un barbecue géant, et vous avez une journée complète.</p>"""),
+        ("Les petites attentions qui font la différence", """<p>Ce sont souvent les détails qui marquent le plus. Ils coûtent peu et montrent que la journée a été pensée pour la personne fêtée.</p>
+<ul><li><strong>Un accessoire commun</strong> : bandeaux, t-shirts, lunettes ou bracelets assortis, pour reconnaître le groupe en photo.</li>
+<li><strong>Une playlist</strong> faite à partir des chansons que chaque participant associe à la personne fêtée.</li>
+<li><strong>Un message des absents</strong> : une vidéo ou un petit mot de ceux qui n'ont pas pu venir, lu pendant le repas.</li>
+<li><strong>Un carnet de conseils</strong> où chacun écrit un conseil, drôle ou sérieux, pour la vie à deux.</li>
+<li><strong>Un temps calme</strong> : un brunch le lendemain, sans programme, pour se raconter la veille.</li></ul>"""),
+        ("Les erreurs à éviter", """<p>Quelques pièges reviennent souvent, et ils sont faciles à éviter avec un peu d'anticipation.</p>
+<ul><li><strong>Un programme trop chargé</strong> : trois activités par jour suffisent largement. Gardez du temps pour discuter, manger et souffler.</li>
+<li><strong>Des défis humiliants</strong> : ce qui fait rire le groupe peut blesser la personne fêtée. Au moindre doute, on oublie le défi.</li>
+<li><strong>Un budget annoncé trop tard</strong> : rien n'est plus gênant que de découvrir la facture à la fin du week-end. Faites une cagnotte dès le départ.</li>
+<li><strong>Trop d'alcool</strong> : prévoyez de l'eau, un vrai repas et un retour organisé. Personne n'a envie de passer le lendemain au lit.</li>
+<li><strong>Des photos publiées sans accord</strong> : partagez-les dans un espace privé, et laissez la personne fêtée choisir ce qui sort du groupe.</li>
+<li><strong>Oublier les absents</strong> : un collègue loin, une grand-mère, une amie enceinte qui ne peut pas suivre le rythme. Un petit mot ou une vidéo de leur part fait toujours plaisir.</li></ul>
+<p>Enfin, désignez une ou deux personnes responsables de l'organisation. Un groupe de discussion à quinze où tout le monde décide de tout finit rarement par une réservation.</p>"""),
+        ("Rassembler les photos et les messages de la fête", """<p>Le lendemain d'un EVJF, les photos sont éparpillées dans dix téléphones et les petits mots dans plusieurs groupes de discussion. Le plus simple est de prévoir un seul endroit avant même la fête.</p>
+<p>Sur un <a href="/fr/">mur de souvenirs NoteCork</a>, chaque participant ajoute ses photos et un message depuis son téléphone, sans créer de compte. Les absents peuvent aussi écrire un mot. Vous pouvez afficher le lien sous forme de QR code pendant la fête, comme on le fait pour un <a href="/fr/guides/qr-code-mariage/">QR code de mariage</a>.</p>
+<p>Et le plus beau cadeau, c'est de garder ce mur pour le grand jour : la personne fêtée le retrouve avec les <a href="/fr/guides/messages-maries/">messages des invités au mariage</a> et le <a href="/fr/guides/livre-d-or-mariage-en-ligne/">livre d'or en ligne</a>. Pour la suite, notre guide pour <a href="/fr/guides/recuperer-photos-invites-mariage/">récupérer les photos des invités</a> vous aidera à tout réunir après la cérémonie.</p>"""),
+    ],
+)

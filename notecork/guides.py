@@ -268,6 +268,25 @@ GUIDES = [
    idees=["A wish for their tenth anniversary", "A memory of how they met", "Advice from a married couple", "A line written by the kids"],
    faq=[["What do you write in a wedding card?", "Congratulations, a shared memory and a wish for their future. Three or four sentences are enough."], ["Can I write something funny?", "Yes, if you know the couple well. Always end with a sincere line."]])),
 
+ dict(id="evjf", modele="evjf", fr=dict(
+   slug="idees-evjf", title="Idées EVJF et EVG : défis, activités et souvenirs de la fête | NoteCork",
+   desc="Idées pour un EVJF ou un EVG réussi : activités, défis drôles et gentils, et un mur de souvenirs où chacun dépose photos et messages pour la future mariée ou le futur marié.",
+   h1="Idées EVJF et EVG : défis, activités et souvenirs",
+   intro="Activités, défis, petits mots des amis : de quoi organiser un enterrement de vie de jeune fille ou de garçon qui ressemble à la personne fêtée, et en garder un vrai souvenir.",
+   pourquoi=["Des idées d'activités pour tous les budgets", "Des défis drôles et bienveillants", "Un mur de photos partagé avec un QR code", "Un souvenir à offrir le jour du mariage"],
+   etapes=[["Choisissez le thème", "Selon les goûts de la personne fêtée."], ["Préparez les défis", "Drôles, gentils, jamais humiliants."], ["Rassemblez les souvenirs", "Photos et messages au même endroit."]],
+   idees=["Un message de chaque ami", "Les photos de la journée", "Les défis réussis", "Un conseil pour la vie à deux"],
+   faq=[["Quand organiser un EVJF ?", "En général un à deux mois avant le mariage, pour laisser le temps de se reposer avant le grand jour."], ["Qui organise l'EVJF ?", "Souvent les témoins ou les amis proches, en gardant la surprise pour la personne fêtée."]]),
+  en=dict(
+   slug="hen-party-ideas", title="Hen and stag party ideas: dares, activities and keepsakes | NoteCork",
+   desc="Ideas for a great hen or stag party: activities, fun and kind dares, and a memory wall where friends add photos and messages for the bride or groom to be.",
+   h1="Hen and stag party ideas",
+   intro="Activities, dares and notes from friends: ideas for a hen or stag party that suits the guest of honour, and a real keepsake to remember it.",
+   pourquoi=["Activity ideas for every budget", "Fun and kind dares", "A shared photo wall with a QR code", "A keepsake to give on the wedding day"],
+   etapes=[["Pick a theme", "Based on what the guest of honour loves."], ["Plan the dares", "Fun, kind, never humiliating."], ["Collect the memories", "Photos and messages in one place."]],
+   idees=["A message from each friend", "Photos from the day", "Dares completed", "Advice for married life"],
+   faq=[["When should we hold the hen party?", "Usually one to two months before the wedding, so everyone can rest before the big day."], ["Who organises it?", "Often the maid of honour, best man or close friends, keeping it a surprise for the guest of honour."]])),
+
 ]
 
 # Textes communs des pages guides
