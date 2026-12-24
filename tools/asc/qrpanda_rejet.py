@@ -22,6 +22,7 @@ notes = ("How to test the QR scanner: open this test QR code on another screen a
  "You can also create a QR code in the app (Create tab), then display it on another device and scan it. "
  "No account or login is needed. "
  "App Tracking Transparency: the system tracking permission request is shown on first launch, before any ad or tracking data is loaded. "
+ "Screen recording on a physical iPhone (fresh install of build 1.1.0 (3)): https://jeremstyke.github.io/qrcodepanda/review/att-1.1.0.mp4 "
  "If tracking was already decided on the review device, reset it in Settings > Privacy & Security > Tracking, then reinstall the app.")
 s, d = req("GET", f"/v1/appStoreVersions/{v['id']}/appStoreReviewDetail", quiet=True)
 if d and d.get("data"):
