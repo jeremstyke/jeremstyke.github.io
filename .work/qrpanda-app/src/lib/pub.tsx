@@ -1,11 +1,11 @@
 // Publicité AdMob (23 déc 2026, demande de Jeremy), sur le modèle de CVLibre.
-// Ordre au lancement : message de consentement Google (RGPD, configuré dans AdMob), puis demande « Autoriser le suivi » d'Apple, puis la pub.
+// Ordre au lancement : demande « Autoriser le suivi » d'Apple, puis message de consentement Google (RGPD, configuré dans AdMob), puis la pub.
 // Bannière fixe en bas, sauf sur le Scanner (caméra) et pendant la création d'un QR code.
 // Interstitiel juste après la création d'un nouveau QR code, 3 minutes minimum entre deux.
 import { usePathname } from "expo-router";
 import { getTrackingPermissionsAsync, requestTrackingPermissionsAsync } from "expo-tracking-transparency";
 import { useEffect, useState } from "react";
-import { Platform, View } from "react-native";
+import { AppState, Platform, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import mobileAds, { AdEventType, AdsConsent, AdsConsentPrivacyOptionsRequirementStatus, BannerAd, BannerAdSize, InterstitialAd } from "react-native-google-mobile-ads";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -25,17 +25,27 @@ function setBan(v: boolean) { if (v !== banVisible) { banVisible = v; abonnesBan
 export function useBanniereVisible() { const [v, setV] = useState(banVisible); useEffect(() => { abonnesBan.add(setV); setV(banVisible); return () => { abonnesBan.delete(setV); }; }, []); return v; }
 const abonnes = new Set<(v: boolean) => void>();
 let demarre: Promise<void> | null = null;
+function appliActive(): Promise<void> {
+  if (AppState.currentState === "active") return Promise.resolve();
+  return new Promise((r) => { const sub = AppState.addEventListener("change", (e) => { if (e === "active") { sub.remove(); r(); } }); });
+}
 
 export function demarrerPub() {
   if (demarre) return demarre;
   demarre = (async () => {
+    // 1) La demande « Autoriser le suivi » d'Apple d'abord, toujours, avant toute collecte (refus Apple du 24 déc 2026 :
+    //    la demande n'apparaissait pas sur iPad). Elle n'est montrée que quand l'appli est active au premier plan.
+    if (Platform.OS === "ios") {
+      try {
+        await appliActive();
+        await new Promise((r) => setTimeout(r, 800));
+        const t = await getTrackingPermissionsAsync();
+        if (t.status === "undetermined") await requestTrackingPermissionsAsync();
+      } catch {}
+    }
     try {
       const info = await AdsConsent.gatherConsent();
       choixPossibles = info.privacyOptionsRequirementStatus === AdsConsentPrivacyOptionsRequirementStatus.REQUIRED;
-      if (Platform.OS === "ios") {
-        const t = await getTrackingPermissionsAsync();
-        if (t.status === "undetermined" && t.canAskAgain) await requestTrackingPermissionsAsync();
-      }
       const ok = (await AdsConsent.getConsentInfo()).canRequestAds;
       if (!ok) return;
       await mobileAds().initialize();
