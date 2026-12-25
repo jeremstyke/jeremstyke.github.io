@@ -38,7 +38,7 @@
 - [x] bouvreuil-pivoine/ | bouvreuil pivoine | Observer | fiche espèce : mâle et femelle, bourgeons, graines (écrite le 2 déc, en ligne automatiquement le 9 déc 2026)
 - [x] mesange-a-longue-queue/ | mésange à longue queue | Observer | fiche espèce : groupes en hiver, graisse (écrite le 2 déc, en ligne automatiquement le 10 déc 2026)
 - [x] accenteur-mouchet/ | accenteur mouchet | Observer | fiche espèce : souvent confondu avec le moineau, nourriture au sol (18 déc 2026)
-- [ ] etourneau-sansonnet/ | étourneau sansonnet | Observer | fiche espèce : plumage selon la saison, groupes à la mangeoire
+- [x] etourneau-sansonnet/ | étourneau sansonnet | Observer | fiche espèce : plumage selon la saison, groupes à la mangeoire (publié le 25 déc 2026)
 - [ ] pie-bavarde/ | pie bavarde | Observer | fiche espèce : comportement, idées reçues, cohabitation avec les petits oiseaux
 - [ ] geai-des-chenes/ | geai des chênes | Observer | fiche espèce : glands, cris d'alarme
 - [ ] fauvette-a-tete-noire/ | fauvette à tête noire | Observer | fiche espèce : mâle et femelle, fruits en hiver

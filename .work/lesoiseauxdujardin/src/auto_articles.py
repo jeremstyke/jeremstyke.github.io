@@ -1335,7 +1335,7 @@ g("oiseau-noir-bec-jaune/",
 <li><strong>Il est plus petit et trapu</strong> : environ 21 cm, avec une queue courte.</li>
 <li><strong>Il vit en groupe</strong>. En hiver, il se rassemble en dortoirs de plusieurs milliers d'oiseaux.</li>
 </ul>
-<p>Le jeune étourneau, lui, est brun gris uniforme, ce qui peut dérouter en juillet. Sa silhouette courte et sa façon de marcher restent les meilleurs repères. Et si l'oiseau noir est bien plus grand, avec un bec noir, voyez notre page sur la <a href="{R}difference-corbeau-corneille/">différence entre corbeau et corneille</a>.</p>
+<p>Le jeune étourneau, lui, est brun gris uniforme, ce qui peut dérouter en juillet. Sa silhouette courte et sa façon de marcher restent les meilleurs repères. Tout savoir sur lui dans notre fiche de l'<a href="{R}etourneau-sansonnet/">étourneau sansonnet</a>. Et si l'oiseau noir est bien plus grand, avec un bec noir, voyez notre page sur la <a href="{R}difference-corbeau-corneille/">différence entre corbeau et corneille</a>.</p>
 
 <h2>Comment confirmer sans se tromper ?</h2>
 <p>Commencez par observer comment l'oiseau se déplace au sol : c'est souvent plus parlant que les couleurs, qui changent avec la lumière. Ensuite, écoutez. Le chant flûté du merle à la tombée du jour est facile à mémoriser, et les applications de reconnaissance des chants comme Merlin Bird ID ou BirdNET peuvent vous proposer un nom à partir d'un enregistrement fait avec votre téléphone. Prenez leur réponse comme une piste à vérifier, pas comme une certitude.</p>
@@ -2204,7 +2204,7 @@ g("merle-noir/",
 <p><strong>Jumelles 8x42</strong> : <a href="{AMZ:jumelles 8x42 ornithologie}" """ + A + """>Voir sur Amazon</a></p>
 
 <h2>Avec quels oiseaux peut-on le confondre ?</h2>
-<p>L'étourneau sansonnet, noir lui aussi, marche au lieu de sautiller et vit en bande. Les grives ont un ventre clair nettement tacheté, là où la femelle de merle est brune. En montagne, le merle à plastron porte un croissant blanc sur la poitrine. Et si seul le dessus de la tête est noir, ce n'est pas un merle : voyez notre page sur l'<a href="{R}oiseau-tete-noire/">oiseau à tête noire</a>.</p>
+<p>L'<a href="{R}etourneau-sansonnet/">étourneau sansonnet</a>, noir lui aussi, marche au lieu de sautiller et vit en bande. Les grives ont un ventre clair nettement tacheté, là où la femelle de merle est brune. En montagne, le merle à plastron porte un croissant blanc sur la poitrine. Et si seul le dessus de la tête est noir, ce n'est pas un merle : voyez notre page sur l'<a href="{R}oiseau-tete-noire/">oiseau à tête noire</a>.</p>
 <p>Un dernier point que beaucoup ignorent : contrairement à la plupart des oiseaux du jardin, le merle noir n'est pas protégé en France. La LPO rappelle qu'il figure parmi les gibiers chassables, et elle demande son retrait de cette liste.</p>
 
 <p class="sources"><strong>Sources</strong> : <a href="https://www.lpo.fr/decouvrir-la-nature/fiches-especes/fiches-especes/oiseaux/merle-noir" target="_blank" rel="noopener">LPO : fiche merle noir</a> ; <a href="https://www.oiseaux.net/oiseaux/merle.noir.html" target="_blank" rel="noopener">oiseaux.net : Merle noir</a> (vérifié le 22 novembre 2026)</p>
@@ -4730,3 +4730,74 @@ g("proteger-la-mangeoire-des-chats/",
        ("Une clochette sur le collier du chat suffit-elle ?",
         "Non. La LPO indique qu'un collier à clochettes ou une collerette colorée peut diminuer les captures, mais qu'il faut cumuler plusieurs moyens, à commencer par un bon emplacement.")],
   short="Protéger la mangeoire des chats", cat="Mangeoires")
+
+# ---------------------------------------------------------------- 25 déc 2026 : étourneau sansonnet (tâche 2 articles par semaine)
+AUTO_META['etourneau-sansonnet/'] = ('🐦', 'lilas')
+g("etourneau-sansonnet/",
+  "Étourneau sansonnet : le reconnaître en hiver au jardin",
+  "Étourneau sansonnet : le reconnaître en hiver et gérer les bandes à la mangeoire",
+  "Étourneau sansonnet : plumage moucheté en hiver, bec jaune au printemps, bandes à la mangeoire et dortoirs. Comment le reconnaître et partager la nourriture.",
+  """
+<p>Une bande d'oiseaux sombres qui se pose d'un coup sur la pelouse, marche en fouillant l'herbe, vide la boule de graisse en quelques minutes puis repart en sifflant : ce sont des <strong>étourneaux sansonnets</strong>. En hiver, leur plumage piqueté de blanc les rend faciles à reconnaître, et c'est la saison où ils sont le plus nombreux au jardin. Voici comment les identifier, ce qu'ils mangent et comment les accueillir sans que les petits oiseaux soient privés de nourriture.</p>
+{CTA}
+
+<h2>Comment reconnaître l'étourneau sansonnet ?</h2>
+<table><thead><tr><th>Critère</th><th>En hiver</th><th>Au printemps et en été</th></tr></thead><tbody>
+<tr><td>Taille et poids</td><td colspan="2">Environ 21 cm, 37 à 42 cm d'envergure, 75 à 90 g</td></tr>
+<tr><td>Plumage</td><td>Noirâtre couvert de nombreuses pointes blanches</td><td>Noir à reflets métalliques bleus, verts et violets, peu tacheté</td></tr>
+<tr><td>Bec</td><td>Noir ou gris foncé</td><td>Jaune</td></tr>
+<tr><td>Allure</td><td colspan="2">Silhouette trapue, queue courte et carrée, marche au sol au lieu de sautiller</td></tr>
+<tr><td>Jeune</td><td colspan="2">Gris brun uniforme, sans taches</td></tr>
+</tbody></table>
+<p>Ces mesures et descriptions viennent de la fiche étourneaux de la LPO et de l'INPN. Le changement de plumage déroute souvent : selon la LPO, le plumage se couvre de pointes blanches à l'automne et le bec jaune devient noir. Ces pointes s'usent ensuite pendant l'hiver, si bien qu'au printemps l'oiseau paraît presque noir, avec son bec redevenu jaune.</p>
+
+<h2>Étourneau, merle ou étourneau unicolore ?</h2>
+<ul>
+<li><strong>Merle noir</strong> : un peu plus grand, queue plus longue, il sautille au lieu de marcher et vit seul ou en couple. Le mâle est d'un noir uni, sans taches. Notre page <a href="{R}oiseau-noir-bec-jaune/">oiseau noir au bec jaune</a> compare les deux en détail, et notre fiche du <a href="{R}merle-noir/">merle noir</a> vous dit tout sur lui.</li>
+<li><strong>Étourneau unicolore</strong> : très proche, mais d'un noir presque uniforme en période de reproduction. La LPO précise qu'on ne le rencontre en France que sur le pourtour méditerranéen, et qu'en Corse il remplace l'étourneau sansonnet pour nicher.</li>
+<li><strong>Jeune étourneau</strong> : tout gris brun en été, il peut faire penser à une femelle de merle. Sa queue courte et sa démarche le trahissent.</li>
+</ul>
+
+<h2>Pourquoi voit-on autant d'étourneaux en hiver ?</h2>
+<p>En France, beaucoup d'étourneaux restent toute l'année là où ils ont niché. À partir de l'automne, des migrateurs venus du nord et de l'est de l'Europe les rejoignent pour passer l'hiver. Résultat : de novembre à février, les groupes grossissent et visitent les jardins en bandes. Au comptage national Oiseaux des jardins de janvier, l'étourneau fait d'ailleurs partie des espèces les plus souvent comptées.</p>
+<p>Le soir, ces bandes rejoignent des <strong>dortoirs</strong> communs, souvent en ville. La LPO explique qu'ils s'y regroupent progressivement, en passant par un pré-dortoir dégagé et en hauteur. C'est à ce moment qu'on peut voir les fameux ballets aériens, les murmurations, où des centaines d'oiseaux tournent ensemble avant de se poser.</p>
+
+<h2>Que mange l'étourneau sansonnet ?</h2>
+<p>La LPO le décrit comme un oiseau au régime très varié : vers, larves, insectes, graines, baies et fruits. Sur la pelouse, il enfonce son bec dans le sol et l'ouvre pour dégager les larves cachées sous l'herbe : c'est pour cela qu'on le voit marcher en piquant le gazon. En hiver, au jardin, il apprécie surtout :</p>
+<ul>
+<li><strong>La graisse</strong> (pains ou boules de graisse végétale sans sel), qu'il partage avec les mésanges et le rouge-gorge.</li>
+<li><strong>Les fruits bien mûrs</strong> (pommes, poires, raisin) posés au sol.</li>
+<li><strong>Les vers de farine</strong> et mélanges pour insectivores.</li>
+</ul>
+<p><a href="{AMZ:pain de graisse oiseaux sans huile de palme}" """ + A + """>Voir les pains de graisse sur Amazon</a></p>
+<p>Pour bien choisir, voyez notre page sur les <a href="{R}boule-de-graisse-oiseaux/">boules de graisse pour oiseaux</a> et notre tableau des <a href="{R}quelles-graines-pour-les-oiseaux/">graines à proposer</a>. Et pour toutes les règles d'hygiène, notre guide pour <a href="{R}nourrir-les-oiseaux-du-jardin/">bien nourrir les oiseaux du jardin</a>.</p>
+
+<h2>Une bande vide la mangeoire : que faire ?</h2>
+<p>C'est la question qu'on se pose le plus avec les étourneaux. Ils arrivent nombreux et mangent vite, ce qui peut agacer quand on veut surtout aider les mésanges ou les rouges-gorges. Il n'y a pas de solution miracle, mais quelques réglages aident à partager :</p>
+<ul>
+<li><strong>Multipliez les points de nourrissage</strong> plutôt que d'en avoir un seul : les petits oiseaux trouvent toujours une place libre.</li>
+<li><strong>Proposez la graisse dans une cage</strong> à mailles serrées : les mésanges s'y accrochent facilement, les étourneaux beaucoup moins.</li>
+<li><strong>Servez des petites quantités</strong>, plusieurs fois par jour si possible, pour que rien ne reste au sol et ne moisisse.</li>
+<li><strong>Gardez un plateau ou une zone au sol pour eux</strong>, avec des fruits, loin des mangeoires des petits oiseaux : ils s'y concentrent.</li>
+</ul>
+<p><strong>Notre conseil</strong> : ne cherchez pas à les chasser. Ce sont des oiseaux du jardin comme les autres, utiles au printemps quand ils mangent les larves de la pelouse. Attention aussi aux mangeoires anti-écureuils à fermeture par le poids : certains fabricants précisent eux-mêmes qu'elles n'arrêtent pas les étourneaux, comme le rappelle notre comparatif des <a href="{R}meilleure-mangeoire-oiseaux/">meilleures mangeoires pour oiseaux</a>.</p>
+
+<h2>Où niche-t-il ? Peut-il utiliser un nichoir ?</h2>
+<p>L'étourneau niche dans des cavités : trous d'arbres creusés par les pics, trous de murs, parfois lampadaires ou nichoirs. Selon la LPO, il fait 2 pontes de 4 à 7 œufs d'avril à juin. Il peut nicher en petite colonie : la LPO indique que ses nichoirs peuvent être posés les uns à côté des autres, contrairement à ceux des mésanges.</p>
+<p>Si vous voulez lui offrir un nichoir, il lui faut un modèle plus grand que celui d'une mésange, avec un trou d'envol plus large, posé en hauteur. Notre page sur <a href="{R}installer-un-nichoir/">où et quand installer un nichoir</a> vous guide pour l'emplacement.</p>
+
+<h2>L'étourneau est-il protégé ?</h2>
+<p>Non, l'étourneau sansonnet n'est pas une espèce protégée en France. La LPO rappelle que dans les départements où il est classé espèce susceptible d'occasionner des dégâts, il peut être piégé ou tiré, mais que le tir dans les nids est interdit. Elle note aussi que l'espèce est en diminution comme oiseau nicheur dans plusieurs pays d'Europe de l'Ouest. Au jardin, rien ne vous empêche donc de le nourrir et de l'observer comme les autres.</p>
+<p>Ses imitations valent aussi le détour : l'INPN souligne que c'est un très bon imitateur, capable par exemple de reproduire le sifflement du loriot. Pour mieux voir ses reflets et ses taches sans le déranger, une paire de <a href="{R}meilleures-jumelles-oiseaux/">jumelles pour les oiseaux</a> fait toute la différence.</p>
+
+<p class="sources"><strong>Sources</strong> : <a href="https://occitanie.lpo.fr/wp-content/uploads/2019/07/FM_Etourneaux-2019_Web.pdf" target="_blank" rel="noopener">LPO : fiche médiation faune sauvage, les étourneaux</a> ; <a href="https://inpn.mnhn.fr/espece/cd_nom/4516" target="_blank" rel="noopener">INPN (MNHN) : Sturnus vulgaris, étourneau sansonnet</a> ; <a href="https://auvergne-rhone-alpes.lpo.fr/wp-content/uploads/NEWFicheRefugesLPO_Nichoirs.pdf" target="_blank" rel="noopener">LPO Refuges : poser des nichoirs</a> (vérifié le 25 décembre 2026)</p>
+""",
+  faq=[("Pourquoi l'étourneau a-t-il des taches blanches en hiver ?",
+        "À l'automne, ses nouvelles plumes ont des pointes blanches. Elles s'usent pendant l'hiver, et au printemps l'oiseau paraît presque noir à reflets métalliques, avec un bec redevenu jaune."),
+       ("Comment différencier un étourneau d'un merle ?",
+        "L'étourneau marche, vit en bande, a une queue courte et un plumage taché en hiver. Le merle sautille, vit seul ou en couple, a une queue plus longue, et le mâle est d'un noir uni."),
+       ("Comment empêcher les étourneaux de vider la mangeoire ?",
+        "Multipliez les points de nourrissage, mettez la graisse dans une cage à mailles serrées, servez de petites quantités et gardez pour eux une zone au sol avec des fruits, loin des mangeoires des petits oiseaux."),
+       ("Que mange l'étourneau sansonnet en hiver ?",
+        "Au jardin, surtout de la graisse végétale sans sel, des fruits mûrs posés au sol et des vers de farine. Dans la nature, il mange aussi des larves, des graines et des baies.")],
+  short="Étourneau sansonnet", cat="Observer")
