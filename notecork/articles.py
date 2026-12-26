@@ -577,3 +577,75 @@ ARTICLES[("evjf", "fr")] = dict(
 <p>Et le plus beau cadeau, c'est de garder ce mur pour le grand jour : la personne fêtée le retrouve avec les <a href="/fr/guides/messages-maries/">messages des invités au mariage</a> et le <a href="/fr/guides/livre-d-or-mariage-en-ligne/">livre d'or en ligne</a>. Pour la suite, notre guide pour <a href="/fr/guides/recuperer-photos-invites-mariage/">récupérer les photos des invités</a> vous aidera à tout réunir après la cérémonie.</p>"""),
     ],
 )
+
+# 26 déc 2026 : rétroplanning et liste des préparatifs du mariage (tâche 1 article par jour)
+ARTICLES[("retroplanning", "fr")] = dict(
+    title="Rétroplanning de mariage : la liste des préparatifs mois par mois | NoteCork",
+    desc="Rétroplanning de mariage de 12 mois à la veille du jour J : réservations, invités, tenues, déroulé, et une liste des préparatifs à partager avec vos témoins.",
+    h1="Rétroplanning de mariage : la liste des préparatifs, mois par mois",
+    intro="Un mariage se prépare comme un grand projet : des dizaines de petites tâches, des réservations à faire au bon moment et plusieurs personnes qui aident. Le plus simple pour ne rien oublier est un rétroplanning, c'est-à-dire un calendrier qui part de la date du mariage et remonte dans le temps. Voici un modèle complet, période par période, et une façon simple de le partager avec vos témoins et vos proches pour que chacun sache ce qu'il a à faire.",
+    faq=[
+        ("Combien de temps faut-il pour préparer un mariage ?", "Il n'y a pas de durée obligatoire, mais beaucoup de couples commencent 12 à 18 mois avant, surtout pour réserver le lieu et les prestataires les plus demandés. Un mariage plus simple peut se préparer en quelques mois."),
+        ("Par quoi commencer les préparatifs ?", "Par trois décisions : le budget, le nombre approximatif d'invités et la date. Elles conditionnent le choix du lieu, qui est souvent la première réservation."),
+        ("Quelles démarches faire à la mairie ?", "Pour un mariage civil en France, il faut déposer un dossier à la mairie avant la cérémonie, puis les bans sont publiés. Renseignez-vous tôt auprès de votre mairie et sur service-public.fr, car les pièces demandées et les délais dépendent de votre situation."),
+        ("Comment répartir les tâches avec les témoins ?", "Donnez à chacun des tâches précises et datées, plutôt qu'un vague « tu nous aides ». Une liste partagée où chacun coche ce qu'il a fait évite les relances et les oublis."),
+        ("Que faire la veille du mariage ?", "Le moins possible : vérifier les dernières livraisons, préparer les tenues, confier les alliances et le déroulé à une personne de confiance, puis se reposer."),
+    ],
+    article=[
+        ("Pourquoi faire un rétroplanning de mariage", """<p>Un rétroplanning part de la date finale et remonte vers aujourd'hui. Au lieu de vous demander « qu'est-ce que je fais en premier ? », vous vous demandez « qu'est-ce qui doit être prêt à telle date ? ». C'est la méthode des chefs de projet, et elle marche très bien pour un mariage.</p>
+<p>Ses avantages sont simples. Vous voyez d'un coup d'œil ce qui est urgent et ce qui peut attendre. Vous évitez la course des dernières semaines, où tout semble devoir être fait en même temps. Et surtout, vous pouvez le partager : vos témoins, vos parents ou vos amis savent exactement où vous en êtes et comment aider.</p>
+<p>Le modèle ci-dessous suppose une préparation d'environ un an. Si vous avez moins de temps, gardez le même ordre et resserrez les périodes : les réservations d'abord, les détails ensuite.</p>"""),
+        ("De 12 à 6 mois avant : les grandes décisions", """<ul>
+<li><strong>Fixer le budget</strong> : ce que vous pouvez dépenser, qui participe, et ce qui compte le plus pour vous (le repas, la musique, les photos).</li>
+<li><strong>Faire une première liste d'invités</strong> : un nombre approximatif suffit à ce stade, il guide le choix du lieu.</li>
+<li><strong>Choisir la date</strong> et vérifier les disponibilités de vos proches indispensables.</li>
+<li><strong>Réserver le lieu de réception</strong>, souvent la première réservation car les lieux recherchés partent vite.</li>
+<li><strong>Réserver les prestataires clés</strong> : traiteur, photographe, musique ou DJ.</li>
+<li><strong>Choisir vos témoins</strong> et leur annoncer la nouvelle.</li>
+<li><strong>Envoyer un « save the date »</strong> aux invités, surtout s'ils viennent de loin.</li>
+</ul>
+<p>À cette étape, créez votre liste partagée. Une colonne par période, une carte par tâche : vous la compléterez au fil des mois.</p>"""),
+        ("De 6 à 2 mois avant : les détails et les invitations", """<ul>
+<li><strong>Choisir les tenues</strong> et prévoir les essayages et retouches.</li>
+<li><strong>Préparer le dossier de mariage civil</strong> à la mairie, en vérifiant les pièces et les délais sur service-public.fr ou auprès de votre mairie.</li>
+<li><strong>Envoyer les faire-part</strong> avec une date limite de réponse.</li>
+<li><strong>Choisir la décoration</strong>, les fleurs et le thème si vous en avez un.</li>
+<li><strong>Prévoir le livre d'or</strong> : papier, en ligne avec un QR code sur les tables, ou les deux.</li>
+<li><strong>Organiser l'hébergement</strong> des invités qui viennent de loin.</li>
+<li><strong>Laisser les témoins organiser l'EVJF ou l'EVG</strong>, idéalement un à deux mois avant le mariage. Notre guide des <a href="../idees-evjf/">idées d'EVJF et d'EVG</a> peut les aider.</li>
+<li><strong>Choisir les alliances</strong> et prévoir le temps de fabrication ou de mise à taille.</li>
+</ul>"""),
+        ("Le dernier mois et la dernière semaine", """<p>C'est la période où tout se concrétise. Les grandes réservations sont faites, il reste à tout confirmer et à organiser le jour J.</p>
+<ul>
+<li><strong>Relancer les invités</strong> qui n'ont pas répondu et arrêter la liste.</li>
+<li><strong>Faire le plan de table</strong> et transmettre le nombre final au traiteur.</li>
+<li><strong>Écrire le déroulé du jour J</strong> heure par heure, avec un numéro à appeler pour chaque prestataire.</li>
+<li><strong>Imprimer le QR code du livre d'or</strong> et le poser sur les tables, avec une phrase pour inviter chacun à laisser un mot.</li>
+<li><strong>Préparer les enveloppes de paiement</strong> des prestataires réglés le jour même.</li>
+<li><strong>Faire un dernier essayage</strong> des tenues.</li>
+<li><strong>La veille</strong> : vérifier les livraisons, confier les alliances et le déroulé à une personne de confiance, et dormir.</li>
+</ul>"""),
+        ("Partager la liste avec vos témoins", """<p>Un rétroplanning n'est vraiment utile que s'il est vivant et partagé. Une liste sur papier ou dans un fichier envoyé par mail est vite dépassée : personne ne sait qui a fait quoi. Une liste en ligne, que tout le monde ouvre depuis son téléphone, règle ce problème.</p>
+<p>Voici une organisation simple avec un mur de post-it en ligne :</p>
+<ul>
+<li><strong>Une colonne par période</strong> : 12 à 6 mois, 6 à 2 mois, dernier mois, jour J.</li>
+<li><strong>Une carte par tâche</strong>, avec le prénom de la personne chargée de la faire.</li>
+<li><strong>Une couleur par personne</strong> pour voir d'un coup d'œil qui fait quoi.</li>
+<li><strong>Le lien partagé dans le groupe WhatsApp</strong> des témoins, pour que chacun le retrouve en un clic.</li>
+</ul>
+<p>Le jour J, le même lien peut servir de livre d'or : vous imprimez le QR code sur les tables, et vos invités y laissent leurs messages et leurs photos. Retrouvez des idées de mots à leur proposer dans notre guide du <a href="../livre-d-or-mariage/">livre d'or de mariage</a>.</p>"""),
+        ("Idées de tâches à confier à vos proches", """<ul>
+<li>Récupérer les réponses des invités et tenir la liste à jour.</li>
+<li>Organiser l'EVJF ou l'EVG.</li>
+<li>Préparer une partie de la décoration ou des marque-places.</li>
+<li>S'occuper du livre d'or et rappeler aux invités de laisser un mot.</li>
+<li>Être le contact des prestataires le jour J.</li>
+<li>Gérer le covoiturage des invités sans voiture.</li>
+<li>Préparer un discours ou une surprise pendant le repas.</li>
+<li>Rassembler les photos des invités après le mariage.</li>
+<li>Veiller sur les alliances jusqu'à la cérémonie.</li>
+<li>Prévoir une petite trousse de secours : épingles, mouchoirs, pansements, chargeur.</li>
+</ul>
+<p>Plus une tâche est précise et datée, plus elle a de chances d'être faite sans relance. Et vous, vous profitez davantage des derniers jours avant le mariage. Pour commencer votre liste, <a href="/fr/">créez un mur gratuit</a> et partagez-le dès aujourd'hui.</p>"""),
+    ],
+)

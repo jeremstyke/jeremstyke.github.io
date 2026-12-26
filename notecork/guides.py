@@ -287,6 +287,25 @@ GUIDES = [
    idees=["A message from each friend", "Photos from the day", "Dares completed", "Advice for married life"],
    faq=[["When should we hold the hen party?", "Usually one to two months before the wedding, so everyone can rest before the big day."], ["Who organises it?", "Often the maid of honour, best man or close friends, keeping it a surprise for the guest of honour."]])),
 
+ dict(id="retroplanning", modele="mariage", fr=dict(
+   slug="retroplanning-mariage", title="Rétroplanning de mariage : la liste des préparatifs à partager | NoteCork",
+   desc="Un rétroplanning de mariage simple, de 12 mois à la veille du jour J, et une liste des préparatifs à partager avec vos témoins pour ne rien oublier.",
+   h1="Rétroplanning de mariage : la liste des préparatifs",
+   intro="Du choix de la date à la veille du mariage, un rétroplanning clair et une liste partagée avec vos témoins pour que chacun sache quoi faire.",
+   pourquoi=["Un planning mois par mois", "Une liste partagée avec les témoins", "Chacun voit ce qui reste à faire", "Gratuit, sans compte"],
+   etapes=[["Créez le mur", "Une colonne par période."], ["Partagez le lien", "Avec vos témoins et vos proches."], ["Cochez au fur et à mesure", "Tout le monde voit l'avancement."]],
+   idees=["La liste des prestataires", "Les invités et les réponses", "Les tâches des témoins", "Le déroulé du jour J"],
+   faq=[["Quand commencer les préparatifs du mariage ?", "Souvent 12 à 18 mois avant, surtout pour réserver le lieu et les prestataires les plus demandés."], ["Que confier aux témoins ?", "Des tâches précises : l'EVJF ou l'EVG, le livre d'or, une partie de la décoration, le déroulé du jour J."]]),
+  en=dict(
+   slug="wedding-planning-timeline", title="Wedding planning timeline: a shared checklist | NoteCork",
+   desc="A simple wedding planning timeline, from 12 months out to the day before, and a checklist to share with your wedding party so nothing gets forgotten.",
+   h1="Wedding planning timeline and checklist",
+   intro="From choosing the date to the night before, a clear timeline and a shared list so everyone in the wedding party knows what to do.",
+   pourquoi=["A month by month plan", "A list shared with your wedding party", "Everyone sees what is left", "Free, no account"],
+   etapes=[["Create the board", "One column per period."], ["Share the link", "With your wedding party and family."], ["Tick things off", "Everyone sees the progress."]],
+   idees=["Vendors list", "Guests and replies", "Wedding party tasks", "The day's schedule"],
+   faq=[["When should we start planning?", "Often 12 to 18 months ahead, mainly to book the venue and the most popular vendors."], ["What can we give the wedding party?", "Clear tasks: the hen or stag party, the guestbook, part of the decor, the day's schedule."]])),
+
 ]
 
 # Textes communs des pages guides

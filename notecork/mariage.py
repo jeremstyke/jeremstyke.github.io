@@ -236,7 +236,7 @@ PHOTOS = {
  "maries": ("Une mariée sourit en faisant chut, le marié de dos derrière elle", "A smiling bride makes a shushing gesture, the groom behind her"),
 }
 # photo d'en-tête puis photo au milieu de l'article, par guide (sinon : invites puis alliances)
-PHOTOS_GUIDE = {"livredor": ("invites", "alliances"), "qrcode": ("anneaux", "invites"), "photosmariage": ("danse", "maries"), "messagesmaries": ("tables", "couverts"), "evjf": ("toast", "danse")}
+PHOTOS_GUIDE = {"livredor": ("invites", "alliances"), "qrcode": ("anneaux", "invites"), "photosmariage": ("danse", "maries"), "messagesmaries": ("tables", "couverts"), "evjf": ("toast", "danse"), "retroplanning": ("tables", "anneaux")}
 
 
 # 20 déc 2026 : fenêtre « ajouter un mot » plus simple et plus jolie
