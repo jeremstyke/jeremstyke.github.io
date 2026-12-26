@@ -21,11 +21,22 @@ for lg in ["en-US"] + [l for l in locs if l != "en-US"]:
 s, d = req("GET", f"/v1/apps/{APP}/betaAppReviewDetail", quiet=True)
 rd = d.get("data", {})
 print("review detail", json.dumps(rd.get("attributes", {})))
+# téléphone et nom repris de la fiche de vérification App Store d'une de ses applis
+phone = fn = ln = None
+for app in [APP, "6850423748", "6846212912", "6846871174", "6850404964"]:
+    s, v = req("GET", f"/v1/apps/{app}/appStoreVersions?limit=5", quiet=True)
+    for ver in v.get("data", []):
+        s, r = req("GET", f"/v1/appStoreVersions/{ver['id']}/appStoreReviewDetail", quiet=True)
+        at = (r.get("data") or {}).get("attributes") or {}
+        if at.get("contactPhone"): phone, fn, ln = at["contactPhone"], at.get("contactFirstName"), at.get("contactLastName"); break
+    if phone: break
+print("phone trouvé", bool(phone))
 if rd:
     a = {"demoAccountRequired": False, "notes": "No account needed. Open the app and tap Play, or tap the daily challenge."}
     if not rd["attributes"].get("contactEmail"): a["contactEmail"] = "juryjeremy@gmail.com"
-    if not rd["attributes"].get("contactFirstName"): a["contactFirstName"] = "Jeremy"
-    if not rd["attributes"].get("contactLastName"): a["contactLastName"] = "Jury"
+    if not rd["attributes"].get("contactFirstName"): a["contactFirstName"] = fn or "Jeremy"
+    if not rd["attributes"].get("contactLastName"): a["contactLastName"] = ln or "Jury"
+    if phone and not rd["attributes"].get("contactPhone"): a["contactPhone"] = phone
     req("PATCH", f"/v1/betaAppReviewDetails/{rd['id']}", {"data": {"type": "betaAppReviewDetails", "id": rd["id"], "attributes": a}}, quiet=True)
 
 # 3. Dernier build valide
