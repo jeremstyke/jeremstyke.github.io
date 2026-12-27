@@ -20,3 +20,8 @@ Liste proposée (à valider avec Jeremy au moment de faire la 1.1) :
 
 27 déc 2026 (Jeremy) : à corriger une fois la 1.1 validée : quand on utilise la bombe, l'écran rétrécit.
 Pistes : la bulle d'aide (.aide:empty display:none) apparaît et pousse le plateau ; ou retour de la vidéo plein écran (bombe gagnée par la pub) qui change la taille de la WebView.
+
+=== À faire pour la 1.2 (27 déc 2026, Jeremy), après validation de la 1.1 ===
+- 10 niveaux en plus : chapitre 7 « Volcan » (niveaux 61 à 70). Déjà préparé dans /home/claude/bloc-du-jour/index.html (NBNIV=70, CHAP, AMB_CHAP, carte des niveaux) : relancer tools/gen.py avant le build.
+- Bug : quand on utilise la bombe (bonus normal, sans pub), l'écran rétrécit. Cause pas encore trouvée (piste .aide qui apparaît : passée en visibility:hidden, insuffisant ; regarder l'animation de secousse sk3 et la mise en page).
+- Rappel : pas de bannière en bas (retirée le 22 déc), seulement interstitiel 1 partie sur 2 et vidéo récompensée.
