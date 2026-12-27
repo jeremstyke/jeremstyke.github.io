@@ -649,3 +649,97 @@ ARTICLES[("retroplanning", "fr")] = dict(
 <p>Plus une tâche est précise et datée, plus elle a de chances d'être faite sans relance. Et vous, vous profitez davantage des derniers jours avant le mariage. Pour commencer votre liste, <a href="/fr/">créez un mur gratuit</a> et partagez-le dès aujourd'hui.</p>"""),
     ],
 )
+
+ARTICLES[("fiancailles", "fr")] = dict(
+    title="Messages de félicitations pour des fiançailles : 50 idées | NoteCork",
+    desc="Plus de 50 idées de messages de félicitations pour des fiançailles : amis, famille, collègue, version drôle ou émue, et une façon simple de tous les réunir.",
+    h1="Messages de félicitations pour des fiançailles : plus de 50 idées",
+    intro="Un ami vous annonce ses fiançailles, une cousine montre fièrement sa bague, un collègue partage la nouvelle à la pause : il faut trouver les bons mots, et vite. Un message de fiançailles n'a pas besoin d'être long. Il doit surtout sonner juste et montrer que vous partagez leur joie. Voici plus de 50 idées classées par situation, quelques conseils pour écrire le vôtre, et une façon simple de réunir les mots de tous les proches pour en faire un vrai souvenir.",
+    faq=[
+        ("Que mettre dans un message de félicitations pour des fiançailles ?", "Trois choses suffisent : des félicitations, un mot personnel sur le couple, et un vœu pour la suite. Deux ou trois phrases sincères valent mieux qu'un long texte générique."),
+        ("Faut-il offrir un cadeau pour des fiançailles ?", "Ce n'est pas une obligation. Un message, une carte ou une petite attention suffisent dans la plupart des familles. Si une fête de fiançailles est organisée, un petit cadeau peut faire plaisir."),
+        ("Comment féliciter des fiançailles par SMS ou WhatsApp ?", "Restez court et chaleureux : félicitations, un emoji si c'est votre style, et une phrase qui montre que vous êtes vraiment content pour eux. Vous pourrez écrire un mot plus long plus tard, à la fête ou sur une carte."),
+        ("Comment réunir les messages de toute la famille ?", "Le plus simple est un mur en ligne partagé par lien. Chaque proche y écrit son message depuis son téléphone, ajoute une photo s'il le souhaite, et les fiancés retrouvent tout au même endroit."),
+        ("Peut-on faire un message drôle ?", "Oui, si vous connaissez bien le couple et que l'humour reste tendre. Évitez les blagues sur les ex, l'argent ou la belle-famille, et terminez toujours par un vrai vœu de bonheur."),
+    ],
+    article=[
+        ("Comment écrire un bon message de fiançailles", """<p>Un message de fiançailles réussi tient souvent en quelques lignes. Ce qui compte, ce n'est pas la longueur, c'est la sincérité. Pour ne pas rester bloqué devant votre carte ou votre téléphone, suivez une structure simple en trois temps.</p>
+<ul>
+<li><strong>Les félicitations</strong> : commencez par l'essentiel. « Félicitations », « Quelle belle nouvelle », « On est tellement heureux pour vous ».</li>
+<li><strong>Un mot personnel</strong> : ce que vous aimez chez eux, un souvenir, la façon dont ils se regardent, le jour où vous avez compris que c'était sérieux.</li>
+<li><strong>Un vœu pour la suite</strong> : de beaux préparatifs, un mariage à leur image, une longue vie à deux.</li>
+</ul>
+<p>Adaptez le ton à votre lien avec le couple. Avec un ami proche, vous pouvez être drôle et familier. Avec un collègue ou une connaissance, restez chaleureux mais simple. Et si vous ne connaissez bien que l'un des deux, pensez quand même à nommer l'autre : c'est un détail qui touche beaucoup.</p>"""),
+        ("Messages courts pour féliciter des fiancés", """<p>Parfaits pour un SMS, un commentaire sous la photo de la bague ou une petite carte.</p>
+<ul>
+<li>Félicitations à vous deux, quelle merveilleuse nouvelle !</li>
+<li>Vous allez vous marier ! On est fous de joie pour vous.</li>
+<li>Toutes nos félicitations pour vos fiançailles. Vous êtes faits l'un pour l'autre.</li>
+<li>Une bague, un oui, et beaucoup de bonheur à venir. Bravo !</li>
+<li>Quelle belle façon de finir l'année. Félicitations aux futurs mariés !</li>
+<li>On l'attendait depuis longtemps, et c'est enfin officiel. Félicitations !</li>
+<li>Deux personnes formidables qui se disent oui : que demander de plus ?</li>
+<li>Tous nos vœux de bonheur pour cette nouvelle étape.</li>
+<li>Félicitations ! Vivement le grand jour pour danser avec vous.</li>
+<li>Bienvenue au club des fiancés. Profitez de chaque moment !</li>
+<li>La plus belle nouvelle de la semaine. On vous embrasse fort.</li>
+<li>Félicitations pour ce oui qui en dit long. Tout le bonheur du monde à vous deux.</li>
+</ul>"""),
+        ("Messages pour des amis proches", """<p>Avec les amis, vous pouvez vous permettre plus de souvenirs, plus d'émotion et un peu d'humour.</p>
+<ul>
+<li>Je me souviens du soir où tu m'as parlé de lui pour la première fois. Je savais déjà que c'était différent. Félicitations, je suis tellement heureuse pour vous.</li>
+<li>Vous avez traversé les déménagements, les vacances ratées et les soirées jeux trop longues. Le mariage, ce sera facile. Félicitations !</li>
+<li>Tu as trouvé quelqu'un qui supporte tes playlists en voiture. Ne le laisse jamais partir. Bravo à vous deux !</li>
+<li>Voir mes deux amis préférés se fiancer, c'est un cadeau. Merci de nous faire vivre ça.</li>
+<li>Je réserve déjà ma place au premier rang, et ma meilleure tenue pour la piste de danse. Félicitations !</li>
+<li>Vous êtes la preuve que les belles histoires existent. On vous aime fort.</li>
+<li>Depuis le premier jour, vous formez une équipe incroyable. Hâte de fêter ça avec vous.</li>
+<li>Si vous avez besoin de quelqu'un pour goûter les gâteaux ou tester le DJ, je suis volontaire. Félicitations !</li>
+<li>Ton sourire quand tu nous as montré la bague restera l'un de mes plus beaux souvenirs de l'année.</li>
+<li>On a tout vu de votre histoire, et la suite s'annonce encore plus belle. Félicitations, les amoureux.</li>
+</ul>"""),
+        ("Messages de la famille", """<p>Parents, grands-parents, frères, sœurs, oncles et tantes : la famille peut écrire des mots plus émus, qui parlent du passé et de l'avenir.</p>
+<ul>
+<li>Nous sommes si fiers de toi et si heureux d'accueillir bientôt un nouveau membre dans la famille. Félicitations à vous deux.</li>
+<li>Petit, tu disais que tu ne te marierais jamais. Nous sommes ravis que tu aies changé d'avis. Tous nos vœux de bonheur.</li>
+<li>Ma petite sœur va se marier ! Je suis émue, fière et déjà prête à t'aider pour les préparatifs.</li>
+<li>Bienvenue dans la famille. Nous avons tout de suite vu combien vous vous rendiez heureux.</li>
+<li>Vos grands-parents vous souhaitent autant d'années de bonheur qu'ils en ont eu ensemble, et même plus.</li>
+<li>Que votre amour grandisse chaque jour, comme celui que nous avons pour vous.</li>
+<li>Félicitations à notre neveu et à sa future épouse. Nous avons hâte de célébrer votre union.</li>
+<li>Mon frère a trouvé quelqu'un d'aussi patient que maman. C'est un miracle, et on est tous très heureux pour vous !</li>
+<li>Vous êtes un couple qui nous inspire. Profitez de chaque étape de cette belle aventure.</li>
+<li>Toute la famille se joint à nous pour vous souhaiter un bonheur immense.</li>
+</ul>"""),
+        ("Messages pour un collègue ou une connaissance", """<p>Au travail ou avec une personne que vous connaissez moins, gardez un ton chaleureux, simple et respectueux.</p>
+<ul>
+<li>Félicitations pour vos fiançailles. Je vous souhaite beaucoup de bonheur à tous les deux.</li>
+<li>Quelle belle nouvelle ! Toute l'équipe se réjouit pour toi.</li>
+<li>Tous mes vœux de bonheur pour cette nouvelle étape de votre vie.</li>
+<li>Félicitations ! Que les préparatifs soient aussi joyeux que l'annonce.</li>
+<li>Je suis très heureux pour vous. Profitez bien de cette période unique.</li>
+<li>Bravo pour ce beau projet à deux. Le service te souhaite plein de bonheur.</li>
+<li>Félicitations aux futurs mariés, et beaucoup de belles choses pour la suite.</li>
+<li>Une très belle nouvelle à partager avec vous. Tous nos vœux de bonheur.</li>
+</ul>"""),
+        ("Messages drôles et tendres", """<p>Pour un couple qui adore rire, un peu d'humour rend le message inoubliable. Gardez-le tendre, et terminez par un vrai vœu.</p>
+<ul>
+<li>Officiellement, vous n'avez plus d'excuse pour ne pas finir les séries ensemble. Félicitations !</li>
+<li>Il a enfin posé la question. On avait commencé à parier sur l'année. Bravo à vous deux !</li>
+<li>Vous avez signé pour une vie de « tu as vu où j'ai mis mes clés ? ». Tous nos vœux de bonheur.</li>
+<li>Félicitations ! Le plus dur est fait : choisir la personne. Choisir le menu sera plus long.</li>
+<li>La bague est magnifique, mais c'est votre sourire qui brille le plus.</li>
+<li>Un oui pour la vie, et un oui pour nous inviter à danser jusqu'au bout de la nuit. Félicitations !</li>
+<li>Vous formez déjà un vieux couple adorable. Il ne manquait plus que le papier officiel.</li>
+<li>Félicitations ! Préparez-vous à entendre « alors, c'est pour quand ? » à chaque repas de famille.</li>
+</ul>"""),
+        ("Réunir tous les messages en un seul souvenir", """<p>Quand une annonce de fiançailles circule, les félicitations arrivent de partout : SMS, commentaires, appels, cartes, messages vocaux. Quelques semaines plus tard, il est difficile de tout retrouver. Pourtant, ces mots sont précieux, et les fiancés aimeront les relire le jour du mariage ou bien plus tard.</p>
+<p>Une idée simple : créer un mur de messages en ligne au nom du couple. Vous partagez le lien dans le groupe de la famille ou des amis, et chacun y laisse son mot depuis son téléphone, avec une photo s'il le souhaite. Les proches éloignés, qui ne pourront pas venir à la fête, participent aussi.</p>
+<ul>
+<li><strong>Pour une fête de fiançailles</strong> : imprimez le QR code du mur et posez-le sur les tables. Les invités écrivent pendant la soirée.</li>
+<li><strong>Pour une surprise</strong> : réunissez les messages en secret pendant une semaine, puis envoyez le lien aux fiancés.</li>
+<li><strong>Pour la suite</strong> : le même principe peut servir de livre d'or le jour du mariage. Découvrez des idées de mots dans notre guide du <a href="../livre-d-or-mariage/">livre d'or de mariage</a> et des conseils pour préparer la suite dans notre <a href="../retroplanning-mariage/">rétroplanning de mariage</a>.</li>
+</ul>
+<p>Avec NoteCork, le mur est prêt en un clic, sans application à installer ni compte à créer pour les invités. Les fiancés gardent tous les mots et toutes les photos au même endroit.</p>"""),
+    ],
+)

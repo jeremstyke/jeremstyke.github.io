@@ -18,7 +18,7 @@ Positionnement (20 déc 2026, Jeremy) : NoteCork est 100 % mariage, le livre d'o
 - [x] messages-maries : messages et vœux pour les mariés, que écrire sur une carte de mariage (modele livredor) (22 déc 2026)
 - [x] evjf (2026-12-23) : idées et défis pour un EVJF ou un EVG, souvenirs de la fête (modele evjf)
 - [x] retroplanning (2026-12-26) : rétroplanning et liste des préparatifs du mariage à partager avec les témoins (modele mariage)
-- [ ] fiancailles : messages de félicitations pour des fiançailles (modele fiancailles)
+- [x] fiancailles (2026-12-27) : messages de félicitations pour des fiançailles (modele fiancailles)
 - [ ] noces : idées pour un anniversaire de mariage, noces de coton, d'étain, d'or (modele noces)
 - [ ] temoins : rôle des témoins, idées de discours de témoin (modele livredor)
 - [ ] livre-or-original : idées de livre d'or original pour un mariage, alternatives au livre d'or papier (modele livredor)

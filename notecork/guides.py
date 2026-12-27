@@ -305,6 +305,24 @@ GUIDES = [
    etapes=[["Create the board", "One column per period."], ["Share the link", "With your wedding party and family."], ["Tick things off", "Everyone sees the progress."]],
    idees=["Vendors list", "Guests and replies", "Wedding party tasks", "The day's schedule"],
    faq=[["When should we start planning?", "Often 12 to 18 months ahead, mainly to book the venue and the most popular vendors."], ["What can we give the wedding party?", "Clear tasks: the hen or stag party, the guestbook, part of the decor, the day's schedule."]])),
+ dict(id="fiancailles", modele="fiancailles", fr=dict(
+   slug="messages-felicitations-fiancailles", title="Messages de félicitations pour des fiançailles : 50 idées | NoteCork",
+   desc="Plus de 50 idées de messages de félicitations pour des fiançailles : pour des amis, la famille, un collègue, en version drôle ou émue, et comment les réunir.",
+   h1="Messages de félicitations pour des fiançailles",
+   intro="Des idées de mots pour féliciter des fiancés, et un mur en ligne où tous leurs proches peuvent laisser leur message.",
+   pourquoi=["Tous les messages au même endroit", "Les proches éloignés participent aussi", "Photos et souvenirs avec les mots", "Gratuit, sans compte"],
+   etapes=[["Créez le mur", "Au nom des fiancés."], ["Partagez le lien", "Dans le groupe de la famille ou des amis."], ["Offrez-le aux fiancés", "Ils gardent tous les mots."]],
+   idees=["Les messages des amis", "Les vœux de la famille", "Les photos du couple", "Les souvenirs de leur rencontre"],
+   faq=[["Que mettre dans un message de fiançailles ?", "Des félicitations, un mot sur le couple et un vœu pour la suite. Deux ou trois phrases sincères suffisent."], ["Comment réunir les messages de tous les proches ?", "Avec un mur en ligne partagé par lien : chacun écrit depuis son téléphone et les fiancés retrouvent tout au même endroit."]]),
+  en=dict(
+   slug="engagement-congratulations-messages", title="Engagement congratulations messages: 50 ideas | NoteCork",
+   desc="Over 50 ideas of engagement congratulations messages for friends, family or a coworker, funny or heartfelt, and how to gather them all in one place.",
+   h1="Engagement congratulations messages",
+   intro="Ideas of words to congratulate an engaged couple, and an online board where all their loved ones can leave a message.",
+   pourquoi=["All the messages in one place", "Faraway friends can join in", "Photos and memories with the words", "Free, no account"],
+   etapes=[["Create the board", "In the couple's name."], ["Share the link", "In the family or friends group chat."], ["Give it to the couple", "They keep every message."]],
+   idees=["Messages from friends", "Wishes from family", "Photos of the couple", "How they met"],
+   faq=[["What should an engagement message say?", "Congratulations, a word about the couple and a wish for what comes next. Two or three sincere sentences are enough."], ["How can we gather messages from everyone?", "With an online board shared by link: everyone writes from their phone and the couple finds everything in one place."]])),
 
 ]
 
