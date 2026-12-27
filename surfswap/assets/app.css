@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
 :root{--ink:#16213a;--ink2:#4a5672;--line:#dde3ee;--bg:#f6f7fb;--card:#fff;--acc:#ff6a3d;--acc2:#e2552a;--ok:#14894e;--bad:#c0392b;--r:14px}
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -127,3 +128,38 @@ textarea{width:100%;padding:12px;border:1px solid #c3cbdb;border-radius:10px;fon
 .hero .auth .msg.err{color:var(--bad)}
 .hero .auth{color:var(--ink)}
 .hero .auth .btn{margin-bottom:12px}.hero .launch{border-radius:14px}
+/* 27 déc 2026 : nouveau look clair et moderne (demande de Jeremy) */
+:root{--ink:#14162b;--ink2:#5d6380;--line:#e7e9f3;--bg:#f6f7fb;--acc:#5b4cf5;--acc2:#4a3be0;--soft:#efedff;--r:16px}
+body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.btn,.tabs button,.lnk2,input,select,textarea{font-family:inherit}
+header.top{background:rgba(255,255,255,.9);color:var(--ink);border-bottom:1px solid var(--line);backdrop-filter:saturate(1.4) blur(8px);position:sticky;top:0;z-index:5}
+.logo{color:var(--ink)}
+.btn{border-radius:12px;box-shadow:0 6px 18px rgba(91,76,245,.28);transition:transform .12s,box-shadow .12s,background .12s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(91,76,245,.32)}
+.btn.ghost{border:1.5px solid var(--line);box-shadow:none;color:var(--ink)}
+.btn.ghost:hover{background:var(--soft);border-color:#d6d1ff}
+.btn.light{box-shadow:none}.btn.light:hover{background:var(--soft)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #c9c2ff;outline-offset:2px}
+.hero{background:radial-gradient(900px 420px at 90% -5%,#e7e3ff 0%,rgba(231,227,255,0) 65%),radial-gradient(700px 360px at -10% 110%,#e3f4ff 0%,rgba(227,244,255,0) 60%),#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+.hero p{color:var(--ink2)}
+.loopline{color:#3f34b8}
+.loopline span{background:var(--soft);color:#3f34b8;font-weight:600}
+.hero .launch{background:#fff8e8;color:#8a5a00;border:1px solid #ffe2a6}
+.hero .auth{border:1px solid var(--line);box-shadow:0 24px 60px rgba(40,32,120,.14)}
+.card,.step,.stat{border-radius:var(--r);box-shadow:0 1px 3px rgba(20,22,43,.05)}
+.step b::before{background:var(--soft);color:var(--acc)}
+table.cost{border-radius:var(--r)}
+table.cost th{background:var(--soft);color:#3f34b8}
+.tabs button{background:#f3f4f9;border-color:var(--line)}
+.tabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc)}
+input[type=email],input[type=password],input[type=url],input[type=text],select,textarea{border-color:#d9dcea;border-radius:12px}
+.surfcta{background:linear-gradient(135deg,#5b4cf5,#8a63ff);box-shadow:0 14px 34px rgba(91,76,245,.28)}
+.surfcta p{color:#e9e5ff}
+.surfcta .btn{background:#fff;color:var(--acc);box-shadow:none}
+.surfcta .btn:hover{background:#f4f2ff}
+.refcard{background:linear-gradient(135deg,#1f1b52,#3d31ad)}
+.daily{background:#f4f2ff;border-color:#ddd8ff}
+.spark i{background:#cdc6ff}.spark i:last-child{background:var(--acc)}
+.pill{background:#e6f7ee}
+a{color:var(--acc2)}
+.lnk2{color:var(--acc2)}
