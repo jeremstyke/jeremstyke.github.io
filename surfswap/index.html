@@ -7,7 +7,7 @@
 <meta name="description" content="SurfSwap is a free traffic exchange. View other members' sites for 15 seconds, earn credits, and get visits to your own website, offer or blog in return.">
 <link rel="canonical" href="https://jeremstyke.github.io/surfswap/">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/app.css?v=12">
+<link rel="stylesheet" href="assets/app.css?v=13">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#5b4cf5">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
@@ -80,7 +80,7 @@
 
 <main id="dash" class="wrap" hidden style="padding-top:28px">
   <div class="stats">
-    <div class="stat"><div class="n" id="d-credits">0</div><div class="l">credits</div></div>
+    <div class="stat"><div class="n" id="d-credits">0</div><div class="l">credits to assign</div></div>
     <div class="stat"><div class="n" id="d-today">0</div><div class="l">sites viewed today</div></div>
     <div class="stat"><div class="n" id="d-received">0</div><div class="l">visits your sites received</div></div>
   </div>
@@ -180,7 +180,7 @@
     var m = $("c-msg"); m.hidden = true; $("a-ok").disabled = true;
     HL.call("use_code", { email: $("a-email").value, code: $("a-code").value }).then(function (j) {
       $("a-ok").disabled = false;
-      if (j.token) { HL.setTok(j.token); try { localStorage.removeItem("surfswap.ref"); } catch (e2) {} load(); window.scrollTo(0, 0); }
+      if (j.token) { try { window.ssHit && window.ssHit("login"); } catch (e3) {} HL.setTok(j.token); try { localStorage.removeItem("surfswap.ref"); } catch (e2) {} load(); window.scrollTo(0, 0); }
       else { m.textContent = j.error || "This code did not work."; m.hidden = false; }
     });
   };
@@ -233,7 +233,41 @@
           : HL.call("edit_site", { id: id, url: fm.querySelector(".o-url").value });
         req.then(function (j) { if (j.ok) load(); else { om.className = "msg err o-msg"; om.textContent = j.error || "Could not save."; } });
       };
-      el.querySelector(".o-del").onclick = function () { if (confirm("Remove this from SurfSwap?")) HL.call("delete_site", { id: id }).then(load); };
+      el.querySelector(".o-del").onclick = function () { if (confirm("Remove this from SurfSwap? Its credits come back to your account.")) HL.call("delete_site", { id: id }).then(load); };
+    });
+    siteCredits(me);
+  }
+  // 27 déc 2026 : chaque membre choisit combien de crédits il met sur chacun de ses sites (comme EasyHits4U)
+  function OF(action, data) {
+    return fetch("https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/hitloop-offers", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(Object.assign({ action: action, t: HL.tok() }, data || {})) })
+      .then(function (r) { return r.json(); }).catch(function () { return { error: "Network problem. Try again." }; });
+  }
+  function siteCredits(me) {
+    OF("site_credits").then(function (j) {
+      if (!j.sites) return;
+      var by = {}; j.sites.forEach(function (x) { by[x.id] = x.assigned; });
+      $("d-credits").textContent = Math.floor(j.credits).toLocaleString("en-US");
+      [].forEach.call(document.querySelectorAll("#d-sites .site"), function (el) {
+        var id = el.dataset.id, s = (me.sites || []).filter(function (x) { return x.id === id; })[0];
+        if (!s || s.status === "banned") return;
+        var a = Math.floor(by[id] || 0), c = costOf(s.seconds, s.unique_only), visits = Math.floor(a / c);
+        var box = document.createElement("div"); box.className = "credbox";
+        box.innerHTML = '<div class="credtop"><div><b>' + a.toLocaleString("en-US") + '</b> credits on this site</div><div class="muted">' + (a < c ? '<span class="warn">Not shown to members: add credits</span>' : 'About ' + visits.toLocaleString("en-US") + ' visit' + (visits > 1 ? "s" : "") + ' left') + '</div></div>' +
+          '<div class="credrow"><input type="number" class="c-n" min="1" step="1" inputmode="numeric" placeholder="Credits" aria-label="Number of credits"><button class="btn small c-add" type="button">Assign</button><button class="btn small light c-back" type="button">Take back</button></div>' +
+          '<p class="msg c-msg" hidden></p>';
+        el.insertBefore(box, el.querySelector(".row:last-of-type") || null);
+        var inp = box.querySelector(".c-n"), msg = box.querySelector(".c-msg");
+        function go(sign) {
+          var n = Math.floor(+inp.value);
+          if (!(n > 0)) { msg.className = "msg err c-msg"; msg.textContent = "Enter a number of credits."; msg.hidden = false; inp.focus(); return; }
+          msg.className = "msg c-msg"; msg.textContent = "Saving..."; msg.hidden = false;
+          OF("assign", { id: id, amount: sign * n }).then(function (r) {
+            if (r.ok) load(); else { msg.className = "msg err c-msg"; msg.textContent = r.error || "Could not update the credits."; }
+          });
+        }
+        box.querySelector(".c-add").onclick = function () { go(1); };
+        box.querySelector(".c-back").onclick = function () { go(-1); };
+      });
     });
   }
   var STATS = {};
@@ -307,6 +341,7 @@
 </script>
 <div id="pwa-tip" class="pwatip" hidden><span>📲 Install SurfSwap on your phone: tap <b>Share</b>, then <b>Add to Home Screen</b>.</span><button type="button" aria-label="Close" onclick="this.parentNode.hidden=true;try{localStorage.setItem('ss.pwa','1')}catch(e){}">✕</button></div>
 <script>(function(){try{var ios=/iphone|ipad|ipod/i.test(navigator.userAgent),st=window.navigator.standalone||matchMedia("(display-mode: standalone)").matches;if(ios&&!st&&!localStorage.getItem("ss.pwa"))document.getElementById("pwa-tip").hidden=false}catch(e){}})();</script>
+<script>(function(){try{if(navigator.webdriver||/bot|crawl|spider/i.test(navigator.userAgent))return;var m=location.search.match(/[?&]src=([a-z0-9-]{1,30})/i);if(m)sessionStorage.setItem("ss_src",m[1]);var src=m?m[1]:sessionStorage.getItem("ss_src"),r=document.referrer?(document.referrer.indexOf(location.host)>-1?"interne":document.referrer.split("/")[2]||""):"";var vid=localStorage.getItem("ss_vid");if(!vid){vid=Math.random().toString(36).slice(2,12);localStorage.setItem("ss_vid",vid)}var K="sb_publishable_7aA-njoU5fU2ialO0ExwQQ_REHjAEIe";window.ssHit=function(kind,target){fetch("https://txvrlvcxfnylnrpdrxtt.supabase.co/rest/v1/vcs_hits",{method:"POST",keepalive:true,headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({site:"surfswap",kind:kind,path:location.pathname,ref:((src?"src:"+src+" ":"")+r).slice(0,290),dev:/Mobi|iPhone|Android/i.test(navigator.userAgent)?"mobile":"desktop",vid:vid,target:(target||"").slice(0,290)})}).catch(function(){})};ssHit("view")}catch(e){}})();</script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});</script>
 </body>
 </html>

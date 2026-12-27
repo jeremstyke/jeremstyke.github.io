@@ -1,6 +1,6 @@
 // SurfSwap PWA : pages toujours prises sur le réseau (secours hors ligne), fichiers statiques en cache.
-const C = "surfswap-v2";
-const STATIC = ["./", "assets/app.css?v=12", "assets/api.js?v=2", "assets/logo.svg", "assets/icon-192.png"];
+const C = "surfswap-v3";
+const STATIC = ["./", "assets/app.css?v=13", "assets/api.js?v=2", "assets/logo.svg", "assets/icon-192.png"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(C).then((c) => c.addAll(STATIC)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== C).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", (e) => {
