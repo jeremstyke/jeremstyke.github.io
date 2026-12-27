@@ -180,7 +180,7 @@
     var m = $("c-msg"); m.hidden = true; $("a-ok").disabled = true;
     HL.call("use_code", { email: $("a-email").value, code: $("a-code").value }).then(function (j) {
       $("a-ok").disabled = false;
-      if (j.token) { try { window.ssHit && window.ssHit("login"); } catch (e3) {} HL.setTok(j.token); try { localStorage.removeItem("surfswap.ref"); } catch (e2) {} load(); window.scrollTo(0, 0); }
+      if (j.token) { try { window.ssHit && window.ssHit("connexion"); } catch (e3) {} HL.setTok(j.token); try { localStorage.removeItem("surfswap.ref"); } catch (e2) {} load(); window.scrollTo(0, 0); }
       else { m.textContent = j.error || "This code did not work."; m.hidden = false; }
     });
   };
