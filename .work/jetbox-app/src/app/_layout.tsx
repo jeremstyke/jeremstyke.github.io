@@ -9,6 +9,7 @@ import * as Notifications from "expo-notifications";
 import { C, F } from "../lib/theme";
 import { subscribe, use } from "../lib/store";
 import { sync } from "../lib/push";
+import { BannierePub } from "../lib/pub";
 
 export default function Root() {
   const [fonts] = useFonts({ BricolageGrotesque_800ExtraBold, BricolageGrotesque_600SemiBold });
@@ -37,6 +38,7 @@ export default function Root() {
         <Stack.Screen name="addresses" options={{ title: "My addresses", headerBackTitle: "Back" }} />
         <Stack.Screen name="about" options={{ title: "About", headerBackTitle: "Back" }} />
       </Stack>
+      <BannierePub />
     </>
   );
 }

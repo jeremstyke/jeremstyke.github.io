@@ -33,6 +33,22 @@
         {
           "color": "#16213b"
         }
+      ],
+      [
+        "react-native-google-mobile-ads",
+        {
+          "iosAppId": "ca-app-pub-8638687738606649~6943941895",
+          "userTrackingUsageDescription": "This lets us show you more relevant ads, which keep Jetbox Mail free.",
+          "skAdNetworkItems": [
+            "cstr6suwn9.skadnetwork"
+          ]
+        }
+      ],
+      [
+        "expo-tracking-transparency",
+        {
+          "userTrackingPermission": "This lets us show you more relevant ads, which keep Jetbox Mail free."
+        }
       ]
     ],
     "experiments": {

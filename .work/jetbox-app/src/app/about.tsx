@@ -1,4 +1,5 @@
 import { Linking, ScrollView, StyleSheet, Text } from "react-native";
+import { choixPubDisponibles, ouvrirChoixPub } from "../lib/pub";
 import * as StoreReview from "expo-store-review";
 import Constants from "expo-constants";
 import { BOT, C, F, SITE } from "../lib/theme";
@@ -25,6 +26,7 @@ export default function About() {
       </Card>
       <Button title="Rate Jetbox Mail" kind="soft" onPress={() => StoreReview.requestReview().catch(() => {})} style={{ marginBottom: 10 }} />
       <Button title="Privacy policy" kind="soft" onPress={() => Linking.openURL(SITE + "/privacy")} style={{ marginBottom: 10 }} />
+      {choixPubDisponibles() ? <Button title="Ad choices" kind="soft" onPress={ouvrirChoixPub} style={{ marginBottom: 10 }} /> : null}
       <Button title="Help and contact" kind="soft" onPress={() => Linking.openURL("mailto:contact@adresse-temporaire.fr?subject=Jetbox%20Mail%20iPhone")} />
       <Text style={s.v}>Jetbox Mail {Constants.expoConfig?.version || ""}</Text>
     </ScrollView>
