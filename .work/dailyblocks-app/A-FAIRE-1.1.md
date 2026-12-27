@@ -17,3 +17,6 @@ Liste proposée (à valider avec Jeremy au moment de faire la 1.1) :
 
 À faire par Claude : textes FR et EN de chaque succès, images 1024 x 1024, code (GameKit reportAchievements dans modules/game-center, message {succes:id} depuis le jeu).
 À faire par Jeremy : créer chaque succès dans App Store Connect (Game Center), puis les ajouter dans la partie Game Center de la version 1.1.
+
+27 déc 2026 (Jeremy) : à corriger une fois la 1.1 validée : quand on utilise la bombe, l'écran rétrécit.
+Pistes : la bulle d'aide (.aide:empty display:none) apparaît et pousse le plateau ; ou retour de la vidéo plein écran (bombe gagnée par la pub) qui change la taille de la WebView.
