@@ -24,4 +24,5 @@ Pistes : la bulle d'aide (.aide:empty display:none) apparaît et pousse le plate
 === À faire pour la 1.2 (27 déc 2026, Jeremy), après validation de la 1.1 ===
 - 10 niveaux en plus : chapitre 7 « Volcan » (niveaux 61 à 70). Déjà préparé dans /home/claude/bloc-du-jour/index.html (NBNIV=70, CHAP, AMB_CHAP, carte des niveaux) : relancer tools/gen.py avant le build.
 - Bug : quand on utilise la bombe (bonus normal, sans pub), l'écran rétrécit. Cause pas encore trouvée (piste .aide qui apparaît : passée en visibility:hidden, insuffisant ; regarder l'animation de secousse sk3 et la mise en page).
+- Bug : le badge « COMBO x2 » reste affiché à l'écran, par-dessus la collection (capture du 27 déc, 23h15). Le faire disparaître après l'animation et le mettre sous les fenêtres.
 - Rappel : pas de bannière en bas (retirée le 22 déc), seulement interstitiel 1 partie sur 2 et vidéo récompensée.
