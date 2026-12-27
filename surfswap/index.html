@@ -209,7 +209,7 @@
         (s.status === "banned" ? '' : '<div class="row"><select class="o-sec" aria-label="Time on screen">' + [15, 30, 45, 60].map(function (n) { return '<option value="' + n + '"' + (n === s.seconds ? " selected" : "") + '>' + n + ' s</option>'; }).join("") + '</select>' +
         '<label class="check" style="margin:0"><input type="checkbox" class="o-uq"' + (s.unique_only ? " checked" : "") + '> <span>Unique visits</span></label>' +
         (s.status === "pending" ? '' : '<button class="btn small light o-st" type="button">' + (s.status === "active" ? "Pause" : "Resume") + '</button>') +
-        <button class="btn small light o-edit" type="button">Edit</button><button class="btn small light o-del" type="button">Remove</button></div>' + editor) + '</div>';
+        '<button class="btn small light o-edit" type="button">Edit</button><button class="btn small light o-del" type="button">Remove</button></div>' + editor) + '</div>';
     }).join("");
     [].forEach.call(document.querySelectorAll("#d-sites .site"), function (el) {
       var id = el.dataset.id, sec = el.querySelector(".o-sec"), uq = el.querySelector(".o-uq"), pg = el.dataset.kind === "page";
