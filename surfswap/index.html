@@ -7,7 +7,7 @@
 <meta name="description" content="SurfSwap is a free traffic exchange. View other members' sites for 15 seconds, earn credits, and get visits to your own website, offer or blog in return.">
 <link rel="canonical" href="https://jeremstyke.github.io/surfswap/">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/app.css?v=9">
+<link rel="stylesheet" href="assets/app.css?v=10">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -16,39 +16,14 @@
 </div></header>
 
 <main id="landing">
-  <section class="hero"><div class="wrap">
-    <h1>Show your site. Get visits back.</h1>
-    <p>SurfSwap is a free traffic exchange. Look at other members' sites for a few seconds, earn credits, and spend them to send visitors to your own website, offer or blog.</p>
-    <a class="btn" href="#join">Create my free account</a>
-    <div class="loopline"><span>Free to join</span><span id="l-cred">10 credits to start</span><span>No software to install</span></div>
-    <p class="launch" id="l-launch" hidden></p>
-  </div></section>
-
-  <section class="block"><div class="wrap">
-    <h2>How it works</h2>
-    <div class="steps">
-      <div class="step"><b>Add your site</b>Paste the address of your page or offer. You can add up to 3 sites.</div>
-      <div class="step"><b>Surf and earn</b>Open the viewer. Each site stays on screen for at least 15 seconds, then you click the matching picture to prove you are human. You earn credits.</div>
-      <div class="step"><b>Get visits</b>Your credits pay for visits to your own site. Every member who surfs can land on it.</div>
-      <div class="step"><b>Invite friends</b>Share your invite link. You earn 1 credit every time someone you invited views 10 sites.</div>
+  <section class="hero"><div class="wrap hero-grid">
+    <div class="hero-txt">
+      <h1>Show your site. Get visits back.</h1>
+      <p>SurfSwap is a free traffic exchange. Look at other members' sites for a few seconds, earn credits, and spend them to send real visitors to your own website, offer or blog.</p>
+      <div class="loopline"><span>Free to join</span><span id="l-cred">10 credits to start</span><span>No software to install</span><span>No password</span></div>
+      <p class="launch" id="l-launch" hidden></p>
     </div>
-  </section>
-
-  <section class="block" style="padding-top:0"><div class="wrap">
-    <h2>What a visit costs</h2>
-    <table class="cost">
-      <tr><th>Your setting</th><th>Credits per visit you receive</th></tr>
-      <tr><td>15 seconds (default)</td><td>1 credit</td></tr>
-      <tr><td>30 seconds</td><td>2 credits</td></tr>
-      <tr><td>45 seconds</td><td>3 credits</td></tr>
-      <tr><td>60 seconds</td><td>4 credits</td></tr>
-      <tr><td>Unique visits only (each member sees your site once)</td><td>× 2</td></tr>
-    </table>
-    <p class="muted">When you surf, you earn 1 credit for every 15 seconds a site stays on your screen. Longer sites pay you more. Every 10 sites, a bonus page gives you extra credits, and the bonus grows all day.</p>
-  </div></section>
-
-  <section class="block" id="join" style="padding-top:0"><div class="wrap">
-    <div class="card auth">
+    <div class="card auth" id="join">
       <h2 style="margin-top:0">Join or log in</h2>
       <form id="f-auth" novalidate>
         <label for="a-email">Your email</label>
@@ -70,6 +45,31 @@
       <p class="msg" id="l-msg" role="status" hidden></p>
     </div>
   </div></section>
+
+  <section class="block"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step"><b>Add your site</b>Paste the address of your page or offer. You can add up to 3 sites.</div>
+      <div class="step"><b>Surf and earn</b>Open the viewer. Each site stays on screen for at least 15 seconds, then you click the matching picture to prove you are human. You earn credits.</div>
+      <div class="step"><b>Get visits</b>Your credits pay for visits to your own site. Every member who surfs can land on it.</div>
+      <div class="step"><b>Invite friends</b>Share your invite link. You earn 1 credit every time someone you invited views 10 sites.</div>
+    </div>
+  </div></section>
+
+  <section class="block" style="padding-top:0"><div class="wrap">
+    <h2>What a visit costs</h2>
+    <table class="cost">
+      <tr><th>Your setting</th><th>Credits per visit you receive</th></tr>
+      <tr><td>15 seconds (default)</td><td>1 credit</td></tr>
+      <tr><td>30 seconds</td><td>2 credits</td></tr>
+      <tr><td>45 seconds</td><td>3 credits</td></tr>
+      <tr><td>60 seconds</td><td>4 credits</td></tr>
+      <tr><td>Unique visits only (each member sees your site once)</td><td>× 2</td></tr>
+    </table>
+    <p class="muted">When you surf, you earn 1 credit for every 15 seconds a site stays on your screen. Longer sites pay you more. Every 10 sites, a bonus page gives you extra credits, and the bonus grows all day.</p>
+  </div></section>
+
+
 </main>
 
 <main id="dash" class="wrap" hidden style="padding-top:28px">

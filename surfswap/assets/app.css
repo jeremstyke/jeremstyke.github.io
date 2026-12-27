@@ -114,3 +114,16 @@ textarea{width:100%;padding:12px;border:1px solid #c3cbdb;border-radius:10px;fon
 @keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.tk-in{animation:none;flex-wrap:wrap;width:auto}}
 .ticker{flex-direction:column;align-items:stretch;gap:8px}
+/* 27 déc 2026 : accueil en deux colonnes, formulaire visible dès l'arrivée */
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center}
+.hero-txt h1{max-width:13ch}
+.hero .auth{max-width:none;margin:0;color:var(--ink);box-shadow:0 18px 50px rgba(5,12,30,.35)}
+.hero .auth h2{font-size:1.5rem}
+.hero .launch{display:inline-block;margin:18px 0 0;padding:8px 14px;border-radius:999px;font-size:.95rem;font-weight:700;background:rgba(255,107,61,.16);color:#ffb59c;border:1px solid rgba(255,107,61,.45)}
+.steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:28px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+.hero .auth p{color:var(--ink2);font-size:.95rem;max-width:none;margin:0 0 12px}
+.hero .auth .msg.err{color:var(--bad)}
+.hero .auth{color:var(--ink)}
+.hero .auth .btn{margin-bottom:12px}.hero .launch{border-radius:14px}
