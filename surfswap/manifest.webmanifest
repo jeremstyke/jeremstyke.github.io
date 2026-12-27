@@ -1,0 +1,14 @@
+{
+  "name": "SurfSwap",
+  "short_name": "SurfSwap",
+  "description": "Free traffic exchange: surf other sites, earn credits, get visits to your own site.",
+  "start_url": "/surfswap/?src=pwa",
+  "scope": "/surfswap/",
+  "display": "standalone",
+  "background_color": "#f6f7fb",
+  "theme_color": "#5b4cf5",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

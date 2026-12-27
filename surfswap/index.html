@@ -7,7 +7,13 @@
 <meta name="description" content="SurfSwap is a free traffic exchange. View other members' sites for 15 seconds, earn credits, and get visits to your own website, offer or blog in return.">
 <link rel="canonical" href="https://jeremstyke.github.io/surfswap/">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/app.css?v=11">
+<link rel="stylesheet" href="assets/app.css?v=12">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#5b4cf5">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SurfSwap">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -299,5 +305,8 @@
   load();
 })();
 </script>
+<div id="pwa-tip" class="pwatip" hidden><span>📲 Install SurfSwap on your phone: tap <b>Share</b>, then <b>Add to Home Screen</b>.</span><button type="button" aria-label="Close" onclick="this.parentNode.hidden=true;try{localStorage.setItem('ss.pwa','1')}catch(e){}">✕</button></div>
+<script>(function(){try{var ios=/iphone|ipad|ipod/i.test(navigator.userAgent),st=window.navigator.standalone||matchMedia("(display-mode: standalone)").matches;if(ios&&!st&&!localStorage.getItem("ss.pwa"))document.getElementById("pwa-tip").hidden=false}catch(e){}})();</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});</script>
 </body>
 </html>
