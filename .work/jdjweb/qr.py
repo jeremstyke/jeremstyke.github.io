@@ -16,7 +16,8 @@ def build():
     tmp = tempfile.mkdtemp()
     subprocess.run(['git', 'clone', '-q', '--depth', '1', 'https://github.com/jeremstyke/qrforever', tmp + '/q'], check=True)
     out = 'jdjweb/' + SLUG
-    demarches.build(src=tmp + '/q', out=out, P=P, NEW=NEW, dom=r'(?:www\.)?qrcodegratuit\.org', garder_abs=r'/r/',
+    src = tmp + '/q/site' if os.path.isdir(tmp + '/q/site') else tmp + '/q'   # sources dans site/ depuis le 28 déc 2026
+    demarches.build(src=src, out=out, P=P, NEW=NEW, dom=r'(?:www\.)?qrcodegratuit\.org', garder_abs=r'/r/',
                     ignore=('CNAME', 'robots.txt', 'ads.txt', '.nojekyll', '.git', '.github', '*.py', '*.md', 'backend', 'tools',
                             '__pycache__', '404.html', 'LICENSE*'))
     for f in ('dyn.js', 'masse.js'):   # adresse des QR codes dynamiques : elle reste qrcodegratuit.org/r/...
