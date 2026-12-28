@@ -34,7 +34,7 @@ def main(dest):
         os.makedirs(os.path.dirname(os.path.join(dest, rel)) or dest, exist_ok=True)
         # images de partage (28 déc 2026 ; refaites avec vitrine/og_make.py)
         lg = 'en' if rel.startswith('en/') else 'fr'
-        img = HOST + '/og-%s.jpg' % lg
+        img = HOST + '/og2-%s.jpg' % lg
         alt = 'JDJWeb : ' + ('simple, useful and free apps and websites' if lg == 'en' else 'des applis et des sites simples, utiles et gratuits')
         t = re.sub(r'<meta (property|name)="(og:image[^"]*|twitter:[^"]*)"[^>]*>\n?', '', t)
         tags = ('<meta property="og:image" content="%s">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
@@ -49,7 +49,7 @@ def main(dest):
         open(os.path.join(dest, rel), 'w', encoding='utf-8').write(vitrine_plus.appliquer(reecrit(t), lg == 'en', arts, HOST))
     for x in os.listdir(os.path.join(ICI, 'vitrine', 'fav')):   # favicon JDJWeb (28 déc 2026)
         if x.endswith(('.png', '.ico')): shutil.copy(os.path.join(ICI, 'vitrine', 'fav', x), os.path.join(dest, x))
-    for lg in ('fr', 'en'): shutil.copy(os.path.join(ICI, 'vitrine', 'og-%s.jpg' % lg), os.path.join(dest, 'og-%s.jpg' % lg))
+    for lg in ('fr', 'en'): shutil.copy(os.path.join(ICI, 'vitrine', 'og2-%s.jpg' % lg), os.path.join(dest, 'og2-%s.jpg' % lg))
     shutil.copytree('jdjweb/logos', os.path.join(dest, 'logos'))
     # SurfSwap (copie fixe dans .work/jdjweb/surfswap-src)
     shutil.copytree(os.path.join(ICI, 'surfswap-src'), os.path.join(dest, 'surfswap'))
