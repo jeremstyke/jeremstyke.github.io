@@ -37,4 +37,4 @@ Tous les liens légaux de l'appli vont vers le site Jeremstyke Apps (une fois pu
 - présentation : https://jeremstyke.github.io/apps/dailyblocks/
 Choisir la version fr ou en selon la langue de l'appli.
 Lien des défis : remplacer jeremstyke.github.io/dailyblocks/d/ par jeremstyke.github.io/apps/dailyblocks/d/ (dans /home/claude/bloc-du-jour/index.html, puis gen.py) ; liens confidentialité, conditions et assistance vers /apps/.
-Rappeler à Jeremy de changer aussi l'URL de confidentialité et l'URL d'assistance dans App Store Connect.
+Changer aussi l'URL de confidentialité (appInfoLocalizations.privacyPolicyUrl) et l'URL d'assistance (appStoreVersionLocalizations.supportUrl, sur la nouvelle version) par l'API App Store Connect (secrets ASC_KEY_P8 et ASC_KEY_ID, workflow GitHub), pour chaque langue de la fiche. Jeremy n'a rien à faire à la main (demande du 28 déc 2026).
