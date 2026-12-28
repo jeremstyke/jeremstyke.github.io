@@ -14,7 +14,6 @@ SITES_LOC = {
     'vieillirchezsoi': ('Vieillir chez soi', 'vieillir', '#2F7D8C'),
     'hoplien': ('Hoplien', 'hoplien', '#2F4BFF'),
     'pdfdemarches': ('PDF Démarches', 'demarches', '#17784A'),
-    'notecork': ('NoteCork', 'notecork', '#B07A2A'),
     'qrcodepanda': ('QR Code Panda', 'qr', '#2D3FD3'),
     'jetboxmail': ('Jetbox Mail', 'jetbox', '#2852B8'),
     'surfswap': ('SurfSwap', 'surfswap', '#E4572E'),
@@ -228,7 +227,7 @@ var SITES={cvlibre:['CVLibre','cvlibre','#2F5BEA','https://cvlibre.com/?src=jdjw
 demarches:['PDF Démarches','demarches','#17784A',H+'/pdfdemarches/'],oiseaux:['Les oiseaux du jardin','oiseaux','#3F7D3A',H+'/lesoiseauxdujardin/'],
 jetbox:['Jetbox Mail','jetbox','#2852B8',H+'/jetboxmail/'],qrcode:['QR Code Panda','qr','#2D3FD3',H+'/qrcodepanda/'],vieillir:['Vieillir chez soi','vieillir','#2F7D8C',H+'/vieillirchezsoi/'],
 bebe:['Ma liste bébé','bebe','#D9668A',H+'/malistebebe/'],hop:['Hoplien','hoplien','#2F4BFF',H+'/hoplien/'],mariage:['Ma liste mariage','mariage','#B0814F',H+'/malistemariage/'],
-surfswap:['SurfSwap','surfswap','#6B46C1',H+'/surfswap/'],notecork:['NoteCork','notecork','#B07A2A',H+'/notecork/']};
+surfswap:['SurfSwap','surfswap','#6B46C1',H+'/surfswap/']};
 function rpc(u,k){return fetch(u+'/rest/v1/rpc/jdj_stats',{method:'POST',headers:{apikey:k,Authorization:'Bearer '+k,'Content-Type':'application/json'},body:'{}'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
 Promise.all([rpc('https://txvrlvcxfnylnrpdrxtt.supabase.co','sb_publishable_7aA-njoU5fU2ialO0ExwQQ_REHjAEIe'),rpc('https://zltqrnflowxkycrjmhbx.supabase.co','sb_publishable_KVXGhm7oHvaymjzOZyfp6A_03X6EcXr')]).then(function(r){
  var a=r[0]||{},c=r[1]||{},s=Object.assign({},a.sites||{});if(c.visites)s.cvlibre=+c.visites;
