@@ -280,7 +280,10 @@ def page_index(tous, lg, host, actus=False):
         d = ('Practical, detailed guides on building websites, publishing iPhone apps and running an independent online business.' if en else
              'Des guides concrets et détaillés pour créer des sites, publier des applis iPhone et faire tourner un business en ligne indépendant.')
         h1 = 'The blog' if en else 'Le blog'
-    h = head(t, d, url, alt, lg, host + '/og2-%s.jpg' % lg).replace('content="article"', 'content="website"', 1) + nav(en, host, alt)
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": t, "description": d, "url": url, "inLanguage": lg,
+          "isPartOf": {"@type": "WebSite", "name": "JDJWeb", "url": host + "/"},
+          "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": url_of(a, lg, host), "name": a[lg]['h1']} for i, a in enumerate(tous)]}}
+    h = head(t, d, url, alt, lg, host + '/og2-%s.jpg' % lg, '<script type="application/ld+json">%s</script>' % json.dumps(ld, ensure_ascii=False)).replace('content="article"', 'content="website"', 1) + nav(en, host, alt)
     h += '<div class="bhero"><h1>%s</h1><p>%s</p></div>' % (h1, d)
     if tous:
         a = tous[0]; x = a[lg]; c = CATS.get(x['cat'], ('', '', '#2F5BEA'))

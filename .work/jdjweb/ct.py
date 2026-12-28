@@ -32,6 +32,15 @@ def build():
         if o != t: open(f, 'w', encoding='utf-8').write(o)
     demarches.build(src=src, out=OUT + '/' + SLUG, P=P, NEW=NEW, dom=r'(?:www\.)?getcleantab\.com',
                     ignore=('CNAME', 'robots.txt', 'ads.txt', '.nojekyll', '.git', '.github', 'README.md', 'LICENSE', 'google*.html', 'manifest.pdf'))
+    # SEO (28 déc 2026) : image de partage par défaut, page technique cachée aux moteurs
+    out = OUT + '/' + SLUG
+    for f in glob.glob(os.path.join(out, '**', '*.html'), recursive=True):
+        h = open(f, encoding='utf-8').read(); o = h
+        if os.path.basename(f) == 'tab-rush-embed.html' and 'noindex' not in h:
+            h = h.replace('<head>', '<head><meta name="robots" content="noindex">', 1)
+        if 'property="og:image"' not in h and '</head>' in h:
+            h = h.replace('</head>', '<meta property="og:image" content="%s/logo.png"><meta name="twitter:card" content="summary_large_image"></head>' % NEW, 1)
+        if h != o: open(f, 'w', encoding='utf-8').write(h)
     shutil.rmtree(tmp, ignore_errors=True)
 
 def stub(url):

@@ -133,6 +133,8 @@ def main(dest):
     shutil.copy('ads.txt', os.path.join(dest, 'ads.txt'))
     import stats_prive   # page privée jdjweb.app/stats/ (28 déc 2026)
     stats_prive.ecrire(dest)
+    import seo   # 28 déc 2026 : hreflang et données structurées de l'accueil, llms.txt pour les IA
+    seo.tout(dest, HOST)
     sm = [s for s in sorted(os.listdir(dest)) if os.path.exists(os.path.join(dest, s, 'sitemap.xml'))]
     if os.path.exists(os.path.join(dest, 'en', 'blog', 'sitemap.xml')): sm.append('en/blog')
     # sitemap global (28 déc 2026) : un index qui regroupe l'accueil et les sitemaps de chaque site
@@ -146,7 +148,18 @@ def main(dest):
         + '<sitemap><loc>%s/sitemap-accueil.xml</loc><lastmod>%s</lastmod></sitemap>\n' % (HOST, auj)
         + ''.join('<sitemap><loc>%s/%s/sitemap.xml</loc><lastmod>%s</lastmod></sitemap>\n' % (HOST, s, auj) for s in sm)
         + '</sitemapindex>\n')
-    open(os.path.join(dest, 'robots.txt'), 'w').write('User-agent: *\nAllow: /\nDisallow: /stats/\n\nSitemap: %s/sitemap.xml\n' % HOST)
+    # 28 déc 2026 (Jeremy : « robots.txt très clair ») : tout le site est ouvert aux moteurs et aux IA, sauf la page privée des stats
+    IA = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'PerplexityBot', 'Perplexity-User',
+          'Google-Extended', 'Applebot-Extended', 'Bingbot', 'CCBot', 'meta-externalagent', 'MistralAI-User', 'DuckAssistBot']
+    open(os.path.join(dest, 'robots.txt'), 'w').write(
+        '# robots.txt de JDJWeb (%s)\n'
+        '# Outils, guides et applis gratuits pour le quotidien.\n'
+        '# Tout le site est ouvert aux moteurs de recherche et aux assistants IA, sauf la page privée /stats/.\n'
+        '# Présentation du site pour les IA : %s/llms.txt\n\n'
+        '# Tous les robots\nUser-agent: *\nAllow: /\nDisallow: /stats/\n\n'
+        '# Assistants et moteurs IA : bienvenus\n' % (HOST, HOST)
+        + ''.join('User-agent: %s\n' % b for b in IA) + 'Allow: /\nDisallow: /stats/\n\n'
+        '# Plan du site (index de tous les sitemaps)\nSitemap: %s/sitemap.xml\n' % HOST)
     open(os.path.join(dest, '404.html'), 'w', encoding='utf-8').write(
         '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         '<title>Page introuvable | JDJWeb</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.ico"></head>'
