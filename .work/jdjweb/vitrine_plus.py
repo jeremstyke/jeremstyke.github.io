@@ -18,6 +18,7 @@ SITES_LOC = {
     'qrcodepanda': ('QR Code Panda', 'qr', '#2D3FD3'),
     'jetboxmail': ('Jetbox Mail', 'jetbox', '#2852B8'),
     'surfswap': ('SurfSwap', 'surfswap', '#E4572E'),
+    'cleantab': ('CleanTab', 'cleantab', '#2F7DF6'),
 }
 SITES_EXT = {   # dépôt -> (nom, logo, couleur, domaine)
     'qui-offre-a-qui': ('Qui offre à qui', 'qoaq', '#1F7A57', 'https://qui-offre-a-qui.fr'),
