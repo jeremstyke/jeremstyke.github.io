@@ -2,7 +2,7 @@
 # 28 déc 2026 (Jeremy) : les 4 guides d'achat déménagent sous jeremstyke.github.io/jdjweb/<slug>/.
 # Usage : python3 guides.py build   -> construit les 4 sites dans jdjweb/<slug>/ (à lancer depuis la racine de jeremstyke.github.io)
 #         python3 guides.py redirect DOCS_DIR SLUG -> remplace chaque page de DOCS_DIR par un renvoi vers la même page sur JDJWeb
-import os, sys, shutil, subprocess, tempfile, glob
+import os, sys, shutil, subprocess, tempfile, glob, re
 NEWROOT = 'https://jeremstyke.github.io/jdjweb/'
 SITES = {
  # slug : (domaine, variable BASE, source)
@@ -27,13 +27,17 @@ def fix_root(root, slug):
         t = open(f, encoding='utf-8').read()
         t2 = re.sub(r'((?:href|src|action)=")/(?!/|jdjweb/)', r'\1/jdjweb/' + slug + '/', t)
         if t2 != t: open(f, 'w', encoding='utf-8').write(t2)
-BADGE = ('<div class="jdj-badge" style="text-align:center;padding:14px 16px 22px;font:14px/1.5 system-ui,sans-serif;color:#5d6270">'
-         'Un site <a href="https://jeremstyke.github.io/jdjweb/" style="color:#2F5BEA;font-weight:700;text-decoration:none">JDJ<span>Web</span></a>, '
-         '<a href="https://jeremstyke.github.io/jdjweb/" style="color:inherit">voir toutes nos applis et nos sites</a></div>')
+BADGE = ('<div class="jdj-badge" style="display:flex;justify-content:center;padding:18px 16px 26px">'
+         '<a href="https://jeremstyke.github.io/jdjweb/" title="JDJWeb : toutes nos applis et nos sites" '
+         'style="display:inline-flex;align-items:center;gap:8px;background:#14161B;color:#fff;text-decoration:none;'
+         'font:700 13px/1 system-ui,-apple-system,sans-serif;padding:9px 14px 9px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,22,27,.18)">'
+         '<span style="display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:#2F5BEA;font-size:11px">J</span>'
+         'JDJ<span style="color:#8FA8FF;margin-left:-6px">Web</span></a></div>')
 def add_badge(root, badge=BADGE):
     for f in glob.glob(os.path.join(root, '**', '*.html'), recursive=True):
         t = open(f, encoding='utf-8').read()
-        if 'jdj-badge' in t or '</body>' not in t: continue
+        t = re.sub(r'<div class="jdj-badge".*?</a></div>', '', t, flags=re.S) if 'jdj-badge' in t else t
+        if '</body>' not in t: continue
         i = t.rfind('</body>')
         open(f, 'w', encoding='utf-8').write(t[:i] + badge + t[i:])
 def build():
@@ -87,5 +91,5 @@ def redirect(root, slug):
     print(n, 'pages renvoyées vers', new)
 if __name__ == '__main__':
     if sys.argv[1] == 'build': build()
-    elif sys.argv[1] == 'badge_en': add_badge(sys.argv[2], BADGE.replace('Un site ', 'A ').replace('voir toutes nos applis et nos sites', 'see all our apps and websites').replace('</span></a>, ', '</span></a> website, '))
+    elif sys.argv[1] == 'badge_en': add_badge(sys.argv[2], BADGE.replace('toutes nos applis et nos sites', 'all our apps and websites'))
     else: redirect(sys.argv[2], sys.argv[3])
