@@ -40,7 +40,7 @@ APPS_B = [('cvlibre', 'CVLibre'), ('quioffreaqui', 'Qui offre à qui'), ('qrcode
 SITES_B = [('CVLibre', 'https://cvlibre.com/', 'cvlibre'), ('Qui offre à qui', 'https://qui-offre-a-qui.fr/', 'qoaq'),
            ('PDF Démarches', J + '/pdfdemarches/', 'demarches'), ('QR Code Panda', J + '/qrcodepanda/', 'qr'),
            ('NoteCork', J + '/notecork/', 'notecork'), ('Jetbox Mail', J + '/jetboxmail/', 'jetbox'),
-           ('Hoplien', J + '/hoplien/', 'hoplien'), ('SurfSwap', J + '/surfswap/', 'surfswap'), ('CleanTab', J + '/cleantab/', 'cleantab'),
+           ('Hoplien', J + '/hoplien/', 'hoplien'), ('CleanTab', J + '/cleantab/', 'cleantab'),
            ('Les oiseaux du jardin', J + '/lesoiseauxdujardin/', 'oiseaux'), ('Ma liste bébé', J + '/malistebebe/', 'bebe'),
            ('Ma liste mariage', J + '/malistemariage/', 'mariage'), ('Vieillir chez soi', J + '/vieillirchezsoi/', 'vieillir')]
 CSS_B = ('<style>.jdj-badge{position:relative;display:flex;justify-content:center;padding:22px 16px 18px;font:400 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif}'

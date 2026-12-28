@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
 # 28 déc 2026 (Jeremy) : construit le site jdjweb.app (dépôt jeremstyke/jdjweb) : la vitrine à la racine,
-# et chaque site dessous (jdjweb.app/pdfdemarches/, /notecork/, /qrcodepanda/, les guides d'achat, /surfswap/).
+# et chaque site dessous (jdjweb.app/pdfdemarches/, /notecork/, /qrcodepanda/, les guides d'achat, /cleantab/).
 # Usage (depuis la racine de jeremstyke.github.io) : python3 .work/jdjweb/app.py DOSSIER_DU_DEPOT_JDJWEB
 import os, sys, re, glob, shutil, subprocess
 HOST = 'https://jdjweb.app'
 ICI = os.path.dirname(os.path.abspath(__file__))
 
 # PWA (28 déc 2026) : le service worker ne gère que la vitrine et le blog (réseau d'abord, copie hors ligne) ;
-# les sous-sites (Jetbox Mail, NoteCork, Hoplien, SurfSwap...) gardent leur propre service worker et ne passent jamais par celui-ci.
+# les sous-sites (Jetbox Mail, NoteCork, Hoplien, CleanTab...) gardent leur propre service worker et ne passent jamais par celui-ci.
 SW = """const C='jdj-v1';const OK=p=>p==='/'||p==='/en/'||p.startsWith('/blog/')||p.startsWith('/en/blog/');
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['/','/en/'])).catch(()=>{}));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('jdj-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
@@ -40,8 +40,16 @@ def main(dest):
         t = re.sub(r'https://(?:www\.)?jetboxmail\.com/', HOST + '/jetboxmail/', t)   # site Jetbox Mail sur JDJWeb (28 déc 2026)
         return t
     # vitrine (accueil FR et EN) et logos ; derniers articles et animations (vitrine_plus.py)
-    # SurfSwap (copie fixe dans .work/jdjweb/surfswap-src)
-    shutil.copytree(os.path.join(ICI, 'surfswap-src'), os.path.join(dest, 'surfswap'))
+    # SurfSwap : SUPPRIMÉ le 28 déc 2026 (Jeremy, 23h33). Chaque ancienne page renvoie vers l'accueil anglais de JDJWeb.
+    FERME_SW = "self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>{e.waitUntil(self.registration.unregister())});"
+    src_ss = os.path.join(ICI, 'surfswap-src')
+    for f in glob.glob(os.path.join(src_ss, '**', '*.html'), recursive=True):
+        d = os.path.join(dest, 'surfswap', os.path.relpath(f, src_ss)); os.makedirs(os.path.dirname(d), exist_ok=True)
+        u = HOST + '/en/'
+        open(d, 'w', encoding='utf-8').write('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>SurfSwap</title>'
+            '<link rel="canonical" href="%s"><script>location.replace(%r)</script><noscript><meta http-equiv="refresh" content="0; url=%s"></noscript></head>'
+            '<body><p>SurfSwap is closed. <a href="%s">See our apps and websites</a></p></body></html>' % (u, u, u, u))
+    open(os.path.join(dest, 'surfswap', 'sw.js'), 'w').write(FERME_SW)
     sys.path.insert(0, ICI)
     import vitrine_plus
     arts = vitrine_plus.articles(dest)
@@ -85,12 +93,6 @@ def main(dest):
     sys.path.insert(0, ICI)
     os.environ.update(JDJ_HOST=HOST, JDJ_PREFIX='')
     import guides
-    for f in glob.glob(os.path.join(dest, 'surfswap', '**', '*'), recursive=True):
-        if not f.endswith(('.html', '.js', '.json', '.webmanifest', '.xml', '.txt', '.css')): continue
-        t = open(f, encoding='utf-8').read(); o = t
-        t = t.replace('https://jeremstyke.github.io/jdjweb/surfswap/', HOST + '/surfswap/').replace('/jdjweb/surfswap/', '/surfswap/')
-        if f.endswith('.html') and 'jdj-badge' in t: t = guides.place(t, guides.BADGE_EN)
-        if t != o: open(f, 'w', encoding='utf-8').write(t)
     # 28 déc 2026 (Jeremy) : fine barre « JDJWeb » en haut de chaque page des sous-sites (celles qui ont la pastille),
     # lien vers l'accueil de jdjweb.app. Pas sur la vitrine, ni sur CVLibre et Qui offre à qui (domaines à part).
     BAR_CSS = ('<style>.jdj-top{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#14161B;padding:0 14px;height:30px;'
@@ -100,14 +102,16 @@ def main(dest):
                '.jdj-top a:focus-visible{outline:2px solid #8FA8FF;outline-offset:2px;border-radius:4px}'
                '.jdj-top b{display:grid;place-items:center;width:17px;height:17px;border-radius:5px;background:#2F5BEA;font-size:10px;font-weight:800}'
                '.jdj-top strong{font-weight:700;letter-spacing:.01em}.jdj-top .jdj-tous{color:#C9CEDA!important}'
-               '@media(max-width:380px){.jdj-top .jdj-tous span{display:none}}'
+               '.jdj-menu{display:flex;gap:14px}@media(max-width:360px){.jdj-menu{gap:10px}}'
                '@media print{.jdj-top{display:none}}</style>')
     def barre(en):
         accueil = HOST + ('/en/' if en else '/')
-        tous = 'All our apps and sites' if en else 'Toutes nos applis et nos sites'
+        # 28 déc 2026 (Jeremy) : menu commun à tous les sous-sites : Applis, Outils, Guides, Blog
+        L = [('Apps' if en else 'Applis', accueil + '#applis'), ('Tools' if en else 'Outils', accueil + '#sites'),
+             ('Guides', accueil + '#guides'), ('Blog', HOST + ('/en/blog/' if en else '/blog/'))]
         return ('<!--jdj-top--><div class="jdj-top">' + BAR_CSS +
                 '<a href="%s" aria-label="JDJWeb"><b>J</b><strong>JDJWeb</strong></a>' % accueil +
-                '<a class="jdj-tous" href="%s"><span>%s</span></a></div><!--/jdj-top-->' % (accueil, tous))
+                '<nav class="jdj-menu">' + ''.join('<a class="jdj-tous" href="%s"><span>%s</span></a>' % (u, n) for n, u in L) + '</nav></div><!--/jdj-top-->')
     rx_body = re.compile(r'<body[^>]*>', re.I)
     nb = 0
     for f in glob.glob(os.path.join(dest, '**', '*.html'), recursive=True):

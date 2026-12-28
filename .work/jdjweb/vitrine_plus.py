@@ -17,7 +17,6 @@ SITES_LOC = {
     'notecork': ('NoteCork', 'notecork', '#B07A2A'),
     'qrcodepanda': ('QR Code Panda', 'qr', '#2D3FD3'),
     'jetboxmail': ('Jetbox Mail', 'jetbox', '#2852B8'),
-    'surfswap': ('SurfSwap', 'surfswap', '#E4572E'),
     'cleantab': ('CleanTab', 'cleantab', '#2F7DF6'),
 }
 SITES_EXT = {   # dépôt -> (nom, logo, couleur, domaine)
@@ -229,7 +228,7 @@ var SITES={cvlibre:['CVLibre','cvlibre','#2F5BEA','https://cvlibre.com/?src=jdjw
 demarches:['PDF Démarches','demarches','#17784A',H+'/pdfdemarches/'],oiseaux:['Les oiseaux du jardin','oiseaux','#3F7D3A',H+'/lesoiseauxdujardin/'],
 jetbox:['Jetbox Mail','jetbox','#2852B8',H+'/jetboxmail/'],qrcode:['QR Code Panda','qr','#2D3FD3',H+'/qrcodepanda/'],vieillir:['Vieillir chez soi','vieillir','#2F7D8C',H+'/vieillirchezsoi/'],
 bebe:['Ma liste bébé','bebe','#D9668A',H+'/malistebebe/'],hop:['Hoplien','hoplien','#2F4BFF',H+'/hoplien/'],mariage:['Ma liste mariage','mariage','#B0814F',H+'/malistemariage/'],
-surfswap:['SurfSwap','surfswap','#6B46C1',H+'/surfswap/'],notecork:['NoteCork','notecork','#B07A2A',H+'/notecork/']};
+notecork:['NoteCork','notecork','#B07A2A',H+'/notecork/']};
 function rpc(u,k){return fetch(u+'/rest/v1/rpc/jdj_stats',{method:'POST',headers:{apikey:k,Authorization:'Bearer '+k,'Content-Type':'application/json'},body:'{}'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
 Promise.all([rpc('https://txvrlvcxfnylnrpdrxtt.supabase.co','sb_publishable_7aA-njoU5fU2ialO0ExwQQ_REHjAEIe'),rpc('https://zltqrnflowxkycrjmhbx.supabase.co','sb_publishable_KVXGhm7oHvaymjzOZyfp6A_03X6EcXr')]).then(function(r){
  var a=r[0]||{},c=r[1]||{},s=Object.assign({},a.sites||{});if(c.visites)s.cvlibre=+c.visites;
@@ -292,7 +291,7 @@ def appliquer(t, en, arts, host, blog_html=''):
     t = re.sub(r'<!--jdj-blog-->.*?<!--/jdj-blog-->', '', t, flags=re.S)
     b = blog_html + bloc(choisir(arts, 'en' if en else 'fr'), en, host)   # blog JDJWeb avant les articles des autres sites (28 déc 2026)
     if blog_html and 'class="sw" href="#blog"' not in t:
-        t = t.replace('<a class="sw" href="#sites">', '<a class="sw" href="#blog">Blog</a><a class="sw" href="#sites">', 1)
+        t = re.sub(r'(<a class="sw" href="#guides">[^<]*</a>)', r'\1<a class="sw" href="#blog">Blog</a>', t, count=1)
     i = t.rfind('<footer')
     if i > 0:
         t = t[:i] + b + stats(en, host) + t[i:]

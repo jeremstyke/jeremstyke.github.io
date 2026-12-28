@@ -2,7 +2,7 @@
 FR = dict(
     slug='jdjweb-toutes-nos-applis-et-sites-reunis', date='2026-12-28', cat='actus',
     title="JDJWeb est en ligne : toutes nos applis et nos sites réunis au même endroit",
-    desc="Nos applis iPhone et nos sites (PDF Démarches, QR Code Panda, Hoplien, NoteCork, Jetbox Mail, SurfSwap, nos guides d'achat) sont désormais réunis sur jdjweb.app.",
+    desc="Nos applis iPhone et nos sites (PDF Démarches, QR Code Panda, Hoplien, NoteCork, Jetbox Mail, nos guides d'achat) sont désormais réunis sur jdjweb.app.",
     h1="JDJWeb est en ligne : toutes nos applis et nos sites réunis",
     lede="Nos applis et nos sites étaient éparpillés sur des adresses différentes. Depuis le 28 décembre 2026, ils sont réunis sous un seul nom et une seule adresse : jdjweb.app.",
     retenir=["Une seule adresse pour tout retrouver : jdjweb.app.", "Les anciennes adresses continuent de fonctionner et renvoient vers la bonne page.", "Rien ne change pour vous : les outils restent gratuits et vos données restent où elles étaient."],
@@ -15,7 +15,6 @@ FR = dict(
 <li><a href="https://jdjweb.app/hoplien/">Hoplien</a> : raccourcir un lien ;</li>
 <li><a href="https://jdjweb.app/notecork/">NoteCork</a> : des murs de post-it pour vos notes, listes et idées, à garder pour vous ou à partager ;</li>
 <li><a href="https://jdjweb.app/jetboxmail/">Jetbox Mail</a> : une adresse e-mail jetable, en anglais ;</li>
-<li><a href="https://jdjweb.app/surfswap/">SurfSwap</a> : un échange de visites entre sites, en anglais ;</li>
 <li>nos guides d'achat : <a href="https://jdjweb.app/lesoiseauxdujardin/">Les oiseaux du jardin</a>, <a href="https://jdjweb.app/malistebebe/">Ma liste bébé</a>, <a href="https://jdjweb.app/malistemariage/">Ma liste mariage</a> et <a href="https://jdjweb.app/vieillirchezsoi/">Vieillir chez soi</a>.</li>
 </ul>
 <p>CVLibre (cvlibre.com) et Qui offre à qui (qui-offre-a-qui.fr) gardent leur propre adresse, et apparaissent aussi sur la page d'accueil.</p>
@@ -28,7 +27,7 @@ FR = dict(
 EN = dict(
     slug='jdjweb-all-our-apps-and-websites-in-one-place', date='2026-12-28', cat='actus',
     title="JDJWeb is live: all our apps and websites in one place",
-    desc="Our iPhone apps and websites (PDF Démarches, QR Code Panda, Hoplien, NoteCork, Jetbox Mail, SurfSwap, our buying guides) now live together on jdjweb.app.",
+    desc="Our iPhone apps and websites (PDF Démarches, QR Code Panda, Hoplien, NoteCork, Jetbox Mail, our buying guides) now live together on jdjweb.app.",
     h1="JDJWeb is live: all our apps and websites in one place",
     lede="Our apps and websites used to be spread across different addresses. Since December 28, 2026, they share one name and one address: jdjweb.app.",
     retenir=["One address to find everything: jdjweb.app.", "Old addresses still work and send you to the right page.", "Nothing changes for you: the tools stay free and your data stays where it was."],
@@ -37,7 +36,6 @@ EN = dict(
 <p>JDJWeb is now the name for everything we make: iPhone and iPad apps, and simple, free websites. The <a href="https://jdjweb.app/en/">jdjweb.app</a> homepage shows them all, and each site has its own place under it:</p>
 <ul>
 <li><a href="https://jdjweb.app/jetboxmail/">Jetbox Mail</a>: a disposable email address;</li>
-<li><a href="https://jdjweb.app/surfswap/">SurfSwap</a>: a traffic exchange between websites;</li>
 <li><a href="https://jdjweb.app/qrcodepanda/">QR Code Panda</a>, <a href="https://jdjweb.app/hoplien/">Hoplien</a>, <a href="https://jdjweb.app/notecork/">NoteCork</a> and <a href="https://jdjweb.app/pdfdemarches/">PDF Démarches</a>, mostly in French;</li>
 <li>our French buying guides on garden birds, baby and wedding registries, and aging at home.</li>
 </ul>
