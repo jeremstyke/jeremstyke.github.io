@@ -12,7 +12,10 @@ E = lambda s: html.escape(s, quote=True)
 MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
 MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 CATS = {'apps': ('Applis iPhone', 'iPhone apps', '#2F5BEA'), 'web': ('Sites web', 'Websites', '#1F8A4C'),
-        'business': ('Business', 'Business', '#C2412D'), 'seo': ('Référencement', 'SEO', '#8A4FD6')}
+        'business': ('Business', 'Business', '#C2412D'), 'seo': ('Référencement', 'SEO', '#8A4FD6'),
+        'actus': ('Actus', 'News', '#E4572E')}   # 28 déc 2026 (Jeremy) : les actus de nos sites et applis, dans le blog
+ACT = lambda a: a['fr']['cat'] == 'actus'
+def url_actus(en, host): return host + ('/en/blog/news/' if en else '/blog/actus/')
 
 
 def articles():
@@ -58,7 +61,7 @@ a{color:var(--b)}h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif
 .brand b{position:relative;display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--b);color:#fff;font-size:19px}
 .brand b i{position:absolute;right:5px;bottom:5px;width:6px;height:6px;border-radius:50%;background:#FFC93C}
 .nav nav{display:flex;gap:8px}.nav nav a{font-size:15px;color:var(--mu);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px}.nav nav a:hover{color:var(--ink)}.nav nav a{white-space:nowrap}
-@media (max-width:520px){.nav nav{gap:6px}.nav nav a{font-size:13.5px;padding:5px 10px}.brand{font-size:18px}}
+@media (max-width:520px){.nav nav{gap:5px}.nav nav a{font-size:13px;padding:5px 9px}.brand{font-size:17px}.nav nav a.ap{display:none}.nav nav a .ln{display:none}}
 body{overflow-x:hidden}
 .prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#2F5BEA,#FFC93C);z-index:50}
 .hero{padding:28px 0 18px;max-width:820px}
@@ -196,9 +199,9 @@ def head(title, desc, url, alt_url, lang, og, extra=''):
 def nav(en, host, alt_url):
     b = host + ('/en/blog/' if en else '/blog/')
     return ('<div class="prog"></div><div class="wrap"><header class="nav"><a class="brand" href="%s"><b>J<i></i></b>JDJWeb</a>'
-            '<nav><a href="%s">%s</a><a href="%s">%s</a><a href="%s" hreflang="%s">%s</a></nav></header>') % (
-        host + ('/en/' if en else '/'), b, 'Blog', host + ('/en/#applis' if en else '/#applis'), 'Apps' if en else 'Applis',
-        alt_url, 'fr' if en else 'en', '🇫🇷 Français' if en else '🇬🇧 English')
+            '<nav><a href="%s">%s</a><a href="%s">%s</a><a class="ap" href="%s">%s</a><a href="%s" hreflang="%s">%s</a></nav></header>') % (
+        host + ('/en/' if en else '/'), b, 'Blog', url_actus(en, host), 'News' if en else 'Actus', host + ('/en/#applis' if en else '/#applis'), 'Apps' if en else 'Applis',
+        alt_url, 'fr' if en else 'en', '🇫🇷<span class="ln"> Français</span>' if en else '🇬🇧<span class="ln"> English</span>')
 
 
 def foot(en, host):
@@ -254,20 +257,29 @@ def page_article(a, lg, tous, host):
     h += '<p class="alt">%s <a href="%s" hreflang="%s">%s</a></p>' % ('Cet article existe aussi' if not en else 'This article is also available', alt, o, 'en anglais 🇬🇧' if not en else 'in French 🇫🇷')
     h += carte_jdj(en, host)
     h += '</article><aside class="toc"><b>%s</b>%s</aside></div>' % ('In this article' if en else 'Dans cet article', tc + ('<a href="#faq">%s</a>' % ('FAQ' if en else 'Questions fréquentes') if x.get('faq') else ''))
-    rel = [b for b in tous if b['id'] != a['id']][:3]
+    rel = [b for b in tous if b['id'] != a['id'] and ACT(b) == ACT(a)][:3]
     if rel:
         h += '<section class="rel"><h2>%s</h2><div class="cards">%s</div></section>' % ('Keep reading' if en else 'À lire aussi', ''.join(card(b, lg, host) for b in rel))
     return h + foot(en, host)
 
 
-def page_index(tous, lg, host):
+def page_index(tous, lg, host, actus=False):
     en = lg == 'en'
-    url = host + ('/en/blog/' if en else '/blog/'); alt = host + ('/blog/' if en else '/en/blog/')
-    t = 'JDJWeb blog: websites, iPhone apps and indie business' if en else 'Blog JDJWeb : sites web, applis iPhone et business en solo'
-    d = ('Practical, detailed guides on building websites, publishing iPhone apps and running an independent online business.' if en else
-         'Des guides concrets et détaillés pour créer des sites, publier des applis iPhone et faire tourner un business en ligne indépendant.')
+    tous = [a for a in tous if ACT(a) == actus]
+    if actus:
+        url = url_actus(en, host); alt = url_actus(not en, host)
+        t = 'News from JDJWeb apps and websites' if en else 'Actus JDJWeb : les nouveautés de nos applis et sites'
+        d = ('What is new on our apps and websites: launches, new features, changes.' if en else
+             'Ce qui change sur nos applis et nos sites : lancements, nouvelles fonctions, changements.')
+        h1 = 'News' if en else 'Les actus'
+    else:
+        url = host + ('/en/blog/' if en else '/blog/'); alt = host + ('/blog/' if en else '/en/blog/')
+        t = 'JDJWeb blog: websites, iPhone apps and indie business' if en else 'Blog JDJWeb : sites web, applis iPhone et business en solo'
+        d = ('Practical, detailed guides on building websites, publishing iPhone apps and running an independent online business.' if en else
+             'Des guides concrets et détaillés pour créer des sites, publier des applis iPhone et faire tourner un business en ligne indépendant.')
+        h1 = 'The blog' if en else 'Le blog'
     h = head(t, d, url, alt, lg, host + '/og2-%s.jpg' % lg).replace('content="article"', 'content="website"', 1) + nav(en, host, alt)
-    h += '<div class="bhero"><h1>%s</h1><p>%s</p></div>' % ('The blog' if en else 'Le blog', d)
+    h += '<div class="bhero"><h1>%s</h1><p>%s</p></div>' % (h1, d)
     if tous:
         a = tous[0]; x = a[lg]; c = CATS.get(x['cat'], ('', '', '#2F5BEA'))
         h += ('<a class="une" href="%s"><img src="%s" alt="" width="1200" height="630"><div><span class="chip" style="--c:%s">%s</span><h2>%s</h2><p>%s</p><p class="meta">%s</p></div></a>') % (
@@ -285,7 +297,10 @@ def build(dest, host):
         base = os.path.join(dest, 'en', 'blog') if lg == 'en' else os.path.join(dest, 'blog')
         os.makedirs(base, exist_ok=True)
         open(os.path.join(base, 'index.html'), 'w', encoding='utf-8').write(page_index(tous, lg, host))
-        urls = [(host + ('/en/blog/' if lg == 'en' else '/blog/'), tous[0][lg]['date'] if tous else '2026-12-28')]
+        da = os.path.join(base, 'news' if lg == 'en' else 'actus'); os.makedirs(da, exist_ok=True)
+        open(os.path.join(da, 'index.html'), 'w', encoding='utf-8').write(page_index(tous, lg, host, True))
+        urls = [(host + ('/en/blog/' if lg == 'en' else '/blog/'), tous[0][lg]['date'] if tous else '2026-12-28'),
+                (url_actus(lg == 'en', host), next((a[lg]['date'] for a in tous if ACT(a)), '2026-12-28'))]
         for a in tous:
             d = os.path.join(base, a[lg]['slug']); os.makedirs(d, exist_ok=True)
             open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page_article(a, lg, tous, host))
@@ -298,8 +313,17 @@ def build(dest, host):
 
 def bloc_accueil(tous, en, host):
     # bloc « Le blog » sur l'accueil de jdjweb.app, avant « Derniers articles » (demande de Jeremy du 28 déc 2026)
+    act = [a for a in tous if ACT(a)]; tous = [a for a in tous if not ACT(a)]
     if not tous: return ''
     lg = 'en' if en else 'fr'
+    actus = ''
+    if act:
+        actus = ('<!--jdj-actus--><section class="sec" id="actus"><h2>%s</h2><p class="s">%s <a href="%s">%s</a></p><ul class="jdj-act">%s</ul></section>'
+                 '<style>.jdj-act{list-style:none;padding:0;margin:0;display:grid;gap:10px}.jdj-act a{display:flex;gap:14px;align-items:baseline;padding:14px 18px;border-radius:16px;background:var(--card,#fff);border:1px solid rgba(0,0,0,.08);text-decoration:none;color:inherit}'
+                 '.jdj-act time{flex:0 0 auto;font-size:14px;color:#E4572E;font-weight:700}.jdj-act b{font-weight:700}@media (max-width:600px){.jdj-act a{flex-direction:column;gap:4px}}</style><!--/jdj-actus-->') % (
+            'News' if en else 'Les actus', 'What is new on our apps and websites.' if en else 'Les nouveautés de nos applis et de nos sites.',
+            url_actus(en, host), 'All news' if en else 'Toutes les actus',
+            ''.join('<li><a href="%s"><time datetime="%s">%s</time><b>%s</b></a></li>' % (url_of(a, lg, host), a[lg]['date'], date_txt(a[lg]['date'], en), E(a[lg]['h1'])) for a in act[:4]))
     return ('<!--jdj-blog--><section class="sec arts" id="blog"><h2>%s</h2><p class="s">%s <a href="%s">%s</a></p><div class="arl">%s</div></section><!--/jdj-blog-->') % (
         'From the blog' if en else 'Le blog JDJWeb',
         'Guides on websites, iPhone apps and indie business.' if en else 'Nos guides sur les sites web, les applis iPhone et le business en solo.',
@@ -307,4 +331,4 @@ def bloc_accueil(tous, en, host):
         ''.join(('<a class="art" style="--c:%s" href="%s"><img class="ai" src="%s" alt="" loading="lazy" width="600" height="315"><span class="ab">'
                  '<span class="as">%s</span><span class="at">%s</span><time datetime="%s">%s</time></span></a>') % (
             CATS.get(a[lg]['cat'], ('', '', '#2F5BEA'))[2], url_of(a, lg, host), host + '/blog/og/%s-%s.jpg' % (a['id'], lg),
-            CATS.get(a[lg]['cat'], ('', '', ''))[1 if en else 0], E(a[lg]['h1']), a[lg]['date'], date_txt(a[lg]['date'], en)) for a in tous[:3]))
+            CATS.get(a[lg]['cat'], ('', '', ''))[1 if en else 0], E(a[lg]['h1']), a[lg]['date'], date_txt(a[lg]['date'], en)) for a in tous[:3])) + actus
