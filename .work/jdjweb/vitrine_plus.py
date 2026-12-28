@@ -128,6 +128,8 @@ def bloc(liste, en, host):
 
 
 CSS = '''<style id="jdj-plus">
+ /* 28 déc 2026 (Jeremy : « ça rentre pas ») : sur téléphone, le menu passe sous le logo et défile si besoin */
+ @media (max-width:640px){.bar{flex-wrap:wrap;gap:12px;padding:16px 0}.bar>span{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:8px!important}.bar>span::-webkit-scrollbar{display:none}.bar .sw{white-space:nowrap;font-size:14px;padding:6px 12px}}
 .sl.ext{grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))}.sl.ext .go{white-space:nowrap}
 .arl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .art{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;color:var(--ink)}
