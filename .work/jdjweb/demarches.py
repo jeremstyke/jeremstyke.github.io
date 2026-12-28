@@ -44,7 +44,9 @@ def build(src='.work/demarches/site', out='jdjweb/' + SLUG, P=P, NEW=NEW, dom=r'
         if f.endswith('lundi.js'):
             t = t.replace('location.hostname.indexOf("pdfdemarches")', 'location.href.indexOf("pdfdemarches")')
         if f.endswith('.html') and '</body>' in t and not any(s in f.replace(os.sep, '/') for s in sans_pastille):
-            b = BADGE if '/en/' not in f.replace(os.sep, '/') else BADGE_EN
+            m = re.search(r'<html[^>]*\blang="([a-zA-Z-]+)"', t)   # la langue de la page décide (28 déc 2026)
+            fr = m.group(1).lower().startswith('fr') if m else '/en/' not in f.replace(os.sep, '/')
+            b = BADGE if fr else BADGE_EN
             t = place(t, b)
         if t != o: open(f, 'w', encoding='utf-8').write(t); n += 1
     print(out, ':', n, 'fichiers réécrits,', len(glob.glob(out + '/**/*.html', recursive=True)), 'pages')
