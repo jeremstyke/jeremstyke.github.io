@@ -51,7 +51,7 @@ CSS = '''<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="p
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F6F5F2;--ink:#14161B;--mu:#5D6270;--card:#fff;--line:#E5E2DA;--b:#2F5BEA;--soft:#EEF2FF}
-@media (prefers-color-scheme:dark){:root{--bg:#121318;--ink:#EEF0F4;--mu:#A3A8B4;--card:#1B1D24;--line:#2A2D36;--soft:#1C2340}}
+
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--b)}h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.02em;line-height:1.15}
