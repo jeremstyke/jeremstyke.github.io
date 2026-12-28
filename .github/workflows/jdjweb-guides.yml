@@ -1,0 +1,25 @@
+name: JDJWeb guides d'achat
+# 28 déc 2026 (Jeremy) : les 4 guides d'achat sont servis sous jeremstyke.github.io/jdjweb/<site>/.
+# Reconstruit les 4 sites toutes les heures à partir de leurs sources (.work/lesoiseauxdujardin, .work/vieillirchezsoi, dépôts listedenaissance et malistemariage).
+on:
+  schedule:
+    - cron: '47 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: {group: jdjweb-guides, cancel-in-progress: false}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construire
+        run: |
+          pip install --quiet pillow 2>/dev/null || true
+          python3 .work/jdjweb/guides.py build
+      - name: Publier
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898499+github-actions[bot]@users.noreply.github.com"
+          git add jdjweb
+          git diff --cached --quiet || (git commit -m "JDJWeb : mise à jour des guides d'achat" && git pull --rebase -q && git push)
