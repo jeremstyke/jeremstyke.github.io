@@ -1,5 +1,6 @@
 name: JDJWeb guides d'achat
 # 28 déc 2026 (Jeremy) : les 4 guides d'achat sont servis sous jeremstyke.github.io/jdjweb/<site>/.
+# 28 déc 2026 : NoteCork aussi (jdjweb/notecork/, depuis le dépôt notecork).
 # 28 déc 2026 : QR Code Panda aussi (jdjweb/qrcodepanda/, depuis le dépôt qrforever).
 # 28 déc 2026 : PDF Démarches aussi (jdjweb/pdfdemarches/, depuis .work/demarches/site).
 # Reconstruit les 4 sites toutes les heures à partir de leurs sources (.work/lesoiseauxdujardin, .work/vieillirchezsoi, dépôts listedenaissance et malistemariage).
@@ -21,6 +22,7 @@ jobs:
           python3 .work/jdjweb/guides.py build
           python3 .work/jdjweb/demarches.py build
           python3 .work/jdjweb/qr.py build
+          python3 .work/jdjweb/nc.py build
       - name: Publier
         run: |
           git config user.name "github-actions[bot]"

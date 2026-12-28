@@ -184,7 +184,7 @@
         var p = document.createElement("p"); p.className = "rap-ok"; p.setAttribute("role", "status");
         p.textContent = r.ok ? t("C'est fait : vous ne recevrez plus le bilan mensuel. Vos QR codes continuent de marcher.", "Done: you won't get the monthly report anymore. Your QR codes keep working.") : t("Ce lien ne marche pas. Connectez-vous et décochez la case du bilan mensuel.", "This link doesn't work. Log in and untick the monthly report box.");
         app.insertBefore(p, app.firstChild);
-        try { history.replaceState(null, "", (location.pathname.replace(/^\/jdjweb\/qrcodepanda(?=\/)/, '') || '/')); } catch (e) {}
+        try { history.replaceState(null, "", location.pathname); } catch (e) {}
       });
     })();
     $("c-sortir").addEventListener("click", function () { T = null; lsSet("qrd_t", null); lsSet("qrd_pro", null); document.documentElement.classList.remove("pro"); vueConnexion(); });

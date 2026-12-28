@@ -171,7 +171,7 @@
     loadCvs();
     if (P && !P.paid()) A.sb.rpc("my_pass").then(function (r) { if (!r.error && r.data) P.activate(r.data); });
     var m = /[?&]l=([0-9a-f-]{36})/.exec(location.search);
-    if (m) { loadLetter(m[1]); try { history.replaceState(null, "", (location.pathname.replace(/^\/jdjweb\/pdfdemarches(?=\/)/, '') || '/')); } catch (e) {} }
+    if (m) { loadLetter(m[1]); try { history.replaceState(null, "", location.pathname); } catch (e) {} }
   });
   paint();
 })();

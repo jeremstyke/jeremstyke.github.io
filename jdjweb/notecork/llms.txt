@@ -1,0 +1,110 @@
+# NoteCork
+
+> NoteCork is a free digital wedding guestbook. The couple creates a guestbook in one click, with no account, prints the QR code for the tables, and guests leave a message, their photos and videos from their phone, with no app. Available in English, French, Spanish, German, Italian and Portuguese.
+
+- Website: https://jeremstyke.github.io/jdjweb/notecork/
+- Other languages: French https://jeremstyke.github.io/jdjweb/notecork/fr/, Spanish https://jeremstyke.github.io/jdjweb/notecork/es/, German https://jeremstyke.github.io/jdjweb/notecork/de/, Italian https://jeremstyke.github.io/jdjweb/notecork/it/, Portuguese https://jeremstyke.github.io/jdjweb/notecork/pt/
+- Free plan: guestbook kept forever, 50 messages with photos shown (later messages are kept and unlocked with the Wedding plan), a small ad at the bottom of the guestbook.
+- Wedding plan: one payment per guestbook, no subscription: unlimited messages, guest videos, no ads. Launch price: $4.99 or 4.99 EUR until April 30, 2027, then $14.99 or 14.99 EUR.
+- No account needed to create or join a board. Optional sign-in with a 6-digit code sent by email (no password) to find your boards on every device.
+- Works on phone, tablet and computer, in the browser. Can be installed as an app (PWA) on Android, iPhone and computer.
+- Privacy: boards are only visible to people who have the link. Data is stored in the European Union. Privacy policy: https://jeremstyke.github.io/jdjweb/notecork/privacy/
+
+## Templates
+
+- Wedding guestbook: Guests leave a note, their photos and videos
+- Guest photos: Every photo of the day in one place
+- Planning: Tasks to share with the wedding party and family
+- Hen or stag party: Photos, dares and memories of the party
+- Engagement: Congratulations from your loved ones
+- Wedding anniversary: A memory board to celebrate your years together
+
+## Main features
+
+- Guests need no app and no account: they scan the QR code or open the link
+- Free layout or columns (drag notes between columns)
+- Photos (10 MB), any file (15 MB), YouTube and web links, free
+- Printable QR code card for the tables, in a wedding style
+- Guest videos up to 3 minutes with the Wedding plan
+- Slideshow of all photos
+- Reactions and comments on each sticky note
+- Settings for the owner: approve sticky notes before they appear, close the board, hide names
+- Report button: a reported sticky note is hidden after several reports
+- Export as PDF or spreadsheet
+- The board owner can delete the whole board at any time
+
+## FAQ
+
+### Is it free?
+Yes. Creating the guestbook, sharing the QR code and receiving 50 messages with photos is free, and the guestbook is kept forever. The Wedding plan ($4.99 instead of $14.99 until April 30 one time, no subscription) unlocks unlimited messages and guest videos, and removes the ads.
+
+### Do guests need to install an app?
+No. They scan the QR code or open the link and write straight in their browser, with no account.
+
+### How do I print the QR code for the tables?
+In your guestbook, tap Share then QR code: you get a card ready to print and place on each table.
+
+### Who can see our guestbook?
+Only people who have the link or the QR code. It is not listed publicly, and you can approve each message before it appears.
+
+### Can we keep the guestbook as a keepsake?
+Yes, it is kept forever, even on the free plan, and you can export it as a PDF at any time to print it or make an album.
+
+## Guides
+
+- An online wedding guestbook: https://jeremstyke.github.io/jdjweb/notecork/guides/online-wedding-guestbook/
+- A wedding QR code for your guestbook: https://jeremstyke.github.io/jdjweb/notecork/guides/wedding-qr-code/
+- Collect your guests' wedding photos: https://jeremstyke.github.io/jdjweb/notecork/guides/collect-wedding-guest-photos/
+- Wedding wishes: what to write: https://jeremstyke.github.io/jdjweb/notecork/guides/wedding-wishes/
+- Hen and stag party ideas: https://jeremstyke.github.io/jdjweb/notecork/guides/hen-party-ideas/
+- Wedding planning timeline and checklist: https://jeremstyke.github.io/jdjweb/notecork/guides/wedding-planning-timeline/
+- Engagement congratulations messages: https://jeremstyke.github.io/jdjweb/notecork/guides/engagement-congratulations-messages/
+
+## Other languages
+
+- Français: https://jeremstyke.github.io/jdjweb/notecork/fr/
+- Español: https://jeremstyke.github.io/jdjweb/notecork/es/
+- Deutsch: https://jeremstyke.github.io/jdjweb/notecork/de/
+- Italiano: https://jeremstyke.github.io/jdjweb/notecork/it/
+- Português: https://jeremstyke.github.io/jdjweb/notecork/pt/
+
+## Version française
+
+NoteCork : mur de post-it en ligne gratuit et sans compte, alternative à Padlet. https://jeremstyke.github.io/jdjweb/notecork/fr/
+
+- Livre d'or du mariage : Les invités laissent un mot, leurs photos et leurs vidéos
+- Photos des invités : Toutes les photos de la journée au même endroit
+- Préparatifs : Les tâches à partager avec les témoins et la famille
+- EVJF ou EVG : Photos, défis et souvenirs de la fête
+- Fiançailles : Les félicitations des proches pour votre annonce
+- Anniversaire de mariage : Un mur de souvenirs pour fêter vos noces
+- Anniversaire : Messages, photos et vidéos pour fêter quelqu'un
+- Arrivée de bébé : Photos, vidéos et mots doux pour bébé
+- Départ ou retraite : Un mot de chacun pour un collègue qui s'en va
+- En souvenir d'un proche : Messages, photos et anecdotes pour lui rendre hommage
+- Baptême ou communion : Vœux et photos de la famille pour l'enfant
+- Merci la maîtresse : Les mots des enfants pour la fin d'année
+- Souvenirs de famille : Photos et vidéos de toute la famille
+- Vacances en famille : Avant, pendant, après le voyage
+- Liste de courses : Toute la maison ajoute ce qu'il manque, on coche en magasin
+- Repas de la semaine : Menus et courses à prévoir
+- Idées cadeaux : La famille note ses envies
+- Brainstorming : Trouver des idées à plusieurs
+- Bilan de réunion : Ce qui marche, à améliorer, actions
+- Sortie de classe : Idées, infos pratiques, décidé
+- Mur vide : Partir de zéro
+
+### C'est gratuit ?
+Oui. Créer le livre d'or, partager le QR code et recevoir 50 messages avec photos est gratuit, et le livre d'or est gardé à vie. La formule Mariage (4,99 € au lieu de 14,99 € jusqu'au 30 avril une seule fois, sans abonnement) débloque les messages illimités et les vidéos des invités, et retire la pub.
+
+### Les invités doivent-ils installer une application ?
+Non. Ils scannent le QR code ou ouvrent le lien et écrivent directement dans leur navigateur, sans compte.
+
+### Comment imprimer le QR code pour les tables ?
+Dans votre livre d'or, touchez Partager puis QR code : vous obtenez une carte prête à imprimer, à poser sur chaque table.
+
+### Qui peut voir notre livre d'or ?
+Seules les personnes qui ont le lien ou le QR code. Il n'est pas listé publiquement, et vous pouvez valider chaque message avant qu'il apparaisse.
+
+### Peut-on garder le livre d'or en souvenir ?
+Oui, il est gardé à vie, même en gratuit, et vous pouvez l'exporter en PDF à tout moment pour l'imprimer ou en faire un album.

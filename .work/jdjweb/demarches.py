@@ -10,7 +10,7 @@ P = '/jdjweb/' + SLUG
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from guides import BADGE
 
-def build(src='.work/demarches/site', out='jdjweb/' + SLUG, P=P, NEW=NEW, dom=r'(?:www\.)?pdfdemarches\.fr', garder_abs=None, ignore=('CNAME', 'robots.txt', 'ads.txt', '.nojekyll')):
+def build(src='.work/demarches/site', out='jdjweb/' + SLUG, P=P, NEW=NEW, dom=r'(?:www\.)?pdfdemarches\.fr', garder_abs=None, sans_pastille=(), ignore=('CNAME', 'robots.txt', 'ads.txt', '.nojekyll')):
     if os.path.isdir(out): shutil.rmtree(out)
     shutil.copytree(src, out, ignore=shutil.ignore_patterns(*ignore))
     dirs = sorted([d for d in os.listdir(out) if not d.startswith('.')], key=len, reverse=True)  # dossiers et fichiers de la racine
@@ -34,15 +34,16 @@ def build(src='.work/demarches/site', out='jdjweb/' + SLUG, P=P, NEW=NEW, dom=r'
             t = re.sub(r'''href=(\\?["'])/(?=["'\\])''', lambda m: 'href=' + m.group(1) + P + '/', t)
             t = re.sub(r'''href=(\\?")/(' \+)''', lambda m: 'href=' + m.group(1) + P + '/' + m.group(2), t)
             # les scripts testent le chemin de la page : on leur donne le chemin sans le préfixe JDJWeb
+            t = re.sub(r'((?:replaceState|pushState)\([^;]*)', lambda m: m.group(1).replace('location.pathname', 'location.PATHNAME_REEL'), t)
             t = re.sub(r'location\.pathname(?!\s*\+\s*location\.search)', "(location.pathname.replace(/^" + P.replace('/', '\\/') + "(?=\\/)/, '') || '/')", t)
-            t = t.replace(P + P, P)
+            t = t.replace('location.PATHNAME_REEL', 'location.pathname').replace(P + P, P)
         if f.endswith('consent.js'):
             t = t.replace('location.origin + P', "location.origin + '%s' + P" % P)
         if f.endswith('compte.js'):
             t = t.replace('location.href = dest;', "location.href = '%s' + dest;" % P)
         if f.endswith('lundi.js'):
             t = t.replace('location.hostname.indexOf("pdfdemarches")', 'location.href.indexOf("pdfdemarches")')
-        if f.endswith('.html') and '</body>' in t:
+        if f.endswith('.html') and '</body>' in t and not any(s in f.replace(os.sep, '/') for s in sans_pastille):
             b = BADGE if '/en/' not in f.replace(os.sep, '/') else BADGE.replace('toutes nos applis et nos sites', 'all our apps and websites')
             t = re.sub(r'<div class="jdj-badge".*?</a></div>', '', t, flags=re.S)
             i = t.rfind('</body>'); t = t[:i] + b + t[i:]
