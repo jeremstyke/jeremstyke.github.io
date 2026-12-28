@@ -94,17 +94,17 @@ function load(){if(!K)return login();
    return '<tr class="si" data-i="'+i+'" style="--c:'+m[2]+'"><th><span class="nm">'+(m[1]?'<img src="'+H+'/logos/'+m[1]+'.png" alt="">':'')+'<span>'+m[0]+'</span></span></th><td class="hl">'+N(o.auj)+'</td><td>'+N(o.hier)+'</td><td>'+N(o.j7)+'</td><td>'+N(o.j30)+'</td></tr>'+
     '<tr class="dt" id="d'+i+'" hidden><td colspan="5">'+card(x,o)+'</td></tr>'}).join('');
   var apps=[];
-  if(c)apps.push(['cvlibre','CVLibre','ouvertures',c.appli.auj,c.appli.hier,c.appli.ouvertures]);
-  apps.push(['quioffreaqui','Qui offre à qui','tirages',X.tirages_auj,X.tirages_hier,X.tirages30]);
-  apps.push(['jetboxmail','Jetbox Mail','boîtes ouvertes',X.boites_auj,X.boites_hier,X.boites30]);
-  apps.push(['qrcodepanda','QR Code Panda','scans de QR',null,null,X.qr_scans30]);
-  apps.push(['dailyblocks','Daily Blocks','parties',null,null,X.db_parties30]);
+  if(c)apps.push(['cvlibre','CVLibre','ouvertures de l\'appli iPhone',c.appli.auj,c.appli.hier,c.appli.ouvertures]);
+  apps.push(['quioffreaqui','Qui offre à qui','tirages (site et appli)',X.tirages_auj,X.tirages_hier,X.tirages30]);
+  apps.push(['jetboxmail','Jetbox Mail','boîtes ouvertes (site, extension, bot)',X.boites_auj,X.boites_hier,X.boites30]);
+  apps.push(['qrcodepanda','QR Code Panda','scans de QR dynamiques',null,null,X.qr_scans30]);
+  apps.push(['dailyblocks','Daily Blocks','parties enregistrées',null,null,X.db_parties30]);
   A.innerHTML='<div class="top"><h1>Stats JDJWeb</h1><a class="mu" href="/">Accueil</a></div><div class="mu">Mis à jour à '+now+'. Tes propres visites ne sont pas comptées.</div>'+
    '<div class="kpis"><div class="k hl"><b>'+f.format(tau)+'</b><span>aujourd\'hui</span></div><div class="k"><b>'+f.format(thi)+'</b><span>hier</span></div><div class="k"><b>'+f.format(t7)+'</b><span>7 jours</span></div><div class="k"><b>'+f.format(t30)+'</b><span>30 jours</span></div></div>'+
    '<h2>Visites par site</h2><div class="tw"><table class="tb"><thead><tr><th>Site</th><td class="hl">Auj.</td><td>Hier</td><td>7 j</td><td>30 j</td></tr></thead><tbody>'+rows+'</tbody>'+
    '<tfoot><tr><th>Total</th><td class="hl">'+f.format(tau)+'</td><td>'+f.format(thi)+'</td><td>'+f.format(t7)+'</td><td>'+f.format(t30)+'</td></tr></tfoot></table></div>'+
    '<p class="mu">Touche un site pour voir le détail : d\'où viennent les gens, mobile, pages vues.</p>'+
-   '<h2>Applis</h2><div class="tw"><table class="tb"><thead><tr><th>Appli</th><td class="hl">Auj.</td><td>Hier</td><td>30 j</td></tr></thead><tbody>'+
+   '<h2>Applis et services</h2><p class="mu">Seule la ligne CVLibre vient de l\'appli iPhone. Les autres chiffres sont ceux des serveurs, partagés entre le site, l\'appli, l\'extension et le bot.</p><div class="tw"><table class="tb"><thead><tr><th>Service</th><td class="hl">Auj.</td><td>Hier</td><td>30 j</td></tr></thead><tbody>'+
     apps.map(function(a){return '<tr><th><span class="nm"><img src="'+G+'/apps/'+a[0]+'/icon-96.png" alt=""><span>'+a[1]+'<small>'+a[2]+'</small></span></span></th><td class="hl">'+N(a[3])+'</td><td>'+N(a[4])+'</td><td>'+N(a[5])+'</td></tr>'}).join('')+'</tbody></table></div>'+
    '<h2>Visites par jour</h2><div class="box">'+chart(days)+'</div>'+
    '<p class="mu" style="margin-top:24px"><a href="#" id="out" class="mu">Oublier la clé sur cet appareil</a></p>';

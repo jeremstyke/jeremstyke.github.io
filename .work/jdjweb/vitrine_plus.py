@@ -209,8 +209,8 @@ def extensions(en, host):
 def stats(en, host):
     # 28 déc 2026 (Jeremy) : « un truc stats en bas, par site et par appli, très clair ». Chiffres des 30 derniers jours,
     # lus en direct par les fonctions publiques jdj_stats (aucune donnée personnelle). Un chiffre sous 10 n'est pas affiché.
-    T = ('JDJWeb in numbers', 'The last 30 days, updated live.', 'visits on our websites', 'Websites', 'Visits in 30 days', 'Apps') if en else \
-        ('JDJWeb en chiffres', 'Les 30 derniers jours, mis à jour en direct.', 'visites sur nos sites', 'Sites', 'Visites sur 30 jours', 'Applis')
+    T = ('JDJWeb in numbers', 'The last 30 days, updated live.', 'visits on our websites', 'Websites', 'Visits in 30 days', 'Apps and services') if en else \
+        ('JDJWeb en chiffres', 'Les 30 derniers jours, mis à jour en direct.', 'visites sur nos sites', 'Sites', 'Visites sur 30 jours', 'Applis et services')
     return ('<!--jdj-stats--><section class="sec jst" id="chiffres" hidden><h2>%s</h2><p class="s">%s</p>'
             '<div class="jst-tot"><b id="jst-tot">0</b><span>%s</span></div>'
             '<div class="jst-grid"><div class="jst-box"><h3>%s</h3><p class="jst-k">%s</p><ol class="jst-bars" id="jst-sites"></ol></div>'
@@ -233,7 +233,7 @@ Promise.all([rpc('https://txvrlvcxfnylnrpdrxtt.supabase.co','sb_publishable_7aA-
  var tot=L.reduce(function(t,x){return t+x[1]},0),max=L[0][1];
  document.getElementById('jst-sites').innerHTML=L.map(function(x){var m=SITES[x[0]];return '<li style="--c:'+m[2]+';--w:'+Math.max(4,Math.round(x[1]/max*100))+'%"><a href="'+m[3]+'"><img src="'+H+'/logos/'+m[1]+'.png" alt="" width="28" height="28"><span class="jn">'+m[0]+'</span><span class="jb"><i></i></span><b>'+f.format(x[1])+'</b></a></li>'}).join('');
  var APPS=[['cvlibre','CVLibre',c.appli,EN?'app opens':"ouvertures de l'appli"],['quioffreaqui','Qui offre à qui',a.tirages,EN?'gift draws (site and app)':'tirages au sort (site et appli)'],
-  ['jetboxmail','Jetbox Mail',a.mails,EN?'emails received':'e-mails reçus'],['qrcodepanda','QR Code Panda',a.scans,EN?'QR code scans':'scans de QR codes'],['dailyblocks','Daily Blocks',a.parties,EN?'games played':'parties jouées']];
+  ['jetboxmail','Jetbox Mail',a.mails,EN?'emails received (site, extension, bot)':'e-mails reçus (site, extension, bot)'],['qrcodepanda','QR Code Panda',a.scans,EN?'QR code scans':'scans de QR codes'],['dailyblocks','Daily Blocks',a.parties,EN?'games played':'parties jouées']];
  document.getElementById('jst-apps').innerHTML=APPS.filter(function(x){return +x[2]>=10}).map(function(x){return '<div class="jst-app"><img src="'+G+'/apps/'+x[0]+'/icon-96.png" alt="" width="48" height="48"><span><b>'+f.format(+x[2])+'</b><em>'+x[3]+'</em><small>'+x[1]+'</small></span></div>'}).join('');
  var sec=document.getElementById('chiffres');sec.hidden=false;
  var tb=document.getElementById('jst-tot'),go=function(){var t0=null;function st(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/1400),e=1-Math.pow(1-p,3);tb.textContent=f.format(Math.round(tot*e));if(p<1)requestAnimationFrame(st)}requestAnimationFrame(st);sec.classList.add('vu')};
