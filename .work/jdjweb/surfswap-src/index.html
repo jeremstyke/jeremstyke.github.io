@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SurfSwap: free traffic exchange, get real visits to your site</title>
+<meta name="description" content="SurfSwap is a free traffic exchange. View other members' sites for 15 seconds, earn credits, and get visits to your own website, offer or blog in return.">
+<link rel="canonical" href="https://jeremstyke.github.io/jdjweb/surfswap/">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/app.css?v=15">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#5b4cf5">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SurfSwap">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="./"><img src="assets/logo.svg" alt="" width="30" height="30">SurfSwap</a>
+  <nav class="nav"><a class="btn small ghost" id="nav-login" href="#join">Log in</a><button class="btn small ghost" id="nav-out" hidden>Log out</button></nav>
+</div></header>
+
+<main id="landing">
+  <section class="hero"><div class="wrap hero-grid">
+    <div class="hero-txt">
+      <h1>Show your site. Get visits back.</h1>
+      <p>SurfSwap is a free traffic exchange. Look at other members' sites for a few seconds, earn credits, and spend them to send real visitors to your own website, offer or blog.</p>
+      <div class="loopline"><span>Free to join</span><span id="l-cred">10 credits to start</span><span>No software to install</span><span>No password</span></div>
+      <p class="launch" id="l-launch" hidden></p>
+      <div class="apps" id="install">
+        <p class="apps-t">Available on Android, iPhone and PC</p>
+        <button class="btn" type="button" id="inst-btn">Install the app</button>
+        <p class="muted apps-h" id="inst-help" hidden></p>
+      </div>
+    </div>
+    <div class="card auth" id="join">
+      <h2 style="margin-top:0">Join or log in</h2>
+      <form id="f-auth" novalidate>
+        <label for="a-email">Your email</label>
+        <input type="email" id="a-email" autocomplete="email" required>
+        <label class="check"><input type="checkbox" id="a-rules"> <span>I accept the <a href="rules.html">rules and privacy policy</a>.</span></label>
+        <button class="btn" id="a-go" type="submit" style="width:100%">Email me a code</button>
+        <p class="muted" style="margin-bottom:0">No password. We email you a 6-digit code, you type it, you are in. New here? The same code creates your free account.</p>
+        <p class="msg err" id="a-msg" role="alert" hidden></p>
+      </form>
+      <form id="a-sent" hidden novalidate>
+        <h2 style="margin-top:0">Check your email</h2>
+        <p>We sent a 6-digit code to <b id="a-to"></b>. Type it here. It works for 15 minutes.</p>
+        <label for="a-code">Your code</label>
+        <input type="text" id="a-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" style="width:100%;padding:12px;border:1px solid #c3cbdb;border-radius:10px;font:700 1.6rem/1.2 inherit;letter-spacing:.4em;text-align:center">
+        <button class="btn" type="submit" id="a-ok" style="width:100%;margin-top:14px">Continue</button>
+        <p class="msg err" id="c-msg" role="alert" hidden></p>
+        <p class="muted">No email after a few minutes? Look in your spam folder, or <button class="lnk2" type="button" id="a-again">use another email</button>.</p>
+      </form>
+      <p class="msg" id="l-msg" role="status" hidden></p>
+    </div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step"><b>Add your site</b>Paste the address of your page or offer. You can add up to 3 sites.</div>
+      <div class="step"><b>Surf and earn</b>Open the viewer. Each site stays on screen for at least 15 seconds, then you click the matching picture to prove you are human. You earn credits.</div>
+      <div class="step"><b>Get visits</b>Your credits pay for visits to your own site. Every member who surfs can land on it.</div>
+      <div class="step"><b>Invite friends</b>Share your invite link. You earn 1 credit every time someone you invited views 10 sites.</div>
+    </div>
+  </div></section>
+
+  <section class="block" style="padding-top:0"><div class="wrap">
+    <h2>What a visit costs</h2>
+    <table class="cost">
+      <tr><th>Your setting</th><th>Credits per visit you receive</th></tr>
+      <tr><td>15 seconds (default)</td><td>1 credit</td></tr>
+      <tr><td>30 seconds</td><td>2 credits</td></tr>
+      <tr><td>45 seconds</td><td>3 credits</td></tr>
+      <tr><td>60 seconds</td><td>4 credits</td></tr>
+      <tr><td>Unique visits only (each member sees your site once)</td><td>× 2</td></tr>
+    </table>
+    <p class="muted">When you surf, you earn 1 credit for every 15 seconds a site stays on your screen. Longer sites pay you more. Every 10 sites, a bonus page gives you extra credits, and the bonus grows all day.</p>
+  </div></section>
+
+
+</main>
+
+<main id="dash" class="wrap" hidden style="padding-top:28px">
+  <div class="stats">
+    <div class="stat"><div class="n" id="d-credits">0</div><div class="l">credits to assign</div></div>
+    <div class="stat"><div class="n" id="d-today">0</div><div class="l">sites viewed today</div></div>
+    <div class="stat"><div class="n" id="d-received">0</div><div class="l">visits your sites received</div></div>
+  </div>
+  <div class="daily" id="d-daily" hidden>
+    <div><b id="d-daily-t">Daily bonus</b><p id="d-daily-s">Come back every day: the bonus grows up to +7 credits.</p></div>
+    <button class="btn" type="button" id="d-daily-go">Claim</button>
+  </div>
+  <div class="surfcta"><div><b style="font-size:1.15rem">Ready to earn credits?</b><p>Each site stays 15 seconds or more, then click the matching picture.</p></div><a class="btn" href="surf.html">Start surfing</a></div>
+
+  <div class="card">
+    <h2 style="margin-top:0">My sites</h2>
+    <div id="d-sites"></div>
+    <p class="muted" id="d-none">You have not added a site yet. Add one below to start getting visits.</p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">Add a site</h2>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="m-url" aria-selected="true">My website</button>
+      <button type="button" role="tab" id="m-page" aria-selected="false">Create an offer page</button>
+    </div>
+    <form id="f-add" novalidate>
+      <label for="s-url">Address (starting with https://)</label>
+      <input type="url" id="s-url" placeholder="https://yoursite.com/offer" required>
+    </form>
+    <form id="f-page" hidden novalidate>
+      <p class="muted" style="margin-top:0">No website, or your site refuses to be shown? We host a simple page for your offer. Each new page is checked by our team before members see it.</p>
+      <label for="g-link">Link of your offer (the button opens it)</label>
+      <input type="url" id="g-link" placeholder="https://..." required>
+      <label for="g-about">Your offer in a sentence or two</label>
+      <textarea id="g-about" rows="2" maxlength="600" placeholder="Example: a free online course to learn Excel in 7 days"></textarea>
+      <p><button class="btn small light" type="button" id="g-ai">Write my page with AI</button> <span class="muted" id="g-ai-msg"></span></p>
+      <label for="g-head">Headline</label>
+      <input type="text" id="g-head" maxlength="80">
+      <label for="g-body">Text</label>
+      <textarea id="g-body" rows="4" maxlength="600"></textarea>
+      <label for="g-btn">Button text</label>
+      <input type="text" id="g-btn" maxlength="32" placeholder="Learn more">
+    </form>
+    <label for="s-sec">Time on screen</label>
+    <select id="s-sec"><option value="15">15 seconds</option><option value="30">30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option></select>
+    <label class="check"><input type="checkbox" id="s-uq"> <span>Unique visits only: each member sees it once (costs twice as much)</span></label>
+    <p class="muted" id="s-cost">Each visit will cost you 1 credit.</p>
+    <button class="btn" type="button" id="s-go">Add my site</button>
+    <p class="msg" id="s-msg" role="status" hidden></p>
+    <p class="muted">We check that your site can be shown in the viewer. Some sites (Google, YouTube, Facebook...) refuse it. Adult, gambling and illegal content is not allowed.</p>
+  </div>
+
+  <div class="card refcard">
+    <h2 style="margin-top:0">Invite friends, earn credits</h2>
+    <p class="muted" style="margin-top:0">Each time someone you invited views 10 sites, you get 1 free credit. For as long as they surf.</p>
+    <div class="refstats">
+      <div><div class="n" id="d-refs">0</div><div class="l">friends joined</div></div>
+      <div><div class="n" id="d-refearn">0</div><div class="l">credits earned</div></div>
+    </div>
+    <label for="d-ref">Your invite link</label>
+    <div class="refrow"><input type="url" id="d-ref" readonly onclick="this.select()"><button class="btn" type="button" id="d-copy">Copy</button></div>
+    <p class="msg ok" id="d-copied" hidden>Link copied. Share it on your blog, social pages or with friends.</p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">My account</h2>
+    <p class="muted" id="d-email"></p>
+    <details><summary>Delete my account</summary>
+      <p class="muted">This deletes your account, your sites and your credits for good.</p>
+      <label for="x-conf">Type DELETE to confirm</label>
+      <input type="text" id="x-conf" autocomplete="off" style="width:100%;padding:12px;border:1px solid #c3cbdb;border-radius:10px;font:inherit">
+      <p><button class="btn light" id="x-go" type="button">Delete my account</button></p>
+      <p class="msg err" id="x-msg" hidden></p>
+    </details>
+  </div>
+</main>
+
+<div class="jdj-badge"><style>.jdj-badge{position:relative;display:flex;justify-content:center;padding:22px 16px 18px;font:400 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif}.jdj-badge *{box-sizing:border-box}.jdj-pill{display:inline-flex;align-items:center;gap:8px;background:#14161B;color:#fff!important;text-decoration:none!important;font:700 13px/1 system-ui,-apple-system,sans-serif;padding:9px 14px 9px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,22,27,.18)}.jdj-pill b{display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:#2F5BEA;font-size:11px;color:#fff}.jdj-pop{position:absolute;left:50%;bottom:calc(100% - 14px);transform:translate(-50%,6px);width:min(600px,94vw);max-height:70vh;overflow:auto;background:#fff;color:#14161B;border:1px solid #E4E7EE;border-radius:18px;box-shadow:0 18px 50px rgba(20,22,27,.22);padding:16px 16px 12px;opacity:0;visibility:hidden;transition:opacity .15s,transform .15s,visibility .15s;z-index:2147483000;text-align:left}.jdj-badge:hover .jdj-pop,.jdj-badge:focus-within .jdj-pop{opacity:1;visibility:visible;transform:translate(-50%,0)}.jdj-pop h3{margin:0 0 8px;font:700 12.5px/1.2 system-ui,-apple-system,sans-serif;color:#5B6170;letter-spacing:0}.jdj-g{display:grid;gap:4px;margin:0 0 12px;padding:0;list-style:none}.jdj-ga{grid-template-columns:repeat(5,1fr)}.jdj-gs{grid-template-columns:repeat(3,1fr)}.jdj-g a{display:flex;align-items:center;gap:8px;padding:6px;border-radius:10px;color:#14161B!important;text-decoration:none!important;font:600 13px/1.2 system-ui,-apple-system,sans-serif}.jdj-g a:hover,.jdj-g a:focus{background:#F1F3F8}.jdj-ga a{flex-direction:column;text-align:center;font-size:12px}.jdj-g img{width:28px;height:28px;border-radius:8px;flex:none;margin:0;border:0}.jdj-ga img{width:44px;height:44px;border-radius:11px}.jdj-all{display:block;text-align:center;font:700 13px/1 system-ui,-apple-system,sans-serif;color:#2F5BEA!important;text-decoration:none!important;padding:6px}@media (max-width:520px){.jdj-ga{grid-template-columns:repeat(3,1fr)}.jdj-gs{grid-template-columns:repeat(2,1fr)}}@media (prefers-reduced-motion:reduce){.jdj-pop{transition:none}}</style><a class="jdj-pill" href="https://jeremstyke.github.io/jdjweb/en/" title="JDJWeb: all our apps and websites"><b>J</b>JDJ<span style="color:#8FA8FF;margin-left:-6px">Web</span></a><div class="jdj-pop"><h3>iPhone and iPad apps</h3><ul class="jdj-g jdj-ga"><li><a href="https://jeremstyke.github.io/apps/en/cvlibre/"><img src="https://jeremstyke.github.io/apps/cvlibre/icon-96.png" alt="" loading="lazy" width="44" height="44">CVLibre</a></li><li><a href="https://jeremstyke.github.io/apps/en/quioffreaqui/"><img src="https://jeremstyke.github.io/apps/quioffreaqui/icon-96.png" alt="" loading="lazy" width="44" height="44">Qui offre à qui</a></li><li><a href="https://jeremstyke.github.io/apps/en/qrcodepanda/"><img src="https://jeremstyke.github.io/apps/qrcodepanda/icon-96.png" alt="" loading="lazy" width="44" height="44">QR Code Panda</a></li><li><a href="https://jeremstyke.github.io/apps/en/jetboxmail/"><img src="https://jeremstyke.github.io/apps/jetboxmail/icon-96.png" alt="" loading="lazy" width="44" height="44">Jetbox Mail</a></li><li><a href="https://jeremstyke.github.io/apps/en/dailyblocks/"><img src="https://jeremstyke.github.io/apps/dailyblocks/icon-96.png" alt="" loading="lazy" width="44" height="44">Daily Blocks</a></li></ul><h3>Websites</h3><ul class="jdj-g jdj-gs"><li><a href="https://cvlibre.com/"><img src="https://jeremstyke.github.io/jdjweb/logos/cvlibre.png" alt="" loading="lazy" width="28" height="28">CVLibre</a></li><li><a href="https://qui-offre-a-qui.fr/"><img src="https://jeremstyke.github.io/jdjweb/logos/qoaq.png" alt="" loading="lazy" width="28" height="28">Qui offre à qui</a></li><li><a href="https://jeremstyke.github.io/jdjweb/pdfdemarches/"><img src="https://jeremstyke.github.io/jdjweb/logos/demarches.png" alt="" loading="lazy" width="28" height="28">PDF Démarches</a></li><li><a href="https://jeremstyke.github.io/jdjweb/qrcodepanda/"><img src="https://jeremstyke.github.io/jdjweb/logos/qr.png" alt="" loading="lazy" width="28" height="28">QR Code Panda</a></li><li><a href="https://jeremstyke.github.io/jdjweb/notecork/"><img src="https://jeremstyke.github.io/jdjweb/logos/notecork.png" alt="" loading="lazy" width="28" height="28">NoteCork</a></li><li><a href="https://jetboxmail.com/"><img src="https://jeremstyke.github.io/jdjweb/logos/jetbox.png" alt="" loading="lazy" width="28" height="28">Jetbox Mail</a></li><li><a href="https://hoplien.fr/"><img src="https://jeremstyke.github.io/jdjweb/logos/hoplien.png" alt="" loading="lazy" width="28" height="28">Hoplien</a></li><li><a href="https://jeremstyke.github.io/jdjweb/surfswap/"><img src="https://jeremstyke.github.io/jdjweb/logos/surfswap.png" alt="" loading="lazy" width="28" height="28">SurfSwap</a></li><li><a href="https://jeremstyke.github.io/jdjweb/lesoiseauxdujardin/"><img src="https://jeremstyke.github.io/jdjweb/logos/oiseaux.png" alt="" loading="lazy" width="28" height="28">Les oiseaux du jardin</a></li><li><a href="https://jeremstyke.github.io/jdjweb/malistebebe/"><img src="https://jeremstyke.github.io/jdjweb/logos/bebe.png" alt="" loading="lazy" width="28" height="28">Ma liste bébé</a></li><li><a href="https://jeremstyke.github.io/jdjweb/malistemariage/"><img src="https://jeremstyke.github.io/jdjweb/logos/mariage.png" alt="" loading="lazy" width="28" height="28">Ma liste mariage</a></li><li><a href="https://jeremstyke.github.io/jdjweb/vieillirchezsoi/"><img src="https://jeremstyke.github.io/jdjweb/logos/vieillir.png" alt="" loading="lazy" width="28" height="28">Vieillir chez soi</a></li></ul><a class="jdj-all" href="https://jeremstyke.github.io/jdjweb/en/">See everything on JDJWeb</a></div><!--/jdj-badge--></div><footer class="foot"><div class="wrap"><a href="guides/">Guides</a> <a href="rules.html">Rules and privacy</a></div></footer>
+
+<script src="assets/api.js?v=2"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  var q = new URLSearchParams(location.search);
+  try { if (q.get("ref")) localStorage.setItem("surfswap.ref", q.get("ref")); } catch (e) {}
+  $("f-auth").onsubmit = function (e) {
+    e.preventDefault();
+    var m = $("a-msg"); m.hidden = true;
+    if (!$("a-rules").checked) { m.textContent = "Please accept the rules to continue."; m.hidden = false; return; }
+    var ref; try { ref = localStorage.getItem("surfswap.ref") || undefined; } catch (e2) {}
+    $("a-go").disabled = true;
+    HL.call("send_code", { email: $("a-email").value, ref: ref }).then(function (j) {
+      $("a-go").disabled = false;
+      if (j.ok) { $("a-to").textContent = $("a-email").value.trim(); $("f-auth").hidden = true; $("a-sent").hidden = false; $("a-code").value = ""; $("a-code").focus(); }
+      else { m.textContent = j.error || "Something went wrong. Try again."; m.hidden = false; }
+    });
+  };
+  $("a-sent").onsubmit = function (e) {
+    e.preventDefault();
+    var m = $("c-msg"); m.hidden = true; $("a-ok").disabled = true;
+    HL.call("use_code", { email: $("a-email").value, code: $("a-code").value }).then(function (j) {
+      $("a-ok").disabled = false;
+      if (j.token) { try { window.ssHit && window.ssHit("connexion"); } catch (e3) {} HL.setTok(j.token); try { localStorage.removeItem("surfswap.ref"); } catch (e2) {} load(); window.scrollTo(0, 0); }
+      else { m.textContent = j.error || "This code did not work."; m.hidden = false; }
+    });
+  };
+  $("a-code").oninput = function () { this.value = this.value.replace(/\D/g, "").slice(0, 6); if (this.value.length === 6) $("a-sent").requestSubmit(); };
+  $("a-again").onclick = function () { $("a-sent").hidden = true; $("f-auth").hidden = false; $("a-email").focus(); };
+  function costOf(sec, uq) { return (sec / 15) * (uq ? 2 : 1); }
+  function plural(n) { return n + " credit" + (n > 1 ? "s" : ""); }
+  function updCost() { $("s-cost").textContent = "Each visit will cost you " + plural(costOf(+$("s-sec").value, $("s-uq").checked)) + "."; }
+  $("s-sec").onchange = updCost; $("s-uq").onchange = updCost;
+  function render(me) {
+    $("landing").hidden = true; $("dash").hidden = false; $("nav-login").hidden = true; $("nav-out").hidden = false;
+    $("d-credits").textContent = (+me.credits).toLocaleString("en-US");
+    $("d-today").textContent = me.views_today + " / " + me.cap;
+    var rec = 0; (me.sites || []).forEach(function (s) { rec += s.views_received; });
+    $("d-received").textContent = rec;
+    $("d-email").textContent = "Logged in as " + me.email;
+    $("d-ref").value = "https://jeremstyke.github.io/jdjweb/surfswap/?ref=" + me.id;
+    $("d-refs").textContent = me.referrals || 0;
+    $("d-refearn").textContent = me.ref_earned || 0;
+    $("d-daily").hidden = !me.daily;
+    if (me.daily) { $("d-daily-t").textContent = "Daily bonus: +" + me.daily_next + " credit" + (me.daily_next > 1 ? "s" : ""); $("d-daily-go").textContent = "Claim +" + me.daily_next; }
+    STATS = me.stats || {};
+    $("d-none").hidden = (me.sites || []).length > 0;
+    var LBL = { active: "Showing", paused: "Paused", banned: "Blocked", pending: "Waiting for review" };
+    $("d-sites").innerHTML = (me.sites || []).map(function (s) {
+      var st = s.status === "active" ? "" : s.status === "pending" ? "paused" : s.status, pg = s.kind === "page";
+      var editor = pg
+        ? '<form class="o-form" hidden><label>Link of your offer</label><input type="url" class="o-link" value="' + esc(s.btn_url) + '"><label>Headline</label><input type="text" class="o-head" maxlength="80" value="' + esc(s.headline) + '"><label>Text</label><textarea class="o-body" rows="4" maxlength="600">' + esc(s.body) + '</textarea><label>Button text</label><input type="text" class="o-btn" maxlength="32" value="' + esc(s.btn_text) + '"><p class="muted">After a change, the page is checked again before members see it.</p><div class="row" style="margin-top:8px"><button class="btn small" type="submit">Save</button><button class="btn small light o-cancel" type="button">Cancel</button></div><p class="msg err o-msg" hidden></p></form>'
+        : '<form class="o-form" hidden><label>New address</label><input type="url" class="o-url" value="' + esc(s.url) + '"><div class="row" style="margin-top:8px"><button class="btn small" type="submit">Save</button><button class="btn small light o-cancel" type="button">Cancel</button></div><p class="msg err o-msg" hidden></p></form>';
+      return '<div class="site" data-id="' + esc(s.id) + '" data-kind="' + (pg ? "page" : "url") + '"><div class="row"><span class="t">' + esc(s.title || s.url) + '</span><span class="pill ' + st + '">' + (LBL[s.status] || s.status) + '</span>' + (pg ? '<span class="pill" style="background:#eef1f7;color:#4a5672">Offer page</span>' : '') + '</div>' +
+        '<div class="u">' + esc(pg ? s.btn_url : s.url) + '</div>' + statsHtml(s.id) + '<div class="muted">' + s.views_received + ' visits received' + (s.reports ? ' · ' + s.reports + ' reports' : '') + ' · ' + plural(costOf(s.seconds, s.unique_only)) + ' per visit</div>' +
+        (s.status === "banned" ? '' : '<div class="row"><select class="o-sec" aria-label="Time on screen">' + [15, 30, 45, 60].map(function (n) { return '<option value="' + n + '"' + (n === s.seconds ? " selected" : "") + '>' + n + ' s</option>'; }).join("") + '</select>' +
+        '<label class="check" style="margin:0"><input type="checkbox" class="o-uq"' + (s.unique_only ? " checked" : "") + '> <span>Unique visits</span></label>' +
+        (s.status === "pending" ? '' : '<button class="btn small light o-st" type="button">' + (s.status === "active" ? "Pause" : "Resume") + '</button>') +
+        '<button class="btn small light o-edit" type="button">Edit</button><button class="btn small light o-del" type="button">Remove</button></div>' + editor) + '</div>';
+    }).join("");
+    [].forEach.call(document.querySelectorAll("#d-sites .site"), function (el) {
+      var id = el.dataset.id, sec = el.querySelector(".o-sec"), uq = el.querySelector(".o-uq"), pg = el.dataset.kind === "page";
+      if (!sec) return;
+      var save = function () { HL.call("site_options", { id: id, seconds: +sec.value, unique: uq.checked }).then(load); };
+      sec.onchange = save; uq.onchange = save;
+      var stb = el.querySelector(".o-st");
+      if (stb) stb.onclick = function () { HL.call("site_status", { id: id, status: this.textContent === "Pause" ? "paused" : "active" }).then(load); };
+      var fm = el.querySelector(".o-form");
+      el.querySelector(".o-edit").onclick = function () { fm.hidden = false; };
+      el.querySelector(".o-cancel").onclick = function () { fm.hidden = true; };
+      fm.onsubmit = function (ev) {
+        ev.preventDefault(); var om = fm.querySelector(".o-msg"); om.className = "msg o-msg"; om.textContent = "Saving..."; om.hidden = false;
+        var req = pg ? HL.call("edit_page", { id: id, link: fm.querySelector(".o-link").value, headline: fm.querySelector(".o-head").value, body: fm.querySelector(".o-body").value, btn_text: fm.querySelector(".o-btn").value })
+          : HL.call("edit_site", { id: id, url: fm.querySelector(".o-url").value });
+        req.then(function (j) { if (j.ok) load(); else { om.className = "msg err o-msg"; om.textContent = j.error || "Could not save."; } });
+      };
+      el.querySelector(".o-del").onclick = function () { if (confirm("Remove this from SurfSwap? Its credits come back to your account.")) HL.call("delete_site", { id: id }).then(load); };
+    });
+    siteCredits(me);
+  }
+  // 27 déc 2026 : chaque membre choisit combien de crédits il met sur chacun de ses sites (comme EasyHits4U)
+  function OF(action, data) {
+    return fetch("https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/hitloop-offers", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(Object.assign({ action: action, t: HL.tok() }, data || {})) })
+      .then(function (r) { return r.json(); }).catch(function () { return { error: "Network problem. Try again." }; });
+  }
+  function siteCredits(me) {
+    OF("site_credits").then(function (j) {
+      if (!j.sites) return;
+      var by = {}; j.sites.forEach(function (x) { by[x.id] = x.assigned; });
+      $("d-credits").textContent = Math.floor(j.credits).toLocaleString("en-US");
+      [].forEach.call(document.querySelectorAll("#d-sites .site"), function (el) {
+        var id = el.dataset.id, s = (me.sites || []).filter(function (x) { return x.id === id; })[0];
+        if (!s || s.status === "banned") return;
+        var a = Math.floor(by[id] || 0), c = costOf(s.seconds, s.unique_only), visits = Math.floor(a / c);
+        var box = document.createElement("div"); box.className = "credbox";
+        box.innerHTML = '<div class="credtop"><div><b>' + a.toLocaleString("en-US") + '</b> credits on this site</div><div class="muted">' + (a < c ? '<span class="warn">Not shown to members: add credits</span>' : 'About ' + visits.toLocaleString("en-US") + ' visit' + (visits > 1 ? "s" : "") + ' left') + '</div></div>' +
+          '<div class="credrow"><input type="number" class="c-n" min="1" step="1" inputmode="numeric" placeholder="Credits" aria-label="Number of credits"><button class="btn small c-add" type="button">Assign</button><button class="btn small light c-back" type="button">Take back</button></div>' +
+          '<p class="msg c-msg" hidden></p>';
+        el.insertBefore(box, el.querySelector(".row:last-of-type") || null);
+        var inp = box.querySelector(".c-n"), msg = box.querySelector(".c-msg");
+        function go(sign) {
+          var n = Math.floor(+inp.value);
+          if (!(n > 0)) { msg.className = "msg err c-msg"; msg.textContent = "Enter a number of credits."; msg.hidden = false; inp.focus(); return; }
+          msg.className = "msg c-msg"; msg.textContent = "Saving..."; msg.hidden = false;
+          OF("assign", { id: id, amount: sign * n }).then(function (r) {
+            if (r.ok) load(); else { msg.className = "msg err c-msg"; msg.textContent = r.error || "Could not update the credits."; }
+          });
+        }
+        box.querySelector(".c-add").onclick = function () { go(1); };
+        box.querySelector(".c-back").onclick = function () { go(-1); };
+      });
+    });
+  }
+  var STATS = {};
+  HL.call("spots").then(function (j) {
+    if (j.left > 0) { $("l-cred").textContent = j.credits + " free credits"; $("l-launch").textContent = "Launch offer: the first " + j.total + " members get " + j.credits + " free credits instead of 10. " + j.left + " spots left."; $("l-launch").hidden = false; }
+  });
+  function statsHtml(id) {
+    var m = STATS[id] || {}, bars = "", t = 0, w = 0, mo = 0, max = 1, days = [];
+    for (var i = 29; i >= 0; i--) { var d = new Date(Date.now() - i * 864e5).toISOString().slice(0, 10), n = m[d] || 0; days.push([d, n]); if (n > max) max = n; }
+    days.forEach(function (x, i) { mo += x[1]; if (i >= 23) w += x[1]; if (i === 29) t = x[1]; bars += '<i style="height:' + Math.max(2, Math.round(36 * x[1] / max)) + 'px" title="' + x[0] + ': ' + x[1] + ' visits"></i>'; });
+    return '<div class="spark" aria-label="Visits over the last 30 days">' + bars + '</div><div class="muted">Visits today <b>' + t + '</b> · 7 days <b>' + w + '</b> · 30 days <b>' + mo + '</b></div>';
+  }
+  function load() {
+    if (!HL.tok()) return;
+    HL.call("me").then(function (j) { if (j.email) render(j); });
+  }
+  var addMode = "url";
+  function setAdd(m) {
+    addMode = m; $("m-url").setAttribute("aria-selected", m === "url"); $("m-page").setAttribute("aria-selected", m === "page");
+    $("f-add").hidden = m !== "url"; $("f-page").hidden = m !== "page"; $("s-go").textContent = m === "url" ? "Add my site" : "Send my page for review"; $("s-msg").hidden = true;
+  }
+  $("f-add").onsubmit = function (e) { e.preventDefault(); $("s-go").click(); };
+  $("f-page").onsubmit = function (e) { e.preventDefault(); };
+  $("m-url").onclick = function () { setAdd("url"); };
+  $("m-page").onclick = function () { setAdd("page"); };
+  $("g-ai").onclick = function () {
+    var b = this, m = $("g-ai-msg"); b.disabled = true; m.textContent = "Writing...";
+    HL.call("ai_page", { about: $("g-about").value, link: $("g-link").value }).then(function (j) {
+      b.disabled = false;
+      if (j.headline) { $("g-head").value = j.headline; $("g-body").value = j.body; $("g-btn").value = j.button; m.textContent = "Done. Check it and change what you want. " + (j.left > 0 ? j.left + " AI tries left today." : "No AI tries left today."); }
+      else m.textContent = j.error || "The AI writer did not answer.";
+    });
+  };
+  $("s-go").onclick = function () {
+    var m = $("s-msg"); m.hidden = false; m.className = "msg"; m.textContent = addMode === "url" ? "Checking your site..." : "Saving your page...";
+    $("s-go").disabled = true;
+    var req = addMode === "url" ? HL.call("add_site", { url: $("s-url").value, seconds: +$("s-sec").value, unique: $("s-uq").checked })
+      : HL.call("add_page", { link: $("g-link").value, headline: $("g-head").value, body: $("g-body").value, btn_text: $("g-btn").value, seconds: +$("s-sec").value, unique: $("s-uq").checked });
+    req.then(function (j) {
+      $("s-go").disabled = false;
+      if (j.ok) {
+        m.className = "msg ok";
+        m.textContent = addMode === "url" ? "Your site is added. Members will start seeing it." : "Your page is sent. Members will see it once our team has checked it, usually within a day.";
+        ["s-url", "g-link", "g-about", "g-head", "g-body", "g-btn"].forEach(function (k) { $(k).value = ""; }); load();
+      } else { m.className = "msg err"; m.textContent = j.error || "Could not add it."; }
+    });
+  };
+  $("d-daily-go").onclick = function () {
+    var b = this; b.disabled = true;
+    HL.call("daily").then(function (j) {
+      b.disabled = false;
+      if (j.ok) { $("d-daily-t").textContent = "+" + j.amount + " credits added. Day " + j.streak + " in a row!"; $("d-daily-s").textContent = "Come back tomorrow for +" + Math.min(j.streak + 1, 7) + "."; b.hidden = true; $("d-credits").textContent = (+j.credits).toLocaleString("en-US"); }
+      else load();
+    });
+  };
+  $("d-copy").onclick = function () {
+    var v = $("d-ref").value, done = function () { $("d-copied").hidden = false; };
+    if (navigator.clipboard) navigator.clipboard.writeText(v).then(done, function () { $("d-ref").select(); document.execCommand("copy"); done(); });
+    else { $("d-ref").select(); document.execCommand("copy"); done(); }
+  };
+
+  $("nav-out").onclick = function () { HL.call("logout").then(function () { HL.setTok(""); location.href = "./"; }); };
+  $("x-go").onclick = function () {
+    if (!confirm("Delete your account for good?")) return;
+    HL.call("delete_account", { confirm: $("x-conf").value.trim() }).then(function (j) {
+      if (j.ok) { HL.setTok(""); location.href = "./"; } else { $("x-msg").textContent = j.error || "Could not delete the account."; $("x-msg").hidden = false; }
+    });
+  };
+  load();
+})();
+</script>
+<div id="pwa-tip" class="pwatip" hidden><span>📲 Install SurfSwap on your phone: tap <b>Share</b>, then <b>Add to Home Screen</b>.</span><button type="button" aria-label="Close" onclick="this.parentNode.hidden=true;try{localStorage.setItem('ss.pwa','1')}catch(e){}">✕</button></div>
+<script>(function(){try{var ios=/iphone|ipad|ipod/i.test(navigator.userAgent),st=window.navigator.standalone||matchMedia("(display-mode: standalone)").matches;if(ios&&!st&&!localStorage.getItem("ss.pwa"))document.getElementById("pwa-tip").hidden=false}catch(e){}})();</script>
+<script>(function(){try{if(navigator.webdriver||/bot|crawl|spider/i.test(navigator.userAgent))return;var m=location.search.match(/[?&]src=([a-z0-9-]{1,30})/i);if(m)sessionStorage.setItem("ss_src",m[1]);var src=m?m[1]:sessionStorage.getItem("ss_src"),r=document.referrer?(document.referrer.indexOf(location.host)>-1?"interne":document.referrer.split("/")[2]||""):"";var vid=localStorage.getItem("ss_vid");if(!vid){vid=Math.random().toString(36).slice(2,12);localStorage.setItem("ss_vid",vid)}var K="sb_publishable_7aA-njoU5fU2ialO0ExwQQ_REHjAEIe";window.ssHit=function(kind,target){fetch("https://txvrlvcxfnylnrpdrxtt.supabase.co/rest/v1/vcs_hits",{method:"POST",keepalive:true,headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({site:"surfswap",kind:kind,path:location.pathname,ref:((src?"src:"+src+" ":"")+r).slice(0,290),dev:/Mobi|iPhone|Android/i.test(navigator.userAgent)?"mobile":"desktop",vid:vid,target:(target||"").slice(0,290)})}).catch(function(){})};ssHit("view")}catch(e){}})();</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});</script>
+<script>(function(){var ev=null,b=document.getElementById("inst-btn"),h=document.getElementById("inst-help");if(!b)return;var ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),and=/android/i.test(ua),st=window.navigator.standalone||matchMedia("(display-mode: standalone)").matches;
+if(st){b.hidden=true;h.hidden=false;h.textContent="You are using the SurfSwap app.";}
+addEventListener("beforeinstallprompt",function(e){e.preventDefault();ev=e;});
+addEventListener("appinstalled",function(){try{window.ssHit&&ssHit("pwa_installee")}catch(x){}h.hidden=false;h.textContent="SurfSwap is installed. Open it from your home screen or desktop.";b.hidden=true;});
+function help(){h.hidden=false;h.innerHTML=ios?(/CriOS|FxiOS|EdgiOS/.test(ua)?"On iPhone, open this page in <b>Safari</b>, tap <b>Share</b>, then <b>Add to Home Screen</b>.":"On iPhone: tap <b>Share</b> (the square with an arrow), then <b>Add to Home Screen</b>."):and?"On Android: open the browser menu (three dots), then tap <b>Install app</b> or <b>Add to Home screen</b>.":"On PC: in Chrome or Edge, click the install icon at the right of the address bar, or open the menu and choose <b>Install SurfSwap</b>.";}
+b.onclick=function(){if(ev){ev.prompt();ev.userChoice.then(function(){ev=null;});}else help();};
+if(/[?&]install=1/.test(location.search)&&!st){setTimeout(function(){document.getElementById("install").scrollIntoView({block:"center"});if(!ev)help();},600);}})();</script>
+</body>
+</html>

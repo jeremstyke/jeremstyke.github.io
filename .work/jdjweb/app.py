@@ -25,12 +25,12 @@ def main(dest):
         return t
     # vitrine (accueil FR et EN) et logos
     for rel in ('index.html', 'en/index.html'):
-        t = open(os.path.join('jdjweb', rel), encoding='utf-8').read()
+        t = open(os.path.join(ICI, 'vitrine', rel), encoding='utf-8').read()   # sources de la vitrine (jdjweb/ ne contient plus que des renvois)
         os.makedirs(os.path.dirname(os.path.join(dest, rel)) or dest, exist_ok=True)
         open(os.path.join(dest, rel), 'w', encoding='utf-8').write(reecrit(t))
     shutil.copytree('jdjweb/logos', os.path.join(dest, 'logos'))
-    # SurfSwap (copie fixe dans jdjweb/surfswap)
-    shutil.copytree('jdjweb/surfswap', os.path.join(dest, 'surfswap'))
+    # SurfSwap (copie fixe dans .work/jdjweb/surfswap-src)
+    shutil.copytree(os.path.join(ICI, 'surfswap-src'), os.path.join(dest, 'surfswap'))
     sys.path.insert(0, ICI)
     os.environ.update(JDJ_HOST=HOST, JDJ_PREFIX='')
     import guides
