@@ -124,6 +124,7 @@ def bloc(liste, en, host):
 
 
 CSS = '''<style id="jdj-plus">
+.sl.ext{grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))}.sl.ext .go{white-space:nowrap}
 .arl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .art{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;color:var(--ink)}
 .art .ai{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;background:color-mix(in srgb,var(--c) 14%,var(--card))}
@@ -189,14 +190,97 @@ setTimeout(function(){els.forEach(function(e){e.classList.add('on')})},6000);
 })();</script>'''
 
 
+def extensions(en, host):
+    # 28 déc 2026 (Jeremy) : ses extensions Chrome sur la vitrine
+    E = [('#2F7DF6', 'CleanTab - Browser Cleaner', 'cleantab',
+          'https://chromewebstore.google.com/detail/cleantab-browser-cleaner/eghdcennpmcmcdjkdnbggkeikkikdhod',
+          'Clean your browsing data in one click.' if en else 'Nettoie les données de navigation en un clic.', 'EN'),
+         ('#2852B8', 'Jetbox Mail', 'jetbox',
+          'https://chromewebstore.google.com/detail/adgoombmenkgkbgmiepihfhfepmkplok',
+          'A disposable email address from your browser.' if en else 'Une adresse mail jetable depuis ton navigateur.', 'EN')]
+    go = 'Install' if en else 'Installer'
+    li = ''.join('<a style="--c:%s" href="%s"><img class="lo" src="%s/logos/%s.png" alt="" width="44" height="44"><span class="tx2"><span class="n">%s</span>'
+                 '<span class="d">%s</span><span class="lg"><i>%s</i></span></span><span class="go">%s</span></a>' % (c, u, host, lo, html.escape(n), html.escape(d), lg, go)
+                 for c, n, lo, u, d, lg in E)
+    return ('<!--jdj-ext--><section class="sec" id="extensions"><h2>%s</h2><p class="s">%s</p><div class="sl ext">%s</div></section><!--/jdj-ext-->'
+            % ('Chrome extensions' if en else 'Extensions Chrome', 'Free, for Chrome and Edge.' if en else 'Gratuites, pour Chrome et Edge.', li))
+
+
+def stats(en, host):
+    # 28 déc 2026 (Jeremy) : « un truc stats en bas, par site et par appli, très clair ». Chiffres des 30 derniers jours,
+    # lus en direct par les fonctions publiques jdj_stats (aucune donnée personnelle). Un chiffre sous 10 n'est pas affiché.
+    T = ('JDJWeb in numbers', 'The last 30 days, updated live.', 'visits on our websites', 'Websites', 'Visits in 30 days', 'Apps') if en else \
+        ('JDJWeb en chiffres', 'Les 30 derniers jours, mis à jour en direct.', 'visites sur nos sites', 'Sites', 'Visites sur 30 jours', 'Applis')
+    return ('<!--jdj-stats--><section class="sec jst" id="chiffres" hidden><h2>%s</h2><p class="s">%s</p>'
+            '<div class="jst-tot"><b id="jst-tot">0</b><span>%s</span></div>'
+            '<div class="jst-grid"><div class="jst-box"><h3>%s</h3><p class="jst-k">%s</p><ol class="jst-bars" id="jst-sites"></ol></div>'
+            '<div class="jst-box"><h3>%s</h3><div class="jst-apps" id="jst-apps"></div></div></div></section><!--/jdj-stats-->') % T
+
+
+STATS_JS = r"""<script id="jdj-stats-js">(function(){
+var EN=document.documentElement.lang==='en',H='https://jdjweb.app',G='https://jeremstyke.github.io';
+var f=new Intl.NumberFormat(EN?'en-US':'fr-FR');
+var SITES={cvlibre:['CVLibre','cvlibre','#2F5BEA','https://cvlibre.com/?src=jdjweb'],qoaq:['Qui offre à qui','qoaq','#1F7A57','https://qui-offre-a-qui.fr/?src=jdjweb'],
+demarches:['PDF Démarches','demarches','#17784A',H+'/pdfdemarches/'],oiseaux:['Les oiseaux du jardin','oiseaux','#3F7D3A',H+'/lesoiseauxdujardin/'],
+jetbox:['Jetbox Mail','jetbox','#2852B8',H+'/jetboxmail/'],qrcode:['QR Code Panda','qr','#2D3FD3',H+'/qrcodepanda/'],vieillir:['Vieillir chez soi','vieillir','#2F7D8C',H+'/vieillirchezsoi/'],
+bebe:['Ma liste bébé','bebe','#D9668A',H+'/malistebebe/'],hop:['Hoplien','hoplien','#2F4BFF',H+'/hoplien/'],mariage:['Ma liste mariage','mariage','#B0814F',H+'/malistemariage/'],
+surfswap:['SurfSwap','surfswap','#6B46C1',H+'/surfswap/'],notecork:['NoteCork','notecork','#B07A2A',H+'/notecork/']};
+function rpc(u,k){return fetch(u+'/rest/v1/rpc/jdj_stats',{method:'POST',headers:{apikey:k,Authorization:'Bearer '+k,'Content-Type':'application/json'},body:'{}'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
+Promise.all([rpc('https://txvrlvcxfnylnrpdrxtt.supabase.co','sb_publishable_7aA-njoU5fU2ialO0ExwQQ_REHjAEIe'),rpc('https://zltqrnflowxkycrjmhbx.supabase.co','sb_publishable_KVXGhm7oHvaymjzOZyfp6A_03X6EcXr')]).then(function(r){
+ var a=r[0]||{},c=r[1]||{},s=Object.assign({},a.sites||{});if(c.visites)s.cvlibre=+c.visites;
+ var L=Object.keys(s).filter(function(k){return SITES[k]&&+s[k]>=10}).map(function(k){return [k,+s[k]]}).sort(function(x,y){return y[1]-x[1]});
+ if(!L.length)return;
+ var tot=L.reduce(function(t,x){return t+x[1]},0),max=L[0][1];
+ document.getElementById('jst-sites').innerHTML=L.map(function(x){var m=SITES[x[0]];return '<li style="--c:'+m[2]+';--w:'+Math.max(4,Math.round(x[1]/max*100))+'%"><a href="'+m[3]+'"><img src="'+H+'/logos/'+m[1]+'.png" alt="" width="28" height="28"><span class="jn">'+m[0]+'</span><span class="jb"><i></i></span><b>'+f.format(x[1])+'</b></a></li>'}).join('');
+ var APPS=[['cvlibre','CVLibre',c.appli,EN?'app opens':"ouvertures de l'appli"],['quioffreaqui','Qui offre à qui',a.tirages,EN?'gift draws (site and app)':'tirages au sort (site et appli)'],
+  ['jetboxmail','Jetbox Mail',a.mails,EN?'emails received':'e-mails reçus'],['qrcodepanda','QR Code Panda',a.scans,EN?'QR code scans':'scans de QR codes'],['dailyblocks','Daily Blocks',a.parties,EN?'games played':'parties jouées']];
+ document.getElementById('jst-apps').innerHTML=APPS.filter(function(x){return +x[2]>=10}).map(function(x){return '<div class="jst-app"><img src="'+G+'/apps/'+x[0]+'/icon-96.png" alt="" width="48" height="48"><span><b>'+f.format(+x[2])+'</b><em>'+x[3]+'</em><small>'+x[1]+'</small></span></div>'}).join('');
+ var sec=document.getElementById('chiffres');sec.hidden=false;
+ var tb=document.getElementById('jst-tot'),go=function(){var t0=null;function st(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/1400),e=1-Math.pow(1-p,3);tb.textContent=f.format(Math.round(tot*e));if(p<1)requestAnimationFrame(st)}requestAnimationFrame(st);sec.classList.add('vu')};
+ if(!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){tb.textContent=f.format(tot);sec.classList.add('vu');return}
+ var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();go()}},{threshold:.2});io.observe(sec);
+});
+})();</script>"""
+
+STATS_CSS = """<style id="jdj-stats-css">
+.jst-tot{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 0 22px}
+.jst-tot b{font:800 clamp(44px,7vw,68px)/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:#2F5BEA}
+.jst-tot span{font-size:19px;color:var(--muted)}
+.jst-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+.jst-box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 20px 14px}
+.jst-box h3{font-size:20px;margin:0}.jst-k{color:var(--muted);font-size:13.5px;margin:2px 0 12px}
+.jst-bars{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.jst-bars a{display:grid;grid-template-columns:28px minmax(0,150px) 1fr auto;align-items:center;gap:10px;padding:7px 6px;border-radius:12px;text-decoration:none}
+.jst-bars a:hover{background:color-mix(in srgb,var(--c) 8%,transparent)}
+.jst-bars img{border-radius:8px}.jst-bars .jn{font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jst-bars .jb{height:10px;border-radius:99px;background:color-mix(in srgb,var(--c) 12%,transparent);overflow:hidden}
+.jst-bars .jb i{display:block;height:100%;width:0;border-radius:99px;background:var(--c);transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.jst.vu .jst-bars .jb i{width:var(--w)}
+.jst-bars b{font-variant-numeric:tabular-nums;font-size:15px;min-width:52px;text-align:right}
+.jst-apps{display:grid;gap:10px;margin-top:12px}
+.jst-app{display:flex;gap:14px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:16px}
+.jst-app img{border-radius:12px;flex:none}.jst-app span{display:flex;flex-direction:column}
+.jst-app b{font:800 26px/1.05 'Bricolage Grotesque',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.jst-app em{font-style:normal;font-size:14.5px}.jst-app small{color:var(--muted);font-size:12.5px;font-weight:700}
+@media (max-width:820px){.jst-grid{grid-template-columns:1fr}.jst-bars a{grid-template-columns:28px minmax(0,120px) 1fr auto}}
+@media (prefers-reduced-motion:reduce){.jst-bars .jb i{transition:none}}
+</style>"""
+
+
 def appliquer(t, en, arts, host):
+    t = re.sub(r'<!--jdj-ext-->.*?<!--/jdj-ext-->', '', t, flags=re.S)
+    t = re.sub(r'<!--jdj-stats-->.*?<!--/jdj-stats-->', '', t, flags=re.S)
+    t = re.sub(r'<(style|script) id="jdj-stats-(css|js)">.*?</(style|script)>', '', t, flags=re.S)
+    k = t.find('<section class="sec" id="sites"')
+    if k > 0:
+        t = t[:k] + extensions(en, host) + t[k:]
     t = re.sub(r'<!--jdj-arts-->.*?<!--/jdj-arts-->', '', t, flags=re.S)
     t = re.sub(r'<style id="jdj-plus">.*?</style>', '', t, flags=re.S)
     t = re.sub(r'<script id="jdj-plus-js">.*?</script>', '', t, flags=re.S)
     b = bloc(choisir(arts, 'en' if en else 'fr'), en, host)
     i = t.rfind('<footer')
-    if b and i > 0:
-        t = t[:i] + b + t[i:]
-    t = t.replace('</head>', CSS + '</head>', 1)
-    t = t.replace('</body>', JS + '</body>', 1)
+    if i > 0:
+        t = t[:i] + b + stats(en, host) + t[i:]
+    t = t.replace('</head>', CSS + STATS_CSS + '</head>', 1)
+    t = t.replace('</body>', JS + STATS_JS + '</body>', 1)
     return t
