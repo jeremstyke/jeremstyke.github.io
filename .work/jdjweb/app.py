@@ -27,7 +27,18 @@ def main(dest):
     for rel in ('index.html', 'en/index.html'):
         t = open(os.path.join(ICI, 'vitrine', rel), encoding='utf-8').read()   # sources de la vitrine (jdjweb/ ne contient plus que des renvois)
         os.makedirs(os.path.dirname(os.path.join(dest, rel)) or dest, exist_ok=True)
+        # images de partage (28 déc 2026 ; refaites avec vitrine/og_make.py)
+        lg = 'en' if rel.startswith('en/') else 'fr'
+        img = HOST + '/og-%s.jpg' % lg
+        alt = 'JDJWeb : ' + ('simple, useful and free apps and websites' if lg == 'en' else 'des applis et des sites simples, utiles et gratuits')
+        t = re.sub(r'<meta (property|name)="(og:image[^"]*|twitter:[^"]*)"[^>]*>\n?', '', t)
+        tags = ('<meta property="og:image" content="%s">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+                '<meta property="og:image:alt" content="%s">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:image" content="%s">\n') % (img, alt, img)
+        if 'og:url' not in t: tags += '<meta property="og:url" content="%s/%s">\n' % (HOST, 'en/' if lg == 'en' else '')
+        if 'og:type' not in t: tags += '<meta property="og:type" content="website">\n'
+        t = t.replace('</head>', tags + '</head>', 1)
         open(os.path.join(dest, rel), 'w', encoding='utf-8').write(reecrit(t))
+    for lg in ('fr', 'en'): shutil.copy(os.path.join(ICI, 'vitrine', 'og-%s.jpg' % lg), os.path.join(dest, 'og-%s.jpg' % lg))
     shutil.copytree('jdjweb/logos', os.path.join(dest, 'logos'))
     # SurfSwap (copie fixe dans .work/jdjweb/surfswap-src)
     shutil.copytree(os.path.join(ICI, 'surfswap-src'), os.path.join(dest, 'surfswap'))
