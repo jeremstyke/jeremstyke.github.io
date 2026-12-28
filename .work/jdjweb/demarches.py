@@ -1,0 +1,84 @@
+# -*- coding: utf-8 -*-
+# 28 déc 2026 (Jeremy) : PDF Démarches déménage sous jeremstyke.github.io/jdjweb/pdfdemarches/.
+# Usage (depuis la racine de jeremstyke.github.io) :
+#   python3 .work/jdjweb/demarches.py build            -> copie .work/demarches/site dans jdjweb/pdfdemarches/ avec les liens réécrits
+#   python3 .work/jdjweb/demarches.py redirect DOCS    -> remplace les pages de l'ancien site par un renvoi (sauf « Mes documents »)
+import os, sys, re, glob, shutil
+SLUG = 'pdfdemarches'
+NEW = 'https://jeremstyke.github.io/jdjweb/' + SLUG
+P = '/jdjweb/' + SLUG
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from guides import BADGE
+
+def build(src='.work/demarches/site', out='jdjweb/' + SLUG):
+    if os.path.isdir(out): shutil.rmtree(out)
+    shutil.copytree(src, out, ignore=shutil.ignore_patterns('CNAME', 'robots.txt', 'ads.txt', '.nojekyll'))
+    dirs = sorted([d for d in os.listdir(out) if os.path.isdir(os.path.join(out, d))], key=len, reverse=True)
+    alt = '|'.join(re.escape(d) for d in dirs)
+    rx_q = re.compile(r'''(["'`(=])/((?:%s)(?=[/"'`?#)\s]))''' % alt)   # "/compte/  '/assets/  url(/og/
+    rx_attr = re.compile(r'((?:href|src|action|content|poster|data-href)=")/(?!/|jdjweb/)')
+    rx_srcset = re.compile(r'(srcset="[^"]*)')
+    n = 0
+    for f in glob.glob(os.path.join(out, '**', '*'), recursive=True):
+        if not f.endswith(('.html', '.js', '.css', '.xml', '.txt', '.json', '.webmanifest')): continue
+        t = open(f, encoding='utf-8', errors='ignore').read(); o = t
+        t = re.sub(r'https?://(?:www\.)?pdfdemarches\.fr(?=[/"\'<\s)#?]|$)', NEW, t)
+        if f.endswith(('.html', '.js', '.css', '.json', '.webmanifest')):
+            if f.endswith('.html'):
+                t = rx_attr.sub(r'\1' + P + '/', t)
+                t = re.sub(r'(http-equiv="refresh" content="0; ?url=)/(?!/|jdjweb/)', r'\1' + P + '/', t)
+                t = t.replace('location.replace("/"', 'location.replace("%s/"' % P)
+                t = rx_srcset.sub(lambda m: re.sub(r'(^|[\s,"])/(?!/|jdjweb/)', r'\1' + P + '/', m.group(1)), t)
+            t = rx_q.sub(lambda m: m.group(1) + P + '/' + m.group(2), t)
+            # liens construits en JS : href="/' + x  et  href="/"
+            t = re.sub(r'''href=(\\?["'])/(?=["'\\])''', lambda m: 'href=' + m.group(1) + P + '/', t)
+            t = re.sub(r'''href=(\\?")/(' \+)''', lambda m: 'href=' + m.group(1) + P + '/' + m.group(2), t)
+            # les scripts testent le chemin de la page : on leur donne le chemin sans le préfixe JDJWeb
+            t = re.sub(r'location\.pathname(?!\s*\+\s*location\.search)', "(location.pathname.replace(/^\\/jdjweb\\/pdfdemarches(?=\\/)/, '') || '/')", t)
+            t = t.replace(P + P, P)
+        if f.endswith('consent.js'):
+            t = t.replace('location.origin + P', "location.origin + '%s' + P" % P)
+        if f.endswith('compte.js'):
+            t = t.replace('location.href = dest;', "location.href = '%s' + dest;" % P)
+        if f.endswith('lundi.js'):
+            t = t.replace('location.hostname.indexOf("pdfdemarches")', 'location.href.indexOf("pdfdemarches")')
+        if f.endswith('.html') and '</body>' in t:
+            b = BADGE if '/en/' not in f.replace(os.sep, '/') else BADGE.replace('toutes nos applis et nos sites', 'all our apps and websites')
+            t = re.sub(r'<div class="jdj-badge".*?</a></div>', '', t, flags=re.S)
+            i = t.rfind('</body>'); t = t[:i] + b + t[i:]
+        if t != o: open(f, 'w', encoding='utf-8').write(t); n += 1
+    print('pdfdemarches :', n, 'fichiers réécrits,', len(glob.glob(out + '/**/*.html', recursive=True)), 'pages')
+
+GARDER = ('mes-documents/index.html', 'en/my-documents/index.html')
+BANDEAU = ('<div style="position:sticky;top:0;z-index:9999;background:#FFF4D6;color:#3b2f00;border-bottom:1px solid #E8C96A;'
+           'padding:12px 16px;font:15px/1.45 system-ui,-apple-system,sans-serif;text-align:center">'
+           '<b>PDF Démarches a déménagé.</b> Vos documents enregistrés ici restent sur cet appareil : téléchargez-les, '
+           'puis retrouvez le site à sa nouvelle adresse : <a href="%s/mes-documents/" style="color:#1f4fd1;font-weight:700">'
+           'jeremstyke.github.io/jdjweb/pdfdemarches</a></div>') % NEW
+
+def redirect(root):
+    n = 0
+    for f in glob.glob(os.path.join(root, '**', '*.html'), recursive=True):
+        rel = os.path.relpath(f, root).replace(os.sep, '/')
+        if rel in GARDER:   # stockage sur l'appareil (IndexedDB) : la page reste utilisable sur l'ancienne adresse
+            t = open(f, encoding='utf-8').read()
+            if 'a déménagé.</b>' not in t:
+                t = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + BANDEAU, t, count=1)
+                t = t.replace('<head>', '<head><meta name="robots" content="noindex">', 1)
+                open(f, 'w', encoding='utf-8').write(t)
+            continue
+        r2 = rel[:-len('index.html')] if rel.endswith('index.html') else rel
+        url = NEW + '/' + r2
+        open(f, 'w', encoding='utf-8').write(
+            '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>PDF Démarches a déménagé</title>'
+            '<link rel="canonical" href="%s"><meta http-equiv="refresh" content="0; url=%s">'
+            '<script>location.replace(%r+location.search+location.hash)</script></head>'
+            '<body><p>PDF Démarches a déménagé : <a href="%s">%s</a></p></body></html>' % (url, url, url, url, url))
+        n += 1
+    sm = os.path.join(root, 'sitemap.xml')
+    if os.path.exists(sm): os.remove(sm)
+    print(n, 'pages renvoyées vers', NEW)
+
+if __name__ == '__main__':
+    if sys.argv[1] == 'build': build()
+    else: redirect(sys.argv[2])
