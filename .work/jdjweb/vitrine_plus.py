@@ -281,6 +281,8 @@ def appliquer(t, en, arts, host):
     i = t.rfind('<footer')
     if i > 0:
         t = t[:i] + b + stats(en, host) + t[i:]
+    if 'jdj-priv' not in t:   # lien discret vers les stats privées (28 déc 2026)
+        t = re.sub(r'(<footer>.*?)(</footer>)', lambda m: m.group(1) + '<a class="jdj-priv" href="/stats/" rel="nofollow" style="opacity:.45;text-decoration:none;font-size:12px">Stats</a>' + m.group(2), t, count=1, flags=re.S)
     t = t.replace('</head>', CSS + STATS_CSS + '</head>', 1)
     t = t.replace('</body>', JS + STATS_JS + '</body>', 1)
     return t

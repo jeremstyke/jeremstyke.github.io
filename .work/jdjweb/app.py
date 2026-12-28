@@ -98,8 +98,21 @@ def main(dest):
     open(os.path.join(dest, 'CNAME'), 'w').write('jdjweb.app\n')
     open(os.path.join(dest, '.nojekyll'), 'w').write('')
     shutil.copy('ads.txt', os.path.join(dest, 'ads.txt'))
+    import stats_prive   # page privée jdjweb.app/stats/ (28 déc 2026)
+    stats_prive.ecrire(dest)
     sm = [s for s in sorted(os.listdir(dest)) if os.path.exists(os.path.join(dest, s, 'sitemap.xml'))]
-    open(os.path.join(dest, 'robots.txt'), 'w').write('User-agent: *\nAllow: /\n\n' + ''.join('Sitemap: %s/%s/sitemap.xml\n' % (HOST, s) for s in sm))
+    # sitemap global (28 déc 2026) : un index qui regroupe l'accueil et les sitemaps de chaque site
+    import datetime
+    auj = datetime.date.today().isoformat()
+    open(os.path.join(dest, 'sitemap-accueil.xml'), 'w').write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        '<url><loc>%s/</loc><lastmod>%s</lastmod></url>\n<url><loc>%s/en/</loc><lastmod>%s</lastmod></url>\n</urlset>\n' % (HOST, auj, HOST, auj))
+    open(os.path.join(dest, 'sitemap.xml'), 'w').write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + '<sitemap><loc>%s/sitemap-accueil.xml</loc><lastmod>%s</lastmod></sitemap>\n' % (HOST, auj)
+        + ''.join('<sitemap><loc>%s/%s/sitemap.xml</loc><lastmod>%s</lastmod></sitemap>\n' % (HOST, s, auj) for s in sm)
+        + '</sitemapindex>\n')
+    open(os.path.join(dest, 'robots.txt'), 'w').write('User-agent: *\nAllow: /\nDisallow: /stats/\n\nSitemap: %s/sitemap.xml\n' % HOST)
     open(os.path.join(dest, '404.html'), 'w', encoding='utf-8').write(
         '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         '<title>Page introuvable | JDJWeb</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.ico"></head>'
