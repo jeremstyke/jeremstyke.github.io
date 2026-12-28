@@ -26,8 +26,8 @@ def build():
 def stub(url, home, emporter):
     js = ''
     if emporter:   # une seule fois, sans lien de mur dans l'adresse : on emmène la liste des murs de cet appareil
-        js = ('try{var m=localStorage.getItem("nc_murs");if(!location.hash&&m&&m!=="{}"&&!localStorage.getItem("nc_jdjweb")){'
-              'localStorage.setItem("nc_jdjweb","1");location.replace(%r+"#import="+encodeURIComponent(btoa(unescape(encodeURIComponent(m)))));'
+        js = ('try{var m=localStorage.getItem("nc_murs");if(!location.hash&&m&&m!=="{}"&&!localStorage.getItem("nc_jdjapp")){'
+              'localStorage.setItem("nc_jdjapp","1");location.replace(%r+"#import="+encodeURIComponent(btoa(unescape(encodeURIComponent(m)))));'
               'throw 0}}catch(e){if(e===0)throw e}' % home)
     return ('<!DOCTYPE html><html><head><meta charset="utf-8"><title>NoteCork</title>'
             '<link rel="canonical" href="%s"><script>%slocation.replace(%r+location.search+location.hash)</script>'
