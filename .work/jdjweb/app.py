@@ -15,7 +15,7 @@ def main(dest):
         shutil.rmtree(p) if os.path.isdir(p) and not os.path.islink(p) else os.remove(p)
     env = dict(os.environ, JDJ_HOST=HOST, JDJ_PREFIX='', JDJ_OUT=dest)
     subprocess.run([sys.executable, os.path.join(ICI, 'guides.py'), 'build'], env=env, check=True)
-    for s in ('demarches', 'qr', 'nc'):
+    for s in ('demarches', 'qr', 'nc', 'hp'):
         subprocess.run([sys.executable, os.path.join(ICI, s + '.py'), 'build'], env=env, check=True)
 
     def reecrit(t):
