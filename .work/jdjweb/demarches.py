@@ -10,10 +10,10 @@ P = '/jdjweb/' + SLUG
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from guides import BADGE
 
-def build(src='.work/demarches/site', out='jdjweb/' + SLUG):
+def build(src='.work/demarches/site', out='jdjweb/' + SLUG, P=P, NEW=NEW, dom=r'(?:www\.)?pdfdemarches\.fr', garder_abs=None, ignore=('CNAME', 'robots.txt', 'ads.txt', '.nojekyll')):
     if os.path.isdir(out): shutil.rmtree(out)
-    shutil.copytree(src, out, ignore=shutil.ignore_patterns('CNAME', 'robots.txt', 'ads.txt', '.nojekyll'))
-    dirs = sorted([d for d in os.listdir(out) if os.path.isdir(os.path.join(out, d))], key=len, reverse=True)
+    shutil.copytree(src, out, ignore=shutil.ignore_patterns(*ignore))
+    dirs = sorted([d for d in os.listdir(out) if not d.startswith('.')], key=len, reverse=True)  # dossiers et fichiers de la racine
     alt = '|'.join(re.escape(d) for d in dirs)
     rx_q = re.compile(r'''(["'`(=])/((?:%s)(?=[/"'`?#)\s]))''' % alt)   # "/compte/  '/assets/  url(/og/
     rx_attr = re.compile(r'((?:href|src|action|content|poster|data-href)=")/(?!/|jdjweb/)')
@@ -22,7 +22,7 @@ def build(src='.work/demarches/site', out='jdjweb/' + SLUG):
     for f in glob.glob(os.path.join(out, '**', '*'), recursive=True):
         if not f.endswith(('.html', '.js', '.css', '.xml', '.txt', '.json', '.webmanifest')): continue
         t = open(f, encoding='utf-8', errors='ignore').read(); o = t
-        t = re.sub(r'https?://(?:www\.)?pdfdemarches\.fr(?=[/"\'<\s)#?]|$)', NEW, t)
+        t = re.sub(r'https?://' + dom + r'(?=[/"\'<\s)#?]|$)' + ('(?!' + garder_abs + ')' if garder_abs else ''), NEW, t)
         if f.endswith(('.html', '.js', '.css', '.json', '.webmanifest')):
             if f.endswith('.html'):
                 t = rx_attr.sub(r'\1' + P + '/', t)
@@ -34,7 +34,7 @@ def build(src='.work/demarches/site', out='jdjweb/' + SLUG):
             t = re.sub(r'''href=(\\?["'])/(?=["'\\])''', lambda m: 'href=' + m.group(1) + P + '/', t)
             t = re.sub(r'''href=(\\?")/(' \+)''', lambda m: 'href=' + m.group(1) + P + '/' + m.group(2), t)
             # les scripts testent le chemin de la page : on leur donne le chemin sans le préfixe JDJWeb
-            t = re.sub(r'location\.pathname(?!\s*\+\s*location\.search)', "(location.pathname.replace(/^\\/jdjweb\\/pdfdemarches(?=\\/)/, '') || '/')", t)
+            t = re.sub(r'location\.pathname(?!\s*\+\s*location\.search)', "(location.pathname.replace(/^" + P.replace('/', '\\/') + "(?=\\/)/, '') || '/')", t)
             t = t.replace(P + P, P)
         if f.endswith('consent.js'):
             t = t.replace('location.origin + P', "location.origin + '%s' + P" % P)
@@ -47,7 +47,7 @@ def build(src='.work/demarches/site', out='jdjweb/' + SLUG):
             t = re.sub(r'<div class="jdj-badge".*?</a></div>', '', t, flags=re.S)
             i = t.rfind('</body>'); t = t[:i] + b + t[i:]
         if t != o: open(f, 'w', encoding='utf-8').write(t); n += 1
-    print('pdfdemarches :', n, 'fichiers réécrits,', len(glob.glob(out + '/**/*.html', recursive=True)), 'pages')
+    print(out, ':', n, 'fichiers réécrits,', len(glob.glob(out + '/**/*.html', recursive=True)), 'pages')
 
 GARDER = ('mes-documents/index.html', 'en/my-documents/index.html')
 BANDEAU = ('<div style="position:sticky;top:0;z-index:9999;background:#FFF4D6;color:#3b2f00;border-bottom:1px solid #E8C96A;'
