@@ -15,13 +15,15 @@ def main(dest):
         shutil.rmtree(p) if os.path.isdir(p) and not os.path.islink(p) else os.remove(p)
     env = dict(os.environ, JDJ_HOST=HOST, JDJ_PREFIX='', JDJ_OUT=dest)
     subprocess.run([sys.executable, os.path.join(ICI, 'guides.py'), 'build'], env=env, check=True)
-    for s in ('demarches', 'qr', 'nc', 'hp'):
+    for s in ('demarches', 'qr', 'nc', 'hp', 'jb'):
         subprocess.run([sys.executable, os.path.join(ICI, s + '.py'), 'build'], env=env, check=True)
 
     def reecrit(t):
         t = t.replace('https://jeremstyke.github.io/jdjweb/', HOST + '/')
         t = t.replace('/jdjweb/', '/')   # liens, logos et script de langue de la vitrine
         t = t.replace('"/apps/', '"https://jeremstyke.github.io/apps/')
+        t = t.replace('<span class="d">jetboxmail.com</span>', '<span class="d">jdjweb/jetboxmail</span>')
+        t = re.sub(r'https://(?:www\.)?jetboxmail\.com/', HOST + '/jetboxmail/', t)   # site Jetbox Mail sur JDJWeb (28 déc 2026)
         return t
     # vitrine (accueil FR et EN) et logos ; derniers articles et animations (vitrine_plus.py)
     sys.path.insert(0, ICI)

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Boîte contact - Jetbox Mail</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--ink:#0f1830;--navy:#16213b;--line:#2a3a63;--sky:#c9d2e6;--mist:#8f9bb8;--sun:#FFD23F}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;background:var(--ink)}
+.wrap{max-width:820px;margin:0 auto;padding:22px 16px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+h1{font-size:22px;margin:0}
+h1 small{display:block;font-size:14px;font-weight:400;color:var(--mist)}
+button,.btn{font:inherit;font-weight:700;border:0;border-radius:11px;padding:11px 16px;cursor:pointer;background:var(--sun);color:var(--navy)}
+button.ghost{background:transparent;color:var(--sky);border:1px solid var(--line)}
+button:focus-visible,input:focus-visible,.item:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+input{font:inherit;width:100%;padding:13px 14px;border-radius:11px;border:1px solid var(--line);background:#0a1124;color:#fff;margin:6px 0 12px}
+.box{background:#16213b;border:1px solid var(--line);border-radius:16px;padding:20px}
+.muted{color:var(--mist);font-size:14px}
+.err{color:#ff8a8a;font-size:14px;min-height:20px}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{display:block;width:100%;text-align:left;background:#16213b;border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:#fff;font-weight:400}
+.item:hover{border-color:var(--mist)}
+.item b{display:block;font-size:15px}
+.item .s{display:block;color:var(--sun);font-weight:700;margin:2px 0}
+.item .p{display:block;color:var(--sky);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .d{float:right;color:var(--mist);font-size:13px;margin-left:10px}
+.meta p{margin:4px 0}
+iframe{width:100%;min-height:420px;border:0;border-radius:12px;background:#fff;margin-top:14px}
+.atts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.atts button{background:#2a3a63;color:#fff;font-weight:400}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Boîte contact<small>contact@jetboxmail.com</small></h1>
+  <button class="ghost" id="out" hidden>Se déconnecter</button>
+</header>
+
+<section id="login" class="box" hidden>
+  <p>Page privée. Entre ton adresse e-mail : un code de connexion va t'y être envoyé.</p>
+  <form id="f1">
+    <label for="em">Adresse e-mail</label>
+    <input id="em" type="email" autocomplete="email" required>
+    <button type="submit">Recevoir le code</button>
+  </form>
+  <form id="f2" hidden>
+    <label for="cd">Code reçu par e-mail</label>
+    <input id="cd" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>
+    <button type="submit">Se connecter</button>
+  </form>
+  <p class="err" id="e1"></p>
+</section>
+
+<section id="inbox" hidden>
+  <div class="row"><button id="ref">Actualiser</button></div>
+  <p class="muted" id="count"></p>
+  <div class="list" id="list"></div>
+</section>
+
+<section id="read" hidden>
+  <div class="row"><button class="ghost" id="back">Retour</button><button class="ghost" id="del">Supprimer</button></div>
+  <div class="box meta">
+    <p><b id="rs"></b></p>
+    <p class="muted">De : <span id="rf"></span></p>
+    <p class="muted" id="rd"></p>
+    <div class="atts" id="ra"></div>
+  </div>
+  <iframe id="rh" sandbox="allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" title="Contenu du message"></iframe>
+</section>
+</div>
+<script>
+const API = "https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/tmail";
+const $ = (i) => document.getElementById(i);
+let TOKEN = "", EMAIL = "", CUR = null;
+try { TOKEN = localStorage.getItem("jb_admin") || ""; } catch (_) {}
+const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const when = (iso) => new Date(iso).toLocaleString("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+async function api(path, opt = {}) {
+  const r = await fetch(API + path, { ...opt, headers: { "Content-Type": "application/json", ...(TOKEN ? { Authorization: "Bearer " + TOKEN } : {}), ...(opt.headers || {}) } });
+  if (r.status === 401) { logout(); throw new Error("auth"); }
+  return r;
+}
+function show(id) { ["login", "inbox", "read"].forEach((s) => $(s).hidden = s !== id); $("out").hidden = id === "login"; }
+function logout() { TOKEN = ""; try { localStorage.removeItem("jb_admin"); } catch (_) {} show("login"); }
+
+$("f1").onsubmit = async (e) => {
+  e.preventDefault(); $("e1").textContent = "";
+  EMAIL = $("em").value.trim().toLowerCase();
+  const r = await fetch(API + "/auth/start", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: EMAIL, lang: "fr" }) });
+  if (!r.ok) { $("e1").textContent = r.status === 429 ? "Trop d'essais, réessaie plus tard." : "Envoi impossible, vérifie l'adresse."; return; }
+  $("f1").hidden = true; $("f2").hidden = false; $("cd").focus();
+};
+$("f2").onsubmit = async (e) => {
+  e.preventDefault(); $("e1").textContent = "";
+  const r = await fetch(API + "/auth/verify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: EMAIL, code: $("cd").value.trim() }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.token) { $("e1").textContent = "Code faux ou expiré."; return; }
+  TOKEN = j.token; try { localStorage.setItem("jb_admin", TOKEN); } catch (_) {}
+  $("f1").hidden = false; $("f2").hidden = true; $("cd").value = "";
+  load();
+};
+
+async function load() {
+  let r; try { r = await api("/admin/box"); } catch (_) { return; }
+  const j = await r.json();
+  show("inbox");
+  const m = j.msgs || [];
+  $("count").textContent = m.length ? m.length + (m.length > 1 ? " messages" : " message") : "Aucun message pour l'instant.";
+  $("list").innerHTML = m.map((x) => `<button class="item" data-id="${x.id}"><span class="d">${esc(when(x.at))}</span><b>${esc(x.from)}</b><span class="s">${esc(x.subject || "(sans objet)")}</span><span class="p">${esc(x.preview)}</span></button>`).join("");
+  $("list").querySelectorAll(".item").forEach((b) => b.onclick = () => open(b.dataset.id));
+}
+async function open(id) {
+  let r; try { r = await api("/admin/msg?id=" + id); } catch (_) { return; }
+  if (!r.ok) return load();
+  const m = await r.json(); CUR = m.id;
+  $("rs").textContent = m.subject || "(sans objet)"; $("rf").textContent = m.from; $("rd").textContent = when(m.at);
+  const body = m.html || `<pre style="white-space:pre-wrap;font:15px/1.5 Arial,sans-serif">${esc(m.text)}</pre>`;
+  $("rh").srcdoc = `<!doctype html><meta charset="utf-8"><base target="_blank"><style>body{font:15px/1.5 Arial,sans-serif;color:#16213b;margin:14px;word-wrap:break-word}img{max-width:100%;height:auto}</style>` + body;
+  $("ra").innerHTML = (m.atts || []).map((a) => `<button data-id="${a.id}" data-n="${esc(a.name)}">📎 ${esc(a.name)}</button>`).join("");
+  $("ra").querySelectorAll("button").forEach((b) => b.onclick = () => att(b.dataset.id, b.dataset.n));
+  show("read"); window.scrollTo(0, 0);
+}
+async function att(id, name) {
+  const r = await api("/admin/att?id=" + id); if (!r.ok) return;
+  const u = URL.createObjectURL(await r.blob()); const a = document.createElement("a");
+  a.href = u; a.download = name || "piece-jointe"; a.click(); setTimeout(() => URL.revokeObjectURL(u), 5000);
+}
+$("back").onclick = load; $("ref").onclick = load; $("out").onclick = logout;
+$("del").onclick = async () => { if (CUR == null) return; await api("/admin/del?id=" + CUR, { method: "POST" }); load(); };
+TOKEN ? load() : show("login");
+</script>
+</body>
+</html>

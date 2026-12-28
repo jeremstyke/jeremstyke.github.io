@@ -1,0 +1,17 @@
+{
+  "name": "Jetbox Mail",
+  "short_name": "Jetbox Mail",
+  "description": "Free temp mail: a disposable email address and its inbox, in one tap.",
+  "id": "/?app=pwa",
+  "start_url": "/?src=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f1830",
+  "theme_color": "#0f1830",
+  "icons": [
+    {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

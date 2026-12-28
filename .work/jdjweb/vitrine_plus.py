@@ -16,6 +16,7 @@ SITES_LOC = {
     'pdfdemarches': ('PDF Démarches', 'demarches', '#17784A'),
     'notecork': ('NoteCork', 'notecork', '#B07A2A'),
     'qrcodepanda': ('QR Code Panda', 'qr', '#2D3FD3'),
+    'jetboxmail': ('Jetbox Mail', 'jetbox', '#2852B8'),
 }
 SITES_EXT = {   # dépôt -> (nom, logo, couleur, domaine)
     'qui-offre-a-qui': ('Qui offre à qui', 'qoaq', '#1F7A57', 'https://qui-offre-a-qui.fr'),

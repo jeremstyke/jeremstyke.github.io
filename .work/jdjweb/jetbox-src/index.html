@@ -1,0 +1,176 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jetbox Mail - Free temp mail, inbox right here</title>
+<meta name="description" content="Free temp mail: a disposable email address and its inbox right on this page, no sign-up. Codes and links arrive in seconds. Also on Telegram and Chrome.">
+<link rel="canonical" href="https://jetboxmail.com/"><link rel="icon" href="/favicon.svg"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0f1830">
+<meta property="og:title" content="Jetbox Mail - Free temp mail, in one tap"><meta property="og:description" content="A disposable email address in one tap. Codes and links arrive in seconds."><meta property="og:image" content="https://jetboxmail.com/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f1830;--navy:#16213b;--line:#2a3a63;--sky:#c9d2e6;--mist:#8f9bb8;--sun:#FFD23F;--paper:#f6f4ee}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;background:var(--ink)}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header{display:flex;align-items:center;gap:12px;padding:26px 0}
+header img{width:42px;height:42px;border-radius:11px}
+header b{font:800 21px "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:34px 0 90px}
+h1{font:800 clamp(38px,6vw,62px)/1.02 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.025em;margin:0 0 22px}
+h1 span{display:block;color:var(--sun)}
+.lead{font-size:19px;color:var(--sky);max-width:30em;margin:0 0 30px}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--sun);color:var(--navy);font-weight:800;font-size:18px;text-decoration:none;border-radius:14px;padding:17px 26px;box-shadow:0 10px 30px rgba(255,210,63,.25);transition:transform .15s,box-shadow .15s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(255,210,63,.35)}
+.cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.cta svg{width:22px;height:22px}
+.note{margin-top:14px;font-size:14px;color:var(--mist)}
+.cards{display:grid;gap:14px;max-width:520px}
+.card{display:flex;align-items:center;gap:16px;border-radius:18px;padding:18px 20px;text-decoration:none;color:var(--navy);background:#fff;transition:transform .15s,box-shadow .15s}
+a.card:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(0,0,0,.3)}
+a.card:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.card .ic{flex:none;display:flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:14px;background:var(--navy);color:var(--sun)}
+.card .ic.tgl{background:none}.card .ic.tgl img{width:50px;height:50px;display:block}
+.card .ic svg{width:26px;height:26px}
+.card .tx{flex:1;min-width:0}.card small{display:block;font-size:12.5px;font-weight:700;color:#1d7a4b}
+.card b{display:block;font-size:19px;line-height:1.25}.card .tx>span{display:block;font-size:14px;color:#4a5672;line-height:1.4}
+.card .go{flex:none;background:var(--sun);color:var(--navy);font-weight:800;border-radius:11px;padding:11px 15px;white-space:nowrap}
+.card.later{background:#1a2747;color:#fff;border:1px dashed #3a4c7a}.card.later .ic{background:#2a3a63;color:#fff}.card.later small{color:var(--sun)}.card.later .tx>span{color:var(--sky)}
+.card .go.off{background:transparent;color:var(--sky);border:1px solid #3a4c7a}
+@media(max-width:480px){.card{flex-wrap:wrap}.card .go{width:100%;text-align:center}}
+.faq{padding:10px 0 84px}.faq h2{font:800 clamp(26px,3.6vw,34px)/1.1 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 22px}
+.q{border-top:1px solid var(--line);max-width:760px}.q summary{cursor:pointer;list-style:none;padding:16px 34px 16px 0;font-weight:700;font-size:17px;position:relative}.q summary::-webkit-details-marker{display:none}.q summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:24px;color:var(--sun);font-weight:400}.q[open] summary::after{content:"−"}.q p{margin:0 0 16px;color:var(--sky)}
+/* phone */
+.phone{justify-self:center;width:330px;border-radius:44px;background:#0a1124;padding:14px;box-shadow:0 0 0 2px var(--line),0 40px 80px rgba(0,0,0,.45)}
+.screen{border-radius:32px;background:#e9edf4;overflow:hidden;color:var(--navy)}.screen.shot{background:#0f1830;line-height:0}.screen.shot img{width:100%;height:auto;display:block}
+.bar{display:flex;align-items:center;gap:10px;background:#fff;padding:20px 16px 12px;border-bottom:1px solid #dde3ef}
+.bar img{width:34px;height:34px;border-radius:50%}
+.bar b{display:block;font-size:15px}.bar small{color:#5b6b8c;font-size:12px}
+.chat{padding:16px 12px 20px;display:flex;flex-direction:column;gap:10px;min-height:400px}
+.msg{background:#fff;border-radius:16px 16px 16px 4px;padding:11px 13px;font-size:14px;line-height:1.45;max-width:92%;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.msg code{display:block;margin:6px 0 2px;font:600 13.5px ui-monospace,Menlo,monospace;background:#eef2fa;border-radius:8px;padding:7px 9px;word-break:break-all}
+.chip{display:block;text-align:center;background:#fff;border-radius:10px;padding:9px;font-size:13px;font-weight:600;color:#2852b8;box-shadow:0 1px 1px rgba(0,0,0,.06);max-width:92%}
+.mine{align-self:flex-end;background:#d8f5c4;border-radius:16px 16px 4px 16px}
+.new b{display:block}.code{display:inline-block;margin-top:6px;font:800 22px ui-monospace,Menlo,monospace;letter-spacing:4px;background:var(--sun);border-radius:8px;padding:3px 10px}
+/* features */
+.feats{background:var(--paper);color:var(--navy);padding:84px 0}
+.feats h2{font:800 clamp(28px,4vw,40px)/1.1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 40px;max-width:16em}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.f h3{font-size:18px;margin:0 0 6px}.f p{margin:0;color:#4a5672;font-size:15.5px}
+.f i{display:flex;width:46px;height:46px;border-radius:12px;background:var(--navy);color:var(--sun);align-items:center;justify-content:center;font-style:normal;font-size:22px;margin-bottom:14px}
+/* ios */
+.ios{padding:84px 0;text-align:left}
+.ios .box{display:flex;gap:30px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid var(--line);border-radius:24px;padding:36px 40px;background:linear-gradient(135deg,#1a2747,#121c36)}
+.ios h2{font:800 clamp(26px,3.6vw,36px)/1.1 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 8px}
+.ios p{margin:0;color:var(--sky);max-width:32em}
+.soon{background:rgba(255,210,63,.12);color:var(--sun);border:1px solid rgba(255,210,63,.4);border-radius:999px;padding:10px 18px;font-weight:700;white-space:nowrap}
+footer{padding:0 0 40px;color:var(--mist);font-size:14px}.fl{display:flex;flex-wrap:wrap;gap:8px 22px}.fl a{color:var(--sky)}
+
+/* 17 déc 2026 : boîte de réception sur le site, comme l'appli iPhone */
+.hero>*{min-width:0}html,body{overflow-x:hidden}.ap-list li{overflow:hidden}.ap-m{overflow:hidden}.ap-p{overflow-wrap:anywhere}
+.appw{justify-self:stretch;width:100%;max-width:440px;margin:0 auto;background:#0b1328;border:1px solid var(--line);border-radius:30px;padding:16px 0 14px;box-shadow:0 40px 80px rgba(0,0,0,.45);position:relative;min-height:520px}
+.ap-hero{margin:0 14px;padding:18px;border-radius:22px;background:#1a2747;border:1px solid var(--line);position:relative;overflow:hidden}
+.ap-glow{position:absolute;width:220px;height:220px;border-radius:50%;background:var(--sun);opacity:.07;top:-90px;right:-70px;pointer-events:none}
+.ap-k{color:var(--sun);font-size:13px;font-weight:800;margin-bottom:10px}
+.ap-addr{display:block;width:100%;text-align:left;background:var(--ink);border:1px solid var(--line);border-radius:16px;padding:12px 15px;color:#fff;cursor:pointer;font:inherit}
+.ap-l{display:block;font:800 27px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.ap-d{display:block;color:var(--mist);font:600 16px "Bricolage Grotesque",system-ui,sans-serif;margin-top:2px}
+.ap-row{display:flex;gap:10px;margin-top:12px}
+.ap-b{min-height:48px;border-radius:14px;border:0;padding:0 18px;font:800 16px system-ui,sans-serif;cursor:pointer}
+.ap-sun{background:var(--sun);color:var(--navy);flex:1}.ap-gh{background:none;border:1px solid #3a4c7a;color:#fff}
+.ap-lk{background:none;border:0;padding:0;margin-top:12px;color:var(--sky);font:700 14px system-ui,sans-serif;text-decoration:underline;cursor:pointer}
+.ap-pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.ap-pick[hidden]{display:none}
+.ap-pick input{flex:1;min-width:0;min-height:46px;border-radius:12px;border:1px solid #3a4c7a;background:var(--ink);color:#fff;font:16px system-ui,sans-serif;padding:0 12px}
+.ap-pick .ap-b{flex:0 0 auto}.ap-err{flex-basis:100%;margin:0;color:#ff9b8a;font-size:13px}
+.ap-bar{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 10px}
+.ap-bar b{font:800 22px "Bricolage Grotesque",system-ui,sans-serif}
+.ap-pill{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--sky);font-size:12.5px;font-weight:700}
+.ap-pill i{width:8px;height:8px;border-radius:50%;background:#4ade80}.ap-pill i.busy{background:var(--sun)}.ap-pill i.off{background:#d23a44}
+.ap-list{list-style:none;margin:0;padding:0 14px;max-height:520px;overflow:auto}
+.ap-list li{display:flex;gap:12px;background:#fff;color:var(--navy);margin-bottom:10px;padding:13px;border-radius:18px;cursor:pointer;line-height:1.35}
+.ap-list li:hover{opacity:.94}
+.ap-av{flex:0 0 42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font:800 19px "Bricolage Grotesque",system-ui,sans-serif}
+.ap-m{flex:1;min-width:0;display:block}
+.ap-top{display:flex;align-items:center;gap:6px}
+.ap-from{font-weight:600;font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ap-u{font-weight:800!important}.ap-nd{width:8px;height:8px;border-radius:50%;background:#2852b8;flex:0 0 8px}
+.ap-t{margin-left:auto;font-size:12.5px;color:#4a5672;white-space:nowrap}
+.ap-s{display:block;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ap-p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px;color:#4a5672}
+.ap-code{display:inline-flex;align-items:center;gap:10px;margin-top:9px;background:var(--sun);border:0;border-radius:10px;padding:6px 12px;cursor:pointer;color:var(--navy)}
+.ap-code b{font:800 19px Menlo,Consolas,monospace;letter-spacing:3px}.ap-code small{font-size:12px;font-weight:700;opacity:.7}
+.ap-big{margin:6px 0 12px}
+.ap-empty{margin:0 14px;padding:30px 22px;text-align:center;border:1px dashed #3a4c7a;border-radius:20px}
+.ap-empty[hidden]{display:none}.ap-empty img{width:56px;height:56px;border-radius:14px}
+.ap-empty b{display:block;font:800 19px "Bricolage Grotesque",system-ui,sans-serif;margin:10px 0 4px}.ap-empty p{margin:0;color:var(--sky);font-size:14.5px;line-height:1.45}
+.ap-view{position:absolute;inset:0;background:#0b1328;border-radius:30px;padding:14px;overflow:auto;z-index:3}
+.ap-view[hidden]{display:none}
+.ap-vh{display:flex;justify-content:space-between;margin-bottom:10px}
+.ap-back,.ap-del{background:none;border:1px solid var(--line);color:var(--sky);border-radius:12px;padding:8px 12px;font:700 14px system-ui,sans-serif;cursor:pointer}
+.ap-del{color:#ff9b8a}
+.ap-vs{font:800 20px/1.25 "Bricolage Grotesque",system-ui,sans-serif;margin:4px 0}
+.ap-vf{color:var(--mist);font-size:13.5px;margin:0 0 10px;overflow-wrap:anywhere}
+.ap-att{display:flex;flex-direction:column;gap:6px;margin:0 0 12px;font-size:14px}.ap-att a{color:var(--sun)}
+.ap-fr{width:100%;min-height:300px;border:0;border-radius:14px;background:#fff}
+.ap-vl{color:var(--sky)}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:28px;padding:6px 0 40px}.appw{order:-1}h1{font-size:34px;margin-bottom:12px}.lead{font-size:16.5px;margin-bottom:18px}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.phone{width:300px}.ios .box{padding:28px 24px}}
+@media(prefers-reduced-motion:reduce){.cta{transition:none}}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I read my emails right here?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Your disposable address and its inbox are at the top of this page, no sign-up. New emails show up within seconds, the page refreshes on its own."}}, {"@type": "Question", "name": "Is Jetbox Mail free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, completely free, with no account and no payment."}}, {"@type": "Question", "name": "How long are emails kept?", "acceptedAnswer": {"@type": "Answer", "text": "10 days. After that they are deleted automatically. You can also delete a message yourself with the Delete button."}}, {"@type": "Question", "name": "Can I choose my address?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Tap \"Choose a name\" and type the name you want (3 to 40 characters: letters, digits, dot, dash). Tap \"New\" for a random one."}}, {"@type": "Question", "name": "Can I come back to the same address later?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. This browser remembers your last address. On another device, choose the same name to open the same inbox."}}, {"@type": "Question", "name": "Is my inbox private?", "acceptedAnswer": {"@type": "Answer", "text": "No. A temporary address is public: anyone who types the same name can read its emails. Use a random name and never use it for banking, taxes or anything personal."}}, {"@type": "Question", "name": "Do verification codes work?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Codes and confirmation links arrive in seconds. When Jetbox Mail spots a code, it shows it in yellow so you can copy it in one tap."}}, {"@type": "Question", "name": "Can I receive attachments?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, up to about 10 MB per email. Executable files (.exe, .bat and the like) are refused for safety."}}, {"@type": "Question", "name": "Can I send emails from this address?", "acceptedAnswer": {"@type": "Answer", "text": "No, the website only receives emails. Use your real address to write to someone."}}, {"@type": "Question", "name": "Why did a site refuse my address?", "acceptedAnswer": {"@type": "Answer", "text": "Some sites block disposable email domains. Try a new address, or use your real email for that site."}}, {"@type": "Question", "name": "Is there a Chrome extension?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The free Jetbox Mail extension puts your address and inbox in the Chrome toolbar, with a notification for each new email."}}, {"@type": "Question", "name": "Is Jetbox Mail on Telegram?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The @JetboxMailBot bot gives you an address and sends each new email straight into Telegram."}}, {"@type": "Question", "name": "Peut-on lire ses e-mails ici ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Votre adresse jetable et sa boîte de réception sont en haut de cette page, sans inscription. Les nouveaux e-mails apparaissent en quelques secondes, la page se met à jour toute seule."}}, {"@type": "Question", "name": "Jetbox Mail est-il gratuit ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, entièrement gratuit, sans compte et sans paiement."}}, {"@type": "Question", "name": "Combien de temps les e-mails sont-ils gardés ?", "acceptedAnswer": {"@type": "Answer", "text": "10 jours. Ensuite, ils sont supprimés automatiquement. Vous pouvez aussi supprimer un message avec le bouton Supprimer."}}, {"@type": "Question", "name": "Puis-je choisir mon adresse ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Touchez « Choisir un nom » et tapez le nom voulu (3 à 40 caractères : lettres, chiffres, point, tiret). Touchez « Nouvelle » pour une adresse au hasard."}}, {"@type": "Question", "name": "Puis-je retrouver la même adresse plus tard ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Ce navigateur garde votre dernière adresse. Sur un autre appareil, choisissez le même nom pour ouvrir la même boîte."}}, {"@type": "Question", "name": "Ma boîte est-elle privée ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Une adresse temporaire est publique : quelqu'un qui tape le même nom peut lire ses e-mails. Prenez un nom au hasard et ne l'utilisez jamais pour la banque, les impôts ou des données personnelles."}}, {"@type": "Question", "name": "Les codes de vérification marchent-ils ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Les codes et les liens de confirmation arrivent en quelques secondes. Quand Jetbox Mail repère un code, il l'affiche en jaune pour le copier d'un geste."}}, {"@type": "Question", "name": "Puis-je recevoir des pièces jointes ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, jusqu'à environ 10 Mo par e-mail. Les fichiers exécutables (.exe, .bat...) sont refusés par sécurité."}}, {"@type": "Question", "name": "Puis-je envoyer des e-mails avec cette adresse ?", "acceptedAnswer": {"@type": "Answer", "text": "Non, le site sert seulement à recevoir. Pour écrire à quelqu'un, utilisez votre vraie adresse."}}, {"@type": "Question", "name": "Pourquoi un site refuse-t-il mon adresse ?", "acceptedAnswer": {"@type": "Answer", "text": "Certains sites bloquent les adresses jetables. Essayez une nouvelle adresse, ou utilisez votre vraie adresse sur ce site."}}, {"@type": "Question", "name": "Y a-t-il une extension Chrome ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. L'extension gratuite Jetbox Mail met votre adresse et votre boîte dans la barre de Chrome, avec une notification à chaque nouvel e-mail."}}, {"@type": "Question", "name": "Jetbox Mail est-il sur Telegram ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Le bot @JetboxMailBot vous donne une adresse et envoie chaque nouvel e-mail directement dans Telegram."}}]}</script>
+</head><body>
+<div class="wrap">
+<header><img src="/logo.svg" alt=""><b>Jetbox Mail</b></header>
+<section class="hero">
+<div>
+<h1><span data-t="h1a">Temp mail,</span><span data-t="h1b" style="color:#fff">in one tap.</span></h1>
+<p class="lead" data-t="lead">Free, no sign-up. Get a disposable email address in seconds, on Telegram and in Chrome. Verification codes and confirmation links arrive right away, and your real inbox stays clean.</p>
+<div class="cards">
+<a class="card" id="andr" href="#" hidden>
+<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span>
+<span class="tx"><small data-t="c4s">Available now</small><b data-t="c4">On Android</b><span data-t="c4p" id="andrp">Install the app on your home screen, free.</span></span>
+<span class="go" data-t="c4b">Install the app</span></a>
+<a class="card tg" href="https://t.me/JetboxMailBot?start=src_jetboxsite">
+<span class="ic tgl"><img src="/telegram.svg" alt="Telegram" width="50" height="50"></span>
+<span class="tx"><small data-t="c1s">Available now</small><b data-t="c1">On Telegram</b><span data-t="c1p">Opens the Telegram app, on your phone or computer.</span></span>
+<span class="go" data-t="c1b">Open Telegram</span></a>
+<a class="card" href="https://chromewebstore.google.com/detail/adgoombmenkgkbgmiepihfhfepmkplok" target="_blank" rel="noopener">
+<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5h8.6M8.97 13.75 4.7 6.3M15.03 13.75 10.7 21.4"/></svg></span>
+<span class="tx"><small data-t="c3s">Available now</small><b data-t="c3">On Chrome</b><span data-t="c3p">The free extension, right in your browser toolbar.</span></span>
+<span class="go" data-t="c3b">Add to Chrome</span></a>
+</div>
+</div>
+<div class="appw" id="app" aria-live="polite"></div>
+</section>
+</div>
+<section class="faq"><div class="wrap">
+<h2 data-t="qh">Questions</h2>
+<details class="q"><summary data-t="q1">Can I read my emails right here?</summary><p data-t="a1">Yes. Your disposable address and its inbox are at the top of this page, no sign-up. New emails show up within seconds, the page refreshes on its own.</p></details>
+<details class="q"><summary data-t="q2">Is Jetbox Mail free?</summary><p data-t="a2">Yes, completely free, with no account and no payment.</p></details>
+<details class="q"><summary data-t="q3">How long are emails kept?</summary><p data-t="a3">10 days. After that they are deleted automatically. You can also delete a message yourself with the Delete button.</p></details>
+<details class="q"><summary data-t="q4">Can I choose my address?</summary><p data-t="a4">Yes. Tap "Choose a name" and type the name you want (3 to 40 characters: letters, digits, dot, dash). Tap "New" for a random one.</p></details>
+<details class="q"><summary data-t="q5">Can I come back to the same address later?</summary><p data-t="a5">Yes. This browser remembers your last address. On another device, choose the same name to open the same inbox.</p></details>
+<details class="q"><summary data-t="q6">Is my inbox private?</summary><p data-t="a6">No. A temporary address is public: anyone who types the same name can read its emails. Use a random name and never use it for banking, taxes or anything personal.</p></details>
+<details class="q"><summary data-t="q7">Do verification codes work?</summary><p data-t="a7">Yes. Codes and confirmation links arrive in seconds. When Jetbox Mail spots a code, it shows it in yellow so you can copy it in one tap.</p></details>
+<details class="q"><summary data-t="q8">Can I receive attachments?</summary><p data-t="a8">Yes, up to about 10 MB per email. Executable files (.exe, .bat and the like) are refused for safety.</p></details>
+<details class="q"><summary data-t="q9">Can I send emails from this address?</summary><p data-t="a9">No, the website only receives emails. Use your real address to write to someone.</p></details>
+<details class="q"><summary data-t="q10">Why did a site refuse my address?</summary><p data-t="a10">Some sites block disposable email domains. Try a new address, or use your real email for that site.</p></details>
+<details class="q"><summary data-t="q11">Is there a Chrome extension?</summary><p data-t="a11">Yes. The free Jetbox Mail extension puts your address and inbox in the Chrome toolbar, with a notification for each new email.</p></details>
+<details class="q"><summary data-t="q12">Is Jetbox Mail on Telegram?</summary><p data-t="a12">Yes. The @JetboxMailBot bot gives you an address and sends each new email straight into Telegram.</p></details>
+</div></section>
+
+<footer><div class="wrap fl"><span>&copy; 2026 Jetbox Mail</span><a href="/legal" data-t="fl1">Legal notice</a><a href="/privacy" data-t="fl2">Privacy policy</a><a href="mailto:contact@jetboxmail.com" data-t="fl3">Contact</a></div></footer>
+<script>
+if(/^fr/i.test(navigator.language||"")){document.documentElement.lang="fr";document.title="Jetbox Mail - Mail jetable gratuit sur Telegram et Chrome";
+var T={h1a:"Le mail jetable,",h1b:"en un geste.",lead:"Gratuit, sans inscription. Une adresse mail jetable en quelques secondes, sur Telegram et dans Chrome. Les codes et les liens de confirmation arrivent tout de suite, et votre vraie boîte reste propre.",c1s:"Disponible maintenant",c1:"Sur Telegram",c1p:"Ouvre l'appli Telegram, sur téléphone ou sur ordinateur.",c1b:"Ouvrir Telegram",qh:"Questions",c3s:"Disponible maintenant",c3:"Sur Chrome",c3p:"L'extension gratuite, dans la barre de votre navigateur.",c3b:"Ajouter à Chrome",c4s:"Disponible maintenant",c4:"Sur Android",c4p:"Installez l'appli sur votre écran d'accueil, gratuitement.",c4b:"Installer l'appli",fl1:"Mentions légales",fl2:"Confidentialité",fl3:"Contact",m1:"📬 Votre adresse mail temporaire",m2:"📋 Copier l'adresse",m3:"📥 Boîte de réception",m4:"📩 Nouvel e-mail de Nimbus",m5:"Votre code de confirmation :",fh:"Tout ce qu'on attend d'une adresse jetable, sans rien de plus.",f1:"En un geste",f1p:"Votre adresse est prête dès l'ouverture de Jetbox Mail. Rien à remplir.",f2:"Les codes en quelques secondes",f2p:"Codes de vérification et liens arrivent en quelques secondes, avec une alerte et une copie en un geste.",f3:"Pièces jointes comprises",f3p:"Fichiers et images envoyés à votre adresse arrivent avec le mail.",f4:"Choisissez votre nom",f4p:"Prenez l'adresse que vous voulez, ou une nouvelle quand vous le souhaitez.",q1:"Peut-on lire ses e-mails ici ?",a1:"Oui. Votre adresse jetable et sa boîte de réception sont en haut de cette page, sans inscription. Les nouveaux e-mails apparaissent en quelques secondes, la page se met à jour toute seule.",q2:"Jetbox Mail est-il gratuit ?",a2:"Oui, entièrement gratuit, sans compte et sans paiement.",q3:"Combien de temps les e-mails sont-ils gardés ?",a3:"10 jours. Ensuite, ils sont supprimés automatiquement. Vous pouvez aussi supprimer un message avec le bouton Supprimer.",q4:"Puis-je choisir mon adresse ?",a4:"Oui. Touchez « Choisir un nom » et tapez le nom voulu (3 à 40 caractères : lettres, chiffres, point, tiret). Touchez « Nouvelle » pour une adresse au hasard.",q5:"Puis-je retrouver la même adresse plus tard ?",a5:"Oui. Ce navigateur garde votre dernière adresse. Sur un autre appareil, choisissez le même nom pour ouvrir la même boîte.",q6:"Ma boîte est-elle privée ?",a6:"Non. Une adresse temporaire est publique : quelqu'un qui tape le même nom peut lire ses e-mails. Prenez un nom au hasard et ne l'utilisez jamais pour la banque, les impôts ou des données personnelles.",q7:"Les codes de vérification marchent-ils ?",a7:"Oui. Les codes et les liens de confirmation arrivent en quelques secondes. Quand Jetbox Mail repère un code, il l'affiche en jaune pour le copier d'un geste.",q8:"Puis-je recevoir des pièces jointes ?",a8:"Oui, jusqu'à environ 10 Mo par e-mail. Les fichiers exécutables (.exe, .bat...) sont refusés par sécurité.",q9:"Puis-je envoyer des e-mails avec cette adresse ?",a9:"Non, le site sert seulement à recevoir. Pour écrire à quelqu'un, utilisez votre vraie adresse.",q10:"Pourquoi un site refuse-t-il mon adresse ?",a10:"Certains sites bloquent les adresses jetables. Essayez une nouvelle adresse, ou utilisez votre vraie adresse sur ce site.",q11:"Y a-t-il une extension Chrome ?",a11:"Oui. L'extension gratuite Jetbox Mail met votre adresse et votre boîte dans la barre de Chrome, avec une notification à chaque nouvel e-mail.",q12:"Jetbox Mail est-il sur Telegram ?",a12:"Oui. Le bot @JetboxMailBot vous donne une adresse et envoie chaque nouvel e-mail directement dans Telegram."};
+document.querySelectorAll("[data-t]").forEach(function(e){var k=e.getAttribute("data-t");if(T[k])e.textContent=T[k]})}
+</script>
+<script>
+(function(){var FR=/^fr/i.test(navigator.language||""),c=document.getElementById("andr"),p=document.getElementById("andrp"),ev=null;
+var std=window.matchMedia&&matchMedia("(display-mode: standalone)").matches;
+if(std||!/Android/i.test(navigator.userAgent))return; c.hidden=false;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();ev=e});
+c.addEventListener("click",function(e){e.preventDefault();
+ if(ev){ev.prompt();ev.userChoice.then(function(r){if(r.outcome==="accepted"){c.hidden=true}ev=null});}
+ else{p.textContent=FR?"Ouvrez le menu ⋮ de Chrome puis « Installer l'application » ou « Ajouter à l'écran d'accueil ».":"Open the Chrome menu ⋮, then \"Install app\" or \"Add to Home screen\"."}});
+window.addEventListener("appinstalled",function(){c.hidden=true});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(function(){});})();
+</script>
+<script src="/inbox.js?v=20261217d"></script><script src="/t.js?v=20261217" defer></script></body></html>
