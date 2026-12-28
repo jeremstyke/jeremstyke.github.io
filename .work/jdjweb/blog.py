@@ -117,6 +117,10 @@ footer{border-top:1px solid var(--line);color:var(--mu);font-size:14px;padding:2
 .shc-prev div{padding:10px 14px 10px 0;display:flex;flex-direction:column;gap:3px;min-width:0}.shc-prev small{color:var(--mu);font-size:12.5px}
 .shc-prev b{font-size:16px;line-height:1.3}.shc-prev span{color:var(--mu);font-size:14px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 @media (max-width:520px){.shc .sh{gap:8px}.shc .sh-nat{flex-basis:100%;justify-content:center}.shc .sh-b{width:42px;height:42px}.sh-s{gap:7px}.sh-s .sh-b{width:36px;height:36px}.sh-s .sh-b svg{width:18px;height:18px}.sh-s .sh-mail{display:none}.shc-prev{grid-template-columns:1fr}.shc-prev div{padding:0 14px 14px}.shc-in{padding:22px 18px}}
+.jdjc{display:flex;flex-wrap:wrap;align-items:center;gap:16px 20px;margin:34px 0 0;padding:20px 22px;border-radius:22px;background:linear-gradient(135deg,#1B2F8A,#2F5BEA);color:#fff;text-decoration:none;box-shadow:0 16px 40px rgba(27,47,138,.25);transition:transform .15s}
+.jdjc:hover{transform:translateY(-2px)}.jdjc-l{display:flex}.jdjc-l img{width:40px;height:40px;border-radius:11px;border:2px solid #fff;margin-left:-8px;background:#fff}.jdjc-l img:first-child{margin-left:0}
+.jdjc-t{flex:1 1 220px;display:flex;flex-direction:column;gap:4px}.jdjc-t b{font-size:19px}.jdjc-t span{font-size:15px;opacity:.88;line-height:1.4}
+.jdjc-b{background:#FFC93C;color:#14161B;font-weight:800;border-radius:999px;padding:10px 18px;font-size:15px;white-space:nowrap}
 @media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.toc{display:none}.une{grid-template-columns:1fr}.une div{padding:0 20px 22px}}
 @media (prefers-reduced-motion:no-preference){.hero,.cover,.bhero{animation:up .7s cubic-bezier(.2,.8,.2,1) both}.cover{animation-delay:.12s}@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}}
 </style>'''
@@ -165,6 +169,16 @@ def carte_partage(url, titre, desc, og, en):
             '<div class="shc-prev"><img src="%s" alt="" width="1200" height="630" loading="lazy"><div><small>jdjweb.app</small><b>%s</b><span>%s</span></div></div>%s</div></section>') % (
         'Cet article peut aider quelqu\'un ?' if not en else 'Know someone this could help?',
         'Partagez-le en un geste' if not en else 'Share it in one tap', og, E(titre), E(desc), boutons(url, titre, en))
+
+
+def carte_jdj(en, host):
+    # 28 déc 2026 (Jeremy) : en bas de chaque article, un lien pour voir nos sites et nos applis
+    logos = ''.join('<img src="%s/logos/%s.png" alt="" width="40" height="40" loading="lazy">' % (host, l) for l in ('cvlibre', 'qoaq', 'qr', 'jetbox', 'notecork', 'demarches'))
+    return ('<a class="jdjc" href="%s"><span class="jdjc-l">%s</span><span class="jdjc-t"><b>%s</b><span>%s</span></span><span class="jdjc-b">%s</span></a>') % (
+        host + ('/en/' if en else '/'), logos,
+        'Discover our apps and websites' if en else 'Découvrez nos applis et nos sites',
+        'CVLibre, Qui offre à qui, QR Code Panda, Jetbox Mail and more: simple, useful and free.' if en else 'CVLibre, Qui offre à qui, QR Code Panda, Jetbox Mail et d\'autres : simples, utiles et gratuits.',
+        'See them all' if en else 'Tout voir')
 
 def head(title, desc, url, alt_url, lang, og, extra=''):
     o = 'en' if lang == 'fr' else 'fr'
@@ -238,6 +252,7 @@ def page_article(a, lg, tous, host):
     if x.get('sources'):
         h += '<h2 id="sources">Sources</h2><ul class="sources">%s</ul>' % ''.join('<li><a href="%s" rel="noopener" target="_blank">%s</a></li>' % (u, E(t)) for t, u in x['sources'])
     h += '<p class="alt">%s <a href="%s" hreflang="%s">%s</a></p>' % ('Cet article existe aussi' if not en else 'This article is also available', alt, o, 'en anglais 🇬🇧' if not en else 'in French 🇫🇷')
+    h += carte_jdj(en, host)
     h += '</article><aside class="toc"><b>%s</b>%s</aside></div>' % ('In this article' if en else 'Dans cet article', tc + ('<a href="#faq">%s</a>' % ('FAQ' if en else 'Questions fréquentes') if x.get('faq') else ''))
     rel = [b for b in tous if b['id'] != a['id']][:3]
     if rel:

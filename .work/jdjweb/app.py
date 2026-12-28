@@ -26,6 +26,8 @@ def main(dest):
         t = re.sub(r'https://(?:www\.)?jetboxmail\.com/', HOST + '/jetboxmail/', t)   # site Jetbox Mail sur JDJWeb (28 déc 2026)
         return t
     # vitrine (accueil FR et EN) et logos ; derniers articles et animations (vitrine_plus.py)
+    # SurfSwap (copie fixe dans .work/jdjweb/surfswap-src)
+    shutil.copytree(os.path.join(ICI, 'surfswap-src'), os.path.join(dest, 'surfswap'))
     sys.path.insert(0, ICI)
     import vitrine_plus
     arts = vitrine_plus.articles(dest)
@@ -53,8 +55,6 @@ def main(dest):
         if x.endswith(('.png', '.ico')): shutil.copy(os.path.join(ICI, 'vitrine', 'fav', x), os.path.join(dest, x))
     for lg in ('fr', 'en'): shutil.copy(os.path.join(ICI, 'vitrine', 'og2-%s.jpg' % lg), os.path.join(dest, 'og2-%s.jpg' % lg))
     shutil.copytree('jdjweb/logos', os.path.join(dest, 'logos'))
-    # SurfSwap (copie fixe dans .work/jdjweb/surfswap-src)
-    shutil.copytree(os.path.join(ICI, 'surfswap-src'), os.path.join(dest, 'surfswap'))
     sys.path.insert(0, ICI)
     os.environ.update(JDJ_HOST=HOST, JDJ_PREFIX='')
     import guides

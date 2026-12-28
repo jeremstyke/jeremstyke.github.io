@@ -17,6 +17,7 @@ SITES_LOC = {
     'notecork': ('NoteCork', 'notecork', '#B07A2A'),
     'qrcodepanda': ('QR Code Panda', 'qr', '#2D3FD3'),
     'jetboxmail': ('Jetbox Mail', 'jetbox', '#2852B8'),
+    'surfswap': ('SurfSwap', 'surfswap', '#E4572E'),
 }
 SITES_EXT = {   # dépôt -> (nom, logo, couleur, domaine)
     'qui-offre-a-qui': ('Qui offre à qui', 'qoaq', '#1F7A57', 'https://qui-offre-a-qui.fr'),
@@ -92,10 +93,13 @@ def choisir(tous, lang, n=6):
         if a['site'] not in sites:
             pris.append(a); sites.add(a['site'])
     pris = pris[:n]
-    if len(pris) < 3:                  # peu de sites dans cette langue : on complète avec les suivants
+    if len(pris) < n:                  # peu de sites dans cette langue : on complète à tour de rôle entre les sites
+        par = {}
         for a in ok:
-            if a not in pris and len(pris) < n:
-                pris.append(a)
+            if a not in pris: par.setdefault(a['site'], []).append(a)
+        while len(pris) < n and any(par.values()):
+            for s in list(par):
+                if par[s] and len(pris) < n: pris.append(par[s].pop(0))
     return sorted(pris, key=lambda a: a['date'], reverse=True)
 
 
