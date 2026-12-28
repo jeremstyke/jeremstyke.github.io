@@ -23,7 +23,10 @@ def main(dest):
         t = t.replace('/jdjweb/', '/')   # liens, logos et script de langue de la vitrine
         t = t.replace('"/apps/', '"https://jeremstyke.github.io/apps/')
         return t
-    # vitrine (accueil FR et EN) et logos
+    # vitrine (accueil FR et EN) et logos ; derniers articles et animations (vitrine_plus.py)
+    sys.path.insert(0, ICI)
+    import vitrine_plus
+    arts = vitrine_plus.articles(dest)
     for rel in ('index.html', 'en/index.html'):
         t = open(os.path.join(ICI, 'vitrine', rel), encoding='utf-8').read()   # sources de la vitrine (jdjweb/ ne contient plus que des renvois)
         os.makedirs(os.path.dirname(os.path.join(dest, rel)) or dest, exist_ok=True)
@@ -37,7 +40,7 @@ def main(dest):
         if 'og:url' not in t: tags += '<meta property="og:url" content="%s/%s">\n' % (HOST, 'en/' if lg == 'en' else '')
         if 'og:type' not in t: tags += '<meta property="og:type" content="website">\n'
         t = t.replace('</head>', tags + '</head>', 1)
-        open(os.path.join(dest, rel), 'w', encoding='utf-8').write(reecrit(t))
+        open(os.path.join(dest, rel), 'w', encoding='utf-8').write(vitrine_plus.appliquer(reecrit(t), lg == 'en', arts, HOST))
     for lg in ('fr', 'en'): shutil.copy(os.path.join(ICI, 'vitrine', 'og-%s.jpg' % lg), os.path.join(dest, 'og-%s.jpg' % lg))
     shutil.copytree('jdjweb/logos', os.path.join(dest, 'logos'))
     # SurfSwap (copie fixe dans .work/jdjweb/surfswap-src)
