@@ -5,18 +5,21 @@
 #   python3 .work/jdjweb/demarches.py redirect DOCS    -> remplace les pages de l'ancien site par un renvoi (sauf « Mes documents »)
 import os, sys, re, glob, shutil
 SLUG = 'pdfdemarches'
-NEW = 'https://jeremstyke.github.io/jdjweb/' + SLUG
-P = '/jdjweb/' + SLUG
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from guides import HOST, PRE, OUT
+P = PRE + '/' + SLUG
+NEW = HOST + P
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from guides import BADGE, BADGE_EN, place
 
-def build(src='.work/demarches/site', out='jdjweb/' + SLUG, P=P, NEW=NEW, dom=r'(?:www\.)?pdfdemarches\.fr', garder_abs=None, sans_pastille=(), ignore=('CNAME', 'robots.txt', 'ads.txt', '.nojekyll')):
+def build(src='.work/demarches/site', out=OUT + '/' + SLUG, P=P, NEW=NEW, dom=r'(?:www\.)?pdfdemarches\.fr', garder_abs=None, sans_pastille=(), ignore=('CNAME', 'robots.txt', 'ads.txt', '.nojekyll')):
     if os.path.isdir(out): shutil.rmtree(out)
     shutil.copytree(src, out, ignore=shutil.ignore_patterns(*ignore))
     dirs = sorted([d for d in os.listdir(out) if not d.startswith('.')], key=len, reverse=True)  # dossiers et fichiers de la racine
     alt = '|'.join(re.escape(d) for d in dirs)
     rx_q = re.compile(r'''(["'`(=])/((?:%s)(?=[/"'`?#)\s]))''' % alt)   # "/compte/  '/assets/  url(/og/
-    rx_attr = re.compile(r'((?:href|src|action|content|poster|data-href)=")/(?!/|jdjweb/)')
+    deja = re.escape(P.lstrip('/') + '/')   # chemin déjà préfixé
+    rx_attr = re.compile(r'((?:href|src|action|content|poster|data-href)=")/(?!/|' + deja + ')')
     rx_srcset = re.compile(r'(srcset="[^"]*)')
     n = 0
     for f in glob.glob(os.path.join(out, '**', '*'), recursive=True):
@@ -26,9 +29,9 @@ def build(src='.work/demarches/site', out='jdjweb/' + SLUG, P=P, NEW=NEW, dom=r'
         if f.endswith(('.html', '.js', '.css', '.json', '.webmanifest')):
             if f.endswith('.html'):
                 t = rx_attr.sub(r'\1' + P + '/', t)
-                t = re.sub(r'(http-equiv="refresh" content="0; ?url=)/(?!/|jdjweb/)', r'\1' + P + '/', t)
+                t = re.sub(r'(http-equiv="refresh" content="0; ?url=)/(?!/|' + deja + ')', r'\1' + P + '/', t)
                 t = t.replace('location.replace("/"', 'location.replace("%s/"' % P)
-                t = rx_srcset.sub(lambda m: re.sub(r'(^|[\s,"])/(?!/|jdjweb/)', r'\1' + P + '/', m.group(1)), t)
+                t = rx_srcset.sub(lambda m: re.sub(r'(^|[\s,"])/(?!/|' + deja + ')', r'\1' + P + '/', m.group(1)), t)
             t = rx_q.sub(lambda m: m.group(1) + P + '/' + m.group(2), t)
             # liens construits en JS : href="/' + x  et  href="/"
             t = re.sub(r'''href=(\\?["'])/(?=["'\\])''', lambda m: 'href=' + m.group(1) + P + '/', t)
@@ -56,7 +59,7 @@ BANDEAU = ('<div style="position:sticky;top:0;z-index:9999;background:#FFF4D6;co
            'padding:12px 16px;font:15px/1.45 system-ui,-apple-system,sans-serif;text-align:center">'
            '<b>PDF Démarches a déménagé.</b> Vos documents enregistrés ici restent sur cet appareil : téléchargez-les, '
            'puis retrouvez le site à sa nouvelle adresse : <a href="%s/mes-documents/" style="color:#1f4fd1;font-weight:700">'
-           'jeremstyke.github.io/jdjweb/pdfdemarches</a></div>') % NEW
+           '%s</a></div>') % (NEW, NEW.split('://')[1])
 
 def redirect(root):
     n = 0

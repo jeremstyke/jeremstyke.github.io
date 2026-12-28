@@ -8,14 +8,15 @@ import os, sys, re, glob, shutil, subprocess, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import demarches
 SLUG = 'qrcodepanda'
-P = '/jdjweb/' + SLUG
-NEW = 'https://jeremstyke.github.io' + P
+from guides import HOST, PRE, OUT
+P = PRE + '/' + SLUG
+NEW = HOST + P
 OLD = 'https://qrcodegratuit.org'
 
 def build():
     tmp = tempfile.mkdtemp()
     subprocess.run(['git', 'clone', '-q', '--depth', '1', 'https://github.com/jeremstyke/qrforever', tmp + '/q'], check=True)
-    out = 'jdjweb/' + SLUG
+    out = OUT + '/' + SLUG
     src = tmp + '/q/site' if os.path.isdir(tmp + '/q/site') else tmp + '/q'   # sources dans site/ depuis le 28 déc 2026
     demarches.build(src=src, out=out, P=P, NEW=NEW, dom=r'(?:www\.)?qrcodegratuit\.org', garder_abs=r'/r/',
                     ignore=('CNAME', 'robots.txt', 'ads.txt', '.nojekyll', '.git', '.github', '*.py', '*.md', 'backend', 'tools',

@@ -3,7 +3,13 @@
 # Usage : python3 guides.py build   -> construit les 4 sites dans jdjweb/<slug>/ (à lancer depuis la racine de jeremstyke.github.io)
 #         python3 guides.py redirect DOCS_DIR SLUG -> remplace chaque page de DOCS_DIR par un renvoi vers la même page sur JDJWeb
 import os, sys, shutil, subprocess, tempfile, glob, re
-NEWROOT = 'https://jeremstyke.github.io/jdjweb/'
+# 28 déc 2026 : la même construction sert pour jeremstyke.github.io/jdjweb/ (par défaut) et pour jdjweb.app
+# (JDJ_HOST=https://jdjweb.app JDJ_PREFIX= JDJ_OUT=dossier).
+HOST = os.environ.get('JDJ_HOST', 'https://jeremstyke.github.io')
+PRE = os.environ.get('JDJ_PREFIX', '/jdjweb')
+OUT = os.environ.get('JDJ_OUT', 'jdjweb')
+GH = 'https://jeremstyke.github.io'   # icônes des applis et logos : toujours servis ici
+NEWROOT = HOST + PRE + '/'
 SITES = {
  # slug : (domaine, variable BASE, source)
  'lesoiseauxdujardin': ('lesoiseauxdujardin.fr', 'LOJ_BASE', 'work:.work/lesoiseauxdujardin'),
@@ -25,17 +31,18 @@ def fix_root(root, slug):
     import re
     for f in glob.glob(os.path.join(root, '**', '*.html'), recursive=True):
         t = open(f, encoding='utf-8').read()
-        t2 = re.sub(r'((?:href|src|action)=")/(?!/|jdjweb/)', r'\1/jdjweb/' + slug + '/', t)
+        cible = PRE + '/' + slug + '/'
+        t2 = re.sub(r'((?:href|src|action)=")/(?!/|' + re.escape(cible.lstrip('/')) + ')', lambda m: m.group(1) + cible, t)
         if t2 != t: open(f, 'w', encoding='utf-8').write(t2)
 # 28 déc 2026 (Jeremy) : pastille JDJWeb ; au survol (ou au clavier), un panneau montre toutes les applis et tous les sites.
-J = 'https://jeremstyke.github.io'
+J = HOST + PRE   # adresse de base des sites JDJWeb
 APPS_B = [('cvlibre', 'CVLibre'), ('quioffreaqui', 'Qui offre à qui'), ('qrcodepanda', 'QR Code Panda'), ('jetboxmail', 'Jetbox Mail'), ('dailyblocks', 'Daily Blocks')]
 SITES_B = [('CVLibre', 'https://cvlibre.com/', 'cvlibre'), ('Qui offre à qui', 'https://qui-offre-a-qui.fr/', 'qoaq'),
-           ('PDF Démarches', J + '/jdjweb/pdfdemarches/', 'demarches'), ('QR Code Panda', J + '/jdjweb/qrcodepanda/', 'qr'),
-           ('NoteCork', J + '/jdjweb/notecork/', 'notecork'), ('Jetbox Mail', 'https://jetboxmail.com/', 'jetbox'),
-           ('Hoplien', 'https://hoplien.fr/', 'hoplien'), ('SurfSwap', J + '/jdjweb/surfswap/', 'surfswap'),
-           ('Les oiseaux du jardin', J + '/jdjweb/lesoiseauxdujardin/', 'oiseaux'), ('Ma liste bébé', J + '/jdjweb/malistebebe/', 'bebe'),
-           ('Ma liste mariage', J + '/jdjweb/malistemariage/', 'mariage'), ('Vieillir chez soi', J + '/jdjweb/vieillirchezsoi/', 'vieillir')]
+           ('PDF Démarches', J + '/pdfdemarches/', 'demarches'), ('QR Code Panda', J + '/qrcodepanda/', 'qr'),
+           ('NoteCork', J + '/notecork/', 'notecork'), ('Jetbox Mail', 'https://jetboxmail.com/', 'jetbox'),
+           ('Hoplien', 'https://hoplien.fr/', 'hoplien'), ('SurfSwap', J + '/surfswap/', 'surfswap'),
+           ('Les oiseaux du jardin', J + '/lesoiseauxdujardin/', 'oiseaux'), ('Ma liste bébé', J + '/malistebebe/', 'bebe'),
+           ('Ma liste mariage', J + '/malistemariage/', 'mariage'), ('Vieillir chez soi', J + '/vieillirchezsoi/', 'vieillir')]
 CSS_B = ('<style>.jdj-badge{position:relative;display:flex;justify-content:center;padding:22px 16px 18px;font:400 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif}'
  '.jdj-badge *{box-sizing:border-box}'
  '.jdj-pill{display:inline-flex;align-items:center;gap:8px;background:#14161B;color:#fff!important;text-decoration:none!important;font:700 13px/1 system-ui,-apple-system,sans-serif;padding:9px 14px 9px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,22,27,.18)}'
@@ -51,10 +58,10 @@ CSS_B = ('<style>.jdj-badge{position:relative;display:flex;justify-content:cente
  '@media (max-width:520px){.jdj-ga{grid-template-columns:repeat(3,1fr)}.jdj-gs{grid-template-columns:repeat(2,1fr)}}'
  '@media (prefers-reduced-motion:reduce){.jdj-pop{transition:none}}</style>')
 def badge(en=False):
-    tx = ('Applis iPhone et iPad', 'Sites', 'Tout voir sur JDJWeb', 'JDJWeb : toutes nos applis et nos sites', '/jdjweb/', '/apps/') if not en else \
-         ('iPhone and iPad apps', 'Websites', 'See everything on JDJWeb', 'JDJWeb: all our apps and websites', '/jdjweb/en/', '/apps/en/')
-    apps = ''.join('<li><a href="%s%s%s/"><img src="%s/apps/%s/icon-96.png" alt="" loading="lazy" width="44" height="44">%s</a></li>' % (J, tx[5], s, J, s, n) for s, n in APPS_B)
-    sites = ''.join('<li><a href="%s"><img src="%s/jdjweb/logos/%s.png" alt="" loading="lazy" width="28" height="28">%s</a></li>' % (u, J, l, n) for n, u, l in SITES_B)
+    tx = ('Applis iPhone et iPad', 'Sites', 'Tout voir sur JDJWeb', 'JDJWeb : toutes nos applis et nos sites', '/', '/apps/') if not en else \
+         ('iPhone and iPad apps', 'Websites', 'See everything on JDJWeb', 'JDJWeb: all our apps and websites', '/en/', '/apps/en/')
+    apps = ''.join('<li><a href="%s%s%s/"><img src="%s/apps/%s/icon-96.png" alt="" loading="lazy" width="44" height="44">%s</a></li>' % (GH, tx[5], s, GH, s, n) for s, n in APPS_B)
+    sites = ''.join('<li><a href="%s"><img src="%s/jdjweb/logos/%s.png" alt="" loading="lazy" width="28" height="28">%s</a></li>' % (u, GH, l, n) for n, u, l in SITES_B)
     return ('<div class="jdj-badge">' + CSS_B +
             '<a class="jdj-pill" href="%s%s" title="%s"><b>J</b>JDJ<span style="color:#8FA8FF;margin-left:-6px">Web</span></a>' % (J, tx[4], tx[3]) +
             '<div class="jdj-pop"><h3>%s</h3><ul class="jdj-g jdj-ga">%s</ul><h3>%s</h3><ul class="jdj-g jdj-gs">%s</ul><a class="jdj-all" href="%s%s">%s</a></div>' % (tx[0], apps, tx[1], sites, J, tx[4], tx[2]) +
@@ -100,7 +107,7 @@ def build():
                 if x.endswith('.md') or x.endswith('.json'): shutil.copy(os.path.join(tmp, 'r', x), tmp)
         env = dict(os.environ, **{var: NEWROOT + slug})
         subprocess.run([sys.executable, 'src/build.py'], cwd=tmp, env=env, check=True)
-        out = os.path.join(top, 'jdjweb', slug)
+        out = os.path.join(top, OUT, slug)
         if os.path.isdir(out): shutil.rmtree(out)
         shutil.copytree(os.path.join(tmp, 'docs'), out, ignore=shutil.ignore_patterns('CNAME', '.nojekyll', '__pycache__'))
         fix_links(out)

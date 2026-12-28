@@ -10,15 +10,16 @@ import os, sys, re, glob, shutil, subprocess, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import demarches
 SLUG = 'notecork'
-P = '/jdjweb/' + SLUG
-NEW = 'https://jeremstyke.github.io' + P
+from guides import HOST, PRE, OUT
+P = PRE + '/' + SLUG
+NEW = HOST + P
 LANGS = ('fr', 'de', 'es', 'it', 'pt')
 
 def build():
     tmp = tempfile.mkdtemp()
     subprocess.run(['git', 'clone', '-q', '--depth', '1', 'https://github.com/jeremstyke/notecork', tmp + '/n'], check=True)
     src = tmp + '/n/site' if os.path.isdir(tmp + '/n/site') else tmp + '/n'
-    demarches.build(src=src, out='jdjweb/' + SLUG, P=P, NEW=NEW, dom=r'(?:www\.)?notecork\.com', sans_pastille=('/board/',),
+    demarches.build(src=src, out=OUT + '/' + SLUG, P=P, NEW=NEW, dom=r'(?:www\.)?notecork\.com', sans_pastille=('/board/',),
                     ignore=('CNAME', 'robots.txt', 'ads.txt', '.nojekyll', '.git', '.github', '*.py', '*.md', 'backend', 'tools', '__pycache__'))
     shutil.rmtree(tmp, ignore_errors=True)
 

@@ -1,0 +1,59 @@
+# -*- coding: utf-8 -*-
+# 28 déc 2026 (Jeremy) : construit le site jdjweb.app (dépôt jeremstyke/jdjweb) : la vitrine à la racine,
+# et chaque site dessous (jdjweb.app/pdfdemarches/, /notecork/, /qrcodepanda/, les guides d'achat, /surfswap/).
+# Usage (depuis la racine de jeremstyke.github.io) : python3 .work/jdjweb/app.py DOSSIER_DU_DEPOT_JDJWEB
+import os, sys, re, glob, shutil, subprocess
+HOST = 'https://jdjweb.app'
+ICI = os.path.dirname(os.path.abspath(__file__))
+
+def main(dest):
+    dest = os.path.abspath(dest)
+    garde = {'.git', '.github', 'README.md'}
+    for x in os.listdir(dest):
+        if x in garde: continue
+        p = os.path.join(dest, x)
+        shutil.rmtree(p) if os.path.isdir(p) and not os.path.islink(p) else os.remove(p)
+    env = dict(os.environ, JDJ_HOST=HOST, JDJ_PREFIX='', JDJ_OUT=dest)
+    subprocess.run([sys.executable, os.path.join(ICI, 'guides.py'), 'build'], env=env, check=True)
+    for s in ('demarches', 'qr', 'nc'):
+        subprocess.run([sys.executable, os.path.join(ICI, s + '.py'), 'build'], env=env, check=True)
+
+    def reecrit(t):
+        t = t.replace('https://jeremstyke.github.io/jdjweb/', HOST + '/')
+        t = t.replace('/jdjweb/', '/')   # liens, logos et script de langue de la vitrine
+        t = t.replace('"/apps/', '"https://jeremstyke.github.io/apps/')
+        return t
+    # vitrine (accueil FR et EN) et logos
+    for rel in ('index.html', 'en/index.html'):
+        t = open(os.path.join('jdjweb', rel), encoding='utf-8').read()
+        os.makedirs(os.path.dirname(os.path.join(dest, rel)) or dest, exist_ok=True)
+        open(os.path.join(dest, rel), 'w', encoding='utf-8').write(reecrit(t))
+    shutil.copytree('jdjweb/logos', os.path.join(dest, 'logos'))
+    # SurfSwap (copie fixe dans jdjweb/surfswap)
+    shutil.copytree('jdjweb/surfswap', os.path.join(dest, 'surfswap'))
+    sys.path.insert(0, ICI)
+    os.environ.update(JDJ_HOST=HOST, JDJ_PREFIX='')
+    import guides
+    for f in glob.glob(os.path.join(dest, 'surfswap', '**', '*'), recursive=True):
+        if not f.endswith(('.html', '.js', '.json', '.webmanifest', '.xml', '.txt', '.css')): continue
+        t = open(f, encoding='utf-8').read(); o = t
+        t = t.replace('https://jeremstyke.github.io/jdjweb/surfswap/', HOST + '/surfswap/').replace('/jdjweb/surfswap/', '/surfswap/')
+        if f.endswith('.html') and 'jdj-badge' in t: t = guides.place(t, guides.BADGE_EN)
+        if t != o: open(f, 'w', encoding='utf-8').write(t)
+    # fichiers de la racine
+    open(os.path.join(dest, 'CNAME'), 'w').write('jdjweb.app\n')
+    open(os.path.join(dest, '.nojekyll'), 'w').write('')
+    shutil.copy('ads.txt', os.path.join(dest, 'ads.txt'))
+    sm = [s for s in sorted(os.listdir(dest)) if os.path.exists(os.path.join(dest, s, 'sitemap.xml'))]
+    open(os.path.join(dest, 'robots.txt'), 'w').write('User-agent: *\nAllow: /\n\n' + ''.join('Sitemap: %s/%s/sitemap.xml\n' % (HOST, s) for s in sm))
+    open(os.path.join(dest, '404.html'), 'w', encoding='utf-8').write(
+        '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<title>Page introuvable | JDJWeb</title><meta name="robots" content="noindex"></head>'
+        '<body style="font:16px/1.5 system-ui,-apple-system,sans-serif;max-width:560px;margin:15vh auto;padding:0 20px;color:#14161B">'
+        '<h1 style="font-size:28px">Page introuvable</h1><p>Cette page n\'existe pas ou a changé d\'adresse.</p>'
+        '<p><a href="/" style="color:#2F5BEA;font-weight:700">Voir toutes nos applis et nos sites</a></p></body></html>')
+    n = len(glob.glob(os.path.join(dest, '**', '*.html'), recursive=True))
+    print('jdjweb.app :', n, 'pages')
+
+if __name__ == '__main__':
+    main(sys.argv[1])
