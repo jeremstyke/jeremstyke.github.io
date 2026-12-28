@@ -27,6 +27,15 @@ def fix_root(root, slug):
         t = open(f, encoding='utf-8').read()
         t2 = re.sub(r'((?:href|src|action)=")/(?!/|jdjweb/)', r'\1/jdjweb/' + slug + '/', t)
         if t2 != t: open(f, 'w', encoding='utf-8').write(t2)
+BADGE = ('<div class="jdj-badge" style="text-align:center;padding:14px 16px 22px;font:14px/1.5 system-ui,sans-serif;color:#5d6270">'
+         'Un site <a href="https://jeremstyke.github.io/jdjweb/" style="color:#2F5BEA;font-weight:700;text-decoration:none">JDJ<span>Web</span></a>, '
+         '<a href="https://jeremstyke.github.io/jdjweb/" style="color:inherit">voir toutes nos applis et nos sites</a></div>')
+def add_badge(root, badge=BADGE):
+    for f in glob.glob(os.path.join(root, '**', '*.html'), recursive=True):
+        t = open(f, encoding='utf-8').read()
+        if 'jdj-badge' in t or '</body>' not in t: continue
+        i = t.rfind('</body>')
+        open(f, 'w', encoding='utf-8').write(t[:i] + badge + t[i:])
 def build():
     top = os.getcwd()
     for slug, (dom, var, src) in SITES.items():
@@ -58,6 +67,7 @@ def build():
         shutil.copytree(os.path.join(tmp, 'docs'), out, ignore=shutil.ignore_patterns('CNAME', '.nojekyll', '__pycache__'))
         fix_links(out)
         fix_root(out, slug)
+        add_badge(out)
         print(slug, 'ok', len(glob.glob(os.path.join(out, '**', 'index.html'), recursive=True)), 'pages')
         shutil.rmtree(tmp, ignore_errors=True)
 def redirect(root, slug):
@@ -77,4 +87,5 @@ def redirect(root, slug):
     print(n, 'pages renvoyées vers', new)
 if __name__ == '__main__':
     if sys.argv[1] == 'build': build()
+    elif sys.argv[1] == 'badge_en': add_badge(sys.argv[2], BADGE.replace('Un site ', 'A ').replace('voir toutes nos applis et nos sites', 'see all our apps and websites').replace('</span></a>, ', '</span></a> website, '))
     else: redirect(sys.argv[2], sys.argv[3])
