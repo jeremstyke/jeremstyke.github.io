@@ -41,8 +41,14 @@ def main(dest):
                 '<meta property="og:image:alt" content="%s">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:image" content="%s">\n') % (img, alt, img)
         if 'og:url' not in t: tags += '<meta property="og:url" content="%s/%s">\n' % (HOST, 'en/' if lg == 'en' else '')
         if 'og:type' not in t: tags += '<meta property="og:type" content="website">\n'
+        t = re.sub(r'<link rel="(?:icon|shortcut icon|apple-touch-icon)"[^>]*>\n?', '', t)
+        tags += ('<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">\n'
+                 '<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n'
+                 '<meta name="theme-color" content="#2F5BEA">\n')
         t = t.replace('</head>', tags + '</head>', 1)
         open(os.path.join(dest, rel), 'w', encoding='utf-8').write(vitrine_plus.appliquer(reecrit(t), lg == 'en', arts, HOST))
+    for x in os.listdir(os.path.join(ICI, 'vitrine', 'fav')):   # favicon JDJWeb (28 déc 2026)
+        if x.endswith(('.png', '.ico')): shutil.copy(os.path.join(ICI, 'vitrine', 'fav', x), os.path.join(dest, x))
     for lg in ('fr', 'en'): shutil.copy(os.path.join(ICI, 'vitrine', 'og-%s.jpg' % lg), os.path.join(dest, 'og-%s.jpg' % lg))
     shutil.copytree('jdjweb/logos', os.path.join(dest, 'logos'))
     # SurfSwap (copie fixe dans .work/jdjweb/surfswap-src)
@@ -96,7 +102,7 @@ def main(dest):
     open(os.path.join(dest, 'robots.txt'), 'w').write('User-agent: *\nAllow: /\n\n' + ''.join('Sitemap: %s/%s/sitemap.xml\n' % (HOST, s) for s in sm))
     open(os.path.join(dest, '404.html'), 'w', encoding='utf-8').write(
         '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-        '<title>Page introuvable | JDJWeb</title><meta name="robots" content="noindex"></head>'
+        '<title>Page introuvable | JDJWeb</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.ico"></head>'
         '<body style="font:16px/1.5 system-ui,-apple-system,sans-serif;max-width:560px;margin:15vh auto;padding:0 20px;color:#14161B">'
         '<h1 style="font-size:28px">Page introuvable</h1><p>Cette page n\'existe pas ou a changé d\'adresse.</p>'
         '<p><a href="/" style="color:#2F5BEA;font-weight:700">Voir toutes nos applis et nos sites</a></p></body></html>')
