@@ -6,6 +6,20 @@ import os, sys, re, glob, shutil, subprocess
 HOST = 'https://jdjweb.app'
 ICI = os.path.dirname(os.path.abspath(__file__))
 
+# PWA (28 déc 2026) : le service worker ne gère que la vitrine et le blog (réseau d'abord, copie hors ligne) ;
+# les sous-sites (Jetbox Mail, NoteCork, Hoplien, SurfSwap...) gardent leur propre service worker et ne passent jamais par celui-ci.
+SW = """const C='jdj-v1';const OK=p=>p==='/'||p==='/en/'||p.startsWith('/blog/')||p.startsWith('/en/blog/');
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['/','/en/'])).catch(()=>{}));self.skipWaiting()});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('jdj-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||r.mode!=='navigate')return;const u=new URL(r.url);if(u.origin!==location.origin||!OK(u.pathname))return;
+e.respondWith(fetch(r).then(res=>{if(res.ok){const cl=res.clone();caches.open(C).then(c=>c.put(u.pathname,cl))}return res}).catch(()=>caches.match(u.pathname).then(m=>m||caches.match(u.pathname.startsWith('/en/')?'/en/':'/'))))});
+"""
+PWA_HEAD = ('<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">'
+            '<meta name="apple-mobile-web-app-title" content="JDJWeb"><meta name="apple-mobile-web-app-status-bar-style" content="default">'
+            # pas de bannière : on bloque la mini-barre d'installation de Chrome
+            '<script>addEventListener("beforeinstallprompt",function(e){e.preventDefault()});'
+            'if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js",{scope:"/"}).catch(function(){})})</script>')
+
 def main(dest):
     dest = os.path.abspath(dest)
     garde = {'.git', '.github', 'README.md'}
@@ -48,12 +62,25 @@ def main(dest):
         t = re.sub(r'<link rel="(?:icon|shortcut icon|apple-touch-icon)"[^>]*>\n?', '', t)
         tags += ('<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">\n'
                  '<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n'
-                 '<meta name="theme-color" content="#2F5BEA">\n')
+                 '<meta name="theme-color" content="#2F5BEA">\n<link rel="manifest" href="%s">\n' % ('/en/manifest.webmanifest' if lg == 'en' else '/manifest.webmanifest') + PWA_HEAD + '\n')
         t = t.replace('</head>', tags + '</head>', 1)
         open(os.path.join(dest, rel), 'w', encoding='utf-8').write(vitrine_plus.appliquer(reecrit(t), lg == 'en', arts, HOST, blog.bloc_accueil(tous_blog, lg == 'en', HOST)))
     for x in os.listdir(os.path.join(ICI, 'vitrine', 'fav')):   # favicon JDJWeb (28 déc 2026)
         if x.endswith(('.png', '.ico')): shutil.copy(os.path.join(ICI, 'vitrine', 'fav', x), os.path.join(dest, x))
     for lg in ('fr', 'en'): shutil.copy(os.path.join(ICI, 'vitrine', 'og2-%s.jpg' % lg), os.path.join(dest, 'og2-%s.jpg' % lg))
+
+    # 28 déc 2026 (Jeremy) : JDJWeb en PWA (installable), SANS bannière d'installation
+    import json as _json
+    for lg, start, nom in (('fr', '/', 'JDJWeb'), ('en', '/en/', 'JDJWeb')):
+        man = {"name": "JDJWeb", "short_name": "JDJWeb", "id": start, "start_url": start + "?src=pwa", "scope": "/", "display": "standalone",
+               "lang": lg, "background_color": "#F6F5F1", "theme_color": "#2F5BEA",
+               "description": "Toutes nos applis et nos sites, simples, utiles et gratuits." if lg == 'fr' else "All our apps and websites: simple, useful and free.",
+               "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"},
+                         {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}],
+               "shortcuts": [{"name": "Blog", "url": "/blog/" if lg == 'fr' else "/en/blog/"}, {"name": "Actus" if lg == 'fr' else "News", "url": "/blog/actus/" if lg == 'fr' else "/en/blog/news/"}]}
+        d = dest if lg == 'fr' else os.path.join(dest, 'en'); os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, 'manifest.webmanifest'), 'w').write(_json.dumps(man, ensure_ascii=False, indent=1))
+    open(os.path.join(dest, 'sw.js'), 'w').write(SW)
     shutil.copytree('jdjweb/logos', os.path.join(dest, 'logos'))
     sys.path.insert(0, ICI)
     os.environ.update(JDJ_HOST=HOST, JDJ_PREFIX='')

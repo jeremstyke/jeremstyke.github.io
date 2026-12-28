@@ -192,8 +192,10 @@ def head(title, desc, url, alt_url, lang, og, extra=''):
             '<meta property="og:url" content="%s"><meta property="og:image" content="%s"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
             '<meta property="og:site_name" content="JDJWeb"><meta property="og:image:alt" content="%s"><meta property="og:locale" content="%s">'
             '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="%s"><meta name="twitter:description" content="%s"><meta name="twitter:image" content="%s"><meta name="theme-color" content="#2F5BEA">'
-            '<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">%s%s</head><body>') % (
-        lang, E(title), E(desc), url, lang, url, o, alt_url, E(title), E(desc), url, og, E(title), 'en_US' if lang == 'en' else 'fr_FR', E(title), E(desc), og, CSS, extra)
+            '<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="%s">'
+            '<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="JDJWeb">'
+            '<script>addEventListener("beforeinstallprompt",function(e){e.preventDefault()});if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js",{scope:"/"}).catch(function(){})})</script>%s%s</head><body>') % (
+        lang, E(title), E(desc), url, lang, url, o, alt_url, E(title), E(desc), url, og, E(title), 'en_US' if lang == 'en' else 'fr_FR', E(title), E(desc), og, '/en/manifest.webmanifest' if lang == 'en' else '/manifest.webmanifest', CSS, extra)
 
 
 def nav(en, host, alt_url):
