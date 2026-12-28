@@ -27,19 +27,53 @@ def fix_root(root, slug):
         t = open(f, encoding='utf-8').read()
         t2 = re.sub(r'((?:href|src|action)=")/(?!/|jdjweb/)', r'\1/jdjweb/' + slug + '/', t)
         if t2 != t: open(f, 'w', encoding='utf-8').write(t2)
-BADGE = ('<div class="jdj-badge" style="display:flex;justify-content:center;padding:18px 16px 26px">'
-         '<a href="https://jeremstyke.github.io/jdjweb/" title="JDJWeb : toutes nos applis et nos sites" '
-         'style="display:inline-flex;align-items:center;gap:8px;background:#14161B;color:#fff;text-decoration:none;'
-         'font:700 13px/1 system-ui,-apple-system,sans-serif;padding:9px 14px 9px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,22,27,.18)">'
-         '<span style="display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:#2F5BEA;font-size:11px">J</span>'
-         'JDJ<span style="color:#8FA8FF;margin-left:-6px">Web</span></a></div>')
+# 28 déc 2026 (Jeremy) : pastille JDJWeb ; au survol (ou au clavier), un panneau montre toutes les applis et tous les sites.
+J = 'https://jeremstyke.github.io'
+APPS_B = [('cvlibre', 'CVLibre'), ('quioffreaqui', 'Qui offre à qui'), ('qrcodepanda', 'QR Code Panda'), ('jetboxmail', 'Jetbox Mail'), ('dailyblocks', 'Daily Blocks')]
+SITES_B = [('CVLibre', 'https://cvlibre.com/', 'cvlibre'), ('Qui offre à qui', 'https://qui-offre-a-qui.fr/', 'qoaq'),
+           ('PDF Démarches', J + '/jdjweb/pdfdemarches/', 'demarches'), ('QR Code Panda', J + '/jdjweb/qrcodepanda/', 'qr'),
+           ('NoteCork', J + '/jdjweb/notecork/', 'notecork'), ('Jetbox Mail', 'https://jetboxmail.com/', 'jetbox'),
+           ('Hoplien', 'https://hoplien.fr/', 'hoplien'), ('SurfSwap', J + '/jdjweb/surfswap/', 'surfswap'),
+           ('Les oiseaux du jardin', J + '/jdjweb/lesoiseauxdujardin/', 'oiseaux'), ('Ma liste bébé', J + '/jdjweb/malistebebe/', 'bebe'),
+           ('Ma liste mariage', J + '/jdjweb/malistemariage/', 'mariage'), ('Vieillir chez soi', J + '/jdjweb/vieillirchezsoi/', 'vieillir')]
+CSS_B = ('<style>.jdj-badge{position:relative;display:flex;justify-content:center;padding:22px 16px 18px;font:400 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif}'
+ '.jdj-badge *{box-sizing:border-box}'
+ '.jdj-pill{display:inline-flex;align-items:center;gap:8px;background:#14161B;color:#fff!important;text-decoration:none!important;font:700 13px/1 system-ui,-apple-system,sans-serif;padding:9px 14px 9px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,22,27,.18)}'
+ '.jdj-pill b{display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:#2F5BEA;font-size:11px;color:#fff}'
+ '.jdj-pop{position:absolute;left:50%;bottom:calc(100% - 14px);transform:translate(-50%,6px);width:min(600px,94vw);max-height:70vh;overflow:auto;background:#fff;color:#14161B;border:1px solid #E4E7EE;border-radius:18px;box-shadow:0 18px 50px rgba(20,22,27,.22);padding:16px 16px 12px;opacity:0;visibility:hidden;transition:opacity .15s,transform .15s,visibility .15s;z-index:2147483000;text-align:left}'
+ '.jdj-badge:hover .jdj-pop,.jdj-badge:focus-within .jdj-pop{opacity:1;visibility:visible;transform:translate(-50%,0)}'
+ '.jdj-pop h3{margin:0 0 8px;font:700 12.5px/1.2 system-ui,-apple-system,sans-serif;color:#5B6170;letter-spacing:0}'
+ '.jdj-g{display:grid;gap:4px;margin:0 0 12px;padding:0;list-style:none}.jdj-ga{grid-template-columns:repeat(5,1fr)}.jdj-gs{grid-template-columns:repeat(3,1fr)}'
+ '.jdj-g a{display:flex;align-items:center;gap:8px;padding:6px;border-radius:10px;color:#14161B!important;text-decoration:none!important;font:600 13px/1.2 system-ui,-apple-system,sans-serif}'
+ '.jdj-g a:hover,.jdj-g a:focus{background:#F1F3F8}.jdj-ga a{flex-direction:column;text-align:center;font-size:12px}'
+ '.jdj-g img{width:28px;height:28px;border-radius:8px;flex:none;margin:0;border:0}.jdj-ga img{width:44px;height:44px;border-radius:11px}'
+ '.jdj-all{display:block;text-align:center;font:700 13px/1 system-ui,-apple-system,sans-serif;color:#2F5BEA!important;text-decoration:none!important;padding:6px}'
+ '@media (max-width:520px){.jdj-ga{grid-template-columns:repeat(3,1fr)}.jdj-gs{grid-template-columns:repeat(2,1fr)}}'
+ '@media (prefers-reduced-motion:reduce){.jdj-pop{transition:none}}</style>')
+def badge(en=False):
+    tx = ('Applis iPhone et iPad', 'Sites', 'Tout voir sur JDJWeb', 'JDJWeb : toutes nos applis et nos sites', '/jdjweb/', '/apps/') if not en else \
+         ('iPhone and iPad apps', 'Websites', 'See everything on JDJWeb', 'JDJWeb: all our apps and websites', '/jdjweb/en/', '/apps/en/')
+    apps = ''.join('<li><a href="%s%s%s/"><img src="%s/apps/%s/icon-96.png" alt="" loading="lazy" width="44" height="44">%s</a></li>' % (J, tx[5], s, J, s, n) for s, n in APPS_B)
+    sites = ''.join('<li><a href="%s"><img src="%s/jdjweb/logos/%s.png" alt="" loading="lazy" width="28" height="28">%s</a></li>' % (u, J, l, n) for n, u, l in SITES_B)
+    return ('<div class="jdj-badge">' + CSS_B +
+            '<a class="jdj-pill" href="%s%s" title="%s"><b>J</b>JDJ<span style="color:#8FA8FF;margin-left:-6px">Web</span></a>' % (J, tx[4], tx[3]) +
+            '<div class="jdj-pop"><h3>%s</h3><ul class="jdj-g jdj-ga">%s</ul><h3>%s</h3><ul class="jdj-g jdj-gs">%s</ul><a class="jdj-all" href="%s%s">%s</a></div>' % (tx[0], apps, tx[1], sites, J, tx[4], tx[2]) +
+            '<!--/jdj-badge--></div>')
+BADGE = badge()
+BADGE_EN = badge(True)
+def place(t, badge=BADGE):
+    # 28 déc 2026 (Jeremy : « trop bas ») : la pastille va juste au-dessus du pied de page, sinon avant </body>
+    t = re.sub(r'<div class="jdj-badge".*?<!--/jdj-badge--></div>', '', t, flags=re.S)
+    t = re.sub(r'<div class="jdj-badge"[^>]*><a [^>]*>.*?</a></div>', '', t, flags=re.S)   # ancienne pastille simple
+    i = t.rfind('<footer')
+    if i < 0: i = t.rfind('</body>')
+    if i < 0: return t
+    return t[:i] + badge + t[i:]
 def add_badge(root, badge=BADGE):
     for f in glob.glob(os.path.join(root, '**', '*.html'), recursive=True):
         t = open(f, encoding='utf-8').read()
-        t = re.sub(r'<div class="jdj-badge".*?</a></div>', '', t, flags=re.S) if 'jdj-badge' in t else t
         if '</body>' not in t: continue
-        i = t.rfind('</body>')
-        open(f, 'w', encoding='utf-8').write(t[:i] + badge + t[i:])
+        open(f, 'w', encoding='utf-8').write(place(t, badge))
 def build():
     top = os.getcwd()
     for slug, (dom, var, src) in SITES.items():
@@ -91,5 +125,5 @@ def redirect(root, slug):
     print(n, 'pages renvoyées vers', new)
 if __name__ == '__main__':
     if sys.argv[1] == 'build': build()
-    elif sys.argv[1] == 'badge_en': add_badge(sys.argv[2], BADGE.replace('toutes nos applis et nos sites', 'all our apps and websites'))
+    elif sys.argv[1] == 'badge_en': add_badge(sys.argv[2], BADGE_EN)
     else: redirect(sys.argv[2], sys.argv[3])

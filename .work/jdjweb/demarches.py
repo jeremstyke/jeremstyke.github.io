@@ -8,7 +8,7 @@ SLUG = 'pdfdemarches'
 NEW = 'https://jeremstyke.github.io/jdjweb/' + SLUG
 P = '/jdjweb/' + SLUG
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from guides import BADGE
+from guides import BADGE, BADGE_EN, place
 
 def build(src='.work/demarches/site', out='jdjweb/' + SLUG, P=P, NEW=NEW, dom=r'(?:www\.)?pdfdemarches\.fr', garder_abs=None, sans_pastille=(), ignore=('CNAME', 'robots.txt', 'ads.txt', '.nojekyll')):
     if os.path.isdir(out): shutil.rmtree(out)
@@ -44,9 +44,8 @@ def build(src='.work/demarches/site', out='jdjweb/' + SLUG, P=P, NEW=NEW, dom=r'
         if f.endswith('lundi.js'):
             t = t.replace('location.hostname.indexOf("pdfdemarches")', 'location.href.indexOf("pdfdemarches")')
         if f.endswith('.html') and '</body>' in t and not any(s in f.replace(os.sep, '/') for s in sans_pastille):
-            b = BADGE if '/en/' not in f.replace(os.sep, '/') else BADGE.replace('toutes nos applis et nos sites', 'all our apps and websites')
-            t = re.sub(r'<div class="jdj-badge".*?</a></div>', '', t, flags=re.S)
-            i = t.rfind('</body>'); t = t[:i] + b + t[i:]
+            b = BADGE if '/en/' not in f.replace(os.sep, '/') else BADGE_EN
+            t = place(t, b)
         if t != o: open(f, 'w', encoding='utf-8').write(t); n += 1
     print(out, ':', n, 'fichiers réécrits,', len(glob.glob(out + '/**/*.html', recursive=True)), 'pages')
 
