@@ -40,6 +40,38 @@ def main(dest):
         t = t.replace('https://jeremstyke.github.io/jdjweb/surfswap/', HOST + '/surfswap/').replace('/jdjweb/surfswap/', '/surfswap/')
         if f.endswith('.html') and 'jdj-badge' in t: t = guides.place(t, guides.BADGE_EN)
         if t != o: open(f, 'w', encoding='utf-8').write(t)
+    # 28 déc 2026 (Jeremy) : fine barre « JDJWeb » en haut de chaque page des sous-sites (celles qui ont la pastille),
+    # lien vers l'accueil de jdjweb.app. Pas sur la vitrine, ni sur CVLibre et Qui offre à qui (domaines à part).
+    BAR_CSS = ('<style>.jdj-top{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#14161B;padding:0 14px;height:30px;'
+               'font:400 12.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;position:relative;z-index:2147483000}'
+               '.jdj-top a{color:#fff!important;text-decoration:none!important;display:inline-flex;align-items:center;gap:7px}'
+               '.jdj-top a:hover span,.jdj-top a:focus-visible span{text-decoration:underline!important}'
+               '.jdj-top a:focus-visible{outline:2px solid #8FA8FF;outline-offset:2px;border-radius:4px}'
+               '.jdj-top b{display:grid;place-items:center;width:17px;height:17px;border-radius:5px;background:#2F5BEA;font-size:10px;font-weight:800}'
+               '.jdj-top strong{font-weight:700;letter-spacing:.01em}.jdj-top .jdj-tous{color:#C9CEDA!important}'
+               '@media(max-width:380px){.jdj-top .jdj-tous span{display:none}}'
+               '@media print{.jdj-top{display:none}}</style>')
+    def barre(en):
+        accueil = HOST + ('/en/' if en else '/')
+        tous = 'All our apps and sites' if en else 'Toutes nos applis et nos sites'
+        return ('<!--jdj-top--><div class="jdj-top">' + BAR_CSS +
+                '<a href="%s" aria-label="JDJWeb"><b>J</b><strong>JDJWeb</strong></a>' % accueil +
+                '<a class="jdj-tous" href="%s"><span>%s</span></a></div><!--/jdj-top-->' % (accueil, tous))
+    rx_body = re.compile(r'<body[^>]*>', re.I)
+    nb = 0
+    for f in glob.glob(os.path.join(dest, '**', '*.html'), recursive=True):
+        rel = os.path.relpath(f, dest)
+        if rel in ('index.html', 'en/index.html', '404.html'): continue
+        t = open(f, encoding='utf-8').read()
+        if 'jdj-badge' not in t: continue
+        t = re.sub(r'<!--jdj-top-->.*?<!--/jdj-top-->', '', t, flags=re.S)
+        m = rx_body.search(t)
+        if not m: continue
+        lg = re.search(r'<html[^>]*\blang="([a-zA-Z-]+)"', t)
+        en = bool(lg) and not lg.group(1).lower().startswith('fr')
+        t = t[:m.end()] + barre(en) + t[m.end():]
+        open(f, 'w', encoding='utf-8').write(t); nb += 1
+    print('barre JDJWeb :', nb, 'pages')
     # fichiers de la racine
     open(os.path.join(dest, 'CNAME'), 'w').write('jdjweb.app\n')
     open(os.path.join(dest, '.nojekyll'), 'w').write('')
