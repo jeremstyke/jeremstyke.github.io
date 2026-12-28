@@ -14,3 +14,14 @@ Nouvelle fiche créée : 6850423748 (langue principale anglais).
 - ID appli : ca-app-pub-8638687738606649~7842062346
 - Bannière : ca-app-pub-8638687738606649/3929728334
 - Interstitiel : ca-app-pub-8638687738606649/3738156646
+
+
+## À la prochaine mise à jour (demande de Jeremy, 28 déc 2026)
+Tous les liens légaux de l'appli vont vers le site Jeremstyke Apps (une fois publié) :
+- confidentialité : https://jeremstyke.github.io/apps/qrcodepanda/privacy/ (version anglaise : /apps/en/qrcodepanda/privacy/)
+- conditions : https://jeremstyke.github.io/apps/qrcodepanda/terms/
+- assistance : https://jeremstyke.github.io/apps/qrcodepanda/support/
+- présentation : https://jeremstyke.github.io/apps/qrcodepanda/
+Choisir la version fr ou en selon la langue de l'appli.
+Remplacer les liens qrcodegratuit.org/confidentialite/ et /en/privacy/ (src/app/(onglets)/codes.tsx) ; ajouter « Conditions » et « Assistance ».
+Rappeler à Jeremy de changer aussi l'URL de confidentialité et l'URL d'assistance dans App Store Connect.

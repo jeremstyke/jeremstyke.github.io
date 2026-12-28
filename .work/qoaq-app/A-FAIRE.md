@@ -9,3 +9,14 @@ Commencée le 13 déc 2026. Gratuite, sans compte, sans pub.
 
 Reste à faire :
 - Appli créée dans App Store Connect le 13 déc 2026 : identifiant Apple 6846871174 (dans eas.json).
+
+
+## À la prochaine mise à jour (demande de Jeremy, 28 déc 2026)
+Tous les liens légaux de l'appli vont vers le site Jeremstyke Apps (une fois publié) :
+- confidentialité : https://jeremstyke.github.io/apps/quioffreaqui/privacy/ (version anglaise : /apps/en/quioffreaqui/privacy/)
+- conditions : https://jeremstyke.github.io/apps/quioffreaqui/terms/
+- assistance : https://jeremstyke.github.io/apps/quioffreaqui/support/
+- présentation : https://jeremstyke.github.io/apps/quioffreaqui/
+Choisir la version fr ou en selon la langue de l'appli.
+Ajouter « Confidentialité », « Conditions » et « Assistance » (écran infos ou réglages).
+Rappeler à Jeremy de changer aussi l'URL de confidentialité et l'URL d'assistance dans App Store Connect.

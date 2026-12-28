@@ -27,3 +27,14 @@ Pistes : la bulle d'aide (.aide:empty display:none) apparaît et pousse le plate
 - Bug : le badge « COMBO x2 » reste affiché à l'écran, par-dessus la collection (capture du 27 déc, 23h15). Il reste aussi après une nouvelle partie (score 0, capture 23h16). Code : #serieCombo (index.html, ligne ~587), affiché tant que S.combo>=2, en position fixe : remettre à zéro à chaque nouvelle partie, le cacher quand une fenêtre est ouverte et le passer sous les fenêtres.
 - Bug de mise en page (capture 23h16) : la pièce jaune verticale de 5 dépasse sur le plateau (les pièces doivent tenir dans leur case, réduites si besoin) ; le plateau remonte et laisse un grand vide en bas : le jeu doit occuper tout l'écran (plateau plus grand, pièces en bas). Sans doute lié au bug de la bombe (taille du plateau).
 - Rappel : pas de bannière en bas (retirée le 22 déc), seulement interstitiel 1 partie sur 2 et vidéo récompensée.
+
+
+## À la prochaine mise à jour (demande de Jeremy, 28 déc 2026)
+Tous les liens légaux de l'appli vont vers le site Jeremstyke Apps (une fois publié) :
+- confidentialité : https://jeremstyke.github.io/apps/dailyblocks/privacy/ (version anglaise : /apps/en/dailyblocks/privacy/)
+- conditions : https://jeremstyke.github.io/apps/dailyblocks/terms/
+- assistance : https://jeremstyke.github.io/apps/dailyblocks/support/
+- présentation : https://jeremstyke.github.io/apps/dailyblocks/
+Choisir la version fr ou en selon la langue de l'appli.
+Lien des défis : remplacer jeremstyke.github.io/dailyblocks/d/ par jeremstyke.github.io/apps/dailyblocks/d/ (dans /home/claude/bloc-du-jour/index.html, puis gen.py) ; liens confidentialité, conditions et assistance vers /apps/.
+Rappeler à Jeremy de changer aussi l'URL de confidentialité et l'URL d'assistance dans App Store Connect.

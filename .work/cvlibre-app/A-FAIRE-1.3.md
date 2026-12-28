@@ -38,3 +38,14 @@
 - En anglais : CV et lettre au format Letter, titres du CV en anglais, lettre à l'américaine (Dear Hiring Manager), dates MM/JJ/AAAA, offres d'emploi des États-Unis (lang en, cc US) avec « Near me » (BigDataCloud), IA en anglais, code de connexion envoyé en anglais.
 - Stats : en anglais, les écrans sont comptés sous /en/... (ref app_ios), pour les voir à part dans le bilan.
 - Reste à faire par Jeremy : fiche App Store en anglais (U.S.) et captures en anglais.
+
+
+## À la prochaine mise à jour (demande de Jeremy, 28 déc 2026)
+Tous les liens légaux de l'appli vont vers le site Jeremstyke Apps (une fois publié) :
+- confidentialité : https://jeremstyke.github.io/apps/cvlibre/privacy/ (version anglaise : /apps/en/cvlibre/privacy/)
+- conditions : https://jeremstyke.github.io/apps/cvlibre/terms/
+- assistance : https://jeremstyke.github.io/apps/cvlibre/support/
+- présentation : https://jeremstyke.github.io/apps/cvlibre/
+Choisir la version fr ou en selon la langue de l'appli.
+Aujourd'hui il n'y a pas de lien confidentialité dans l'appli (seulement le mail contact@cvlibre.com) : ajouter « Confidentialité », « Conditions » et « Assistance » dans Mon compte.
+Rappeler à Jeremy de changer aussi l'URL de confidentialité et l'URL d'assistance dans App Store Connect.

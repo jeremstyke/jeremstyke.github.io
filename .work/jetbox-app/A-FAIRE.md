@@ -20,3 +20,14 @@ Reste à faire :
 - Bannière (fixe en bas) : ca-app-pub-8638687738606649/1614071083
 - Ouverture (au lancement et au retour après 30 s, 4 min entre deux) : ca-app-pub-8638687738606649/3102888906
 - app-ads.txt mis sur jetboxmail.com, confidentialité mise à jour (jetboxmail.com/privacy).
+
+
+## À la prochaine mise à jour (demande de Jeremy, 28 déc 2026)
+Tous les liens légaux de l'appli vont vers le site Jeremstyke Apps (une fois publié) :
+- confidentialité : https://jeremstyke.github.io/apps/jetboxmail/privacy/ (version anglaise : /apps/en/jetboxmail/privacy/)
+- conditions : https://jeremstyke.github.io/apps/jetboxmail/terms/
+- assistance : https://jeremstyke.github.io/apps/jetboxmail/support/
+- présentation : https://jeremstyke.github.io/apps/jetboxmail/
+Choisir la version fr ou en selon la langue de l'appli.
+Remplacer SITE + "/privacy" (src/app/about.tsx) ; ajouter « Conditions » et « Assistance ».
+Rappeler à Jeremy de changer aussi l'URL de confidentialité et l'URL d'assistance dans App Store Connect.
