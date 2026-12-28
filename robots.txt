@@ -2,4 +2,11 @@ User-agent: *
 Allow: /
 
 Sitemap: https://jeremstyke.github.io/sitemap.xml
-Sitemap: https://jeremstyke.github.io/ai-football-predictor/sitemap.xml
+Sitemap: https://jeremstyke.github.io/jdjweb/pdfdemarches/sitemap.xml
+Sitemap: https://jeremstyke.github.io/jdjweb/qrcodepanda/sitemap.xml
+Sitemap: https://jeremstyke.github.io/jdjweb/notecork/sitemap.xml
+Sitemap: https://jeremstyke.github.io/jdjweb/lesoiseauxdujardin/sitemap.xml
+Sitemap: https://jeremstyke.github.io/jdjweb/malistebebe/sitemap.xml
+Sitemap: https://jeremstyke.github.io/jdjweb/malistemariage/sitemap.xml
+Sitemap: https://jeremstyke.github.io/jdjweb/vieillirchezsoi/sitemap.xml
+Sitemap: https://jeremstyke.github.io/jdjweb/surfswap/sitemap.xml
