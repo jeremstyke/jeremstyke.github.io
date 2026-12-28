@@ -13,7 +13,7 @@ FR = dict(
 <li><a href="https://jdjweb.app/pdfdemarches/">PDF Démarches</a> : modèles de lettres et démarches administratives ;</li>
 <li><a href="https://jdjweb.app/qrcodepanda/">QR Code Panda</a> : créer des QR codes gratuitement ;</li>
 <li><a href="https://jdjweb.app/hoplien/">Hoplien</a> : raccourcir un lien ;</li>
-<li><a href="https://jdjweb.app/notecork/">NoteCork</a> : le livre d'or numérique de mariage ;</li>
+<li><a href="https://jdjweb.app/notecork/">NoteCork</a> : des murs de post-it pour vos notes, listes et idées, à garder pour vous ou à partager ;</li>
 <li><a href="https://jdjweb.app/jetboxmail/">Jetbox Mail</a> : une adresse e-mail jetable, en anglais ;</li>
 <li><a href="https://jdjweb.app/surfswap/">SurfSwap</a> : un échange de visites entre sites, en anglais ;</li>
 <li>nos guides d'achat : <a href="https://jdjweb.app/lesoiseauxdujardin/">Les oiseaux du jardin</a>, <a href="https://jdjweb.app/malistebebe/">Ma liste bébé</a>, <a href="https://jdjweb.app/malistemariage/">Ma liste mariage</a> et <a href="https://jdjweb.app/vieillirchezsoi/">Vieillir chez soi</a>.</li>
