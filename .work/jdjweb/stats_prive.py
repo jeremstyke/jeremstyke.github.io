@@ -12,7 +12,7 @@ PAGE = r'''<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name
 .w{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
 h1{font-size:24px;margin:0}h2{font-size:19px;margin:30px 0 12px}h3{font-size:16px;margin:0}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.mu{color:var(--mu);font-size:13px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
 .k{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}.k b{display:block;font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}.k span{color:var(--mu);font-size:13px}
 .tr{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 7px;margin-left:6px;vertical-align:middle}.up{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}.dn{background:color-mix(in srgb,var(--ko) 15%,transparent);color:var(--ko)}
 .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
@@ -28,6 +28,21 @@ details{margin-top:8px}summary{cursor:pointer;font-size:13px;font-weight:700;col
 button{font:700 14px system-ui,-apple-system,sans-serif;border:0;border-radius:12px;padding:10px 14px;background:#FFC93C;color:#14161B;cursor:pointer}
 .login{max-width:360px;margin:20vh auto;text-align:center}.login input{width:100%;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);margin:12px 0;background:var(--card);color:var(--ink)}
 #err{color:var(--ko)}
+.tw{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.tb{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tb th,.tb td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:right;font-size:15px}
+.tb th{text-align:left;font-weight:600}.tb thead td,.tb thead th{font-size:12.5px;color:var(--mu);font-weight:700;padding:9px 10px}
+.tb tbody tr:last-child th,.tb tbody tr:last-child td{border-bottom:1px solid var(--line)}
+.tb tfoot th,.tb tfoot td{font-weight:800;border-bottom:0}
+.tb td.hl{font-weight:800;color:var(--b)}.tb thead td.hl{color:var(--b)}
+.nm{display:flex;align-items:center;gap:9px;min-width:0}.nm img{width:26px;height:26px;border-radius:7px;flex:none}.nm span{overflow:hidden;text-overflow:ellipsis}
+.nm small{display:block;color:var(--mu);font-size:12px;font-weight:500}
+tr.si{cursor:pointer}tr.si:hover,tr.si.open{background:color-mix(in srgb,var(--c) 7%,transparent)}
+tr.si th span span:after{content:" ›";color:var(--mu)}tr.si.open th span span:after{content:" ⌄"}
+tr.dt td{padding:0 8px 10px;text-align:left;background:color-mix(in srgb,var(--line) 30%,transparent)}tr.dt .c{border-top-width:0;border-radius:0 0 14px 14px}
+tr.dt .ch{display:none}tr.dt .row{display:none}tr.dt .c{padding-top:12px}
+.k.hl b{color:var(--b)}
+@media (max-width:520px){.tb th,.tb td{padding:10px 6px;font-size:14px}.nm img{width:22px;height:22px}.kpis{grid-template-columns:repeat(2,1fr)}}
 </style></head><body><div class="w" id="app"><p class="mu">Chargement…</p></div>
 <script>
 (function(){
@@ -73,17 +88,27 @@ function load(){if(!K)return login();
   var mob=0,mw=0;keys.forEach(function(x){if(S[x].mobile!=null){mob+=S[x].mobile*(S[x].j30||0);mw+=S[x].j30||0}});mob=mw?Math.round(mob/mw):null;
   var mo=0,so=0;keys.forEach(function(x){var s=S[x].sources||{};mo+=s.moteurs||0;so+=(s.moteurs||0)+(s.reseaux||0)+(s.sites||0)+(s.direct||0)+(s.autres||0)});
   var X=a.apps||{};
-  A.innerHTML='<div class="top"><div><h1>Stats JDJWeb</h1><div class="mu">Privé · 30 derniers jours · mis à jour '+new Date(a.maj).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})+' · tes propres visites ne sont pas comptées</div></div><a class="mu" href="/">Accueil JDJWeb</a></div>'+
-   '<div class="kpis"><div class="k"><b>'+f.format(tau)+'</b><span>visites aujourd\'hui (à '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+')</span></div><div class="k"><b>'+f.format(thi)+'</b><span>visites hier</span></div><div class="k"><b>'+f.format(t7)+'</b><span>visites sur 7 jours</span></div><div class="k"><b>'+f.format(t30)+tr(t30,p30)+'</b><span>visites sur 30 jours (vs les 30 d\'avant)</span></div><div class="k"><b>'+(mob!=null?mob+' %':'-')+'</b><span>sur mobile</span></div><div class="k"><b>'+(so?Math.round(mo/so*100)+' %':'-')+'</b><span>venues de Google et moteurs</span></div></div>'+
-   '<h2>Visites par jour (tous les sites)</h2><div class="box">'+chart(days)+'</div>'+
-   '<h2>Par site</h2><div class="cards">'+keys.map(function(x){return card(x,S[x])}).join('')+'</div>'+
-   '<h2>Par appli</h2><div class="apps">'+
-    (c?'<div class="ap"><img src="'+G+'/apps/cvlibre/icon-96.png" alt=""><div><b>CVLibre</b><br>'+f.format(c.appli.ouvertures)+' ouvertures sur 30 j (aujourd\'hui '+(c.appli.auj||0)+', hier '+(c.appli.hier||0)+') · '+f.format(c.appli.cv)+' CV exportés</div></div>':'')+
-    '<div class="ap"><img src="'+G+'/apps/quioffreaqui/icon-96.png" alt=""><div><b>Qui offre à qui</b><br>'+f.format(X.tirages30)+' tirages sur 30 j (aujourd\'hui '+(X.tirages_auj||0)+', hier '+(X.tirages_hier||0)+') · '+f.format(X.participants30)+' participants · site et appli</div></div>'+
-    '<div class="ap"><img src="'+G+'/apps/jetboxmail/icon-96.png" alt=""><div><b>Jetbox Mail</b><br>'+f.format(X.boites30)+' boîtes ouvertes sur 30 j (aujourd\'hui '+(X.boites_auj||0)+', hier '+(X.boites_hier||0)+') · '+f.format(X.mails30)+' mails reçus · '+f.format(X.jetbox_push)+' appareils avec alertes</div></div>'+
-    '<div class="ap"><img src="'+G+'/apps/qrcodepanda/icon-96.png" alt=""><div><b>QR Code Panda</b><br>'+f.format(X.qr_codes)+' QR dynamiques · '+f.format(X.qr_scans30)+' scans · '+f.format(X.qr_comptes)+' comptes</div></div>'+
-    '<div class="ap"><img src="'+G+'/apps/dailyblocks/icon-96.png" alt=""><div><b>Daily Blocks</b><br>'+f.format(X.db_parties30)+' parties · '+f.format(X.db_joueurs)+' joueurs inscrits</div></div></div>'+
+  var now=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  var N=function(v){return v==null?'<span class="mu">-</span>':f.format(v)};
+  var rows=keys.map(function(x,i){var o=S[x],m=SITES[x]||[x,'',''];
+   return '<tr class="si" data-i="'+i+'" style="--c:'+m[2]+'"><th><span class="nm">'+(m[1]?'<img src="'+H+'/logos/'+m[1]+'.png" alt="">':'')+'<span>'+m[0]+'</span></span></th><td class="hl">'+N(o.auj)+'</td><td>'+N(o.hier)+'</td><td>'+N(o.j7)+'</td><td>'+N(o.j30)+'</td></tr>'+
+    '<tr class="dt" id="d'+i+'" hidden><td colspan="5">'+card(x,o)+'</td></tr>'}).join('');
+  var apps=[];
+  if(c)apps.push(['cvlibre','CVLibre','ouvertures',c.appli.auj,c.appli.hier,c.appli.ouvertures]);
+  apps.push(['quioffreaqui','Qui offre à qui','tirages',X.tirages_auj,X.tirages_hier,X.tirages30]);
+  apps.push(['jetboxmail','Jetbox Mail','boîtes ouvertes',X.boites_auj,X.boites_hier,X.boites30]);
+  apps.push(['qrcodepanda','QR Code Panda','scans de QR',null,null,X.qr_scans30]);
+  apps.push(['dailyblocks','Daily Blocks','parties',null,null,X.db_parties30]);
+  A.innerHTML='<div class="top"><h1>Stats JDJWeb</h1><a class="mu" href="/">Accueil</a></div><div class="mu">Mis à jour à '+now+'. Tes propres visites ne sont pas comptées.</div>'+
+   '<div class="kpis"><div class="k hl"><b>'+f.format(tau)+'</b><span>aujourd\'hui</span></div><div class="k"><b>'+f.format(thi)+'</b><span>hier</span></div><div class="k"><b>'+f.format(t7)+'</b><span>7 jours</span></div><div class="k"><b>'+f.format(t30)+'</b><span>30 jours</span></div></div>'+
+   '<h2>Visites par site</h2><div class="tw"><table class="tb"><thead><tr><th>Site</th><td class="hl">Auj.</td><td>Hier</td><td>7 j</td><td>30 j</td></tr></thead><tbody>'+rows+'</tbody>'+
+   '<tfoot><tr><th>Total</th><td class="hl">'+f.format(tau)+'</td><td>'+f.format(thi)+'</td><td>'+f.format(t7)+'</td><td>'+f.format(t30)+'</td></tr></tfoot></table></div>'+
+   '<p class="mu">Touche un site pour voir le détail : d\'où viennent les gens, mobile, pages vues.</p>'+
+   '<h2>Applis</h2><div class="tw"><table class="tb"><thead><tr><th>Appli</th><td class="hl">Auj.</td><td>Hier</td><td>30 j</td></tr></thead><tbody>'+
+    apps.map(function(a){return '<tr><th><span class="nm"><img src="'+G+'/apps/'+a[0]+'/icon-96.png" alt=""><span>'+a[1]+'<small>'+a[2]+'</small></span></span></th><td class="hl">'+N(a[3])+'</td><td>'+N(a[4])+'</td><td>'+N(a[5])+'</td></tr>'}).join('')+'</tbody></table></div>'+
+   '<h2>Visites par jour</h2><div class="box">'+chart(days)+'</div>'+
    '<p class="mu" style="margin-top:24px"><a href="#" id="out" class="mu">Oublier la clé sur cet appareil</a></p>';
+  [].forEach.call(document.querySelectorAll('tr.si'),function(r){r.onclick=function(){var d=document.getElementById('d'+r.dataset.i);d.hidden=!d.hidden;r.classList.toggle('open',!d.hidden)}});
   document.getElementById('out').onclick=function(e){e.preventDefault();try{localStorage.removeItem('jdj_k')}catch(x){}K='';login()};
  })}
 load();
