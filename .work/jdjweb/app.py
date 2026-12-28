@@ -29,6 +29,8 @@ def main(dest):
     sys.path.insert(0, ICI)
     import vitrine_plus
     arts = vitrine_plus.articles(dest)
+    import blog   # blog JDJWeb (28 déc 2026) : /blog/ et /en/blog/
+    tous_blog = blog.build(dest, HOST)
     for rel in ('index.html', 'en/index.html'):
         t = open(os.path.join(ICI, 'vitrine', rel), encoding='utf-8').read()   # sources de la vitrine (jdjweb/ ne contient plus que des renvois)
         os.makedirs(os.path.dirname(os.path.join(dest, rel)) or dest, exist_ok=True)
@@ -46,7 +48,7 @@ def main(dest):
                  '<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n'
                  '<meta name="theme-color" content="#2F5BEA">\n')
         t = t.replace('</head>', tags + '</head>', 1)
-        open(os.path.join(dest, rel), 'w', encoding='utf-8').write(vitrine_plus.appliquer(reecrit(t), lg == 'en', arts, HOST))
+        open(os.path.join(dest, rel), 'w', encoding='utf-8').write(vitrine_plus.appliquer(reecrit(t), lg == 'en', arts, HOST, blog.bloc_accueil(tous_blog, lg == 'en', HOST)))
     for x in os.listdir(os.path.join(ICI, 'vitrine', 'fav')):   # favicon JDJWeb (28 déc 2026)
         if x.endswith(('.png', '.ico')): shutil.copy(os.path.join(ICI, 'vitrine', 'fav', x), os.path.join(dest, x))
     for lg in ('fr', 'en'): shutil.copy(os.path.join(ICI, 'vitrine', 'og2-%s.jpg' % lg), os.path.join(dest, 'og2-%s.jpg' % lg))
@@ -101,6 +103,7 @@ def main(dest):
     import stats_prive   # page privée jdjweb.app/stats/ (28 déc 2026)
     stats_prive.ecrire(dest)
     sm = [s for s in sorted(os.listdir(dest)) if os.path.exists(os.path.join(dest, s, 'sitemap.xml'))]
+    if os.path.exists(os.path.join(dest, 'en', 'blog', 'sitemap.xml')): sm.append('en/blog')
     # sitemap global (28 déc 2026) : un index qui regroupe l'accueil et les sitemaps de chaque site
     import datetime
     auj = datetime.date.today().isoformat()

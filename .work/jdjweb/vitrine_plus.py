@@ -267,7 +267,14 @@ STATS_CSS = """<style id="jdj-stats-css">
 </style>"""
 
 
-def appliquer(t, en, arts, host):
+DRAPEAUX = {'FR': ('🇫🇷', 'Français', 'French'), 'EN': ('🇬🇧', 'English', 'English'), 'ES': ('🇪🇸', 'Español', 'Spanish'),
+            'DE': ('🇩🇪', 'Deutsch', 'German'), 'IT': ('🇮🇹', 'Italiano', 'Italian'), 'PT': ('🇵🇹', 'Português', 'Portuguese')}
+
+
+def appliquer(t, en, arts, host, blog_html=''):
+    # 28 déc 2026 (Jeremy) : langues avec un drapeau et le nom de la langue, plutôt que FR / EN
+    for code, (fl, nom_fr, nom_en) in DRAPEAUX.items():
+        t = t.replace('<i>%s</i>' % code, '<i>%s %s</i>' % (fl, nom_fr))   # nom de la langue dans sa propre langue
     t = re.sub(r'<!--jdj-ext-->.*?<!--/jdj-ext-->', '', t, flags=re.S)
     t = re.sub(r'<!--jdj-stats-->.*?<!--/jdj-stats-->', '', t, flags=re.S)
     t = re.sub(r'<(style|script) id="jdj-stats-(css|js)">.*?</(style|script)>', '', t, flags=re.S)
@@ -277,7 +284,10 @@ def appliquer(t, en, arts, host):
     t = re.sub(r'<!--jdj-arts-->.*?<!--/jdj-arts-->', '', t, flags=re.S)
     t = re.sub(r'<style id="jdj-plus">.*?</style>', '', t, flags=re.S)
     t = re.sub(r'<script id="jdj-plus-js">.*?</script>', '', t, flags=re.S)
-    b = bloc(choisir(arts, 'en' if en else 'fr'), en, host)
+    t = re.sub(r'<!--jdj-blog-->.*?<!--/jdj-blog-->', '', t, flags=re.S)
+    b = blog_html + bloc(choisir(arts, 'en' if en else 'fr'), en, host)   # blog JDJWeb avant les articles des autres sites (28 déc 2026)
+    if blog_html and 'class="sw" href="#blog"' not in t:
+        t = t.replace('<a class="sw" href="#sites">', '<a class="sw" href="#blog">Blog</a><a class="sw" href="#sites">', 1)
     i = t.rfind('<footer')
     if i > 0:
         t = t[:i] + b + stats(en, host) + t[i:]
