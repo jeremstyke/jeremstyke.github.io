@@ -42,9 +42,12 @@ def main(dest):
     # vitrine (accueil FR et EN) et logos ; derniers articles et animations (vitrine_plus.py)
     # SurfSwap : SUPPRIMÉ le 28 déc 2026 (Jeremy, 23h33). Chaque ancienne page renvoie vers l'accueil anglais de JDJWeb.
     FERME_SW = "self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>{e.waitUntil(self.registration.unregister())});"
-    src_ss = os.path.join(ICI, 'surfswap-src')
-    for f in glob.glob(os.path.join(src_ss, '**', '*.html'), recursive=True):
-        d = os.path.join(dest, 'surfswap', os.path.relpath(f, src_ss)); os.makedirs(os.path.dirname(d), exist_ok=True)
+    # 29 déc 2026 : sources supprimées (« supprime tout SurfSwap »), seules les anciennes adresses renvoient vers l'accueil
+    SS_PAGES = ['admin.html', 'go/nordvpn.html', 'guides/best-pages-to-promote.html', 'guides/free-traffic-vs-paid-ads.html',
+                'guides/how-to-get-free-traffic-to-your-website.html', 'guides/index.html', 'guides/traffic-exchange-tips.html',
+                'guides/what-is-a-traffic-exchange.html', 'index.html', 'join.html', 'p.html', 'rules.html', 'surf.html']
+    for rel_ss in SS_PAGES:
+        d = os.path.join(dest, 'surfswap', rel_ss); os.makedirs(os.path.dirname(d), exist_ok=True)
         u = HOST + '/en/'
         open(d, 'w', encoding='utf-8').write('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>SurfSwap</title>'
             '<link rel="canonical" href="%s"><script>location.replace(%r)</script><noscript><meta http-equiv="refresh" content="0; url=%s"></noscript></head>'

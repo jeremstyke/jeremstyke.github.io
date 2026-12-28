@@ -77,6 +77,30 @@ def llms(dest, host):
         open(p, 'w', encoding='utf-8').write(t)
 
 
+AD_RX = [
+    re.compile(r'<div class="pub-man">.*?</div>', re.S),
+    re.compile(r'<div[^>]*class="[^"]*\bad-in\b[^"]*"[^>]*>.*?</div>', re.S),
+    re.compile(r'<ins class="adsbygoogle".*?</ins>\s*(<script>\s*\(adsbygoogle[^<]*</script>)?', re.S),
+    re.compile(r'<script[^>]*src="https://pagead2\.googlesyndication\.com/[^"]*"[^>]*></script>'),
+    re.compile(r'<script>\(window\.adsbygoogle=window\.adsbygoogle\|\|\[\]\)\.pauseAdRequests=1</script>'),
+    re.compile(r'<script[^>]*src="[^"]*themoneytizer[^"]*"[^>]*></script>'),
+]
+NO_CONSENT = "/* 29 déc 2026 (Jeremy) : plus aucune publicité sur JDJWeb, donc plus de fenêtre de cookies. */\n(function(){try{localStorage.removeItem('cvlibre.consent');localStorage.removeItem('pdfd.consent')}catch(e){}})();\n"
+
+def sans_pub(dest):
+    # 29 déc 2026 (Jeremy : « enlève les scripts de pub ») : aucune publicité (AdSense, The Moneytizer) sur les pages de jdjweb.app
+    n = 0
+    for f in glob.glob(os.path.join(dest, '**', '*.html'), recursive=True):
+        t = open(f, encoding='utf-8', errors='ignore').read()
+        if 'adsbygoogle' not in t and 'themoneytizer' not in t: continue
+        for rx in AD_RX: t = rx.sub('', t)
+        open(f, 'w', encoding='utf-8').write(t); n += 1
+    for f in glob.glob(os.path.join(dest, '*', 'assets', 'consent.js')) + glob.glob(os.path.join(dest, '*', 'assets', 'en', 'consent.js')):
+        open(f, 'w', encoding='utf-8').write(NO_CONSENT)
+    for f in glob.glob(os.path.join(dest, '*', 'ads.txt')):
+        os.remove(f)
+    print('pubs retirées de', n, 'pages')
+
 def tout(dest, host):
-    accueil(dest, host); llms(dest, host)
+    sans_pub(dest); accueil(dest, host); llms(dest, host)
     print('SEO : accueil (hreflang, JSON-LD) et llms.txt')
