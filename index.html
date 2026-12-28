@@ -3,98 +3,112 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nos sites | Jeremstyke</title>
-<meta name="description" content="Tous les sites de Jeremstyke : PDF Démarches, QR Code Gratuit, Qui offre à qui, Ma liste bébé, Ma liste mariage, Vieillir chez soi et Les oiseaux du jardin.">
+<title>Jeremstyke | Applis iPhone et sites utiles</title>
+<meta name="description" content="Les applis iPhone et les sites de Jeremstyke : CVLibre, Qui offre à qui, QR Code Panda, Jetbox Mail, Daily Blocks, NoteCork et des guides d'achat.">
 <link rel="canonical" href="https://jeremstyke.github.io/">
 <link rel="icon" href="/sites/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/sites/apple-touch-icon.png">
-<meta name="theme-color" content="#E7EEFF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0F1B2D" media="(prefers-color-scheme: dark)">
-<meta property="og:title" content="Nos sites | Jeremstyke">
-<meta property="og:description" content="6 petits sites utiles, faits en France par une seule personne."><meta property="og:image" content="https://jeremstyke.github.io/sites/og.png?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://jeremstyke.github.io/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://jeremstyke.github.io/sites/og.png?v=2">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#F3F1EC" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#14161B" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Jeremstyke | Applis iPhone et sites utiles">
+<meta property="og:description" content="Des applis iPhone et des sites gratuits, faits en France par une seule personne.">
+<meta property="og:image" content="https://jeremstyke.github.io/sites/og.png?v=2"><meta property="og:url" content="https://jeremstyke.github.io/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#EEF1F5;--ink:#0F1B2D;--muted:#566173;--card:#fff;--line:#D9DFE7}
-@media (prefers-color-scheme:dark){:root{--bg:#0C1420;--ink:#EEF2F7;--muted:#9AA6B6;--card:#152031;--line:#223047}}
+:root{--bg:#F3F1EC;--ink:#17191E;--muted:#5E6270;--card:#FFFFFF;--line:#E2DED5;--accent:#2F5BEA}
+@media (prefers-color-scheme:dark){:root{--bg:#14161B;--ink:#EEF0F4;--muted:#A2A7B3;--card:#1D2027;--line:#2C3039;--accent:#7C9BFF}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-header.hero{background:linear-gradient(135deg,#E7EEFF 0%,#EAF6F0 100%);color:var(--ink);padding:44px 0 64px;margin-bottom:-28px}
-@media (prefers-color-scheme:dark){header.hero{background:#0F1B2D;color:#fff}.who{color:#9FB0C8!important}.lead{color:#B9C6D8!important}.stack img{border-color:#0F1B2D!important}}
-.who{font:500 15px/1 Unbounded,system-ui,sans-serif;color:#4A5A72;margin:0 0 34px;display:flex;align-items:center;gap:10px}
-.who i{width:10px;height:10px;border-radius:3px;background:#E8B04B;display:inline-block}
-h1{font:700 clamp(30px,5.4vw,56px)/1.08 Unbounded,system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 18px;max-width:880px}
-.lead{color:#3D4A5E;font-size:19px;max-width:600px;margin:0 0 30px}
-.stack{display:flex;flex-wrap:wrap;gap:0;padding-left:8px}
-.stack img{width:46px;height:46px;border-radius:14px;background:#fff;margin-left:-8px;border:3px solid #fff;object-fit:contain;box-shadow:0 2px 6px rgba(15,27,45,.12);padding:5px;transition:transform .2s}
-.stack img:hover{transform:translateY(-6px) rotate(-4deg)}
-main{position:relative}
-section{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 22px 22px;margin-bottom:22px}
-h2{font:700 21px/1.2 Unbounded,system-ui,sans-serif;margin:0 0 18px;display:flex;align-items:baseline;gap:10px}
-h2 .n{font:700 14px/1 Manrope,system-ui,sans-serif;color:var(--muted);background:var(--bg);border-radius:999px;padding:5px 10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
-.site{display:flex;gap:16px;align-items:flex-start;padding:16px;border-radius:18px;text-decoration:none;color:inherit;position:relative;transition:background .15s}
-.site:hover{background:color-mix(in srgb,var(--c) 9%,transparent)}
-.site:focus-visible{outline:3px solid var(--c);outline-offset:2px}
-.ico{flex:none;width:60px;height:60px;border-radius:18px;background:color-mix(in srgb,var(--c) 16%,#fff);display:grid;place-items:center;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 30%,transparent)}
-.ico img{width:40px;height:40px;border-radius:10px;object-fit:contain}
-.txt{display:flex;flex-direction:column;min-width:0}
-.nm{font:700 19px/1.2 Unbounded,system-ui,sans-serif;letter-spacing:-.01em}
-.dm{font-size:14px;font-weight:700;color:var(--c);margin:3px 0 6px}
-@media (prefers-color-scheme:dark){.dm{color:color-mix(in srgb,var(--c) 55%,#fff)}.ico{background:color-mix(in srgb,var(--c) 30%,#152031)}}
-.ds{color:var(--muted);font-size:15.5px;line-height:1.5}
-footer{color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;padding:10px 4px 40px}
-footer a{color:var(--muted)}
-footer nav{display:flex;flex-wrap:wrap;gap:8px 16px}
-@media (max-width:560px){.stack{flex-wrap:nowrap}.stack img{width:36px;height:36px;border-radius:11px;padding:4px;margin-left:-9px;border-width:2px}header.hero{padding:30px 0 56px}.who{margin-bottom:24px}section{padding:20px 12px 12px;border-radius:20px}.site{padding:12px}.ico{width:54px;height:54px}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+.top{padding:28px 0 0;font:700 17px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.01em}
+.hero{padding:56px 0 34px}
+h1{font:700 clamp(34px,6.2vw,68px)/1.02 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.035em;margin:0 0 20px;max-width:900px}
+.lead{color:var(--muted);font-size:19px;max-width:560px;margin:0}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin:38px 0 8px}
+.num{background:var(--card);padding:20px 20px 18px}
+.num b{display:block;font:700 clamp(30px,4vw,40px)/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums;min-height:1em}
+.num span{display:block;color:var(--muted);font-size:14.5px;margin-top:8px}
+.note{color:var(--muted);font-size:13px;margin:0 0 50px}
+h2{font:700 clamp(24px,3vw,30px)/1.15 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 20px}
+section{margin-bottom:56px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;gap:16px;align-items:flex-start;text-decoration:none;transition:border-color .15s,transform .15s}
+a.it:hover{border-color:var(--c);transform:translateY(-2px)}
+a.it:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.ic{flex:none;width:52px;height:52px;border-radius:15px;background:var(--c);color:#fff;display:grid;place-items:center;font:700 22px/1 'Bricolage Grotesque',system-ui,sans-serif}
+.tx{min-width:0}
+.nm{font:700 19px/1.2 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.01em;margin:2px 0 4px}
+.ds{color:var(--muted);font-size:15.5px;line-height:1.5;margin:0}
+.tag{display:inline-block;margin-top:10px;font-size:13.5px;font-weight:700;color:var(--c)}
+@media (prefers-color-scheme:dark){.tag{color:color-mix(in srgb,var(--c) 55%,#fff)}}
+.soon{opacity:.8}.soon .tag{color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding:22px 0 44px}
+@media (max-width:560px){.hero{padding:40px 0 26px}.it{padding:16px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header class="hero"><div class="wrap">
-<p class="who"><i></i>Jeremstyke</p>
-<h1>6 petits sites utiles, faits en France par une seule personne.</h1>
-<p class="lead">Des outils gratuits pour le CV et les cadeaux, et des guides d'achat simples. Sans inscription, sans blabla.</p>
-<div class="stack" aria-hidden="true"><img src="https://cvlibre.com/assets/favicon.svg" alt="" width="40" height="40" style="--c:#2350B8"><img src="https://qui-offre-a-qui.fr/assets/favicon.svg" alt="" width="40" height="40" style="--c:#1F6B52"><img src="https://malistebebe.fr/assets/favicon.svg" alt="" width="40" height="40" style="--c:#D9708C"><img src="https://malistedemariage.fr/assets/favicon.svg" alt="" width="40" height="40" style="--c:#A8743F"><img src="https://vieillir-chez-soi.fr/assets/favicon.svg" alt="" width="40" height="40" style="--c:#3F7F86"><img src="https://lesoiseauxdujardin.fr/assets/favicon.svg" alt="" width="40" height="40" style="--c:#5E8C2E"></div>
-</div></header>
-<main class="wrap">
-<section aria-labelledby="t-outils"><h2 id="t-outils"><span class="t">Outils gratuits</span><span class="n">2</span></h2>
+<div class="wrap">
+<p class="top">Jeremstyke</p>
+<header class="hero">
+<h1>Des applis iPhone et des sites utiles, faits en France par une seule personne.</h1>
+<p class="lead">Créer son CV, organiser un échange de cadeaux, faire un QR code, protéger sa boîte mail. Gratuit, sans prise de tête.</p>
+<div class="nums" aria-live="polite">
+<div class="num"><b id="n-pdf">&nbsp;</b><span>CV téléchargés sur CVLibre</span></div>
+<div class="num"><b id="n-tir">&nbsp;</b><span>tirages au sort sur Qui offre à qui</span></div>
+<div class="num"><b id="n-part">&nbsp;</b><span>participants à ces tirages</span></div>
+<div class="num"><b id="n-mail">&nbsp;</b><span>mails reçus sur Jetbox Mail</span></div>
+</div>
+<p class="note">Chiffres en direct, comptés depuis la mise en place des compteurs (novembre 2026).</p>
+</header>
+
+<section id="applis">
+<h2>Applis iPhone</h2>
+<p class="sub">Gratuites sur l'App Store.</p>
 <div class="grid">
-<a class="site" href="https://cvlibre.com/?src=jeremstyke" style="--c:#2350B8"><span class="ico"><img src="https://cvlibre.com/assets/favicon.svg" alt="" width="44" height="44" loading="lazy"></span><span class="txt"><span class="nm">CVLibre</span><span class="dm">cvlibre.com</span><span class="ds">Créateur de CV et de lettre de motivation 100 % gratuit, sans inscription : aperçu en direct, PDF sans filigrane. Aussi en appli iPhone.</span></span></a><a class="site" href="https://qui-offre-a-qui.fr/?src=jeremstyke" style="--c:#1F6B52"><span class="ico"><img src="https://qui-offre-a-qui.fr/assets/favicon.svg" alt="" width="44" height="44" loading="lazy"></span><span class="txt"><span class="nm">Qui offre à qui</span><span class="dm">qui-offre-a-qui.fr</span><span class="ds">Tirage au sort gratuit pour le Père Noël secret (Secret Santa) : chacun reçoit son nom par e-mail, sans compte. Avec des idées cadeaux par budget.</span></span></a>
-</div></section>
-<section aria-labelledby="t-guides"><h2 id="t-guides"><span class="t">Guides d'achat</span><span class="n">4</span></h2>
+<a class="it" style="--c:#2F5BEA" href="https://apps.apple.com/app/id6846212912"><span class="ic">C</span><span class="tx"><p class="nm">CVLibre</p><p class="ds">Un CV propre en quelques minutes, en PDF ou Word, avec la lettre de motivation et des offres d'emploi.</p><span class="tag">Sur l'App Store</span></span></a>
+<a class="it" style="--c:#1F7A57" href="https://apps.apple.com/app/id6846871174"><span class="ic">Q</span><span class="tx"><p class="nm">Qui offre à qui ?</p><p class="ds">Le tirage au sort des cadeaux entre amis, en famille ou au travail. Chacun reçoit son nom en privé.</p><span class="tag">Sur l'App Store</span></span></a>
+<a class="it" style="--c:#1A1A1A" href="https://apps.apple.com/app/id6850423748"><span class="ic">P</span><span class="tx"><p class="nm">QR Code Panda</p><p class="ds">Créer des QR codes gratuits pour un lien, un Wi-Fi, un contact ou un texte. En français et en anglais.</p><span class="tag">Sur l'App Store</span></span></a>
+<div class="it soon" style="--c:#7A4DD8"><span class="ic">J</span><span class="tx"><p class="nm">Jetbox Mail</p><p class="ds">Une adresse mail jetable pour s'inscrire sans donner la sienne. En anglais.</p><span class="tag">Bientôt sur l'App Store</span></span></div>
+<div class="it soon" style="--c:#E2672F"><span class="ic">D</span><span class="tx"><p class="nm">Daily Blocks</p><p class="ds">Un puzzle de blocs avec un défi du jour, le même pour tout le monde.</p><span class="tag">Bientôt sur l'App Store</span></span></div>
+</div>
+</section>
+
+<section id="sites">
+<h2>Sites</h2>
+<p class="sub">Les mêmes outils, depuis n'importe quel navigateur.</p>
 <div class="grid">
-<a class="site" href="https://malistebebe.fr/" style="--c:#D9708C"><span class="ico"><img src="https://malistebebe.fr/assets/favicon.svg" alt="" width="44" height="44" loading="lazy"></span><span class="txt"><span class="nm">Ma liste bébé</span><span class="dm">malistebebe.fr</span><span class="ds">Préparer l'arrivée de bébé : la liste de naissance, les guides et les meilleurs équipements.</span></span></a>
-<a class="site" href="https://malistedemariage.fr/" style="--c:#A8743F"><span class="ico"><img src="https://malistedemariage.fr/assets/favicon.svg" alt="" width="44" height="44" loading="lazy"></span><span class="txt"><span class="nm">Ma liste mariage</span><span class="dm">malistedemariage.fr</span><span class="ds">Faire sa liste de mariage simplement, avec des idées de cadeaux utiles et des sélections de produits.</span></span></a>
-<a class="site" href="https://vieillir-chez-soi.fr/" style="--c:#3F7F86"><span class="ico"><img src="https://vieillir-chez-soi.fr/assets/favicon.svg" alt="" width="44" height="44" loading="lazy"></span><span class="txt"><span class="nm">Vieillir chez soi</span><span class="dm">vieillir-chez-soi.fr</span><span class="ds">Aménager le logement d'un proche âgé pour rester autonome à la maison, pièce par pièce.</span></span></a>
-<a class="site" href="https://lesoiseauxdujardin.fr/" style="--c:#5E8C2E"><span class="ico"><img src="https://lesoiseauxdujardin.fr/assets/favicon.svg" alt="" width="44" height="44" loading="lazy"></span><span class="txt"><span class="nm">Les oiseaux du jardin</span><span class="dm">lesoiseauxdujardin.fr</span><span class="ds">Nourrir, loger et observer les oiseaux de votre jardin, en les respectant.</span></span></a>
-</div></section>
-<footer><span>© 2026 Jeremstyke</span><nav aria-label="Statistiques (accès privé)"><a href="https://jeremstyke.github.io/stats/" rel="nofollow">Stats de tous mes sites</a><a href="https://claude.ai/artifact/FeHXq1ULWsajrLNiwLM2jk" rel="nofollow">Stats sites affiliés</a></nav></footer>
-</main>
+<a class="it" style="--c:#2F5BEA" href="https://cvlibre.com/?src=jeremstyke"><span class="ic">C</span><span class="tx"><p class="nm">CVLibre</p><p class="ds">Créateur de CV gratuit, modèles par métier et conseils.</p><span class="tag">cvlibre.com</span></span></a>
+<a class="it" style="--c:#1F7A57" href="https://qui-offre-a-qui.fr/?src=jeremstyke"><span class="ic">Q</span><span class="tx"><p class="nm">Qui offre à qui</p><p class="ds">Tirage au sort de cadeaux pour Noël, un anniversaire ou un pot de départ.</p><span class="tag">qui-offre-a-qui.fr</span></span></a>
+<a class="it" style="--c:#7A4DD8" href="https://jetboxmail.com/?src=jeremstyke"><span class="ic">J</span><span class="tx"><p class="nm">Jetbox Mail</p><p class="ds">Adresse mail jetable sur le site, dans Telegram et dans Chrome.</p><span class="tag">jetboxmail.com</span></span></a>
+<a class="it" style="--c:#B5536B" href="https://notecork.com/?src=jeremstyke"><span class="ic">N</span><span class="tx"><p class="nm">NoteCork</p><p class="ds">Le livre d'or numérique du mariage : les invités laissent un mot et des photos.</p><span class="tag">notecork.com</span></span></a>
+<a class="it" style="--c:#1A1A1A" href="https://qrcodegratuit.org/?src=jeremstyke"><span class="ic">Q</span><span class="tx"><p class="nm">QR Code Gratuit</p><p class="ds">Faire un QR code en ligne, sans inscription.</p><span class="tag">qrcodegratuit.org</span></span></a>
+<a class="it" style="--c:#0E8A8A" href="https://hoplien.fr/?src=jeremstyke"><span class="ic">H</span><span class="tx"><p class="nm">Hoplien</p><p class="ds">Raccourcir un lien et suivre ses clics.</p><span class="tag">hoplien.fr</span></span></a>
+<a class="it" style="--c:#C2410C" href="https://surfswap.net/?src=jeremstyke"><span class="ic">S</span><span class="tx"><p class="nm">SurfSwap</p><p class="ds">Échange de trafic : visitez des sites, gagnez des visites pour le vôtre. En anglais.</p><span class="tag">surfswap.net</span></span></a>
+</div>
+</section>
+
+<section id="guides">
+<h2>Guides d'achat</h2>
+<p class="sub">Des sélections simples pour bien choisir.</p>
+<div class="grid">
+<a class="it" style="--c:#4D7C2F" href="https://lesoiseauxdujardin.fr/"><span class="ic">O</span><span class="tx"><p class="nm">Les oiseaux du jardin</p><p class="ds">Nourrir et accueillir les oiseaux chez soi.</p><span class="tag">lesoiseauxdujardin.fr</span></span></a>
+<a class="it" style="--c:#C25A7C" href="https://malistebebe.fr/"><span class="ic">B</span><span class="tx"><p class="nm">Ma liste bébé</p><p class="ds">L'essentiel pour l'arrivée de bébé.</p><span class="tag">malistebebe.fr</span></span></a>
+<a class="it" style="--c:#9A6A35" href="https://malistedemariage.fr/"><span class="ic">M</span><span class="tx"><p class="nm">Ma liste mariage</p><p class="ds">Des idées pour la liste de mariage.</p><span class="tag">malistedemariage.fr</span></span></a>
+<a class="it" style="--c:#2F7480" href="https://vieillir-chez-soi.fr/"><span class="ic">V</span><span class="tx"><p class="nm">Vieillir chez soi</p><p class="ds">Le matériel pour rester chez soi en sécurité.</p><span class="tag">vieillir-chez-soi.fr</span></span></a>
+</div>
+</section>
+
+<footer>Jeremstyke, applis et sites indépendants faits en France.</footer>
+</div>
 <script>
 (function(){
-if((navigator.language||"").toLowerCase().indexOf("fr")===0)return;
-var T={
-"Nos sites":"Our websites",
-"6 petits sites utiles, faits en France par une seule personne.":"6 small, useful websites, made in France by one person.",
-"Des outils gratuits pour le CV et les cadeaux, et des guides d'achat simples. Sans inscription, sans blabla.":"Free tools for CVs and gifts, plus simple buying guides. No sign-up, no fluff.",
-"Créer un QR code gratuit qui n'expire jamais, avec couleurs, logo et logo créé par IA. QR codes dynamiques avec statistiques, et vérificateur de QR code contre les arnaques.":"Create a free QR code that never expires, with colors, a logo or an AI-made logo. Dynamic QR codes with statistics, and a QR code checker against scams.",
-"Outils gratuits":"Free tools",
-"Créateur de CV et de lettre de motivation 100 % gratuit, sans inscription : aperçu en direct, PDF sans filigrane. Aussi en appli iPhone.":"100% free CV and cover letter builder, no sign-up: live preview, PDF without watermark. Also an iPhone app. In French.",
-"Tirage au sort gratuit pour le Père Noël secret (Secret Santa) : chacun reçoit son nom par e-mail, sans compte. Avec des idées cadeaux par budget.":"Free Secret Santa draw: everyone gets their name by email, no account needed. With gift ideas by budget. In French.",
-"Guides d'achat":"Buying guides (in French)",
-"Des outils gratuits et des guides d'achat simples, faits en France par Jeremstyke.":"Free tools and simple buying guides, made in France by Jeremstyke.",
-"Outils et guides gratuits":"Free tools and guides",
-"Guides d'achat":"Buying guides (in French)",
-"Compresser, convertir ou scanner un document pour la CAF, l'ANTS ou les impôts, l'envoyer par lien sécurisé, modèles de lettres et courriers rédigés par l'IA, CV et lettre de motivation, et vos papiers sauvegardés et chiffrés.":"Compress, convert or scan a document for French administrations, send it by secure link, letter templates and AI-written letters, resume and cover letter, and your papers saved and encrypted. In French.",
-"Préparer l'arrivée de bébé : la liste de naissance, les guides et les meilleurs équipements.":"Getting ready for a baby: the baby registry, guides and the best gear.",
-"Faire sa liste de mariage simplement, avec des idées de cadeaux utiles et des sélections de produits.":"Building a wedding registry simply, with useful gift ideas and product picks.",
-"Aménager le logement d'un proche âgé pour rester autonome à la maison, pièce par pièce.":"Adapting an elderly relative's home so they can stay independent, room by room.",
-"Nourrir, loger et observer les oiseaux de votre jardin, en les respectant.":"Feeding, housing and watching the birds in your garden, the right way.",
-"Visiter le site →":"Visit the site →"};
-document.documentElement.lang="en";document.title="Our websites | Jeremstyke";
-document.querySelectorAll("h1,h2 .t,p,.ds").forEach(function(e){var k=e.textContent.trim();if(T[k])e.textContent=T[k];});
-
+  var f=function(n){return new Intl.NumberFormat('fr-FR').format(n)};
+  var set=function(id,v){var e=document.getElementById(id);if(e&&typeof v==='number'&&v>0)e.textContent=f(v);};
+  var call=function(url,key){return fetch(url,{method:'POST',headers:{'apikey':key,'Authorization':'Bearer '+key,'Content-Type':'application/json'},body:'{}'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})};
+  call('https://zltqrnflowxkycrjmhbx.supabase.co/rest/v1/rpc/portfolio_stats','sb_publishable_KVXGhm7oHvaymjzOZyfp6A_03X6EcXr').then(function(j){if(j)set('n-pdf',+j.cv_pdf)});
+  call('https://txvrlvcxfnylnrpdrxtt.supabase.co/rest/v1/rpc/portfolio_stats','sb_publishable_7aA-njoU5fU2ialO0ExwQQ_REHjAEIe').then(function(j){if(j){set('n-tir',+j.tirages);set('n-part',+j.participants);set('n-mail',+j.mails)}});
 })();
 </script>
 </body>
