@@ -103,13 +103,68 @@ footer{border-top:1px solid var(--line);color:var(--mu);font-size:14px;padding:2
 .bhero{padding:30px 0 10px}.bhero h1{font-size:clamp(38px,6vw,64px);margin:0 0 10px}.bhero p{font-size:20px;color:var(--mu);max-width:640px;margin:0 0 26px}
 .une{display:grid;grid-template-columns:1.2fr 1fr;gap:26px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;text-decoration:none;color:var(--ink);margin-bottom:26px}
 .une img{width:100%;height:100%;object-fit:cover;aspect-ratio:1200/630;display:block}.une div{padding:22px 26px 22px 0}.une h2{font-size:clamp(24px,3vw,34px);margin:12px 0 10px}.une p{color:var(--mu);margin:0 0 12px}
+.sh{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.sh-nat{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;background:var(--b);color:#fff;font:inherit;font-weight:700;font-size:15px;padding:10px 18px;cursor:pointer;box-shadow:0 6px 16px rgba(47,91,234,.28);transition:transform .15s}
+.sh-b{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--c);cursor:pointer;transition:transform .15s,background .15s,color .15s;position:relative}
+.sh-b:hover,.sh-b:focus-visible{background:var(--c);color:#fff;transform:translateY(-2px)}.sh-nat:hover{transform:translateY(-2px)}
+.sh-copy.ok::after{content:attr(data-ok);position:absolute;bottom:52px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#14161B;color:#fff;font-size:13px;padding:6px 10px;border-radius:8px}
+.sh-s{margin-top:14px}.sh-s .sh-b{width:38px;height:38px}.sh-s .sh-nat{padding:8px 14px;font-size:14px}
+.shc{margin:46px 0 10px;border-radius:26px;padding:3px;background:linear-gradient(135deg,#2F5BEA,#7C9BFF 55%,#FFC93C)}
+.shc-in{background:var(--card);border-radius:23px;padding:26px 24px}
+.shc-k{margin:0;color:var(--b);font-weight:700;font-size:15px}.shc h2{margin:4px 0 18px;font-size:clamp(24px,3vw,30px)}
+.shc-prev{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
+.shc-prev img{width:100%;height:100%;object-fit:cover;aspect-ratio:1200/630;display:block}
+.shc-prev div{padding:10px 14px 10px 0;display:flex;flex-direction:column;gap:3px;min-width:0}.shc-prev small{color:var(--mu);font-size:12.5px}
+.shc-prev b{font-size:16px;line-height:1.3}.shc-prev span{color:var(--mu);font-size:14px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:520px){.shc .sh{gap:8px}.shc .sh-nat{flex-basis:100%;justify-content:center}.shc .sh-b{width:42px;height:42px}.sh-s{gap:7px}.sh-s .sh-b{width:36px;height:36px}.sh-s .sh-b svg{width:18px;height:18px}.sh-s .sh-mail{display:none}.shc-prev{grid-template-columns:1fr}.shc-prev div{padding:0 14px 14px}.shc-in{padding:22px 18px}}
 @media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.toc{display:none}.une{grid-template-columns:1fr}.une div{padding:0 20px 22px}}
 @media (prefers-reduced-motion:no-preference){.hero,.cover,.bhero{animation:up .7s cubic-bezier(.2,.8,.2,1) both}.cover{animation-delay:.12s}@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}}
 </style>'''
 
 JS = '''<script>(function(){var p=document.querySelector('.prog');if(p){var f=function(){var a=document.querySelector('article');if(!a)return;var r=a.getBoundingClientRect(),h=a.offsetHeight-innerHeight;p.style.width=Math.max(0,Math.min(100,(-r.top)/Math.max(1,h)*100))+'%'};addEventListener('scroll',f,{passive:true});f()}
-var L=[].slice.call(document.querySelectorAll('.toc a'));if(L.length&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){L.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id)})}})},{rootMargin:'0px 0px -70% 0px'});L.forEach(function(a){var t=document.getElementById(a.getAttribute('href').slice(1));if(t)io.observe(t)})}})();</script>'''
+var L=[].slice.call(document.querySelectorAll('.toc a'));if(L.length&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){L.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id)})}})},{rootMargin:'0px 0px -70% 0px'});L.forEach(function(a){var t=document.getElementById(a.getAttribute('href').slice(1));if(t)io.observe(t)})}
+function cp(u,b){var ok=function(){if(b){b.classList.add('ok');setTimeout(function(){b.classList.remove('ok')},1800)}};if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok,function(){prompt('',u)});else prompt('',u)}
+[].forEach.call(document.querySelectorAll('.sh-copy'),function(b){b.addEventListener('click',function(){cp(b.dataset.u+'?src=partage',b)})});
+[].forEach.call(document.querySelectorAll('.sh-nat'),function(b){b.addEventListener('click',function(){var u=b.dataset.u+'?src=partage';if(navigator.share){navigator.share({title:b.dataset.t,url:u}).catch(function(){})}else{var c=b.parentNode.querySelector('.sh-copy');cp(u,c)}})});
+})();</script>'''
 
+
+IC = {
+ 'wa': ('WhatsApp', '#25D366', '<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.3Z"/>'),
+ 'fb': ('Facebook', '#1877F2', '<path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/>'),
+ 'li': ('LinkedIn', '#0A66C2', '<path d="M20.4 3H3.6C3.3 3 3 3.3 3 3.6v16.8c0 .3.3.6.6.6h16.8c.3 0 .6-.3.6-.6V3.6c0-.3-.3-.6-.6-.6ZM8.3 18.3H5.7V9.7h2.6v8.6ZM7 8.6a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm11.3 9.7h-2.7v-4.2c0-1 0-2.3-1.4-2.3s-1.6 1.1-1.6 2.2v4.3h-2.7V9.7h2.6v1.2c.4-.7 1.2-1.4 2.5-1.4 2.7 0 3.2 1.8 3.2 4.1v4.7Z"/>'),
+ 'x': ('X', '#14161B', '<path d="M17.8 3h3.1l-6.8 7.7 8 10.3h-6.2l-4.9-6.3L5.4 21H2.3l7.2-8.3L1.8 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/>'),
+ 'mail': ('E-mail', '#6B7280', '<path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 7.2L4 7.3V17h16V7.3l-8 4.9Zm7.4-5.2H4.6l7.4 4.5L19.4 7Z"/>'),
+}
+LINK_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a1 1 0 1 1 1.4 1.4L12 13.4a1 1 0 0 1-1.4 0ZM8.5 20.5a5 5 0 0 1-3.5-8.5l2.1-2.1a1 1 0 1 1 1.4 1.4l-2.1 2.1a3 3 0 0 0 4.2 4.2l2.1-2.1a1 1 0 1 1 1.4 1.4L12 19a5 5 0 0 1-3.5 1.5Zm8.4-6a1 1 0 0 1-.7-1.7l2.1-2.1a3 3 0 0 0-4.2-4.2L12 8.6a1 1 0 1 1-1.4-1.4L12.7 5A5 5 0 0 1 19.8 12l-2.1 2.1a1 1 0 0 1-.8.4Z"/></svg>'
+SHARE_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>'
+
+
+def liens_partage(url, titre):
+    from urllib.parse import quote
+    u, ti = quote(url + '?src=partage', safe=''), quote(titre, safe='')
+    return {'wa': 'https://wa.me/?text=%s%%20%s' % (ti, u), 'fb': 'https://www.facebook.com/sharer/sharer.php?u=%s' % u,
+            'li': 'https://www.linkedin.com/sharing/share-offsite/?url=%s' % u, 'x': 'https://x.com/intent/post?text=%s&url=%s' % (ti, u),
+            'mail': 'mailto:?subject=%s&body=%s' % (ti, u)}
+
+
+def boutons(url, titre, en, petit=False):
+    L = liens_partage(url, titre)
+    b = ('<button type="button" class="sh-nat" data-t="%s" data-u="%s">%s<span>%s</span></button>') % (E(titre), E(url), SHARE_SVG, 'Share' if en else 'Partager')
+    for k in ('wa', 'fb', 'li', 'x', 'mail'):
+        nom, c, path = IC[k]
+        b += '<a class="sh-b sh-%s" style="--c:%s" href="%s" target="_blank" rel="noopener" aria-label="%s %s" title="%s"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">%s</svg></a>' % (
+            k, c, E(L[k]), 'Share on' if en else 'Partager sur', nom, nom, path)
+    b += '<button type="button" class="sh-b sh-copy" style="--c:#2F5BEA" data-u="%s" data-ok="%s" aria-label="%s" title="%s">%s</button>' % (
+        E(url), 'Link copied' if en else 'Lien copié', 'Copy link' if en else 'Copier le lien', 'Copy link' if en else 'Copier le lien', LINK_SVG)
+    return '<div class="sh%s">%s</div>' % (' sh-s' if petit else '', b)
+
+
+def carte_partage(url, titre, desc, og, en):
+    return ('<section class="shc"><div class="shc-in"><p class="shc-k">%s</p><h2>%s</h2>'
+            '<div class="shc-prev"><img src="%s" alt="" width="1200" height="630" loading="lazy"><div><small>jdjweb.app</small><b>%s</b><span>%s</span></div></div>%s</div></section>') % (
+        'Cet article peut aider quelqu\'un ?' if not en else 'Know someone this could help?',
+        'Partagez-le en un geste' if not en else 'Share it in one tap', og, E(titre), E(desc), boutons(url, titre, en))
 
 def head(title, desc, url, alt_url, lang, og, extra=''):
     o = 'en' if lang == 'fr' else 'fr'
@@ -118,9 +173,10 @@ def head(title, desc, url, alt_url, lang, og, extra=''):
             '<link rel="alternate" hreflang="%s" href="%s"><link rel="alternate" hreflang="%s" href="%s">'
             '<meta property="og:type" content="article"><meta property="og:title" content="%s"><meta property="og:description" content="%s">'
             '<meta property="og:url" content="%s"><meta property="og:image" content="%s"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
-            '<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#2F5BEA">'
+            '<meta property="og:site_name" content="JDJWeb"><meta property="og:image:alt" content="%s"><meta property="og:locale" content="%s">'
+            '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="%s"><meta name="twitter:description" content="%s"><meta name="twitter:image" content="%s"><meta name="theme-color" content="#2F5BEA">'
             '<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">%s%s</head><body>') % (
-        lang, E(title), E(desc), url, lang, url, o, alt_url, E(title), E(desc), url, og, CSS, extra)
+        lang, E(title), E(desc), url, lang, url, o, alt_url, E(title), E(desc), url, og, E(title), 'en_US' if lang == 'en' else 'fr_FR', E(title), E(desc), og, CSS, extra)
 
 
 def nav(en, host, alt_url):
@@ -168,8 +224,8 @@ def page_article(a, lg, tous, host):
     h = head(x['title'], x['desc'], url, alt, lg, og, '<script type="application/ld+json">%s</script>' % json.dumps(ld, ensure_ascii=False))
     h += nav(en, host, alt)
     h += ('<div class="hero"><span class="chip" style="--c:%s">%s</span><h1>%s</h1><p class="lede">%s</p>'
-          '<p class="meta">%s · %d %s · JDJWeb</p></div>') % (c[2], c[1] if en else c[0], E(x['h1']), x['lede'], date_txt(x['date'], en),
-                                                          max(3, round(n / 220)), 'min read' if en else 'min de lecture')
+          '<p class="meta">%s · %d %s · JDJWeb</p>%s</div>') % (c[2], c[1] if en else c[0], E(x['h1']), x['lede'], date_txt(x['date'], en),
+                                                          max(3, round(n / 220)), 'min read' if en else 'min de lecture', boutons(url, x['h1'], en, True))
     h += '<img class="cover" src="%s" alt="%s" width="1200" height="630">' % (og, E(x['h1']))
     tc = ''.join('<a href="#%s">%s</a>' % (i, E(t)) for i, t in items)
     h += '<div class="grid"><article>'
@@ -178,6 +234,7 @@ def page_article(a, lg, tous, host):
     h += body
     if x.get('faq'):
         h += '<h2 id="faq">%s</h2><div class="faq">%s</div>' % ('FAQ' if en else 'Questions fréquentes', ''.join('<details><summary>%s</summary><p>%s</p></details>' % (E(q), r) for q, r in x['faq']))
+    h += carte_partage(url, x['h1'], x['desc'], og, en)   # partage (demande de Jeremy du 28 déc 2026)
     if x.get('sources'):
         h += '<h2 id="sources">Sources</h2><ul class="sources">%s</ul>' % ''.join('<li><a href="%s" rel="noopener" target="_blank">%s</a></li>' % (u, E(t)) for t, u in x['sources'])
     h += '<p class="alt">%s <a href="%s" hreflang="%s">%s</a></p>' % ('Cet article existe aussi' if not en else 'This article is also available', alt, o, 'en anglais 🇬🇧' if not en else 'in French 🇫🇷')
