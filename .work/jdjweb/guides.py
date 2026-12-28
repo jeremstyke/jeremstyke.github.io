@@ -39,7 +39,7 @@ J = HOST + PRE   # adresse de base des sites JDJWeb
 APPS_B = [('cvlibre', 'CVLibre'), ('quioffreaqui', 'Qui offre à qui'), ('qrcodepanda', 'QR Code Panda'), ('jetboxmail', 'Jetbox Mail'), ('dailyblocks', 'Daily Blocks')]
 SITES_B = [('CVLibre', 'https://cvlibre.com/', 'cvlibre'), ('Qui offre à qui', 'https://qui-offre-a-qui.fr/', 'qoaq'),
            ('PDF Démarches', J + '/pdfdemarches/', 'demarches'), ('QR Code Panda', J + '/qrcodepanda/', 'qr'),
-           ('Jetbox Mail', J + '/jetboxmail/', 'jetbox'),
+           ('NoteCork', J + '/notecork/', 'notecork'), ('Jetbox Mail', J + '/jetboxmail/', 'jetbox'),
            ('Hoplien', J + '/hoplien/', 'hoplien'), ('SurfSwap', J + '/surfswap/', 'surfswap'),
            ('Les oiseaux du jardin', J + '/lesoiseauxdujardin/', 'oiseaux'), ('Ma liste bébé', J + '/malistebebe/', 'bebe'),
            ('Ma liste mariage', J + '/malistemariage/', 'mariage'), ('Vieillir chez soi', J + '/vieillirchezsoi/', 'vieillir')]

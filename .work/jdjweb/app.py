@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
 # 28 déc 2026 (Jeremy) : construit le site jdjweb.app (dépôt jeremstyke/jdjweb) : la vitrine à la racine,
-# et chaque site dessous (jdjweb.app/pdfdemarches/, /qrcodepanda/, les guides d'achat, /surfswap/).
+# et chaque site dessous (jdjweb.app/pdfdemarches/, /notecork/, /qrcodepanda/, les guides d'achat, /surfswap/).
 # Usage (depuis la racine de jeremstyke.github.io) : python3 .work/jdjweb/app.py DOSSIER_DU_DEPOT_JDJWEB
 import os, sys, re, glob, shutil, subprocess
 HOST = 'https://jdjweb.app'
 ICI = os.path.dirname(os.path.abspath(__file__))
 
 # PWA (28 déc 2026) : le service worker ne gère que la vitrine et le blog (réseau d'abord, copie hors ligne) ;
-# les sous-sites (Jetbox Mail, Hoplien, SurfSwap...) gardent leur propre service worker et ne passent jamais par celui-ci.
+# les sous-sites (Jetbox Mail, NoteCork, Hoplien, SurfSwap...) gardent leur propre service worker et ne passent jamais par celui-ci.
 SW = """const C='jdj-v1';const OK=p=>p==='/'||p==='/en/'||p.startsWith('/blog/')||p.startsWith('/en/blog/');
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['/','/en/'])).catch(()=>{}));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('jdj-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});

@@ -176,7 +176,7 @@ def carte_partage(url, titre, desc, og, en):
 
 def carte_jdj(en, host):
     # 28 déc 2026 (Jeremy) : en bas de chaque article, un lien pour voir nos sites et nos applis
-    logos = ''.join('<img src="%s/logos/%s.png" alt="" width="40" height="40" loading="lazy">' % (host, l) for l in ('cvlibre', 'qoaq', 'qr', 'jetbox', 'surfswap', 'demarches'))
+    logos = ''.join('<img src="%s/logos/%s.png" alt="" width="40" height="40" loading="lazy">' % (host, l) for l in ('cvlibre', 'qoaq', 'qr', 'jetbox', 'notecork', 'demarches'))
     return ('<a class="jdjc" href="%s"><span class="jdjc-l">%s</span><span class="jdjc-t"><b>%s</b><span>%s</span></span><span class="jdjc-b">%s</span></a>') % (
         host + ('/en/' if en else '/'), logos,
         'Discover our apps and websites' if en else 'Découvrez nos applis et nos sites',
