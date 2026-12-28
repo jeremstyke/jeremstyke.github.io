@@ -25,7 +25,6 @@ svg{display:block;width:100%;height:auto}
 .leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mu)}.leg em{font-style:normal;display:inline-flex;align-items:center;gap:5px}.leg em:before{content:"";width:9px;height:9px;border-radius:3px;background:var(--d)}
 details{margin-top:8px}summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--b)}ol{margin:6px 0 0;padding-left:20px;font-size:13px}ol li{display:flex;justify-content:space-between;gap:10px}ol li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.ap{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}.ap img{width:44px;height:44px;border-radius:11px}.ap div{font-size:13px;color:var(--mu)}.ap b{color:var(--ink);font-size:15px}
-.reg{background:linear-gradient(135deg,#1B2F8A,#2F5BEA);color:#fff;border:0}.reg pre{white-space:pre-wrap;font:14px/1.5 system-ui,-apple-system,sans-serif;margin:8px 0 12px}
 button{font:700 14px system-ui,-apple-system,sans-serif;border:0;border-radius:12px;padding:10px 14px;background:#FFC93C;color:#14161B;cursor:pointer}
 .login{max-width:360px;margin:20vh auto;text-align:center}.login input{width:100%;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);margin:12px 0;background:var(--card);color:var(--ink)}
 #err{color:var(--ko)}
@@ -74,10 +73,6 @@ function load(){if(!K)return login();
   var mob=0,mw=0;keys.forEach(function(x){if(S[x].mobile!=null){mob+=S[x].mobile*(S[x].j30||0);mw+=S[x].j30||0}});mob=mw?Math.round(mob/mw):null;
   var mo=0,so=0;keys.forEach(function(x){var s=S[x].sources||{};mo+=s.moteurs||0;so+=(s.moteurs||0)+(s.reseaux||0)+(s.sites||0)+(s.direct||0)+(s.autres||0)});
   var X=a.apps||{};
-  var resume='Réseau JDJWeb (jdjweb.app, cvlibre.com, qui-offre-a-qui.fr), éditeur indépendant en France.\n'+
-   f.format(t30)+' visites sur les 30 derniers jours ('+f.format(t7)+' sur 7 jours), '+f.format(pv)+' pages vues mesurées.\n'+(mob!=null?mob+' % des visites sur mobile.\n':'')+
-   'Audience francophone, sites utiles : création de CV, tirage au sort de cadeaux, modèles de lettres, guides d\'achat (bébé, mariage, seniors, oiseaux), QR codes, mail jetable.\n'+
-   'Principaux sites : '+keys.slice(0,4).map(function(x){return SITES[x][0]+' ('+f.format(S[x].j30)+')'}).join(', ')+'.';
   A.innerHTML='<div class="top"><div><h1>Stats JDJWeb</h1><div class="mu">Privé · 30 derniers jours · mis à jour '+new Date(a.maj).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})+' · tes propres visites ne sont pas comptées</div></div><a class="mu" href="/">Accueil JDJWeb</a></div>'+
    '<div class="kpis"><div class="k"><b>'+f.format(tau)+'</b><span>visites aujourd\'hui (à '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+')</span></div><div class="k"><b>'+f.format(thi)+'</b><span>visites hier</span></div><div class="k"><b>'+f.format(t7)+'</b><span>visites sur 7 jours</span></div><div class="k"><b>'+f.format(t30)+tr(t30,p30)+'</b><span>visites sur 30 jours (vs les 30 d\'avant)</span></div><div class="k"><b>'+(mob!=null?mob+' %':'-')+'</b><span>sur mobile</span></div><div class="k"><b>'+(so?Math.round(mo/so*100)+' %':'-')+'</b><span>venues de Google et moteurs</span></div></div>'+
    '<h2>Visites par jour (tous les sites)</h2><div class="box">'+chart(days)+'</div>'+
@@ -88,9 +83,7 @@ function load(){if(!K)return login();
     '<div class="ap"><img src="'+G+'/apps/jetboxmail/icon-96.png" alt=""><div><b>Jetbox Mail</b><br>'+f.format(X.boites30)+' boîtes ouvertes sur 30 j (aujourd\'hui '+(X.boites_auj||0)+', hier '+(X.boites_hier||0)+') · '+f.format(X.mails30)+' mails reçus · '+f.format(X.jetbox_push)+' appareils avec alertes</div></div>'+
     '<div class="ap"><img src="'+G+'/apps/qrcodepanda/icon-96.png" alt=""><div><b>QR Code Panda</b><br>'+f.format(X.qr_codes)+' QR dynamiques · '+f.format(X.qr_scans30)+' scans · '+f.format(X.qr_comptes)+' comptes</div></div>'+
     '<div class="ap"><img src="'+G+'/apps/dailyblocks/icon-96.png" alt=""><div><b>Daily Blocks</b><br>'+f.format(X.db_parties30)+' parties · '+f.format(X.db_joueurs)+' joueurs inscrits</div></div></div>'+
-   '<h2>Pour une régie pub</h2><div class="box reg"><div>Résumé prêt à copier dans un formulaire d\'inscription :</div><pre id="res">'+E(resume)+'</pre><button id="cp">Copier le résumé</button></div>'+
    '<p class="mu" style="margin-top:24px"><a href="#" id="out" class="mu">Oublier la clé sur cet appareil</a></p>';
-  document.getElementById('cp').onclick=function(){var t=document.getElementById('res').textContent,b=this;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copié'},function(){b.textContent='Sélectionne le texte'})};
   document.getElementById('out').onclick=function(e){e.preventDefault();try{localStorage.removeItem('jdj_k')}catch(x){}K='';login()};
  })}
 load();
