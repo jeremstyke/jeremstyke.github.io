@@ -81,6 +81,19 @@ def add_badge(root, badge=BADGE):
         t = open(f, encoding='utf-8').read()
         if '</body>' not in t: continue
         open(f, 'w', encoding='utf-8').write(place(t, badge))
+def pastille(root):
+    # 28 déc 2026 (Jeremy) : pastille JDJWeb sur les sites qui gardent leur domaine (CVLibre, Qui offre à qui, Hoplien).
+    # Seulement sur les pages qui ont un pied de page (pas les renvois ni les outils plein écran), langue d'après <html lang>.
+    n = 0
+    for f in glob.glob(os.path.join(root, '**', '*.html'), recursive=True):
+        if os.path.basename(f) == '404.html' or '/.git/' in f: continue
+        t = open(f, encoding='utf-8').read()
+        if '<footer' not in t: continue
+        m = re.search(r'<html[^>]*\blang="([a-zA-Z-]+)"', t)
+        b = BADGE if (m.group(1).lower().startswith('fr') if m else True) else BADGE_EN
+        t2 = place(t, b)
+        if t2 != t: open(f, 'w', encoding='utf-8').write(t2); n += 1
+    print(n, 'pages avec la pastille')
 def build():
     top = os.getcwd()
     for slug, (dom, var, src) in SITES.items():
@@ -132,5 +145,6 @@ def redirect(root, slug):
     print(n, 'pages renvoyées vers', new)
 if __name__ == '__main__':
     if sys.argv[1] == 'build': build()
+    elif sys.argv[1] == 'pastille': pastille(sys.argv[2])
     elif sys.argv[1] == 'badge_en': add_badge(sys.argv[2], BADGE_EN)
     else: redirect(sys.argv[2], sys.argv[3])
