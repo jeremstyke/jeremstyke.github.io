@@ -159,6 +159,7 @@ function Ecran() {
             if (d.pret) { pret.current = true; return void envoieDefi(); }
             if (d.share) { const t = d.share.text + "\n" + d.share.url; Share.share(d.share.image ? { message: t, url: d.share.image } : { message: t }).catch(() => {}); return; }
             if (d.notif) return void rappels(d.notif);
+            if (d.url && /^https:\/\/apps\.apple\.com\//.test(d.url)) { Linking.openURL(d.url).catch(() => {}); return; }
             if (d.avis) { StoreReview.isAvailableAsync().then((o) => o && StoreReview.requestReview()).catch(() => {}); return; }
             Haptics.impactAsync(d.v >= 3 ? Haptics.ImpactFeedbackStyle.Heavy : d.v === 2 ? Haptics.ImpactFeedbackStyle.Medium : Haptics.ImpactFeedbackStyle.Light);
           } catch {}

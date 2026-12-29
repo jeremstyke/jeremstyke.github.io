@@ -251,3 +251,6 @@ QR CODE YOUTUBE DANS LE PIED DE PAGE DE PDF DÉMARCHES (8 déc 2026, demande de 
 
 ## Liens App Store vers jdjweb.app (29 déc 2026)
 À chaque nouvelle version de QR Code Panda, Jetbox Mail ou Daily Blocks : lancer tools/asc/liens_jdjweb.py (workflow asc-script) avant l envoi à Apple. Il met le site marketing et l assistance sur jdjweb.app (là où est app-ads.txt). Les versions en vérification ne sont pas modifiables.
+
+## Pastille « Nos autres applis » (29 déc 2026, Jeremy)
+Dans chaque appli (CVLibre, Qui offre à qui, QR Code Panda, Jetbox Mail, Daily Blocks), une petite pastille très discrète qui ouvre la liste des autres applis (fiche App Store). Fait dans Daily Blocks 1.2 ; à ajouter aux autres à leur prochaine mise à jour.

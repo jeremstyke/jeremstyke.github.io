@@ -62,3 +62,4 @@ Reste pour l'envoi de la 1.2 : lancer tools/asc/liens_jdjweb.py, puis l'envoi à
 - Mise en page : le plateau repart de la taille maximale à chaque changement (plus de vide en bas), les pièces sont réduites pour tenir dans leur case.
 - Tests automatiques de tous les parcours (scénarios sans vidéo) : tous bons.
 - Menu : « Recommencer à zéro » (efface la progression du téléphone et la sauvegarde iCloud, puis fermer et rouvrir l appli).
+- Pastille très discrète en bas à droite (appli seulement) vers « Nos autres applis » (demande de Jeremy, 22h30), cachée pendant la 1re partie et quand une fenêtre est ouverte.
