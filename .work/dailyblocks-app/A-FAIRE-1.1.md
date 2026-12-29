@@ -61,3 +61,4 @@ Reste pour l'envoi de la 1.2 : lancer tools/asc/liens_jdjweb.py, puis l'envoi à
 - Bug : « Jouer les niveaux » à la fin du 1er défi lançait la vidéo 2e chance (pub activée entre-temps) et sans vidéo le joueur restait bloqué. Corrigé : le bouton fait ce qu'il affiche ; si la vidéo 2e chance manque, elle n'est plus proposée pendant la session.
 - Mise en page : le plateau repart de la taille maximale à chaque changement (plus de vide en bas), les pièces sont réduites pour tenir dans leur case.
 - Tests automatiques de tous les parcours (scénarios sans vidéo) : tous bons.
+- Menu : « Recommencer à zéro » (efface la progression du téléphone et la sauvegarde iCloud, puis fermer et rouvrir l appli).
