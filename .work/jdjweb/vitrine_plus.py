@@ -205,6 +205,7 @@ def extensions(en, host):
 
 
 def stats(en, host):
+    # 29 déc 2026 : seulement les sites encore ouverts (les sites fermés ne sont plus comptés)
     # 28 déc 2026 (Jeremy) : « un truc stats en bas, par site et par appli, très clair ». Chiffres des 30 derniers jours,
     # lus en direct par les fonctions publiques jdj_stats (aucune donnée personnelle). Un chiffre sous 10 n'est pas affiché.
     T = ('JDJWeb in numbers', 'The last 30 days, updated live.', 'visits on our websites', 'Websites', 'Visits in 30 days', 'Apps and services') if en else \
@@ -219,10 +220,7 @@ STATS_JS = r"""<script id="jdj-stats-js">(function(){
 var EN=document.documentElement.lang==='en',H='https://jdjweb.app',G='https://jeremstyke.github.io';
 var f=new Intl.NumberFormat(EN?'en-US':'fr-FR');
 var SITES={cvlibre:['CVLibre','cvlibre','#2F5BEA','https://cvlibre.com/?src=jdjweb'],qoaq:['Qui offre à qui','qoaq','#1F7A57','https://qui-offre-a-qui.fr/?src=jdjweb'],
-demarches:['PDF Démarches','demarches','#17784A',H+'/pdfdemarches/'],oiseaux:['Les oiseaux du jardin','oiseaux','#3F7D3A',H+'/lesoiseauxdujardin/'],
-jetbox:['Jetbox Mail','jetbox','#2852B8',H+'/jetboxmail/'],qrcode:['QR Code Panda','qr','#2D3FD3',H+'/qrcodepanda/'],vieillir:['Vieillir chez soi','vieillir','#2F7D8C',H+'/vieillirchezsoi/'],
-bebe:['Ma liste bébé','bebe','#D9668A',H+'/malistebebe/'],mariage:['Ma liste mariage','mariage','#B0814F',H+'/malistemariage/'],
-notecork:['NoteCork','notecork','#B07A2A',H+'/notecork/']};
+jetbox:['Jetbox Mail','jetbox','#2852B8',H+'/jetboxmail/'],qrcode:['QR Code Panda','qr','#2D3FD3',H+'/qrcodepanda/']};
 function rpc(u,k){return fetch(u+'/rest/v1/rpc/jdj_stats',{method:'POST',headers:{apikey:k,Authorization:'Bearer '+k,'Content-Type':'application/json'},body:'{}'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
 Promise.all([rpc('https://txvrlvcxfnylnrpdrxtt.supabase.co','sb_publishable_7aA-njoU5fU2ialO0ExwQQ_REHjAEIe'),rpc('https://zltqrnflowxkycrjmhbx.supabase.co','sb_publishable_KVXGhm7oHvaymjzOZyfp6A_03X6EcXr')]).then(function(r){
  var a=r[0]||{},c=r[1]||{},s=Object.assign({},a.sites||{});if(c.visites)s.cvlibre=+c.visites;
