@@ -29,7 +29,7 @@ def main(dest):
         shutil.rmtree(p) if os.path.isdir(p) and not os.path.islink(p) else os.remove(p)
     env = dict(os.environ, JDJ_HOST=HOST, JDJ_PREFIX='', JDJ_OUT=dest)
     subprocess.run([sys.executable, os.path.join(ICI, 'guides.py'), 'build'], env=env, check=True)
-    for s in ('demarches', 'qr', 'nc', 'hp', 'jb', 'ct', 'db'):   # db : mini-site Daily Blocks (29 déc 2026)
+    for s in ('demarches', 'qr', 'nc', 'jb', 'ct', 'db'):   # hp (Hoplien) retiré : fermé le 29 déc 2026   # db : mini-site Daily Blocks (29 déc 2026)
         subprocess.run([sys.executable, os.path.join(ICI, s + '.py'), 'build'], env=env, check=True)
 
     def reecrit(t):
@@ -53,6 +53,17 @@ def main(dest):
             '<link rel="canonical" href="%s"><script>location.replace(%r)</script><noscript><meta http-equiv="refresh" content="0; url=%s"></noscript></head>'
             '<body><p>SurfSwap is closed. <a href="%s">See our apps and websites</a></p></body></html>' % (u, u, u, u))
     open(os.path.join(dest, 'surfswap', 'sw.js'), 'w').write(FERME_SW)
+    # Hoplien : FERMÉ le 29 déc 2026 (Jeremy). Les anciennes pages jdjweb.app/hoplien/... renvoient vers l'accueil,
+    # sauf les liens courts de Jeremy (hoplien-codes.json) qui renvoient vers leur page de destination.
+    import json as _j
+    codes = _j.load(open(os.path.join(ICI, 'hoplien-codes.json'), encoding='utf-8'))
+    for rel_hp in open(os.path.join(ICI, 'hoplien-pages.txt'), encoding='utf-8').read().splitlines():
+        u = codes.get(rel_hp.strip('/'), HOST + '/')
+        d = os.path.join(dest, 'hoplien', rel_hp, 'index.html'); os.makedirs(os.path.dirname(d), exist_ok=True)
+        open(d, 'w', encoding='utf-8').write('<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Hoplien</title>'
+            '<link rel="canonical" href="%s"><script>location.replace(%s)</script><noscript><meta http-equiv="refresh" content="0; url=%s"></noscript></head>'
+            '<body><p><a href="%s">JDJWeb</a></p></body></html>' % (u, _j.dumps(u), u, u))
+    open(os.path.join(dest, 'hoplien', 'sw.js'), 'w').write(FERME_SW)
     sys.path.insert(0, ICI)
     import vitrine_plus
     arts = vitrine_plus.articles(dest)

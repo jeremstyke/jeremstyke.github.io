@@ -12,7 +12,6 @@ SITES_LOC = {
     'malistebebe': ('Ma liste bébé', 'bebe', '#D9668A'),
     'malistemariage': ('Ma liste mariage', 'mariage', '#B0814F'),
     'vieillirchezsoi': ('Vieillir chez soi', 'vieillir', '#2F7D8C'),
-    'hoplien': ('Hoplien', 'hoplien', '#2F4BFF'),
     'pdfdemarches': ('PDF Démarches', 'demarches', '#17784A'),
     'notecork': ('NoteCork', 'notecork', '#B07A2A'),
     'qrcodepanda': ('QR Code Panda', 'qr', '#2D3FD3'),
@@ -229,7 +228,7 @@ var f=new Intl.NumberFormat(EN?'en-US':'fr-FR');
 var SITES={cvlibre:['CVLibre','cvlibre','#2F5BEA','https://cvlibre.com/?src=jdjweb'],qoaq:['Qui offre à qui','qoaq','#1F7A57','https://qui-offre-a-qui.fr/?src=jdjweb'],
 demarches:['PDF Démarches','demarches','#17784A',H+'/pdfdemarches/'],oiseaux:['Les oiseaux du jardin','oiseaux','#3F7D3A',H+'/lesoiseauxdujardin/'],
 jetbox:['Jetbox Mail','jetbox','#2852B8',H+'/jetboxmail/'],qrcode:['QR Code Panda','qr','#2D3FD3',H+'/qrcodepanda/'],vieillir:['Vieillir chez soi','vieillir','#2F7D8C',H+'/vieillirchezsoi/'],
-bebe:['Ma liste bébé','bebe','#D9668A',H+'/malistebebe/'],hop:['Hoplien','hoplien','#2F4BFF',H+'/hoplien/'],mariage:['Ma liste mariage','mariage','#B0814F',H+'/malistemariage/'],
+bebe:['Ma liste bébé','bebe','#D9668A',H+'/malistebebe/'],mariage:['Ma liste mariage','mariage','#B0814F',H+'/malistemariage/'],
 notecork:['NoteCork','notecork','#B07A2A',H+'/notecork/']};
 function rpc(u,k){return fetch(u+'/rest/v1/rpc/jdj_stats',{method:'POST',headers:{apikey:k,Authorization:'Bearer '+k,'Content-Type':'application/json'},body:'{}'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
 Promise.all([rpc('https://txvrlvcxfnylnrpdrxtt.supabase.co','sb_publishable_7aA-njoU5fU2ialO0ExwQQ_REHjAEIe'),rpc('https://zltqrnflowxkycrjmhbx.supabase.co','sb_publishable_KVXGhm7oHvaymjzOZyfp6A_03X6EcXr')]).then(function(r){
