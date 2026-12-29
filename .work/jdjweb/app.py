@@ -152,7 +152,7 @@ def main(dest):
     def barre(en):
         accueil = HOST + ('/en/' if en else '/')
         # 28 déc 2026 (Jeremy) : menu commun à tous les sous-sites : Applis, Outils, Guides, Blog
-        L = [('Apps' if en else 'Applis', accueil + '#applis'), ('Tools' if en else 'Outils', accueil + '#sites'),
+        L = [('Apps' if en else 'Applis', accueil + '#applis'), ('Web tools' if en else 'Outils web', accueil + '#sites'),
              ('Blog', HOST + ('/en/blog/' if en else '/blog/'))]
         return ('<!--jdj-top--><div class="jdj-top">' + BAR_CSS +
                 '<a href="%s" aria-label="JDJWeb"><b>J</b><strong>JDJWeb</strong></a>' % accueil +

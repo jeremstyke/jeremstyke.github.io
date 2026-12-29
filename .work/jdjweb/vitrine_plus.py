@@ -78,8 +78,17 @@ def articles(dest):
     return tous
 
 
+def hors_saison(a):
+    # 29 déc 2026 : plus d'articles de Noël sur la vitrine entre le 26 décembre et le 31 octobre
+    import datetime
+    d = datetime.date.today()
+    if (d.month == 12 and d.day >= 26) or d.month <= 10:
+        return bool(re.search(r'no[eë]l|christmas|xmas|secret-santa|pere-noel', (a.get('url', '') + ' ' + a.get('title', '')).lower()))
+    return False
+
+
 def choisir(tous, lang, n=6):
-    ok = sorted([a for a in tous if a['lang'] == lang], key=lambda a: (a['date'], a['url']), reverse=True)
+    ok = sorted([a for a in tous if a['lang'] == lang and not hors_saison(a)], key=lambda a: (a['date'], a['url']), reverse=True)
     pris, sites = [], set()
     for a in ok:                       # d'abord le dernier article de chaque site
         if a['site'] not in sites:
@@ -208,8 +217,8 @@ def stats(en, host):
     # 29 déc 2026 : seulement les sites encore ouverts (les sites fermés ne sont plus comptés)
     # 28 déc 2026 (Jeremy) : « un truc stats en bas, par site et par appli, très clair ». Chiffres des 30 derniers jours,
     # lus en direct par les fonctions publiques jdj_stats (aucune donnée personnelle). Un chiffre sous 10 n'est pas affiché.
-    T = ('JDJWeb in numbers', 'The last 30 days, updated live.', 'visits on our websites', 'Websites', 'Visits in 30 days', 'Apps and services') if en else \
-        ('JDJWeb en chiffres', 'Les 30 derniers jours, mis à jour en direct.', 'visites sur nos sites', 'Sites', 'Visites sur 30 jours', 'Applis et services')
+    T = ('JDJWeb in numbers', 'The last 30 days, updated live.', 'visits on our web tools', 'Web tools', 'Visits in 30 days', 'Apps') if en else \
+        ('JDJWeb en chiffres', 'Les 30 derniers jours, mis à jour en direct.', 'visites sur nos outils web', 'Outils web', 'Visites sur 30 jours', 'Applis')
     return ('<!--jdj-stats--><section class="sec jst" id="chiffres" hidden><h2>%s</h2><p class="s">%s</p>'
             '<div class="jst-tot"><b id="jst-tot">0</b><span>%s</span></div>'
             '<div class="jst-grid"><div class="jst-box"><h3>%s</h3><p class="jst-k">%s</p><ol class="jst-bars" id="jst-sites"></ol></div>'
