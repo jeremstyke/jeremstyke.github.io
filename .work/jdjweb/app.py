@@ -32,7 +32,7 @@ def main(dest):
     # guides.py build, nc et ct ne sont plus construits ; leurs anciennes pages renvoient vers l'accueil (fermes-pages.txt).
     # PDF Démarches est encore construit pour garder /pdfdemarches/compte/ et /pdfdemarches/mes-documents/ (récupérer ses documents,
     # supprimer son compte) ; toutes ses autres pages renvoient vers l'accueil (voir plus bas).
-    for s in ('demarches', 'qr', 'jb', 'db'):   # hp (Hoplien) retiré : fermé le 29 déc 2026   # db : mini-site Daily Blocks (29 déc 2026)
+    for s in ('demarches', 'qr', 'jb', 'db', 'vtt'):   # hp (Hoplien) retiré : fermé le 29 déc 2026   # db : mini-site Daily Blocks (29 déc 2026)
         subprocess.run([sys.executable, os.path.join(ICI, s + '.py'), 'build'], env=env, check=True)
 
     def reecrit(t):
