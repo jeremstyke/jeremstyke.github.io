@@ -115,7 +115,7 @@ body.joue #haut,body.joue #nav,body.joue .cap,body.joue .moi,body.joue .inst{dis
 .c{height:100dvh}
 .mil{padding-bottom:150px}
 body.joue .mil{padding-bottom:40px}
-.side{right:8px;bottom:calc(env(safe-area-inset-bottom) + 96px);gap:16px}
+.side{right:8px;bottom:calc(env(safe-area-inset-bottom) + 96px);gap:16px;z-index:7}
 .side button{background:none;width:48px;height:44px;font-size:32px;text-shadow:0 2px 6px #0008}
 .side span{font-size:12px;text-shadow:0 1px 3px #000}
 .side .on{background:none;color:#FE2C55}
@@ -140,6 +140,34 @@ body.joue .mil{padding-bottom:40px}
 .vide .go{background:#FE2C55;color:#fff}
 .liste{margin:8px 0 0}.liste .li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f0eef5;cursor:pointer}
 .liste .li span{font-size:28px}.liste .li b{flex:1;font-size:17px}.liste .li em{font-style:normal;color:#6b6780;font-weight:700}
+.qz{justify-content:center;gap:14px}
+.qz .qn{margin:0;font-size:14px;font-weight:700;opacity:.8}
+.qz .qq{margin:0 0 6px;font-size:27px;font-weight:800;line-height:1.15;text-align:center;max-width:360px}
+.qz .qr{display:grid;gap:10px;width:100%;max-width:360px}
+.qz .qr button{border:0;border-radius:16px;background:rgba(255,255,255,.14);color:#fff;font:700 19px "Baloo 2",system-ui;padding:14px 16px;text-align:left;cursor:pointer;transition:background .15s,transform .1s}
+.qz .qr button:active{transform:scale(.98)}
+.qz .qr button.vrai{background:#22c55e}.qz .qr button.faux{background:#ef4444}
+/* profil plein écran */
+#fProf{background:#fff;align-items:stretch}
+#fProf>div{border-radius:0;max-height:none;height:100dvh;padding:calc(env(safe-area-inset-top) + 8px) 0 calc(env(safe-area-inset-bottom) + 24px);overflow-y:auto}
+.pf-bar{display:flex;align-items:center;justify-content:space-between;padding:4px 10px 8px;position:sticky;top:0;background:#fff;z-index:2}
+.pf-bar b{font-size:17px}.pf-bar button{border:0;background:none;font-size:26px;width:44px;height:44px;cursor:pointer;color:#14121c}
+.pf-top{display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px 20px 0}
+.pf-av{width:104px;height:104px;border-radius:50%;background:linear-gradient(135deg,#ffe3d9,#ffd1e0);display:flex;align-items:center;justify-content:center;font-size:62px;box-shadow:0 0 0 4px #fff,0 0 0 6px #f1eff6}
+.pf-top h2{margin:12px 0 0;font-size:22px;color:#14121c}.pf-top .h{color:#8a86a0;font-weight:600;font-size:15px}
+.pf-st{display:flex;justify-content:center;gap:34px;margin:16px 0 4px}
+.pf-st div{text-align:center}.pf-st b{display:block;font-size:20px;color:#14121c;line-height:1.1}.pf-st span{font-size:13px;color:#8a86a0;font-weight:600}
+.pf-bt{display:flex;gap:8px;padding:14px 20px 4px}
+.pf-bt button{flex:1;border:0;border-radius:10px;padding:11px;font:800 15px "Baloo 2",system-ui;cursor:pointer;background:#f1eff6;color:#14121c}
+.pf-bt .pr{background:#FE2C55;color:#fff}
+.pf-sec{padding:18px 20px 0}.pf-sec h4{margin:0 0 10px;font-size:15px;color:#14121c}
+.pf-gr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pf-gr div{border-radius:14px;padding:12px 6px 10px;text-align:center;color:#fff;background:var(--f)}
+.pf-gr span{display:block;font-size:28px}.pf-gr b{display:block;font-size:18px;margin-top:2px}.pf-gr small{display:block;font-size:11.5px;opacity:.92;font-weight:700;line-height:1.2}
+.pf-gr .vide{background:#f1eff6;color:#b0acc2}
+.pf-vide{color:#8a86a0;font-size:15px;margin:0}
+#fProf .ligne input{border-radius:10px}
+#fProf label{margin-top:4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -368,31 +396,134 @@ Object.assign(JEUX, {
       return () => {};
     } }
 });
+
+/* ---------- quiz par domaine (5 questions, 10 secondes chacune) ---------- */
+const QZ = {
+  quizgeo: ["🌍", "Quiz Géographie", "#1e88e5", [
+    ["Quelle est la capitale de l'Australie ?", "Canberra", "Sydney", "Melbourne", "Perth"],
+    ["Quel est le plus long fleuve de France ?", "La Loire", "La Seine", "Le Rhône", "La Garonne"],
+    ["Quel est le pays le plus peuplé du monde ?", "L'Inde", "La Chine", "Les États-Unis", "L'Indonésie"],
+    ["Quelle est la capitale du Canada ?", "Ottawa", "Toronto", "Montréal", "Vancouver"],
+    ["Quel est le plus grand océan ?", "Le Pacifique", "L'Atlantique", "L'océan Indien", "L'Arctique"],
+    ["Combien y a-t-il de départements en France métropolitaine ?", "96", "101", "95", "100"],
+    ["Quel est le plus grand désert chaud du monde ?", "Le Sahara", "Le Gobi", "Le Kalahari", "L'Atacama"],
+    ["Quelle est la capitale du Brésil ?", "Brasilia", "Rio de Janeiro", "São Paulo", "Salvador"],
+    ["Dans quel pays se trouve le Machu Picchu ?", "Le Pérou", "Le Mexique", "La Bolivie", "Le Chili"],
+    ["Quelle est la capitale de l'Espagne ?", "Madrid", "Barcelone", "Séville", "Valence"]]],
+  quizhisto: ["🏛️", "Quiz Histoire", "#8d6e63", [
+    ["En quelle année a eu lieu la prise de la Bastille ?", "1789", "1792", "1776", "1815"],
+    ["Qui a été le premier homme à marcher sur la Lune ?", "Neil Armstrong", "Buzz Aldrin", "Youri Gagarine", "John Glenn"],
+    ["En quelle année le mur de Berlin est-il tombé ?", "1989", "1991", "1987", "1979"],
+    ["Qui a été sacré empereur des Français en 1804 ?", "Napoléon Ier", "Louis XVI", "Charlemagne", "Napoléon III"],
+    ["En quelle année Christophe Colomb a-t-il atteint l'Amérique ?", "1492", "1515", "1453", "1610"],
+    ["Quel roi était surnommé le Roi-Soleil ?", "Louis XIV", "Louis XVI", "Henri IV", "François Ier"],
+    ["Qui a été la première femme à recevoir un prix Nobel ?", "Marie Curie", "Rosalind Franklin", "Simone Veil", "Ada Lovelace"],
+    ["En quelle année a eu lieu la bataille de Marignan ?", "1515", "1415", "1615", "1715"],
+    ["Dans quelle ville John F. Kennedy a-t-il été assassiné ?", "Dallas", "Washington", "New York", "Chicago"],
+    ["En quelle année s'est terminée la Seconde Guerre mondiale ?", "1945", "1944", "1946", "1939"]]],
+  quizscience: ["🔬", "Quiz Sciences", "#00897b", [
+    ["Quel est le symbole chimique de l'or ?", "Au", "Ag", "Or", "Go"],
+    ["Quelle planète est la plus proche du Soleil ?", "Mercure", "Vénus", "Mars", "La Terre"],
+    ["Combien d'os compte le squelette d'un adulte ?", "206", "186", "226", "306"],
+    ["Quelle est la formule de l'eau ?", "H2O", "CO2", "O2", "H2O2"],
+    ["Quelle est la plus grande planète du système solaire ?", "Jupiter", "Saturne", "Neptune", "La Terre"],
+    ["Quel gaz les plantes absorbent-elles pour la photosynthèse ?", "Le dioxyde de carbone", "L'oxygène", "L'azote", "L'hélium"],
+    ["Quel organe pompe le sang dans le corps ?", "Le cœur", "Le foie", "Les poumons", "Les reins"],
+    ["Combien de chromosomes a un être humain ?", "46", "23", "48", "64"],
+    ["À quelle température l'eau bout-elle au niveau de la mer ?", "100 °C", "90 °C", "120 °C", "80 °C"],
+    ["Quelle est la vitesse de la lumière, environ ?", "300 000 km/s", "30 000 km/s", "3 000 km/s", "1 million de km/s"]]],
+  quizsport: ["⚽", "Quiz Sport", "#43a047", [
+    ["Combien de joueurs une équipe de foot a-t-elle sur le terrain ?", "11", "10", "12", "9"],
+    ["Quel pays a gagné la Coupe du monde de foot 2018 ?", "La France", "La Croatie", "L'Allemagne", "Le Brésil"],
+    ["Quelle ville a accueilli les Jeux olympiques d'été 2024 ?", "Paris", "Los Angeles", "Tokyo", "Londres"],
+    ["Quel tournoi de tennis se joue sur terre battue à Paris ?", "Roland-Garros", "Wimbledon", "L'US Open", "L'Open d'Australie"],
+    ["Combien de joueurs une équipe de rugby à XV a-t-elle sur le terrain ?", "15", "13", "11", "7"],
+    ["Quel pays a gagné le plus de Coupes du monde de foot ?", "Le Brésil", "L'Allemagne", "L'Italie", "L'Argentine"],
+    ["Quelle est la couleur du maillot du leader du Tour de France ?", "Jaune", "Vert", "À pois", "Blanc"],
+    ["Combien dure un match de foot, sans les prolongations ?", "90 minutes", "80 minutes", "100 minutes", "60 minutes"],
+    ["Quel est le record du monde du 100 m d'Usain Bolt ?", "9,58 s", "9,69 s", "9,72 s", "9,85 s"],
+    ["Quel sport pratique Teddy Riner ?", "Le judo", "La lutte", "La boxe", "Le karaté"]]],
+  quizanimaux: ["🐾", "Quiz Animaux", "#f4511e", [
+    ["Quel est le plus grand animal du monde ?", "La baleine bleue", "L'éléphant d'Afrique", "Le requin-baleine", "La girafe"],
+    ["Combien de pattes a une araignée ?", "8", "6", "10", "12"],
+    ["Quel est l'animal terrestre le plus rapide ?", "Le guépard", "Le lion", "L'antilope", "Le lévrier"],
+    ["Comment s'appelle le petit du cheval ?", "Le poulain", "Le chiot", "Le veau", "L'agneau"],
+    ["Lequel de ces animaux est un mammifère ?", "La chauve-souris", "Le pingouin", "Le requin", "La tortue"],
+    ["Combien de cœurs a une pieuvre ?", "3", "1", "2", "8"],
+    ["Quel est le plus grand des félins ?", "Le tigre", "Le lion", "Le jaguar", "Le léopard"],
+    ["Que mange surtout le panda géant ?", "Du bambou", "Des fruits", "Du poisson", "Des insectes"],
+    ["Comment appelle-t-on un animal qui mange de tout ?", "Omnivore", "Herbivore", "Carnivore", "Insectivore"],
+    ["Combien de bosses a un dromadaire ?", "1", "2", "3", "0"]]],
+  quizcuisine: ["🍳", "Quiz Cuisine", "#fb8c00", [
+    ["Quel est l'ingrédient principal du guacamole ?", "L'avocat", "Le concombre", "Le petit pois", "La courgette"],
+    ["De quel pays vient la paella ?", "L'Espagne", "Le Portugal", "L'Italie", "Le Mexique"],
+    ["Quel fromage met-on dans une tartiflette ?", "Le reblochon", "Le comté", "Le roquefort", "Le camembert"],
+    ["De quel pays viennent les sushis ?", "Le Japon", "La Chine", "La Corée", "La Thaïlande"],
+    ["De quelle région vient la ratatouille ?", "La Provence", "La Bretagne", "L'Alsace", "La Normandie"],
+    ["Avec l'huile, quel est l'ingrédient de base de la mayonnaise ?", "Le jaune d'œuf", "La crème", "Le beurre", "Le lait"],
+    ["Le houmous est à base de...", "Pois chiches", "Lentilles", "Haricots rouges", "Fèves"],
+    ["Avec quel fruit fait-on une tarte Tatin ?", "Des pommes", "Des poires", "Des prunes", "Des abricots"],
+    ["Quelle herbe est la base du pesto ?", "Le basilic", "Le persil", "La coriandre", "La menthe"],
+    ["Comment s'appelle la crêpe salée au sarrasin ?", "Une galette", "Un far", "Un kouign-amann", "Une gaufre"]]],
+  quizfrancais: ["📚", "Quiz Français", "#5e35b1", [
+    ["Quel est le pluriel de « cheval » ?", "Chevaux", "Chevals", "Chevaus", "Chevauxs"],
+    ["Quel mot est un synonyme de « rapide » ?", "Véloce", "Lent", "Placide", "Lourd"],
+    ["Quelle est la bonne orthographe ?", "Néanmoins", "Néamoins", "Nénmoins", "Néanmoin"],
+    ["Quel est le contraire de « généreux » ?", "Avare", "Large", "Gentil", "Riche"],
+    ["Complète : « Il faut que tu ... »", "viennes", "viens", "viendras", "venais"],
+    ["Combien de lettres compte l'alphabet français ?", "26", "24", "28", "25"],
+    ["Quelle est la bonne orthographe ?", "Rythme", "Rhytme", "Rytme", "Rhythme"],
+    ["Que veut dire « procrastiner » ?", "Remettre à plus tard", "Travailler vite", "Se plaindre", "Préparer à l'avance"],
+    ["Quel est le féminin de « acteur » ?", "Actrice", "Acteuse", "Acteure", "Actresse"],
+    ["Lequel de ces mots est un adverbe ?", "Rapidement", "Rapide", "Rapidité", "Rapides"]]]
+};
+for (const [id, [e, nom, f, Q]] of Object.entries(QZ)) JEUX[id] = { t: "quiz", e, n: nom, d: "5 questions, 10 secondes chacune. Combien en auras-tu ?", f, u: "/5",
+  run(z, api) {
+    const L = Q.slice().sort(() => Math.random() - .5).slice(0, 5); let k = 0, s = 0, on = true, raf, to, t0, bloque = false;
+    z.innerHTML = '<i class="tmr"></i><div class="mil qz"><p class="qn"></p><p class="qq"></p><div class="qr"></div></div>';
+    const tm = $(".tmr", z), qn = $(".qn", z), qq = $(".qq", z), qr = $(".qr", z);
+    const suite = () => { k++; if (k >= 5) { on = false; api.fin(s); return; } pose(); };
+    const repondre = (b) => { if (bloque) return; bloque = true; const bon = qr.querySelector('[data-ok="1"]'); bon.classList.add("vrai");
+      if (b && b.dataset.ok === "1") { s++; api.score(s); vib(15); son(880, .12, "triangle", .06); } else { if (b) b.classList.add("faux"); vib([40, 30, 40]); son(220, .2, "sawtooth", .04); }
+      to = setTimeout(suite, 1000); };
+    const pose = () => { bloque = false; const q = L[k], ch = q.slice(1).map((x, i) => [x, i === 0]).sort(() => Math.random() - .5);
+      qn.textContent = "Question " + (k + 1) + " sur 5"; qq.textContent = q[0];
+      qr.innerHTML = ch.map(c => '<button data-ok="' + (c[1] ? 1 : 0) + '">' + esc(c[0]) + "</button>").join(""); t0 = performance.now(); };
+    z.onpointerdown = e => { const b = e.target.closest("[data-ok]"); if (b) repondre(b); };
+    const loop = () => { if (!on) return; const r = 10000 - (performance.now() - t0); tm.style.width = Math.max(0, r / 100) + "%"; if (r <= 0 && !bloque) repondre(null); raf = requestAnimationFrame(loop); };
+    pose(); loop();
+    return () => { on = false; cancelAnimationFrame(raf); clearTimeout(to); };
+  } };
 const IDS = Object.keys(JEUX);
 for (const id of IDS) JEUX[id].t = JEUX[id].t || "jeu";
-const TYPE = { jeu: "🎮 Jeu", detente: "🌿 Détente", casse: "🧩 Casse-tête" };
+const TYPE = { jeu: "🎮 Jeu", detente: "🌿 Détente", casse: "🧩 Casse-tête", quiz: "🧠 Quiz" };
 
 /* ---------- profil et amis ---------- */
 const AVS = ["😀", "😎", "🤓", "🥳", "😺", "🐶", "🦊", "🐼", "🐸", "🦄", "👾", "🤖", "👻", "🐙", "🦁", "🐵"];
 let MOI = null; try { MOI = JSON.parse(ls("sp.moi") || "null"); } catch (e) {}
 let apresProfil = null, avChoix = "😀", AMIS = [], FIL = [];
 const majMoiBtn = () => { $("#moiBtn").textContent = MOI ? MOI.avatar : "👤"; const nm = $("#navMoi"); if (nm) nm.textContent = MOI ? MOI.avatar : "👤"; };
-function ouvreProfil(msg) {
+function ouvreProfil(msg, edit) {
   const f = $("#fProf"), d = f.firstElementChild;
   avChoix = MOI ? MOI.avatar : avChoix;
   const choix = '<label>Ton avatar</label><div class="avs">' + AVS.map(a => '<button data-av="' + a + '"' + (a === avChoix ? ' class="on"' : "") + ">" + a + "</button>").join("") + "</div>";
-  if (!MOI) d.innerHTML = "<h3>Crée ton profil</h3>" + (msg ? '<p class="msg">' + esc(msg) + "</p>" : "<p>Pour défier tes amis et voir leurs records dans ton fil. Pas d'e-mail, pas de mot de passe.</p>") +
-    '<label for="pPs">Ton pseudo</label><input id="pPs" maxlength="20" placeholder="Ton prénom ou ton pseudo" autocomplete="nickname">' + choix + '<button class="go" id="pOk">C\'est parti</button><button class="x" data-ferme>Plus tard</button>';
-  else d.innerHTML = '<div class="pt-t"><span class="pav">' + esc(MOI.avatar) + "</span><div><h3>" + esc(MOI.pseudo) + "</h3><p>@" + esc(MOI.handle) + '</p></div></div>' +
-    '<button class="go" id="pInv">➕ Inviter des amis</button>' +
-    '<label for="pAj">Ajouter un ami par son @pseudo</label><div class="ligne"><input id="pAj" placeholder="@pseudo1234" autocapitalize="off" autocorrect="off"><button id="pAjOk">Ajouter</button></div>' +
-    '<label>Mes amis</label><div id="pAmis" class="amis"><p>Chargement...</p></div>' +
-    '<details><summary>Modifier mon profil</summary><label for="pPs">Pseudo</label><input id="pPs" maxlength="20" value="' + esc(MOI.pseudo) + '">' + choix + '<button class="go" id="pOk">Enregistrer</button></details><button class="x" data-ferme>Fermer</button>';
-  f.hidden = false;
-  if (MOI) chargeAmis();
+  if (!MOI || edit) { d.innerHTML = '<div class="pf-bar"><button data-ferme aria-label="Fermer">‹</button><b>' + (MOI ? "Modifier le profil" : "Crée ton profil") + '</b><span style="width:44px"></span></div><div style="padding:0 20px">' +
+      (msg ? '<p class="msg">' + esc(msg) + "</p>" : MOI ? "" : "<p>Pour défier tes amis et voir leurs records dans ton fil. Pas d'e-mail, pas de mot de passe.</p>") +
+      '<label for="pPs">Pseudo</label><input id="pPs" maxlength="20" placeholder="Ton prénom ou ton pseudo" autocomplete="nickname" value="' + esc(MOI ? MOI.pseudo : "") + '">' + choix +
+      '<button class="go" id="pOk">' + (MOI ? "Enregistrer" : "C'est parti") + "</button>" + (MOI ? "" : '<button class="x" data-ferme>Plus tard</button>') + "</div>";
+    f.hidden = false; return; }
+  const jeux = IDS.filter(id => !JEUX[id].sans), joues = jeux.filter(id => rec(id) != null), nbL = Object.values(likes()).filter(Boolean).length;
+  d.innerHTML = '<div class="pf-bar"><button data-ferme aria-label="Fermer">‹</button><b>' + esc(MOI.pseudo) + '</b><button id="pInv2" aria-label="Inviter">⤴</button></div>' +
+    '<div class="pf-top"><div class="pf-av">' + esc(MOI.avatar) + "</div><h2>" + esc(MOI.pseudo) + '</h2><span class="h">@' + esc(MOI.handle) + "</span>" +
+    '<div class="pf-st"><div><b id="pNbA">' + AMIS.length + '</b><span>Amis</span></div><div><b>' + joues.length + '</b><span>Jeux joués</span></div><div><b>' + nbL + '</b><span>J\'aime</span></div></div></div>' +
+    '<div class="pf-bt"><button id="pEdit">Modifier le profil</button><button class="pr" id="pInv">Inviter des amis</button></div>' +
+    '<div class="pf-sec"><h4>🏆 Mes records</h4>' + (joues.length ? '<div class="pf-gr">' + jeux.map(id => { const J = JEUX[id], r = rec(id); return r != null ? '<div style="--f:' + J.f + '"><span>' + J.e + "</span><b>" + r + J.u + "</b><small>" + esc(J.n) + "</small></div>" : ""; }).join("") + "</div>" : '<p class="pf-vide">Joue à tes premiers jeux, tes records apparaîtront ici.</p>') + "</div>" +
+    '<div class="pf-sec"><h4>👥 Mes amis</h4><div class="ligne"><input id="pAj" placeholder="Ajouter par @pseudo" autocapitalize="off" autocorrect="off"><button id="pAjOk">Ajouter</button></div><div id="pAmis" class="amis"><p class="pf-vide">Chargement...</p></div></div>';
+  f.hidden = false; chargeAmis();
 }
 function chargeAmis() {
   rpc("swp_amis_liste", { p_secret: APP }).then(L => { AMIS = L || []; const z = $("#pAmis"); if (!z) return;
+    const nb = $("#pNbA"); if (nb) nb.textContent = AMIS.length;
     z.innerHTML = AMIS.length ? AMIS.map(a => '<div class="ami"><span>' + esc(a.avatar) + "</span><b>" + esc(a.pseudo) + "<small>@" + esc(a.handle) + '</small></b><button data-ret="' + esc(a.id) + '" aria-label="Retirer">×</button></div>').join("") : "<p>Pas encore d'amis. Invite-les avec le bouton au-dessus, ou envoie-leur un défi après une partie.</p>"; }).catch(() => {});
 }
 function besoinProfil(msg, cb) { if (MOI) { cb(); return; } apresProfil = cb; ouvreProfil(msg); }
@@ -413,11 +544,12 @@ document.addEventListener("click", e => {
     const nouveau = !MOI; t.disabled = true;
     rpc("swp_moi", { p_secret: APP, p_pseudo: ps, p_avatar: avChoix }).then(r => { t.disabled = false; if (!r) { toast("Ça n'a pas marché, réessaie."); return; }
       MOI = r; ls("sp.moi", JSON.stringify(r)); majMoiBtn(); $("#fProf").hidden = true;
-      if (nouveau) { toast("Bienvenue " + r.pseudo + " " + r.avatar); apresCreation(); } else toast("Profil enregistré");
+      if (nouveau) { toast("Bienvenue " + r.pseudo + " " + r.avatar); apresCreation(); } else { toast("Profil enregistré"); ouvreProfil(); }
       const cb = apresProfil; apresProfil = null; if (cb) cb(); }).catch(() => { t.disabled = false; toast("Pas de connexion, réessaie."); });
     return;
   }
-  if (t.id === "pInv") { inviter(); return; }
+  if (t.id === "pInv" || t.id === "pInv2") { inviter(); return; }
+  if (t.id === "pEdit") { ouvreProfil(null, true); return; }
   if (t.id === "pAjOk") { const v = ($("#pAj").value || "").trim(); if (!v) return;
     rpc("swp_ajouter", { p_secret: APP, p_ami: v }).then(r => { if (r && r.pseudo) { toast(r.pseudo + " est ton ami 🎉"); $("#pAj").value = ""; chargeAmis(); chargeFil(); } else toast(r && r.error === "moi" ? "C'est toi 😄" : "Personne avec ce @pseudo."); }).catch(() => toast("Pas de connexion.")); return; }
   const rt = t.closest("[data-ret]"); if (rt) { rpc("swp_retirer", { p_secret: APP, p_ami: rt.dataset.ret }).then(chargeAmis).catch(() => {}); return; }
@@ -431,11 +563,11 @@ const rec = id => { const v = ls("sp.rec." + id); return v == null ? null : +v; 
 const likes = () => { try { return JSON.parse(ls("sp.likes") || "{}"); } catch (e) { return {}; } };
 function prochain() {
   if (FIL.length && n % 4 === 3) { const x = FIL.find(f => !filVus.has(f.id + f.jeu)); if (x) { filVus.add(x.id + x.jeu); return { id: x.jeu, defi: { pseudo: x.pseudo, avatar: x.avatar, score: +x.score, ami: 1 } }; } }
-  const r = Math.random(), t = r < .55 ? "jeu" : r < .85 ? "detente" : "casse";
+  const r = Math.random(), t = r < .42 ? "jeu" : r < .64 ? "detente" : r < .9 ? "quiz" : "casse";
   let L = IDS.filter(id => JEUX[id].t === t && !derniers.includes(id)); if (!L.length) L = IDS.filter(id => !derniers.includes(id));
   const id = pick(L); derniers.push(id); if (derniers.length > 4) derniers.shift(); return { id };
 }
-const TAGS = { jeu: "#minijeu #défi", detente: "#détente #zen", casse: "#cassetête #logique" };
+const TAGS = { jeu: "#minijeu #défi", detente: "#détente #zen", casse: "#cassetête #logique", quiz: "#quiz #culturegé" };
 function nouvelleCarte(x) {
   const c = document.createElement("section"); c.className = "c"; c.dataset.n = n++;
   const id = x.id, J = JEUX[id], lk = likes()[id], d = x.defi, r = rec(id); c.dataset.id = id; c.style.setProperty("--f", J.f); if (d) c._defi = d;
