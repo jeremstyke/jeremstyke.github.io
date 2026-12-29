@@ -168,6 +168,19 @@ body.joue .mil{padding-bottom:40px}
 .pf-vide{color:#8a86a0;font-size:15px;margin:0}
 #fProf .ligne input{border-radius:10px}
 #fProf label{margin-top:4px}
+.avh{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;overflow:hidden;color:#fff;font-weight:800;flex:none;background:#ddd}
+.avh img{width:100%;height:100%;object-fit:cover;display:block}
+.avh.mini{width:26px;height:26px;font-size:13px}.avh.moyen{width:40px;height:40px;font-size:18px}.avh.grand{width:104px;height:104px;font-size:44px}
+.avh.cr{width:48px;height:48px;font-size:22px;border:2px solid #fff;margin:0 auto 4px}
+#nav .avh.mini{width:26px;height:26px;font-size:13px;filter:none}
+.pf-av{background:none;box-shadow:none;width:auto;height:auto}.pf-av .avh{box-shadow:0 0 0 4px #fff,0 0 0 6px #f1eff6}
+.pf-phw{display:flex;flex-direction:column;align-items:center;margin:6px 0 4px}
+.pf-ph{display:flex!important;flex-direction:column;text-align:center;align-items:center;gap:8px;cursor:pointer;margin:0!important;color:#FE2C55!important;font-size:16px!important}
+.clr .avh{margin-left:2px}
+.sv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 70px 170px 26px}
+.svl{background:rgba(255,255,255,.16);border-radius:99px;padding:5px 14px;font-weight:800;font-size:15px}
+.sve{font-size:96px;margin:18px 0 8px;animation:flotte 3s ease-in-out infinite}
+.sv p{font-size:25px;font-weight:800;line-height:1.25;margin:0;max-width:360px;text-shadow:0 2px 8px #0006}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -494,27 +507,50 @@ for (const [id, [e, nom, f, Q]] of Object.entries(QZ)) JEUX[id] = { t: "quiz", e
     pose(); loop();
     return () => { on = false; cancelAnimationFrame(raf); clearTimeout(to); };
   } };
+const SAVOIR = [
+  ["🐙", "Une pieuvre a trois cœurs, et son sang est bleu."],
+  ["🍯", "Le miel ne se périme presque jamais : on en a retrouvé, encore comestible, dans des tombes égyptiennes vieilles de plus de 3 000 ans."],
+  ["🍌", "Les bananes sont très légèrement radioactives, à cause du potassium qu'elles contiennent."],
+  ["🪐", "Sur Vénus, un jour dure plus longtemps qu'une année : la planète tourne sur elle-même en 243 jours terrestres, mais fait le tour du Soleil en 225."],
+  ["🗼", "La tour Eiffel grandit d'une quinzaine de centimètres en été : le métal se dilate avec la chaleur."],
+  ["🦦", "Les loutres de mer se tiennent par la patte pour dormir, afin de ne pas dériver chacune de son côté."],
+  ["🦐", "Le cœur d'une crevette se trouve dans sa tête."],
+  ["⚡", "Un éclair est environ cinq fois plus chaud que la surface du Soleil."],
+  ["🇦🇺", "L'Australie est plus large que la Lune : environ 4 000 km d'est en ouest, contre 3 474 km de diamètre pour la Lune."],
+  ["🦩", "Les flamants roses naissent gris. Ils deviennent roses grâce aux pigments des petites crevettes et des algues qu'ils mangent."],
+  ["🔩", "Ton corps contient assez de fer pour fabriquer un petit clou."],
+  ["🌳", "Il y a plus d'arbres sur Terre que d'étoiles dans notre galaxie : environ 3 000 milliards d'arbres, contre quelques centaines de milliards d'étoiles."],
+  ["🐨", "Les koalas dorment jusqu'à 20 heures par jour : les feuilles d'eucalyptus leur apportent très peu d'énergie."],
+  ["👁️", "Tu clignes des yeux environ 15 000 fois par jour."],
+  ["🌕", "La Grande Muraille de Chine n'est pas visible à l'œil nu depuis la Lune : c'est une légende."],
+  ["🐝", "Une abeille butine des centaines de fleurs chaque jour, et il faut le travail de toute une vie de plusieurs abeilles pour faire une seule cuillère de miel."]
+];
 const IDS = Object.keys(JEUX);
 for (const id of IDS) JEUX[id].t = JEUX[id].t || "jeu";
 const TYPE = { jeu: "🎮 Jeu", detente: "🌿 Détente", casse: "🧩 Casse-tête", quiz: "🧠 Quiz" };
 
 /* ---------- profil et amis ---------- */
+const COUL = ["#FE2C55", "#25A3F4", "#7C4DFF", "#00B894", "#FF9F1C", "#E84393"];
+function avH(o, cl) { o = o || {}; const p = o.photo, nom = o.pseudo || "?", i = [...nom][0].toUpperCase(), c = COUL[[...nom].reduce((a, x) => a + x.charCodeAt(0), 0) % COUL.length];
+  return '<span class="avh ' + (cl || "") + '"' + (p ? "" : ' style="background:' + c + '"') + ">" + (p ? '<img src="' + esc(p) + '" alt="">' : esc(i)) + "</span>"; }
+function reduirePhoto(f) { return new Promise((ok, ko) => { const u = URL.createObjectURL(f), im = new Image(); im.onload = () => { const t = 320, cv = document.createElement("canvas"); cv.width = cv.height = t; const g = cv.getContext("2d"), m = Math.min(im.width, im.height);
+  g.drawImage(im, (im.width - m) / 2, (im.height - m) / 2, m, m, 0, 0, t, t); URL.revokeObjectURL(u); let q = .85, d = cv.toDataURL("image/jpeg", q); while (d.length > 85000 && q > .3) { q -= .1; d = cv.toDataURL("image/jpeg", q); } ok(d); }; im.onerror = ko; im.src = u; }); }
 const AVS = ["😀", "😎", "🤓", "🥳", "😺", "🐶", "🦊", "🐼", "🐸", "🦄", "👾", "🤖", "👻", "🐙", "🦁", "🐵"];
 let MOI = null; try { MOI = JSON.parse(ls("sp.moi") || "null"); } catch (e) {}
 let apresProfil = null, avChoix = "😀", AMIS = [], FIL = [];
-const majMoiBtn = () => { $("#moiBtn").textContent = MOI ? MOI.avatar : "👤"; const nm = $("#navMoi"); if (nm) nm.textContent = MOI ? MOI.avatar : "👤"; };
+const majMoiBtn = () => { const nm = $("#navMoi"); if (nm) nm.innerHTML = MOI ? avH(MOI, "mini") : "👤"; };
 function ouvreProfil(msg, edit) {
   const f = $("#fProf"), d = f.firstElementChild;
   avChoix = MOI ? MOI.avatar : avChoix;
-  const choix = '<label>Ton avatar</label><div class="avs">' + AVS.map(a => '<button data-av="' + a + '"' + (a === avChoix ? ' class="on"' : "") + ">" + a + "</button>").join("") + "</div>";
+  const choix = MOI ? '<div class="pf-phw"><label class="pf-ph">' + avH(MOI, "grand") + '<input type="file" accept="image/*" id="pPhoto" hidden><span>📷 Changer la photo</span></label>' + (MOI.photo ? '<button class="x" id="pPhX" style="width:auto;padding:4px">Retirer la photo</button>' : "") + "</div>" : "";
   if (!MOI || edit) { d.innerHTML = '<div class="pf-bar"><button data-ferme aria-label="Fermer">‹</button><b>' + (MOI ? "Modifier le profil" : "Crée ton profil") + '</b><span style="width:44px"></span></div><div style="padding:0 20px">' +
       (msg ? '<p class="msg">' + esc(msg) + "</p>" : MOI ? "" : "<p>Pour défier tes amis et voir leurs records dans ton fil. Pas d'e-mail, pas de mot de passe.</p>") +
-      '<label for="pPs">Pseudo</label><input id="pPs" maxlength="20" placeholder="Ton prénom ou ton pseudo" autocomplete="nickname" value="' + esc(MOI ? MOI.pseudo : "") + '">' + choix +
+      choix + '<label for="pPs">Pseudo</label><input id="pPs" maxlength="20" placeholder="Ton prénom ou ton pseudo" autocomplete="nickname" value="' + esc(MOI ? MOI.pseudo : "") + '">' + (MOI ? "" : '<p style="font-size:14px">Tu pourras ajouter ta photo juste après.</p>') +
       '<button class="go" id="pOk">' + (MOI ? "Enregistrer" : "C'est parti") + "</button>" + (MOI ? "" : '<button class="x" data-ferme>Plus tard</button>') + "</div>";
     f.hidden = false; return; }
   const jeux = IDS.filter(id => !JEUX[id].sans), joues = jeux.filter(id => rec(id) != null), nbL = Object.values(likes()).filter(Boolean).length;
   d.innerHTML = '<div class="pf-bar"><button data-ferme aria-label="Fermer">‹</button><b>' + esc(MOI.pseudo) + '</b><button id="pInv2" aria-label="Inviter">⤴</button></div>' +
-    '<div class="pf-top"><div class="pf-av">' + esc(MOI.avatar) + "</div><h2>" + esc(MOI.pseudo) + '</h2><span class="h">@' + esc(MOI.handle) + "</span>" +
+    '<div class="pf-top"><div class="pf-av">' + avH(MOI, "grand") + "</div><h2>" + esc(MOI.pseudo) + '</h2><span class="h">@' + esc(MOI.handle) + "</span>" +
     '<div class="pf-st"><div><b id="pNbA">' + AMIS.length + '</b><span>Amis</span></div><div><b>' + joues.length + '</b><span>Jeux joués</span></div><div><b>' + nbL + '</b><span>J\'aime</span></div></div></div>' +
     '<div class="pf-bt"><button id="pEdit">Modifier le profil</button><button class="pr" id="pInv">Inviter des amis</button></div>' +
     '<div class="pf-sec"><h4>🏆 Mes records</h4>' + (joues.length ? '<div class="pf-gr">' + jeux.map(id => { const J = JEUX[id], r = rec(id); return r != null ? '<div style="--f:' + J.f + '"><span>' + J.e + "</span><b>" + r + J.u + "</b><small>" + esc(J.n) + "</small></div>" : ""; }).join("") + "</div>" : '<p class="pf-vide">Joue à tes premiers jeux, tes records apparaîtront ici.</p>') + "</div>" +
@@ -524,10 +560,10 @@ function ouvreProfil(msg, edit) {
 function chargeAmis() {
   rpc("swp_amis_liste", { p_secret: APP }).then(L => { AMIS = L || []; const z = $("#pAmis"); if (!z) return;
     const nb = $("#pNbA"); if (nb) nb.textContent = AMIS.length;
-    z.innerHTML = AMIS.length ? AMIS.map(a => '<div class="ami"><span>' + esc(a.avatar) + "</span><b>" + esc(a.pseudo) + "<small>@" + esc(a.handle) + '</small></b><button data-ret="' + esc(a.id) + '" aria-label="Retirer">×</button></div>').join("") : "<p>Pas encore d'amis. Invite-les avec le bouton au-dessus, ou envoie-leur un défi après une partie.</p>"; }).catch(() => {});
+    z.innerHTML = AMIS.length ? AMIS.map(a => '<div class="ami">' + avH(a, "moyen") + "<b>" + esc(a.pseudo) + "<small>@" + esc(a.handle) + '</small></b><button data-ret="' + esc(a.id) + '" aria-label="Retirer">×</button></div>').join("") : "<p>Pas encore d'amis. Invite-les avec le bouton au-dessus, ou envoie-leur un défi après une partie.</p>"; }).catch(() => {});
 }
 function besoinProfil(msg, cb) { if (MOI) { cb(); return; } apresProfil = cb; ouvreProfil(msg); }
-function inviter() { besoinProfil("Crée ton profil pour inviter tes amis.", () => partager("Swipop", MOI.avatar + " " + MOI.pseudo + " t'invite sur Swipop : mini-jeux, détente et défis entre amis. Ajoute-moi :", LIEN + "?ami=" + MOI.id)); }
+function inviter() { besoinProfil("Crée ton profil pour inviter tes amis.", () => partager("Swipop", MOI.pseudo + " t'invite sur Swipop : mini-jeux, détente et défis entre amis. Ajoute-moi :", LIEN + "?ami=" + MOI.id)); }
 function apresCreation() {
   const P = new URLSearchParams(location.search), ami = (P.get("ami") || "").replace(/[^a-z0-9]/g, "").slice(0, 12), d = (P.get("d") || "").replace(/[^a-z0-9]/g, "").slice(0, 12);
   if (ami && ami !== MOI.id) rpc("swp_ajouter", { p_secret: APP, p_ami: ami }).then(r => { if (r && r.pseudo) toast("Toi et " + r.pseudo + " êtes amis 🎉"); chargeFil(); }).catch(() => {});
@@ -542,17 +578,24 @@ document.addEventListener("click", e => {
   if (t.id === "pOk") {
     const ps = ($("#pPs").value || "").trim(); if (ps.length < 2) { toast("Ton pseudo doit faire au moins 2 lettres."); return; }
     const nouveau = !MOI; t.disabled = true;
-    rpc("swp_moi", { p_secret: APP, p_pseudo: ps, p_avatar: avChoix }).then(r => { t.disabled = false; if (!r) { toast("Ça n'a pas marché, réessaie."); return; }
+    rpc("swp_moi", { p_secret: APP, p_pseudo: ps }).then(r => { t.disabled = false; if (!r) { toast("Ça n'a pas marché, réessaie."); return; }
       MOI = r; ls("sp.moi", JSON.stringify(r)); majMoiBtn(); $("#fProf").hidden = true;
-      if (nouveau) { toast("Bienvenue " + r.pseudo + " " + r.avatar); apresCreation(); } else { toast("Profil enregistré"); ouvreProfil(); }
+      if (nouveau) { toast("Bienvenue " + r.pseudo + " 👋"); apresCreation(); setTimeout(() => ouvreProfil(null, true), 600); } else { toast("Profil enregistré"); ouvreProfil(); }
       const cb = apresProfil; apresProfil = null; if (cb) cb(); }).catch(() => { t.disabled = false; toast("Pas de connexion, réessaie."); });
     return;
   }
   if (t.id === "pInv" || t.id === "pInv2") { inviter(); return; }
   if (t.id === "pEdit") { ouvreProfil(null, true); return; }
+  if (t.id === "pPhX") { rpc("swp_photo", { p_secret: APP, p_data: null }).then(() => { MOI.photo = null; ls("sp.moi", JSON.stringify(MOI)); majMoiBtn(); ouvreProfil(null, true); }).catch(() => toast("Pas de connexion.")); return; }
   if (t.id === "pAjOk") { const v = ($("#pAj").value || "").trim(); if (!v) return;
     rpc("swp_ajouter", { p_secret: APP, p_ami: v }).then(r => { if (r && r.pseudo) { toast(r.pseudo + " est ton ami 🎉"); $("#pAj").value = ""; chargeAmis(); chargeFil(); } else toast(r && r.error === "moi" ? "C'est toi 😄" : "Personne avec ce @pseudo."); }).catch(() => toast("Pas de connexion.")); return; }
   const rt = t.closest("[data-ret]"); if (rt) { rpc("swp_retirer", { p_secret: APP, p_ami: rt.dataset.ret }).then(chargeAmis).catch(() => {}); return; }
+});
+document.addEventListener("change", e => {
+  if (e.target.id !== "pPhoto" || !e.target.files[0]) return;
+  toast("Envoi de la photo...");
+  reduirePhoto(e.target.files[0]).then(d => rpc("swp_photo", { p_secret: APP, p_data: d }).then(() => { MOI.photo = d; ls("sp.moi", JSON.stringify(MOI)); majMoiBtn(); toast("Photo enregistrée 📸"); ouvreProfil(null, true); }))
+    .catch(() => toast("Cette photo n'a pas pu être envoyée, essaie une autre."));
 });
 function chargeFil() { if (!MOI) return; rpc("swp_fil", { p_secret: APP }).then(L => { FIL = (L || []).filter(x => JEUX[x.jeu] && !JEUX[x.jeu].sans); }).catch(() => {}); }
 
@@ -561,24 +604,34 @@ const feed = $("#feed");
 let n = 0, stopAct = null, actCard = null, derniers = [], filVus = new Set();
 const rec = id => { const v = ls("sp.rec." + id); return v == null ? null : +v; };
 const likes = () => { try { return JSON.parse(ls("sp.likes") || "{}"); } catch (e) { return {}; } };
+let savVus = [];
 function prochain() {
-  if (FIL.length && n % 4 === 3) { const x = FIL.find(f => !filVus.has(f.id + f.jeu)); if (x) { filVus.add(x.id + x.jeu); return { id: x.jeu, defi: { pseudo: x.pseudo, avatar: x.avatar, score: +x.score, ami: 1 } }; } }
+  if (Math.random() < .13) { let L = SAVOIR.map((x, i) => i).filter(i => !savVus.includes(i)); if (!L.length) { savVus = []; L = SAVOIR.map((x, i) => i); } const i = pick(L); savVus.push(i); return { savoir: i }; }
+  if (FIL.length && n % 4 === 3) { const x = FIL.find(f => !filVus.has(f.id + f.jeu)); if (x) { filVus.add(x.id + x.jeu); return { id: x.jeu, defi: { pseudo: x.pseudo, photo: x.photo, score: +x.score, ami: 1 } }; } }
   const r = Math.random(), t = r < .42 ? "jeu" : r < .64 ? "detente" : r < .9 ? "quiz" : "casse";
   let L = IDS.filter(id => JEUX[id].t === t && !derniers.includes(id)); if (!L.length) L = IDS.filter(id => !derniers.includes(id));
   const id = pick(L); derniers.push(id); if (derniers.length > 4) derniers.shift(); return { id };
 }
 const TAGS = { jeu: "#minijeu #défi", detente: "#détente #zen", casse: "#cassetête #logique", quiz: "#quiz #culturegé" };
+function carteSavoir(c, i) {
+  const [e, t] = SAVOIR[i], lk = likes()["sv" + i]; c.dataset.sv = i; c.style.setProperty("--f", ["#7C4DFF", "#00B894", "#FF9F1C", "#25A3F4", "#E84393"][i % 5]);
+  c.innerHTML = '<div class="sv"><span class="svl">💡 Le saviez-vous ?</span><div class="sve">' + e + '</div><p>' + esc(t) + '</p></div>' +
+    '<div class="side"><div><span class="cr">💡</span></div><div><button class="lk' + (lk ? " on" : "") + '" aria-label="J\'aime">♥</button><span>' + (lk ? "Aimé" : "J'aime") + '</span></div><div><button class="sh" aria-label="Partager">↗</button><span>Partager</span></div></div>' +
+    '<div class="cap"><b>@swipop</b><p>Le saviez-vous ? <span class="tg">#lesaviezvous #culture</span></p></div>';
+  return c;
+}
 function nouvelleCarte(x) {
   const c = document.createElement("section"); c.className = "c"; c.dataset.n = n++;
+  if (x.savoir != null) return carteSavoir(c, x.savoir);
   const id = x.id, J = JEUX[id], lk = likes()[id], d = x.defi, r = rec(id); c.dataset.id = id; c.style.setProperty("--f", J.f); if (d) c._defi = d;
   const auteur = d ? "@" + d.pseudo : "@swipop";
   c.innerHTML = '<div class="zone"></div><div class="hd"><div><span class="ty"></span><b>' + J.e + " " + J.n + '</b><small class="rc"></small></div><div class="sc"><span class="pts"></span></div></div><button class="passer">✕</button>' +
-    '<div class="side"><div><span class="cr">' + (d ? esc(d.avatar) : "🎮") + '</span></div><div><button class="lk' + (lk ? " on" : "") + '" aria-label="J\'aime">♥</button><span>' + (lk ? "Aimé" : "J'aime") + '</span></div><div><button class="pt" aria-label="Défier">⚔️</button><span>Défier</span></div><div><button class="sh" aria-label="Partager">↗</button><span>Partager</span></div></div>' +
+    '<div class="side"><div>' + (d ? avH(d, "cr") : '<span class="cr">🎮</span>') + '</div><div><button class="lk' + (lk ? " on" : "") + '" aria-label="J\'aime">♥</button><span>' + (lk ? "Aimé" : "J'aime") + '</span></div><div><button class="pt" aria-label="Défier">⚔️</button><span>Défier</span></div><div><button class="sh" aria-label="Partager">↗</button><span>Partager</span></div></div>' +
     '<div class="cap"><b>' + esc(auteur) + '</b><p>' + (d ? (d.ami ? "a fait " + d.score + J.u + " à " + J.n + ". Tu le bats ? 🔥" : "te défie : bats " + d.score + J.u + " ! ⚔️") : J.e + " " + J.n + " · " + J.d) + ' <span class="tg">' + TAGS[J.t] + '</span></p>' + (r != null && !J.sans ? '<span class="rcp">🏆 Ton record : ' + r + J.u + "</span>" : "") + "</div>" + intro(id, d);
   return c;
 }
 function ajoute(k, debut) { for (let j = 0; j < k; j++) { const c = nouvelleCarte(debut && j === 0 ? debut : prochain()); feed.appendChild(c); io.observe(c); } }
-function bandeau(d, J) { return d ? '<div class="def"><span>' + esc(d.avatar) + "</span><div>" + (d.ami ? "<b>" + esc(d.pseudo) + "</b> a fait <b>" + d.score + J.u + "</b>" : "Défi de <b>" + esc(d.pseudo) + "</b> : bats <b>" + d.score + J.u + "</b> !") + "</div></div>" : ""; }
+function bandeau(d, J) { return d ? '<div class="def">' + avH(d, "moyen") + "<div>" + (d.ami ? "<b>" + esc(d.pseudo) + "</b> a fait <b>" + d.score + J.u + "</b>" : "Défi de <b>" + esc(d.pseudo) + "</b> : bats <b>" + d.score + J.u + "</b> !") + "</div></div>" : ""; }
 function intro(id, d) { const J = JEUX[id]; return '<div class="ov"><div class="vign">' + J.e + "</div>" + bandeau(d, J) + '<div class="tap"><i>👆</i>' + (d ? "Relève le défi" : J.t === "detente" ? "Touche pour commencer" : "Touche pour jouer") + "</div></div>"; }
 function lance(c) {
   const id = c.dataset.id, J = JEUX[id], z = $(".zone", c); if (!J) return;
@@ -609,7 +662,7 @@ function termine(c, v, msg) {
 function classement(c) {
   const id = c.dataset.id, J = JEUX[id];
   rpc("swp_classement", { p_secret: APP, p_jeu: id, p_bas: !!J.bas }).then(L => { const z = $(".cl", c); if (!z || !L || L.length < 2) { if (z && L && L.length < 2) z.innerHTML = '<p class="clv">Invite des amis pour voir le classement 👀</p>'; return; }
-    z.innerHTML = '<p class="clt">Cette semaine entre amis</p>' + L.slice(0, 5).map((x, i) => '<div class="clr' + (x.moi ? " moi" : "") + '"><b>' + (i + 1) + "</b><span>" + esc(x.avatar) + " " + esc(x.pseudo) + "</span><b>" + (+x.score) + J.u + "</b></div>").join(""); }).catch(() => {});
+    z.innerHTML = '<p class="clt">Cette semaine entre amis</p>' + L.slice(0, 5).map((x, i) => '<div class="clr' + (x.moi ? " moi" : "") + '"><b>' + (i + 1) + "</b>" + avH(x, "mini") + "<span>" + esc(x.pseudo) + "</span><b>" + (+x.score) + J.u + "</b></div>").join(""); }).catch(() => {});
 }
 function defier(c) {
   const id = c.dataset.id, J = JEUX[id], r = rec(id);
@@ -617,7 +670,7 @@ function defier(c) {
   if (r == null) { toast("Joue une partie d'abord, puis défie tes amis !"); return; }
   besoinProfil("Crée ton profil pour envoyer ton défi.", () => rpc("swp_defi_creer", { p_secret: APP, p_jeu: id, p_score: r }).then(did => partager("Swipop", "⚔️ " + MOI.pseudo + " te défie à " + J.n + " : bats " + r + J.u + " !", LIEN + "?d=" + did)).catch(() => toast("Pas de connexion, réessaie.")));
 }
-function arrete(c) { if (!c || !c.dataset.id) return; if (stopAct) stopAct(); stopAct = null; document.body.classList.remove("joue"); const z = $(".zone", c); z.innerHTML = ""; z.onpointerdown = z.onpointermove = z.onpointerup = z.onpointercancel = null; z.style.background = ""; if (!$(".ov", c)) c.insertAdjacentHTML("beforeend", intro(c.dataset.id, c._defi)); }
+function arrete(c) { if (!c || !c.dataset.id || c.dataset.sv != null) return; if (stopAct) stopAct(); stopAct = null; document.body.classList.remove("joue"); const z = $(".zone", c); z.innerHTML = ""; z.onpointerdown = z.onpointermove = z.onpointerup = z.onpointercancel = null; z.style.background = ""; if (!$(".ov", c)) c.insertAdjacentHTML("beforeend", intro(c.dataset.id, c._defi)); }
 function partager(titre, texte, url) {
   if (navigator.share) navigator.share({ title: titre, text: texte, url }).catch(() => {});
   else (navigator.clipboard ? navigator.clipboard.writeText(texte + " " + url) : Promise.reject()).then(() => toast("Lien copié 👍")).catch(() => toast(url));
@@ -628,6 +681,15 @@ function aimer(c, x, y) { const L = likes(), id = c.dataset.id; if (!L[id]) { L[
 feed.addEventListener("click", e => {
   const c = e.target.closest(".c"); if (!c) return;
   if (c.dataset.vide) { const b = e.target.closest("[data-vide-act]"); if (b) { if (b.dataset.videAct === "profil") ouvreProfil(); else inviter(); } return; }
+  if (c.dataset.sv != null) {
+    const i = +c.dataset.sv, k = "sv" + i;
+    if (e.target.closest(".sh")) { partager("Swipop", "💡 Le saviez-vous ? " + SAVOIR[i][1], LIEN); return; }
+    const lkB = e.target.closest(".lk");
+    if (lkB) { const L = likes(); L[k] = !L[k]; ls("sp.likes", JSON.stringify(L)); lkB.classList.toggle("on", !!L[k]); lkB.nextElementSibling.textContent = L[k] ? "Aimé" : "J'aime"; vib(10); return; }
+    const now = Date.now(); if (now - dernierTap < 300) { const L = likes(); if (!L[k]) { L[k] = true; ls("sp.likes", JSON.stringify(L)); const b = $(".lk", c); b.classList.add("on"); b.nextElementSibling.textContent = "Aimé"; }
+      const h = document.createElement("i"); h.className = "coeur"; h.textContent = "♥"; h.style.left = e.clientX + "px"; h.style.top = e.clientY + "px"; c.appendChild(h); setTimeout(() => h.remove(), 850); vib(15); dernierTap = 0; } else dernierTap = now;
+    return;
+  }
   if (e.target.closest(".sh")) { const J = JEUX[c.dataset.id]; partager("Swipop", J.e + " " + J.n + " sur Swipop, essaie !", LIEN + "?j=" + c.dataset.id); return; }
   if (e.target.closest(".lk")) { const L = likes(), id = c.dataset.id; L[id] = !L[id]; ls("sp.likes", JSON.stringify(L)); feed.querySelectorAll('.c[data-id="' + id + '"] .lk').forEach(b => { b.classList.toggle("on", !!L[id]); b.nextElementSibling.textContent = L[id] ? "Aimé" : "J'aime"; }); vib(10); return; }
   if (e.target.closest(".pt") || e.target.closest("[data-defier]")) { defier(c); return; }
@@ -648,7 +710,7 @@ function montreOnglet(t) {
   if (!MOI) { carteVide("👥", "Joue avec tes amis", "Crée ton profil en 5 secondes, puis invite tes amis pour voir leurs records et les défier.", "Créer mon profil", "profil"); return; }
   rpc("swp_fil", { p_secret: APP }).then(L => { FIL = (L || []).filter(x => JEUX[x.jeu] && !JEUX[x.jeu].sans);
     if (!FIL.length) { carteVide("👋", "Pas encore d'activité", "Invite tes amis : leurs records apparaîtront ici, et tu pourras les battre.", "Inviter des amis", "inviter"); ajoute(4); return; }
-    FIL.forEach(x => { const c = nouvelleCarte({ id: x.jeu, defi: { pseudo: x.pseudo, avatar: x.avatar, score: +x.score, ami: 1 } }); feed.appendChild(c); io.observe(c); });
+    FIL.forEach(x => { const c = nouvelleCarte({ id: x.jeu, defi: { pseudo: x.pseudo, photo: x.photo, score: +x.score, ami: 1 } }); feed.appendChild(c); io.observe(c); });
     ajoute(4); }).catch(() => { carteVide("📡", "Pas de connexion", "Vérifie ton réseau et réessaie.", "Réessayer", "inviter"); });
 }
 document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { vib(8); montreOnglet(b.dataset.tab); });
@@ -670,7 +732,7 @@ document.addEventListener("click", e => {
   if (pl) { $("#fPlus").hidden = true; if (pl.dataset.pl === "inviter") inviter(); if (pl.dataset.pl === "defi") { if (actCard && actCard.dataset.id) defier(actCard); else toast("Joue une partie, puis défie un ami !"); } if (pl.dataset.pl === "creer") toast("La création de mini-jeux arrive bientôt 🛠️"); return; }
   const cl = e.target.closest("[data-cl]");
   if (cl && MOI) { const J = JEUX[cl.dataset.cl]; $("#clRes").innerHTML = "<p>Chargement...</p>";
-    rpc("swp_classement", { p_secret: APP, p_jeu: cl.dataset.cl, p_bas: !!J.bas }).then(L => { $("#clRes").innerHTML = "<h3 style=\"margin-top:16px\">" + J.e + " " + J.n + " · cette semaine</h3>" + (L && L.length ? L.map((x, i) => '<div class="li"><span>' + (i + 1) + "</span><b>" + esc(x.avatar) + " " + esc(x.pseudo) + (x.moi ? " (toi)" : "") + "</b><em>" + (+x.score) + J.u + "</em></div>").join("") : "<p>Personne n'a encore joué cette semaine. Lance-toi et défie tes amis !</p>"); }).catch(() => {}); }
+    rpc("swp_classement", { p_secret: APP, p_jeu: cl.dataset.cl, p_bas: !!J.bas }).then(L => { $("#clRes").innerHTML = "<h3 style=\"margin-top:16px\">" + J.e + " " + J.n + " · cette semaine</h3>" + (L && L.length ? L.map((x, i) => '<div class="li"><span>' + (i + 1) + "</span>" + avH(x, "moyen") + "<b>" + esc(x.pseudo) + (x.moi ? " (toi)" : "") + "</b><em>" + (+x.score) + J.u + "</em></div>").join("") : "<p>Personne n'a encore joué cette semaine. Lance-toi et défie tes amis !</p>"); }).catch(() => {}); }
   else if (cl) besoinProfil("Crée ton profil pour voir les classements entre amis.", ouvreClassement);
 });
 
@@ -693,11 +755,11 @@ if (mobile) {
   if (MOI) rpc("swp_moi", { p_secret: APP }).then(r => { if (r) { MOI = r; ls("sp.moi", JSON.stringify(r)); majMoiBtn(); } }).catch(() => {});
   chargeFil();
   const P = new URLSearchParams(location.search), dId = (P.get("d") || "").replace(/[^a-z0-9]/g, "").slice(0, 12), ami = (P.get("ami") || "").replace(/[^a-z0-9]/g, "").slice(0, 12), jId = P.get("j");
-  if (dId) rpc("swp_defi", { p_id: dId, p_secret: MOI ? APP : null }).then(d => { if (d && JEUX[d.jeu]) ajoute(8, { id: d.jeu, defi: { pseudo: d.pseudo, avatar: d.avatar, score: +d.score } }); else ajoute(8); if (MOI) chargeFil(); }).catch(() => ajoute(8));
+  if (dId) rpc("swp_defi", { p_id: dId, p_secret: MOI ? APP : null }).then(d => { if (d && JEUX[d.jeu]) ajoute(8, { id: d.jeu, defi: { pseudo: d.pseudo, photo: d.photo, score: +d.score } }); else ajoute(8); if (MOI) chargeFil(); }).catch(() => ajoute(8));
   else if (jId && JEUX[jId]) ajoute(8, { id: jId });
   else ajoute(8, { id: pick(["stop", "pile", "cibles", "bulles"]) });
   if (ami) { if (MOI) { if (ami !== MOI.id) rpc("swp_ajouter", { p_secret: APP, p_ami: ami }).then(r => { if (r && r.pseudo) toast("Toi et " + r.pseudo + " êtes amis 🎉"); chargeFil(); }).catch(() => {}); }
-    else rpc("swp_joueur", { p_id: ami }).then(j => { if (j && j.pseudo) setTimeout(() => ouvreProfil(j.avatar + " " + j.pseudo + " t'invite sur Swipop ! Crée ton profil pour devenir amis."), 800); }).catch(() => {}); }
+    else rpc("swp_joueur", { p_id: ami }).then(j => { if (j && j.pseudo) setTimeout(() => ouvreProfil(j.pseudo + " t'invite sur Swipop ! Crée ton profil pour devenir amis."), 800); }).catch(() => {}); }
 }
 }
 </script>
