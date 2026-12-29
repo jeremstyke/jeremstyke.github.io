@@ -65,7 +65,9 @@ h2{font-size:clamp(28px,3.4vw,40px);margin:0 0 14px}
 .guides a{font-weight:600;text-decoration:none}
 footer{background:var(--navy);color:var(--mist);font-size:14px;padding:30px 0 40px}
 footer nav{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 14px}footer a{color:var(--sky)}
-@media(max-width:820px){.grille,.duo,.duo.inv{grid-template-columns:1fr}.duo.inv .ecran{order:0}.points{grid-template-columns:1fr}.guides{grid-template-columns:1fr}
+.web{background:var(--ink);color:#fff;padding:56px 0}.web h2{color:#fff}.web p{color:var(--sky);margin:0 0 12px}.web .petitn{font-size:14px;color:var(--mist)}
+.webg{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+@media(max-width:820px){.webg{grid-template-columns:1fr}.grille,.duo,.duo.inv{grid-template-columns:1fr}.duo.inv .ecran{order:0}.points{grid-template-columns:1fr}.guides{grid-template-columns:1fr}
 .top nav a:not(:last-child){display:none}.grille{text-align:left}}
 @media(prefers-reduced-motion:no-preference){.tel{animation:monte .8s cubic-bezier(.2,.8,.2,1) both}@keyframes monte{from{transform:translateY(40px);opacity:0}}}
 """
@@ -75,7 +77,7 @@ FAQ = [
     ('Do I need to sign up?', 'No. Open the app and your temporary address is ready. Your addresses are kept on your iPhone.'),
     ('Can I choose my own address?', 'Yes. Pick a name or create a random one, and keep several addresses side by side. A random address is more private: anyone who types the same name can read its inbox.'),
     ('What should I use it for?', 'Verification codes, confirmation links, free trials, Wi-Fi login pages and newsletters you do not want in your real inbox. Not for bank, work or government accounts.'),
-    ('Is it on Android or on a computer?', 'Jetbox Mail is an iPhone and iPad app for now.'),
+    ('Is it on Android or on a computer?', 'The app is for iPhone and iPad. On a computer or an Android phone, use the free inbox on this page, right in your browser.'),
 ]
 
 
@@ -99,6 +101,12 @@ def pied(P):
             ) % (P, P, LEGAL, LEGAL, LEGAL)
 
 
+def css_boite():
+    src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'jetbox-src', 'index.html'), encoding='utf-8').read()
+    st = re.search(r'<style>(.*?)</style>', src, re.S).group(1)
+    return ''.join(r.strip() for r in re.findall(r'[^{}]+\{[^{}]*\}', st) if '.ap' in r.split('{')[0])
+
+
 def accueil(P, HOST, guides):
     url = HOST + P + '/'
     ld = [{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Jetbox Mail", "operatingSystem": "iOS",
@@ -110,14 +118,20 @@ def accueil(P, HOST, guides):
     if EN_LIGNE: ld[0]["downloadUrl"] = STORE
     t = head(P, 'Jetbox Mail: free temp email app for iPhone', 'Jetbox Mail is a free temporary email app for iPhone. Get a disposable address in one tap, copy verification codes, pick a name or keep several addresses. No sign-up.', url)
     t += ''.join('<script type="application/ld+json">%s</script>' % json.dumps(x, ensure_ascii=False) for x in ld)
-    t += '<style>%s</style><script defer src="%s/t.js"></script></head><body>' % (CSS, P)
+    t += '<style>%s%s</style><script defer src="%s/t.js"></script></head><body>' % (CSS, css_boite(), P)
     t += ('<header class="hero"><div class="in"><div class="top"><a class="brand" href="%s/"><img src="%s/app/icon.png" alt="" width="36" height="36">Jetbox Mail</a>'
-          '<nav><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="%s/guides/">Guides</a></nav></div>'
+          '<nav><a href="#web">Use it online</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="%s/guides/">Guides</a></nav></div>'
           '<div class="grille"><div><span class="trait"></span><h1>A free temp email on your iPhone</h1>'
           '<p class="lead">Get a disposable address in one tap, receive verification codes and links, and keep your real inbox free of spam. No sign-up, no account.</p>'
           '%s<p class="note">%s</p></div>'
           '<div class="tel"><img src="%s/app/inbox.jpg" alt="The Jetbox Mail inbox on iPhone, with a verification code ready to copy" width="660" height="1434" fetchpriority="high"></div></div></div></header>'
           ) % (P, P, P, bouton(P), 'Free for iPhone and iPad.' if EN_LIGNE else 'The app is being reviewed by Apple. It will be free for iPhone and iPad.', P)
+    # 29 déc 2026 (Jeremy : « fait le mieux selon toi ») : une boîte web simple sous l'appli, pour Google et les ordinateurs
+    t += ('<section class="web" id="web"><div class="in"><div class="webg"><div><h2>No iPhone at hand? Use it right here</h2>'
+          '<p>Your temporary address is ready here, in your browser, with no sign-up. New emails show up within seconds and codes are highlighted so you can copy them in one tap.</p>'
+          '<p class="petitn">A temp address is public: anyone who types the same name can read it. Never use it for your bank or anything personal. Emails are deleted after 10 days.</p></div>'
+          '<div class="appw" id="app" aria-live="polite"></div></div></div></section>'
+          '<script src="%s/inbox.js?v=20261229" defer></script>') % P
     t += '<main><div class="in">'
     t += '<div class="points" id="how">' + ''.join('<div class="point"><h3>%s</h3><p>%s</p></div>' % x for x in [
         ('One tap, one address', 'Open the app and your temporary address is ready to copy. Need another one? Tap New.'),
@@ -160,7 +174,7 @@ def ios_only(out, P, HOST):
     # 1) tout ce qui n'est pas gardé disparaît (boîte web, pubs, PWA, page annonceurs, page VPN...)
     for f in glob.glob(os.path.join(out, '*')):
         n = os.path.basename(f)
-        if n in GARDER or n in ('t.js', 'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'logo.svg'):
+        if n in GARDER or n in ('t.js', 'inbox.js', 'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'logo.svg'):
             continue
         if os.path.isdir(f):
             for h in glob.glob(os.path.join(f, '**', '*'), recursive=True):
