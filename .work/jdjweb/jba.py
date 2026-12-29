@@ -191,7 +191,10 @@ def ios_only(out, P, HOST):
       "self.addEventListener('activate',function(e){e.waitUntil(self.registration.unregister())});")
     # 2) guides : plus d'extension, de bot, de compte ni de Pro ; encart appli à la fin
     g = os.path.join(out, 'guides')
-    w(os.path.join(g, 'temp-mail-chrome-extension', 'index.html'), stub(home))
+    # guides sur des fonctions qui n'existent plus (extension, compte, Pro, transfert) : renvoi vers l'accueil
+    RETIRES = ('temp-mail-chrome-extension', 'temporary-email-with-password', 'temp-mail-forward')
+    for r in RETIRES:
+        if os.path.isdir(os.path.join(g, r)): w(os.path.join(g, r, 'index.html'), stub(home))
     btn = bouton(P, True).replace('class="store petit', 'class="store')
     guides = []
     for f in sorted(glob.glob(os.path.join(g, '*', 'index.html'))) + [os.path.join(g, 'index.html')]:
@@ -201,7 +204,11 @@ def ios_only(out, P, HOST):
         t = re.sub(r'<a class="acct"[^>]*>.*?</a>', '', t, flags=re.S)
         t = re.sub(r'<link rel="manifest"[^>]*>', '', t)
         t = re.sub(r'<meta name="(?:apple-)?mobile-web-app-[^>]*>', '', t)
-        t = re.sub(r'<li><a href="[^"]*temp-mail-chrome-extension/"[^<]*</a>(?:[^<]*)</li>', '', t)
+        for r in RETIRES:
+            t = re.sub(r'<li><a href="[^"]*/%s/"[^<]*</a>(?:[^<]*)</li>' % r, '', t)
+            t = re.sub(r'<a href="[^"]*/%s/"[^>]*>(.*?)</a>' % r, r'\1', t, flags=re.S)
+            t = re.sub(r',?\s*\{"@type": "BlogPosting", "headline": "[^"]*", "url": "[^"]*/%s/", "datePublished": "[^"]*"\}' % r, '', t)
+            t = t.replace('"itemListElement": [, ', '"itemListElement": [').replace('[, {', '[{')
         t = re.sub(r'<a [^>]*(?:chromewebstore|t\.me/JetboxMailBot)[^>]*>.*?</a>', '', t, flags=re.S)
         t = t.replace('</style>', ENCART_CSS + '</style>', 1)
         if '</article>' in t:
