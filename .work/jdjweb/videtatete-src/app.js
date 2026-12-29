@@ -1,277 +1,621 @@
-/* Vide ta tête (29 déc 2026) : les notes restent sur l'appareil (localStorage). Seuls les messages de la discussion passent par l'IA (fonction vtt), sans être gardés. */
+/* Vide ta tête (29 déc 2026) : assistant perso et pro avec une mémoire.
+   Sans compte : tout reste sur l'appareil (localStorage), seule la discussion passe par l'IA (fonction vtt), sans être gardée.
+   Avec compte (code par e-mail) : mémoire, tâches, projets et discussions synchronisés entre les appareils.
+   Onglets : Assistant, Agenda, Tâches, Mémoire, Moi. Outils ouverts dans la discussion quand on les demande. */
 (function () {
   "use strict";
-  var KEY = "vtt.v1";
+  var API = "https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/vtt";
+  var TMAIL = "https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/tmail";
+  var KEY = "vtt.v2";
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var S = load();
 
   function load() {
-    try { var j = JSON.parse(localStorage.getItem(KEY) || "null"); if (j && j.items) return j; } catch (e) {}
-    return { items: [], boxUntil: 0, boxTime: "19:00", draft: "", iosHide: false, n: 0, chat: [] };
+    var d = { items: [], projets: [], chat: [], conv: "", convs: [], tok: "", user: null, since: "", lastPush: 0, dev: "", esp: "perso", web: true, n: 0, iosHide: false, draft: "", morpion: { v: 0, d: 0, n: 0, niv: 1 }, jb: "", rapDay: "" };
+    try {
+      var j = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (j) { for (var k in d) if (!(k in j)) j[k] = d[k]; return j; }
+      var old = JSON.parse(localStorage.getItem("vtt.v1") || "null"); // ancienne version : on récupère ce qui était rangé
+      if (old && old.items) d.items = old.items.map(function (i) { return { id: i.id, txt: i.txt, tas: i.tas === "boite" ? "lacher" : i.tas, genre: i.tas === "lacher" ? "souci" : i.tas === "tard" ? "idee" : "tache", cat: "Divers", due: i.due ? ymd(new Date(i.due)) : null, heure: i.heure || null, done: !!i.done, priorite: 2, certain: true, espace: "perso", maj: Date.now(), at: i.at || Date.now() }; });
+    } catch (e) {}
+    return d;
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
-  function uid() { S.n = (S.n || 0) + 1; return Date.now().toString(36) + S.n; }
-  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function uid(p) { S.n = (S.n || 0) + 1; return (p || "i") + Date.now().toString(36) + S.n + Math.random().toString(36).slice(2, 5); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  if (!S.dev) S.dev = "v" + Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
 
   /* ---------- dates ---------- */
-  function day0(d) { var x = new Date(d); x.setHours(0, 0, 0, 0); return x; }
-  function addDays(d, n) { var x = day0(d); x.setDate(x.getDate() + n); return x; }
-  function key(d) { var x = day0(d); return x.getFullYear() + "-" + (x.getMonth() + 1) + "-" + x.getDate(); }
   var JOURS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
-  var MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
-  var MOIS_L = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+  var MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+  function pad(n) { return String(n).padStart(2, "0"); }
+  function ymd(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function fromYmd(s) { var p = String(s).split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
-  function diffDays(d) { return Math.round((day0(d) - day0(new Date())) / 86400000); }
-  function hLabel(h) { if (!h) return ""; var p = h.split(":"); return " à " + (+p[0]) + "\u00a0h" + (p[1] !== "00" ? "\u00a0" + p[1] : ""); }
-  function dueLabel(ts, h) { var l = dueLabel0(ts); return l && h ? l + hLabel(h) : l; }
-  function dueLabel0(ts) {
-    if (!ts) return "";
-    var n = diffDays(ts), d = new Date(ts);
-    if (n < 0) return "En retard";
-    if (n === 0) return "Aujourd'hui";
-    if (n === 1) return "Demain";
-    if (n < 7) return cap(JOURS[d.getDay()]);
-    return cap(JOURS[d.getDay()]) + " " + d.getDate() + " " + MOIS[d.getMonth()];
+  function diff(s) { var a = fromYmd(s), b = new Date(); b.setHours(0, 0, 0, 0); return Math.round((a - b) / 86400000); }
+  function hLab(h) { if (!h) return ""; var p = h.split(":"); return (+p[0]) + "\u00a0h" + (p[1] !== "00" ? "\u00a0" + p[1] : ""); }
+  function dLab(s, h) {
+    if (!s) return "";
+    var n = diff(s), d = fromYmd(s), l;
+    if (n < 0) l = "En retard"; else if (n === 0) l = "Aujourd'hui"; else if (n === 1) l = "Demain";
+    else if (n < 7) l = cap(JOURS[d.getDay()]); else l = cap(JOURS[d.getDay()]) + " " + d.getDate() + " " + MOIS[d.getMonth()];
+    return h && n >= 0 ? l + " à " + hLab(h) : l;
   }
 
-  /* ---------- tri automatique ---------- */
-  var RX_SOUCI = /(peur|stress|angoiss|inquiet|inquièt|anxi|honte|je m'en veux|culpabil|déprim|deprim|marre|épuis|epuis|fatigu|pourvu que|j'arrive pas|je n'arrive pas|tracass|me travaille|j'appréhende|je crains|\bet si\b|seul[e]?\b.*\bsens|triste|énerv|enerv|panique|j'ose pas|je n'ose pas|pas assez d'argent|j'ai mal au)/i;
-  var RX_TARD = /^(idée|idee|projet|rêve|reve)\b|un jour|plus tard|peut-être|peut etre|j'aimerais|j'adorerais|ce serait bien|envie de|au printemps|cet été|l'été prochain|cet automne|à l'automne|cet hiver|l'année prochaine|l'an prochain|quand j'aurai|un de ces jours|à essayer|à tester|à lire|à regarder/i;
+  /* ---------- appels serveur ---------- */
+  function call(a, body) {
+    body = body || {}; body.a = a; if (S.tok) body.t = S.tok;
+    return fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j._s = r.status; if (r.status === 401 && S.tok) deco(true); return j; }); });
+  }
 
-  function due(s) {
-    var t = s.toLowerCase(), now = new Date();
-    if (/urgent|aujourd'hui|ce soir|ce matin|cet aprem|cet après-midi|tout à l'heure|tout de suite/.test(t)) return day0(now).getTime();
-    if (/après-demain|apres-demain|après demain/.test(t)) return addDays(now, 2).getTime();
-    if (/\bdemain\b/.test(t)) return addDays(now, 1).getTime();
-    var m = t.match(/dans (\d{1,2}) jours?/); if (m) return addDays(now, +m[1]).getTime();
-    if (/cette semaine|d'ici la fin de la semaine/.test(t)) { var k = (7 - now.getDay()) % 7; return addDays(now, k === 0 ? 0 : k).getTime(); }
-    if (/semaine prochaine/.test(t)) return addDays(now, 7).getTime();
-    for (var i = 0; i < 7; i++) {
-      if (new RegExp("\\b" + JOURS[i] + "\\b").test(t)) { var n = (i - now.getDay() + 7) % 7; return addDays(now, n === 0 ? 7 : n).getTime(); }
+  var toastT;
+  function toast(m) { var t = $("#toast"); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, 3400); }
+
+  /* ---------- texte enrichi (gras, listes, liens) ---------- */
+  function md(s) {
+    var lines = esc(s).split("\n"), out = [], list = null;
+    function inl(x) {
+      return x.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+        .replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>');
     }
-    m = t.match(/\b(?:le |avant le )(\d{1,2})(?:er)?(?: (janvier|février|fevrier|mars|avril|mai|juin|juillet|août|aout|septembre|octobre|novembre|décembre|decembre))?\b/);
-    if (m) {
-      var dd = +m[1]; if (dd >= 1 && dd <= 31) {
-        var mo = m[2] ? ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"].indexOf(m[2].replace("fevrier","février").replace("aout","août").replace("decembre","décembre")) : now.getMonth();
-        var d = new Date(now.getFullYear(), mo, dd); if (day0(d) < day0(now)) d = m[2] ? new Date(now.getFullYear() + 1, mo, dd) : new Date(now.getFullYear(), now.getMonth() + 1, dd);
-        return day0(d).getTime();
-      }
+    lines.forEach(function (l) {
+      var m = l.match(/^\s*(?:[-•]|(\d+)[.)])\s+(.*)$/);
+      if (m) { var t = m[1] ? "ol" : "ul"; if (list !== t) { if (list) out.push("</" + list + ">"); out.push("<" + t + ">"); list = t; } out.push("<li>" + inl(m[2]) + "</li>"); return; }
+      if (list) { out.push("</" + list + ">"); list = null; }
+      out.push(l.trim() ? "<p>" + inl(l) + "</p>" : "");
+    });
+    if (list) out.push("</" + list + ">");
+    return out.join("");
+  }
+
+  /* ---------- éléments rangés ---------- */
+  var COUL = { faire: "#5B4BC4", tard: "#8FB8DE", lacher: "#C9B8F0" };
+  var GNOM = { tache: "Tâche", idee: "Idée", souci: "Souci", rdv: "Rendez-vous", info: "Info", note: "Note", decision: "Décision", preference: "Préférence", objectif: "Objectif" };
+  function vivants() { return S.items.filter(function (i) { return !i.deleted; }); }
+  function dansEsp(i) { return (i.espace || "perso") === S.esp; }
+  function byId(id) { return S.items.filter(function (i) { return i.id === id; })[0]; }
+  function touch(i) { i.maj = Date.now(); save(); pushSoon(); }
+  function addItem(r, source) {
+    var it = { id: r.id || uid("i"), txt: String(r.txt || "").slice(0, 300), details: r.details || null, genre: r.genre || "tache", cat: r.cat || "Divers", tas: r.tas || "faire",
+      due: r.due || r.date || null, heure: (r.due || r.date) ? (r.heure || null) : null, priorite: r.priorite || 2, done: !!r.done, certain: r.certain !== false,
+      projet_id: r.projet_id || null, espace: r.espace || S.esp, source: source || r.source || null, maj: Date.now(), at: Date.now() };
+    var ex = byId(it.id); if (ex) return ex.id;
+    S.items.push(it); return it.id;
+  }
+
+  /* ---------- fichier calendrier (.ics) ---------- */
+  function ics(i) {
+    var d = fromYmd(i.due), st, en, al;
+    var f = function (x) { return x.getFullYear() + pad(x.getMonth() + 1) + pad(x.getDate()) + "T" + pad(x.getHours()) + pad(x.getMinutes()) + "00"; };
+    if (i.heure) { var p = i.heure.split(":"); d.setHours(+p[0], +p[1], 0, 0); st = "DTSTART:" + f(d); en = "DTEND:" + f(new Date(d.getTime() + 3600000)); al = "-PT30M"; }
+    else { var n = new Date(d); n.setDate(n.getDate() + 1); st = "DTSTART;VALUE=DATE:" + ymd(d).replace(/-/g, ""); en = "DTEND;VALUE=DATE:" + ymd(n).replace(/-/g, ""); al = "PT9H"; }
+    var t = String(i.txt).replace(/[\\,;]/g, function (c) { return "\\" + c; }).replace(/\n/g, " ");
+    var c = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//JDJWeb//Vide ta tete//FR", "BEGIN:VEVENT", "UID:" + i.id + "@videtatete", "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z",
+      st, en, "SUMMARY:" + t, "DESCRIPTION:Rappel de Vide ta tête", "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + t, "TRIGGER:" + al, "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    return "data:text/calendar;charset=utf-8," + encodeURIComponent(c);
+  }
+  var ICAL = '<svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
+  var IOK = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  var IX = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+
+  /* ---------- documents (PDF, Word) ---------- */
+  function nomFichier(t) { return (String(t || "document").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9]+/g, "-").replace(/^-|-$/g, "").toLowerCase() || "document").slice(0, 60); }
+  function telecharger(nom, blob) { var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nom; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
+  function wordDoc(doc) {
+    var html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>' + esc(doc.titre) + '</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.4}p{margin:0 0 8pt}</style></head><body>' +
+      esc(doc.contenu).split("\n").map(function (l) { return "<p>" + (l.trim() ? l.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>") : "&nbsp;") + "</p>"; }).join("") + "</body></html>";
+    telecharger(nomFichier(doc.titre) + ".doc", new Blob(["\ufeff", html], { type: "application/msword" }));
+  }
+  var pdfLib = null;
+  function pdfDoc(doc) {
+    function go() {
+      var J = window.jspdf.jsPDF, p = new J({ unit: "mm", format: "a4" }), y = 22, W = 170;
+      p.setFont("helvetica", "normal"); p.setFontSize(11);
+      String(doc.contenu).replace(/\*\*(.+?)\*\*/g, "$1").split("\n").forEach(function (l) {
+        var parts = l.trim() ? p.splitTextToSize(l, W) : [""];
+        parts.forEach(function (x) { if (y > 280) { p.addPage(); y = 22; } p.text(x, 20, y); y += 5.6; });
+        if (!l.trim()) y += 1.5;
+      });
+      p.save(nomFichier(doc.titre) + ".pdf");
     }
-    return null;
-  }
-  function classify(s) { if (RX_SOUCI.test(s)) return "lacher"; if (RX_TARD.test(s)) return "tard"; return "faire"; }
-  function clean(s) {
-    s = s.replace(/^[\s\-*•·>]+/, "").replace(/^(idée|idee)\s*:\s*/i, "").trim();
-    return s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
-  }
-  function parse(text) {
-    return text.replace(/([.!?])\s+/g, "$1\n").split(/\n|;/).map(function (x) { return x.trim(); }).filter(function (x) { return x.length > 1; }).slice(0, 80);
+    if (window.jspdf) return go();
+    if (pdfLib) return pdfLib.then(go);
+    toast("Préparation du PDF...");
+    pdfLib = new Promise(function (ok, ko) { var s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"; s.onload = ok; s.onerror = ko; document.head.appendChild(s); });
+    pdfLib.then(go).catch(function () { pdfLib = null; toast("Le PDF n'a pas pu être créé. Essaie le format Word."); });
   }
 
   /* ---------- navigation ---------- */
-  var cur = "vider";
+  var cur = "assistant";
+  var TAB = { hist: "assistant", projet: "memoire", respirer: "assistant", morpion: "assistant" };
   function go(v, push) {
+    if (!document.getElementById("v-" + v)) v = "assistant";
     cur = v;
     $$(".view").forEach(function (el) { el.hidden = el.dataset.view !== v; });
-    var tab = v === "boite" ? "range" : v;
+    var tab = TAB[v] || v;
     $$(".tabs button").forEach(function (b) { if (b.dataset.go === tab) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
     render();
     if (push !== false && location.hash !== "#" + v) history.pushState(null, "", "#" + v);
-    window.scrollTo(0, 0);
+    if (v !== "assistant") window.scrollTo(0, 0); else bas(true);
   }
-  window.addEventListener("popstate", function () { go((location.hash || "#vider").slice(1), false); });
+  window.addEventListener("popstate", function () { go((location.hash || "#assistant").slice(1), false); });
   document.addEventListener("click", function (e) { var b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });
 
-  var toastT;
-  function toast(msg) { var t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, 3200); }
+  /* ---------- espaces Perso / Pro ---------- */
+  function renderEsp() { $$(".espace button").forEach(function (b) { b.setAttribute("aria-checked", b.dataset.esp === S.esp ? "true" : "false"); }); document.body.classList.toggle("pro", S.esp === "pro"); }
+  $$(".espace button").forEach(function (b) { b.addEventListener("click", function () { if (S.esp === b.dataset.esp) return; S.esp = b.dataset.esp; save(); renderEsp(); render(); toast(S.esp === "pro" ? "Espace Pro : travail, clients, business." : "Espace Perso : vie privée, famille, maison."); }); });
 
-  /* ---------- Vider : discussion avec l'IA ---------- */
-  var API = "https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/vtt";
-  if (!S.dev) { S.dev = "v" + Date.now().toString(36) + Math.random().toString(36).slice(2, 12); save(); }
-  if (!S.chat) S.chat = [];
-  var COUL = { faire: "#5B4BC4", tard: "#8FB8DE", lacher: "#C9B8F0" };
-  var dump = $("#dump"), chat = $("#chat"), busy = false;
+  /* ======================= ASSISTANT ======================= */
+  var dump = $("#dump"), chat = $("#chat"), busy = false, pj = null, pos = null;
   dump.value = S.draft || "";
-  dump.addEventListener("input", function () { S.draft = dump.value; save(); });
-  dump.addEventListener("keydown", function (e) { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); send(); } });
+  function grow() { dump.style.height = "auto"; dump.style.height = Math.min(dump.scrollHeight, 200) + "px"; }
+  dump.addEventListener("input", function () { S.draft = dump.value; save(); grow(); });
+  dump.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && window.matchMedia("(pointer:fine)").matches) { e.preventDefault(); send(); } });
 
-  function pad2(n) { return String(n).padStart(2, "0"); }
-  function ics(i) {
-    var d = new Date(i.due), ymd = d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()), st, en, al;
-    if (i.heure) {
-      var p = i.heure.split(":"), s = new Date(d); s.setHours(+p[0], +p[1], 0, 0); var e = new Date(s.getTime() + 3600000);
-      var f = function (x) { return x.getFullYear() + pad2(x.getMonth() + 1) + pad2(x.getDate()) + "T" + pad2(x.getHours()) + pad2(x.getMinutes()) + "00"; };
-      st = "DTSTART:" + f(s); en = "DTEND:" + f(e); al = "-PT30M";
-    } else {
-      var n = new Date(d); n.setDate(n.getDate() + 1);
-      st = "DTSTART;VALUE=DATE:" + ymd; en = "DTEND;VALUE=DATE:" + n.getFullYear() + pad2(n.getMonth() + 1) + pad2(n.getDate()); al = "PT9H";
-    }
-    var txt = String(i.txt).replace(/[\\,;]/g, function (c) { return "\\" + c; }).replace(/\n/g, " ");
-    var c = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//JDJWeb//Vide ta tete//FR", "BEGIN:VEVENT", "UID:" + i.id + "@videtatete", "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z",
-      st, en, "SUMMARY:" + txt, "DESCRIPTION:Rappel de Vide ta tête", "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + txt, "TRIGGER:" + al, "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
-    return "data:text/calendar;charset=utf-8," + encodeURIComponent(c);
+  function accueil() {
+    return S.esp === "pro"
+      ? "Bonjour ! Je suis ton assistant pro. Dis-moi ce qui t'occupe : un client, un devis, un mail à écrire, une idée de business, une journée trop chargée... Je réponds, je range, je te rappelle les échéances."
+      : "Bonjour ! Vide ta tête, je m'occupe du reste. Rendez-vous, courses, papiers, famille, idées, soucis : dis-moi tout, dans le désordre. Je réponds, je range et je te rappelle ce qu'il ne faut pas oublier.";
   }
-  function fromYmd(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]).getTime(); }
+  var SUGG = { perso: ["Je suis débordé, aide-moi à trier", "Organise ma semaine", "Trouve un resto près de moi", "Écris une lettre de réclamation"], pro: ["Aide-moi à clarifier mon idée de business", "Écris un mail de relance client", "Fais le point sur mes projets", "Trouve-moi des offres d'emploi"] };
 
-  function bulle(m) {
-    if (m.r === "me") return '<div class="msg me">' + esc(m.t) + "</div>";
-    var h = '<div class="msg ai">' + esc(m.t) + "</div>";
-    if (m.aide) h += '<div class="help">Tu n\'es pas seul. Tu peux appeler le <a href="tel:3114">3114</a>, gratuit, 24 h/24, pour parler à quelqu\'un. En cas d\'urgence, appelle le <a href="tel:15">15</a> ou le <a href="tel:112">112</a>.</div>';
-    var got = (m.got || []).map(byId).filter(Boolean);
-    if (got.length) h += '<div class="got"><p>J\'ai rangé ' + (got.length > 1 ? "ces " + got.length + " choses" : "ça") + " pour toi :</p><ul>" + got.map(function (i) {
-      var lab = i.due ? dueLabel(i.due, i.heure) : NOM[i.tas];
-      return '<li><i style="background:' + (COUL[i.tas] || "#C9B8F0") + '"></i><span>' + esc(i.txt) + "<small>" + esc(lab) + "</small></span>" +
-        (i.due ? '<a class="cal" href="' + ics(i) + '" download="rappel.ics">' + ICON.cal + "Calendrier</a>" : "") + "</li>";
+  function bulle(m, k, L) {
+    if (m.r === "me") return '<div class="msg me" data-k="' + k + '">' + esc(m.t) + (m.pj ? '<span class="pjtag">' + esc(m.pj) + "</span>" : "") + "</div>";
+    var h = '<div class="msg ai">' + md(m.t) + "</div>";
+    if (m.aide) h += '<div class="help">Tu n\'es pas seul. Appelle le <a href="tel:3114">3114</a>, gratuit, 24 h/24, pour parler à quelqu\'un. En cas d\'urgence : <a href="tel:15">15</a> ou <a href="tel:112">112</a>.</div>';
+    if (m.doc) h += '<div class="docu"><p><b>' + esc(m.doc.titre) + '</b></p><p class="ap">' + esc(m.doc.contenu.slice(0, 220)) + (m.doc.contenu.length > 220 ? "..." : "") + '</p><div class="row3"><button type="button" class="cal" data-doc="pdf" data-k="' + k + '">PDF</button><button type="button" class="cal" data-doc="word" data-k="' + k + '">Word</button><button type="button" class="cal" data-doc="copie" data-k="' + k + '">Copier</button>' + (navigator.share ? '<button type="button" class="cal" data-doc="part" data-k="' + k + '">Partager</button>' : "") + "</div></div>";
+    var got = (m.got || []).map(byId).filter(function (i) { return i && !i.deleted; });
+    if (got.length) h += '<div class="got"><p>J\'ai rangé pour toi :</p><ul>' + got.map(function (i) {
+      return '<li><i style="background:' + (COUL[i.tas] || "#C9B8F0") + '"></i><span>' + esc(i.txt) + "<small>" + esc(i.due ? dLab(i.due, i.heure) : (GNOM[i.genre] || "") + " · " + i.cat) + (i.certain ? "" : " · à confirmer") + "</small></span>" +
+        (i.due ? '<a class="cal" href="' + ics(i) + '" download="rappel.ics">' + ICAL + "Agenda</a>" : "") + "</li>";
     }).join("") + "</ul></div>";
+    if (m.outil && k === L.length - 1) h += outilHtml(m.outil);
+    if (m.choix && m.choix.length && k === L.length - 1 && !busy) h += '<div class="chips">' + m.choix.map(function (c) { return '<button type="button" class="chip" data-chip="' + esc(c) + '">' + esc(c) + "</button>"; }).join("") + "</div>";
     return h;
   }
   function renderChat() {
-    var L = S.chat.length ? S.chat : [{ r: "ai", t: "Qu'est-ce qui t'encombre ? Écris tout, dans le désordre. Je te réponds, je range pour toi et je repère ce qu'il ne faut pas oublier." }];
-    chat.innerHTML = L.map(bulle).join("") + (busy ? '<div class="msg ai wait" aria-label="L\'IA écrit"><span>●</span> <span>●</span> <span>●</span></div>' : "");
-    $("#newChat").hidden = !S.chat.length;
+    var L = S.chat;
+    var h = L.length ? L.map(bulle).join("") : '<div class="msg ai">' + md(accueil()) + '</div><div class="chips">' + SUGG[S.esp].map(function (c) { return '<button type="button" class="chip" data-chip="' + esc(c) + '">' + esc(c) + "</button>"; }).join("") + "</div>";
+    if (busy) h += '<div class="msg ai wait" aria-label="L\'assistant réfléchit"><span>●</span> <span>●</span> <span>●</span><em>' + (pj ? "Je lis ton document..." : "Je réfléchis...") + "</em></div>";
+    chat.innerHTML = h;
+    $("#newChat").hidden = !L.length;
+    $("#histBtn").hidden = !S.tok;
     $("#sendBtn").disabled = busy;
-    $("#sendBtn").textContent = busy ? "Je réfléchis..." : "Envoyer";
+    $("#fineTxt").textContent = S.tok ? "Connecté : l'assistant se souvient de tout et c'est synchronisé." : "Sans compte, tout reste sur cet appareil. Crée un compte dans Moi pour que l'assistant se souvienne de tout.";
+    if (L.length && L[L.length - 1].outil) initOutil(L[L.length - 1].outil);
   }
-  function bas() { var last = chat.lastElementChild; if (last) last.scrollIntoView({ block: "end", behavior: "smooth" }); }
+  function bas(now) { setTimeout(function () { var last = chat.lastElementChild; if (last) last.scrollIntoView({ block: "end", behavior: now ? "auto" : "smooth" }); }, 30); }
+
+  chat.addEventListener("click", function (e) {
+    var c = e.target.closest("[data-chip]");
+    if (c && !busy) { dump.value = c.dataset.chip; send(); return; }
+    var d = e.target.closest("[data-doc]");
+    if (d) {
+      var m = S.chat[+d.dataset.k]; if (!m || !m.doc) return;
+      if (d.dataset.doc === "pdf") pdfDoc(m.doc);
+      if (d.dataset.doc === "word") wordDoc(m.doc);
+      if (d.dataset.doc === "copie") { try { navigator.clipboard.writeText(m.doc.contenu); toast("Texte copié."); } catch (x) { toast("Copie impossible sur ce navigateur."); } }
+      if (d.dataset.doc === "part") navigator.share({ title: m.doc.titre, text: m.doc.contenu }).catch(function () {});
+      return;
+    }
+    var me = e.target.closest(".msg.me");
+    if (me) menuMsg(+me.dataset.k);
+  });
+
+  // Modifier ou supprimer un de ses messages (et la réponse qui suit)
+  function menuMsg(k) {
+    var m = S.chat[k]; if (!m || busy) return;
+    var old = $(".msgmenu"); if (old) old.remove();
+    var el = chat.querySelector('.msg.me[data-k="' + k + '"]');
+    var box = document.createElement("div"); box.className = "msgmenu";
+    box.innerHTML = '<button type="button" data-mm="edit">Modifier</button><button type="button" data-mm="del">Supprimer</button><button type="button" data-mm="copy">Copier</button>';
+    el.after(box);
+    box.addEventListener("click", function (e) {
+      var a = e.target.dataset.mm; if (!a) return;
+      if (a === "copy") { try { navigator.clipboard.writeText(m.t); toast("Copié."); } catch (x) {} box.remove(); return; }
+      var suite = S.chat[k + 1] && S.chat[k + 1].r === "ai" ? 2 : 1;
+      var gone = S.chat.splice(k, suite);
+      if (S.tok) gone.forEach(function (g) { if (g.id) call("msg_del", { id: g.id }); });
+      if (a === "edit") { dump.value = m.t; S.draft = m.t; grow(); dump.focus(); toast("Corrige ton message puis renvoie-le."); }
+      else toast("Message supprimé.");
+      save(); renderChat();
+    });
+  }
+
   function send() {
     var txt = dump.value.trim();
     if (busy) return;
-    if (!txt) { toast("Écris d'abord ce qui t'encombre."); dump.focus(); return; }
-    S.chat.push({ r: "me", t: txt.slice(0, 3000) }); dump.value = ""; S.draft = ""; busy = true; save(); renderChat(); bas();
+    if (!txt && pj) txt = "Voici un document, aide-moi.";
+    if (!txt) { toast("Écris d'abord ton message."); dump.focus(); return; }
+    var mid = uid("m"), fichier = pj;
+    S.chat.push({ r: "me", t: txt.slice(0, 3000), id: mid, pj: fichier ? fichier.nom : null });
+    dump.value = ""; S.draft = ""; grow(); pj = null; renderPj(); busy = true; save(); renderChat(); bas();
+    if (!S.conv) S.conv = uid("c");
     var msgs = S.chat.slice(-12).map(function (m) { return { role: m.r === "me" ? "user" : "assistant", content: m.t }; });
-    fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ dev: S.dev, msgs: msgs }) })
-      .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
-      .then(function (x) {
-        busy = false;
-        if (x.s === 429) { S.chat.pop(); dump.value = txt; S.draft = txt; save(); renderChat(); toast("Tu as utilisé tes messages du jour avec l'IA. Tu peux ranger sans l'IA, ou revenir demain."); return; }
-        if (x.s !== 200 || !x.j.reponse) throw new Error("ai");
-        var ids = (x.j.ranger || []).map(function (r) {
-          var it = { id: uid(), txt: clean(r.txt), tas: r.tas, due: r.date ? fromYmd(r.date) : null, heure: r.date ? r.heure : null, done: false, skip: "", at: Date.now() };
-          S.items.push(it); return it.id;
-        });
-        S.chat.push({ r: "ai", t: x.j.reponse, got: ids, aide: !!x.j.aide });
-        if (S.chat.length > 40) S.chat = S.chat.slice(-40);
-        save(); renderChat(); bas();
-      })
-      .catch(function () { busy = false; S.chat.pop(); dump.value = txt; S.draft = txt; save(); renderChat(); toast("Je n'arrive pas à joindre l'IA. Vérifie ta connexion et réessaie."); });
+    var body = { dev: S.dev, msgs: msgs, conv: S.conv, mid: mid, espace: S.esp, web: S.web };
+    if (fichier) body.fichier = { media_type: fichier.type, data: fichier.data, nom: fichier.nom };
+    if (pos) body.position = pos;
+    call("chat", body).then(function (j) {
+      busy = false;
+      if (j._s === 429) { S.chat.pop(); dump.value = txt; S.draft = txt; save(); renderChat(); toast(S.tok ? "Tu as utilisé tes messages du jour. Ils reviennent demain." : "Tu as utilisé tes messages du jour. Crée un compte dans Moi pour en avoir plus."); return; }
+      if (j._s !== 200 || !j.reponse) throw new Error("ai");
+      var ids = (j.ranger || []).map(function (r) { return addItem(r, S.conv); });
+      S.chat.push({ r: "ai", t: j.reponse, id: j.mid || null, got: ids, aide: !!j.aide, choix: (j.choix || []).slice(0, 4), doc: j.document || null, outil: j.outil || null });
+      if (S.chat.length > 60) S.chat = S.chat.slice(-60);
+      if (j.plein) toast("Ta mémoire est pleine : certaines infos n'ont pas été gardées.");
+      if (j.sante && S.tok && !(S.user && S.user.consent_sante)) toast("Les infos de santé ne sont gardées que si tu l'acceptes dans Moi.");
+      save(); renderChat(); bas();
+      if (S.tok) setTimeout(sync, 800);
+    }).catch(function () { busy = false; S.chat.pop(); dump.value = txt; S.draft = txt; if (fichier) { pj = fichier; renderPj(); } save(); renderChat(); toast("Je n'arrive pas à joindre l'assistant. Vérifie ta connexion et réessaie."); });
   }
   $("#sendBtn").addEventListener("click", send);
-  $("#newChat").addEventListener("click", function () { S.chat = []; save(); renderChat(); toast("Nouvelle discussion. Ce qui est rangé reste rangé."); });
-  $("#sortBtn").addEventListener("click", function () {
-    var parts = parse(dump.value);
-    if (!parts.length) { toast("Écris d'abord ce qui t'encombre."); dump.focus(); return; }
-    var w = 0;
-    parts.forEach(function (p) {
-      var tas = classify(p); if (tas === "lacher") w++;
-      S.items.push({ id: uid(), txt: clean(p), tas: tas, due: tas === "faire" ? due(p) : null, done: false, skip: "", at: Date.now() });
-    });
-    dump.value = ""; S.draft = ""; save();
-    go("range");
-    toast(parts.length + (parts.length > 1 ? " pensées rangées." : " pensée rangée.") + (w >= 2 ? " On respire 1 minute ?" : ""));
+  $("#newChat").addEventListener("click", function () { S.chat = []; S.conv = ""; save(); renderChat(); toast("Nouvelle discussion. Ce qui est rangé reste rangé."); });
+
+  // Pièce jointe : photo ou PDF (10 Mo max), envoyée avec le prochain message
+  function renderPj() { $("#pjBox").hidden = !pj; $("#pjNom").textContent = pj ? pj.nom : ""; }
+  $("#pjInput").addEventListener("change", function () {
+    var f = this.files && this.files[0]; this.value = ""; if (!f) return;
+    var okType = /^image\/(jpeg|png|webp|gif)$/.test(f.type) || f.type === "application/pdf";
+    if (!okType && /^image\//.test(f.type)) return reduire(f);
+    if (!okType) { toast("Envoie une photo ou un PDF."); return; }
+    if (f.type !== "application/pdf" && f.size > 1500000) return reduire(f);
+    if (f.size > 7000000) { toast("Ce fichier est trop lourd (7 Mo maximum)."); return; }
+    var r = new FileReader();
+    r.onload = function () { pj = { nom: f.name, type: f.type, data: String(r.result).split(",")[1] }; renderPj(); toast("Document joint. Dis ce que tu veux en faire, ou envoie directement."); dump.focus(); };
+    r.readAsDataURL(f);
+  });
+  function reduire(f) { // photos lourdes : on les réduit en JPEG
+    var img = new Image(), u = URL.createObjectURL(f);
+    img.onload = function () {
+      var s = Math.min(1, 1800 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+      c.width = Math.round(img.width * s); c.height = Math.round(img.height * s); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      pj = { nom: f.name.replace(/\.\w+$/, "") + ".jpg", type: "image/jpeg", data: c.toDataURL("image/jpeg", 0.85).split(",")[1] }; URL.revokeObjectURL(u); renderPj(); toast("Photo jointe."); dump.focus();
+    };
+    img.onerror = function () { toast("Cette image n'a pas pu être lue."); };
+    img.src = u;
+  }
+  $("#pjX").addEventListener("click", function () { pj = null; renderPj(); });
+
+  // Position (pour les lieux près de soi), demandée seulement quand on en a besoin
+  function demanderPosition(cb) {
+    if (!navigator.geolocation) { toast("Ton appareil ne donne pas sa position."); return; }
+    toast("Je cherche ta position...");
+    navigator.geolocation.getCurrentPosition(function (p) {
+      var la = p.coords.latitude.toFixed(4), lo = p.coords.longitude.toFixed(4);
+      pos = la + ", " + lo;
+      fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=17&accept-language=fr&lat=" + la + "&lon=" + lo)
+        .then(function (r) { return r.json(); })
+        .then(function (j) { var a = j.address || {}; pos = [a.road, a.suburb || a.neighbourhood, a.postcode, a.city || a.town || a.village].filter(Boolean).join(", ") + " (" + la + ", " + lo + ")"; })
+        .catch(function () {}).then(function () { toast("Position trouvée."); if (cb) cb(); });
+    }, function () { toast("Position refusée. Tu peux aussi écrire ta ville."); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
+  }
+
+  /* ---------- outils ouverts dans la discussion ---------- */
+  function outilHtml(o) {
+    if (o === "morpion") return '<div class="outil"><p class="ot">Une petite partie ?</p><button type="button" class="btn ghost" data-go="morpion">Jouer au morpion</button></div>';
+    if (o === "respirer") return '<div class="outil"><p class="ot">On souffle une minute ensemble.</p><button type="button" class="btn ghost" data-go="respirer">Respirer</button></div>';
+    if (o === "tirage") return '<div class="outil"><p class="ot">Tirage au sort de cadeaux</p><p class="ap">Ajoute les participants, chacun reçoit par e-mail la personne à qui il offre. Gratuit.</p><a class="btn ghost" href="https://qui-offre-a-qui.fr/?src=videtatete" target="_blank" rel="noopener">Faire le tirage sur Qui offre à qui</a></div>';
+    if (o === "position") return '<div class="outil"><p class="ot">Ta position</p><p class="ap">Pour trouver ce qu\'il y a près de toi. Elle sert juste pour ce message.</p><button type="button" class="btn ghost" id="posBtn">Partager ma position</button></div>';
+    if (o === "mail_jetable") return '<div class="outil" id="jbBox"><p class="ot">Ton adresse e-mail jetable</p><div class="jbaddr"><b id="jbAddr"></b><button type="button" class="cal" id="jbCopy">Copier</button><button type="button" class="cal" id="jbNew">Nouvelle</button></div><p class="ap">Utilise-la pour t\'inscrire sur un site. Les messages arrivent ici (gardés 10 jours). Ne l\'utilise pas pour tes comptes importants.</p><ul class="jblist" id="jbList"></ul><div class="jbmsg" id="jbMsg" hidden></div></div>';
+    return "";
+  }
+  var jbT = null;
+  function initOutil(o) {
+    var pb = $("#posBtn"); if (pb) pb.onclick = function () { demanderPosition(function () { dump.value = "Voilà ma position, cherche autour de moi."; send(); }); };
+    if (o !== "mail_jetable" || !$("#jbBox")) { clearInterval(jbT); return; }
+    if (!S.jb) { S.jb = "vtt" + Math.random().toString(36).slice(2, 9); save(); }
+    $("#jbAddr").textContent = S.jb + "@jetboxmail.com";
+    $("#jbCopy").onclick = function () { try { navigator.clipboard.writeText(S.jb + "@jetboxmail.com"); toast("Adresse copiée."); } catch (x) {} };
+    $("#jbNew").onclick = function () { S.jb = "vtt" + Math.random().toString(36).slice(2, 9); save(); $("#jbAddr").textContent = S.jb + "@jetboxmail.com"; $("#jbList").innerHTML = ""; $("#jbMsg").hidden = true; boite(); };
+    clearInterval(jbT); boite(); jbT = setInterval(function () { if (!$("#jbBox")) { clearInterval(jbT); return; } boite(); }, 6000);
+  }
+  function boite() {
+    fetch(TMAIL + "/box?a=" + encodeURIComponent(S.jb)).then(function (r) { return r.json(); }).then(function (j) {
+      var L = j.msgs || [], ul = $("#jbList"); if (!ul) return;
+      ul.innerHTML = L.length ? L.map(function (m) { return '<li><button type="button" data-jb="' + m.id + '"><b>' + esc(String(m.from || "").replace(/<.*>/, "").trim() || m.from) + "</b><span>" + esc(m.subject || "(sans objet)") + "</span></button></li>"; }).join("") : '<li class="vide">En attente de messages...</li>';
+    }).catch(function () {});
+  }
+  chat.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-jb]"); if (!b) return;
+    fetch(TMAIL + "/msg?a=" + encodeURIComponent(S.jb) + "&id=" + b.dataset.jb).then(function (r) { return r.json(); }).then(function (m) {
+      var box = $("#jbMsg"); box.hidden = false;
+      var code = (String(m.text || "").match(/\b\d{4,8}\b/) || [])[0];
+      box.innerHTML = "<p><b>" + esc(m.subject || "(sans objet)") + "</b></p>" + (code ? '<p><button type="button" class="cal" id="jbCode">Copier le code ' + esc(code) + "</button></p>" : "") + '<div class="jbtxt">' + md(String(m.text || "").slice(0, 3000)) + "</div>";
+      var bc = $("#jbCode"); if (bc) bc.onclick = function () { try { navigator.clipboard.writeText(code); toast("Code copié."); } catch (x) {} };
+    }).catch(function () { toast("Message introuvable."); });
   });
 
-  /* ---------- Rangé ---------- */
-  var ICON = {
-    ok: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
-    mv: '<svg viewBox="0 0 24 24"><path d="M4 12h14"/><path d="M13 6l6 6-6 6"/></svg>',
-    x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
-    cal: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'
-  };
-  var NEXT = { faire: "tard", tard: "lacher", lacher: "faire" };
-  var NOM = { faire: "À faire", tard: "Plus tard", lacher: "Lâcher prise" };
-  function liste(tas) { return S.items.filter(function (i) { return i.tas === tas && !i.done; }); }
-  function renderRange() {
-    var tot = 0;
-    ["faire", "tard", "lacher"].forEach(function (tas) {
-      var sec = $("#tas-" + tas), L = liste(tas); tot += L.length;
-      if (tas === "faire") L.sort(function (a, b) { return (a.due || 9e15) - (b.due || 9e15) || a.at - b.at; });
-      sec.hidden = !L.length;
-      $("h2 span", sec).textContent = L.length;
-      $("ul", sec).innerHTML = L.map(function (i) {
-        var lab = dueLabel(i.due, i.heure);
-        return '<li class="it" data-id="' + i.id + '"><span class="t"><b>' + esc(i.txt) + "</b>" + (lab ? '<small class="' + (lab === "En retard" ? "late" : "") + '">' + lab + "</small>" : "") + '</span><span class="acts">' +
-          (i.due && tas === "faire" ? '<a class="ib" href="' + ics(i) + '" download="rappel.ics" aria-label="Ajouter au calendrier : ' + esc(i.txt) + '">' + ICON.cal + "</a>" : "") +
-          (tas === "faire" ? '<button type="button" class="ib" data-a="ok" aria-label="Fait : ' + esc(i.txt) + '">' + ICON.ok + "</button>" : "") +
-          '<button type="button" class="ib" data-a="mv" aria-label="Déplacer vers ' + NOM[NEXT[tas]] + '">' + ICON.mv + "</button>" +
-          '<button type="button" class="ib" data-a="x" aria-label="' + (tas === "lacher" ? "Laisser partir" : "Supprimer") + '">' + ICON.x + "</button></span></li>";
-      }).join("");
-    });
-    $("#rangeEmpty").hidden = tot > 0;
-    $("#rangeSub").textContent = tot ? tot + (tot > 1 ? " pensées, triées en 3 tas. Une erreur ? Déplace la carte avec la flèche." : " pensée rangée.") : "";
+  /* ---------- historique des discussions (avec compte) ---------- */
+  function renderHist() {
+    var L = (S.convs || []).filter(function (c) { return !c.deleted; });
+    $("#histList").innerHTML = L.length ? L.map(function (c) {
+      var d = new Date(c.updated_at);
+      return '<li class="it"><button type="button" class="t lienbloc" data-conv="' + esc(c.id) + '"><b>' + esc(c.titre || "Discussion") + "</b><small>" + d.getDate() + " " + MOIS[d.getMonth()] + (c.espace === "pro" ? " · Pro" : "") + '</small></button><button type="button" class="ib" data-convdel="' + esc(c.id) + '" aria-label="Supprimer la discussion">' + IX + "</button></li>";
+    }).join("") : '<li class="empty">Tes discussions apparaîtront ici.</li>';
   }
-  $("#v-range").addEventListener("click", function (e) {
-    var b = e.target.closest("[data-a]"); if (!b) return;
-    var id = b.closest("[data-id]").dataset.id, it = S.items.filter(function (i) { return i.id === id; })[0]; if (!it) return;
-    if (b.dataset.a === "ok") { it.done = true; toast("Bravo, une de moins."); }
-    if (b.dataset.a === "mv") { it.tas = NEXT[it.tas]; if (it.tas === "faire" && !it.due) it.due = due(it.txt); toast("Déplacé vers « " + NOM[it.tas] + " »."); }
-    if (b.dataset.a === "x") { var was = it.tas; S.items = S.items.filter(function (i) { return i.id !== id; }); toast(was === "lacher" ? "C'est parti. Tu peux le laisser filer." : "Supprimé."); }
-    save(); renderRange();
-  });
-  function tomorrowAt(hm) { var p = (hm || "19:00").split(":"), d = addDays(new Date(), 1); d.setHours(+p[0] || 19, +p[1] || 0, 0, 0); return d.getTime(); }
-  $("#toBox").addEventListener("click", function () {
-    var L = liste("lacher"); if (!L.length) return;
-    L.forEach(function (i) { i.tas = "boite"; });
-    S.boxUntil = tomorrowAt(S.boxTime); save(); go("boite");
+  $("#histList").addEventListener("click", function (e) {
+    var o = e.target.closest("[data-conv]"), d = e.target.closest("[data-convdel]");
+    if (o) {
+      call("msgs", { conv: o.dataset.conv }).then(function (j) {
+        if (!j.msgs) return toast("Discussion introuvable.");
+        S.conv = o.dataset.conv;
+        S.chat = j.msgs.map(function (m) { var me = m.role === "user", x = m.meta || {}; return { r: me ? "me" : "ai", t: m.content, id: m.id, got: x.got || [], choix: x.choix || [], doc: x.document || null, aide: !!x.aide }; });
+        save(); go("assistant");
+      });
+    }
+    if (d && confirm("Supprimer cette discussion ? Ce qui a été rangé reste dans ta mémoire.")) {
+      call("conv_del", { id: d.dataset.convdel }).then(function () { S.convs = S.convs.filter(function (c) { return c.id !== d.dataset.convdel; }); if (S.conv === d.dataset.convdel) { S.conv = ""; S.chat = []; } save(); renderHist(); toast("Discussion supprimée."); });
+    }
   });
 
-  /* ---------- Boîte à soucis ---------- */
-  function openBox(auto) {
-    var L = S.items.filter(function (i) { return i.tas === "boite"; });
-    L.forEach(function (i) { i.tas = "lacher"; }); S.boxUntil = 0; save();
-    if (auto && L.length) toast("Ta boîte à soucis s'est rouverte. Relis-les, ou laisse-les partir.");
-    return L.length;
-  }
-  function renderBox() {
-    var L = S.items.filter(function (i) { return i.tas === "boite"; }), n = L.length;
-    $("#boxTitle").textContent = n ? n + (n > 1 ? " soucis sont à l'abri." : " souci est à l'abri.") : "La boîte est vide.";
-    var d = S.boxUntil ? new Date(S.boxUntil) : null;
-    $("#boxSub").textContent = n ? "Ils restent fermés jusqu'à " + (diffDays(d) === 1 ? "demain" : "le " + d.getDate() + " " + MOIS_L[d.getMonth()]) + " à\u00a0" + d.getHours() + "\u00a0h\u00a0" + String(d.getMinutes()).padStart(2, "0") + ". Tu n'as pas besoin d'y penser d'ici là." : "Quand un souci te tourne en boucle, range-le ici depuis « Lâcher prise ».";
-    $("#boxTime").value = S.boxTime || "19:00";
-    $("#boxList").innerHTML = L.map(function (i) { return '<li><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>' + esc(i.txt) + "</li>"; }).join("");
-    $("#boxOpen").hidden = !n;
-    $(".card-row").hidden = !n;
-  }
-  $("#boxTime").addEventListener("change", function () { S.boxTime = this.value || "19:00"; if (S.boxUntil) S.boxUntil = tomorrowAt(S.boxTime); save(); renderBox(); });
-  $("#boxOpen").addEventListener("click", function () { openBox(false); go("range"); });
-
-  /* ---------- Aujourd'hui ---------- */
+  /* ======================= AGENDA ======================= */
+  function aFaire() { return vivants().filter(function (i) { return dansEsp(i) && !i.done && i.tas === "faire"; }); }
   function candidats() {
-    var k = key(new Date());
-    return liste("faire").filter(function (i) { return i.skip !== k; }).sort(function (a, b) { return (a.due || 9e15) - (b.due || 9e15) || a.at - b.at; });
+    var k = ymd(new Date());
+    return aFaire().filter(function (i) { return i.skip !== k; }).sort(function (a, b) { return (a.priorite || 2) - (b.priorite || 2) || (a.due || "9999") .localeCompare(b.due || "9999") || a.at - b.at; });
   }
-  function why(i) {
+  function pourquoi(i) {
+    if (i.priorite === 1) return "C'est marqué urgent. Une fois fait, tu respires.";
     if (!i.due) return "C'est l'une des premières choses que tu as notées. Un petit pas suffit pour commencer.";
-    var n = diffDays(i.due);
-    if (n < 0) return "Ça a déjà un peu attendu. Le faire aujourd'hui, c'est un poids de moins.";
-    if (n === 0) return "C'est pour aujourd'hui. Une fois fait, tu n'y penses plus.";
+    var n = diff(i.due);
+    if (n < 0) return "Ça a déjà un peu attendu. Le faire aujourd'hui, c'est un poids en moins.";
+    if (n === 0) return "C'est pour aujourd'hui" + (i.heure ? ", à " + hLab(i.heure) : "") + ".";
     if (n === 1) return "C'est pour demain : t'en occuper aujourd'hui, c'est une chose de moins dans ta tête.";
-    return "Tu as jusqu'à " + dueLabel(i.due).toLowerCase() + ", mais t'en débarrasser maintenant libère de la place.";
+    return "Tu as jusqu'à " + dLab(i.due).toLowerCase() + ", mais t'en débarrasser maintenant libère de la place.";
   }
-  function renderJour() {
+  function renderAgenda() {
     var d = new Date();
-    $("#today").textContent = cap(JOURS[d.getDay()]) + " " + d.getDate() + " " + MOIS_L[d.getMonth()];
-    var R = S.items.filter(function (i) { return !i.done && i.due && diffDays(i.due) === 0 && i.tas === "faire"; }).sort(function (a, b) { return (a.heure || "99") < (b.heure || "99") ? -1 : 1; });
-    $("#rappels").hidden = !R.length;
-    $("#rapList").innerHTML = R.map(function (i) { return "<li><span>" + esc(i.txt) + "</span>" + (i.heure ? "<small>" + esc(hLabel(i.heure).replace(" à ", "")) + "</small>" : "") + "</li>"; }).join("");
-    var C = candidats(), p = C[0];
+    $("#today").textContent = cap(JOURS[d.getDay()]) + " " + d.getDate() + " " + MOIS[d.getMonth()] + (S.esp === "pro" ? " · Pro" : "");
+    var p = candidats()[0];
     $("#prio").hidden = !p; $("#prioNone").hidden = !!p;
-    if (p) { $("#prioTxt").textContent = p.txt; $("#prioWhy").textContent = why(p); $("#prio").dataset.id = p.id; }
-    var nx = C.slice(1, 3);
-    $("#nextWrap").hidden = !nx.length;
-    $("#nextList").innerHTML = nx.map(function (i) { return '<li class="chk" data-id="' + i.id + '"><button type="button" aria-label="Fait : ' + esc(i.txt) + '"><span></span></button><b>' + esc(i.txt) + "</b></li>"; }).join("");
+    if (p) { $("#prioTxt").textContent = p.txt; $("#prioWhy").textContent = pourquoi(p); $("#prio").dataset.id = p.id; }
+    var max = ymd(new Date(Date.now() + 30 * 86400000));
+    var L = vivants().filter(function (i) { return dansEsp(i) && i.due && !i.done && i.due <= max; }).sort(function (a, b) { return a.due.localeCompare(b.due) || (a.heure || "99").localeCompare(b.heure || "99"); });
+    var groupes = {}, ordre = [];
+    L.forEach(function (i) { var k = diff(i.due) < 0 ? "retard" : i.due; if (!groupes[k]) { groupes[k] = []; ordre.push(k); } groupes[k].push(i); });
+    $("#agendaJours").innerHTML = ordre.map(function (k) {
+      var t = k === "retard" ? "En retard" : dLab(k);
+      if (k !== "retard" && diff(k) >= 7) t = cap(JOURS[fromYmd(k).getDay()]) + " " + fromYmd(k).getDate() + " " + MOIS[fromYmd(k).getMonth()];
+      return '<section class="jour"><h2>' + esc(t) + '</h2><ul class="liste">' + groupes[k].map(function (i) { return ligne(i, k === "retard"); }).join("") + "</ul></section>";
+    }).join("");
+    $("#agendaVide").hidden = L.length > 0;
   }
-  function byId(id) { return S.items.filter(function (i) { return i.id === id; })[0]; }
-  $("#prioDone").addEventListener("click", function () { var i = byId($("#prio").dataset.id); if (i) { i.done = true; save(); toast("Bravo. C'était le plus important."); renderJour(); } });
-  $("#prioSkip").addEventListener("click", function () { var i = byId($("#prio").dataset.id); if (i) { i.skip = key(new Date()); save(); toast("D'accord, on verra demain."); renderJour(); } });
-  $("#nextList").addEventListener("click", function (e) { var li = e.target.closest("[data-id]"); if (!li || !e.target.closest("button")) return; var i = byId(li.dataset.id); if (i) { i.done = true; save(); toast("Une de moins."); renderJour(); } });
+  function ligne(i, avecDate) {
+    var lab = [avecDate === true && i.due ? dLab(i.due, i.heure) : i.heure ? hLab(i.heure) : "", GNOM[i.genre] && i.genre !== "tache" ? GNOM[i.genre] : "", i.priorite === 1 ? "Urgent" : "", i.certain ? "" : "À confirmer"].filter(Boolean).join(" · ");
+    return '<li class="it" data-id="' + esc(i.id) + '"><button type="button" class="rond' + (i.done ? " fait" : "") + '" data-a="ok" aria-label="' + (i.done ? "Remettre à faire" : "Fait") + " : " + esc(i.txt) + '">' + IOK + '</button><span class="t"><b>' + esc(i.txt) + "</b>" + (lab ? "<small>" + esc(lab) + "</small>" : "") + (i.details ? '<small class="det">' + esc(i.details) + "</small>" : "") + '</span><span class="acts">' +
+      (i.due ? '<a class="ib" href="' + ics(i) + '" download="rappel.ics" aria-label="Ajouter à mon agenda">' + ICAL + "</a>" : "") + '<button type="button" class="ib" data-a="x" aria-label="Supprimer">' + IX + "</button></span></li>";
+  }
+  function actionLigne(e) {
+    var b = e.target.closest("[data-a]"); if (!b) return;
+    var li = b.closest("[data-id]"), it = li && byId(li.dataset.id); if (!it) return;
+    if (b.dataset.a === "ok") { it.done = !it.done; toast(it.done ? "Bravo, une de moins." : "Remis à faire."); }
+    if (b.dataset.a === "x") { it.deleted = true; toast("Supprimé."); }
+    touch(it); render();
+  }
+  $("#agendaJours").addEventListener("click", actionLigne);
+  $("#prioDone").addEventListener("click", function () { var i = byId($("#prio").dataset.id); if (i) { i.done = true; touch(i); toast("Bravo. C'était le plus important."); renderAgenda(); } });
+  $("#prioSkip").addEventListener("click", function () { var i = byId($("#prio").dataset.id); if (i) { i.skip = ymd(new Date()); touch(i); toast("D'accord, on verra demain."); renderAgenda(); } });
 
-  /* ---------- Respirer ---------- */
+  /* ======================= TÂCHES ======================= */
+  var tf = "toutes";
+  $$("#tFiltres button").forEach(function (b) { b.addEventListener("click", function () { tf = b.dataset.f; $$("#tFiltres button").forEach(function (x) { x.setAttribute("aria-checked", x === b ? "true" : "false"); }); renderTaches(); }); });
+  function renderTaches() {
+    var fin = ymd(new Date(Date.now() + 7 * 86400000));
+    var L = vivants().filter(function (i) { return dansEsp(i) && i.tas === "faire"; }).filter(function (i) {
+      if (tf === "faites") return i.done;
+      if (i.done) return false;
+      if (tf === "urgent") return i.priorite === 1 || (i.due && diff(i.due) <= 1);
+      if (tf === "semaine") return i.due && i.due <= fin;
+      return true;
+    }).sort(function (a, b) { return tf === "faites" ? b.maj - a.maj : (a.priorite || 2) - (b.priorite || 2) || (a.due || "9999").localeCompare(b.due || "9999") || a.at - b.at; });
+    $("#taskList").innerHTML = L.slice(0, 300).map(function (i) { return ligne(i, true); }).join("");
+    $("#taskVide").hidden = L.length > 0;
+  }
+  $("#taskList").addEventListener("click", actionLigne);
+  function ajoutManuel() {
+    var v = $("#newTask").value.trim(); if (!v) return;
+    addItem({ txt: v, genre: "tache", tas: "faire", cat: S.esp === "pro" ? "Travail" : "Tâches", espace: S.esp }); $("#newTask").value = ""; save(); pushSoon(); renderTaches(); toast("Tâche ajoutée.");
+  }
+  $("#addTask").addEventListener("click", ajoutManuel);
+  $("#newTask").addEventListener("keydown", function (e) { if (e.key === "Enter") ajoutManuel(); });
+
+  /* ======================= MÉMOIRE ======================= */
+  var mf = "idees", mcat = "";
+  $$("#mFiltres button").forEach(function (b) { b.addEventListener("click", function () { mf = b.dataset.m; mcat = ""; $$("#mFiltres button").forEach(function (x) { x.setAttribute("aria-checked", x === b ? "true" : "false"); }); renderMemoire(); }); });
+  $("#cherche").addEventListener("input", function () { renderMemoire(); });
+  function norm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+  function renderMemoire() {
+    var q = norm($("#cherche").value.trim());
+    $("#catChips").innerHTML = ""; $("#memVide").hidden = true;
+    if (mf === "projets" && !q) return renderProjets();
+    var L = vivants().filter(dansEsp).filter(function (i) {
+      if (q) return norm(i.txt + " " + (i.details || "") + " " + i.cat).indexOf(q) >= 0;
+      if (mf === "idees") return i.genre === "idee" || i.genre === "objectif" || (i.tas === "tard" && ["info", "note", "decision", "preference"].indexOf(i.genre) < 0);
+      if (mf === "notes") return ["info", "note", "decision", "preference"].indexOf(i.genre) >= 0;
+      if (mf === "soucis") return i.tas === "lacher" || i.genre === "souci";
+      return true;
+    });
+    var cats = {}; L.forEach(function (i) { cats[i.cat] = (cats[i.cat] || 0) + 1; });
+    var ck = Object.keys(cats).sort();
+    if (ck.length > 1) $("#catChips").innerHTML = '<button type="button" class="chip' + (mcat ? "" : " on") + '" data-cat="">Toutes</button>' + ck.map(function (c) { return '<button type="button" class="chip' + (mcat === c ? " on" : "") + '" data-cat="' + esc(c) + '">' + esc(c) + " " + cats[c] + "</button>"; }).join("");
+    if (mcat) L = L.filter(function (i) { return i.cat === mcat; });
+    L.sort(function (a, b) { return b.at - a.at; });
+    $("#memList").innerHTML = L.length ? '<ul class="liste">' + L.slice(0, 300).map(function (i) {
+      var lab = [GNOM[i.genre], i.cat, i.due ? dLab(i.due, i.heure) : "", i.done ? "Fait" : "", i.certain ? "" : "Supposition à confirmer"].filter(Boolean).join(" · ");
+      return '<li class="it" data-id="' + esc(i.id) + '"><span class="t"><b>' + esc(i.txt) + "</b><small>" + esc(lab) + "</small>" + (i.details ? '<small class="det">' + esc(i.details) + "</small>" : "") + '</span><span class="acts">' + (i.certain ? "" : '<button type="button" class="ib" data-a="conf" aria-label="Confirmer">' + IOK + "</button>") + '<button type="button" class="ib" data-a="x" aria-label="Oublier">' + IX + "</button></span></li>";
+    }).join("") + "</ul>" : "";
+    if (!L.length) { $("#memVide").hidden = false; $("#memVide").textContent = q ? "Rien trouvé ici. Demande à l'assistant : il cherche aussi dans tes anciennes discussions." : "Rien pour l'instant. Parle à l'assistant : il range tout seul tes idées, notes et infos."; }
+    if (q && S.tok) $("#memList").insertAdjacentHTML("beforeend", '<button type="button" class="btn ghost" id="askMem">Demander à l\'assistant</button>');
+  }
+  $("#catChips").addEventListener("click", function (e) { var c = e.target.closest("[data-cat]"); if (!c) return; mcat = c.dataset.cat; renderMemoire(); });
+  $("#memList").addEventListener("click", function (e) {
+    if (e.target.id === "askMem") { dump.value = "Qu'est-ce que je t'ai dit sur : " + $("#cherche").value.trim() + " ?"; go("assistant"); send(); return; }
+    var pj2 = e.target.closest("[data-pj]"); if (pj2) { ouvrirProjet(pj2.dataset.pj); return; }
+    if (e.target.id === "newPj") { ouvrirProjet(""); return; }
+    var b = e.target.closest("[data-a]"); if (!b) return;
+    var it = byId(b.closest("[data-id]").dataset.id); if (!it) return;
+    if (b.dataset.a === "x") { it.deleted = true; toast("Oublié."); }
+    if (b.dataset.a === "conf") { it.certain = true; toast("Confirmé."); }
+    touch(it); renderMemoire();
+  });
+
+  /* ---------- projets ---------- */
+  function renderProjets() {
+    var L = (S.projets || []).filter(function (p) { return !p.archive && (p.espace || "perso") === S.esp; });
+    $("#memList").innerHTML = '<ul class="liste">' + L.map(function (p) {
+      var it = vivants().filter(function (i) { return i.projet_id === p.id; }), f = it.filter(function (i) { return i.done; }).length;
+      return '<li class="it"><button type="button" class="t lienbloc" data-pj="' + esc(p.id) + '"><b>' + esc(p.nom) + "</b><small>" + (it.length ? f + " sur " + it.length + " fait" + (f > 1 ? "s" : "") : "Aucune tâche liée") + (p.description ? " · " + esc(p.description.slice(0, 60)) : "") + "</small></button></li>";
+    }).join("") + "</ul>" + (S.tok ? '<button type="button" class="btn ghost" id="newPj">Nouveau projet</button>' : "");
+    if (!L.length) { $("#memVide").hidden = false; $("#memVide").textContent = S.tok ? "Parle d'un projet à l'assistant (\u00ab je veux lancer... \u00bb), il le crée pour toi. Ou crée-le ici." : "Les projets demandent un compte (dans Moi), pour être gardés et suivis."; }
+  }
+  var pjCur = null;
+  function ouvrirProjet(id) {
+    pjCur = id ? (S.projets || []).filter(function (p) { return p.id === id; })[0] : { id: "", nom: "", description: "", objectifs: "", notes: "", espace: S.esp };
+    if (!pjCur) return;
+    $("#pNom").value = pjCur.nom || ""; $("#pDesc").value = pjCur.description || ""; $("#pObj").value = pjCur.objectifs || ""; $("#pNotes").value = pjCur.notes || "";
+    var it = vivants().filter(function (i) { return pjCur.id && i.projet_id === pjCur.id; }), f = it.filter(function (i) { return i.done; }).length;
+    $("#pProg").textContent = it.length ? "Avancement : " + f + " sur " + it.length + " (" + Math.round(100 * f / it.length) + " %)" : "";
+    $("#pItems").innerHTML = it.map(function (i) { return ligne(i, true); }).join("");
+    $("#pResume").hidden = true; $("#pResumeBtn").hidden = !pjCur.id; $("#pDel").hidden = !pjCur.id;
+    go("projet");
+    if (!pjCur.id) $("#pNom").focus();
+  }
+  $("#pItems").addEventListener("click", function (e) { actionLigne(e); if (pjCur) ouvrirProjet(pjCur.id); });
+  $("#pSave").addEventListener("click", function () {
+    var nom = $("#pNom").value.trim(); if (!nom) { toast("Donne un nom au projet."); return; }
+    call("projet", { projet: { id: pjCur.id || undefined, nom: nom, description: $("#pDesc").value, objectifs: $("#pObj").value, notes: $("#pNotes").value, espace: pjCur.espace || S.esp } }).then(function (j) {
+      if (!j.projet) return toast("Enregistrement impossible.");
+      S.projets = (S.projets || []).filter(function (p) { return p.id !== j.projet.id; }); S.projets.push(j.projet); pjCur = j.projet; save(); toast("Projet enregistré."); ouvrirProjet(j.projet.id);
+    });
+  });
+  $("#pResumeBtn").addEventListener("click", function () {
+    var b = this; b.disabled = true; b.textContent = "Je fais le point...";
+    call("resume_projet", { id: pjCur.id }).then(function (j) {
+      b.disabled = false; b.textContent = "Où j'en suis ?";
+      if (j._s === 429) return toast("Tu as utilisé tes messages du jour.");
+      if (!j.resume) return toast("Je n'ai pas pu faire le point. Réessaie.");
+      $("#pResume").hidden = false; $("#pResume").innerHTML = md(j.resume);
+    });
+  });
+  $("#pDel").addEventListener("click", function () {
+    if (!confirm("Supprimer ce projet ? Les tâches liées restent dans ta liste.")) return;
+    call("projet_del", { id: pjCur.id }).then(function () { S.projets = S.projets.filter(function (p) { return p.id !== pjCur.id; }); S.items.forEach(function (i) { if (i.projet_id === pjCur.id) i.projet_id = null; }); save(); toast("Projet supprimé."); mf = "projets"; go("memoire"); });
+  });
+
+  /* ======================= MOI : compte, réglages, données ======================= */
+  var loginEmail = "";
+  $("#loginCode").addEventListener("click", function () {
+    var e = $("#loginEmail").value.trim(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)) { toast("Vérifie ton adresse e-mail."); return; }
+    var b = this; b.disabled = true;
+    call("code", { email: e }).then(function (j) {
+      b.disabled = false;
+      if (j._s === 429) return toast(j.error === "attends" ? "Un code vient d'être envoyé. Attends un peu avant d'en redemander." : "Trop de demandes. Réessaie plus tard.");
+      if (!j.ok) return toast("L'e-mail n'a pas pu être envoyé. Vérifie l'adresse.");
+      loginEmail = e; $("#loginEtape1").hidden = true; $("#loginEtape2").hidden = false; $("#loginOtp").value = ""; $("#loginOtp").focus(); toast("Code envoyé. Regarde aussi dans les spams.");
+    }).catch(function () { b.disabled = false; toast("Connexion impossible. Réessaie."); });
+  });
+  $("#loginRetour").addEventListener("click", function () { $("#loginEtape1").hidden = false; $("#loginEtape2").hidden = true; });
+  $("#loginOtp").addEventListener("input", function () { if (this.value.replace(/\D/g, "").length === 6) $("#loginGo").click(); });
+  $("#loginGo").addEventListener("click", function () {
+    var c = $("#loginOtp").value.replace(/\D/g, ""); if (c.length !== 6) { toast("Le code a 6 chiffres."); return; }
+    var b = this; b.disabled = true;
+    var loc = vivants().map(function (i) { return { id: i.id, txt: i.txt, details: i.details, genre: i.genre, cat: i.cat, tas: i.tas, due: i.due, heure: i.heure, priorite: i.priorite, done: i.done, certain: i.certain, espace: i.espace }; });
+    call("login", { email: loginEmail, code: c, items: loc, appareil: appareil() }).then(function (j) {
+      b.disabled = false;
+      if (!j.token) return toast(j.error === "expire" ? "Ce code a expiré. Redemande-en un." : "Code incorrect.");
+      S.tok = j.token; S.user = j.user; S.since = ""; save();
+      toast(j.nouveau ? "Bienvenue ! Ton compte est créé." : "Te revoilà !");
+      sync().then(function () { renderMoi(); });
+    }).catch(function () { b.disabled = false; toast("Connexion impossible. Réessaie."); });
+  });
+  function appareil() { var u = navigator.userAgent; return (/iPhone|iPad/.test(u) ? "iPhone ou iPad" : /Android/.test(u) ? "Android" : /Mac/.test(u) ? "Mac" : /Windows/.test(u) ? "PC Windows" : "Navigateur") + (window.matchMedia("(display-mode: standalone)").matches ? " (appli)" : ""); }
+  function deco(silencieux) { S.tok = ""; S.user = null; S.since = ""; S.convs = []; save(); if (!silencieux) toast("Tu es déconnecté. Ce qui est sur cet appareil reste."); else toast("Ta session a expiré, reconnecte-toi dans Moi."); render(); }
+
+  var moiInfo = null;
+  function renderMoi() {
+    var on = !!S.tok;
+    $("#compteOff").hidden = on; $("#compteOn").hidden = !on; $("#donneesCompte").hidden = !on; $("#santeLigne").hidden = !on; $("#mesCats").hidden = !on;
+    $("#webOk").checked = S.web !== false;
+    if (!on) return;
+    $("#compteInfo").textContent = (S.user && S.user.email) || "";
+    call("moi").then(function (j) {
+      if (!j.user) return; moiInfo = j; S.user = j.user; save();
+      var lim = j.plan.msgs_jour, n = j.msgs_auj;
+      $("#compteInfo").textContent = j.user.email + " · formule " + (j.plan.nom || "Gratuit");
+      $("#jauge").style.width = Math.min(100, Math.round(100 * n / lim)) + "%";
+      $("#compteQuota").textContent = n + " message" + (n > 1 ? "s" : "") + " sur " + lim + " aujourd'hui · " + j.memoire + " souvenir" + (j.memoire > 1 ? "s" : "") + " sur " + j.plan.memoire_max;
+      $("#santeOk").checked = !!j.user.consent_sante;
+      var perso = (j.cats || []).slice(12);
+      $("#catsPerso").innerHTML = perso.length ? perso.map(function (c) { return '<button type="button" class="chip" data-catdel="' + esc(c) + '">' + esc(c) + " ×</button>"; }).join("") : '<p class="fine gauche">Ajoute tes propres catégories : l\'assistant les utilisera.</p>';
+    });
+  }
+  $("#syncBtn").addEventListener("click", function () { sync().then(function () { toast("Tout est synchronisé."); renderMoi(); }); });
+  $("#webOk").addEventListener("change", function () { S.web = this.checked; save(); });
+  $("#santeOk").addEventListener("change", function () {
+    var ok = this.checked;
+    if (!ok && !confirm("Retirer ton accord ? Les infos de santé déjà gardées seront effacées.")) { this.checked = true; return; }
+    call("sante", { ok: ok }).then(function () { if (S.user) S.user.consent_sante = ok; if (!ok) S.items.forEach(function (i) { if (i.cat === "Santé") i.deleted = true; }); save(); toast(ok ? "D'accord, je garde tes infos de santé." : "Tes infos de santé sont effacées."); });
+  });
+  $("#addCat").addEventListener("click", function () { var v = $("#newCat").value.trim(); if (!v) return; call("cat_add", { nom: v }).then(function () { $("#newCat").value = ""; renderMoi(); toast("Catégorie ajoutée."); }); });
+  $("#catsPerso").addEventListener("click", function (e) { var c = e.target.closest("[data-catdel]"); if (c) call("cat_del", { nom: c.dataset.catdel }).then(function () { renderMoi(); }); });
+  $("#exportBtn").addEventListener("click", function () {
+    if (!S.tok) { telecharger("vide-ta-tete-export.json", new Blob([JSON.stringify({ app: "Vide ta tête", exporte_le: new Date().toISOString(), memoire: vivants(), discussion: S.chat }, null, 2)], { type: "application/json" })); return; }
+    call("export").then(function (j) { delete j._s; telecharger("vide-ta-tete-export.json", new Blob([JSON.stringify(j, null, 2)], { type: "application/json" })); toast("Export téléchargé."); });
+  });
+  $("#sessBtn").addEventListener("click", function () {
+    var ul = $("#sessList");
+    call("sessions").then(function (j) {
+      ul.hidden = false;
+      ul.innerHTML = (j.sessions || []).map(function (s) { var d = new Date(s.last_seen); return "<li>" + esc(s.appareil || "Appareil") + "<small> · vu le " + d.getDate() + " " + MOIS[d.getMonth()] + "</small></li>"; }).join("") + '<li><button type="button" class="lien danger" id="decoTout">Déconnecter tous mes appareils</button></li>';
+      $("#decoTout").onclick = function () { if (confirm("Déconnecter tous tes appareils, y compris celui-ci ?")) call("logout_all").then(function () { deco(); }); };
+    });
+  });
+  $("#logoutBtn").addEventListener("click", function () { call("logout").then(function () { deco(); }); });
+  $("#delBtn").addEventListener("click", function () {
+    var t = prompt("Ton compte et toutes tes données (mémoire, projets, discussions) seront supprimés pour toujours. Pour confirmer, écris SUPPRIMER :");
+    if (t !== "SUPPRIMER") { if (t !== null) toast("Suppression annulée."); return; }
+    call("supprimer_compte", { confirme: "SUPPRIMER" }).then(function (j) { if (j.ok) { S.items = []; S.projets = []; S.chat = []; S.conv = ""; deco(true); toast("Ton compte et tes données sont supprimés."); } });
+  });
+  $("#wipeBtn").addEventListener("click", function () {
+    if (!confirm("Effacer tout ce qui est sur cet appareil ?" + (S.tok ? " Ton compte, lui, garde tes données." : " Sans compte, c'est définitif."))) return;
+    var dev = S.dev; try { localStorage.removeItem(KEY); } catch (e) {} S = load(); S.dev = dev; save(); renderEsp(); render(); toast("Cet appareil est vidé.");
+  });
+
+  /* ---------- synchronisation (avec compte) ---------- */
+  var pushT = null, syncing = null;
+  function pushSoon() { if (!S.tok) return; clearTimeout(pushT); pushT = setTimeout(sync, 1500); }
+  function sync() {
+    if (!S.tok) return Promise.resolve();
+    if (syncing) return syncing;
+    var depuis = S.lastPush || 0, t0 = Date.now();
+    var mod = S.items.filter(function (i) { return (i.maj || 0) > depuis; }).slice(0, 500).map(function (i) { return { id: i.id, txt: i.txt, details: i.details, genre: i.genre, cat: i.cat, tas: i.tas, due: i.due, heure: i.heure, priorite: i.priorite, done: i.done, skip: i.skip, certain: i.certain, projet_id: i.projet_id, source: i.source, deleted: !!i.deleted, espace: i.espace, maj: i.maj }; });
+    syncing = call("sync", { since: S.since || "", items: mod }).then(function (j) {
+      syncing = null;
+      if (!j.now) return;
+      S.lastPush = t0;
+      (j.items || []).forEach(function (r) {
+        var ex = byId(r.id), maj = new Date(r.updated_at).getTime();
+        var o = { id: r.id, txt: r.txt, details: r.details, genre: r.genre, cat: r.cat, tas: r.tas || (r.genre === "souci" ? "lacher" : r.genre === "tache" || r.genre === "rdv" ? "faire" : "tard"), due: r.due, heure: r.heure, priorite: r.priorite, done: r.done, skip: r.skip, certain: r.certain, projet_id: r.projet_id, source: r.source, deleted: r.deleted, espace: r.espace || "perso", maj: maj, at: new Date(r.created_at).getTime() };
+        if (!ex) S.items.push(o); else if (maj >= (ex.maj || 0) - 2000) for (var k in o) ex[k] = o[k];
+      });
+      (j.projets || []).forEach(function (p) { S.projets = (S.projets || []).filter(function (x) { return x.id !== p.id; }); S.projets.push(p); });
+      if (j.convs && j.convs.length) { var ids = {}; j.convs.forEach(function (c) { ids[c.id] = 1; }); S.convs = j.convs.concat((S.convs || []).filter(function (c) { return !ids[c.id]; })).slice(0, 200); }
+      S.items = S.items.filter(function (i) { return !(i.deleted && (i.maj || 0) < Date.now() - 30 * 86400000); });
+      S.since = j.now; save(); if (cur !== "assistant") render();
+    }).catch(function () { syncing = null; });
+    return syncing;
+  }
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) { sync(); rappelJour(); } });
+  setInterval(function () { if (!document.hidden) sync(); }, 60000);
+
+  /* ======================= RESPIRER ======================= */
   var mins = 1, timer = null, endAt = 0, inhale = true, orb = $("#orb");
   $$(".durs button").forEach(function (b) {
     b.addEventListener("click", function () {
-      if (timer) return;
-      mins = +b.dataset.min;
+      if (timer) return; mins = +b.dataset.min;
       $$(".durs button").forEach(function (x) { x.setAttribute("aria-checked", x === b ? "true" : "false"); });
       $("#breathBtn").textContent = "Commencer " + mins + " min";
     });
@@ -279,47 +623,69 @@
   function buzz() { try { if (navigator.vibrate) navigator.vibrate(25); } catch (e) {} }
   function tick() {
     var left = Math.max(0, Math.round((endAt - Date.now()) / 1000));
-    $("#breathLeft").textContent = left ? "Encore " + Math.floor(left / 60) + " min " + String(left % 60).padStart(2, "0") : "";
-    if (!left) { stop(); $("#phase").textContent = "Bravo."; toast("Bien joué. Tu peux reprendre tranquillement."); return; }
+    $("#breathLeft").textContent = left ? "Encore " + Math.floor(left / 60) + " min " + pad(left % 60) : "";
+    if (!left) { stop(); $("#phase").textContent = "Bravo."; toast("Bien joué. Tu peux reprendre tranquillement."); }
   }
-  function phase() {
-    inhale = !inhale;
-    orb.classList.toggle("in", inhale);
-    $("#phase").textContent = inhale ? "Inspire" : "Expire";
-    buzz();
-  }
-  function start() {
-    endAt = Date.now() + mins * 60000; inhale = false; phase();
-    timer = { a: setInterval(phase, 5000), b: setInterval(tick, 1000) }; tick();
-    $("#breathBtn").textContent = "Arrêter";
-  }
-  function stop() {
-    if (timer) { clearInterval(timer.a); clearInterval(timer.b); }
-    timer = null; orb.classList.remove("in"); $("#phase").textContent = "Prêt ?"; $("#breathLeft").textContent = "";
-    $("#breathBtn").textContent = "Commencer " + mins + " min";
-  }
+  function phase() { inhale = !inhale; orb.classList.toggle("in", inhale); $("#phase").textContent = inhale ? "Inspire" : "Expire"; buzz(); }
+  function start() { endAt = Date.now() + mins * 60000; inhale = false; phase(); timer = { a: setInterval(phase, 5000), b: setInterval(tick, 1000) }; tick(); $("#breathBtn").textContent = "Arrêter"; }
+  function stop() { if (timer) { clearInterval(timer.a); clearInterval(timer.b); } timer = null; orb.classList.remove("in"); $("#phase").textContent = "Prêt ?"; $("#breathLeft").textContent = ""; $("#breathBtn").textContent = "Commencer " + mins + " min"; }
   $("#breathBtn").addEventListener("click", function () { if (timer) stop(); else start(); });
   document.addEventListener("visibilitychange", function () { if (document.hidden && timer) stop(); });
 
-  /* ---------- voix ---------- */
+  /* ======================= MORPION ======================= */
+  var G = [], fini = false;
+  var LIGNES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+  var NIV = ["facile", "moyen", "imbattable"];
+  function gagnant(g) { for (var i = 0; i < 8; i++) { var l = LIGNES[i]; if (g[l[0]] && g[l[0]] === g[l[1]] && g[l[1]] === g[l[2]]) return { j: g[l[0]], l: l }; } return g.every(Boolean) ? { j: "=" } : null; }
+  function minimax(g, j) {
+    var w = gagnant(g); if (w) return { s: w.j === "x" ? 10 : w.j === "o" ? -10 : 0 };
+    var best = { s: j === "x" ? -99 : 99, i: -1 };
+    for (var i = 0; i < 9; i++) if (!g[i]) { g[i] = j; var r = minimax(g, j === "x" ? "o" : "x"); g[i] = ""; if ((j === "x" && r.s > best.s) || (j === "o" && r.s < best.s)) best = { s: r.s, i: i }; }
+    return best;
+  }
+  function coupOrdi() {
+    var libres = G.map(function (v, i) { return v ? -1 : i; }).filter(function (i) { return i >= 0; });
+    var niv = S.morpion.niv, hasard = niv === 0 ? 0.75 : niv === 1 ? 0.3 : 0;
+    return Math.random() < hasard ? libres[Math.floor(Math.random() * libres.length)] : minimax(G.slice(), "x").i;
+  }
+  function dessine(l) {
+    $("#grille").innerHTML = G.map(function (v, i) { return '<button type="button" class="case' + (l && l.indexOf(i) >= 0 ? " gagne" : "") + '" data-c="' + i + '" aria-label="Case ' + (i + 1) + (v ? (v === "o" ? ", rond" : ", croix") : ", vide") + '"' + (v || fini ? " disabled" : "") + ">" + (v === "o" ? '<span class="o"></span>' : v === "x" ? '<span class="xx"></span>' : "") + "</button>"; }).join("");
+    var m = S.morpion; $("#mScore").textContent = "Toi " + m.v + " · Ordi " + m.d + " · Nuls " + m.n;
+    $("#mNiveau").textContent = "Niveau : " + NIV[m.niv];
+  }
+  function finPartie(w) {
+    fini = true;
+    if (w.j === "o") { S.morpion.v++; $("#mStatut").textContent = "Gagné ! Bien joué."; }
+    else if (w.j === "x") { S.morpion.d++; $("#mStatut").textContent = "L'ordi gagne cette fois."; }
+    else { S.morpion.n++; $("#mStatut").textContent = "Match nul."; }
+    save(); dessine(w.l);
+  }
+  function nouvellePartie() { G = ["", "", "", "", "", "", "", "", ""]; fini = false; $("#mStatut").textContent = "Tu joues les ronds. À toi."; dessine(); }
+  $("#grille").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-c]"); if (!b || fini) return;
+    var i = +b.dataset.c; if (G[i]) return;
+    G[i] = "o"; buzz(); var w = gagnant(G); if (w) return finPartie(w);
+    dessine(); $("#mStatut").textContent = "L'ordi réfléchit...";
+    setTimeout(function () { G[coupOrdi()] = "x"; var w2 = gagnant(G); if (w2) return finPartie(w2); $("#mStatut").textContent = "À toi."; dessine(); }, 380);
+  });
+  $("#mRejouer").addEventListener("click", nouvellePartie);
+  $("#mNiveau").addEventListener("click", function () { S.morpion.niv = (S.morpion.niv + 1) % 3; save(); nouvellePartie(); });
+
+  /* ======================= VOIX ======================= */
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (SR) {
     var mic = $("#micBtn"), rec = null; mic.hidden = false;
     mic.addEventListener("click", function () {
       if (rec) { rec.stop(); return; }
       rec = new SR(); rec.lang = "fr-FR"; rec.continuous = true; rec.interimResults = false;
-      rec.onresult = function (e) {
-        for (var i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) {
-          var t = e.results[i][0].transcript.trim(); if (t) { dump.value += (dump.value && !/\n$/.test(dump.value) ? "\n" : "") + t; S.draft = dump.value; save(); }
-        }
-      };
+      rec.onresult = function (e) { for (var i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) { var t = e.results[i][0].transcript.trim(); if (t) { dump.value += (dump.value && !/\s$/.test(dump.value) ? " " : "") + t; S.draft = dump.value; save(); grow(); } } };
       rec.onend = function () { rec = null; mic.classList.remove("on"); mic.setAttribute("aria-label", "Parler au lieu d'écrire"); };
-      rec.onerror = function (e) { if (e.error === "not-allowed") toast("Autorise le micro pour parler à l'appli."); };
-      try { rec.start(); mic.classList.add("on"); mic.setAttribute("aria-label", "Arrêter d'écouter"); toast("Je t'écoute. Parle librement."); } catch (e) { rec = null; }
+      rec.onerror = function (e) { if (e.error === "not-allowed") toast("Autorise le micro pour parler à l'assistant."); };
+      try { rec.start(); mic.classList.add("on"); mic.setAttribute("aria-label", "Arrêter d'écouter"); toast("Je t'écoute. Touche le micro pour arrêter."); } catch (e) { rec = null; }
     });
   }
 
-  /* ---------- iPhone et installation ---------- */
+  /* ======================= iPhone et installation ======================= */
   var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
   if (ios && !S.iosHide) $("#iosBar").hidden = false;
   $("#iosClose").addEventListener("click", function () { $("#iosBar").hidden = true; S.iosHide = true; save(); });
@@ -328,20 +694,25 @@
   $("#installBtn").addEventListener("click", function () { if (!promptEv) return; promptEv.prompt(); promptEv = null; $("#installBtn").hidden = true; });
   if (!ios && "serviceWorker" in navigator) window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
 
-  /* ---------- rendu ---------- */
+  /* ======================= rendu ======================= */
+  function rappelJour() {
+    var k = ymd(new Date()); if (S.rapDay === k) return;
+    var n = vivants().filter(function (i) { return !i.done && i.due && diff(i.due) === 0; }).length;
+    if (n) { S.rapDay = k; save(); setTimeout(function () { toast(n > 1 ? n + " choses à ne pas oublier aujourd'hui. Regarde l'Agenda." : "1 chose à ne pas oublier aujourd'hui. Regarde l'Agenda."); }, 900); }
+  }
   function render() {
-    if (S.boxUntil && Date.now() >= S.boxUntil) openBox(true);
-    if (cur === "vider") renderChat();
-    if (cur === "range") renderRange();
-    if (cur === "jour") renderJour();
-    if (cur === "boite") renderBox();
+    if (cur === "assistant") renderChat();
+    if (cur === "hist") renderHist();
+    if (cur === "agenda") renderAgenda();
+    if (cur === "taches") renderTaches();
+    if (cur === "memoire") renderMemoire();
+    if (cur === "moi") renderMoi();
+    if (cur === "morpion" && !G.length) nouvellePartie();
     if (cur !== "respirer" && timer) stop();
   }
-  (function () {
-    var k = key(new Date()); if (S.rapDay === k) return;
-    var n = S.items.filter(function (i) { return !i.done && i.due && diffDays(i.due) === 0 && i.tas === "faire"; }).length;
-    if (n) { S.rapDay = k; save(); setTimeout(function () { toast(n > 1 ? n + " choses à ne pas oublier aujourd'hui." : "1 chose à ne pas oublier aujourd'hui."); }, 600); }
-  })();
-  var start0 = (location.hash || "").slice(1);
-  go(["vider", "range", "jour", "boite", "respirer"].indexOf(start0) >= 0 ? start0 : (S.items.some(function (i) { return !i.done; }) ? "jour" : "vider"), false);
+  save(); renderEsp(); grow();
+  var h0 = (location.hash || "").slice(1);
+  go(["assistant", "agenda", "taches", "memoire", "moi", "respirer", "morpion", "hist"].indexOf(h0) >= 0 ? h0 : "assistant", false);
+  rappelJour();
+  if (S.tok) sync();
 })();
