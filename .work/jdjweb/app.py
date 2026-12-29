@@ -163,7 +163,8 @@ def main(dest):
         rel = os.path.relpath(f, dest)
         if rel in ('index.html', 'en/index.html', '404.html'): continue
         t = open(f, encoding='utf-8').read()
-        if 'jdj-badge' not in t: continue
+        mini = rel.replace(os.sep, '/').split('/')[0] in ('jetboxmail', 'qrcodepanda', 'dailyblocks') and 'location.replace' not in t[:900] and '/d/' not in '/' + rel.replace(os.sep, '/')   # mini-sites des applis (29 déc 2026)
+        if 'jdj-badge' not in t and not mini: continue
         t = re.sub(r'<!--jdj-top-->.*?<!--/jdj-top-->', '', t, flags=re.S)
         m = rx_body.search(t)
         if not m: continue
