@@ -64,7 +64,7 @@
     return s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
   }
   function parse(text) {
-    return text.split(/\n|;|(?<=[.!?])\s+/).map(function (x) { return x.trim(); }).filter(function (x) { return x.length > 1; }).slice(0, 80);
+    return text.replace(/([.!?])\s+/g, "$1\n").split(/\n|;/).map(function (x) { return x.trim(); }).filter(function (x) { return x.length > 1; }).slice(0, 80);
   }
 
   /* ---------- navigation ---------- */
