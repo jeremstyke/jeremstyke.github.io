@@ -37,8 +37,7 @@ def fix_root(root, slug):
 # 28 déc 2026 (Jeremy) : pastille JDJWeb ; au survol (ou au clavier), un panneau montre toutes les applis et tous les sites.
 J = HOST + PRE   # adresse de base des sites JDJWeb
 APPS_B = [('cvlibre', 'CVLibre'), ('quioffreaqui', 'Qui offre à qui'), ('qrcodepanda', 'QR Code Panda'), ('jetboxmail', 'Jetbox Mail'), ('dailyblocks', 'Daily Blocks')]
-SITES_B = [('CVLibre', 'https://cvlibre.com/', 'cvlibre'), ('Qui offre à qui', 'https://qui-offre-a-qui.fr/', 'qoaq'),
-           ('QR Code Panda', J + '/qrcodepanda/', 'qr'), ('Jetbox Mail', J + '/jetboxmail/', 'jetbox')]   # 29 déc 2026 : sites fermés retirés
+SITES_B = [('CVLibre', 'https://cvlibre.com/', 'cvlibre'), ('Qui offre à qui', 'https://qui-offre-a-qui.fr/', 'qoaq')]   # 29 déc 2026 : seuls outils web restants   # 29 déc 2026 : sites fermés retirés
 CSS_B = ('<style>.jdj-badge{position:relative;display:flex;justify-content:center;padding:22px 16px 18px;font:400 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif}'
  '.jdj-badge *{box-sizing:border-box}'
  '.jdj-pill{display:inline-flex;align-items:center;gap:8px;background:#14161B;color:#fff!important;text-decoration:none!important;font:700 13px/1 system-ui,-apple-system,sans-serif;padding:9px 14px 9px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,22,27,.18)}'
@@ -54,8 +53,8 @@ CSS_B = ('<style>.jdj-badge{position:relative;display:flex;justify-content:cente
  '@media (max-width:520px){.jdj-ga{grid-template-columns:repeat(3,1fr)}.jdj-gs{grid-template-columns:repeat(2,1fr)}}'
  '@media (prefers-reduced-motion:reduce){.jdj-pop{transition:none}}</style>')
 def badge(en=False):
-    tx = ('Applis iPhone et iPad', 'Sites', 'Tout voir sur JDJWeb', 'JDJWeb : toutes nos applis et nos sites', '/', '/apps/') if not en else \
-         ('iPhone and iPad apps', 'Websites', 'See everything on JDJWeb', 'JDJWeb: all our apps and websites', '/en/', '/apps/en/')
+    tx = ('Applis iPhone et iPad', 'Outils web', 'Tout voir sur JDJWeb', 'JDJWeb : toutes nos applis et nos outils web', '/', '/apps/') if not en else \
+         ('iPhone and iPad apps', 'Web tools', 'See everything on JDJWeb', 'JDJWeb: all our apps and web tools', '/en/', '/apps/en/')
     apps = ''.join('<li><a href="%s%s%s/"><img src="%s/apps/%s/icon-96.png" alt="" loading="lazy" width="44" height="44">%s</a></li>' % (GH, tx[5], s, GH, s, n) for s, n in APPS_B)
     sites = ''.join('<li><a href="%s"><img src="%s/jdjweb/logos/%s.png" alt="" loading="lazy" width="28" height="28">%s</a></li>' % (u, GH, l, n) for n, u, l in SITES_B)
     return ('<div class="jdj-badge">' + CSS_B +
