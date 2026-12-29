@@ -12,16 +12,14 @@ LEGAL = {'fr': 'https://jeremstyke.github.io/apps/qrcodepanda/', 'en': 'https://
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'qrpanda-src')
 GARDER_DOSSIERS = {'guides', 'img', 'og', 'ph', 'assets', 'vendor', 'logos', 'art', 'en'}
 GARDER_EN = {'guides'}
-# 29 déc 2026 (Jeremy : « je veux plus le voir ») : plus rien sur les QR codes dynamiques (l'appli n'en fait pas). Pages
-# qr-code-dynamique/ et dynamic-qr-code/ renvoyées vers l'accueil, guides bâtis dessus retirés, liens et phrases enlevés.
-GUIDES_RETIRES = {'alternative-qr-code-generator', 'alternative-qr-code-monkey', 'qr-code-canva', 'qr-code-ne-marche-plus',
-                  'qr-code-generator-alternative', 'qr-code-monkey-alternative', 'canva-qr-code', 'qr-code-not-working'}
+# 29 déc 2026 (Jeremy, 23h59) : les guides gardent tout leur contenu sur les QR codes dynamiques (il les ajoutera plus tard
+# dans l'appli). Seule la page web qr-code-dynamique/ (et dynamic-qr-code/) part vers l'accueil : ses liens deviennent du texte
+# simple et elle sort des menus.
+GUIDES_RETIRES = set()
 DYN = r'(?:qr-code-dynamique|dynamic-qr-code)'
 def sans_dyn(t):
-    t = re.sub(r'<li(?:\s[^>]*)?>(?:(?!</li>).)*?' + DYN + r'(?:(?!</li>).)*?</li>', '', t, flags=re.S)
-    t = re.sub(r'<li(?:\s[^>]*)?>(?:(?!</li>).)*?/guides/(?:%s)/(?:(?!</li>).)*?</li>' % '|'.join(GUIDES_RETIRES), '', t, flags=re.S)
-    t = re.sub(r'\s*(?:[^.>\s][^.>]*)?<a [^>]*href="[^"]*' + DYN + r'/?"[^>]*>[^<]*</a>[^.<]*\.', '', t)
-    t = re.sub(r'<a [^>]*href="[^"]*/guides/(?:%s)/"[^>]*>(.*?)</a>' % '|'.join(GUIDES_RETIRES), r'\1', t, flags=re.S)
+    t = re.sub(r'<li(?:\s[^>]*)?>\s*<a [^>]*href="[^"]*' + DYN + r'/?"[^>]*>(?:(?!</li>).)*?</li>', '', t, flags=re.S)
+    t = re.sub(r'<a [^>]*href="[^"]*' + DYN + r'/?(?:[?#][^"]*)?"[^>]*>(.*?)</a>', r'\1', t, flags=re.S)
     return t
 
 APPLE = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.6zM14.1 5.6c.6-.8 1.1-1.8 1-2.9-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3z"/></svg>')
