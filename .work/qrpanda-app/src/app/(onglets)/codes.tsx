@@ -1,14 +1,14 @@
 // Liste des QR codes enregistrés sur l'appareil.
 import React, { useEffect, useState } from "react";
-import { FlatList, View, Text, Pressable, Linking } from "react-native";
+import { FlatList, View, Text, Pressable, Linking, Alert } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
-import * as StoreReview from "expo-store-review";
+import Constants from "expo-constants";
 import QR from "../../composants/QR";
 import { Bouton, s, I } from "../../composants/ui";
 import { t, LANGUE, Cle } from "../../lib/i18n";
 import { C } from "../../lib/theme";
-import { choixPubDisponibles, ouvrirChoixPub } from "../../lib/pub";
+import { choixPubDisponibles, ouvrirChoixPub, etatPub } from "../../lib/pub";
 import { codes, abonner, Code, contenu, resume } from "../../lib/qr";
 
 export default function MesCodes() {
@@ -16,8 +16,8 @@ export default function MesCodes() {
   useEffect(() => { const f = () => codes().then(setL); f(); return abonner(f); }, []);
   const pied = (
     <View style={{ paddingTop: 10, gap: 10, alignItems: "center" }}>
-      <Text style={{ color: C.bleu, fontWeight: "700" }} onPress={() => StoreReview.requestReview().catch(() => {})}>⭐ {t("noterApp")}</Text>
       <Text style={{ color: C.doux, fontSize: 13 }} onPress={() => Linking.openURL(LANGUE === "fr" ? "https://qrcodegratuit.org/confidentialite/?src=app" : "https://qrcodegratuit.org/en/privacy/?src=app")}>{t("confidentialite")}</Text>
+      <Text style={{ color: C.doux, fontSize: 12 }} onLongPress={() => Alert.alert("Pub", etatPub())}>QR Code Panda {Constants.expoConfig?.version}</Text>
       {choixPubDisponibles() ? <Text style={{ color: C.doux, fontSize: 13 }} onPress={ouvrirChoixPub}>{t("choixPub")}</Text> : null}
     </View>
   );

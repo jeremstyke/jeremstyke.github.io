@@ -18,6 +18,10 @@ export const ADMOB = {
 };
 
 let pret = false, choixPossibles = false;
+// Diagnostic (29 déc 2026) : appui long sur la version en bas de « Mes codes » pour voir où en est la pub.
+const journal: string[] = [];
+const note = (m: string) => { journal.push(new Date().toLocaleTimeString() + " " + m); if (journal.length > 12) journal.shift(); };
+export const etatPub = () => (pret ? "Pub prête" : "Pub pas prête") + "\n" + journal.join("\n");
 // La bannière est-elle affichée en bas ? (la barre d'onglets se colle alors dessus, sans la marge du bas de l'écran)
 let banVisible = false;
 const abonnesBan = new Set<(v: boolean) => void>();
@@ -43,15 +47,22 @@ export function demarrerPub() {
         if (t.status === "undetermined") await requestTrackingPermissionsAsync();
       } catch {}
     }
+    // 2) Consentement Google. S'il échoue, on regarde quand même si Google autorise la pub (réponse gardée d'une ouverture précédente).
     try {
       const info = await AdsConsent.gatherConsent();
       choixPossibles = info.privacyOptionsRequirementStatus === AdsConsentPrivacyOptionsRequirementStatus.REQUIRED;
-      const ok = (await AdsConsent.getConsentInfo()).canRequestAds;
-      if (!ok) return;
+      note("consentement : " + info.status);
+    } catch (e: any) { note("consentement erreur : " + (e?.message || e)); }
+    let ok = false;
+    try { ok = (await AdsConsent.getConsentInfo()).canRequestAds; } catch (e: any) { note("info erreur : " + (e?.message || e)); }
+    note("pub autorisée : " + ok);
+    if (!ok) return;
+    try {
       await mobileAds().initialize();
       pret = true; abonnes.forEach((f) => f(true));
+      note("AdMob démarré");
       chargerInter();
-    } catch { /* pas de pub, l'appli marche normalement */ }
+    } catch (e: any) { note("AdMob erreur : " + (e?.message || e)); }
   })();
   return demarre;
 }
@@ -65,13 +76,15 @@ export function BannierePub() {
   const ins = useSafeAreaInsets();
   const [ok, setOk] = useState(pret);
   const [vide, setVide] = useState(false);
+  const [essai, setEssai] = useState(0);
+  useEffect(() => { if (!vide) return; const t = setTimeout(() => { setVide(false); setEssai((n) => n + 1); }, 60000); return () => clearTimeout(t); }, [vide]);
   useEffect(() => { abonnes.add(setOk); demarrerPub(); return () => { abonnes.delete(setOk); }; }, []);
   const cache = !ok || chemin === "/scanner" || chemin === "/creer" || chemin.startsWith("/creer");
   useEffect(() => { setBan(!cache && !vide); }, [cache, vide]);
   if (cache) return null;
   return (
     <View style={{ backgroundColor: C.blanc, paddingBottom: ins.bottom, alignItems: "center", display: vide ? "none" : "flex" }}>
-      <BannerAd unitId={ADMOB.banniere} size={BannerAdSize.ANCHORED_ADAPTIVE_BANNER} onAdFailedToLoad={() => setVide(true)} onAdLoaded={() => setVide(false)} />
+      <BannerAd key={essai} unitId={ADMOB.banniere} size={BannerAdSize.ANCHORED_ADAPTIVE_BANNER} onAdFailedToLoad={(e: any) => { note("bannière : " + (e?.code || e?.message || "échec")); setVide(true); }} onAdLoaded={() => { note("bannière affichée"); setVide(false); }} />
     </View>
   );
 }
@@ -84,7 +97,7 @@ function chargerInter() {
     if (!inter) {
       inter = InterstitialAd.createForAdRequest(ADMOB.interstitiel);
       inter.addAdEventListener(AdEventType.LOADED, () => { interPret = true; });
-      inter.addAdEventListener(AdEventType.ERROR, () => { interPret = false; const f = finInter; finInter = null; f?.(); setTimeout(chargerInter, 60000); });
+      inter.addAdEventListener(AdEventType.ERROR, (e: any) => { note("interstitiel : " + (e?.code || e?.message || "échec")); interPret = false; const f = finInter; finInter = null; f?.(); setTimeout(chargerInter, 60000); });
       inter.addAdEventListener(AdEventType.CLOSED, () => { interPret = false; const f = finInter; finInter = null; f?.(); chargerInter(); });
     }
     inter.load();
