@@ -12,7 +12,7 @@
   var S = load();
 
   function load() {
-    var d = { items: [], projets: [], chat: [], conv: "", convs: [], tok: "", user: null, since: "", lastPush: 0, dev: "", esp: "perso", web: true, n: 0, iosHide: false, draft: "", morpion: { v: 0, d: 0, n: 0, niv: 1 }, jb: "", rapDay: "" };
+    var d = { items: [], projets: [], chat: [], conv: "", convs: [], tok: "", user: null, since: "", lastPush: 0, dev: "", esp: "perso", web: true, n: 0, iosHide: false, draft: "", morpion: { v: 0, d: 0, n: 0, niv: 1 }, jb: "", rapDay: "", parties: {} };
     try {
       var j = JSON.parse(localStorage.getItem(KEY) || "null");
       if (j) { for (var k in d) if (!(k in j)) j[k] = d[k]; return j; }
@@ -171,7 +171,7 @@
     var got = (m.got || []).map(byId).filter(function (i) { return i && !i.deleted; });
     if (got.length) h += '<div class="got"><p>J\'ai rangé pour toi :</p><ul>' + got.map(function (i) {
       return '<li><i style="background:' + (COUL[i.tas] || "#C9B8F0") + '"></i><span>' + esc(i.txt) + "<small>" + esc(i.due ? dLab(i.due, i.heure) : (GNOM[i.genre] || "") + " · " + i.cat) + (i.certain ? "" : " · à confirmer") + "</small></span>" +
-        (i.due ? '<a class="cal" href="' + ics(i) + '" download="rappel.ics">' + ICAL + "Agenda</a>" : "") + "</li>";
+        (i.due ? '<button type="button" class="cal" data-cal="' + esc(i.id) + '">' + ICAL + "Agenda</button>" : "") + "</li>";
     }).join("") + "</ul></div>";
     if (CARTE_TXT[m.outil]) h += carteHtml(m.outil);
     else if (m.outil === "qr" && m.param) h += qrHtml(k, m.param);
@@ -361,7 +361,7 @@
 
   /* ---------- outils ouverts dans la discussion ---------- */
   function outilHtml(o) {
-    if (o === "morpion") return '<div class="outil"><p class="ot">Une petite partie ?</p><button type="button" class="btn ghost" data-go="morpion">Jouer au morpion</button></div>';
+    if (o === "morpion") return '<div class="outil"><p class="ot">Une petite partie de morpion ?</p><div class="row2"><button type="button" class="btn ghost" data-go="morpion">Contre l\'ordi</button><button type="button" class="btn main" data-ami="1">Avec un ami</button></div></div>';
     if (o === "respirer") return '<div class="outil"><p class="ot">On souffle une minute ensemble.</p><button type="button" class="btn ghost" data-go="respirer">Respirer</button></div>';
     if (o === "tirage") return '<div class="outil"><p class="ot">Tirage au sort de cadeaux</p><p class="ap">Ajoute les participants, chacun reçoit par e-mail la personne à qui il offre. Gratuit.</p><a class="btn ghost" href="https://qui-offre-a-qui.fr/?src=videtatete" target="_blank" rel="noopener">Faire le tirage sur Qui offre à qui</a></div>';
     if (o === "position") return '<div class="outil"><p class="ot">Ta position</p><p class="ap">Pour trouver ce qu\'il y a près de toi. Elle sert juste pour ce message.</p><button type="button" class="btn ghost" id="posBtn">Partager ma position</button></div>';
@@ -470,8 +470,64 @@
   }
   chat.addEventListener("click", function (e) { var b = e.target.closest("[data-qz]"); if (!b) return; var box = b.closest("[data-quiz]"); quizClic(+box.dataset.quiz, b.dataset.qz); });
 
+
+  /* ---------- morpion entre amis : une partie partagée par lien, tour par tour ---------- */
+  if (!S.parties) S.parties = {};
+  var partieId = "", partieT = null, partieEtat = null;
+  function lienPartie(id) { return BASE + "#m=" + id; }
+  function creerPartie() {
+    if (!S.tok) return besoinCompte("jouer avec tes amis");
+    call("partie_creer", {}).then(function (j) {
+      if (!j.cle) return toast("Impossible de créer la partie. Réessaie.");
+      S.parties[j.partie.id] = j.cle; save();
+      ouvrirPartie(j.partie.id);
+      envoyerLien(lienPartie(j.partie.id), "Viens jouer au morpion avec moi !");
+    });
+  }
+  document.addEventListener("click", function (e) { if (e.target.closest("[data-ami]")) creerPartie(); });
+  $("#mAmi").addEventListener("click", creerPartie);
+  function ouvrirPartie(id) { partieId = id; partieEtat = null; history.replaceState(null, "", "#m=" + id); go("partie", false); chargePartie(); clearInterval(partieT); partieT = setInterval(function () { if (cur !== "partie") { clearInterval(partieT); return; } if (!document.hidden) chargePartie(); }, 2000); }
+  function chargePartie() { call("partie", { id: partieId, cle: S.parties[partieId] || "" }).then(function (j) { if (j.partie) dessinePartie(j.partie); else $("#pStatut").textContent = "Cette partie n'existe plus."; }); }
+  function dessinePartie(p) {
+    var avant = partieEtat; partieEtat = p;
+    var moi = p.moi, attente = !p.nom_x;
+    $("#pNoms").textContent = (p.nom_o || "Joueur 1") + " (rond) contre " + (p.nom_x || "?") + " (croix)";
+    $("#pRejoindre").hidden = !(attente && !moi);
+    $("#pInviter").hidden = !(moi === "o" && attente) && !(moi && !attente && false);
+    var st;
+    if (attente) st = moi ? "En attente de ton ami... Envoie-lui le lien." : "Écris ton prénom pour rejoindre la partie.";
+    else if (p.gagnant === "=") st = "Match nul !";
+    else if (p.gagnant) st = p.gagnant === moi ? "Tu as gagné !" : moi ? "Ton ami a gagné." : (p.gagnant === "o" ? p.nom_o : p.nom_x) + " a gagné.";
+    else st = !moi ? "Partie en cours." : p.tour === moi ? "À toi de jouer." : "Au tour de ton ami...";
+    $("#pStatut").textContent = st;
+    var ligne = p.ligne ? p.ligne.split("").map(Number) : [];
+    $("#pGrille").innerHTML = p.grille.split("").map(function (v, i) {
+      var libre = v === "." && moi && p.tour === moi && !p.gagnant && !attente;
+      return '<button type="button" class="case' + (ligne.indexOf(i) >= 0 ? " gagne" : "") + '" data-pc="' + i + '" aria-label="Case ' + (i + 1) + (v === "o" ? ", rond" : v === "x" ? ", croix" : ", vide") + '"' + (libre ? "" : " disabled") + ">" + (v === "o" ? '<span class="o"></span>' : v === "x" ? '<span class="xx"></span>' : "") + "</button>";
+    }).join("");
+    $("#pScore").textContent = attente ? "" : (p.nom_o || "Joueur 1") + " " + p.score_o + " · " + (p.nom_x || "Joueur 2") + " " + p.score_x + " · Nuls " + p.nuls;
+    $("#pRevanche").hidden = !(p.gagnant && moi);
+    if (avant && avant.grille !== p.grille && moi && p.tour === moi && !p.gagnant) buzz();
+  }
+  $("#pGrille").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-pc]"); if (!b || b.disabled) return;
+    b.disabled = true;
+    call("partie_jouer", { id: partieId, cle: S.parties[partieId], case: +b.dataset.pc }).then(function (j) { if (j.partie) dessinePartie(j.partie); });
+  });
+  $("#pJoin").addEventListener("click", function () {
+    var nom = $("#pNomAmi").value.trim(); if (!nom) { toast("Écris ton prénom."); return; }
+    call("partie_rejoindre", { id: partieId, nom: nom }).then(function (j) {
+      if (j.error === "pleine") return toast("Cette partie a déjà deux joueurs.");
+      if (!j.cle) return toast("Impossible de rejoindre. Réessaie.");
+      S.parties[partieId] = j.cle; save(); dessinePartie(j.partie); toast("C'est parti ! Ton ami commence.");
+    });
+  });
+  $("#pRevanche").addEventListener("click", function () { call("partie_revanche", { id: partieId, cle: S.parties[partieId] }).then(function (j) { if (j.partie) dessinePartie(j.partie); }); });
+  $("#pInviter").addEventListener("click", function () { envoyerLien(lienPartie(partieId), "Viens jouer au morpion avec moi !"); });
+
   /* ---------- lien reçu d'un ami : partage ou défi ---------- */
   function ouvrirLien() {
+    var mm = location.hash.match(/^#m=([a-f0-9]{6,20})$/); if (mm) { if (partieId !== mm[1] || cur !== "partie") ouvrirPartie(mm[1]); return true; }
     var m = location.hash.match(/^#(p|j)=([a-f0-9]{6,20})$/); if (!m) return false;
     go("partage", false);
     var corps = $("#partageCorps"); corps.innerHTML = '<p class="empty">Chargement...</p>';
@@ -505,6 +561,68 @@
     return true;
   }
   $("#invitGo").addEventListener("click", function () { history.replaceState(null, "", location.pathname); go("assistant"); });
+
+
+  /* ---------- bouton + : tout ce que l'assistant sait faire ---------- */
+  var PROPS = [
+    ["📎", "Joindre un document ou une photo", "pj"],
+    ["🎁", "Trouve-moi un cadeau", "Aide-moi à trouver un cadeau. Pour qui : "],
+    ["📄", "Fais-moi un CV", "Fais-moi un CV. Le poste que je vise : "],
+    ["💼", "Trouve-moi un emploi", "Trouve-moi des offres d'emploi. Métier et ville : "],
+    ["🎮", "Morpion avec un ami", "ami"],
+    ["🧠", "Un quiz pour mes amis", "Crée un quiz de 8 questions pour jouer avec mes amis sur le thème : "],
+    ["✉️", "Écris une lettre ou un mail", "Écris une lettre pour "],
+    ["🎨", "Crée un logo ou une image", "Crée un logo pour "],
+    ["🔳", "Crée un QR code", "Crée un joli QR code pour ce lien : "],
+    ["🍽️", "Un resto près de moi", "Trouve-moi un bon resto près de moi"],
+    ["📅", "Organise ma semaine", "Organise ma semaine à partir de ce que je dois faire"],
+    ["😮‍💨", "Je suis débordé", "Je suis débordé, aide-moi à faire le tri"],
+    ["💡", "Clarifier une idée de business", "Aide-moi à clarifier mon idée de business : "],
+    ["🛒", "Liste de courses et menus", "Fais-moi les menus de la semaine et la liste de courses"],
+    ["📮", "Mail jetable", "J'ai besoin d'une adresse mail jetable"],
+    ["🎲", "Tirage au sort de cadeaux", "Je veux faire un tirage au sort de cadeaux (Père Noël secret)"],
+    ["🌿", "Respirer un moment", "J'ai besoin de souffler un peu"],
+    ["✅", "Mes tâches", "carte:taches"],
+    ["🗓️", "Mon agenda", "carte:agenda"],
+    ["🗂️", "Ma mémoire", "carte:memoire"]
+  ];
+  $("#props").innerHTML = PROPS.map(function (p, i) { return '<button type="button" class="prop" data-prop="' + i + '"><span aria-hidden="true">' + p[0] + "</span>" + esc(p[1]) + "</button>"; }).join("");
+  function fermeFeuille() { $("#feuille").hidden = true; $("#plusBtn").setAttribute("aria-expanded", "false"); $("#plusBtn").classList.remove("on"); }
+  $("#plusBtn").addEventListener("click", function () { var o = $("#feuille").hidden; $("#feuille").hidden = !o; this.setAttribute("aria-expanded", o ? "true" : "false"); this.classList.toggle("on", o); });
+  $("#props").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-prop]"); if (!b) return;
+    var a = PROPS[+b.dataset.prop][2]; fermeFeuille();
+    if (a === "pj") { $("#pjInput").click(); return; }
+    if (a === "ami") { creerPartie(); return; }
+    if (a.indexOf("carte:") === 0) { montrerCarte(a.slice(6)); return; }
+    if (/[:]\s*$|pour $/.test(a)) { dump.value = a; S.draft = a; grow(); dump.focus(); dump.setSelectionRange(a.length, a.length); return; }
+    dump.value = a; send();
+  });
+  document.addEventListener("click", function (e) { if (!$("#feuille").hidden && !e.target.closest("#feuille") && !e.target.closest("#plusBtn")) fermeFeuille(); });
+
+  /* ---------- ajouter un rendez-vous à son agenda (iPhone, Google, Outlook) ---------- */
+  function gDate(i) { var d = i.due.replace(/-/g, ""); if (!i.heure) { var n = fromYmd(i.due); n.setDate(n.getDate() + 1); return d + "/" + ymd(n).replace(/-/g, ""); } var h = i.heure.replace(":", ""), f = new Date(fromYmd(i.due).getTime()); var p = i.heure.split(":"); f.setHours(+p[0] + 1, +p[1]); return d + "T" + h + "00/" + ymd(f).replace(/-/g, "") + "T" + pad(f.getHours()) + pad(f.getMinutes()) + "00"; }
+  function menuAgenda(id, ancre) {
+    var i = byId(id); if (!i || !i.due) return;
+    var old = $(".calmenu"); if (old) { old.remove(); if (old.dataset.id === id) return; }
+    var g = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(i.txt) + "&dates=" + gDate(i) + "&ctz=Europe/Paris&details=" + encodeURIComponent((i.details || "") + "\nRappel de Vide ta tête");
+    var st = fromYmd(i.due); if (i.heure) { var p = i.heure.split(":"); st.setHours(+p[0], +p[1]); }
+    var o = "https://outlook.live.com/calendar/0/deeplink/compose?subject=" + encodeURIComponent(i.txt) + "&startdt=" + encodeURIComponent(i.heure ? st.toISOString() : i.due) + (i.heure ? "&enddt=" + encodeURIComponent(new Date(st.getTime() + 3600000).toISOString()) : "&allday=true");
+    var box = document.createElement("div"); box.className = "calmenu"; box.dataset.id = id;
+    box.innerHTML = '<a href="' + ics(i) + '" download="rappel.ics">iPhone, iPad, Mac</a><a href="' + g + '" target="_blank" rel="noopener">Google Agenda</a><a href="' + o + '" target="_blank" rel="noopener">Outlook</a>' + (S.tok ? '<button type="button" data-go="moi">Tout synchroniser automatiquement</button>' : "");
+    ancre.closest("li").after(box);
+  }
+  chat.addEventListener("click", function (e) { var a = e.target.closest("[data-cal]"); if (!a) return; e.preventDefault(); e.stopPropagation(); menuAgenda(a.dataset.cal, a); });
+  function lienAgenda() {
+    call("agenda_lien").then(function (j) {
+      if (!j.url) return;
+      var https = j.url, webcal = https.replace(/^https:/, "webcal:");
+      $("#calApple").href = webcal;
+      $("#calGoogle").href = "https://calendar.google.com/calendar/r?cid=" + encodeURIComponent(webcal);
+      $("#calOutlook").href = "https://outlook.live.com/calendar/0/addfromweb?url=" + encodeURIComponent(https) + "&name=" + encodeURIComponent("Vide ta tête");
+      $("#calCopie").onclick = function () { try { navigator.clipboard.writeText(https); toast("Lien de ton agenda copié."); } catch (x) { prompt("Copie ce lien :", https); } };
+    });
+  }
 
   /* ---------- historique des discussions (avec compte) ---------- */
   function renderHist() {
@@ -566,7 +684,7 @@
   function ligne(i, avecDate) {
     var lab = [avecDate === true && i.due ? dLab(i.due, i.heure) : i.heure ? hLab(i.heure) : "", GNOM[i.genre] && i.genre !== "tache" ? GNOM[i.genre] : "", i.priorite === 1 ? "Urgent" : "", i.certain ? "" : "À confirmer"].filter(Boolean).join(" · ");
     return '<li class="it" data-id="' + esc(i.id) + '"><button type="button" class="rond' + (i.done ? " fait" : "") + '" data-a="ok" aria-label="' + (i.done ? "Remettre à faire" : "Fait") + " : " + esc(i.txt) + '">' + IOK + '</button><span class="t"><b>' + esc(i.txt) + "</b>" + (lab ? "<small>" + esc(lab) + "</small>" : "") + (i.details ? '<small class="det">' + esc(i.details) + "</small>" : "") + '</span><span class="acts">' +
-      (i.due ? '<a class="ib" href="' + ics(i) + '" download="rappel.ics" aria-label="Ajouter à mon agenda">' + ICAL + "</a>" : "") + '<button type="button" class="ib" data-a="x" aria-label="Supprimer">' + IX + "</button></span></li>";
+      (i.due ? '<button type="button" class="ib" data-cal="' + esc(i.id) + '" aria-label="Ajouter à mon agenda">' + ICAL + "</button>" : "") + '<button type="button" class="ib" data-a="x" aria-label="Supprimer">' + IX + "</button></span></li>";
   }
   function actionLigne(e) {
     var b = e.target.closest("[data-a]"); if (!b) return;
@@ -717,16 +835,16 @@
   var moiInfo = null;
   function renderMoi() {
     var on = !!S.tok;
-    $("#compteOff").hidden = on; $("#compteOn").hidden = !on; $("#donneesCompte").hidden = !on; $("#santeLigne").hidden = !on; $("#mesCats").hidden = !on;
+    $("#compteOff").hidden = on; $("#compteOn").hidden = !on; $("#agendaSync").hidden = !on; $("#syncBtn").hidden = !on; $("#sessBtn").hidden = !on; if (on) lienAgenda(); $("#donneesCompte").hidden = !on; $("#santeLigne").hidden = !on; $("#mesCats").hidden = !on;
     $("#webOk").checked = S.web !== false;
     if (!on) return;
     $("#compteInfo").textContent = (S.user && S.user.email) || "";
     call("moi").then(function (j) {
       if (!j.user) return; moiInfo = j; S.user = j.user; save();
       var lim = j.plan.msgs_jour, n = j.msgs_auj;
-      $("#compteInfo").textContent = j.user.email + " · formule " + (j.plan.nom || "Gratuit");
+      $("#compteInfo").textContent = j.user.email; $("#avatar").textContent = j.user.email.charAt(0).toUpperCase(); $("#aboNom").textContent = j.plan.nom || "Gratuit";
       $("#jauge").style.width = Math.min(100, Math.round(100 * n / lim)) + "%";
-      $("#compteQuota").textContent = n + " message" + (n > 1 ? "s" : "") + " sur " + lim + " aujourd'hui · " + j.memoire + " souvenir" + (j.memoire > 1 ? "s" : "") + " sur " + j.plan.memoire_max;
+      $("#compteQuota").textContent = n + "/" + lim + " messages aujourd'hui · " + j.memoire + " souvenir" + (j.memoire > 1 ? "s" : "");
       $("#santeOk").checked = !!j.user.consent_sante;
       var perso = (j.cats || []).slice(12);
       $("#catsPerso").innerHTML = perso.length ? perso.map(function (c) { return '<button type="button" class="chip" data-catdel="' + esc(c) + '">' + esc(c) + " ×</button>"; }).join("") : '<p class="fine gauche">Ajoute tes propres catégories : l\'assistant les utilisera.</p>';

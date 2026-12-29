@@ -52,7 +52,7 @@ FORMAT DE TA RÉPONSE (obligatoire) :
 2. Puis, à la toute fin, une ligne contenant seulement ### suivie d'un objet JSON (sans bloc de code) :
 {"type": "question|vidage|discussion", "sources": [numéros], "ranger": [{"txt": "quelques mots, à l'infinitif pour une tâche", "details": "précision utile ou null", "genre": "${GENRES.join("|")}", "cat": "une catégorie", "tas": "faire|tard|lacher", "date": "AAAA-MM-JJ ou null", "heure": "HH:MM ou null", "priorite": 1|2|3, "certain": true|false, "projet": "nom du projet ou null", "espace": "perso|pro"}], "projets": [{"nom": "...", "description": "...", "espace": "perso|pro"}], "choix": ["suite courte", "..."], "document": null, "outil": null, "param": null, "jeu": null, "aide": false, "sante": false}
 "document" : quand tu rédiges un texte qu'elle va envoyer ou imprimer (lettre, courrier, réponse à un mail, réclamation, attestation, devis, compte rendu, CV, contrat simple...), mets-le ici en entier et prêt à l'emploi : {"titre": "nom court du fichier", "contenu": "le texte complet, avec les lignes d'adresse, la date, l'objet, les paragraphes et la formule de politesse"}. Dans ta réponse, dis simplement que le document est prêt à télécharger, sans le recopier. Laisse [entre crochets] ce que tu ne sais pas (nom, adresse...). Sinon null. 
-"outil" : seulement quand elle le demande ou que ça l'aide vraiment, ouvre un outil directement dans la discussion : "mail_jetable" (adresse e-mail temporaire avec sa boîte de réception), "morpion" (partie de morpion pour se détendre), "respirer" (exercice de respiration guidé), "tirage" (tirage au sort de cadeaux avec Qui offre à qui), "position" (lui demander sa position pour trouver un lieu près d'elle), "qr" (créer un joli QR code : mets dans "param" le texte ou le lien à encoder), "image" (créer une image, un logo, une illustration : mets dans "param" une description très détaillée EN ANGLAIS de l'image à générer, style, couleurs, composition ; pour un logo : "minimal flat vector logo, ..., white background" ; jamais de personne réelle, de marque ou de personnage protégé), "quiz" (créer un mini-jeu quiz à jouer et à partager avec ses amis : mets dans "jeu" {"titre": "...", "questions": [{"q": "question", "choix": ["a", "b", "c", "d"], "bonne": index de la bonne réponse de 0 à 3}]} avec 5 à 10 questions). Sinon null.
+"outil" : seulement quand elle le demande ou que ça l'aide vraiment, ouvre un outil directement dans la discussion : "mail_jetable" (adresse e-mail temporaire avec sa boîte de réception), "morpion" (partie de morpion pour se détendre, seule contre l'ordi ou avec un ami grâce à un lien), "taches", "agenda", "memoire", "projets" (afficher sa liste de tâches, ses prochains rendez-vous et échéances, sa mémoire ou ses projets, par exemple quand elle demande « qu'est-ce que j'ai demain ? » ou « où en sont mes tâches ? »), "respirer" (exercice de respiration guidé), "tirage" (tirage au sort de cadeaux avec Qui offre à qui), "position" (lui demander sa position pour trouver un lieu près d'elle), "qr" (créer un joli QR code : mets dans "param" le texte ou le lien à encoder), "image" (créer une image, un logo, une illustration : mets dans "param" une description très détaillée EN ANGLAIS de l'image à générer, style, couleurs, composition ; pour un logo : "minimal flat vector logo, ..., white background" ; jamais de personne réelle, de marque ou de personnage protégé), "quiz" (créer un mini-jeu quiz à jouer et à partager avec ses amis : mets dans "jeu" {"titre": "...", "questions": [{"q": "question", "choix": ["a", "b", "c", "d"], "bonne": index de la bonne réponse de 0 à 3}]} avec 5 à 10 questions). Sinon null.
 Quand elle demande quelque chose qui n'existe pas encore comme outil (un tableau, une liste de courses, un budget, un planning, une checklist, un menu de la semaine...), crée-le toi-même dans ta réponse (liste, tableau en texte, étapes) et range ce qui doit l'être.
 "tas" : faire = à faire (tâches, rendez-vous), tard = idée ou projet pour plus tard, lacher = souci qui tourne en boucle. Les infos, notes, décisions et préférences vont dans "tard". Calcule la vraie date à partir d'aujourd'hui ("jeudi" = le prochain jeudi). priorite 1 = urgent, 3 = quand tu peux. "espace" : pro pour le travail, les clients, le business, ses sites et projets professionnels ; perso pour la vie privée, la famille, la maison. "projets" : seulement un nouveau projet qu'elle vient de mentionner et qui n'est pas déjà dans ses souvenirs.`;
 }
@@ -80,7 +80,7 @@ function propre(out: any, cats: string[], sante: boolean, esp = "") {
   const projets = (Array.isArray(out.projets) ? out.projets : []).slice(0, 3).map((p: any) => ({ nom: String(p.nom || "").slice(0, 80), description: p.description ? String(p.description).slice(0, 400) : null, espace: p.espace === "pro" ? "pro" : (esp || "perso") })).filter((p: any) => p.nom);
   const choix = (Array.isArray(out.choix) ? out.choix : []).slice(0, 4).map((c: any) => String(c).slice(0, 60)).filter(Boolean);
   const d = out.document && typeof out.document === "object" && out.document.contenu ? { titre: String(out.document.titre || "Document").slice(0, 80), contenu: String(out.document.contenu).slice(0, 15000) } : null;
-  const outil = ["mail_jetable", "morpion", "respirer", "tirage", "position", "qr", "image", "quiz"].includes(out.outil) ? out.outil : null;
+  const outil = ["mail_jetable", "morpion", "respirer", "tirage", "position", "qr", "image", "quiz", "taches", "agenda", "memoire", "projets"].includes(out.outil) ? out.outil : null;
   const param = out.param ? String(out.param).slice(0, 1500) : null;
   let jeu: any = null;
   if (out.jeu && Array.isArray(out.jeu.questions)) {
@@ -199,6 +199,47 @@ Deno.serve(async (req) => {
     const loc = (Array.isArray(b.items) ? b.items : []).slice(0, 500).map((i: any) => itemRow(u.id, i)).filter((i: any) => i.txt);
     if (loc.length) await sb.from("vtt_items").upsert(loc, { onConflict: "id", ignoreDuplicates: true });
     return R({ token: t, user: { email: u.email, plan: u.plan, consent_sante: u.consent_sante }, nouveau });
+  }
+
+  // ---------- morpion entre amis (sans compte pour l'ami invité) ----------
+  const LIGNES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+  const vuePartie = (p: any, cle = "") => ({ id: p.id, grille: p.grille, tour: p.tour, nom_o: p.nom_o, nom_x: p.nom_x, gagnant: p.gagnant, ligne: p.ligne, score_o: p.score_o, score_x: p.score_x, nuls: p.nuls, manche: p.manche, moi: cle && cle === p.cle_o ? "o" : cle && cle === p.cle_x ? "x" : null, maj: p.updated_at });
+  if (a === "partie") {
+    const { data: p } = await sb.from("vtt_parties").select("*").eq("id", String(b.id || "")).maybeSingle();
+    if (!p) return R({ error: "absent" }, 404);
+    return R({ partie: vuePartie(p, String(b.cle || "")) });
+  }
+  if (a === "partie_rejoindre") {
+    const nom = String(b.nom || "").trim().slice(0, 20);
+    if (!nom) return R({ error: "nom" }, 400);
+    const { data: p } = await sb.from("vtt_parties").select("*").eq("id", String(b.id || "")).maybeSingle();
+    if (!p) return R({ error: "absent" }, 404);
+    if (p.cle_x) return R({ error: "pleine" }, 409);
+    const cle = rnd(12);
+    const { data: n } = await sb.from("vtt_parties").update({ nom_x: nom, cle_x: cle, updated_at: new Date().toISOString() }).eq("id", p.id).is("cle_x", null).select().maybeSingle();
+    if (!n) return R({ error: "pleine" }, 409);
+    return R({ cle, partie: vuePartie(n, cle) });
+  }
+  if (a === "partie_jouer" || a === "partie_revanche") {
+    const { data: p } = await sb.from("vtt_parties").select("*").eq("id", String(b.id || "")).maybeSingle();
+    if (!p) return R({ error: "absent" }, 404);
+    const cle = String(b.cle || ""), moi = cle === p.cle_o ? "o" : cle === p.cle_x ? "x" : null;
+    if (!moi) return R({ error: "joueur" }, 403);
+    if (a === "partie_revanche") {
+      if (!p.gagnant) return R({ partie: vuePartie(p, cle) });
+      const { data: n } = await sb.from("vtt_parties").update({ grille: ".........", gagnant: null, ligne: null, tour: p.manche % 2 ? "x" : "o", manche: p.manche + 1, updated_at: new Date().toISOString() }).eq("id", p.id).eq("manche", p.manche).select().maybeSingle();
+      return R({ partie: vuePartie(n || p, cle) });
+    }
+    const c = Number(b.case);
+    if (p.gagnant || !p.cle_x || p.tour !== moi || !(c >= 0 && c < 9) || p.grille[c] !== ".") return R({ partie: vuePartie(p, cle) });
+    const g = p.grille.slice(0, c) + moi + p.grille.slice(c + 1);
+    let gagnant: string | null = null, ligne: string | null = null;
+    for (const l of LIGNES) if (g[l[0]] !== "." && g[l[0]] === g[l[1]] && g[l[1]] === g[l[2]]) { gagnant = g[l[0]]; ligne = l.join(""); }
+    if (!gagnant && !g.includes(".")) gagnant = "=";
+    const maj: any = { grille: g, tour: moi === "o" ? "x" : "o", gagnant, ligne, updated_at: new Date().toISOString() };
+    if (gagnant === "o") maj.score_o = p.score_o + 1; if (gagnant === "x") maj.score_x = p.score_x + 1; if (gagnant === "=") maj.nuls = p.nuls + 1;
+    const { data: n } = await sb.from("vtt_parties").update(maj).eq("id", p.id).eq("grille", p.grille).select().maybeSingle();
+    return R({ partie: vuePartie(n || p, cle) });
   }
 
   if (a === "partage") {
@@ -342,6 +383,17 @@ Deno.serve(async (req) => {
     const id = rnd(5);
     await sb.from("vtt_partages").insert({ id, user_id: u.id, titre: String(b.titre || "").slice(0, 100) || null, contenu });
     return R({ id });
+  }
+  if (a === "agenda_lien") {
+    let k = u.cle_agenda;
+    if (!k || b.nouveau) { k = rnd(16); await sb.from("vtt_users").update({ cle_agenda: k }).eq("id", u.id); await journal(u.id, "lien_agenda"); }
+    return R({ url: Deno.env.get("SUPABASE_URL") + "/functions/v1/vtt-agenda?k=" + k });
+  }
+  if (a === "partie_creer") {
+    const id = rnd(5), cle = rnd(12);
+    const nom = String(b.nom || "").trim().slice(0, 20) || u.email.split("@")[0].slice(0, 20);
+    const { data: p } = await sb.from("vtt_parties").insert({ id, user_id: u.id, nom_o: nom, cle_o: cle }).select().single();
+    return R({ cle, partie: vuePartie(p, cle) });
   }
   if (a === "jeu_creer") {
     const g = b.jeu || {};

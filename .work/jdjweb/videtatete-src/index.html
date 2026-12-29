@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=6">
+<link rel="stylesheet" href="app.css?v=9">
 </head>
 <body>
 <div class="app" id="app">
@@ -61,11 +61,15 @@
     <div class="pad chatpad">
       <div class="chat" id="chat" aria-live="polite"></div>
       <div class="compose">
+        <div class="feuille" id="feuille" hidden>
+          <p class="lab">Ce que je peux faire pour toi</p>
+          <div class="props" id="props"></div>
+        </div>
         <label class="sr" for="dump">Ton message</label>
         <textarea id="dump" rows="2" placeholder="Vide ta tête, je m'occupe du reste."></textarea>
         <div class="pj" id="pjBox" hidden><span id="pjNom"></span><button type="button" class="x2" id="pjX" aria-label="Retirer le document">×</button></div>
         <div class="row">
-          <label class="mic" for="pjInput" title="Joindre un document ou une photo"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6l7.9-7.9"/></svg><span class="sr">Joindre un document ou une photo</span></label>
+          <button type="button" class="mic plus" id="plusBtn" aria-label="Tout ce que je peux faire" aria-expanded="false"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
           <input type="file" id="pjInput" class="sr" accept="image/*,application/pdf">
           <button type="button" class="mic" id="micBtn" aria-label="Parler au lieu d'écrire" hidden>
             <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
@@ -164,60 +168,80 @@
 
   <!-- MOI -->
   <main class="view" id="v-moi" data-view="moi" hidden>
-    <div class="pad">
-      <button type="button" class="lien back" data-go="assistant">Retour</button>
-      <h1>Mon compte</h1>
-      <section class="carte" id="compteOff">
-        <h2>Ton compte</h2>
-        <p class="sub2">Avec un compte, l'assistant se souvient de tout (mémoire, projets, discussions) et tout est synchronisé entre ton téléphone et ton ordinateur. Sans compte, tout reste sur cet appareil.</p>
-        <div id="loginEtape1">
-          <label class="lab" for="loginEmail">Ton adresse e-mail</label>
-          <input id="loginEmail" type="email" autocomplete="email" inputmode="email" placeholder="toi@exemple.fr">
-          <button type="button" class="btn main" id="loginCode">Recevoir un code</button>
+    <div class="pad reglages-page">
+      <div class="barre-titre">
+        <button type="button" class="icone" data-go="assistant" aria-label="Retour"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <h1>Compte</h1>
+      </div>
+
+      <section class="auth" id="compteOff">
+        <img src="logo-96.png" width="56" height="56" alt="">
+        <h2>Connecte-toi à Vide ta tête</h2>
+        <p>Ta mémoire, tes tâches et tes discussions, sur tous tes appareils.</p>
+        <div id="loginEtape1" class="auth-form">
+          <label class="sr" for="loginEmail">Adresse e-mail</label>
+          <input id="loginEmail" type="email" autocomplete="email" inputmode="email" placeholder="Adresse e-mail">
+          <button type="button" class="btn main" id="loginCode">Continuer</button>
+          <p class="mini">Pas de mot de passe : on t'envoie un code par e-mail.</p>
         </div>
-        <div id="loginEtape2" hidden>
-          <label class="lab" for="loginOtp">Le code reçu par e-mail</label>
-          <input id="loginOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456">
-          <button type="button" class="btn main" id="loginGo">Me connecter</button>
-          <button type="button" class="lien" id="loginRetour">Changer d'adresse</button>
+        <div id="loginEtape2" class="auth-form" hidden>
+          <label class="sr" for="loginOtp">Code reçu par e-mail</label>
+          <input id="loginOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Code à 6 chiffres">
+          <button type="button" class="btn main" id="loginGo">Se connecter</button>
+          <button type="button" class="lien" id="loginRetour">Utiliser une autre adresse</button>
         </div>
       </section>
-      <section class="carte" id="compteOn" hidden>
-        <h2>Ton compte</h2>
-        <p class="sub2" id="compteInfo"></p>
+
+      <section id="compteOn" hidden>
+        <div class="profil">
+          <div class="avatar" id="avatar"></div>
+          <div><p class="pnom" id="compteInfo"></p><p class="mini" id="compteQuota"></p></div>
+        </div>
         <div class="jauge"><span id="jauge"></span></div>
-        <p class="fine gauche" id="compteQuota"></p>
-        <button type="button" class="btn ghost" id="syncBtn">Synchroniser maintenant</button>
       </section>
 
+      <div id="agendaSync" hidden>
+        <p class="grp">Agenda</p>
+        <div class="rows">
+          <a class="rowi" id="calApple" href="#"><span>Ajouter à l'agenda iPhone ou Mac</span><i></i></a>
+          <a class="rowi" id="calGoogle" href="#" target="_blank" rel="noopener"><span>Ajouter à Google Agenda (Android)</span><i></i></a>
+          <a class="rowi" id="calOutlook" href="#" target="_blank" rel="noopener"><span>Ajouter à Outlook (PC)</span><i></i></a>
+          <button type="button" class="rowi" id="calCopie"><span>Copier le lien de l'agenda</span><i></i></button>
+        </div>
+        <p class="note">Tout ce que l'assistant range avec une date apparaît dans ton agenda, avec un rappel.</p>
+      </div>
 
-      <section class="carte" id="reglages">
-        <h2>Réglages</h2>
-        <label class="bascule"><input type="checkbox" id="webOk" checked> <span>L'assistant peut chercher sur le web</span></label>
-        <label class="bascule" id="santeLigne" hidden><input type="checkbox" id="santeOk"> <span>Garder mes informations de santé dans ma mémoire</span></label>
-        <div id="mesCats" hidden>
-          <p class="lab">Mes catégories</p>
+      <p class="grp">Réglages</p>
+      <div class="rows" id="reglages">
+        <label class="rowi"><span>Recherche sur le web</span><input type="checkbox" class="interr" id="webOk" checked></label>
+        <label class="rowi" id="santeLigne" hidden><span>Garder mes infos de santé</span><input type="checkbox" class="interr" id="santeOk"></label>
+      </div>
+      <div id="mesCats" hidden>
+        <p class="grp">Mes catégories</p>
+        <div class="rows pad-rows">
           <div class="cats" id="catsPerso"></div>
           <div class="ajout"><label class="sr" for="newCat">Nouvelle catégorie</label><input id="newCat" placeholder="Nouvelle catégorie" maxlength="30"><button type="button" class="btn ghost petit" id="addCat">Ajouter</button></div>
         </div>
-      </section>
+      </div>
 
-      <section class="carte">
-        <h2>Abonnement</h2>
-        <p class="sub2" id="aboTxt">Gratuit pour l'instant, avec une limite de messages par jour. Des formules Premium et Pro arrivent bientôt pour plus de messages et une mémoire plus grande.</p>
-      </section>
+      <p class="grp">Abonnement</p>
+      <div class="rows">
+        <div class="rowi"><span>Formule</span><b id="aboNom">Gratuit</b></div>
+      </div>
+      <p class="note" id="aboTxt">Premium et Pro arrivent bientôt : plus de messages et une mémoire plus grande.</p>
 
-      <section class="carte" id="donnees">
-        <h2>Mes données</h2>
-        <button type="button" class="btn ghost" id="exportBtn">Exporter mes données</button>
-        <div id="donneesCompte" hidden>
-          <button type="button" class="btn ghost" id="sessBtn">Mes appareils connectés</button>
-          <ul class="liste petite" id="sessList" hidden></ul>
-          <button type="button" class="btn ghost" id="logoutBtn">Me déconnecter</button>
-          <button type="button" class="lien danger" id="delBtn">Supprimer mon compte et toutes mes données</button>
-        </div>
-        <button type="button" class="lien danger" id="wipeBtn">Effacer les données de cet appareil</button>
-      </section>
+      <p class="grp">Données</p>
+      <div class="rows">
+        <button type="button" class="rowi" id="syncBtn" hidden><span>Synchroniser maintenant</span><i></i></button>
+        <button type="button" class="rowi" id="exportBtn"><span>Exporter mes données</span><i></i></button>
+        <button type="button" class="rowi" id="sessBtn" hidden><span>Appareils connectés</span><i></i></button>
+      </div>
+      <ul class="liste petite" id="sessList" hidden></ul>
+      <div class="rows" id="donneesCompte" hidden>
+        <button type="button" class="rowi" id="logoutBtn"><span>Se déconnecter</span></button>
+        <button type="button" class="rowi rouge" id="delBtn"><span>Supprimer mon compte</span></button>
+      </div>
+      <div class="rows"><button type="button" class="rowi rouge" id="wipeBtn"><span>Effacer les données de cet appareil</span></button></div>
       <p class="foot"><a href="confidentialite/">Confidentialité</a> <a href="https://jdjweb.app/">Une appli JDJWeb</a></p>
     </div>
   </main>
@@ -255,6 +279,27 @@
         <button type="button" class="btn dark" id="mRejouer">Nouvelle partie</button>
         <button type="button" class="btn ghost" id="mNiveau">Niveau : facile</button>
       </div>
+      <button type="button" class="btn main" id="mAmi">Jouer avec un ami</button>
+    </div>
+  </main>
+
+  <!-- MORPION ENTRE AMIS -->
+  <main class="view" id="v-partie" data-view="partie" hidden>
+    <div class="pad center">
+      <button type="button" class="lien back" data-go="assistant">Retour</button>
+      <h1>Morpion entre amis</h1>
+      <p class="score" id="pNoms"></p>
+      <p class="sub" id="pStatut">Chargement...</p>
+      <div id="pRejoindre" class="carte" hidden>
+        <label class="lab" for="pNomAmi">Ton prénom</label>
+        <div class="ajout"><input id="pNomAmi" maxlength="20" placeholder="Prénom"><button type="button" class="btn main petit" id="pJoin">Jouer</button></div>
+      </div>
+      <div class="grille" id="pGrille" role="grid" aria-label="Grille de morpion"></div>
+      <p class="score" id="pScore"></p>
+      <div class="row2">
+        <button type="button" class="btn dark" id="pRevanche" hidden>Revanche</button>
+        <button type="button" class="btn ghost" id="pInviter">Inviter mon ami</button>
+      </div>
     </div>
   </main>
 
@@ -273,6 +318,6 @@
 
   <div class="toast" id="toast" role="status" hidden></div>
 </div>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>
