@@ -49,3 +49,10 @@ Le site de l'appli est maintenant https://jdjweb.app/dailyblocks/ (FR) et https:
 - app-ads.txt est aussi sur https://jdjweb.app/app-ads.txt (si le site du développeur devient jdjweb.app dans App Store Connect)
 À faire avec la prochaine version, APRÈS validation des versions en attente (ne pas toucher une version en cours de validation).
 Quand l'appli est en ligne : passer EN_LIGNE = True dans .work/jdjweb/db.py (bouton App Store sur le mini-site).
+
+## Fait le 29 déc 2026 (1.2.0, build TestFlight, PAS envoyé à Apple : la 1.1 est encore en vérification)
+- Bug de l'écran qui rétrécit avec les bonus : cause trouvée. La bulle d'aide passait sur 2 lignes sur les petits écrans et poussait le plateau, que ajusteHauteur réduisait. La bulle est maintenant posée par-dessus (position absolue), la mise en page ne bouge plus.
+- Badge COMBO : remis à zéro à chaque nouvelle partie, caché dès qu'une fenêtre est ouverte.
+- « Nos autres applis » dans le menu (appli seulement) : CVLibre, QR Code Panda, Qui offre à qui (fiche App Store).
+- Niveaux 61 à 70 (Volcan) inclus (NBNIV=70).
+Reste pour l'envoi de la 1.2 : lancer tools/asc/liens_jdjweb.py, puis l'envoi à Apple, une fois la 1.1 validée.
