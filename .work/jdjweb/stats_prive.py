@@ -47,11 +47,11 @@ tr.dt .ch{display:none}tr.dt .row{display:none}tr.dt .c{padding-top:12px}
 <script>
 (function(){
 var A=document.getElementById('app'),H='https://jdjweb.app',G='https://jeremstyke.github.io',f=new Intl.NumberFormat('fr-FR');
-var m=location.hash.match(/k=([A-Za-z0-9_-]{20,})/);try{if(m){localStorage.setItem('jdj_k',m[1]);history.replaceState(null,'',location.pathname)}}catch(e){}
+var m=location.hash.match(/k=([A-Za-z0-9_-]{20})/);try{if(m){localStorage.setItem('jdj_k',m[1]);history.replaceState(null,'',location.pathname)}}catch(e){}
 var K='';try{K=localStorage.getItem('jdj_k')||''}catch(e){}
-var SITES={cvlibre:['CVLibre','cvlibre','#2F5BEA'],cvlibre_en:['CVLibre (anglais)','cvlibre','#5B7BEF'],qoaq:['Qui offre à qui','qoaq','#1F7A57'],demarches:['PDF Démarches','demarches','#17784A'],oiseaux:['Les oiseaux du jardin','oiseaux','#3F7D3A'],
-jetbox:['Jetbox Mail','jetbox','#2852B8'],qrcode:['QR Code Panda','qr','#2D3FD3'],vieillir:['Vieillir chez soi','vieillir','#2F7D8C'],bebe:['Ma liste bébé','bebe','#D9668A'],
-mariage:['Ma liste mariage','mariage','#B0814F'],notecork:['NoteCork','notecork','#B07A2A']};
+var SITES={cvlibre:['CVLibre','cvlibre','#2F5BEA'],cvlibre_en:['CVLibre (anglais)','cvlibre','#5B7BEF'],qoaq:['Qui offre à qui','qoaq','#1F7A57'],
+jetbox:['Jetbox Mail','jetbox','#2852B8'],qrcode:['QR Code Panda','qr','#2D3FD3'],
+};
 var SRC=[['moteurs','Google et moteurs','#2F5BEA'],['reseaux','Réseaux et pubs','#E8A53A'],['sites','Autres sites','#1F8A4C'],['direct','Direct','#9AA0AE'],['autres','Autres provenances','#B8BCC6'],['interne','Interne','#D6D3CB']];
 function login(msg){A.innerHTML='<div class="login"><h1>Stats JDJWeb</h1><p class="mu">Page privée. Ouvre le lien reçu, ou colle ta clé.</p><input id="kk" type="password" autocomplete="current-password" placeholder="Clé"><button id="go">Voir les stats</button><p id="err">'+(msg||'')+'</p></div>';
  document.getElementById('go').onclick=function(){var v=document.getElementById('kk').value.trim();try{localStorage.setItem('jdj_k',v)}catch(e){}K=v;load()}}

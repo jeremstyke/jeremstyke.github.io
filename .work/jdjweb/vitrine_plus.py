@@ -8,15 +8,8 @@ import os, re, glob, html, subprocess, tempfile
 
 # dossier ou dépôt -> (nom du site, logo, couleur, adresse de base, dossier des sources)
 SITES_LOC = {
-    'lesoiseauxdujardin': ('Les oiseaux du jardin', 'oiseaux', '#3F7D3A'),
-    'malistebebe': ('Ma liste bébé', 'bebe', '#D9668A'),
-    'malistemariage': ('Ma liste mariage', 'mariage', '#B0814F'),
-    'vieillirchezsoi': ('Vieillir chez soi', 'vieillir', '#2F7D8C'),
-    'pdfdemarches': ('PDF Démarches', 'demarches', '#17784A'),
-    'notecork': ('NoteCork', 'notecork', '#B07A2A'),
     'qrcodepanda': ('QR Code Panda', 'qr', '#2D3FD3'),
     'jetboxmail': ('Jetbox Mail', 'jetbox', '#2852B8'),
-    'cleantab': ('CleanTab', 'cleantab', '#2F7DF6'),
 }
 SITES_EXT = {   # dépôt -> (nom, logo, couleur, domaine)
     'qui-offre-a-qui': ('Qui offre à qui', 'qoaq', '#1F7A57', 'https://qui-offre-a-qui.fr'),

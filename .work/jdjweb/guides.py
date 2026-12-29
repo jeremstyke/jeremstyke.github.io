@@ -38,11 +38,7 @@ def fix_root(root, slug):
 J = HOST + PRE   # adresse de base des sites JDJWeb
 APPS_B = [('cvlibre', 'CVLibre'), ('quioffreaqui', 'Qui offre à qui'), ('qrcodepanda', 'QR Code Panda'), ('jetboxmail', 'Jetbox Mail'), ('dailyblocks', 'Daily Blocks')]
 SITES_B = [('CVLibre', 'https://cvlibre.com/', 'cvlibre'), ('Qui offre à qui', 'https://qui-offre-a-qui.fr/', 'qoaq'),
-           ('PDF Démarches', J + '/pdfdemarches/', 'demarches'), ('QR Code Panda', J + '/qrcodepanda/', 'qr'),
-           ('NoteCork', J + '/notecork/', 'notecork'), ('Jetbox Mail', J + '/jetboxmail/', 'jetbox'),
-           ('CleanTab', J + '/cleantab/', 'cleantab'),
-           ('Les oiseaux du jardin', J + '/lesoiseauxdujardin/', 'oiseaux'), ('Ma liste bébé', J + '/malistebebe/', 'bebe'),
-           ('Ma liste mariage', J + '/malistemariage/', 'mariage'), ('Vieillir chez soi', J + '/vieillirchezsoi/', 'vieillir')]
+           ('QR Code Panda', J + '/qrcodepanda/', 'qr'), ('Jetbox Mail', J + '/jetboxmail/', 'jetbox')]   # 29 déc 2026 : sites fermés retirés
 CSS_B = ('<style>.jdj-badge{position:relative;display:flex;justify-content:center;padding:22px 16px 18px;font:400 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif}'
  '.jdj-badge *{box-sizing:border-box}'
  '.jdj-pill{display:inline-flex;align-items:center;gap:8px;background:#14161B;color:#fff!important;text-decoration:none!important;font:700 13px/1 system-ui,-apple-system,sans-serif;padding:9px 14px 9px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,22,27,.18)}'

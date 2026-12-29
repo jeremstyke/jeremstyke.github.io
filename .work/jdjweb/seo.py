@@ -8,15 +8,9 @@ import os, re, json, glob
 SITES = [  # (nom, chemin ou URL, description FR, description EN, langues)
     ('CVLibre', 'https://cvlibre.com/', "créateur de CV gratuit, sans inscription, avec lettre de motivation, offres d'emploi et appli iPhone", 'free resume builder with no sign-up, cover letters, job search and an iPhone app', 'fr, en'),
     ('Qui offre à qui', 'https://qui-offre-a-qui.fr/', "tirage au sort de cadeaux (Père Noël secret, Secret Santa) par e-mail ou lien privé, avec exclusions et listes d'envies", 'gift draw (Secret Santa) by email or private link, with exclusions and wish lists', 'fr'),
-    ('PDF Démarches', '/pdfdemarches/', 'modèles de lettres et attestations administratives gratuits à remplir en ligne et à télécharger en PDF, pages de résiliation par marque', 'free French administrative letter and certificate templates, filled in online and downloaded as PDF', 'fr'),
     ('QR Code Panda', '/qrcodepanda/', 'générateur de QR codes gratuit (lien, Wi-Fi, vCard, réseaux sociaux), QR codes dynamiques modifiables', 'free QR code generator (link, Wi-Fi, vCard, social networks) and editable dynamic QR codes', 'fr, en'),
-    ('NoteCork', '/notecork/', 'murs de post-it en ligne gratuits, sans compte : notes, listes de courses, to-do, brainstorming, à garder pour soi ou à partager par un lien', 'free online sticky note walls with no account: notes, shopping lists, to-dos, brainstorming, private or shared by link', 'en, fr, es, de, it, pt'),
+    ('Daily Blocks', '/dailyblocks/', 'jeu de puzzle de blocs gratuit pour iPhone et iPad, avec un défi du jour identique pour tous', 'free block puzzle game for iPhone and iPad with a daily challenge, the same for everyone', 'fr, en'),
     ('Jetbox Mail', '/jetboxmail/', 'adresse e-mail jetable gratuite (en anglais), aussi en extension Chrome, bot Telegram et appli iPhone', 'free disposable email address, also as a Chrome extension, Telegram bot and iPhone app', 'en'),
-    ('CleanTab', '/cleantab/', "extension pour nettoyer automatiquement son navigateur (cache, cookies, historique), avec des outils et guides de vie privée (en anglais)", 'browser extension that cleans cache, cookies and history automatically, with free privacy tools and guides', 'en'),
-    ('Les oiseaux du jardin', '/lesoiseauxdujardin/', "guide des oiseaux du jardin : fiches espèces, nourrissage, nichoirs et mangeoires", 'French guide to garden birds: species, feeding, nest boxes and feeders', 'fr'),
-    ('Ma liste bébé', '/malistebebe/', "guides pour préparer l'arrivée de bébé et sa liste de naissance", 'French guides to prepare for a baby and a baby registry', 'fr'),
-    ('Ma liste mariage', '/malistemariage/', 'guides pour préparer son mariage et sa liste de mariage', 'French guides to plan a wedding and a wedding registry', 'fr'),
-    ('Vieillir chez soi', '/vieillirchezsoi/', 'guides du matériel et des aides pour bien vieillir à domicile', 'French guides to equipment and aid for aging at home', 'fr'),
 ]
 APPS = [('CVLibre', 'cvlibre'), ('Qui offre à qui', 'quioffreaqui'), ('QR Code Panda', 'qrcodepanda'), ('Jetbox Mail', 'jetboxmail'), ('Daily Blocks', 'dailyblocks')]
 

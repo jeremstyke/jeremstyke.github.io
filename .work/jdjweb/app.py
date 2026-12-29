@@ -28,8 +28,11 @@ def main(dest):
         p = os.path.join(dest, x)
         shutil.rmtree(p) if os.path.isdir(p) and not os.path.islink(p) else os.remove(p)
     env = dict(os.environ, JDJ_HOST=HOST, JDJ_PREFIX='', JDJ_OUT=dest)
-    subprocess.run([sys.executable, os.path.join(ICI, 'guides.py'), 'build'], env=env, check=True)
-    for s in ('demarches', 'qr', 'nc', 'jb', 'ct', 'db'):   # hp (Hoplien) retiré : fermé le 29 déc 2026   # db : mini-site Daily Blocks (29 déc 2026)
+    # 29 déc 2026 (Jeremy, « c'est moi le patron ») : FERMETURE des 4 guides d'achat, de NoteCork, de CleanTab (site) et de PDF Démarches.
+    # guides.py build, nc et ct ne sont plus construits ; leurs anciennes pages renvoient vers l'accueil (fermes-pages.txt).
+    # PDF Démarches est encore construit pour garder /pdfdemarches/compte/ et /pdfdemarches/mes-documents/ (récupérer ses documents,
+    # supprimer son compte) ; toutes ses autres pages renvoient vers l'accueil (voir plus bas).
+    for s in ('demarches', 'qr', 'jb', 'db'):   # hp (Hoplien) retiré : fermé le 29 déc 2026   # db : mini-site Daily Blocks (29 déc 2026)
         subprocess.run([sys.executable, os.path.join(ICI, s + '.py'), 'build'], env=env, check=True)
 
     def reecrit(t):
@@ -64,6 +67,34 @@ def main(dest):
             '<link rel="canonical" href="%s"><script>location.replace(%s)</script><noscript><meta http-equiv="refresh" content="0; url=%s"></noscript></head>'
             '<body><p><a href="%s">JDJWeb</a></p></body></html>' % (u, _j.dumps(u), u, u))
     open(os.path.join(dest, 'hoplien', 'sw.js'), 'w').write(FERME_SW)
+    # Sites fermés le 29 déc 2026 : chaque ancienne page renvoie vers l'accueil de JDJWeb
+    def renvoi(u, titre='JDJWeb'):
+        return ('<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>%s</title>'
+                '<link rel="canonical" href="%s"><script>location.replace(%s)</script><noscript><meta http-equiv="refresh" content="0; url=%s"></noscript></head>'
+                '<body><p><a href="%s">JDJWeb</a></p></body></html>' % (titre, u, _j.dumps(u), u, u))
+    for rel_f in open(os.path.join(ICI, 'fermes-pages.txt'), encoding='utf-8').read().split():
+        d = os.path.join(dest, rel_f); os.makedirs(os.path.dirname(d), exist_ok=True)
+        open(d, 'w', encoding='utf-8').write(renvoi(HOST + '/'))
+    for s_f in ('notecork', 'cleantab'):
+        open(os.path.join(dest, s_f, 'sw.js'), 'w').write(FERME_SW)
+    # PDF Démarches : on garde seulement le compte et « mes documents », avec un bandeau de fermeture
+    pdf = os.path.join(dest, 'pdfdemarches')
+    GARDE = ('compte/index.html', 'mes-documents/index.html')
+    BANDEAU = ('<div style="background:#14161B;color:#fff;padding:14px 18px;font:600 15px/1.45 system-ui,sans-serif;text-align:center">'
+               'PDF Démarches ferme. Vous pouvez encore récupérer vos documents ici et supprimer votre compte si vous le souhaitez. '
+               '<a href="https://jdjweb.app/" style="color:#9FB4FF">Voir nos applis</a></div>')
+    if os.path.isdir(pdf):
+        for f_p in glob.glob(os.path.join(pdf, '**', '*.html'), recursive=True):
+            rel_p = os.path.relpath(f_p, pdf).replace(os.sep, '/')
+            if rel_p in GARDE:
+                tp = open(f_p, encoding='utf-8').read()
+                tp = re.sub(r'(<body[^>]*>)', r'\1' + BANDEAU, tp, count=1)
+                tp = re.sub(r'<meta name="robots"[^>]*>', '', tp).replace('</head>', '<meta name="robots" content="noindex"></head>', 1)
+                open(f_p, 'w', encoding='utf-8').write(tp)
+            elif os.path.basename(f_p) != '404.html':
+                open(f_p, 'w', encoding='utf-8').write(renvoi(HOST + '/'))
+        for x_p in ('sitemap.xml', 'llms.txt', 'robots.txt'):
+            if os.path.exists(os.path.join(pdf, x_p)): os.remove(os.path.join(pdf, x_p))
     sys.path.insert(0, ICI)
     import vitrine_plus
     arts = vitrine_plus.articles(dest)
@@ -122,7 +153,7 @@ def main(dest):
         accueil = HOST + ('/en/' if en else '/')
         # 28 déc 2026 (Jeremy) : menu commun à tous les sous-sites : Applis, Outils, Guides, Blog
         L = [('Apps' if en else 'Applis', accueil + '#applis'), ('Tools' if en else 'Outils', accueil + '#sites'),
-             ('Guides', accueil + '#guides'), ('Blog', HOST + ('/en/blog/' if en else '/blog/'))]
+             ('Blog', HOST + ('/en/blog/' if en else '/blog/'))]
         return ('<!--jdj-top--><div class="jdj-top">' + BAR_CSS +
                 '<a href="%s" aria-label="JDJWeb"><b>J</b><strong>JDJWeb</strong></a>' % accueil +
                 '<nav class="jdj-menu">' + ''.join('<a class="jdj-tous" href="%s"><span>%s</span></a>' % (u, n) for n, u in L) + '</nav></div><!--/jdj-top-->')
