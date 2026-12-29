@@ -230,3 +230,18 @@ body.pro{--bg:#EEF0F6}
 .main:disabled{opacity:.6}
 .msg.me{background:var(--violet)}
 .cherche,#loginEmail,#loginOtp,.titre-edit{flex:none;width:100%}
+.partlien{align-self:flex-start;margin:-6px 0 0 6px;background:none;border:0;padding:4px 2px;font-size:13px;font-weight:700;color:var(--soft);cursor:pointer}
+.imgbox{align-self:flex-start;width:94%;display:flex;flex-direction:column;gap:8px}
+.imgbox img{width:100%;border-radius:18px;background:var(--card);box-shadow:0 1px 0 var(--line)}
+.qrcan{width:100%;max-width:260px;align-self:center;border-radius:14px;border:1px solid var(--line)}
+.pastille{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.quizbox .qq{font-size:17px;font-weight:800;line-height:1.35}
+.quizbox .qn{font-weight:700;color:var(--soft);margin-left:6px}
+.qch{display:flex;flex-direction:column;gap:8px}
+.qopt{min-height:48px;padding:8px 14px;border-radius:16px;border:2px solid var(--irisL);background:var(--card);font-weight:700;font-size:15.5px;text-align:left;cursor:pointer;color:var(--ink)}
+.qopt.bon{background:#DCFCE7;border-color:#16A34A}
+.qopt.faux{background:#FEE2E2;border-color:#DC2626}
+.quizscore{font-size:40px;font-weight:800;color:var(--violet);text-align:center}
+.plein{width:100%;max-width:100%}
+.classement{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:4px;font-size:15px}
+.invit{margin-top:8px;border:2px solid var(--irisL)}

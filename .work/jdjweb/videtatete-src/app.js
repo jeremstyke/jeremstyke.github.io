@@ -130,7 +130,7 @@
 
   /* ---------- navigation ---------- */
   var cur = "assistant";
-  var TAB = { hist: "assistant", projet: "memoire", respirer: "assistant", morpion: "assistant" };
+  var TAB = { partage: "assistant", hist: "assistant", projet: "memoire", respirer: "assistant", morpion: "assistant" };
   function go(v, push) {
     if (!document.getElementById("v-" + v)) v = "assistant";
     cur = v;
@@ -164,7 +164,8 @@
 
   function bulle(m, k, L) {
     if (m.r === "me") return '<div class="msg me" data-k="' + k + '">' + esc(m.t) + (m.pj ? '<span class="pjtag">' + esc(m.pj) + "</span>" : "") + "</div>";
-    var h = '<div class="msg ai">' + md(m.t) + "</div>";
+    var h = '<div class="msg ai">' + md(m.t) + '</div><button type="button" class="partlien" data-part="' + k + '">Partager</button>';
+    if (m.img) h += '<div class="imgbox"><img src="' + esc(m.img) + '" alt="Image créée par l\'assistant" loading="lazy"><div class="row3"><button type="button" class="cal" data-imgdl="' + k + '">Télécharger</button><button type="button" class="cal" data-part="' + k + '">Partager</button></div></div>';
     if (m.aide) h += '<div class="help">Tu n\'es pas seul. Appelle le <a href="tel:3114">3114</a>, gratuit, 24 h/24, pour parler à quelqu\'un. En cas d\'urgence : <a href="tel:15">15</a> ou <a href="tel:112">112</a>.</div>';
     if (m.doc) h += '<div class="docu"><p><b>' + esc(m.doc.titre) + '</b></p><p class="ap">' + esc(m.doc.contenu.slice(0, 220)) + (m.doc.contenu.length > 220 ? "..." : "") + '</p><div class="row3"><button type="button" class="cal" data-doc="pdf" data-k="' + k + '">PDF</button><button type="button" class="cal" data-doc="word" data-k="' + k + '">Word</button><button type="button" class="cal" data-doc="copie" data-k="' + k + '">Copier</button>' + (navigator.share ? '<button type="button" class="cal" data-doc="part" data-k="' + k + '">Partager</button>' : "") + "</div></div>";
     var got = (m.got || []).map(byId).filter(function (i) { return i && !i.deleted; });
@@ -172,7 +173,9 @@
       return '<li><i style="background:' + (COUL[i.tas] || "#C9B8F0") + '"></i><span>' + esc(i.txt) + "<small>" + esc(i.due ? dLab(i.due, i.heure) : (GNOM[i.genre] || "") + " · " + i.cat) + (i.certain ? "" : " · à confirmer") + "</small></span>" +
         (i.due ? '<a class="cal" href="' + ics(i) + '" download="rappel.ics">' + ICAL + "Agenda</a>" : "") + "</li>";
     }).join("") + "</ul></div>";
-    if (m.outil && k === L.length - 1) h += outilHtml(m.outil);
+    if (m.outil === "qr" && m.param) h += qrHtml(k, m.param);
+    else if (m.outil === "quiz" && m.jeu) h += quizHtml(k);
+    else if (m.outil && k === L.length - 1) h += outilHtml(m.outil);
     if (m.choix && m.choix.length && k === L.length - 1 && !busy) h += '<div class="chips">' + m.choix.map(function (c) { return '<button type="button" class="chip" data-chip="' + esc(c) + '">' + esc(c) + "</button>"; }).join("") + "</div>";
     return h;
   }
@@ -186,6 +189,7 @@
     $("#sendBtn").disabled = busy;
     $("#fineTxt").textContent = S.tok ? "Connecté : l'assistant se souvient de tout et c'est synchronisé." : "Sans compte, tout reste sur cet appareil. Crée un compte dans Moi pour que l'assistant se souvienne de tout.";
     if (L.length && L[L.length - 1].outil) initOutil(L[L.length - 1].outil);
+    L.forEach(function (m, k) { if (m.outil === "qr" && m.param) dessineQr(k); if (m.outil === "quiz" && m.jeu) quizRender(k); });
   }
   function bas(now) { setTimeout(function () { var last = chat.lastElementChild; if (last) last.scrollIntoView({ block: "end", behavior: now ? "auto" : "smooth" }); }, 30); }
 
@@ -201,6 +205,10 @@
       if (d.dataset.doc === "part") navigator.share({ title: m.doc.titre, text: m.doc.contenu }).catch(function () {});
       return;
     }
+    var pt = e.target.closest("[data-part]");
+    if (pt) { partager(+pt.dataset.part); return; }
+    var dl = e.target.closest("[data-imgdl]");
+    if (dl) { var mi = S.chat[+dl.dataset.imgdl]; fetch(mi.img).then(function (r) { return r.blob(); }).then(function (bl) { telecharger("image-vide-ta-tete.webp", bl); }).catch(function () { window.open(mi.img, "_blank"); }); return; }
     var me = e.target.closest(".msg.me");
     if (me) menuMsg(+me.dataset.k);
   });
@@ -243,7 +251,7 @@
       if (j._s === 429) { S.chat.pop(); dump.value = txt; S.draft = txt; save(); renderChat(); toast(S.tok ? "Tu as utilisé tes messages du jour. Ils reviennent demain." : "Tu as utilisé tes messages du jour. Crée un compte dans Moi pour en avoir plus."); return; }
       if (j._s !== 200 || !j.reponse) throw new Error("ai");
       var ids = (j.ranger || []).map(function (r) { return addItem(r, S.conv); });
-      S.chat.push({ r: "ai", t: j.reponse, id: j.mid || null, got: ids, aide: !!j.aide, choix: (j.choix || []).slice(0, 4), doc: j.document || null, outil: j.outil || null });
+      S.chat.push({ r: "ai", t: j.reponse, id: j.mid || null, got: ids, aide: !!j.aide, choix: (j.choix || []).slice(0, 4), doc: j.document || null, outil: j.outil || null, param: j.param || null, jeu: j.jeu || null, img: j.image_url || null });
       if (S.chat.length > 60) S.chat = S.chat.slice(-60);
       if (j.plein) toast("Ta mémoire est pleine : certaines infos n'ont pas été gardées.");
       if (j.sante && S.tok && !(S.user && S.user.consent_sante)) toast("Les infos de santé ne sont gardées que si tu l'acceptes dans Moi.");
@@ -328,6 +336,118 @@
     }).catch(function () { toast("Message introuvable."); });
   });
 
+
+  /* ---------- partager (avec un compte : ça pousse les amis à essayer) ---------- */
+  var BASE = location.origin + location.pathname;
+  function envoyerLien(url, titre) {
+    if (navigator.share) navigator.share({ title: titre, text: titre, url: url }).catch(function () {});
+    else { try { navigator.clipboard.writeText(url); toast("Lien copié, envoie-le à qui tu veux."); } catch (x) { prompt("Copie ce lien :", url); } }
+  }
+  function besoinCompte(pourquoi) { toast("Crée ton compte gratuit pour " + pourquoi + ". C'est rapide : un code par e-mail."); go("moi"); setTimeout(function () { var el = $("#loginEmail"); if (el) el.focus(); }, 300); }
+  function partager(k) {
+    var m = S.chat[k]; if (!m) return;
+    if (!S.tok) return besoinCompte("partager avec tes amis");
+    var c = m.doc ? { type: "document", texte: m.doc.titre + "\n\n" + m.doc.contenu } : m.img ? { type: "image", texte: m.t, image_url: m.img } : { type: "reponse", texte: m.t };
+    call("partager", { titre: m.doc ? m.doc.titre : "", contenu: c }).then(function (j) { if (!j.id) return toast("Partage impossible. Réessaie."); envoyerLien(BASE + "#p=" + j.id, m.doc ? m.doc.titre : "Regarde ce que Vide ta tête m'a préparé"); });
+  }
+
+  /* ---------- QR codes ---------- */
+  var qrLib = null, QRC = ["#4C1D95", "#111827", "#0F766E", "#B91C1C", "#C2410C", "#1D4ED8"];
+  function chargeQr() { if (window.qrcode) return Promise.resolve(); if (!qrLib) qrLib = new Promise(function (ok, ko) { var s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"; s.onload = ok; s.onerror = ko; document.head.appendChild(s); }); return qrLib; }
+  function qrHtml(k, txt) {
+    return '<div class="outil qrbox" data-qr="' + k + '"><p class="ot">Ton QR code</p><p class="ap">' + esc(txt.slice(0, 120)) + '</p><canvas width="600" height="600" class="qrcan"></canvas><div class="row3 qrc">' +
+      QRC.map(function (c, i) { return '<button type="button" class="pastille" style="background:' + c + '" data-qrcol="' + i + '" aria-label="Couleur ' + (i + 1) + '"></button>'; }).join("") +
+      '</div><div class="row3"><button type="button" class="cal" data-qrstyle="rond">Points ronds</button><button type="button" class="cal" data-qrstyle="carre">Carrés</button><button type="button" class="cal" data-qrdl="' + k + '">Télécharger</button></div></div>';
+  }
+  function dessineQr(k) {
+    var box = chat.querySelector('[data-qr="' + k + '"]'), m = S.chat[k]; if (!box || !m) return;
+    var can = box.querySelector("canvas"), col = QRC[m.qrcol || 0], rond = m.qrstyle !== "carre";
+    chargeQr().then(function () {
+      var q = window.qrcode(0, "M"); q.addData(unescape(encodeURIComponent(m.param))); q.make();
+      var n = q.getModuleCount(), g = can.getContext("2d"), W = can.width, marge = 40, s = (W - 2 * marge) / n;
+      g.fillStyle = "#fff"; g.fillRect(0, 0, W, W); g.fillStyle = col;
+      function oeil(x, y) { var a = marge + x * s, b = marge + y * s; g.beginPath(); g.roundRect ? g.roundRect(a, b, 7 * s, 7 * s, rond ? 2.2 * s : 0) : g.rect(a, b, 7 * s, 7 * s); g.fill(); g.fillStyle = "#fff"; g.beginPath(); g.roundRect ? g.roundRect(a + s, b + s, 5 * s, 5 * s, rond ? 1.6 * s : 0) : g.rect(a + s, b + s, 5 * s, 5 * s); g.fill(); g.fillStyle = col; g.beginPath(); g.roundRect ? g.roundRect(a + 2 * s, b + 2 * s, 3 * s, 3 * s, rond ? 1 * s : 0) : g.rect(a + 2 * s, b + 2 * s, 3 * s, 3 * s); g.fill(); }
+      function dansOeil(r, c) { return (r < 7 && c < 7) || (r < 7 && c >= n - 7) || (r >= n - 7 && c < 7); }
+      for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (q.isDark(r, c) && !dansOeil(r, c)) {
+        if (rond) { g.beginPath(); g.arc(marge + (c + .5) * s, marge + (r + .5) * s, s * .46, 0, 7); g.fill(); } else g.fillRect(marge + c * s, marge + r * s, s + .5, s + .5);
+      }
+      oeil(0, 0); oeil(n - 7, 0); oeil(0, n - 7);
+    }).catch(function () { box.querySelector(".ap").textContent = "Le QR code n'a pas pu être créé. Vérifie ta connexion."; });
+  }
+  chat.addEventListener("click", function (e) {
+    var box = e.target.closest("[data-qr]"); if (!box) return;
+    var k = +box.dataset.qr, m = S.chat[k];
+    if (e.target.dataset.qrcol != null) { m.qrcol = +e.target.dataset.qrcol; save(); dessineQr(k); }
+    if (e.target.dataset.qrstyle) { m.qrstyle = e.target.dataset.qrstyle; save(); dessineQr(k); }
+    if (e.target.dataset.qrdl != null) box.querySelector("canvas").toBlob(function (bl) { telecharger("qr-code.png", bl); toast("QR code téléchargé."); });
+  });
+
+  /* ---------- mini-jeux : quiz créé par l'IA, à jouer seul puis à partager avec ses amis ---------- */
+  var QZ = {};
+  function quizHtml(k) { return '<div class="outil quizbox" data-quiz="' + k + '"></div>'; }
+  function quizRender(k, ctx) {
+    var box = ctx ? ctx.box : chat.querySelector('[data-quiz="' + k + '"]'), jeu = ctx ? ctx.jeu : S.chat[k] && S.chat[k].jeu; if (!box || !jeu) return;
+    var st = QZ[k] || (QZ[k] = { i: 0, pts: 0, rep: null });
+    var Q = jeu.questions;
+    if (st.i >= Q.length) {
+      box.innerHTML = '<p class="ot">' + esc(jeu.titre) + '</p><p class="quizscore">' + st.pts + " / " + Q.length + "</p><p class=\"ap\">" + (st.pts === Q.length ? "Parfait !" : st.pts >= Q.length / 2 ? "Bien joué !" : "Pas mal, retente ta chance !") + "</p>" +
+        (ctx ? ctx.fin(st.pts, Q.length) : '<div class="row3"><button type="button" class="cal" data-qz="rejouer">Rejouer</button><button type="button" class="btn main petit" data-qz="defi">Défier mes amis</button></div>');
+      return;
+    }
+    var q = Q[st.i];
+    box.innerHTML = '<p class="ot">' + esc(jeu.titre) + ' <small class="qn">' + (st.i + 1) + "/" + Q.length + '</small></p><p class="qq">' + esc(q.q) + '</p><div class="qch">' +
+      q.choix.map(function (c, i) { var cl = st.rep == null ? "" : i === q.bonne ? " bon" : i === st.rep ? " faux" : ""; return '<button type="button" class="qopt' + cl + '" data-qz="' + i + '"' + (st.rep != null ? " disabled" : "") + ">" + esc(c) + "</button>"; }).join("") + "</div>" +
+      (st.rep != null ? '<button type="button" class="btn ghost" data-qz="suite">' + (st.i + 1 < Q.length ? "Question suivante" : "Voir mon score") + "</button>" : "");
+  }
+  function quizClic(k, a, ctx) {
+    var jeu = ctx ? ctx.jeu : S.chat[k].jeu, st = QZ[k] || (QZ[k] = { i: 0, pts: 0, rep: null });
+    if (a === "suite") { st.i++; st.rep = null; }
+    else if (a === "rejouer") { QZ[k] = { i: 0, pts: 0, rep: null }; }
+    else if (a === "defi") {
+      if (!S.tok) return besoinCompte("défier tes amis");
+      call("jeu_creer", { jeu: jeu, createur: (S.user && S.user.email || "").split("@")[0] }).then(function (j) { if (!j.id) return toast("Impossible de créer le défi."); envoyerLien(BASE + "#j=" + j.id, "Je te défie sur ce quiz : " + jeu.titre + " ! J'ai fait " + st.pts + "/" + jeu.questions.length); });
+      return;
+    } else if (st.rep == null) { st.rep = +a; if (st.rep === jeu.questions[st.i].bonne) { st.pts++; buzz(); } }
+    quizRender(k, ctx);
+  }
+  chat.addEventListener("click", function (e) { var b = e.target.closest("[data-qz]"); if (!b) return; var box = b.closest("[data-quiz]"); quizClic(+box.dataset.quiz, b.dataset.qz); });
+
+  /* ---------- lien reçu d'un ami : partage ou défi ---------- */
+  function ouvrirLien() {
+    var m = location.hash.match(/^#(p|j)=([a-f0-9]{6,20})$/); if (!m) return false;
+    go("partage", false);
+    var corps = $("#partageCorps"); corps.innerHTML = '<p class="empty">Chargement...</p>';
+    if (m[1] === "p") call("partage", { id: m[2] }).then(function (j) {
+      if (!j.partage) { corps.innerHTML = '<p class="empty">Ce partage n\'existe plus.</p>'; return; }
+      var c = j.partage.contenu || {};
+      corps.innerHTML = '<h1>' + esc(j.partage.titre || "Partagé avec Vide ta tête") + "</h1>" + (c.image_url ? '<div class="imgbox"><img src="' + esc(c.image_url) + '" alt=""></div>' : "") + '<div class="msg ai plein">' + md(c.texte || "") + "</div>" +
+        (c.type === "document" ? '<div class="row3"><button type="button" class="cal" id="pPdf">PDF</button><button type="button" class="cal" id="pWord">Word</button></div>' : "");
+      var doc = { titre: j.partage.titre || "Document", contenu: (c.texte || "").replace(/^[^\n]*\n\n/, "") };
+      if ($("#pPdf")) { $("#pPdf").onclick = function () { pdfDoc(doc); }; $("#pWord").onclick = function () { wordDoc(doc); }; }
+    });
+    else call("jeu", { id: m[2] }).then(function (j) {
+      if (!j.jeu) { corps.innerHTML = '<p class="empty">Ce défi n\'existe plus.</p>'; return; }
+      var jeu = { titre: j.jeu.titre, questions: j.jeu.data.questions };
+      corps.innerHTML = '<h1>Défi : ' + esc(jeu.titre) + '</h1><p class="sub">' + (j.jeu.createur ? esc(j.jeu.createur) + " te défie. " : "") + jeu.questions.length + ' questions. À toi de jouer !</p><div class="outil quizbox plein" id="defiBox"></div><section class="carte"><h2>Classement</h2><ol class="classement" id="classement"></ol></section>';
+      var classe = function (sc) { $("#classement").innerHTML = sc.length ? sc.map(function (s) { return "<li><b>" + esc(s.nom) + "</b> " + s.score + "/" + s.total + "</li>"; }).join("") : "<li>Sois le premier !</li>"; };
+      classe(j.scores || []);
+      var ctx = { box: $("#defiBox"), jeu: jeu, fin: function (pts, tot) { return '<label class="lab" for="defiNom">Ton prénom pour le classement</label><div class="ajout"><input id="defiNom" maxlength="30" placeholder="Prénom"><button type="button" class="btn main petit" data-qz="score">Valider</button></div>'; } };
+      QZ.defi = { i: 0, pts: 0, rep: null };
+      quizRender("defi", ctx);
+      ctx.box.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-qz]"); if (!b) return;
+        if (b.dataset.qz === "score") {
+          var nom = ($("#defiNom").value || "").trim(); if (!nom) { toast("Écris ton prénom."); return; }
+          call("jeu_score", { id: m[2], nom: nom, score: QZ.defi.pts, total: jeu.questions.length }).then(function (r) { if (r.scores) { classe(r.scores); ctx.box.innerHTML = '<p class="ot">Score enregistré !</p><p class="ap">Crée ton propre quiz avec Vide ta tête et défie tes amis à ton tour.</p>'; } });
+          return;
+        }
+        quizClic("defi", b.dataset.qz, ctx);
+      });
+    });
+    return true;
+  }
+  $("#invitGo").addEventListener("click", function () { history.replaceState(null, "", location.pathname); go("assistant"); });
+
   /* ---------- historique des discussions (avec compte) ---------- */
   function renderHist() {
     var L = (S.convs || []).filter(function (c) { return !c.deleted; });
@@ -342,7 +462,7 @@
       call("msgs", { conv: o.dataset.conv }).then(function (j) {
         if (!j.msgs) return toast("Discussion introuvable.");
         S.conv = o.dataset.conv;
-        S.chat = j.msgs.map(function (m) { var me = m.role === "user", x = m.meta || {}; return { r: me ? "me" : "ai", t: m.content, id: m.id, got: x.got || [], choix: x.choix || [], doc: x.document || null, aide: !!x.aide }; });
+        S.chat = j.msgs.map(function (m) { var me = m.role === "user", x = m.meta || {}; return { r: me ? "me" : "ai", t: m.content, id: m.id, got: x.got || [], choix: x.choix || [], doc: x.document || null, aide: !!x.aide, img: x.image_url || null, param: x.param || null, jeu: x.jeu || null, outil: x.outil || null }; });
         save(); go("assistant");
       });
     }
@@ -712,7 +832,8 @@
   }
   save(); renderEsp(); grow();
   var h0 = (location.hash || "").slice(1);
-  go(["assistant", "agenda", "taches", "memoire", "moi", "respirer", "morpion", "hist"].indexOf(h0) >= 0 ? h0 : "assistant", false);
+  if (!ouvrirLien()) go(["assistant", "agenda", "taches", "memoire", "moi", "respirer", "morpion", "hist"].indexOf(h0) >= 0 ? h0 : "assistant", false);
+  window.addEventListener("hashchange", function () { ouvrirLien(); });
   rappelJour();
   if (S.tok) sync();
 })();

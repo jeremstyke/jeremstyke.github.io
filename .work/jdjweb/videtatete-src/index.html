@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=4">
+<link rel="stylesheet" href="app.css?v=5">
 </head>
 <body>
 <div class="app" id="app">
@@ -249,6 +249,18 @@
     </div>
   </main>
 
+  <!-- PARTAGE (lien reçu d'un ami) -->
+  <main class="view" id="v-partage" data-view="partage" hidden>
+    <div class="pad">
+      <div id="partageCorps"></div>
+      <section class="carte invit">
+        <h2>Toi aussi, vide ta tête</h2>
+        <p class="sub2">Un assistant perso et pro qui répond, range, se souvient de tout et te rappelle ce qu'il ne faut pas oublier. Gratuit.</p>
+        <button type="button" class="btn main" id="invitGo">Essayer gratuitement</button>
+      </section>
+    </div>
+  </main>
+
   <nav class="tabs" aria-label="Navigation">
     <button type="button" data-go="assistant" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Assistant</button>
     <button type="button" data-go="agenda"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agenda</button>
@@ -259,6 +271,6 @@
 
   <div class="toast" id="toast" role="status" hidden></div>
 </div>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

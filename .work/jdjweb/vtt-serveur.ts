@@ -50,9 +50,9 @@ ${contexte ? "SES SOUVENIRS UTILES (numérotés) :\n" + contexte + "\n" : ""}
 FORMAT DE TA RÉPONSE (obligatoire) :
 1. Écris d'abord ta réponse pour elle, en texte. Tu peux utiliser **gras**, des listes à puces "- " ou numérotées "1. ".
 2. Puis, à la toute fin, une ligne contenant seulement ### suivie d'un objet JSON (sans bloc de code) :
-{"type": "question|vidage|discussion", "sources": [numéros], "ranger": [{"txt": "quelques mots, à l'infinitif pour une tâche", "details": "précision utile ou null", "genre": "${GENRES.join("|")}", "cat": "une catégorie", "tas": "faire|tard|lacher", "date": "AAAA-MM-JJ ou null", "heure": "HH:MM ou null", "priorite": 1|2|3, "certain": true|false, "projet": "nom du projet ou null", "espace": "perso|pro"}], "projets": [{"nom": "...", "description": "...", "espace": "perso|pro"}], "choix": ["suite courte", "..."], "document": null, "outil": null, "aide": false, "sante": false}
+{"type": "question|vidage|discussion", "sources": [numéros], "ranger": [{"txt": "quelques mots, à l'infinitif pour une tâche", "details": "précision utile ou null", "genre": "${GENRES.join("|")}", "cat": "une catégorie", "tas": "faire|tard|lacher", "date": "AAAA-MM-JJ ou null", "heure": "HH:MM ou null", "priorite": 1|2|3, "certain": true|false, "projet": "nom du projet ou null", "espace": "perso|pro"}], "projets": [{"nom": "...", "description": "...", "espace": "perso|pro"}], "choix": ["suite courte", "..."], "document": null, "outil": null, "param": null, "jeu": null, "aide": false, "sante": false}
 "document" : quand tu rédiges un texte qu'elle va envoyer ou imprimer (lettre, courrier, réponse à un mail, réclamation, attestation, devis, compte rendu, CV, contrat simple...), mets-le ici en entier et prêt à l'emploi : {"titre": "nom court du fichier", "contenu": "le texte complet, avec les lignes d'adresse, la date, l'objet, les paragraphes et la formule de politesse"}. Dans ta réponse, dis simplement que le document est prêt à télécharger, sans le recopier. Laisse [entre crochets] ce que tu ne sais pas (nom, adresse...). Sinon null. 
-"outil" : seulement quand elle le demande ou que ça l'aide vraiment, ouvre un outil directement dans la discussion : "mail_jetable" (adresse e-mail temporaire avec sa boîte de réception), "morpion" (partie de morpion pour se détendre), "respirer" (exercice de respiration guidé), "tirage" (tirage au sort de cadeaux avec Qui offre à qui), "position" (lui demander sa position pour trouver un lieu près d'elle). Sinon null.
+"outil" : seulement quand elle le demande ou que ça l'aide vraiment, ouvre un outil directement dans la discussion : "mail_jetable" (adresse e-mail temporaire avec sa boîte de réception), "morpion" (partie de morpion pour se détendre), "respirer" (exercice de respiration guidé), "tirage" (tirage au sort de cadeaux avec Qui offre à qui), "position" (lui demander sa position pour trouver un lieu près d'elle), "qr" (créer un joli QR code : mets dans "param" le texte ou le lien à encoder), "image" (créer une image, un logo, une illustration : mets dans "param" une description très détaillée EN ANGLAIS de l'image à générer, style, couleurs, composition ; pour un logo : "minimal flat vector logo, ..., white background" ; jamais de personne réelle, de marque ou de personnage protégé), "quiz" (créer un mini-jeu quiz à jouer et à partager avec ses amis : mets dans "jeu" {"titre": "...", "questions": [{"q": "question", "choix": ["a", "b", "c", "d"], "bonne": index de la bonne réponse de 0 à 3}]} avec 5 à 10 questions). Sinon null.
 Quand elle demande quelque chose qui n'existe pas encore comme outil (un tableau, une liste de courses, un budget, un planning, une checklist, un menu de la semaine...), crée-le toi-même dans ta réponse (liste, tableau en texte, étapes) et range ce qui doit l'être.
 "tas" : faire = à faire (tâches, rendez-vous), tard = idée ou projet pour plus tard, lacher = souci qui tourne en boucle. Les infos, notes, décisions et préférences vont dans "tard". Calcule la vraie date à partir d'aujourd'hui ("jeudi" = le prochain jeudi). priorite 1 = urgent, 3 = quand tu peux. "espace" : pro pour le travail, les clients, le business, ses sites et projets professionnels ; perso pour la vie privée, la famille, la maison. "projets" : seulement un nouveau projet qu'elle vient de mentionner et qui n'est pas déjà dans ses souvenirs.`;
 }
@@ -80,8 +80,14 @@ function propre(out: any, cats: string[], sante: boolean, esp = "") {
   const projets = (Array.isArray(out.projets) ? out.projets : []).slice(0, 3).map((p: any) => ({ nom: String(p.nom || "").slice(0, 80), description: p.description ? String(p.description).slice(0, 400) : null, espace: p.espace === "pro" ? "pro" : (esp || "perso") })).filter((p: any) => p.nom);
   const choix = (Array.isArray(out.choix) ? out.choix : []).slice(0, 4).map((c: any) => String(c).slice(0, 60)).filter(Boolean);
   const d = out.document && typeof out.document === "object" && out.document.contenu ? { titre: String(out.document.titre || "Document").slice(0, 80), contenu: String(out.document.contenu).slice(0, 15000) } : null;
-  const outil = ["mail_jetable", "morpion", "respirer", "tirage", "position"].includes(out.outil) ? out.outil : null;
-  return { outil, document: d, choix, reponse: String(out.reponse || "").slice(0, 6000), type: out.type || "discussion", sources: Array.isArray(out.sources) ? out.sources : [], ranger, projets, aide: !!out.aide, sante: !!out.sante };
+  const outil = ["mail_jetable", "morpion", "respirer", "tirage", "position", "qr", "image", "quiz"].includes(out.outil) ? out.outil : null;
+  const param = out.param ? String(out.param).slice(0, 1500) : null;
+  let jeu: any = null;
+  if (out.jeu && Array.isArray(out.jeu.questions)) {
+    const qs = out.jeu.questions.slice(0, 15).map((q: any) => ({ q: String(q.q || "").slice(0, 300), choix: (Array.isArray(q.choix) ? q.choix : []).slice(0, 4).map((c: any) => String(c).slice(0, 120)), bonne: Number(q.bonne) || 0 })).filter((q: any) => q.q && q.choix.length >= 2 && q.bonne < q.choix.length);
+    if (qs.length) jeu = { titre: String(out.jeu.titre || "Quiz").slice(0, 80), questions: qs };
+  }
+  return { outil: outil === "quiz" && !jeu ? null : outil, param, jeu, document: d, choix, reponse: String(out.reponse || "").slice(0, 6000), type: out.type || "discussion", sources: Array.isArray(out.sources) ? out.sources : [], ranger, projets, aide: !!out.aide, sante: !!out.sante };
 }
 
 async function moi(t: string) {
@@ -128,6 +134,23 @@ async function envoiCode(email: string, code: string) {
   const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: "Bearer " + await conf("resend"), "Content-Type": "application/json" },
     body: JSON.stringify({ from: FROM, to: [email], subject: code + " est ton code Vide ta tête", html, text: "Ton code de connexion Vide ta tête : " + code + " (valable 10 minutes)." }) });
   return r.ok;
+}
+
+// Image (logo, illustration) : Replicate via vtt-ai, puis rangée dans le stockage public vtt-images. 5 par jour sans compte, 20 avec.
+async function creerImage(prompt: string, dev: string, lim: number, ip: string) {
+  const { data: ok } = await sb.rpc("vtt_hit", { p_dev: ("img" + dev).slice(0, 64), p_ip: "img" + ip, p_lim: lim, p_iplim: lim * 3 });
+  if (ok === -1 || ok === -2) return null;
+  try {
+    const r = await fetch(AI + "image", { method: "POST", headers: { "content-type": "application/json", "x-vtt-key": await conf("vtt_secret") }, body: JSON.stringify({ prompt }), signal: AbortSignal.timeout(90000) });
+    const j = await r.json();
+    if (!j.b64) return null;
+    const bin = Uint8Array.from(atob(j.b64), (c) => c.charCodeAt(0));
+    const path = new Date().toISOString().slice(0, 7) + "/" + rnd(10) + ".webp";
+    const up = await sb.storage.from("vtt-images").upload(path, bin, { contentType: "image/webp" });
+    if (up.error) return null;
+    sb.rpc("vtt_flag", { p_kind: "image" }).then(() => {});
+    return sb.storage.from("vtt-images").getPublicUrl(path).data.publicUrl;
+  } catch { return null; }
 }
 
 function itemRow(uid: string, i: any) {
@@ -178,6 +201,31 @@ Deno.serve(async (req) => {
     return R({ token: t, user: { email: u.email, plan: u.plan, consent_sante: u.consent_sante }, nouveau });
   }
 
+  if (a === "partage") {
+    const { data } = await sb.from("vtt_partages").select("id,titre,contenu,vues,created_at").eq("id", String(b.id || "")).maybeSingle();
+    if (!data) return R({ error: "absent" }, 404);
+    sb.from("vtt_partages").update({ vues: (data.vues || 0) + 1 }).eq("id", data.id).then(() => {});
+    return R({ partage: data });
+  }
+  if (a === "jeu") {
+    const { data } = await sb.from("vtt_jeux").select("id,titre,createur,data,parties").eq("id", String(b.id || "")).maybeSingle();
+    if (!data) return R({ error: "absent" }, 404);
+    const { data: sc } = await sb.from("vtt_scores").select("nom,score,total").eq("jeu_id", data.id).order("score", { ascending: false }).order("created_at").limit(10);
+    return R({ jeu: data, scores: sc || [] });
+  }
+  if (a === "jeu_score") {
+    const nom = String(b.nom || "").trim().slice(0, 30), score = Math.max(0, Number(b.score) || 0), total = Math.max(1, Number(b.total) || 1);
+    if (!nom) return R({ error: "nom" }, 400);
+    const { data: lim } = await sb.rpc("vtt_hit", { p_dev: ("jeu" + String(b.id || "") + ip).slice(0, 64), p_ip: "jeu" + ip, p_lim: 10, p_iplim: 200 });
+    if (lim === -1) return R({ error: "quota" }, 429);
+    const { data: j } = await sb.from("vtt_jeux").select("id,parties").eq("id", String(b.id || "")).maybeSingle();
+    if (!j) return R({ error: "absent" }, 404);
+    await sb.from("vtt_scores").insert({ jeu_id: j.id, nom, score: Math.min(score, total), total });
+    await sb.from("vtt_jeux").update({ parties: (j.parties || 0) + 1 }).eq("id", j.id);
+    const { data: sc } = await sb.from("vtt_scores").select("nom,score,total").eq("jeu_id", j.id).order("score", { ascending: false }).order("created_at").limit(10);
+    return R({ scores: sc || [] });
+  }
+
   const u = await moi(String(b.t || ""));
   if (a !== "chat" && !u) return R({ error: "session" }, 401);
 
@@ -199,7 +247,10 @@ Deno.serve(async (req) => {
       const fi = b.fichier && typeof b.fichier.data === "string" && b.fichier.data.length < 10 * 1024 * 1024 && /^(image\/(jpeg|png|webp|gif)|application\/pdf)$/.test(b.fichier.media_type || "") ? { media_type: b.fichier.media_type, data: b.fichier.data, nom: String(b.fichier.nom || "document").slice(0, 100) } : null;
       const out = propre(await ia(sys(!!u, mem.texte, cats, sante, espace) + (b.position ? "\nSA POSITION ACTUELLE (approximative, donnée par son téléphone) : " + String(b.position).slice(0, 200) : ""), msgs, u?.id || null, { web: b.web !== false, fichier: fi }), cats, sante, espace);
       const sources = out.sources.map((n: any) => mem.refs[Number(n) - 1]).filter(Boolean);
-      if (!u) return R({ ...out, sources, reste: left });
+      let image_url: string | null = null;
+      if (out.outil === "image" && out.param) image_url = await creerImage(out.param, dev, u ? 20 : 5, ip);
+      if (out.outil === "image" && !image_url) out.outil = null;
+      if (!u) return R({ ...out, image_url, sources, reste: left });
       // avec compte : on garde la discussion, les projets et ce qui est rangé
       const conv = String(b.conv || "").slice(0, 40) || ("c" + Date.now().toString(36) + rnd(3));
       const titre = msgs.find((m: any) => m.role === "user")!.content.slice(0, 60);
@@ -214,9 +265,9 @@ Deno.serve(async (req) => {
       if (rows.length) await sb.from("vtt_items").insert(rows);
       await sb.from("vtt_msgs").upsert([
         { id: uidm, conv_id: conv, user_id: u.id, role: "user", content: msgs[msgs.length - 1].content + (fi ? "\n[Document joint : " + fi.nom + "]" : "") },
-        { id: aid, conv_id: conv, user_id: u.id, role: "assistant", content: out.reponse, meta: { got: rows.map((r: any) => r.id), sources, aide: out.aide, type: out.type, choix: out.choix, document: out.document, outil: out.outil } },
+        { id: aid, conv_id: conv, user_id: u.id, role: "assistant", content: out.reponse, meta: { got: rows.map((r: any) => r.id), sources, aide: out.aide, type: out.type, choix: out.choix, document: out.document, outil: out.outil, param: out.param, jeu: out.jeu, image_url } },
       ], { onConflict: "id" });
-      return R({ ...out, ranger: rows, sources, conv, mid: aid, reste: left, plein: out.ranger.length > place });
+      return R({ ...out, image_url, ranger: rows, sources, conv, mid: aid, reste: left, plein: out.ranger.length > place });
     } catch (e) {
       await sb.rpc("vtt_refund", { p_dev: dev, p_ip: ip });
       return R({ error: "ai" }, 502);
@@ -283,6 +334,22 @@ Deno.serve(async (req) => {
   if (a === "cherche") {
     const q = String(b.q || "").slice(0, 200), mem = await souvenirs(u.id, q);
     return R({ resultats: mem.refs });
+  }
+  if (a === "partager") {
+    const c = b.contenu || {};
+    const contenu = { type: ["reponse", "document", "liste", "image"].includes(c.type) ? c.type : "reponse", texte: String(c.texte || "").slice(0, 15000), image_url: c.image_url ? String(c.image_url).slice(0, 400) : null };
+    if (!contenu.texte && !contenu.image_url) return R({ error: "vide" }, 400);
+    const id = rnd(5);
+    await sb.from("vtt_partages").insert({ id, user_id: u.id, titre: String(b.titre || "").slice(0, 100) || null, contenu });
+    return R({ id });
+  }
+  if (a === "jeu_creer") {
+    const g = b.jeu || {};
+    if (!Array.isArray(g.questions) || !g.questions.length) return R({ error: "jeu" }, 400);
+    const data = { questions: g.questions.slice(0, 15).map((q: any) => ({ q: String(q.q || "").slice(0, 300), choix: (q.choix || []).slice(0, 4).map((x: any) => String(x).slice(0, 120)), bonne: Number(q.bonne) || 0 })) };
+    const id = rnd(5);
+    await sb.from("vtt_jeux").insert({ id, user_id: u.id, createur: String(b.createur || "").slice(0, 30) || null, titre: String(g.titre || "Quiz").slice(0, 80), data });
+    return R({ id });
   }
   if (a === "cat_add") { const nom = String(b.nom || "").trim().slice(0, 30); if (nom) await sb.from("vtt_cats").upsert({ user_id: u.id, nom }); return R({ cats: await catsDe(u.id) }); }
   if (a === "cat_del") { await sb.from("vtt_cats").delete().eq("user_id", u.id).eq("nom", String(b.nom || "")); return R({ cats: await catsDe(u.id) }); }
