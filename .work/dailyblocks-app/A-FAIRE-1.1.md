@@ -53,6 +53,11 @@ Quand l'appli est en ligne : passer EN_LIGNE = True dans .work/jdjweb/db.py (bou
 ## Fait le 29 déc 2026 (1.2.0, build TestFlight, PAS envoyé à Apple : la 1.1 est encore en vérification)
 - Bug de l'écran qui rétrécit avec les bonus : cause trouvée. La bulle d'aide passait sur 2 lignes sur les petits écrans et poussait le plateau, que ajusteHauteur réduisait. La bulle est maintenant posée par-dessus (position absolue), la mise en page ne bouge plus.
 - Badge COMBO : remis à zéro à chaque nouvelle partie, caché dès qu'une fenêtre est ouverte.
-- « Nos autres applis » dans le menu (appli seulement) : CVLibre, QR Code Panda, Qui offre à qui (fiche App Store).
+- « Nos autres applis » : ajouté puis retiré à la demande de Jeremy (29 déc 2026, 22h18).
 - Niveaux 61 à 70 (Volcan) inclus (NBNIV=70).
 Reste pour l'envoi de la 1.2 : lancer tools/asc/liens_jdjweb.py, puis l'envoi à Apple, une fois la 1.1 validée.
+
+## 29 déc 2026 soir : Daily Blocks 1.1 retirée de la vérification (Jeremy) à cause du blocage de fin de défi
+- Bug : « Jouer les niveaux » à la fin du 1er défi lançait la vidéo 2e chance (pub activée entre-temps) et sans vidéo le joueur restait bloqué. Corrigé : le bouton fait ce qu'il affiche ; si la vidéo 2e chance manque, elle n'est plus proposée pendant la session.
+- Mise en page : le plateau repart de la taille maximale à chaque changement (plus de vide en bas), les pièces sont réduites pour tenir dans leur case.
+- Tests automatiques de tous les parcours (scénarios sans vidéo) : tous bons.
