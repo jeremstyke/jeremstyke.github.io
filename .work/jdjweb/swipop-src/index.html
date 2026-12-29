@@ -96,11 +96,59 @@ body.joue .inst{display:none}
 #pc h1{font-size:56px;margin:10px 0 0;line-height:1}#pc p{font-size:21px;max-width:520px;margin:12px 0}
 #pc #qr{background:#fff;padding:14px;border-radius:18px;margin-top:14px}
 #pc .u{font-size:24px;font-weight:800;background:rgba(0,0,0,.18);padding:6px 18px;border-radius:99px}
+/* ===== façon TikTok ===== */
+body{background:#000}
+.c{background:radial-gradient(120% 70% at 50% 42%,color-mix(in srgb,var(--f) 70%,#000) 0%,color-mix(in srgb,var(--f) 22%,#050507) 62%,#050507 100%)}
+.hd{display:none}
+body.joue .hd{display:flex;padding-top:calc(env(safe-area-inset-top) + 14px)}
+body.joue .hd .ty{display:none}
+.pts{display:inline-block}.pts.pop{animation:pop .25s}@keyframes pop{50%{transform:scale(1.35)}}
+#haut{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:center;gap:22px;padding:calc(env(safe-area-inset-top) + 10px) 0 10px;background:linear-gradient(#000a,transparent);pointer-events:none}
+#haut button{pointer-events:auto;border:0;background:none;color:rgba(255,255,255,.6);font:800 18px "Baloo 2",system-ui;padding:4px 2px;position:relative;cursor:pointer;text-shadow:0 1px 3px #0008}
+#haut button.on{color:#fff}#haut button.on::after{content:"";position:absolute;left:25%;right:25%;bottom:-2px;height:3px;border-radius:2px;background:#fff}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:space-around;align-items:center;background:#000;padding:6px 6px calc(env(safe-area-inset-bottom) + 6px);border-top:1px solid #1c1c1c}
+#nav button{border:0;background:none;color:#9a9a9a;font:700 11px "Baloo 2",system-ui;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:56px;cursor:pointer}
+#nav button i{font-style:normal;font-size:22px;line-height:1.1;filter:grayscale(1)}#nav button.on{color:#fff}#nav button.on i{filter:none}
+#nav .plus i{filter:none;background:#fff;color:#000;border-radius:10px;width:46px;height:30px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;box-shadow:-3px 0 0 #25F4EE,3px 0 0 #FE2C55}
+body.joue #haut,body.joue #nav,body.joue .cap,body.joue .moi,body.joue .inst{display:none}
+#feed{height:100dvh}
+.c{height:100dvh}
+.mil{padding-bottom:150px}
+body.joue .mil{padding-bottom:40px}
+.side{right:8px;bottom:calc(env(safe-area-inset-bottom) + 96px);gap:16px}
+.side button{background:none;width:48px;height:44px;font-size:32px;text-shadow:0 2px 6px #0008}
+.side span{font-size:12px;text-shadow:0 1px 3px #000}
+.side .on{background:none;color:#FE2C55}
+.side .cr{width:48px;height:48px;border-radius:50%;background:#fff;color:#000;font-size:26px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;margin:0 auto 4px}
+.cap{position:absolute;left:14px;right:84px;bottom:calc(env(safe-area-inset-bottom) + 76px);z-index:4;text-shadow:0 1px 4px #000a;pointer-events:none}
+.cap b{font-size:17px}.cap p{margin:2px 0 0;font-size:15px;line-height:1.3;opacity:.95}.cap .tg{font-weight:800}
+.cap .rcp{display:inline-block;margin-top:6px;background:rgba(255,255,255,.16);border-radius:6px;padding:1px 8px;font-size:13px;font-weight:700}
+.ov{background:transparent;padding-bottom:170px}
+.ov .vign{width:150px;height:150px;border-radius:38px;background:color-mix(in srgb,var(--f) 85%,#fff);display:flex;align-items:center;justify-content:center;font-size:86px;box-shadow:0 18px 50px color-mix(in srgb,var(--f) 60%,transparent),inset 0 -8px 0 rgba(0,0,0,.15);animation:flotte 3s ease-in-out infinite}
+@keyframes flotte{50%{transform:translateY(-10px) rotate(-3deg)}}
+.ov .tap{white-space:nowrap;margin-top:26px;display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:99px;padding:10px 22px;animation:pulse 1.6s ease-in-out infinite}
+.ov .tap i{font-style:normal;font-size:22px}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.ov .def{margin-top:18px}
+.ov.fin{background:rgba(0,0,0,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding-bottom:60px}
+.coeur{position:absolute;z-index:20;font-size:90px;color:#FE2C55;pointer-events:none;animation:coeur .8s ease-out forwards;text-shadow:0 4px 18px #0006}
+@keyframes coeur{0%{transform:translate(-50%,-50%) scale(.3) rotate(-15deg);opacity:0}20%{transform:translate(-50%,-50%) scale(1.2) rotate(-15deg);opacity:1}100%{transform:translate(-50%,-140%) scale(1) rotate(-15deg);opacity:0}}
+.moi{display:none}
+.inst{left:auto;right:12px;bottom:auto;top:calc(env(safe-area-inset-top) + 54px);background:rgba(255,255,255,.92)}
+.vide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 30px 150px}
+.vide .big{font-size:80px}.vide h2{margin:10px 0 0;font-size:32px;line-height:1.1}.vide p{opacity:.85;font-size:17px;max-width:300px}
+.vide .go{background:#FE2C55;color:#fff}
+.liste{margin:8px 0 0}.liste .li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f0eef5;cursor:pointer}
+.liste .li span{font-size:28px}.liste .li b{flex:1;font-size:17px}.liste .li em{font-style:normal;color:#6b6780;font-weight:700}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div id="feed"></div>
+<div id="haut"><button data-tab="amis">Amis</button><button data-tab="pourtoi" class="on">Pour toi</button></div>
+<nav id="nav"><button data-nav="accueil" class="on"><i>🏠</i>Accueil</button><button data-nav="classement"><i>🏆</i>Classement</button><button data-nav="plus" class="plus"><i>+</i></button><button data-nav="amis"><i>👥</i>Amis</button><button data-nav="moi"><i id="navMoi">👤</i>Moi</button></nav>
+<div class="feuille" id="fPlus" hidden><div><h3>Que veux-tu faire ?</h3><div class="liste"><div class="li" data-pl="defi"><span>⚔️</span><b>Défier un ami</b><em>›</em></div><div class="li" data-pl="inviter"><span>➕</span><b>Inviter des amis</b><em>›</em></div><div class="li" data-pl="creer"><span>🛠️</span><b>Créer mon mini-jeu</b><em>Bientôt</em></div></div><button class="x" data-ferme>Fermer</button></div></div>
+<div class="feuille" id="fClass" hidden><div></div></div>
 <button class="inst" id="inst" hidden>⬇ Installer</button>
 <button class="moi" id="moiBtn" aria-label="Mon profil">👤</button>
 <div class="feuille" id="fProf" hidden><div></div></div>
@@ -328,7 +376,7 @@ const TYPE = { jeu: "🎮 Jeu", detente: "🌿 Détente", casse: "🧩 Casse-tê
 const AVS = ["😀", "😎", "🤓", "🥳", "😺", "🐶", "🦊", "🐼", "🐸", "🦄", "👾", "🤖", "👻", "🐙", "🦁", "🐵"];
 let MOI = null; try { MOI = JSON.parse(ls("sp.moi") || "null"); } catch (e) {}
 let apresProfil = null, avChoix = "😀", AMIS = [], FIL = [];
-const majMoiBtn = () => { $("#moiBtn").textContent = MOI ? MOI.avatar : "👤"; };
+const majMoiBtn = () => { $("#moiBtn").textContent = MOI ? MOI.avatar : "👤"; const nm = $("#navMoi"); if (nm) nm.textContent = MOI ? MOI.avatar : "👤"; };
 function ouvreProfil(msg) {
   const f = $("#fProf"), d = f.firstElementChild;
   avChoix = MOI ? MOI.avatar : avChoix;
@@ -387,38 +435,42 @@ function prochain() {
   let L = IDS.filter(id => JEUX[id].t === t && !derniers.includes(id)); if (!L.length) L = IDS.filter(id => !derniers.includes(id));
   const id = pick(L); derniers.push(id); if (derniers.length > 4) derniers.shift(); return { id };
 }
+const TAGS = { jeu: "#minijeu #défi", detente: "#détente #zen", casse: "#cassetête #logique" };
 function nouvelleCarte(x) {
   const c = document.createElement("section"); c.className = "c"; c.dataset.n = n++;
-  const id = x.id, J = JEUX[id], lk = likes()[id]; c.dataset.id = id; c.style.setProperty("--f", J.f); if (x.defi) c._defi = x.defi;
-  c.innerHTML = '<div class="zone"></div><div class="hd"><div><span class="ty">' + (x.defi ? (x.defi.ami ? "🔥 Ton ami" : "⚔️ Défi") : TYPE[J.t]) + '</span><b>' + J.e + " " + J.n + '</b><small class="rc"></small></div><div class="sc"><span class="pts"></span></div></div><button class="passer">Passer</button>' +
-    '<div class="side"><div><button class="lk' + (lk ? " on" : "") + '" aria-label="J\'aime">♥</button><span>' + (lk ? "Aimé" : "J'aime") + '</span></div><div><button class="re" aria-label="Rejouer">↻</button><span>Rejouer</span></div><div><button class="pt" aria-label="Défier">⚔️</button><span>Défier</span></div></div>' + intro(id, x.defi);
+  const id = x.id, J = JEUX[id], lk = likes()[id], d = x.defi, r = rec(id); c.dataset.id = id; c.style.setProperty("--f", J.f); if (d) c._defi = d;
+  const auteur = d ? "@" + d.pseudo : "@swipop";
+  c.innerHTML = '<div class="zone"></div><div class="hd"><div><span class="ty"></span><b>' + J.e + " " + J.n + '</b><small class="rc"></small></div><div class="sc"><span class="pts"></span></div></div><button class="passer">✕</button>' +
+    '<div class="side"><div><span class="cr">' + (d ? esc(d.avatar) : "🎮") + '</span></div><div><button class="lk' + (lk ? " on" : "") + '" aria-label="J\'aime">♥</button><span>' + (lk ? "Aimé" : "J'aime") + '</span></div><div><button class="pt" aria-label="Défier">⚔️</button><span>Défier</span></div><div><button class="sh" aria-label="Partager">↗</button><span>Partager</span></div></div>' +
+    '<div class="cap"><b>' + esc(auteur) + '</b><p>' + (d ? (d.ami ? "a fait " + d.score + J.u + " à " + J.n + ". Tu le bats ? 🔥" : "te défie : bats " + d.score + J.u + " ! ⚔️") : J.e + " " + J.n + " · " + J.d) + ' <span class="tg">' + TAGS[J.t] + '</span></p>' + (r != null && !J.sans ? '<span class="rcp">🏆 Ton record : ' + r + J.u + "</span>" : "") + "</div>" + intro(id, d);
   return c;
 }
 function ajoute(k, debut) { for (let j = 0; j < k; j++) { const c = nouvelleCarte(debut && j === 0 ? debut : prochain()); feed.appendChild(c); io.observe(c); } }
 function bandeau(d, J) { return d ? '<div class="def"><span>' + esc(d.avatar) + "</span><div>" + (d.ami ? "<b>" + esc(d.pseudo) + "</b> a fait <b>" + d.score + J.u + "</b>" : "Défi de <b>" + esc(d.pseudo) + "</b> : bats <b>" + d.score + J.u + "</b> !") + "</div></div>" : ""; }
-function intro(id, d) { const J = JEUX[id], r = rec(id); return '<div class="ov"><div class="big">' + J.e + "</div><h2>" + J.n + "</h2>" + bandeau(d, J) + "<p>" + J.d + "</p>" + (r != null && !J.sans ? '<span class="rec">Ton record : ' + r + J.u + "</span>" : "") + '<button class="go">' + (d ? "Relever le défi" : J.t === "detente" ? "Commencer" : "Jouer") + '</button><span class="bas">Glisse vers le haut pour la suite</span></div>'; }
+function intro(id, d) { const J = JEUX[id]; return '<div class="ov"><div class="vign">' + J.e + "</div>" + bandeau(d, J) + '<div class="tap"><i>👆</i>' + (d ? "Relève le défi" : J.t === "detente" ? "Touche pour commencer" : "Touche pour jouer") + "</div></div>"; }
 function lance(c) {
   const id = c.dataset.id, J = JEUX[id], z = $(".zone", c); if (!J) return;
   if (stopAct) stopAct();
   $(".ov", c)?.remove(); z.innerHTML = ""; z.onpointerdown = z.onpointermove = z.onpointerup = z.onpointercancel = null; z.style.background = "";
   document.body.classList.add("joue"); $(".pts", c).textContent = J.sans ? "" : "0"; const r = rec(id); $(".rc", c).textContent = c._defi ? "À battre : " + c._defi.score + J.u : r != null && !J.sans ? "Record : " + r + J.u : "";
   let fini = false;
-  const api = { score: v => $(".pts", c).textContent = J.sans && !J.u ? "" : v, fin: (v, msg) => { if (fini) return; fini = true; if (stopAct) stopAct(); stopAct = null; termine(c, v, msg); } };
+  const api = { score: v => { const p = $(".pts", c); p.textContent = J.sans && !J.u ? "" : v; p.classList.remove("pop"); void p.offsetWidth; p.classList.add("pop"); }, fin: (v, msg) => { if (fini) return; fini = true; if (stopAct) stopAct(); stopAct = null; termine(c, v, msg); } };
   stopAct = J.run(z, api);
 }
 function termine(c, v, msg) {
   const id = c.dataset.id, J = JEUX[id], d = c._defi;
   document.body.classList.remove("joue");
   const z = $(".zone", c); z.onpointerdown = z.onpointermove = z.onpointerup = z.onpointercancel = null;
-  if (J.sans || v == null) { c.insertAdjacentHTML("beforeend", '<div class="ov"><div class="big">' + J.e + '</div><h2>' + (msg || "Ça fait du bien 😌") + '</h2><button class="go">Recommencer</button><span class="bas">Glisse vers le haut pour la suite</span></div>'); return; }
+  if (J.sans || v == null) { c.insertAdjacentHTML("beforeend", '<div class="ov"><div class="big">' + J.e + '</div><h2>' + (msg || "Ça fait du bien 😌") + '</h2><button class="go">Recommencer</button></div>'); return; }
   const r = rec(id), mieux = r == null || (J.bas ? v < r : v > r);
   if (mieux && (v > 0 || J.bas)) ls("sp.rec." + id, v);
   if (MOI && (v > 0 || J.bas)) rpc("swp_score", { p_secret: APP, p_jeu: id, p_score: v, p_bas: !!J.bas }).then(() => classement(c)).catch(() => {});
   let tete = mieux && v > 0 ? "🏆" : J.e, ligne = "";
   if (d) { const gagne = J.bas ? v < d.score : v > d.score; tete = gagne ? "🎉" : "😤"; ligne = '<span class="nv">' + (gagne ? "Tu as battu " + esc(d.pseudo) + " !" : esc(d.pseudo) + " reste devant (" + d.score + J.u + ")") + "</span>"; }
   else if (mieux && (v > 0 || J.bas) && r != null) ligne = '<span class="nv">Nouveau record !</span>';
-  c.insertAdjacentHTML("beforeend", '<div class="ov fin"><div class="big">' + tete + '</div><div class="res">' + v + '<small style="font-size:30px">' + J.u + "</small></div>" + ligne + '<span class="rec">Record : ' + (mieux ? v : r) + J.u + '</span><div class="fa"><button class="go">Rejouer</button><button class="go def2" data-defier>⚔️ Défier un ami</button></div><div class="cl"></div><span class="bas">Glisse vers le haut pour la suite</span></div>');
+  c.insertAdjacentHTML("beforeend", '<div class="ov fin"><div class="big">' + tete + '</div><div class="res">' + v + '<small style="font-size:30px">' + J.u + "</small></div>" + ligne + '<span class="rec">Record : ' + (mieux ? v : r) + J.u + '</span><div class="fa"><button class="go">Rejouer</button><button class="go def2" data-defier>⚔️ Défier un ami</button></div><div class="cl"></div></div>');
   $(".rc", c).textContent = "Record : " + (mieux ? v : r) + J.u;
+  const rcp = $(".rcp", c), rv = rec(id); if (rv != null) { if (rcp) rcp.textContent = "🏆 Ton record : " + rv + J.u; else $(".cap", c).insertAdjacentHTML("beforeend", '<span class="rcp">🏆 Ton record : ' + rv + J.u + "</span>"); }
   if (MOI) classement(c);
   if (d && !MOI) setTimeout(() => besoinProfil("Crée ton profil pour garder ton score et devenir ami avec " + d.pseudo + ".", () => {}), 1400);
 }
@@ -438,15 +490,57 @@ function partager(titre, texte, url) {
   if (navigator.share) navigator.share({ title: titre, text: texte, url }).catch(() => {});
   else (navigator.clipboard ? navigator.clipboard.writeText(texte + " " + url) : Promise.reject()).then(() => toast("Lien copié 👍")).catch(() => toast(url));
 }
+let dernierTap = 0;
+function aimer(c, x, y) { const L = likes(), id = c.dataset.id; if (!L[id]) { L[id] = true; ls("sp.likes", JSON.stringify(L)); feed.querySelectorAll('.c[data-id="' + id + '"] .lk').forEach(b => { b.classList.add("on"); b.nextElementSibling.textContent = "Aimé"; }); }
+  const h = document.createElement("i"); h.className = "coeur"; h.textContent = "♥"; h.style.left = x + "px"; h.style.top = y + "px"; c.appendChild(h); setTimeout(() => h.remove(), 850); vib(15); }
 feed.addEventListener("click", e => {
   const c = e.target.closest(".c"); if (!c) return;
+  if (c.dataset.vide) { const b = e.target.closest("[data-vide-act]"); if (b) { if (b.dataset.videAct === "profil") ouvreProfil(); else inviter(); } return; }
+  if (e.target.closest(".sh")) { const J = JEUX[c.dataset.id]; partager("Swipop", J.e + " " + J.n + " sur Swipop, essaie !", LIEN + "?j=" + c.dataset.id); return; }
   if (e.target.closest(".lk")) { const L = likes(), id = c.dataset.id; L[id] = !L[id]; ls("sp.likes", JSON.stringify(L)); feed.querySelectorAll('.c[data-id="' + id + '"] .lk').forEach(b => { b.classList.toggle("on", !!L[id]); b.nextElementSibling.textContent = L[id] ? "Aimé" : "J'aime"; }); vib(10); return; }
   if (e.target.closest(".pt") || e.target.closest("[data-defier]")) { defier(c); return; }
   if (e.target.closest(".cl")) return;
-  if (e.target.closest(".re") || e.target.closest(".ov")) { if (e.target.closest(".ov.fin") && !e.target.closest(".go")) return; lance(c); return; }
+  if (e.target.closest(".ov.fin")) { if (e.target.closest(".go")) lance(c); return; }
+  if (e.target.closest(".ov")) { const now = Date.now(); if (now - dernierTap < 300) { clearTimeout(c._t); aimer(c, e.clientX, e.clientY); dernierTap = 0; return; } dernierTap = now; c._t = setTimeout(() => lance(c), 260); return; }
   if (e.target.closest(".passer")) { arrete(c); c.nextElementSibling?.scrollIntoView({ behavior: "smooth" }); }
 });
 const io = new IntersectionObserver(es => { for (const en of es) if (en.isIntersecting && en.intersectionRatio > .6) { const c = en.target; if (c !== actCard) { arrete(actCard); actCard?.classList.remove("act"); actCard = c; c.classList.add("act"); if (+c.dataset.n >= n - 3) ajoute(6); } } }, { root: feed, threshold: [.6] });
+
+/* ---------- onglets Amis / Pour toi et barre du bas ---------- */
+let onglet = "pourtoi";
+function videFeed() { if (stopAct) stopAct(); stopAct = null; document.body.classList.remove("joue"); feed.innerHTML = ""; n = 0; actCard = null; feed.scrollTop = 0; }
+function carteVide(e, t, p, btn, act) { const c = document.createElement("section"); c.className = "c"; c.dataset.vide = 1; c.dataset.n = n++; c.style.setProperty("--f", "#FE2C55"); c.innerHTML = '<div class="vide"><div class="big">' + e + "</div><h2>" + t + "</h2><p>" + p + '</p><button class="go" data-vide-act="' + act + '">' + btn + "</button></div>"; feed.appendChild(c); io.observe(c); }
+function montreOnglet(t) {
+  onglet = t; document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("on", b.dataset.tab === t)); videFeed();
+  if (t === "pourtoi") { ajoute(8); return; }
+  if (!MOI) { carteVide("👥", "Joue avec tes amis", "Crée ton profil en 5 secondes, puis invite tes amis pour voir leurs records et les défier.", "Créer mon profil", "profil"); return; }
+  rpc("swp_fil", { p_secret: APP }).then(L => { FIL = (L || []).filter(x => JEUX[x.jeu] && !JEUX[x.jeu].sans);
+    if (!FIL.length) { carteVide("👋", "Pas encore d'activité", "Invite tes amis : leurs records apparaîtront ici, et tu pourras les battre.", "Inviter des amis", "inviter"); ajoute(4); return; }
+    FIL.forEach(x => { const c = nouvelleCarte({ id: x.jeu, defi: { pseudo: x.pseudo, avatar: x.avatar, score: +x.score, ami: 1 } }); feed.appendChild(c); io.observe(c); });
+    ajoute(4); }).catch(() => { carteVide("📡", "Pas de connexion", "Vérifie ton réseau et réessaie.", "Réessayer", "inviter"); });
+}
+document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { vib(8); montreOnglet(b.dataset.tab); });
+function ouvreClassement() {
+  const d = $("#fClass").firstElementChild, L = IDS.filter(id => !JEUX[id].sans);
+  d.innerHTML = "<h3>🏆 Mes records</h3><p>" + (MOI ? "Touche un jeu pour voir le classement de la semaine entre amis." : "Crée ton profil pour te comparer à tes amis.") + '</p><div class="liste">' + L.map(id => { const J = JEUX[id], r = rec(id); return '<div class="li" data-cl="' + id + '"><span>' + J.e + "</span><b>" + J.n + "</b><em>" + (r != null ? r + J.u : "pas joué") + "</em></div>"; }).join("") + '</div><div id="clRes"></div><button class="x" data-ferme>Fermer</button>';
+  $("#fClass").hidden = false;
+}
+document.addEventListener("click", e => {
+  const nb = e.target.closest("[data-nav]");
+  if (nb) { vib(8); const k = nb.dataset.nav;
+    if (k === "accueil") { document.querySelectorAll("[data-nav]").forEach(b => b.classList.toggle("on", b === nb)); if (onglet !== "pourtoi") montreOnglet("pourtoi"); else feed.scrollTo({ top: 0, behavior: "smooth" }); }
+    if (k === "classement") ouvreClassement();
+    if (k === "plus") $("#fPlus").hidden = false;
+    if (k === "amis") { if (MOI) ouvreProfil(); else montreOnglet("amis"); }
+    if (k === "moi") ouvreProfil();
+    return; }
+  const pl = e.target.closest("[data-pl]");
+  if (pl) { $("#fPlus").hidden = true; if (pl.dataset.pl === "inviter") inviter(); if (pl.dataset.pl === "defi") { if (actCard && actCard.dataset.id) defier(actCard); else toast("Joue une partie, puis défie un ami !"); } if (pl.dataset.pl === "creer") toast("La création de mini-jeux arrive bientôt 🛠️"); return; }
+  const cl = e.target.closest("[data-cl]");
+  if (cl && MOI) { const J = JEUX[cl.dataset.cl]; $("#clRes").innerHTML = "<p>Chargement...</p>";
+    rpc("swp_classement", { p_secret: APP, p_jeu: cl.dataset.cl, p_bas: !!J.bas }).then(L => { $("#clRes").innerHTML = "<h3 style=\"margin-top:16px\">" + J.e + " " + J.n + " · cette semaine</h3>" + (L && L.length ? L.map((x, i) => '<div class="li"><span>' + (i + 1) + "</span><b>" + esc(x.avatar) + " " + esc(x.pseudo) + (x.moi ? " (toi)" : "") + "</b><em>" + (+x.score) + J.u + "</em></div>").join("") : "<p>Personne n'a encore joué cette semaine. Lance-toi et défie tes amis !</p>"); }).catch(() => {}); }
+  else if (cl) besoinProfil("Crée ton profil pour voir les classements entre amis.", ouvreClassement);
+});
 
 /* ---------- installation ---------- */
 const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
