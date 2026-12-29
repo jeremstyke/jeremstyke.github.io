@@ -63,3 +63,4 @@ Reste pour l'envoi de la 1.2 : lancer tools/asc/liens_jdjweb.py, puis l'envoi à
 - Tests automatiques de tous les parcours (scénarios sans vidéo) : tous bons.
 - Menu : « Recommencer à zéro » (efface la progression du téléphone et la sauvegarde iCloud, puis fermer et rouvrir l appli).
 - Pastille très discrète en bas à droite (appli seulement) vers « Nos autres applis » (demande de Jeremy, 22h30), cachée pendant la 1re partie et quand une fenêtre est ouverte.
+- 23h35 : 1er défi comme les autres (bonus et barre de bonus dès la 1re partie). Pastille « autres applis » retirée : pas d intérêt dans un jeu (Jeremy : liens entre applis seulement si vrai intérêt). Défis entre amis : passent par jdjweb.app/dailyblocks/d/.
