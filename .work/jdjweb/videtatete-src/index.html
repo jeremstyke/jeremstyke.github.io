@@ -3,19 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Vide ta tête : écris tout, l'appli range pour toi</title>
+<title>Vide ta tête : écris tout, l'IA te répond et range pour toi</title>
 <meta name="description" content="Vide ta tête en 2 minutes : écris tout ce qui t'encombre, l'appli trie en tâches, idées et soucis, te donne ta priorité du jour et t'aide à respirer. Gratuit, sans compte, tout reste sur ton appareil.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#F2EFF8">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="icon" href="favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:title" content="Vide ta tête">
 <meta property="og:description" content="Écris tout ce qui t'encombre, l'appli range pour toi.">
 <meta property="og:image" content="og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=1">
+<link rel="stylesheet" href="app.css?v=2">
 </head>
 <body>
 <div class="app" id="app">
@@ -27,23 +28,26 @@
   </div>
 
   <main class="view" id="v-vider" data-view="vider">
-    <div class="pad">
+    <div class="pad chatpad">
       <div class="brand">
-        <svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#5B4BC4"/><path d="M9 19c2-5 6-7 8-7s6 2 8 7" fill="none" stroke="#F4B183" stroke-width="2.6" stroke-linecap="round"/><circle cx="17" cy="22" r="2.2" fill="#fff"/></svg>
+        <img src="logo-96.png" width="34" height="34" alt="">
         <span>Vide ta tête</span>
         <button type="button" class="install" id="installBtn" hidden>Installer</button>
+        <button type="button" class="link new" id="newChat" hidden>Nouvelle discussion</button>
       </div>
-      <h1>Qu'est-ce qui t'encombre ?</h1>
-      <p class="sub">Écris tout, dans le désordre, une idée par ligne si tu veux. Je range pour toi.</p>
-      <label class="sr" for="dump">Ce que tu as en tête</label>
-      <textarea id="dump" placeholder="appeler le garagiste demain&#10;payer la cantine avant vendredi&#10;je stresse pour lundi&#10;idée : refaire la chambre au printemps"></textarea>
-      <div class="row">
-        <button type="button" class="mic" id="micBtn" aria-label="Parler au lieu d'écrire" hidden>
-          <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
-        </button>
-        <button type="button" class="btn main" id="sortBtn">Ranger tout ça</button>
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <div class="compose">
+        <label class="sr" for="dump">Ce que tu as en tête</label>
+        <textarea id="dump" rows="3" placeholder="Écris tout, dans le désordre : le garage à appeler jeudi, le dentiste lundi à 14 h 30, ce qui te stresse..."></textarea>
+        <div class="row">
+          <button type="button" class="mic" id="micBtn" aria-label="Parler au lieu d'écrire" hidden>
+            <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
+          </button>
+          <button type="button" class="btn main" id="sendBtn">Envoyer</button>
+        </div>
+        <button type="button" class="link solo" id="sortBtn">Ranger sans l'IA</button>
       </div>
-      <p class="fine">Tout reste sur ton appareil. Rien n'est envoyé.</p>
+      <p class="fine">Tes notes restent sur ton appareil. Les messages envoyés à l'IA ne sont pas gardés.</p>
       <p class="foot"><a href="confidentialite/">Confidentialité</a> <a href="https://jdjweb.app/">Une appli JDJWeb</a></p>
     </div>
   </main>
@@ -64,6 +68,7 @@
     <div class="pad">
       <p class="date" id="today"></p>
       <h1>Une seule chose compte aujourd'hui.</h1>
+      <section class="rappels" id="rappels" hidden><h2>À ne pas oublier aujourd'hui</h2><ul id="rapList"></ul></section>
       <div class="prio" id="prio">
         <p class="lbl">Ta priorité du jour</p>
         <p class="big" id="prioTxt"></p>
@@ -123,6 +128,6 @@
 
   <div class="toast" id="toast" role="status" hidden></div>
 </div>
-<script src="app.js?v=1"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
