@@ -38,3 +38,14 @@ Tous les liens légaux de l'appli vont vers le site Jeremstyke Apps (une fois pu
 Choisir la version fr ou en selon la langue de l'appli.
 Lien des défis : remplacer jeremstyke.github.io/dailyblocks/d/ par jeremstyke.github.io/apps/dailyblocks/d/ (dans /home/claude/bloc-du-jour/index.html, puis gen.py) ; liens confidentialité, conditions et assistance vers /apps/.
 Changer aussi l'URL de confidentialité (appInfoLocalizations.privacyPolicyUrl) et l'URL d'assistance (appStoreVersionLocalizations.supportUrl, sur la nouvelle version) par l'API App Store Connect (secrets ASC_KEY_P8 et ASC_KEY_ID, workflow GitHub), pour chaque langue de la fiche. Jeremy n'a rien à faire à la main (demande du 28 déc 2026).
+
+## Mise à jour du 29 déc 2026 (Jeremy : mini-site Daily Blocks sur JDJWeb)
+Le site de l'appli est maintenant https://jdjweb.app/dailyblocks/ (FR) et https://jdjweb.app/dailyblocks/en/ (EN). Ça remplace les liens /apps/ ci-dessus :
+- confidentialité : https://jdjweb.app/dailyblocks/confidentialite/ (EN : https://jdjweb.app/dailyblocks/en/privacy/)
+- conditions : https://jdjweb.app/dailyblocks/conditions/ (EN : /dailyblocks/en/terms/)
+- assistance : https://jdjweb.app/dailyblocks/assistance/ (EN : /dailyblocks/en/support/)
+- site marketing : https://jdjweb.app/dailyblocks/ (EN : /dailyblocks/en/)
+- défis entre amis : https://jdjweb.app/dailyblocks/d/ (déjà changé dans bloc-du-jour/index.html et src/jeu.js le 29 déc ; l'ancienne adresse renvoie vers la nouvelle avec le défi)
+- app-ads.txt est aussi sur https://jdjweb.app/app-ads.txt (si le site du développeur devient jdjweb.app dans App Store Connect)
+À faire avec la prochaine version, APRÈS validation des versions en attente (ne pas toucher une version en cours de validation).
+Quand l'appli est en ligne : passer EN_LIGNE = True dans .work/jdjweb/db.py (bouton App Store sur le mini-site).

@@ -29,7 +29,7 @@ def main(dest):
         shutil.rmtree(p) if os.path.isdir(p) and not os.path.islink(p) else os.remove(p)
     env = dict(os.environ, JDJ_HOST=HOST, JDJ_PREFIX='', JDJ_OUT=dest)
     subprocess.run([sys.executable, os.path.join(ICI, 'guides.py'), 'build'], env=env, check=True)
-    for s in ('demarches', 'qr', 'nc', 'hp', 'jb', 'ct'):
+    for s in ('demarches', 'qr', 'nc', 'hp', 'jb', 'ct', 'db'):   # db : mini-site Daily Blocks (29 déc 2026)
         subprocess.run([sys.executable, os.path.join(ICI, s + '.py'), 'build'], env=env, check=True)
 
     def reecrit(t):
@@ -134,6 +134,7 @@ def main(dest):
     open(os.path.join(dest, 'CNAME'), 'w').write('jdjweb.app\n')
     open(os.path.join(dest, '.nojekyll'), 'w').write('')
     shutil.copy('ads.txt', os.path.join(dest, 'ads.txt'))
+    shutil.copy('app-ads.txt', os.path.join(dest, 'app-ads.txt'))   # AdMob des applis (29 déc 2026 : site des applis sur jdjweb.app)
     import stats_prive   # page privée jdjweb.app/stats/ (28 déc 2026)
     stats_prive.ecrire(dest)
     import seo   # 28 déc 2026 : hreflang et données structurées de l'accueil, llms.txt pour les IA
