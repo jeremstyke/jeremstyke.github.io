@@ -10,8 +10,19 @@ STORE_ID = '6850423748'
 STORE = 'https://apps.apple.com/app/id' + STORE_ID
 LEGAL = {'fr': 'https://jeremstyke.github.io/apps/qrcodepanda/', 'en': 'https://jeremstyke.github.io/apps/en/qrcodepanda/'}
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'qrpanda-src')
-GARDER_DOSSIERS = {'guides', 'qr-code-dynamique', 'dynamic-qr-code', 'img', 'og', 'ph', 'assets', 'vendor', 'logos', 'art', 'en'}
-GARDER_EN = {'guides', 'dynamic-qr-code', 'qr-code-dynamique'}
+GARDER_DOSSIERS = {'guides', 'img', 'og', 'ph', 'assets', 'vendor', 'logos', 'art', 'en'}
+GARDER_EN = {'guides'}
+# 29 déc 2026 (Jeremy : « je veux plus le voir ») : plus rien sur les QR codes dynamiques (l'appli n'en fait pas). Pages
+# qr-code-dynamique/ et dynamic-qr-code/ renvoyées vers l'accueil, guides bâtis dessus retirés, liens et phrases enlevés.
+GUIDES_RETIRES = {'alternative-qr-code-generator', 'alternative-qr-code-monkey', 'qr-code-canva', 'qr-code-ne-marche-plus',
+                  'qr-code-generator-alternative', 'qr-code-monkey-alternative', 'canva-qr-code', 'qr-code-not-working'}
+DYN = r'(?:qr-code-dynamique|dynamic-qr-code)'
+def sans_dyn(t):
+    t = re.sub(r'<li(?:\s[^>]*)?>(?:(?!</li>).)*?' + DYN + r'(?:(?!</li>).)*?</li>', '', t, flags=re.S)
+    t = re.sub(r'<li(?:\s[^>]*)?>(?:(?!</li>).)*?/guides/(?:%s)/(?:(?!</li>).)*?</li>' % '|'.join(GUIDES_RETIRES), '', t, flags=re.S)
+    t = re.sub(r'\s*(?:[^.>\s][^.>]*)?<a [^>]*href="[^"]*' + DYN + r'/?"[^>]*>[^<]*</a>[^.<]*\.', '', t)
+    t = re.sub(r'<a [^>]*href="[^"]*/guides/(?:%s)/"[^>]*>(.*?)</a>' % '|'.join(GUIDES_RETIRES), r'\1', t, flags=re.S)
+    return t
 
 APPLE = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.6zM14.1 5.6c.6-.8 1.1-1.8 1-2.9-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3z"/></svg>')
 
@@ -185,8 +196,11 @@ def mini_site(out, P, HOST):
     for l, g in (('fr', os.path.join(out, 'guides')), ('en', os.path.join(out, 'en', 'guides'))):
         for f in sorted(glob.glob(os.path.join(g, '*', 'index.html'))) + [os.path.join(g, 'index.html')]:
             if not os.path.exists(f): continue
+            if os.path.basename(os.path.dirname(f)) in GUIDES_RETIRES:
+                w(f, stub(home[l])); continue
             t = open(f, encoding='utf-8').read()
             if 'location.replace' in t[:600]: continue
+            t = sans_dyn(t)
             enc = ('<aside class="qpa"><img src="%s/app/icon.png" alt="" width="56" height="56"><div><b>%s</b><span>%s</span></div>%s</aside>'
                    % (P, T[l]['enc_t'], T[l]['enc_d'], bouton(l, 'site-guide')))
             t = re.sub(r'<footer>.*?</footer>', pied(l, P), t, flags=re.S)
