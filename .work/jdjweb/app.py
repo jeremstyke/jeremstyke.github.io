@@ -74,7 +74,20 @@ def main(dest):
                 '<body><p><a href="%s">JDJWeb</a></p></body></html>' % (titre, u, _j.dumps(u), u, u))
     for rel_f in open(os.path.join(ICI, 'fermes-pages.txt'), encoding='utf-8').read().split():
         d = os.path.join(dest, rel_f); os.makedirs(os.path.dirname(d), exist_ok=True)
-        open(d, 'w', encoding='utf-8').write(renvoi(HOST + '/'))
+        # 29 déc 2026 (23h40, Jeremy) : les 4 guides d'achat retournent sur leur propre domaine, sans rien à voir avec JDJWeb :
+        # leurs anciennes pages ici renvoient vers la même page sur leur domaine
+        dom = {'lesoiseauxdujardin': 'https://lesoiseauxdujardin.fr/', 'malistebebe': 'https://malistebebe.fr/',
+               'malistemariage': 'https://malistedemariage.fr/', 'vieillirchezsoi': 'https://vieillir-chez-soi.fr/'}
+        t0 = rel_f.split('/', 1)
+        if t0[0] in dom:
+            r_p = t0[1] if len(t0) > 1 else ''
+            r_p = r_p[:-len('index.html')] if r_p.endswith('index.html') else r_p
+            u_d = dom[t0[0]] + r_p
+            open(d, 'w', encoding='utf-8').write('<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Redirection</title>'
+                '<link rel="canonical" href="%s"><script>location.replace(%s)</script><noscript><meta http-equiv="refresh" content="0; url=%s"></noscript></head>'
+                '<body><p><a href="%s">%s</a></p></body></html>' % (u_d, _j.dumps(u_d), u_d, u_d, u_d))
+        else:
+            open(d, 'w', encoding='utf-8').write(renvoi(HOST + '/'))
     for s_f in ('notecork', 'cleantab'):
         open(os.path.join(dest, s_f, 'sw.js'), 'w').write(FERME_SW)
     # PDF Démarches : on garde seulement le compte et « mes documents », avec un bandeau de fermeture
