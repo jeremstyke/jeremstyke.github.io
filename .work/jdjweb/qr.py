@@ -31,6 +31,7 @@ def build():
         t = open(m, encoding='utf-8').read().replace('"QR Code Gratuit"', '"QR Code Panda"').replace('"QR Gratuit"', '"QR Code Panda"')
         t = t.replace('"start_url":"/"', '"start_url":"%s/","scope":"%s/"' % (P, P))
         open(m, 'w', encoding='utf-8').write(t)
+    import jqa; jqa.mini_site(out, P, HOST)   # 29 déc 2026 : mini-site de l'appli iPhone et iPad seulement
     shutil.rmtree(tmp, ignore_errors=True)
 
 def redirect(root):

@@ -229,7 +229,7 @@ STATS_JS = r"""<script id="jdj-stats-js">(function(){
 var EN=document.documentElement.lang==='en',H='https://jdjweb.app',G='https://jeremstyke.github.io';
 var f=new Intl.NumberFormat(EN?'en-US':'fr-FR');
 var SITES={cvlibre:['CVLibre','cvlibre','#2F5BEA','https://cvlibre.com/?src=jdjweb'],qoaq:['Qui offre à qui','qoaq','#1F7A57','https://qui-offre-a-qui.fr/?src=jdjweb'],
-jetbox:['Jetbox Mail','jetbox','#2852B8',H+'/jetboxmail/'],qrcode:['QR Code Panda','qr','#2D3FD3',H+'/qrcodepanda/']};
+jetbox:['Jetbox Mail','jetbox','#2852B8',H+'/jetboxmail/']};
 function rpc(u,k){return fetch(u+'/rest/v1/rpc/jdj_stats',{method:'POST',headers:{apikey:k,Authorization:'Bearer '+k,'Content-Type':'application/json'},body:'{}'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
 Promise.all([rpc('https://txvrlvcxfnylnrpdrxtt.supabase.co','sb_publishable_7aA-njoU5fU2ialO0ExwQQ_REHjAEIe'),rpc('https://zltqrnflowxkycrjmhbx.supabase.co','sb_publishable_KVXGhm7oHvaymjzOZyfp6A_03X6EcXr')]).then(function(r){
  var a=r[0]||{},c=r[1]||{},s=Object.assign({},a.sites||{});if(c.visites)s.cvlibre=+c.visites;
