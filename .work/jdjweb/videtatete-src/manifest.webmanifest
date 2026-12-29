@@ -1,13 +1,13 @@
 {
-  "name": "Vide ta tête",
-  "short_name": "Vide ta tête",
-  "description": "Écris tout ce qui t'encombre, l'appli range pour toi.",
+  "name": "Oyla",
+  "short_name": "Oyla",
+  "description": "Discute avec tes amis, tes groupes et l'IA.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#F2EFF8",
-  "theme_color": "#F2EFF8",
+  "background_color": "#F2F2F7",
+  "theme_color": "#F2F2F7",
   "icons": [
     {
       "src": "icon-192.png",

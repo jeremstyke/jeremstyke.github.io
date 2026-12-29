@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Swipop - ta pause de 2 minutes</title>
+<meta name="description" content="Mini-jeux, respiration, casse-têtes et défis entre amis à glisser du doigt. Ta pause de 2 minutes, sur ton téléphone.">
+<meta property="og:title" content="Swipop - ta pause de 2 minutes">
+<meta property="og:description" content="Mini-jeux, respiration, casse-têtes et défis entre amis à glisser du doigt.">
+<meta property="og:image" content="https://jdjweb.app/swipop/icon-512.png">
+<meta name="theme-color" content="#FF5A36">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Swipop">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#111;color:#fff;font:16px/1.4 "Baloo 2",system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#feed{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
+#feed::-webkit-scrollbar{display:none}
+body.joue #feed{overflow:hidden}
+.c{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:var(--f)}
+.hd{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 12px) 18px 0;display:flex;justify-content:space-between;align-items:flex-start;z-index:3;pointer-events:none}
+.hd b{font-size:22px;font-weight:800;line-height:1}.hd small{display:block;font-size:14px;opacity:.8;font-weight:600}
+.ty{display:table;font-size:12px;font-weight:800;background:rgba(0,0,0,.22);border-radius:99px;padding:1px 9px;margin-bottom:4px}
+.sc{font-size:34px;font-weight:800;line-height:1;text-align:right}
+.zone{position:absolute;inset:0;touch-action:none}
+.side{position:absolute;right:12px;bottom:calc(env(safe-area-inset-bottom) + 110px);display:grid;gap:18px;z-index:4;text-align:center}
+.side button{border:0;background:rgba(0,0,0,.22);color:#fff;width:52px;height:52px;border-radius:50%;font-size:24px;cursor:pointer}
+.side span{display:block;font-size:13px;font-weight:700;margin-top:2px}
+.side .on{background:#fff;color:#e5265a}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;z-index:5;background:var(--f);cursor:pointer}
+.ov .big{font-size:84px;line-height:1}
+.ov h2{margin:10px 0 0;font-size:44px;line-height:1.05;font-weight:800}
+.ov p{margin:8px 0 0;font-size:19px;opacity:.92;max-width:300px}
+.ov .rec{margin-top:16px;font-size:16px;background:rgba(0,0,0,.2);padding:4px 14px;border-radius:99px}
+.go{margin-top:28px;background:#fff;color:var(--f);border:0;border-radius:99px;padding:14px 40px;font:800 22px "Baloo 2",system-ui;cursor:pointer}
+.bas{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 26px);left:0;right:0;font-size:15px;opacity:.85;animation:mon 1.6s ease-in-out infinite;text-align:center;pointer-events:none}
+@keyframes mon{50%{transform:translateY(-8px)}}
+.ov .res{font-size:96px;font-weight:800;line-height:1;margin-top:6px}
+.ov .nv{color:#fff;background:#e5265a;padding:2px 12px;border-radius:99px;font-size:16px;margin-top:10px}
+.passer{position:absolute;right:16px;top:calc(env(safe-area-inset-top) + 64px);z-index:6;border:0;background:rgba(0,0,0,.25);color:#fff;border-radius:99px;padding:6px 14px;font:700 14px "Baloo 2",system-ui;display:none;cursor:pointer}
+body.joue .c.act .passer{display:block}
+body.joue .side{display:none}
+.mil{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:90px 20px 40px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:340px}
+.btns button{border:0;border-radius:20px;padding:22px 6px;font:800 26px "Baloo 2",system-ui;color:#fff;cursor:pointer}
+.q{font-size:52px;font-weight:800;text-align:center;line-height:1.1;margin:0}
+.tmr{position:absolute;left:0;top:0;height:6px;background:#fff;z-index:4}
+.flash{animation:fl .25s}@keyframes fl{0%{filter:brightness(1.8)}}
+.tremble{animation:tr .3s}@keyframes tr{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+/* social */
+.moi{position:fixed;left:14px;bottom:calc(env(safe-area-inset-bottom) + 96px);z-index:40;border:0;width:46px;height:46px;border-radius:50%;background:#fff;font-size:24px;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
+body.joue .moi{display:none}
+.def{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.22);border-radius:18px;padding:8px 14px;margin-top:12px;font-size:17px;text-align:left}
+.def span{font-size:30px}
+.fa{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.fa .go{margin-top:22px;padding:12px 24px;font-size:19px}
+.fa .def2{background:rgba(0,0,0,.25);color:#fff}
+.cl{width:100%;max-width:320px;margin-top:16px;cursor:default}
+.clt{margin:0 0 6px;font-size:14px;opacity:.85}.clv{font-size:15px;opacity:.85;margin:0}
+.clr{display:flex;gap:10px;align-items:center;background:rgba(0,0,0,.18);border-radius:12px;padding:6px 12px;margin-top:5px;font-size:16px}
+.clr span{flex:1;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.clr.moi{background:#fff;color:#14121c}
+.avs{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.avs button{border:2px solid #eee;background:#fafafa;border-radius:12px;font-size:24px;aspect-ratio:1;padding:0;cursor:pointer}
+.avs button.on{border-color:#FF5A36;background:#fff1ec}
+.pt-t{display:flex;gap:14px;align-items:center}.pt-t h3{margin:0}.pt-t p{margin:0}
+.pav{font-size:46px;background:#fff1ec;border-radius:50%;width:70px;height:70px;display:flex;align-items:center;justify-content:center;flex:none}
+.ligne{display:flex;gap:8px}.ligne button{border:0;background:#14121c;color:#fff;border-radius:14px;padding:0 16px;font:800 16px "Baloo 2",system-ui}
+.amis .ami{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f0eef5}
+.amis .ami span{font-size:28px}.amis .ami b{flex:1;font-size:17px}.amis .ami small{display:block;color:#8a86a0;font-weight:600;font-size:13px}
+.amis .ami button{border:0;background:#f3f1f8;border-radius:50%;width:32px;height:32px;font-size:18px;color:#8a86a0}
+.feuille details{margin-top:16px}.feuille summary{font-weight:800;color:#6b6780;cursor:pointer}
+.msg{background:#fff1ec;border-radius:12px;padding:10px 12px;color:#14121c!important;font-weight:700}
+/* feuilles */
+.feuille{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.5);display:flex;align-items:flex-end}
+.feuille[hidden]{display:none}
+.feuille>div{background:#fff;color:#14121c;width:100%;border-radius:24px 24px 0 0;padding:22px 20px calc(env(safe-area-inset-bottom) + 22px);max-height:92dvh;overflow:auto}
+.feuille h3{margin:0 0 12px;font-size:24px}
+.feuille label{display:block;font-size:14px;font-weight:700;color:#6b6780;margin:10px 0 4px}
+.feuille input{background:#fff;width:100%;border:2px solid #e6e3ef;border-radius:14px;padding:12px 14px;font:600 17px "Baloo 2",system-ui;color:#14121c;outline:none;-webkit-user-select:text;user-select:text}
+.feuille input:focus{border-color:#FF5A36}
+.feuille .go{width:100%;background:#FF5A36;color:#fff;margin-top:18px}
+.feuille .x{border:0;background:none;color:#6b6780;font:700 16px "Baloo 2",system-ui;width:100%;padding:12px;cursor:pointer}
+.feuille p{margin:6px 0;color:#4b475c}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 30px);transform:translateX(-50%);background:#14121c;color:#fff;border-radius:14px;padding:10px 18px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60;max-width:90%;text-align:center}
+.toast.on{opacity:1}
+.inst{position:fixed;left:70px;bottom:calc(env(safe-area-inset-bottom) + 104px);z-index:40;border:0;background:#fff;color:#FF5A36;border-radius:99px;padding:6px 14px;font:800 14px "Baloo 2",system-ui;box-shadow:0 4px 14px rgba(0,0,0,.2);cursor:pointer}
+body.joue .inst{display:none}
+#pc{position:fixed;inset:0;z-index:100;background:#FF5A36;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px}
+#pc h1{font-size:56px;margin:10px 0 0;line-height:1}#pc p{font-size:21px;max-width:520px;margin:12px 0}
+#pc #qr{background:#fff;padding:14px;border-radius:18px;margin-top:14px}
+#pc .u{font-size:24px;font-weight:800;background:rgba(0,0,0,.18);padding:6px 18px;border-radius:99px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="feed"></div>
+<button class="inst" id="inst" hidden>⬇ Installer</button>
+<button class="moi" id="moiBtn" aria-label="Mon profil">👤</button>
+<div class="feuille" id="fProf" hidden><div></div></div>
+<div class="feuille" id="fInst" hidden><div>
+  <h3>Installe Swipop</h3>
+  <p id="instT"></p>
+  <button class="x" data-ferme>OK</button>
+</div></div>
+<div class="toast" id="toast"></div>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s);
+const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
+const rnd = (a, b) => a + Math.random() * (b - a), ri = (a, b) => Math.floor(rnd(a, b + 1)), pick = a => a[Math.floor(Math.random() * a.length)];
+const vib = n => { try { navigator.vibrate && navigator.vibrate(n); } catch (e) {} };
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const toast = t => { const e = $("#toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("on"), 2600); };
+const SB = "https://txvrlvcxfnylnrpdrxtt.supabase.co/rest/v1/rpc/", KEY = "sb_publishable_7aA-njoU5fU2ialO0ExwQQ_REHjAEIe";
+const rpc = (f, b) => fetch(SB + f, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify(b) }).then(r => r.ok ? r.json() : Promise.reject(r.status));
+let APP = ls("sp.app"); if (!APP || !/^[a-z0-9]{24}$/.test(APP)) { APP = Array.from(crypto.getRandomValues(new Uint8Array(24)), x => "abcdefghijklmnopqrstuvwxyz0123456789"[x % 36]).join(""); ls("sp.app", APP); }
+const LIEN = "https://jdjweb.app/swipop/";
+
+/* ---------- téléphone seulement ---------- */
+const mobile = matchMedia("(pointer:coarse)").matches && Math.min(screen.width, screen.height) < 900;
+if (!mobile) {
+  document.body.insertAdjacentHTML("beforeend", '<div id="pc"><div style="font-size:90px">📱</div><h1>Swipop</h1><p>Ta pause de 2 minutes se joue sur ton téléphone. Scanne ce code ou ouvre cette adresse sur ton iPhone ou ton Android :</p><span class="u">jdjweb.app/swipop</span><div id="qr"></div></div>');
+  const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"; s.onload = () => { try { new QRCode($("#qr"), { text: LIEN + "?src=pc", width: 200, height: 200 }); } catch (e) {} }; document.head.appendChild(s);
+}
+
+/* ---------- son doux ---------- */
+let AC = null;
+const son = (f, d = .25, type = "sine", vol = .12) => { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(vol, AC.currentTime); g.gain.exponentialRampToValueAtTime(.0001, AC.currentTime + d); o.connect(g).connect(AC.destination); o.start(); o.stop(AC.currentTime + d); } catch (e) {} };
+const pop = () => { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const n = AC.sampleRate * .05, b = AC.createBuffer(1, n, AC.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 3; const s = AC.createBufferSource(), g = AC.createGain(); g.gain.value = .5; s.buffer = b; s.connect(g).connect(AC.destination); s.start(); } catch (e) {} };
+
+const JEUX = {
+  stop: { e: "🎯", n: "Stop !", d: "Arrête le curseur dans la zone verte. Elle rétrécit à chaque fois.", f: "#ff5a36", u: "", bas: false,
+    run(z, api) {
+      z.innerHTML = '<div class="mil"><div style="position:relative;width:86%;max-width:380px;height:64px;background:rgba(0,0,0,.25);border-radius:18px;overflow:hidden"><i class="zv" style="position:absolute;top:0;bottom:0;background:#3ddc84"></i><i class="cu" style="position:absolute;top:-6px;bottom:-6px;width:8px;background:#fff;border-radius:4px"></i></div><p class="q" style="font-size:24px">Touche l\'écran</p></div>';
+      let w = 30, x0 = 35, p = 0, v = .9, dir = 1, s = 0, raf, on = true;
+      const zv = $(".zv", z), cu = $(".cu", z);
+      const place = () => { x0 = rnd(0, 100 - w); zv.style.left = x0 + "%"; zv.style.width = w + "%"; };
+      place();
+      const loop = () => { p += v * dir; if (p > 100) { p = 100; dir = -1; } if (p < 0) { p = 0; dir = 1; } cu.style.left = "calc(" + p + "% - 4px)"; if (on) raf = requestAnimationFrame(loop); };
+      loop();
+      z.onpointerdown = () => { if (p >= x0 && p <= x0 + w) { s++; api.score(s); w = Math.max(6, w * .85); v *= 1.08; place(); z.classList.remove("flash"); void z.offsetWidth; z.classList.add("flash"); vib(15); } else { on = false; vib([40, 40, 40]); api.fin(s); } };
+      return () => { on = false; cancelAnimationFrame(raf); };
+    } },
+  reflexe: { e: "⚡", n: "Réflexe", d: "Touche dès que l'écran devient vert. 3 essais.", f: "#2a7de1", u: " ms", bas: true,
+    run(z, api) {
+      let t = [], t0 = 0, to, etat = "att";
+      const tour = () => { etat = "att"; z.style.background = "#d7263d"; z.innerHTML = '<div class="mil"><p class="q">Attends<br>le vert...</p></div>'; to = setTimeout(() => { etat = "go"; t0 = performance.now(); z.style.background = "#3ddc84"; z.innerHTML = '<div class="mil"><p class="q">MAINTENANT !</p></div>'; }, rnd(1200, 3500)); };
+      tour();
+      z.onpointerdown = () => {
+        if (etat === "att") { clearTimeout(to); etat = "x"; z.innerHTML = '<div class="mil"><p class="q">Trop tôt ! 😬</p></div>'; vib(60); setTimeout(tour, 900); return; }
+        if (etat === "go") { const d = Math.round(performance.now() - t0); t.push(d); etat = "x"; api.score(d); z.innerHTML = '<div class="mil"><p class="q">' + d + ' ms</p></div>'; vib(15);
+          if (t.length >= 3) setTimeout(() => api.fin(Math.round(t.reduce((a, b) => a + b) / 3)), 700); else setTimeout(tour, 800); }
+      };
+      return () => { clearTimeout(to); z.style.background = ""; };
+    } },
+  cibles: { e: "🔴", n: "Tape-cibles", d: "Touche un maximum de ronds en 15 secondes.", f: "#00a88f", u: "", bas: false,
+    run(z, api) {
+      let s = 0, fin = performance.now() + 15000, on = true, raf;
+      z.innerHTML = '<i class="tmr"></i>'; const tm = $(".tmr", z);
+      const cible = () => { const c = document.createElement("i"), r = ri(46, 78); c.style.cssText = "position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 0 8px rgba(255,255,255,.25);width:" + r + "px;height:" + r + "px;left:" + rnd(8, 84) + "%;top:" + rnd(18, 80) + "%"; c.onpointerdown = e => { e.stopPropagation(); s++; api.score(s); vib(10); c.remove(); cible(); if (Math.random() < .25 && z.querySelectorAll("i[style*=border-radius]").length < 3) cible(); }; z.appendChild(c); };
+      cible();
+      const loop = () => { const r = fin - performance.now(); tm.style.width = Math.max(0, r / 150) + "%"; if (r <= 0) { on = false; api.fin(s); return; } if (on) raf = requestAnimationFrame(loop); };
+      loop(); z.onpointerdown = () => vib(5);
+      return () => { on = false; cancelAnimationFrame(raf); };
+    } },
+  calcul: { e: "➗", n: "Calcul éclair", d: "Vrai ou faux ? 20 secondes. Une erreur coûte 3 secondes.", f: "#ffb300", u: "", bas: false,
+    run(z, api) {
+      let s = 0, fin = performance.now() + 20000, on = true, raf, bon;
+      z.innerHTML = '<i class="tmr"></i><div class="mil"><p class="q eq"></p><div class="btns"><button data-v="1" style="background:#1f9d55">Vrai</button><button data-v="0" style="background:#d7263d">Faux</button></div></div>';
+      const tm = $(".tmr", z), eq = $(".eq", z);
+      const nv = () => { const o = pick(["+", "-", "×"]), a = ri(2, o === "×" ? 12 : 40), b = ri(2, o === "×" ? 12 : 40), r = o === "+" ? a + b : o === "-" ? a - b : a * b; bon = Math.random() < .5; const aff = bon ? r : r + pick([-10, -2, -1, 1, 2, 10]); eq.textContent = a + " " + o + " " + b + " = " + aff; };
+      nv();
+      z.onpointerdown = e => { const b = e.target.closest("[data-v]"); if (!b) return; if ((b.dataset.v === "1") === bon) { s++; api.score(s); vib(10); } else { fin -= 3000; z.classList.remove("tremble"); void z.offsetWidth; z.classList.add("tremble"); vib(50); } nv(); };
+      const loop = () => { const r = fin - performance.now(); tm.style.width = Math.max(0, r / 200) + "%"; if (r <= 0) { on = false; api.fin(s); return; } if (on) raf = requestAnimationFrame(loop); };
+      loop();
+      return () => { on = false; cancelAnimationFrame(raf); };
+    } },
+  couleur: { e: "🎨", n: "Couleur piège", d: "Touche la couleur de l'encre, pas le mot écrit. 20 secondes.", f: "#7b2ff7", u: "", bas: false,
+    run(z, api) {
+      const C = [["ROUGE", "#ff3b30"], ["BLEU", "#0a84ff"], ["VERT", "#30d158"], ["JAUNE", "#ffd60a"]];
+      let s = 0, fin = performance.now() + 20000, on = true, raf, enc;
+      z.innerHTML = '<i class="tmr"></i><div class="mil"><p class="q mot" style="background:#fff;padding:10px 22px;border-radius:22px"></p><div class="btns">' + C.map((c, i) => '<button data-c="' + i + '" style="background:' + c[1] + ';color:' + (i === 3 ? "#222" : "#fff") + '">' + c[0].toLowerCase() + "</button>").join("") + "</div></div>";
+      const tm = $(".tmr", z), mot = $(".mot", z);
+      const nv = () => { const m = ri(0, 3); enc = ri(0, 3); if (Math.random() < .7) while (enc === m) enc = ri(0, 3); mot.textContent = C[m][0]; mot.style.color = C[enc][1]; };
+      nv();
+      z.onpointerdown = e => { const b = e.target.closest("[data-c]"); if (!b) return; if (+b.dataset.c === enc) { s++; api.score(s); vib(10); } else { fin -= 2000; z.classList.remove("tremble"); void z.offsetWidth; z.classList.add("tremble"); vib(50); } nv(); };
+      const loop = () => { const r = fin - performance.now(); tm.style.width = Math.max(0, r / 200) + "%"; if (r <= 0) { on = false; api.fin(s); return; } if (on) raf = requestAnimationFrame(loop); };
+      loop();
+      return () => { on = false; cancelAnimationFrame(raf); };
+    } },
+  memoire: { e: "🧠", n: "Mémoire", d: "Regarde la suite qui s'allume, puis refais-la. Elle s'allonge à chaque tour.", f: "#e5265a", u: "", bas: false,
+    run(z, api) {
+      const T = ["#ffd60a", "#30d158", "#0a84ff", "#ff9f0a"];
+      z.innerHTML = '<div class="mil"><p class="q info" style="font-size:26px">Regarde bien</p><div class="btns" style="max-width:300px">' + T.map((c, i) => '<button data-t="' + i + '" style="background:' + c + ';opacity:.45;height:120px"></button>').join("") + "</div></div>";
+      const info = $(".info", z), B = [...z.querySelectorAll("[data-t]")]; let seq = [], k = 0, ecoute = false, tos = [], on = true;
+      const allume = (i, d = 380) => { B[i].style.opacity = 1; tos.push(setTimeout(() => B[i].style.opacity = .45, d)); };
+      const tour = () => { seq.push(ri(0, 3)); k = 0; ecoute = false; info.textContent = "Regarde bien"; seq.forEach((v, i) => tos.push(setTimeout(() => on && allume(v), 600 + i * 560))); tos.push(setTimeout(() => { ecoute = true; info.textContent = "À toi !"; }, 600 + seq.length * 560)); };
+      tour();
+      z.onpointerdown = e => { const b = e.target.closest("[data-t]"); if (!b || !ecoute) return; const i = +b.dataset.t; allume(i, 180); vib(10);
+        if (i !== seq[k]) { ecoute = false; vib([40, 40, 40]); api.fin(seq.length - 1); return; }
+        k++; if (k === seq.length) { api.score(seq.length); ecoute = false; info.textContent = "Bravo !"; tos.push(setTimeout(tour, 700)); } };
+      return () => { on = false; tos.forEach(clearTimeout); };
+    } },
+  intrus: { e: "🔍", n: "Trouve l'intrus", d: "Un emoji est différent des autres. Trouve-le, vite ! 25 secondes.", f: "#00b4d8", u: "", bas: false,
+    run(z, api) {
+      const P = [["😀", "😃"], ["🐶", "🐱"], ["🍎", "🍅"], ["🌑", "🌚"], ["👍", "👎"], ["🙂", "🙃"], ["⚽", "🏀"], ["🍩", "🥯"], ["🐻", "🐼"], ["😺", "😸"], ["🌕", "🌝"], ["🔵", "🟦"]];
+      let s = 0, fin = performance.now() + 25000, on = true, raf, n = 3;
+      z.innerHTML = '<i class="tmr"></i><div class="mil"><div class="gr" style="display:grid;gap:6px;width:100%;max-width:360px"></div></div>';
+      const tm = $(".tmr", z), gr = $(".gr", z);
+      const nv = () => { const p = pick(P), a = Math.random() < .5 ? 0 : 1, x = ri(0, n * n - 1); gr.style.gridTemplateColumns = "repeat(" + n + ",1fr)"; gr.innerHTML = Array.from({ length: n * n }, (_, i) => '<button data-i="' + (i === x ? 1 : 0) + '" style="border:0;background:rgba(255,255,255,.18);border-radius:12px;aspect-ratio:1;font-size:' + Math.max(18, 120 / n) + 'px;cursor:pointer">' + p[i === x ? 1 - a : a] + "</button>").join(""); };
+      nv();
+      z.onpointerdown = e => { const b = e.target.closest("[data-i]"); if (!b) return; if (b.dataset.i === "1") { s++; api.score(s); vib(10); if (s % 2 === 0 && n < 7) n++; nv(); } else { fin -= 2000; z.classList.remove("tremble"); void z.offsetWidth; z.classList.add("tremble"); vib(50); } };
+      const loop = () => { const r = fin - performance.now(); tm.style.width = Math.max(0, r / 250) + "%"; if (r <= 0) { on = false; api.fin(s); return; } if (on) raf = requestAnimationFrame(loop); };
+      loop();
+      return () => { on = false; cancelAnimationFrame(raf); };
+    } },
+  pile: { e: "🧱", n: "La pile", d: "Touche pour lâcher le bloc. Ce qui dépasse tombe. Monte le plus haut possible !", f: "#1b998b", u: "", bas: false,
+    run(z, api) {
+      const cv = document.createElement("canvas"); z.appendChild(cv); const dpr = devicePixelRatio || 1, W = z.clientWidth, H = z.clientHeight; cv.width = W * dpr; cv.height = H * dpr; cv.style.cssText = "width:100%;height:100%"; const g = cv.getContext("2d"); g.scale(dpr, dpr);
+      const h = 34, cols = ["#ffd166", "#ef476f", "#06d6a0", "#118ab2", "#f78c6b", "#ffffff"];
+      let pile = [{ x: W * .2, w: W * .6 }], cur = { x: 0, w: W * .6 }, dir = 1, v = 3, s = 0, on = true, raf, chute = null;
+      const draw = () => { g.clearRect(0, 0, W, H); const base = H - 120, off = Math.max(0, (pile.length - 8) * h);
+        pile.forEach((b, i) => { g.fillStyle = cols[i % cols.length]; g.fillRect(b.x, base - i * h + off, b.w, h - 3); });
+        if (chute) { g.fillStyle = "rgba(255,255,255,.5)"; g.fillRect(chute.x, chute.y + off, chute.w, h - 3); chute.y += 9; if (chute.y > H) chute = null; }
+        g.fillStyle = cols[pile.length % cols.length]; g.fillRect(cur.x, base - pile.length * h + off, cur.w, h - 3); };
+      const loop = () => { cur.x += v * dir; if (cur.x + cur.w > W) dir = -1; if (cur.x < 0) dir = 1; draw(); if (on) raf = requestAnimationFrame(loop); };
+      loop();
+      z.onpointerdown = () => { const top = pile[pile.length - 1], a = Math.max(cur.x, top.x), b = Math.min(cur.x + cur.w, top.x + top.w), w = b - a;
+        const base = H - 120;
+        if (w <= 0) { on = false; draw(); vib([40, 40, 40]); api.fin(s); return; }
+        if (cur.w - w > 1) chute = { x: cur.x < top.x ? cur.x : b, w: cur.w - w, y: base - pile.length * h };
+        pile.push({ x: a, w }); s++; api.score(s); vib(12); cur = { x: dir > 0 ? 0 : W - w, w }; v = Math.min(9, v + .25); };
+      return () => { on = false; cancelAnimationFrame(raf); };
+    } },
+  esquive: { e: "☄️", n: "Esquive", d: "Glisse ton doigt pour éviter les météores. Tiens le plus longtemps possible.", f: "#3a0ca3", u: " s", bas: false,
+    run(z, api) {
+      const cv = document.createElement("canvas"); z.appendChild(cv); const dpr = devicePixelRatio || 1, W = z.clientWidth, H = z.clientHeight; cv.width = W * dpr; cv.height = H * dpr; cv.style.cssText = "width:100%;height:100%"; const g = cv.getContext("2d"); g.scale(dpr, dpr);
+      let px = W / 2, py = H - 140, M = [], t0 = performance.now(), on = true, raf, last = 0;
+      z.onpointermove = e => { const r = z.getBoundingClientRect(); px = Math.max(20, Math.min(W - 20, e.clientX - r.left)); };
+      z.onpointerdown = z.onpointermove;
+      const loop = now => { const t = (now - t0) / 1000; if (now - last > Math.max(160, 600 - t * 30)) { last = now; M.push({ x: rnd(10, W - 10), y: -30, r: rnd(12, 26), v: rnd(3, 5) + t * .25 }); }
+        g.clearRect(0, 0, W, H); g.font = "40px serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("🚀", px, py);
+        for (const m of M) { m.y += m.v; g.fillStyle = "#ffb703"; g.beginPath(); g.arc(m.x, m.y, m.r, 0, 7); g.fill(); if (Math.hypot(m.x - px, m.y - py) < m.r + 16) { on = false; vib([60, 40, 60]); api.fin(Math.round(t * 10) / 10); return; } }
+        M = M.filter(m => m.y < H + 40); api.score(Math.floor(t)); if (on) raf = requestAnimationFrame(loop); };
+      raf = requestAnimationFrame(loop);
+      return () => { on = false; cancelAnimationFrame(raf); };
+    } }
+};
+
+
+/* ---------- détente et casse-tête ---------- */
+const canvas = z => { const cv = document.createElement("canvas"); z.appendChild(cv); const dpr = devicePixelRatio || 1, W = z.clientWidth, H = z.clientHeight; cv.width = W * dpr; cv.height = H * dpr; cv.style.cssText = "width:100%;height:100%;display:block"; const g = cv.getContext("2d"); g.scale(dpr, dpr); return { cv, g, W, H }; };
+const finBtn = (z, api, txt = "J'ai fini") => { const b = document.createElement("button"); b.textContent = txt; b.style.cssText = "position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 34px);z-index:6;border:0;background:rgba(255,255,255,.9);color:#222;border-radius:99px;padding:10px 26px;font:800 17px 'Baloo 2',system-ui;cursor:pointer"; b.onpointerdown = e => { e.stopPropagation(); api.fin(null); }; z.appendChild(b); };
+Object.assign(JEUX, {
+  souffle: { t: "detente", e: "🌬️", n: "Respire", d: "Une minute de cohérence cardiaque. Inspire quand le rond grandit, expire quand il rétrécit.", f: "#2f9e8f", u: "", sans: true,
+    run(z, api) {
+      z.innerHTML = '<div class="mil"><div class="rd" style="width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.35);box-shadow:0 0 0 18px rgba(255,255,255,.12),0 0 0 40px rgba(255,255,255,.06);transition:transform 5s ease-in-out"></div><p class="q mot" style="font-size:34px;margin-top:70px">Inspire</p><p class="cpt" style="font-size:18px;opacity:.85">1:00</p></div>';
+      const rd = $(".rd", z), mot = $(".mot", z), cpt = $(".cpt", z); let t = 0, tos = [], on = true;
+      const cycle = () => { if (!on) return; rd.style.transform = "scale(2.1)"; mot.textContent = "Inspire"; son(392, 1.2, "sine", .05); tos.push(setTimeout(() => { if (!on) return; rd.style.transform = "scale(1)"; mot.textContent = "Expire"; son(294, 1.2, "sine", .05); }, 5000)); tos.push(setTimeout(cycle, 10000)); };
+      requestAnimationFrame(cycle);
+      const it = setInterval(() => { t++; const r = 60 - t; cpt.textContent = "0:" + String(Math.max(0, r)).padStart(2, "0"); if (r <= 0) { clearInterval(it); api.fin(null, "Une minute de calme. Bravo 🌿"); } }, 1000);
+      finBtn(z, api, "Arrêter");
+      return () => { on = false; tos.forEach(clearTimeout); clearInterval(it); };
+    } },
+  bulles: { t: "detente", e: "🫧", n: "Papier bulle", d: "Éclate les bulles. Juste pour le plaisir.", f: "#4361ee", u: " bulles", sans: true,
+    run(z, api) {
+      let s = 0; z.innerHTML = '<div class="mil" style="padding:100px 14px 110px"><div class="gr" style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px;width:100%;max-width:380px"></div></div>';
+      const gr = $(".gr", z);
+      const remplir = () => { gr.innerHTML = Array.from({ length: 48 }, () => '<i style="aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.95),rgba(255,255,255,.35) 40%,rgba(255,255,255,.12) 70%);box-shadow:inset 0 -3px 6px rgba(0,0,0,.15);transition:transform .12s"></i>').join(""); };
+      remplir();
+      z.onpointerdown = e => { const b = e.target.closest("i"); if (!b || b.dataset.p) return; b.dataset.p = 1; b.style.background = "rgba(255,255,255,.08)"; b.style.boxShadow = "inset 0 2px 4px rgba(0,0,0,.25)"; b.style.transform = "scale(.86)"; pop(); vib(12); s++; api.score(s); if (!gr.querySelector("i:not([data-p])")) setTimeout(remplir, 500); };
+      finBtn(z, api);
+      return () => {};
+    } },
+  sable: { t: "detente", e: "🏖️", n: "Sable zen", d: "Dessine dans le sable avec ton doigt. Secoue pour lisser.", f: "#d4a373", u: "", sans: true,
+    run(z, api) {
+      const { cv, g, W, H } = canvas(z); g.fillStyle = "#e9c99c"; g.fillRect(0, 0, W, H);
+      for (let i = 0; i < 2500; i++) { g.fillStyle = Math.random() < .5 ? "rgba(255,255,255,.18)" : "rgba(120,80,40,.12)"; g.fillRect(Math.random() * W, Math.random() * H, 1.5, 1.5); }
+      let last = null;
+      z.onpointerdown = e => { const r = z.getBoundingClientRect(); last = [e.clientX - r.left, e.clientY - r.top]; };
+      z.onpointermove = e => { if (!last || !e.buttons && e.pointerType === "mouse") return; const r = z.getBoundingClientRect(), p = [e.clientX - r.left, e.clientY - r.top];
+        g.lineCap = "round"; g.strokeStyle = "rgba(140,95,50,.35)"; g.lineWidth = 16; g.beginPath(); g.moveTo(last[0], last[1]); g.lineTo(p[0], p[1]); g.stroke();
+        g.strokeStyle = "rgba(255,240,210,.5)"; g.lineWidth = 3; g.beginPath(); g.moveTo(last[0] + 7, last[1] + 7); g.lineTo(p[0] + 7, p[1] + 7); g.stroke(); last = p; };
+      z.onpointerup = z.onpointercancel = () => last = null;
+      const lisse = () => { let k = 0; const it = setInterval(() => { g.fillStyle = "rgba(233,201,156,.18)"; g.fillRect(0, 0, W, H); if (++k > 14) clearInterval(it); }, 40); };
+      const b = document.createElement("button"); b.textContent = "Lisser"; b.style.cssText = "position:absolute;left:18px;bottom:calc(env(safe-area-inset-bottom) + 34px);z-index:6;border:0;background:rgba(0,0,0,.2);color:#fff;border-radius:99px;padding:10px 18px;font:800 16px 'Baloo 2',system-ui"; b.onpointerdown = e => { e.stopPropagation(); lisse(); }; z.appendChild(b);
+      let lastS = 0; const sh = e => { const a = e.accelerationIncludingGravity; if (a && Math.abs(a.x) + Math.abs(a.y) > 30 && Date.now() - lastS > 1200) { lastS = Date.now(); lisse(); } }; addEventListener("devicemotion", sh);
+      finBtn(z, api);
+      return () => removeEventListener("devicemotion", sh);
+    } },
+  ronds: { t: "detente", e: "💧", n: "Ronds dans l'eau", d: "Touche l'eau et écoute. Chaque goutte joue une note douce.", f: "#0b3d63", u: "", sans: true,
+    run(z, api) {
+      const { g, W, H } = canvas(z); const R = [], notes = [261.6, 293.7, 329.6, 392, 440, 523.3, 587.3]; let on = true, raf;
+      z.onpointerdown = e => { const r = z.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; R.push({ x, y, t: 0 }); son(notes[Math.floor(x / W * notes.length)] * (y < H / 2 ? 1 : .5), 1.6, "sine", .1); vib(6); };
+      const loop = () => { g.fillStyle = "rgba(11,61,99,.25)"; g.fillRect(0, 0, W, H);
+        for (const c of R) { c.t += 1.6; for (let k = 0; k < 3; k++) { const rr = c.t - k * 18; if (rr <= 0) continue; g.strokeStyle = "rgba(180,225,255," + Math.max(0, .7 - rr / 260) + ")"; g.lineWidth = 2; g.beginPath(); g.ellipse(c.x, c.y, rr, rr * .55, 0, 0, 7); g.stroke(); } }
+        while (R.length && R[0].t > 320) R.shift(); if (on) raf = requestAnimationFrame(loop); };
+      loop(); finBtn(z, api);
+      return () => { on = false; cancelAnimationFrame(raf); };
+    } },
+  taquin: { t: "casse", e: "🧩", n: "Taquin", d: "Fais glisser les cases pour les remettre dans l'ordre, de 1 à 8.", f: "#9c27b0", u: " coups", bas: true,
+    run(z, api) {
+      let T = [1, 2, 3, 4, 5, 6, 7, 8, 0], coups = 0, vide = 8;
+      const voisins = i => [i - 3, i + 3, i % 3 ? i - 1 : -1, i % 3 < 2 ? i + 1 : -1].filter(j => j >= 0 && j < 9);
+      for (let k = 0; k < 200; k++) { const j = pick(voisins(vide)); [T[vide], T[j]] = [T[j], T[vide]]; vide = j; }
+      if (T.join() === "1,2,3,4,5,6,7,8,0") { const j = voisins(vide)[0]; [T[vide], T[j]] = [T[j], T[vide]]; vide = j; }
+      z.innerHTML = '<div class="mil"><div class="gr" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:86%;max-width:340px;aspect-ratio:1"></div></div>';
+      const gr = $(".gr", z);
+      const draw = () => { gr.innerHTML = T.map((v, i) => v ? '<button data-i="' + i + '" style="border:0;border-radius:16px;background:#fff;color:#9c27b0;font:800 40px \'Baloo 2\',system-ui;box-shadow:0 5px 0 rgba(0,0,0,.18);cursor:pointer">' + v + "</button>" : "<i></i>").join(""); };
+      draw();
+      z.onpointerdown = e => { const b = e.target.closest("[data-i]"); if (!b) return; const i = +b.dataset.i; if (!voisins(vide).includes(i)) { vib(30); return; } [T[vide], T[i]] = [T[i], T[vide]]; vide = i; coups++; api.score(coups); son(520, .05, "triangle", .05); vib(8); draw();
+        if (T.join() === "1,2,3,4,5,6,7,8,0") setTimeout(() => api.fin(coups), 300); };
+      return () => {};
+    } }
+});
+const IDS = Object.keys(JEUX);
+for (const id of IDS) JEUX[id].t = JEUX[id].t || "jeu";
+const TYPE = { jeu: "🎮 Jeu", detente: "🌿 Détente", casse: "🧩 Casse-tête" };
+
+/* ---------- profil et amis ---------- */
+const AVS = ["😀", "😎", "🤓", "🥳", "😺", "🐶", "🦊", "🐼", "🐸", "🦄", "👾", "🤖", "👻", "🐙", "🦁", "🐵"];
+let MOI = null; try { MOI = JSON.parse(ls("sp.moi") || "null"); } catch (e) {}
+let apresProfil = null, avChoix = "😀", AMIS = [], FIL = [];
+const majMoiBtn = () => { $("#moiBtn").textContent = MOI ? MOI.avatar : "👤"; };
+function ouvreProfil(msg) {
+  const f = $("#fProf"), d = f.firstElementChild;
+  avChoix = MOI ? MOI.avatar : avChoix;
+  const choix = '<label>Ton avatar</label><div class="avs">' + AVS.map(a => '<button data-av="' + a + '"' + (a === avChoix ? ' class="on"' : "") + ">" + a + "</button>").join("") + "</div>";
+  if (!MOI) d.innerHTML = "<h3>Crée ton profil</h3>" + (msg ? '<p class="msg">' + esc(msg) + "</p>" : "<p>Pour défier tes amis et voir leurs records dans ton fil. Pas d'e-mail, pas de mot de passe.</p>") +
+    '<label for="pPs">Ton pseudo</label><input id="pPs" maxlength="20" placeholder="Ton prénom ou ton pseudo" autocomplete="nickname">' + choix + '<button class="go" id="pOk">C\'est parti</button><button class="x" data-ferme>Plus tard</button>';
+  else d.innerHTML = '<div class="pt-t"><span class="pav">' + esc(MOI.avatar) + "</span><div><h3>" + esc(MOI.pseudo) + "</h3><p>@" + esc(MOI.handle) + '</p></div></div>' +
+    '<button class="go" id="pInv">➕ Inviter des amis</button>' +
+    '<label for="pAj">Ajouter un ami par son @pseudo</label><div class="ligne"><input id="pAj" placeholder="@pseudo1234" autocapitalize="off" autocorrect="off"><button id="pAjOk">Ajouter</button></div>' +
+    '<label>Mes amis</label><div id="pAmis" class="amis"><p>Chargement...</p></div>' +
+    '<details><summary>Modifier mon profil</summary><label for="pPs">Pseudo</label><input id="pPs" maxlength="20" value="' + esc(MOI.pseudo) + '">' + choix + '<button class="go" id="pOk">Enregistrer</button></details><button class="x" data-ferme>Fermer</button>';
+  f.hidden = false;
+  if (MOI) chargeAmis();
+}
+function chargeAmis() {
+  rpc("swp_amis_liste", { p_secret: APP }).then(L => { AMIS = L || []; const z = $("#pAmis"); if (!z) return;
+    z.innerHTML = AMIS.length ? AMIS.map(a => '<div class="ami"><span>' + esc(a.avatar) + "</span><b>" + esc(a.pseudo) + "<small>@" + esc(a.handle) + '</small></b><button data-ret="' + esc(a.id) + '" aria-label="Retirer">×</button></div>').join("") : "<p>Pas encore d'amis. Invite-les avec le bouton au-dessus, ou envoie-leur un défi après une partie.</p>"; }).catch(() => {});
+}
+function besoinProfil(msg, cb) { if (MOI) { cb(); return; } apresProfil = cb; ouvreProfil(msg); }
+function inviter() { besoinProfil("Crée ton profil pour inviter tes amis.", () => partager("Swipop", MOI.avatar + " " + MOI.pseudo + " t'invite sur Swipop : mini-jeux, détente et défis entre amis. Ajoute-moi :", LIEN + "?ami=" + MOI.id)); }
+function apresCreation() {
+  const P = new URLSearchParams(location.search), ami = (P.get("ami") || "").replace(/[^a-z0-9]/g, "").slice(0, 12), d = (P.get("d") || "").replace(/[^a-z0-9]/g, "").slice(0, 12);
+  if (ami && ami !== MOI.id) rpc("swp_ajouter", { p_secret: APP, p_ami: ami }).then(r => { if (r && r.pseudo) toast("Toi et " + r.pseudo + " êtes amis 🎉"); chargeFil(); }).catch(() => {});
+  if (d) rpc("swp_defi", { p_id: d, p_secret: APP }).then(() => chargeFil()).catch(() => {});
+  for (const id of Object.keys(JEUX)) { const r = rec(id); if (r != null && !JEUX[id].sans) rpc("swp_score", { p_secret: APP, p_jeu: id, p_score: r, p_bas: !!JEUX[id].bas }).catch(() => {}); }
+}
+document.addEventListener("click", e => {
+  const t = e.target;
+  if (t.closest("[data-ferme]") || t.classList.contains("feuille")) { t.closest(".feuille").hidden = true; apresProfil = null; return; }
+  if (t.id === "moiBtn") { ouvreProfil(); return; }
+  const av = t.closest("[data-av]"); if (av) { avChoix = av.dataset.av; document.querySelectorAll("[data-av]").forEach(b => b.classList.toggle("on", b === av)); return; }
+  if (t.id === "pOk") {
+    const ps = ($("#pPs").value || "").trim(); if (ps.length < 2) { toast("Ton pseudo doit faire au moins 2 lettres."); return; }
+    const nouveau = !MOI; t.disabled = true;
+    rpc("swp_moi", { p_secret: APP, p_pseudo: ps, p_avatar: avChoix }).then(r => { t.disabled = false; if (!r) { toast("Ça n'a pas marché, réessaie."); return; }
+      MOI = r; ls("sp.moi", JSON.stringify(r)); majMoiBtn(); $("#fProf").hidden = true;
+      if (nouveau) { toast("Bienvenue " + r.pseudo + " " + r.avatar); apresCreation(); } else toast("Profil enregistré");
+      const cb = apresProfil; apresProfil = null; if (cb) cb(); }).catch(() => { t.disabled = false; toast("Pas de connexion, réessaie."); });
+    return;
+  }
+  if (t.id === "pInv") { inviter(); return; }
+  if (t.id === "pAjOk") { const v = ($("#pAj").value || "").trim(); if (!v) return;
+    rpc("swp_ajouter", { p_secret: APP, p_ami: v }).then(r => { if (r && r.pseudo) { toast(r.pseudo + " est ton ami 🎉"); $("#pAj").value = ""; chargeAmis(); chargeFil(); } else toast(r && r.error === "moi" ? "C'est toi 😄" : "Personne avec ce @pseudo."); }).catch(() => toast("Pas de connexion.")); return; }
+  const rt = t.closest("[data-ret]"); if (rt) { rpc("swp_retirer", { p_secret: APP, p_ami: rt.dataset.ret }).then(chargeAmis).catch(() => {}); return; }
+});
+function chargeFil() { if (!MOI) return; rpc("swp_fil", { p_secret: APP }).then(L => { FIL = (L || []).filter(x => JEUX[x.jeu] && !JEUX[x.jeu].sans); }).catch(() => {}); }
+
+/* ---------- le fil ---------- */
+const feed = $("#feed");
+let n = 0, stopAct = null, actCard = null, derniers = [], filVus = new Set();
+const rec = id => { const v = ls("sp.rec." + id); return v == null ? null : +v; };
+const likes = () => { try { return JSON.parse(ls("sp.likes") || "{}"); } catch (e) { return {}; } };
+function prochain() {
+  if (FIL.length && n % 4 === 3) { const x = FIL.find(f => !filVus.has(f.id + f.jeu)); if (x) { filVus.add(x.id + x.jeu); return { id: x.jeu, defi: { pseudo: x.pseudo, avatar: x.avatar, score: +x.score, ami: 1 } }; } }
+  const r = Math.random(), t = r < .55 ? "jeu" : r < .85 ? "detente" : "casse";
+  let L = IDS.filter(id => JEUX[id].t === t && !derniers.includes(id)); if (!L.length) L = IDS.filter(id => !derniers.includes(id));
+  const id = pick(L); derniers.push(id); if (derniers.length > 4) derniers.shift(); return { id };
+}
+function nouvelleCarte(x) {
+  const c = document.createElement("section"); c.className = "c"; c.dataset.n = n++;
+  const id = x.id, J = JEUX[id], lk = likes()[id]; c.dataset.id = id; c.style.setProperty("--f", J.f); if (x.defi) c._defi = x.defi;
+  c.innerHTML = '<div class="zone"></div><div class="hd"><div><span class="ty">' + (x.defi ? (x.defi.ami ? "🔥 Ton ami" : "⚔️ Défi") : TYPE[J.t]) + '</span><b>' + J.e + " " + J.n + '</b><small class="rc"></small></div><div class="sc"><span class="pts"></span></div></div><button class="passer">Passer</button>' +
+    '<div class="side"><div><button class="lk' + (lk ? " on" : "") + '" aria-label="J\'aime">♥</button><span>' + (lk ? "Aimé" : "J'aime") + '</span></div><div><button class="re" aria-label="Rejouer">↻</button><span>Rejouer</span></div><div><button class="pt" aria-label="Défier">⚔️</button><span>Défier</span></div></div>' + intro(id, x.defi);
+  return c;
+}
+function ajoute(k, debut) { for (let j = 0; j < k; j++) { const c = nouvelleCarte(debut && j === 0 ? debut : prochain()); feed.appendChild(c); io.observe(c); } }
+function bandeau(d, J) { return d ? '<div class="def"><span>' + esc(d.avatar) + "</span><div>" + (d.ami ? "<b>" + esc(d.pseudo) + "</b> a fait <b>" + d.score + J.u + "</b>" : "Défi de <b>" + esc(d.pseudo) + "</b> : bats <b>" + d.score + J.u + "</b> !") + "</div></div>" : ""; }
+function intro(id, d) { const J = JEUX[id], r = rec(id); return '<div class="ov"><div class="big">' + J.e + "</div><h2>" + J.n + "</h2>" + bandeau(d, J) + "<p>" + J.d + "</p>" + (r != null && !J.sans ? '<span class="rec">Ton record : ' + r + J.u + "</span>" : "") + '<button class="go">' + (d ? "Relever le défi" : J.t === "detente" ? "Commencer" : "Jouer") + '</button><span class="bas">Glisse vers le haut pour la suite</span></div>'; }
+function lance(c) {
+  const id = c.dataset.id, J = JEUX[id], z = $(".zone", c); if (!J) return;
+  if (stopAct) stopAct();
+  $(".ov", c)?.remove(); z.innerHTML = ""; z.onpointerdown = z.onpointermove = z.onpointerup = z.onpointercancel = null; z.style.background = "";
+  document.body.classList.add("joue"); $(".pts", c).textContent = J.sans ? "" : "0"; const r = rec(id); $(".rc", c).textContent = c._defi ? "À battre : " + c._defi.score + J.u : r != null && !J.sans ? "Record : " + r + J.u : "";
+  let fini = false;
+  const api = { score: v => $(".pts", c).textContent = J.sans && !J.u ? "" : v, fin: (v, msg) => { if (fini) return; fini = true; if (stopAct) stopAct(); stopAct = null; termine(c, v, msg); } };
+  stopAct = J.run(z, api);
+}
+function termine(c, v, msg) {
+  const id = c.dataset.id, J = JEUX[id], d = c._defi;
+  document.body.classList.remove("joue");
+  const z = $(".zone", c); z.onpointerdown = z.onpointermove = z.onpointerup = z.onpointercancel = null;
+  if (J.sans || v == null) { c.insertAdjacentHTML("beforeend", '<div class="ov"><div class="big">' + J.e + '</div><h2>' + (msg || "Ça fait du bien 😌") + '</h2><button class="go">Recommencer</button><span class="bas">Glisse vers le haut pour la suite</span></div>'); return; }
+  const r = rec(id), mieux = r == null || (J.bas ? v < r : v > r);
+  if (mieux && (v > 0 || J.bas)) ls("sp.rec." + id, v);
+  if (MOI && (v > 0 || J.bas)) rpc("swp_score", { p_secret: APP, p_jeu: id, p_score: v, p_bas: !!J.bas }).then(() => classement(c)).catch(() => {});
+  let tete = mieux && v > 0 ? "🏆" : J.e, ligne = "";
+  if (d) { const gagne = J.bas ? v < d.score : v > d.score; tete = gagne ? "🎉" : "😤"; ligne = '<span class="nv">' + (gagne ? "Tu as battu " + esc(d.pseudo) + " !" : esc(d.pseudo) + " reste devant (" + d.score + J.u + ")") + "</span>"; }
+  else if (mieux && (v > 0 || J.bas) && r != null) ligne = '<span class="nv">Nouveau record !</span>';
+  c.insertAdjacentHTML("beforeend", '<div class="ov fin"><div class="big">' + tete + '</div><div class="res">' + v + '<small style="font-size:30px">' + J.u + "</small></div>" + ligne + '<span class="rec">Record : ' + (mieux ? v : r) + J.u + '</span><div class="fa"><button class="go">Rejouer</button><button class="go def2" data-defier>⚔️ Défier un ami</button></div><div class="cl"></div><span class="bas">Glisse vers le haut pour la suite</span></div>');
+  $(".rc", c).textContent = "Record : " + (mieux ? v : r) + J.u;
+  if (MOI) classement(c);
+  if (d && !MOI) setTimeout(() => besoinProfil("Crée ton profil pour garder ton score et devenir ami avec " + d.pseudo + ".", () => {}), 1400);
+}
+function classement(c) {
+  const id = c.dataset.id, J = JEUX[id];
+  rpc("swp_classement", { p_secret: APP, p_jeu: id, p_bas: !!J.bas }).then(L => { const z = $(".cl", c); if (!z || !L || L.length < 2) { if (z && L && L.length < 2) z.innerHTML = '<p class="clv">Invite des amis pour voir le classement 👀</p>'; return; }
+    z.innerHTML = '<p class="clt">Cette semaine entre amis</p>' + L.slice(0, 5).map((x, i) => '<div class="clr' + (x.moi ? " moi" : "") + '"><b>' + (i + 1) + "</b><span>" + esc(x.avatar) + " " + esc(x.pseudo) + "</span><b>" + (+x.score) + J.u + "</b></div>").join(""); }).catch(() => {});
+}
+function defier(c) {
+  const id = c.dataset.id, J = JEUX[id], r = rec(id);
+  if (J.sans) { partager("Swipop", J.e + " " + J.n + " sur Swipop, ça détend. Essaie :", LIEN + "?j=" + id); return; }
+  if (r == null) { toast("Joue une partie d'abord, puis défie tes amis !"); return; }
+  besoinProfil("Crée ton profil pour envoyer ton défi.", () => rpc("swp_defi_creer", { p_secret: APP, p_jeu: id, p_score: r }).then(did => partager("Swipop", "⚔️ " + MOI.pseudo + " te défie à " + J.n + " : bats " + r + J.u + " !", LIEN + "?d=" + did)).catch(() => toast("Pas de connexion, réessaie.")));
+}
+function arrete(c) { if (!c || !c.dataset.id) return; if (stopAct) stopAct(); stopAct = null; document.body.classList.remove("joue"); const z = $(".zone", c); z.innerHTML = ""; z.onpointerdown = z.onpointermove = z.onpointerup = z.onpointercancel = null; z.style.background = ""; if (!$(".ov", c)) c.insertAdjacentHTML("beforeend", intro(c.dataset.id, c._defi)); }
+function partager(titre, texte, url) {
+  if (navigator.share) navigator.share({ title: titre, text: texte, url }).catch(() => {});
+  else (navigator.clipboard ? navigator.clipboard.writeText(texte + " " + url) : Promise.reject()).then(() => toast("Lien copié 👍")).catch(() => toast(url));
+}
+feed.addEventListener("click", e => {
+  const c = e.target.closest(".c"); if (!c) return;
+  if (e.target.closest(".lk")) { const L = likes(), id = c.dataset.id; L[id] = !L[id]; ls("sp.likes", JSON.stringify(L)); feed.querySelectorAll('.c[data-id="' + id + '"] .lk').forEach(b => { b.classList.toggle("on", !!L[id]); b.nextElementSibling.textContent = L[id] ? "Aimé" : "J'aime"; }); vib(10); return; }
+  if (e.target.closest(".pt") || e.target.closest("[data-defier]")) { defier(c); return; }
+  if (e.target.closest(".cl")) return;
+  if (e.target.closest(".re") || e.target.closest(".ov")) { if (e.target.closest(".ov.fin") && !e.target.closest(".go")) return; lance(c); return; }
+  if (e.target.closest(".passer")) { arrete(c); c.nextElementSibling?.scrollIntoView({ behavior: "smooth" }); }
+});
+const io = new IntersectionObserver(es => { for (const en of es) if (en.isIntersecting && en.intersectionRatio > .6) { const c = en.target; if (c !== actCard) { arrete(actCard); actCard?.classList.remove("act"); actCard = c; c.classList.add("act"); if (+c.dataset.n >= n - 3) ajoute(6); } } }, { root: feed, threshold: [.6] });
+
+/* ---------- installation ---------- */
+const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+let promptInst = null;
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); promptInst = e; if (!standalone) $("#inst").hidden = false; });
+if (!standalone && ios) $("#inst").hidden = false;
+$("#inst").onclick = () => {
+  if (promptInst) { promptInst.prompt(); promptInst.userChoice.finally(() => { promptInst = null; $("#inst").hidden = true; }); return; }
+  $("#instT").innerHTML = ios ? "Dans Safari, touche le bouton <b>Partager</b> (le carré avec une flèche), puis <b>Sur l'écran d'accueil</b>. Swipop s'ouvrira en plein écran comme une vraie appli." : "Ouvre le menu de ton navigateur (les 3 points), puis <b>Installer l'application</b> ou <b>Ajouter à l'écran d'accueil</b>.";
+  $("#fInst").hidden = false;
+};
+if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+
+/* ---------- démarrage (liens partagés : ?d= défi, ?ami= invitation, ?j= jeu) ---------- */
+if (mobile) {
+  majMoiBtn();
+  if (MOI) rpc("swp_moi", { p_secret: APP }).then(r => { if (r) { MOI = r; ls("sp.moi", JSON.stringify(r)); majMoiBtn(); } }).catch(() => {});
+  chargeFil();
+  const P = new URLSearchParams(location.search), dId = (P.get("d") || "").replace(/[^a-z0-9]/g, "").slice(0, 12), ami = (P.get("ami") || "").replace(/[^a-z0-9]/g, "").slice(0, 12), jId = P.get("j");
+  if (dId) rpc("swp_defi", { p_id: dId, p_secret: MOI ? APP : null }).then(d => { if (d && JEUX[d.jeu]) ajoute(8, { id: d.jeu, defi: { pseudo: d.pseudo, avatar: d.avatar, score: +d.score } }); else ajoute(8); if (MOI) chargeFil(); }).catch(() => ajoute(8));
+  else if (jId && JEUX[jId]) ajoute(8, { id: jId });
+  else ajoute(8, { id: pick(["stop", "pile", "cibles", "bulles"]) });
+  if (ami) { if (MOI) { if (ami !== MOI.id) rpc("swp_ajouter", { p_secret: APP, p_ami: ami }).then(r => { if (r && r.pseudo) toast("Toi et " + r.pseudo + " êtes amis 🎉"); chargeFil(); }).catch(() => {}); }
+    else rpc("swp_joueur", { p_id: ami }).then(j => { if (j && j.pseudo) setTimeout(() => ouvreProfil(j.avatar + " " + j.pseudo + " t'invite sur Swipop ! Crée ton profil pour devenir amis."), 800); }).catch(() => {}); }
+}
+}
+</script>
+</body>
+</html>

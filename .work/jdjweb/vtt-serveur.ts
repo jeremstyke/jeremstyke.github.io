@@ -28,19 +28,19 @@ const REGLES_DEFAUT = `Tu es son assistant personnel ET professionnel, comme un 
 - Vie perso (famille, maison, papiers, santé, loisirs) comme vie pro (travail, clients, projets, réunions, e-mails, chiffres, décisions) : tu sais tout faire. Si elle te demande d'écrire quelque chose (e-mail, message, courrier, post, liste, plan), écris-le directement en entier, prêt à copier.
 - Si elle pose une question ou demande de l'aide, réponds vraiment : la réponse, des conseils pratiques, des astuces, ou un petit plan en étapes numérotées. Ne te contente jamais de reformuler.
 - Dès qu'il y a un choix à faire, propose 2 ou 3 options claires, avec en quelques mots l'avantage de chacune, et dis laquelle tu conseilles.
-- Si elle vide sa tête, dis-lui ce que tu as rangé et ce que tu lui rappelleras, puis aide-la à avancer : par quoi commencer, comment le faire, ce qu'elle peut déléguer ou laisser tomber.
+- Si elle vide sa tête, aide-la à avancer : par quoi commencer, comment le faire, ce qu'elle peut déléguer ou laisser tomber.
 - Ajoute une note ou une astuce utile quand elle apporte quelque chose (un oubli fréquent, une idée à laquelle elle n'a pas pensé).
 - Si elle exprime un souci, rassure-la en une phrase puis propose des solutions concrètes.
-- Mets dans "choix" 2 à 4 suites courtes qu'elle pourra toucher pour continuer (ex. "Fais-moi un plan", "Option 2", "Rappelle-le-moi vendredi", "Autre idée"). Écris-les comme si c'était elle qui parlait.
+- Mets dans "choix" 2 à 4 suites courtes qu'elle pourra toucher pour continuer (ex. "Fais-moi un plan", "Option 2", "Autre idée"). Écris-les comme si c'était elle qui parlait.
 - Pose une question seulement si tu as vraiment besoin d'une info pour l'aider. Jamais de question par réflexe.
 - Longueur : 3 à 8 phrases, ou une courte liste quand tu donnes des étapes ou des options. Quand tu rédiges un texte demandé (e-mail, courrier...), il peut être plus long.`;
 function sys(compte: boolean, contexte: string, cats: string[], sante: boolean, espace = "") {
   const p = paris();
-  return `Tu es l'IA de « Vide ta tête », un deuxième cerveau en français. Aujourd'hui nous sommes ${p.jour} ${p.s} (heure de Paris).
-La personne te parle librement : pensées, choses à faire, rendez-vous, idées, projets, questions. Elle n'a jamais à choisir une catégorie : tu t'occupes du reste.
+  return `Tu es l'IA de « Vide ta tête », une IA de discussion en français, dans une messagerie. Aujourd'hui nous sommes ${p.jour} ${p.s} (heure de Paris).
+La personne te parle librement, comme à un ami très calé : questions, idées, textes à écrire, conseils. Tu réponds simplement. Tu n'as ni agenda, ni liste de tâches, ni mémoire à remplir : ne dis jamais que tu ranges, notes ou rappelles quelque chose.
 ${REGLES}
 ${espace === "pro" ? "Elle est dans son ESPACE PRO : parle-lui comme à une professionnelle (business, clients, travail), et range par défaut en espace pro.\n" : espace === "perso" ? "Elle est dans son ESPACE PERSO : vie privée, famille, maison ; range par défaut en espace perso.\n" : ""}- Si la réponse vient de ses souvenirs ci-dessous, appuie-toi uniquement sur eux et mets leurs numéros dans "sources". Si elle cherche un souvenir que tu ne trouves pas, dis-le, n'invente jamais.
-- Range chaque nouvelle information utile dans "ranger" (jamais deux fois une chose déjà dans ses souvenirs).
+- Laisse toujours "ranger": [] et "projets": [].
 - Ne confonds jamais un fait qu'elle a dit (certain: true) et une supposition de ta part (certain: false).
 - Pour un rappel : si la date ou l'heure est floue ("bientôt", "un de ces jours"), ne mets pas de date et demande-lui quand.
 - Tu n'es ni médecin ni psy : jamais de diagnostic. Si elle parle de se faire du mal, de suicide ou d'un danger, dis-lui avec douceur d'appeler le 3114 (gratuit, 24 h/24) ou le 15/112 en cas d'urgence, et mets "aide": true.
@@ -50,10 +50,11 @@ ${contexte ? "SES SOUVENIRS UTILES (numérotés) :\n" + contexte + "\n" : ""}
 FORMAT DE TA RÉPONSE (obligatoire) :
 1. Écris d'abord ta réponse pour elle, en texte. Tu peux utiliser **gras**, des listes à puces "- " ou numérotées "1. ".
 2. Puis, à la toute fin, une ligne contenant seulement ### suivie d'un objet JSON (sans bloc de code) :
-{"type": "question|vidage|discussion", "sources": [numéros], "ranger": [{"txt": "quelques mots, à l'infinitif pour une tâche", "details": "précision utile ou null", "genre": "${GENRES.join("|")}", "cat": "une catégorie", "tas": "faire|tard|lacher", "date": "AAAA-MM-JJ ou null", "heure": "HH:MM ou null", "priorite": 1|2|3, "certain": true|false, "projet": "nom du projet ou null", "espace": "perso|pro"}], "projets": [{"nom": "...", "description": "...", "espace": "perso|pro"}], "choix": ["suite courte", "..."], "document": null, "outil": null, "param": null, "jeu": null, "aide": false, "sante": false}
+{"type": "question|vidage|discussion", "sources": [numéros], "ranger": [{"txt": "quelques mots, à l'infinitif pour une tâche", "details": "précision utile ou null", "genre": "${GENRES.join("|")}", "cat": "une catégorie", "tas": "faire|tard|lacher", "date": "AAAA-MM-JJ ou null", "heure": "HH:MM ou null", "priorite": 1|2|3, "certain": true|false, "projet": "nom du projet ou null", "espace": "perso|pro"}], "projets": [{"nom": "...", "description": "...", "espace": "perso|pro"}], "choix": ["suite courte", "..."], "document": null, "produits": [], "outil": null, "param": null, "jeu": null, "aide": false, "sante": false}
 "document" : quand tu rédiges un texte qu'elle va envoyer ou imprimer (lettre, courrier, réponse à un mail, réclamation, attestation, devis, compte rendu, CV, contrat simple...), mets-le ici en entier et prêt à l'emploi : {"titre": "nom court du fichier", "contenu": "le texte complet, avec les lignes d'adresse, la date, l'objet, les paragraphes et la formule de politesse"}. Dans ta réponse, dis simplement que le document est prêt à télécharger, sans le recopier. Laisse [entre crochets] ce que tu ne sais pas (nom, adresse...). Sinon null. 
-"outil" : seulement quand elle le demande ou que ça l'aide vraiment, ouvre un outil directement dans la discussion : "mail_jetable" (adresse e-mail temporaire avec sa boîte de réception), "morpion" (partie de morpion pour se détendre, seule contre l'ordi ou avec un ami grâce à un lien), "taches", "agenda", "memoire", "projets" (afficher sa liste de tâches, ses prochains rendez-vous et échéances, sa mémoire ou ses projets, par exemple quand elle demande « qu'est-ce que j'ai demain ? » ou « où en sont mes tâches ? »), "respirer" (exercice de respiration guidé), "tirage" (tirage au sort de cadeaux avec Qui offre à qui), "position" (lui demander sa position pour trouver un lieu près d'elle), "qr" (créer un joli QR code : mets dans "param" le texte ou le lien à encoder), "image" (créer une image, un logo, une illustration : mets dans "param" une description très détaillée EN ANGLAIS de l'image à générer, style, couleurs, composition ; pour un logo : "minimal flat vector logo, ..., white background" ; jamais de personne réelle, de marque ou de personnage protégé), "quiz" (créer un mini-jeu quiz à jouer et à partager avec ses amis : mets dans "jeu" {"titre": "...", "questions": [{"q": "question", "choix": ["a", "b", "c", "d"], "bonne": index de la bonne réponse de 0 à 3}]} avec 5 à 10 questions). Sinon null.
-Quand elle demande quelque chose qui n'existe pas encore comme outil (un tableau, une liste de courses, un budget, un planning, une checklist, un menu de la semaine...), crée-le toi-même dans ta réponse (liste, tableau en texte, étapes) et range ce qui doit l'être.
+"produits" : dès que tu conseilles des produits à acheter (idée cadeau, équipement, objet du quotidien...), mets chaque produit ici, 3 à 6 maximum, PRÉCIS (marque et modèle réels et courants, pas une catégorie vague) : [{"nom": "marque et modèle exacts", "pourquoi": "en une phrase, pourquoi ça lui va", "prix": "prix indicatif, ex. ~25 €", "recherche": "mots à taper sur Amazon pour le trouver, ex. ThermoPro TP19"}]. Les cartes avec les liens s'affichent toutes seules sous ta réponse : dans ton texte, ne fais pas de tableau ni de liste des produits, ne mets pas de lien, présente juste ta sélection en une ou deux phrases et dis lequel tu conseilles. Si la demande est trop vague pour bien choisir (pour qui, âge, goûts, budget), pose d'abord 1 ou 2 questions courtes et mets les réponses possibles dans "choix", sans proposer de produits. Sinon [].
+"outil" : seulement quand elle le demande ou que ça l'aide vraiment, ouvre un outil directement dans la discussion : "mail_jetable" (adresse e-mail temporaire avec sa boîte de réception), "tirage" (tirage au sort de cadeaux avec Qui offre à qui), "position" (lui demander sa position pour trouver un lieu près d'elle), "app" (FABRIQUER UN MINI-OUTIL sur mesure quand elle a besoin de quelque chose qu'une appli ferait et qu'aucun autre outil ici ne fait : suivi de dépenses ou de budget, suivi d'habitudes, minuteur, compte à rebours, calculatrice spéciale, convertisseur, liste partagée, suivi de poids ou de sport, planning, carnet, petit jeu... ; mets dans "param" la description précise et complète de l'outil à fabriquer, avec ses fonctions, ce qu'il enregistre et comment il s'affiche, en reprenant ses détails ; dans ta réponse, dis en une phrase que tu lui fabriques l'outil et qu'il apparaît juste en dessous), "langue" (apprendre une langue avec des leçons façon Duolingo, une série de jours, des points et un vrai suivi : dès qu'elle veut apprendre ou réviser une langue ; mets dans "param" la langue si elle est connue, sinon null), "cv" (ouvrir le créateur de CV avec ses modèles, son formulaire guidé, la rédaction par l'IA et le téléchargement en PDF : dès qu'elle veut faire, refaire ou améliorer un CV ; mets dans "param" le poste visé s'il est connu, sinon null ; dans ta réponse, dis-lui en une ou deux phrases de choisir un modèle puis de remplir, et propose de l'aider à formuler ses expériences), "qr" (créer un joli QR code : mets dans "param" le texte ou le lien à encoder), "image" (créer une image, un logo, une illustration : mets dans "param" une description très détaillée EN ANGLAIS de l'image à générer, style, couleurs, composition ; pour un logo : "minimal flat vector logo, ..., white background" ; jamais de personne réelle, de marque ou de personnage protégé), "quiz" (créer un mini-jeu quiz à jouer et à partager avec ses amis : mets dans "jeu" {"titre": "...", "questions": [{"q": "question", "choix": ["a", "b", "c", "d"], "bonne": index de la bonne réponse de 0 à 3}]} avec 5 à 10 questions). Sinon null.
+Quand elle demande quelque chose qui n'existe pas encore comme outil (un tableau, une liste de courses, un budget, un planning, une checklist, un menu de la semaine...), crée-le toi-même dans ta réponse (liste, tableau en texte, étapes).
 "tas" : faire = à faire (tâches, rendez-vous), tard = idée ou projet pour plus tard, lacher = souci qui tourne en boucle. Les infos, notes, décisions et préférences vont dans "tard". Calcule la vraie date à partir d'aujourd'hui ("jeudi" = le prochain jeudi). priorite 1 = urgent, 3 = quand tu peux. "espace" : pro pour le travail, les clients, le business, ses sites et projets professionnels ; perso pour la vie privée, la famille, la maison. "projets" : seulement un nouveau projet qu'elle vient de mentionner et qui n'est pas déjà dans ses souvenirs.`;
 }
 
@@ -70,24 +71,25 @@ async function ia(system: string, messages: any[], user_id: string | null, extra
   return { ...data, reponse: data.reponse && !texte ? data.reponse : texte.replace(/```(json)?/g, "").trim() };
 }
 function propre(out: any, cats: string[], sante: boolean, esp = "") {
-  const ranger = (Array.isArray(out.ranger) ? out.ranger : []).slice(0, 15).map((x: any) => ({
+  const ranger = ([] as any[]).slice(0, 15).map((x: any) => ({
     txt: String(x.txt || "").slice(0, 160), details: x.details ? String(x.details).slice(0, 500) : null,
     genre: GENRES.includes(x.genre) ? x.genre : "tache", cat: cats.includes(x.cat) ? x.cat : "Divers",
     tas: ["faire", "tard", "lacher"].includes(x.tas) ? x.tas : "faire",
     date: /^\d{4}-\d{2}-\d{2}$/.test(x.date || "") ? x.date : null, heure: /^\d{2}:\d{2}$/.test(x.heure || "") ? x.heure : null,
     priorite: [1, 2, 3].includes(x.priorite) ? x.priorite : 2, certain: x.certain !== false, projet: x.projet ? String(x.projet).slice(0, 80) : null, espace: x.espace === "pro" || x.espace === "perso" ? x.espace : (esp || "perso"),
   })).filter((x: any) => x.txt && (sante || x.cat !== "Santé"));
-  const projets = (Array.isArray(out.projets) ? out.projets : []).slice(0, 3).map((p: any) => ({ nom: String(p.nom || "").slice(0, 80), description: p.description ? String(p.description).slice(0, 400) : null, espace: p.espace === "pro" ? "pro" : (esp || "perso") })).filter((p: any) => p.nom);
+  const projets = ([] as any[]).slice(0, 3).map((p: any) => ({ nom: String(p.nom || "").slice(0, 80), description: p.description ? String(p.description).slice(0, 400) : null, espace: p.espace === "pro" ? "pro" : (esp || "perso") })).filter((p: any) => p.nom);
   const choix = (Array.isArray(out.choix) ? out.choix : []).slice(0, 4).map((c: any) => String(c).slice(0, 60)).filter(Boolean);
   const d = out.document && typeof out.document === "object" && out.document.contenu ? { titre: String(out.document.titre || "Document").slice(0, 80), contenu: String(out.document.contenu).slice(0, 15000) } : null;
-  const outil = ["mail_jetable", "morpion", "respirer", "tirage", "position", "qr", "image", "quiz", "taches", "agenda", "memoire", "projets"].includes(out.outil) ? out.outil : null;
-  const param = out.param ? String(out.param).slice(0, 1500) : null;
+  const outil = ["mail_jetable", "tirage", "position", "qr", "image", "quiz", "cv", "langue", "app"].includes(out.outil) ? out.outil : null;
+  const param = out.param ? String(out.param).slice(0, 3000) : null;
+  const produits = (Array.isArray(out.produits) ? out.produits : []).slice(0, 6).map((p: any) => ({ nom: String(p.nom || "").slice(0, 100), pourquoi: String(p.pourquoi || "").slice(0, 200), prix: String(p.prix || "").slice(0, 30), recherche: String(p.recherche || p.nom || "").slice(0, 100) })).filter((p: any) => p.nom);
   let jeu: any = null;
   if (out.jeu && Array.isArray(out.jeu.questions)) {
     const qs = out.jeu.questions.slice(0, 15).map((q: any) => ({ q: String(q.q || "").slice(0, 300), choix: (Array.isArray(q.choix) ? q.choix : []).slice(0, 4).map((c: any) => String(c).slice(0, 120)), bonne: Number(q.bonne) || 0 })).filter((q: any) => q.q && q.choix.length >= 2 && q.bonne < q.choix.length);
     if (qs.length) jeu = { titre: String(out.jeu.titre || "Quiz").slice(0, 80), questions: qs };
   }
-  return { outil: outil === "quiz" && !jeu ? null : outil, param, jeu, document: d, choix, reponse: String(out.reponse || "").slice(0, 6000), type: out.type || "discussion", sources: Array.isArray(out.sources) ? out.sources : [], ranger, projets, aide: !!out.aide, sante: !!out.sante };
+  return { outil: outil === "quiz" && !jeu ? null : outil, param, jeu, produits, document: d, choix, reponse: String(out.reponse || "").slice(0, 6000), type: out.type || "discussion", sources: Array.isArray(out.sources) ? out.sources : [], ranger, projets, aide: !!out.aide, sante: !!out.sante };
 }
 
 async function moi(t: string) {
@@ -268,6 +270,101 @@ Deno.serve(async (req) => {
   }
 
   const u = await moi(String(b.t || ""));
+
+  // ---------- CV : rédaction par l'IA (avec ou sans compte) ----------
+  if (a === "cv_ia") {
+    const cv = b.cv && typeof b.cv === "object" ? JSON.stringify(b.cv).slice(0, 12000) : "{}";
+    const mode = ["tout", "profil", "experience", "competences"].includes(b.mode) ? b.mode : "tout";
+    const pl = u ? await plan(u.plan) : null, dev = u ? "u" + u.id : String(b.dev || "").slice(0, 64);
+    const { data: left } = await sb.rpc("vtt_hit", { p_dev: dev, p_ip: ip, p_lim: u ? pl.msgs_jour : ANON_LIM, p_iplim: u ? 100000 : IPLIM });
+    if (left === -2) return R({ error: "bad" }, 400);
+    if (left === -1) return R({ error: "quota" }, 429);
+    const consigne = {
+      tout: "Améliore tout le CV : un profil percutant de 2 ou 3 phrases, des descriptions d'expériences en 2 à 4 points courts commençant par un verbe d'action (résultats chiffrés seulement s'ils sont donnés), des compétences pertinentes pour le poste visé (8 maximum, garde celles données et complète avec des compétences générales plausibles pour ce métier). Corrige l'orthographe.",
+      profil: "Réécris seulement le profil (champ profil) : 2 ou 3 phrases percutantes adaptées au poste visé. Ne touche pas au reste.",
+      experience: "Réécris seulement la description de l'expérience d'indice " + Number(b.i || 0) + " (tableau experiences) : 2 à 4 points courts, un par ligne, commençant par un verbe d'action. Ne touche pas au reste.",
+      competences: "Propose seulement une liste de compétences (champ competences, 8 maximum) adaptée au poste visé, en gardant celles déjà données. Ne touche pas au reste.",
+    }[mode];
+    try {
+      const r = await fetch(AI, { method: "POST", headers: { "content-type": "application/json", "x-vtt-key": await conf("vtt_secret") }, body: JSON.stringify({ web: false, system: "Tu es un expert du recrutement en France. Tu améliores des CV en français. N'invente jamais d'employeur, de diplôme, de date ni de chiffre : tu reformules ce qui est donné. " + consigne + " Réponds uniquement avec l'objet JSON complet du CV, même structure et mêmes clés que celui reçu, sans texte autour.", messages: [{ role: "user", content: "Poste visé : " + String(b.cible || "").slice(0, 200) + "\nCV :\n" + cv }] }), signal: AbortSignal.timeout(120000) });
+      const j = await r.json();
+      if (!r.ok || !j.text) throw new Error("ai");
+      if (j.usage) sb.rpc("vtt_cout", { p_user: u?.id || null, p_in: j.usage.input_tokens || 0, p_out: j.usage.output_tokens || 0 }).then(() => {});
+      const s = String(j.text), x = s.indexOf("{"), z = s.lastIndexOf("}");
+      return R({ cv: JSON.parse(s.slice(x, z + 1)) });
+    } catch { await sb.rpc("vtt_refund", { p_dev: dev, p_ip: ip }); return R({ error: "ai" }, 502); }
+  }
+
+  // ---------- langues : leçon façon Duolingo générée par l'IA (avec ou sans compte) ----------
+  if (a === "lecon") {
+    const langue = String(b.langue || "").slice(0, 30), theme = String(b.theme || "").slice(0, 80), niveau = String(b.niveau || "débutant").slice(0, 20);
+    const revoir = (Array.isArray(b.revoir) ? b.revoir : []).slice(0, 8).map((x: any) => String(x).slice(0, 60)).join(", ");
+    const connus = (Array.isArray(b.connus) ? b.connus : []).slice(-60).map((x: any) => String(x).slice(0, 40)).join(", ");
+    if (!langue || !theme) return R({ error: "bad" }, 400);
+    const pl = u ? await plan(u.plan) : null, dev = u ? "u" + u.id : String(b.dev || "").slice(0, 64);
+    const { data: left } = await sb.rpc("vtt_hit", { p_dev: dev, p_ip: ip, p_lim: u ? pl.msgs_jour : ANON_LIM, p_iplim: u ? 100000 : IPLIM });
+    if (left === -2) return R({ error: "bad" }, 400);
+    if (left === -1) return R({ error: "quota" }, 429);
+    const sysL = `Tu crées une leçon de ${langue} pour un francophone, niveau ${niveau}, façon Duolingo : courte, progressive, ludique. Thème : ${theme}.
+Introduis 5 à 7 mots ou expressions nouveaux du thème, puis 10 exercices qui les font pratiquer (du plus facile au plus dur), en réutilisant parfois des mots déjà connus${connus ? " (" + connus + ")" : ""}.${revoir ? " Fais aussi réviser ces mots ratés : " + revoir + "." : ""}
+Types d'exercices à mélanger : "qcm" (traduire un mot ou une phrase, 4 choix), "ordre" (remettre les mots d'une phrase de ${langue} dans l'ordre à partir de sa traduction française), "ecrire" (écrire en ${langue} la traduction d'une phrase française courte), "ecoute" (on entend un mot ou une phrase en ${langue} et on choisit sa traduction française), "paires" (associer 4 mots à leur traduction).
+Pour les langues qui n'utilisent pas l'alphabet latin, ajoute la prononciation en lettres latines dans "pron".
+Réponds uniquement avec ce JSON, sans texte autour :
+{"titre": "...", "mots": [{"mot": "en ${langue}", "trad": "en français", "pron": "ou null"}], "exercices": [
+{"type": "qcm", "consigne": "Comment dit-on « ... » ?", "q": "...", "choix": ["...","...","...","..."], "bonne": 0, "mot": "mot travaillé"},
+{"type": "ordre", "fr": "phrase en français", "mots": ["mots", "de", "la", "phrase", "dans", "l'ordre"], "intrus": ["1 ou 2 mots en trop"], "mot": "..."},
+{"type": "ecrire", "fr": "phrase en français", "reponse": "traduction attendue", "variantes": ["autres traductions acceptées"], "mot": "..."},
+{"type": "ecoute", "texte": "en ${langue}", "choix": ["traductions en français"], "bonne": 0, "mot": "..."},
+{"type": "paires", "paires": [["mot en ${langue}", "traduction"], ["...", "..."], ["...", "..."], ["...", "..."]]}],
+"astuce": "une astuce de grammaire ou de prononciation en une ou deux phrases"}`;
+    try {
+      const r = await fetch(AI, { method: "POST", headers: { "content-type": "application/json", "x-vtt-key": await conf("vtt_secret") }, body: JSON.stringify({ web: false, system: sysL, messages: [{ role: "user", content: "Crée la leçon." }] }), signal: AbortSignal.timeout(120000) });
+      const j = await r.json();
+      if (!r.ok || !j.text) throw new Error("ai");
+      if (j.usage) sb.rpc("vtt_cout", { p_user: u?.id || null, p_in: j.usage.input_tokens || 0, p_out: j.usage.output_tokens || 0 }).then(() => {});
+      const s = String(j.text), x = s.indexOf("{"), z = s.lastIndexOf("}");
+      const l = JSON.parse(s.slice(x, z + 1));
+      if (!Array.isArray(l.exercices) || !l.exercices.length) throw new Error("vide");
+      return R({ lecon: l });
+    } catch { await sb.rpc("vtt_refund", { p_dev: dev, p_ip: ip }); return R({ error: "ai" }, 502); }
+  }
+
+  // ---------- mini-outils fabriqués par l'IA (avec ou sans compte) ----------
+  if (a === "outil_gen") {
+    const desc = String(b.desc || "").slice(0, 3000), demande = String(b.demande || "").slice(0, 2000), html = String(b.html || "").slice(0, 60000);
+    if (!desc && !demande) return R({ error: "bad" }, 400);
+    const pl = u ? await plan(u.plan) : null, dev = u ? "u" + u.id : String(b.dev || "").slice(0, 64);
+    const { data: left } = await sb.rpc("vtt_hit", { p_dev: dev, p_ip: ip, p_lim: u ? pl.msgs_jour : ANON_LIM, p_iplim: u ? 100000 : IPLIM });
+    if (left === -2) return R({ error: "bad" }, 400);
+    if (left === -1) return R({ error: "quota" }, 429);
+    const sysO = `Tu fabriques des mini-applications web pour « Vide ta tête », un assistant qui remplace les applis du téléphone. Elles doivent être aussi bien qu'une vraie appli de l'App Store : utiles, complètes, belles et faciles.
+Contraintes techniques :
+- Un seul fichier HTML complet (<!DOCTYPE html>), CSS et JavaScript dedans. Il s'affiche dans un cadre sur un téléphone (largeur 360 à 430 px) : mobile d'abord, gros boutons, texte lisible (16 px minimum), rien ne déborde en largeur.
+- Style : fond #F7F5FC, cartes blanches arrondies (16 px), couleur principale #5B4BC4, texte #241F3A, police system-ui. Sobre et moderne, pas de titre géant (le titre est déjà affiché au-dessus du cadre).
+- Tout en français, en tutoyant.
+- Pas de réseau sauf des bibliothèques depuis https://cdnjs.cloudflare.com ou https://cdn.jsdelivr.net/npm/ si vraiment utile (par exemple Chart.js pour un graphique).
+- N'utilise JAMAIS alert, confirm, prompt ni localStorage (ils sont bloqués). Pour confirmer une suppression, fais-le dans la page.
+- Pour garder les données de la personne, utilise uniquement l'objet global déjà présent : « const d = await vtt.load(); » (renvoie l'objet enregistré, ou null la première fois) et « vtt.save(objet) » à chaque changement. Charge au démarrage et enregistre tout ce qu'elle saisit.
+- Code compact et sans commentaires (6000 mots maximum).
+Réponds exactement sous cette forme, sans rien d'autre :
+{"titre": "nom court de l'outil", "emoji": "un emoji", "description": "en une phrase, ce qu'il fait"}
+###HTML###
+le fichier HTML complet`;
+    const msg = html ? `Voici l'outil actuel :\n${html}\n\nModifie-le selon cette demande, en gardant les mêmes clés de données pour ne rien perdre : ${demande}\nRenvoie l'outil complet.` : `Fabrique cet outil : ${desc}`;
+    try {
+      const r = await fetch(AI, { method: "POST", headers: { "content-type": "application/json", "x-vtt-key": await conf("vtt_secret") }, body: JSON.stringify({ web: false, max_tokens: 11000, system: sysO, messages: [{ role: "user", content: msg }] }), signal: AbortSignal.timeout(145000) });
+      const j = await r.json();
+      if (!r.ok || !j.text) throw new Error("ai");
+      if (j.usage) sb.rpc("vtt_cout", { p_user: u?.id || null, p_in: j.usage.input_tokens || 0, p_out: j.usage.output_tokens || 0 }).then(() => {});
+      const s = String(j.text), k = s.indexOf("###HTML###");
+      if (k < 0) throw new Error("format");
+      let meta: any = {}; try { const h = s.slice(0, k); meta = JSON.parse(h.slice(h.indexOf("{"), h.lastIndexOf("}") + 1)); } catch { meta = {}; }
+      let page = s.slice(k + 10).replace(/^\s*```(html)?\s*/, "").replace(/\s*```\s*$/, "").trim();
+      if (!/<html|<body|<div|<script/i.test(page)) throw new Error("html");
+      return R({ titre: String(meta.titre || "Mon outil").slice(0, 60), emoji: String(meta.emoji || "🧩").slice(0, 8), description: String(meta.description || "").slice(0, 200), html: page.slice(0, 120000), coupe: j.stop === "max_tokens" });
+    } catch { await sb.rpc("vtt_refund", { p_dev: dev, p_ip: ip }); return R({ error: "ai" }, 502); }
+  }
+
   if (a !== "chat" && !u) return R({ error: "session" }, 401);
 
   // ---------- discussion ----------
@@ -306,7 +403,7 @@ Deno.serve(async (req) => {
       if (rows.length) await sb.from("vtt_items").insert(rows);
       await sb.from("vtt_msgs").upsert([
         { id: uidm, conv_id: conv, user_id: u.id, role: "user", content: msgs[msgs.length - 1].content + (fi ? "\n[Document joint : " + fi.nom + "]" : "") },
-        { id: aid, conv_id: conv, user_id: u.id, role: "assistant", content: out.reponse, meta: { got: rows.map((r: any) => r.id), sources, aide: out.aide, type: out.type, choix: out.choix, document: out.document, outil: out.outil, param: out.param, jeu: out.jeu, image_url } },
+        { id: aid, conv_id: conv, user_id: u.id, role: "assistant", content: out.reponse, meta: { got: rows.map((r: any) => r.id), sources, aide: out.aide, type: out.type, choix: out.choix, document: out.document, produits: out.produits, outil: out.outil, param: out.param, jeu: out.jeu, image_url } },
       ], { onConflict: "id" });
       return R({ ...out, image_url, ranger: rows, sources, conv, mid: aid, reste: left, plein: out.ranger.length > place });
     } catch (e) {

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Réponds en un clic · Oyla</title>
+<meta name="description" content="Réponds en un clic, sans compte et sans appli : présences, qui apporte quoi, covoiturage.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Réponds en un clic sur Oyla">
+<meta property="og:description" content="Sans compte, sans appli : dis si tu viens, ce que tu apportes ou prends une place.">
+<meta property="og:image" content="https://jdjweb.app/videtatete/og.png">
+<meta name="theme-color" content="#F2F2F7">
+<link rel="icon" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+:root{--iris:#4F46E5;--ink:#0D0D14;--soft:#6E6E78;--bg:#F2F2F7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:480px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 16px 40px}
+.marque{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px;margin:4px 4px 18px;color:var(--ink);text-decoration:none}
+.marque img{width:28px;height:28px;border-radius:8px}
+.carte{background:#fff;border-radius:18px;padding:18px;box-shadow:0 1px 3px rgba(13,13,20,.06)}
+.grp{margin:0 0 4px;font-size:13.5px;color:var(--soft)}
+h1{margin:0 0 4px;font-size:23px;line-height:1.2;letter-spacing:-.01em}
+.quand{margin:0 0 14px;color:var(--soft);font-size:15px}
+.sous{margin:0 0 12px;color:var(--soft);font-size:13.5px}
+.op-b{display:flex;gap:8px;margin:4px 0 12px}
+.op-b button{flex:1;border:1.5px solid #E3E3E8;background:#fff;border-radius:14px;padding:12px 4px;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer}
+.op-b button b{display:block;font-size:19px;margin-top:3px}
+.op-b button.on{border-color:var(--iris);background:#EEF0FF;color:var(--iris)}
+.op-n{margin:4px 0;font-size:14.5px;color:#55526A}
+.it{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid #EEEDF3}
+.it .t{flex:1;min-width:0}
+.it.fait .t{text-decoration:line-through;opacity:.55}
+.ck{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid #C7C4D3;background:#fff;color:#fff;font-weight:800;font-size:14px;padding:0;cursor:pointer}
+.ck.ok{background:#34C759;border-color:#34C759}
+.pr{flex:none;max-width:55%;border:1.5px solid rgba(79,70,229,.3);background:#fff;color:var(--iris);border-radius:999px;padding:7px 12px;font-size:14px;font-weight:700;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pr.moi{background:var(--iris);border-color:var(--iris);color:#fff}
+.pr.plein{border-color:#E3E3E8;color:#6E6A7C;background:#F6F6F9}
+.add{border:0;background:none;color:var(--iris);font-weight:600;font-size:15px;padding:10px 0 0;cursor:pointer}
+.nom{background:#fff;border-radius:18px;padding:18px;margin-top:12px}
+.nom p{margin:0 0 10px;font-weight:600}
+.nom input{width:100%;border:1.5px solid #E3E3E8;border-radius:12px;padding:12px 14px;font-size:16px;outline:none}
+.nom input:focus{border-color:var(--iris)}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:700;background:var(--iris);color:#fff;text-align:center;text-decoration:none;cursor:pointer;margin-top:10px}
+.moi-l{margin:12px 2px 0;font-size:13.5px;color:var(--soft)}
+.moi-l button{border:0;background:none;color:var(--iris);font-size:13.5px;padding:0;cursor:pointer}
+.pub{margin-top:22px;text-align:center}
+.pub p{margin:0 0 4px;font-weight:700}
+.pub small{display:block;color:var(--soft);margin-bottom:10px}
+.pub .btn{background:#fff;color:var(--iris);border:1.5px solid rgba(79,70,229,.3)}
+.etat{text-align:center;color:var(--soft);padding:40px 10px}
+.ferme{background:#FFF4E5;color:#8A4513;border-radius:12px;padding:10px 12px;font-size:14px;margin:0 0 10px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1C1C1E;color:#fff;border-radius:12px;padding:10px 16px;font-size:14.5px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<main>
+  <a class="marque" href="../"><img src="../logo-96.png" alt="">Oyla</a>
+  <div id="z"><p class="etat">Chargement...</p></div>
+  <div class="pub"><p>Tes groupes s'organisent tout seuls</p><small>Présences, qui apporte quoi, covoiturage, sondages. Gratuit.</small><a class="btn" href="../">Découvrir Oyla</a></div>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+(function () {
+  var API = "https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/vtt-chat";
+  var code = (location.hash || "").replace(/^#\/?/, "").replace(/[^a-z0-9]/gi, "").slice(0, 20);
+  var z = document.getElementById("z"), data = null, attente = null;
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  var g = ls("oyla.g"); if (!g || !/^g_[a-z0-9]{12,24}$/.test(g)) { g = "g_" + Array.from(crypto.getRandomValues(new Uint8Array(16))).map(function (x) { return "abcdefghijkmnpqrstuvwxyz23456789"[x % 32]; }).join(""); ls("oyla.g", g); }
+  var nom = ls("oyla.nom") || "";
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function toast(t) { var e = document.getElementById("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(function () { e.classList.remove("on"); }, 2600); }
+  function appel(a, b) { b = b || {}; b.a = a; b.code = code; b.g = g; return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) }).then(function (r) { return r.json().catch(function () { return {}; }); }).catch(function () { return { error: "reseau" }; }); }
+  function dessine() {
+    var d = data, m = d.meta, h = '<div class="carte">' + (d.groupe ? '<p class="grp">' + esc(d.groupe) + (d.par ? " · par " + esc(d.par) : "") + "</p>" : "") + "<h1>" + esc(m.titre) + "</h1>";
+    if (m.ferme) h += '<p class="ferme">C\'est clôturé : on ne peut plus répondre.</p>';
+    if (d.kind === "presence") {
+      var R3 = [["oui", "✅ Oui"], ["peut", "🤔 Peut-être"], ["non", "❌ Non"]];
+      h += (m.quand ? '<p class="quand">🕒 ' + esc(m.quand) + "</p>" : "") + '<div class="op-b">' + R3.map(function (r) { return '<button type="button" class="' + (m.moi === r[0] ? "on" : "") + '" data-r="' + r[0] + '"' + (m.ferme ? " disabled" : "") + ">" + r[1] + "<b>" + m[r[0]].length + "</b></button>"; }).join("") + "</div>" +
+        R3.filter(function (r) { return m[r[0]].length; }).map(function (r) { return '<p class="op-n">' + r[1].split(" ")[0] + " " + esc(m[r[0]].join(", ")) + "</p>"; }).join("");
+    } else {
+      var md = m.mode;
+      h += '<p class="sous">' + (md === "cocher" ? "Coche ce qui est fait" : md === "taches" ? "Prends une tâche, coche quand c'est fait" : "Touche ce que tu prends") + "</p>" +
+        m.items.map(function (x, i) {
+          return '<div class="it' + (x.ok ? " fait" : "") + '">' + (md !== "prendre" ? '<button type="button" class="ck' + (x.ok ? " ok" : "") + '" data-ck="' + i + '"' + (m.ferme ? " disabled" : "") + ">" + (x.ok ? "✓" : "") + "</button>" : "") + '<span class="t">' + esc(x.t) + "</span>" +
+            (md !== "cocher" ? '<button type="button" class="pr' + (x.moi ? " moi" : "") + (x.pris.length >= x.cap && !x.moi ? " plein" : "") + '" data-pr="' + i + '"' + (m.ferme ? " disabled" : "") + ">" + (x.pris.length ? esc(x.pris.join(", ")) : "Je prends") + (x.cap > 1 ? " · " + x.pris.length + "/" + x.cap : "") + "</button>" : "") + "</div>";
+        }).join("") + (m.ferme ? "" : '<button type="button" class="add" id="add">+ Ajouter quelque chose</button>');
+    }
+    h += "</div>";
+    if (nom) h += '<p class="moi-l">Tu réponds en tant que <b>' + esc(nom) + '</b> · <button type="button" id="chg">Changer</button></p>';
+    if (attente) h += '<div class="nom"><p>Ton prénom, pour que les autres sachent qui répond</p><input id="nomIn" maxlength="30" placeholder="Ton prénom" autocomplete="given-name" value="' + esc(nom) + '"><button type="button" class="btn" id="nomOk">Valider</button></div>';
+    z.innerHTML = h;
+    var ni = document.getElementById("nomIn"); if (ni) { ni.focus(); ni.onkeydown = function (e) { if (e.key === "Enter") document.getElementById("nomOk").click(); }; }
+  }
+  function charge() {
+    if (!code) { z.innerHTML = '<p class="etat">Ce lien est incomplet. Demande à l\'organisateur de te le renvoyer.</p>'; return; }
+    appel("outil_voir").then(function (j) {
+      if (!j.meta) { z.innerHTML = '<p class="etat">' + (j.error === "reseau" ? "Pas de connexion. Réessaie dans un instant." : "Ce lien n'existe plus ou a été supprimé.") + "</p>"; return; }
+      data = j; document.title = j.meta.titre + " · Oyla"; dessine();
+    });
+  }
+  function agir(corps) {
+    if (!nom) { attente = corps; dessine(); return; }
+    corps.nom = nom;
+    appel("outil_rep", corps).then(function (j) {
+      if (j.meta) { data.meta = j.meta; dessine(); if (corps.r || corps.op === "prendre") toast("C'est noté, merci " + nom + " 👍"); }
+      else toast(j.error === "complet" ? "C'est complet." : j.error === "ferme" ? "C'est clôturé." : j.error === "quota" ? "Trop de réponses, réessaie plus tard." : "Ça n'a pas marché, réessaie.");
+    });
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("button"); if (!t) return;
+    if (t.id === "nomOk") { var v = (document.getElementById("nomIn").value || "").trim().replace(/\s+/g, " "); if (v.length < 2) { toast("Écris ton prénom."); return; } nom = v.slice(0, 30); ls("oyla.nom", nom); var c = attente; attente = null; if (c && c !== "renom") agir(c); else dessine(); return; }
+    if (t.id === "chg") { attente = "renom"; dessine(); return; }
+    if (t.dataset.r) { agir({ r: t.dataset.r }); return; }
+    if (t.dataset.pr != null) { agir({ op: "prendre", i: +t.dataset.pr }); return; }
+    if (t.dataset.ck != null) { agir({ op: "cocher", i: +t.dataset.ck }); return; }
+    if (t.id === "add") { var a = prompt("Ajouter quoi ?"); if (a && a.trim()) agir({ op: "ajout", t: a.trim() }); return; }
+  });
+  window.addEventListener("hashchange", function () { code = (location.hash || "").replace(/^#\/?/, "").replace(/[^a-z0-9]/gi, "").slice(0, 20); charge(); });
+  charge();
+  setInterval(function () { if (!document.hidden && data && !attente) appel("outil_voir").then(function (j) { if (j.meta) { data = j; dessine(); } }); }, 15000);
+})();
+</script>
+</body>
+</html>

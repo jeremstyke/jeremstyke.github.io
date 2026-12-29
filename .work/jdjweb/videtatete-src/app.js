@@ -1,8 +1,10 @@
-/* Vide ta tête (29 déc 2026) : assistant perso et pro avec une mémoire.
+/* Oyla (29 déc 2026) : assistant perso et pro avec une mémoire.
    Sans compte : tout reste sur l'appareil (localStorage), seule la discussion passe par l'IA (fonction vtt), sans être gardée.
    Avec compte (code par e-mail) : mémoire, tâches, projets et discussions synchronisés entre les appareils.
    Onglets : Assistant, Agenda, Tâches, Mémoire, Moi. Outils ouverts dans la discussion quand on les demande. */
 (function () {
+  window.OYI = {"🔗": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg>',"🔔": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>',"📲": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M12 8v6M9.5 11.5 12 14l2.5-2.5"/></svg>',"👤": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>',"🔒": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',"👥": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M15.5 6.2a3 3 0 0 1 0 5.6M17 19a5.5 5.5 0 0 0-2-4.2"/></svg>',"📣": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l7 4V6L7 10z"/><path d="M17.5 9a4 4 0 0 1 0 6"/></svg>',"📎": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5l-8.2 8.2a5 5 0 0 1-7-7l8.6-8.6a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/></svg>',"📄": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>',"🌍": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',"🔳": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2M20 14v6h-4M14 18v2"/></svg>',"📮": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>',"🎁": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9c-2-4-6-4-6-1.5S10 9 12 9zm0 0c2-4 6-4 6-1.5S14 9 12 9z"/></svg>',"🧩": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4a2 2 0 0 1 4 0v2h4v4h-2a2 2 0 0 0 0 4h2v4h-4v-2a2 2 0 0 0-4 0v2H6v-4h2a2 2 0 0 0 0-4H6V6h4z"/></svg>'};
+  document.querySelectorAll("[data-ic]").forEach(function (el) { el.innerHTML = window.OYI[el.dataset.ic] || ""; });
   "use strict";
   var API = "https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/vtt";
   var TMAIL = "https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/tmail";
@@ -50,24 +52,52 @@
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j._s = r.status; if (r.status === 401 && S.tok) deco(true); return j; }); });
   }
 
+  window.VTT = { zone: zone, deco: function () { deco(); },  iaNouvelle: function () { nouvelle(); }, iaOuvrir: function (id) { iaOuvrir(id); }, iaTitre: function () { iaTitre(); }, call: call, toast: function (m) { toast(m); }, go: function (v) { go(v); }, renderChat: function () { renderChat(); }, save: function () { save(); }, cur: function () { return cur; } };
+  Object.defineProperty(window.VTT, "S", { get: function () { return S; } });
   var toastT;
   function toast(m) { var t = $("#toast"); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, 3400); }
 
   /* ---------- texte enrichi (gras, listes, liens) ---------- */
+  // retire les blocs techniques « ### {...} » que l'IA laisse parfois dans son texte
+  function propreTxt(s) {
+    s = String(s || ""); var out = "", i = 0;
+    while (i < s.length) {
+      var k = s.indexOf("###", i); if (k < 0) { out += s.slice(i); break; }
+      var j = k + 3; while (j < s.length && /\s/.test(s[j])) j++;
+      if (s[j] !== "{") { out += s.slice(i, j); i = j; continue; }
+      var d = 0, q = false, e = j;
+      for (; e < s.length; e++) { var c = s[e]; if (q) { if (c === "\\") e++; else if (c === '"') q = false; } else if (c === '"') q = true; else if (c === "{") d++; else if (c === "}") { d--; if (!d) break; } }
+      out += s.slice(i, k); i = e + 1;
+    }
+    return out.replace(/```(json)?/g, "").replace(/\n{3,}/g, "\n\n").trim();
+  }
   function md(s) {
-    var lines = esc(s).split("\n"), out = [], list = null;
+    var lines = esc(propreTxt(s)).split("\n"), out = [], list = null, tab = null;
     function inl(x) {
-      return x.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+      return x.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=[\s.,;:!?)]|$)/g, "$1<i>$2</i>")
         .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
         .replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>');
     }
+    function finList() { if (list) { out.push("</" + list + ">"); list = null; } }
+    function finTab() {
+      if (!tab) return;
+      var rows = tab.filter(function (r) { return !/^\s*\|?\s*:?-{2,}/.test(r); }).map(function (r) { return r.replace(/^\s*\|/, "").replace(/\|\s*$/, "").split("|").map(function (c) { return c.trim(); }); });
+      var head = rows.shift() || [];
+      out.push('<div class="mdtab"><table><thead><tr>' + head.map(function (c) { return "<th>" + inl(c) + "</th>"; }).join("") + "</tr></thead><tbody>" + rows.map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + inl(c) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>");
+      tab = null;
+    }
     lines.forEach(function (l) {
-      var m = l.match(/^\s*(?:[-•]|(\d+)[.)])\s+(.*)$/);
-      if (m) { var t = m[1] ? "ol" : "ul"; if (list !== t) { if (list) out.push("</" + list + ">"); out.push("<" + t + ">"); list = t; } out.push("<li>" + inl(m[2]) + "</li>"); return; }
-      if (list) { out.push("</" + list + ">"); list = null; }
+      if (/^\s*\|.*\|\s*$/.test(l)) { finList(); (tab = tab || []).push(l); return; }
+      finTab();
+      var h = l.match(/^\s*(#{1,4})\s+(.*)$/);
+      if (h) { finList(); out.push('<p class="mdh' + Math.min(h[1].length, 3) + '">' + inl(h[2].replace(/\s*#+\s*$/, "")) + "</p>"); return; }
+      if (/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(l)) { finList(); out.push('<hr class="mdhr">'); return; }
+      var m = l.match(/^\s*(?:[-•*]|(\d+)[.)])\s+(.*)$/);
+      if (m) { var t = m[1] ? "ol" : "ul"; if (list !== t) { finList(); out.push("<" + t + ">"); list = t; } out.push("<li>" + inl(m[2]) + "</li>"); return; }
+      finList();
       out.push(l.trim() ? "<p>" + inl(l) + "</p>" : "");
     });
-    if (list) out.push("</" + list + ">");
+    finList(); finTab();
     return out.join("");
   }
 
@@ -94,7 +124,7 @@
     else { var n = new Date(d); n.setDate(n.getDate() + 1); st = "DTSTART;VALUE=DATE:" + ymd(d).replace(/-/g, ""); en = "DTEND;VALUE=DATE:" + ymd(n).replace(/-/g, ""); al = "PT9H"; }
     var t = String(i.txt).replace(/[\\,;]/g, function (c) { return "\\" + c; }).replace(/\n/g, " ");
     var c = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//JDJWeb//Vide ta tete//FR", "BEGIN:VEVENT", "UID:" + i.id + "@videtatete", "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z",
-      st, en, "SUMMARY:" + t, "DESCRIPTION:Rappel de Vide ta tête", "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + t, "TRIGGER:" + al, "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+      st, en, "SUMMARY:" + t, "DESCRIPTION:Rappel de Oyla", "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + t, "TRIGGER:" + al, "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
     return "data:text/calendar;charset=utf-8," + encodeURIComponent(c);
   }
   var ICAL = '<svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
@@ -132,16 +162,34 @@
   var cur = "assistant";
   var TAB = {};
   function go(v, push) {
-    if (!document.getElementById("v-" + v)) v = "assistant";
+    if (!document.getElementById("v-" + v) || v === "assistant") v = "messages";
     cur = v;
+    document.body.classList.toggle("vue-msg", v === "messages" || v === "salon" || v === "assistant"); document.body.classList.toggle("vue-tabs", v === "messages" || v === "profil"); document.body.classList.toggle("vue-fixe", v === "salon" || v === "assistant"); document.body.classList.toggle("vue-moi", v === "moi" || v === "bienvenue"); document.body.classList.toggle("vue-msg", ["messages", "salon", "assistant", "profil"].indexOf(v) >= 0);
     $$(".view").forEach(function (el) { el.hidden = el.dataset.view !== v; });
     var tab = TAB[v] || v;
     $$(".tabs button").forEach(function (b) { if (b.dataset.go === tab) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
     render();
+    if (v === "cv" && window.VTT.cvVue) window.VTT.cvVue();
+    if (v === "langue" && window.VTT.langueVue) window.VTT.langueVue();
+    if (v === "outils" && window.VTT.outilsVue) window.VTT.outilsVue();
+    if (v === "projets") renderPageProjets();
+    if (v === "qr" && window.VTT.qrVue) window.VTT.qrVue();
+    if (v === "messages" && window.VTT.messagesVue) window.VTT.messagesVue();
+    if (window.VTT.quitteVue) window.VTT.quitteVue(v);
+    if (v === "profil" && window.VTT.profilVue) window.VTT.profilVue();
+    if (v === "outil" && window.VTT.outilVue) window.VTT.outilVue();
     if (push !== false && location.hash !== "#" + v) history.pushState(null, "", "#" + v);
     if (v !== "assistant") window.scrollTo(0, 0); else bas(true);
+    vvMaj();
   }
-  window.addEventListener("popstate", function () { go((location.hash || "#assistant").slice(1), false); });
+  function vvMaj() { var w = window.visualViewport, st = document.documentElement.style; if (!w) return; st.setProperty("--vvh", w.height + "px"); st.setProperty("--vvt", w.offsetTop + "px"); }
+  if (window.visualViewport) { window.visualViewport.addEventListener("resize", function () { var z = document.body.classList.contains("vue-fixe") ? zone() : null, b = z && z.scrollHeight - z.scrollTop - z.clientHeight < 80; vvMaj(); if (b) z.scrollTop = z.scrollHeight; }); window.visualViewport.addEventListener("scroll", vvMaj); }
+  // clavier ouvert : on cache la barre d'onglets (sinon elle remonte au-dessus du clavier)
+  function estChamp(el) { return el && (el.tagName === "TEXTAREA" || (el.tagName === "INPUT" && !/^(checkbox|radio|button|submit|file|range)$/.test(el.type))); }
+  document.addEventListener("focusin", function (e) { if (estChamp(e.target)) document.body.classList.add("clavier"); });
+  document.addEventListener("focusout", function () { setTimeout(function () { if (!estChamp(document.activeElement)) document.body.classList.remove("clavier"); }, 80); });
+  document.addEventListener("focusin", function () { if (document.body.classList.contains("vue-fixe")) setTimeout(function () { window.scrollTo(0, 0); vvMaj(); }, 50); });
+  window.addEventListener("popstate", function () { if (/^#i=/.test(location.hash)) return; go((location.hash || "#messages").slice(1), false); });
   document.addEventListener("click", function (e) { var b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });
 
   /* ---------- espaces Perso / Pro ---------- */
@@ -156,9 +204,7 @@
   dump.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && window.matchMedia("(pointer:fine)").matches) { e.preventDefault(); send(); } });
 
   function accueil() {
-    return S.esp === "pro"
-      ? "Bonjour ! Je suis ton assistant pro. Dis-moi ce qui t'occupe : un client, un devis, un mail à écrire, une idée de business, une journée trop chargée... Je réponds, je range, je te rappelle les échéances."
-      : "Bonjour ! Vide ta tête, je m'occupe du reste. Rendez-vous, courses, papiers, famille, idées, soucis : dis-moi tout, dans le désordre. Je réponds, je range et je te rappelle ce qu'il ne faut pas oublier.";
+    return "Salut ! Pose-moi une question, demande-moi un texte, un conseil, une idée. Le bouton + ouvre mes outils : CV, langues, QR code, mail jetable, et des mini-outils que je fabrique pour toi.";
   }
   var SUGG = { perso: ["Je suis débordé, aide-moi à trier", "Organise ma semaine", "Trouve un resto près de moi", "Écris une lettre de réclamation"], pro: ["Aide-moi à clarifier mon idée de business", "Écris un mail de relance client", "Fais le point sur mes projets", "Trouve-moi des offres d'emploi"] };
 
@@ -168,31 +214,41 @@
     if (m.img) h += '<div class="imgbox"><img src="' + esc(m.img) + '" alt="Image créée par l\'assistant" loading="lazy"><div class="row3"><button type="button" class="cal" data-imgdl="' + k + '">Télécharger</button><button type="button" class="cal" data-part="' + k + '">Partager</button></div></div>';
     if (m.aide) h += '<div class="help">Tu n\'es pas seul. Appelle le <a href="tel:3114">3114</a>, gratuit, 24 h/24, pour parler à quelqu\'un. En cas d\'urgence : <a href="tel:15">15</a> ou <a href="tel:112">112</a>.</div>';
     if (m.doc) h += '<div class="docu"><p><b>' + esc(m.doc.titre) + '</b></p><p class="ap">' + esc(m.doc.contenu.slice(0, 220)) + (m.doc.contenu.length > 220 ? "..." : "") + '</p><div class="row3"><button type="button" class="cal" data-doc="pdf" data-k="' + k + '">PDF</button><button type="button" class="cal" data-doc="word" data-k="' + k + '">Word</button><button type="button" class="cal" data-doc="copie" data-k="' + k + '">Copier</button>' + (navigator.share ? '<button type="button" class="cal" data-doc="part" data-k="' + k + '">Partager</button>' : "") + "</div></div>";
-    var got = (m.got || []).map(byId).filter(function (i) { return i && !i.deleted; });
+    var got = [];
     if (got.length) h += '<div class="got"><p>J\'ai rangé pour toi :</p><ul>' + got.map(function (i) {
       return '<li><i style="background:' + (COUL[i.tas] || "#C9B8F0") + '"></i><span>' + esc(i.txt) + "<small>" + esc(i.due ? dLab(i.due, i.heure) : (GNOM[i.genre] || "") + " · " + i.cat) + (i.certain ? "" : " · à confirmer") + "</small></span>" +
         (i.due ? '<button type="button" class="cal" data-cal="' + esc(i.id) + '">' + ICAL + "Agenda</button>" : "") + "</li>";
     }).join("") + "</ul></div>";
-    if (CARTE_TXT[m.outil]) h += carteHtml(m.outil);
-    else if (m.outil === "qr" && m.param) h += qrHtml(k, m.param);
+    if (m.produits && m.produits.length) h += '<div class="prods">' + m.produits.map(function (p, i) { return '<a class="prod" href="https://www.amazon.fr/s?k=' + encodeURIComponent(p.recherche || p.nom) + '&tag=malistebebe-21" target="_blank" rel="noopener sponsored"><span class="pn">' + (i + 1) + '</span><span class="pt"><b>' + esc(p.nom) + "</b>" + (p.pourquoi ? "<small>" + esc(p.pourquoi) + "</small>" : "") + '<em>' + (p.prix ? esc(p.prix) + " · " : "") + 'Voir sur Amazon</em></span></a>'; }).join("") + '<p class="prodsnote">Liens partenaires Amazon.</p></div>';
+    if (false) h += carteHtml(m.outil) + '<button type="button" class="ouvre" data-go="' + m.outil + '">Ouvrir la page ' + ({ taches: "Mes tâches", agenda: "Mon agenda", memoire: "Ma mémoire", projets: "Mes projets" }[m.outil] || "") + "</button>";
+    else if (m.outil === "qr") h += window.VTT.qrCarte ? window.VTT.qrCarte(m.param || "") : "";
     else if (m.outil === "quiz" && m.jeu) h += quizHtml(k);
+    else if (m.outil === "cv") h += window.VTT.cvCarte ? window.VTT.cvCarte(m.param || "") : "";
+    else if (m.outil === "langue") h += window.VTT.langueCarte ? window.VTT.langueCarte(m.param || "") : "";
+    else if (m.outil === "app") h += window.VTT.outilCarte ? window.VTT.outilCarte(m, k) : "";
     else if (m.outil && k === L.length - 1) h += outilHtml(m.outil);
     if (m.choix && m.choix.length && k === L.length - 1 && !busy) h += '<div class="chips">' + m.choix.map(function (c) { return '<button type="button" class="chip" data-chip="' + esc(c) + '">' + esc(c) + "</button>"; }).join("") + "</div>";
     return h;
   }
   function renderChat() {
     var L = S.chat;
-    var h = L.length ? L.map(bulle).join("") : '<div class="msg ai">' + md(accueil()) + '</div><div class="chips">' + SUGG[S.esp].map(function (c) { return '<button type="button" class="chip" data-chip="' + esc(c) + '">' + esc(c) + "</button>"; }).join("") + "</div>";
+    var h = L.length ? L.map(bulle).join("") : '<div class="msg ai">' + md(accueil()) + '</div>';
     if (busy) h += '<div class="msg ai wait" aria-label="L\'assistant réfléchit"><span>●</span> <span>●</span> <span>●</span><em>' + (pj ? "Je lis ton document..." : "Je réfléchis...") + "</em></div>";
     chat.innerHTML = h;
     $("#sendBtn").disabled = busy;
-    $("#fineTxt").textContent = S.tok ? "Connecté : l'assistant se souvient de tout et c'est synchronisé." : "Sans compte, tout reste sur cet appareil. Crée un compte (menu ☰) pour que l'assistant se souvienne de tout.";
+    $("#fineTxt").textContent = "";
     if (L.length && L[L.length - 1].outil) initOutil(L[L.length - 1].outil);
-    L.forEach(function (m, k) { if (m.outil === "qr" && m.param) dessineQr(k); if (m.outil === "quiz" && m.jeu) quizRender(k); });
+    L.forEach(function (m, k) { if (m.outil === "quiz" && m.jeu) quizRender(k); });
   }
-  function bas(now) { setTimeout(function () { var last = chat.lastElementChild; if (last) last.scrollIntoView({ block: "end", behavior: now ? "auto" : "smooth" }); }, 30); }
+  // tout en bas de la page (la zone de saisie reste collée en bas, rien n'est caché dessous)
+  // zone qui défile : le fil de la conversation (appli fixe, le clavier ne fait rien bouger) ou la page
+  function zone() { var b = document.body; if (b.classList.contains("vue-fixe")) return cur === "salon" ? $("#slFil") : $("#chat"); return document.scrollingElement || document.documentElement; }
+  function bas(now) { setTimeout(function () { var z = zone(); z.scrollTo({ top: z.scrollHeight, behavior: now ? "auto" : "smooth" }); }, 30); }
+  // début de la dernière réponse en haut de l'écran : on lit la réponse depuis son début, sans avoir à remonter ni redescendre
+  function debutReponse() { setTimeout(function () { var L = chat.querySelectorAll(".msg.ai"), m = L[L.length - 1]; if (!m) return bas(); var z = zone(), y = z === chat ? m.offsetTop - chat.offsetTop - 12 : m.getBoundingClientRect().top + window.scrollY - 12; z.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); }, 40); }
 
   chat.addEventListener("click", function (e) {
+    if (e.target.closest("[data-tirouvre]")) { if (window.VTT.tirage) window.VTT.tirage(); return; }
     var c = e.target.closest("[data-chip]");
     if (c && !busy) { dump.value = c.dataset.chip; send(); return; }
     var d = e.target.closest("[data-doc]");
@@ -251,16 +307,39 @@
       if (j._s === 429) { S.chat.pop(); dump.value = txt; S.draft = txt; save(); renderChat(); toast(S.tok ? "Tu as utilisé tes messages du jour. Ils reviennent demain." : "Tu as utilisé tes messages du jour. Crée un compte (menu ☰) pour en avoir plus."); return; }
       if (j._s !== 200 || !j.reponse) throw new Error("ai");
       var ids = (j.ranger || []).map(function (r) { return addItem(r, S.conv); });
-      S.chat.push({ r: "ai", t: j.reponse, id: j.mid || null, got: ids, aide: !!j.aide, choix: (j.choix || []).slice(0, 4), doc: j.document || null, outil: j.outil || null, param: j.param || null, jeu: j.jeu || null, img: j.image_url || null });
+      S.chat.push({ r: "ai", t: propreTxt(j.reponse), id: j.mid || null, got: ids, aide: !!j.aide, choix: (j.choix || []).slice(0, 4), doc: j.document || null, produits: j.produits || [], outil: j.outil || null, param: j.param || null, jeu: j.jeu || null, img: j.image_url || null });
       if (S.chat.length > 60) S.chat = S.chat.slice(-60);
       if (j.plein) toast("Ta mémoire est pleine : certaines infos n'ont pas été gardées.");
       if (j.sante && S.tok && !(S.user && S.user.consent_sante)) toast("Les infos de santé ne sont gardées que si tu l'acceptes (menu ☰, Mon compte).");
-      save(); renderChat(); bas();
-      if (S.tok) setTimeout(sync, 800);
+      save(); renderChat(); debutReponse();
+      if (S.tok) {
+        S.convs = S.convs || []; var cc = S.convs.filter(function (x) { return x.id === S.conv; })[0];
+        if (cc) cc.updated_at = new Date().toISOString(); else S.convs.unshift({ id: S.conv, titre: txt.slice(0, 50), espace: S.esp, updated_at: new Date().toISOString() });
+        var nb = S.chat.filter(function (m) { return m.r === "me"; }).length; if (nb === 1 || nb === 3) setTimeout(nommer, 300);
+        setTimeout(sync, 800);
+      }
     }).catch(function () { busy = false; S.chat.pop(); dump.value = txt; S.draft = txt; if (fichier) { pj = fichier; renderPj(); } save(); renderChat(); toast("Je n'arrive pas à joindre l'assistant. Vérifie ta connexion et réessaie."); });
   }
   $("#sendBtn").addEventListener("click", send);
-  function nouvelle() { S.chat = []; S.conv = ""; save(); fermeMenu(); go("assistant"); dump.focus(); }
+  function nouvelle() { S.chat = []; S.conv = ""; save(); fermeMenu(); go("assistant"); iaTitre(); }
+  function iaTitre() { var dz = document.getElementById("dump"); if (dz) dz.placeholder = "Message"; var el = document.getElementById("iaNom"); if (!el) return; var c = (S.convs || []).filter(function (x) { return x.id === S.conv; })[0]; el.textContent = S.conv && c && c.titre ? c.titre : (S.chat.length ? "IA" : "Nouvelle conversation"); }
+  function iaOuvrir(id) {
+    call("msgs", { conv: id }).then(function (j) {
+      if (!j.msgs) return toast("Discussion introuvable.");
+      S.conv = id;
+      S.chat = j.msgs.map(function (m) { var me = m.role === "user", x = m.meta || {}; return { r: me ? "me" : "ai", t: me ? m.content : propreTxt(m.content), id: m.id, got: x.got || [], choix: x.choix || [], doc: x.document || null, produits: x.produits || [], aide: !!x.aide, img: x.image_url || null, param: x.param || null, jeu: x.jeu || null, outil: x.outil || null }; });
+      save(); go("assistant"); iaTitre(); if (window.VTT.glisse) window.VTT.glisse(document.getElementById("v-assistant"), "entre");
+    });
+  }
+  // l'IA donne un nom à la conversation d'après ce qui s'y dit
+  function nommer() {
+    if (!S.tok || !S.conv) return; var conv = S.conv;
+    fetch(API.replace(/\/vtt$/, "/vtt-titre"), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ t: S.tok, conv: conv }) }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j.titre) return; S.convs = S.convs || []; var c = S.convs.filter(function (x) { return x.id === conv; })[0];
+      if (c) { c.titre = j.titre; c.updated_at = new Date().toISOString(); } else S.convs.unshift({ id: conv, titre: j.titre, espace: S.esp, updated_at: new Date().toISOString() });
+      save(); iaTitre(); if (window.VTT.messagesRafraichir) window.VTT.messagesRafraichir();
+    }).catch(function () {});
+  }
   $("#newChat").addEventListener("click", nouvelle);
   $("#newChat2").addEventListener("click", nouvelle);
 
@@ -274,7 +353,7 @@
 
   /* ---------- tes listes, affichées dans la discussion quand tu les demandes ---------- */
   var CARTE_TXT = { taches: "Voici tes tâches à faire :", agenda: "Voici ce qui arrive :", memoire: "Voici ta mémoire :", projets: "Voici tes projets :" };
-  function montrerCarte(c) { S.chat.push({ r: "ai", t: CARTE_TXT[c], outil: c, local: true }); save(); go("assistant"); renderChat(); bas(); }
+  function montrerCarte(c) { S.chat.push({ r: "ai", t: CARTE_TXT[c], outil: c, local: true }); save(); go("assistant"); renderChat(); debutReponse(); }
   var RX_CARTE = [[/^(montre[- ]?moi |affiche |voir |ouvre )?(mes |la liste de mes )?t[aâ]ches( à faire)?\s*[?!.]*$/i, "taches"], [/^(montre[- ]?moi |affiche |voir |ouvre )?(mon |l')?agenda\s*[?!.]*$|^(mes )?rendez-vous\s*[?!.]*$/i, "agenda"], [/^(montre[- ]?moi |affiche |voir |ouvre )?(ma )?m[ée]moire\s*[?!.]*$/i, "memoire"], [/^(montre[- ]?moi |affiche |voir |ouvre )?(mes )?projets\s*[?!.]*$/i, "projets"]];
   function carteHtml(c) {
     var L;
@@ -363,7 +442,7 @@
   function outilHtml(o) {
     if (o === "morpion") return '<div class="outil"><p class="ot">Une petite partie de morpion ?</p><div class="row2"><button type="button" class="btn ghost" data-go="morpion">Contre l\'ordi</button><button type="button" class="btn main" data-ami="1">Avec un ami</button></div></div>';
     if (o === "respirer") return '<div class="outil"><p class="ot">On souffle une minute ensemble.</p><button type="button" class="btn ghost" data-go="respirer">Respirer</button></div>';
-    if (o === "tirage") return '<div class="outil"><p class="ot">Tirage au sort de cadeaux</p><p class="ap">Ajoute les participants, chacun reçoit par e-mail la personne à qui il offre. Gratuit.</p><a class="btn ghost" href="https://qui-offre-a-qui.fr/?src=videtatete" target="_blank" rel="noopener">Faire le tirage sur Qui offre à qui</a></div>';
+    if (o === "tirage") return '<div class="outil"><p class="ot">🎁 Tirage au sort de cadeaux</p><p class="ap">Choisis tes amis : chacun reçoit en message privé la personne à qui il offre un cadeau.</p><button type="button" class="btn main" data-tirouvre>Faire le tirage</button></div>';
     if (o === "position") return '<div class="outil"><p class="ot">Ta position</p><p class="ap">Pour trouver ce qu\'il y a près de toi. Elle sert juste pour ce message.</p><button type="button" class="btn ghost" id="posBtn">Partager ma position</button></div>';
     if (o === "mail_jetable") return '<div class="outil" id="jbBox"><p class="ot">Ton adresse e-mail jetable</p><div class="jbaddr"><b id="jbAddr"></b><button type="button" class="cal" id="jbCopy">Copier</button><button type="button" class="cal" id="jbNew">Nouvelle</button></div><p class="ap">Utilise-la pour t\'inscrire sur un site. Les messages arrivent ici (gardés 10 jours). Ne l\'utilise pas pour tes comptes importants.</p><ul class="jblist" id="jbList"></ul><div class="jbmsg" id="jbMsg" hidden></div></div>';
     return "";
@@ -406,39 +485,8 @@
     var m = S.chat[k]; if (!m) return;
     if (!S.tok) return besoinCompte("partager avec tes amis");
     var c = m.doc ? { type: "document", texte: m.doc.titre + "\n\n" + m.doc.contenu } : m.img ? { type: "image", texte: m.t, image_url: m.img } : { type: "reponse", texte: m.t };
-    call("partager", { titre: m.doc ? m.doc.titre : "", contenu: c }).then(function (j) { if (!j.id) return toast("Partage impossible. Réessaie."); envoyerLien(BASE + "#p=" + j.id, m.doc ? m.doc.titre : "Regarde ce que Vide ta tête m'a préparé"); });
+    call("partager", { titre: m.doc ? m.doc.titre : "", contenu: c }).then(function (j) { if (!j.id) return toast("Partage impossible. Réessaie."); envoyerLien(BASE + "#p=" + j.id, m.doc ? m.doc.titre : "Regarde ce que Oyla m'a préparé"); });
   }
-
-  /* ---------- QR codes ---------- */
-  var qrLib = null, QRC = ["#4C1D95", "#111827", "#0F766E", "#B91C1C", "#C2410C", "#1D4ED8"];
-  function chargeQr() { if (window.qrcode) return Promise.resolve(); if (!qrLib) qrLib = new Promise(function (ok, ko) { var s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"; s.onload = ok; s.onerror = ko; document.head.appendChild(s); }); return qrLib; }
-  function qrHtml(k, txt) {
-    return '<div class="outil qrbox" data-qr="' + k + '"><p class="ot">Ton QR code</p><p class="ap">' + esc(txt.slice(0, 120)) + '</p><canvas width="600" height="600" class="qrcan"></canvas><div class="row3 qrc">' +
-      QRC.map(function (c, i) { return '<button type="button" class="pastille" style="background:' + c + '" data-qrcol="' + i + '" aria-label="Couleur ' + (i + 1) + '"></button>'; }).join("") +
-      '</div><div class="row3"><button type="button" class="cal" data-qrstyle="rond">Points ronds</button><button type="button" class="cal" data-qrstyle="carre">Carrés</button><button type="button" class="cal" data-qrdl="' + k + '">Télécharger</button></div></div>';
-  }
-  function dessineQr(k) {
-    var box = chat.querySelector('[data-qr="' + k + '"]'), m = S.chat[k]; if (!box || !m) return;
-    var can = box.querySelector("canvas"), col = QRC[m.qrcol || 0], rond = m.qrstyle !== "carre";
-    chargeQr().then(function () {
-      var q = window.qrcode(0, "M"); q.addData(unescape(encodeURIComponent(m.param))); q.make();
-      var n = q.getModuleCount(), g = can.getContext("2d"), W = can.width, marge = 40, s = (W - 2 * marge) / n;
-      g.fillStyle = "#fff"; g.fillRect(0, 0, W, W); g.fillStyle = col;
-      function oeil(x, y) { var a = marge + x * s, b = marge + y * s; g.beginPath(); g.roundRect ? g.roundRect(a, b, 7 * s, 7 * s, rond ? 2.2 * s : 0) : g.rect(a, b, 7 * s, 7 * s); g.fill(); g.fillStyle = "#fff"; g.beginPath(); g.roundRect ? g.roundRect(a + s, b + s, 5 * s, 5 * s, rond ? 1.6 * s : 0) : g.rect(a + s, b + s, 5 * s, 5 * s); g.fill(); g.fillStyle = col; g.beginPath(); g.roundRect ? g.roundRect(a + 2 * s, b + 2 * s, 3 * s, 3 * s, rond ? 1 * s : 0) : g.rect(a + 2 * s, b + 2 * s, 3 * s, 3 * s); g.fill(); }
-      function dansOeil(r, c) { return (r < 7 && c < 7) || (r < 7 && c >= n - 7) || (r >= n - 7 && c < 7); }
-      for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (q.isDark(r, c) && !dansOeil(r, c)) {
-        if (rond) { g.beginPath(); g.arc(marge + (c + .5) * s, marge + (r + .5) * s, s * .46, 0, 7); g.fill(); } else g.fillRect(marge + c * s, marge + r * s, s + .5, s + .5);
-      }
-      oeil(0, 0); oeil(n - 7, 0); oeil(0, n - 7);
-    }).catch(function () { box.querySelector(".ap").textContent = "Le QR code n'a pas pu être créé. Vérifie ta connexion."; });
-  }
-  chat.addEventListener("click", function (e) {
-    var box = e.target.closest("[data-qr]"); if (!box) return;
-    var k = +box.dataset.qr, m = S.chat[k];
-    if (e.target.dataset.qrcol != null) { m.qrcol = +e.target.dataset.qrcol; save(); dessineQr(k); }
-    if (e.target.dataset.qrstyle) { m.qrstyle = e.target.dataset.qrstyle; save(); dessineQr(k); }
-    if (e.target.dataset.qrdl != null) box.querySelector("canvas").toBlob(function (bl) { telecharger("qr-code.png", bl); toast("QR code téléchargé."); });
-  });
 
   /* ---------- mini-jeux : quiz créé par l'IA, à jouer seul puis à partager avec ses amis ---------- */
   var QZ = {};
@@ -534,7 +582,7 @@
     if (m[1] === "p") call("partage", { id: m[2] }).then(function (j) {
       if (!j.partage) { corps.innerHTML = '<p class="empty">Ce partage n\'existe plus.</p>'; return; }
       var c = j.partage.contenu || {};
-      corps.innerHTML = '<h1>' + esc(j.partage.titre || "Partagé avec Vide ta tête") + "</h1>" + (c.image_url ? '<div class="imgbox"><img src="' + esc(c.image_url) + '" alt=""></div>' : "") + '<div class="msg ai plein">' + md(c.texte || "") + "</div>" +
+      corps.innerHTML = '<h1>' + esc(j.partage.titre || "Partagé avec Oyla") + "</h1>" + (c.image_url ? '<div class="imgbox"><img src="' + esc(c.image_url) + '" alt=""></div>' : "") + '<div class="msg ai plein">' + md(c.texte || "") + "</div>" +
         (c.type === "document" ? '<div class="row3"><button type="button" class="cal" id="pPdf">PDF</button><button type="button" class="cal" id="pWord">Word</button></div>' : "");
       var doc = { titre: j.partage.titre || "Document", contenu: (c.texte || "").replace(/^[^\n]*\n\n/, "") };
       if ($("#pPdf")) { $("#pPdf").onclick = function () { pdfDoc(doc); }; $("#pWord").onclick = function () { wordDoc(doc); }; }
@@ -552,7 +600,7 @@
         var b = e.target.closest("[data-qz]"); if (!b) return;
         if (b.dataset.qz === "score") {
           var nom = ($("#defiNom").value || "").trim(); if (!nom) { toast("Écris ton prénom."); return; }
-          call("jeu_score", { id: m[2], nom: nom, score: QZ.defi.pts, total: jeu.questions.length }).then(function (r) { if (r.scores) { classe(r.scores); ctx.box.innerHTML = '<p class="ot">Score enregistré !</p><p class="ap">Crée ton propre quiz avec Vide ta tête et défie tes amis à ton tour.</p>'; } });
+          call("jeu_score", { id: m[2], nom: nom, score: QZ.defi.pts, total: jeu.questions.length }).then(function (r) { if (r.scores) { classe(r.scores); ctx.box.innerHTML = '<p class="ot">Score enregistré !</p><p class="ap">Crée ton propre quiz avec Oyla et défie tes amis à ton tour.</p>'; } });
           return;
         }
         quizClic("defi", b.dataset.qz, ctx);
@@ -560,44 +608,37 @@
     });
     return true;
   }
-  $("#invitGo").addEventListener("click", function () { history.replaceState(null, "", location.pathname); go("assistant"); });
+  $("#invitGo").addEventListener("click", function () { history.replaceState(null, "", location.pathname); go("messages"); });
 
 
   /* ---------- bouton + : tout ce que l'assistant sait faire ---------- */
   var PROPS = [
-    ["📎", "Joindre un document ou une photo", "pj"],
-    ["🎁", "Trouve-moi un cadeau", "Aide-moi à trouver un cadeau. Pour qui : "],
-    ["📄", "Fais-moi un CV", "Fais-moi un CV. Le poste que je vise : "],
-    ["💼", "Trouve-moi un emploi", "Trouve-moi des offres d'emploi. Métier et ville : "],
-    ["🎮", "Morpion avec un ami", "ami"],
-    ["🧠", "Un quiz pour mes amis", "Crée un quiz de 8 questions pour jouer avec mes amis sur le thème : "],
-    ["✉️", "Écris une lettre ou un mail", "Écris une lettre pour "],
-    ["🎨", "Crée un logo ou une image", "Crée un logo pour "],
-    ["🔳", "Crée un QR code", "Crée un joli QR code pour ce lien : "],
-    ["🍽️", "Un resto près de moi", "Trouve-moi un bon resto près de moi"],
-    ["📅", "Organise ma semaine", "Organise ma semaine à partir de ce que je dois faire"],
-    ["😮‍💨", "Je suis débordé", "Je suis débordé, aide-moi à faire le tri"],
-    ["💡", "Clarifier une idée de business", "Aide-moi à clarifier mon idée de business : "],
-    ["🛒", "Liste de courses et menus", "Fais-moi les menus de la semaine et la liste de courses"],
-    ["📮", "Mail jetable", "J'ai besoin d'une adresse mail jetable"],
-    ["🎲", "Tirage au sort de cadeaux", "Je veux faire un tirage au sort de cadeaux (Père Noël secret)"],
-    ["🌿", "Respirer un moment", "J'ai besoin de souffler un peu"],
-    ["✅", "Mes tâches", "carte:taches"],
-    ["🗓️", "Mon agenda", "carte:agenda"],
-    ["🗂️", "Ma mémoire", "carte:memoire"]
+    ["📎", "Joindre une photo ou un document", "pj"],
+    ["📄", "Créer mon CV", "outil:cv"],
+    ["🌍", "Apprendre une langue", "outil:langue"],
+    ["🔳", "Créer un QR code", "va:qr"],
+    ["📮", "Adresse mail jetable", "J'ai besoin d'une adresse mail jetable"],
+    ["🎁", "Faire un tirage au sort de cadeaux", "tirage"],
+    ["🧩", "Fabrique-moi un mini-outil", "Fabrique-moi un outil pour "]
   ];
-  $("#props").innerHTML = PROPS.map(function (p, i) { return '<button type="button" class="prop" data-prop="' + i + '"><span aria-hidden="true">' + p[0] + "</span>" + esc(p[1]) + "</button>"; }).join("");
+  $("#props").innerHTML = PROPS.map(function (p, i) { return '<button type="button" class="prop" data-prop="' + i + '"><span aria-hidden="true">' + (window.OYI[p[0]] || p[0]) + "</span>" + esc(p[1]) + "</button>"; }).join("");
   function fermeFeuille() { $("#feuille").hidden = true; $("#plusBtn").setAttribute("aria-expanded", "false"); $("#plusBtn").classList.remove("on"); }
   $("#plusBtn").addEventListener("click", function () { var o = $("#feuille").hidden; $("#feuille").hidden = !o; this.setAttribute("aria-expanded", o ? "true" : "false"); this.classList.toggle("on", o); });
-  $("#props").addEventListener("click", function (e) {
+  function clicProp(e) {
     var b = e.target.closest("[data-prop]"); if (!b) return;
     var a = PROPS[+b.dataset.prop][2]; fermeFeuille();
     if (a === "pj") { $("#pjInput").click(); return; }
+    if (a === "tirage") { if (window.VTT.tirage) window.VTT.tirage(); return; }
     if (a === "ami") { creerPartie(); return; }
     if (a.indexOf("carte:") === 0) { montrerCarte(a.slice(6)); return; }
+    if (a.indexOf("va:") === 0) { go(a.slice(3)); return; }
+    if (a === "outil:langue") { S.chat.push({ r: "ai", t: "On apprend une langue ensemble ! Des petites leçons chaque jour, je suis tes progrès et je te fais réviser les mots que tu rates.", outil: "langue", local: true }); save(); go("assistant"); renderChat(); debutReponse(); return; }
+    if (a === "outil:cv") { S.chat.push({ r: "ai", t: "On fait ton CV ensemble. Choisis un modèle, je te guide pour remplir et l'IA t'aide à rédiger. À la fin, tu le télécharges en PDF.", outil: "cv", local: true }); save(); go("assistant"); renderChat(); debutReponse(); return; }
     if (/[:]\s*$|pour $/.test(a)) { dump.value = a; S.draft = a; grow(); dump.focus(); dump.setSelectionRange(a.length, a.length); return; }
     dump.value = a; send();
-  });
+  }
+  $("#props").addEventListener("click", clicProp);
+  chat.addEventListener("click", function (e) { if (e.target.closest(".accueil-props")) clicProp(e); });
   document.addEventListener("click", function (e) { if (!$("#feuille").hidden && !e.target.closest("#feuille") && !e.target.closest("#plusBtn")) fermeFeuille(); });
 
   /* ---------- ajouter un rendez-vous à son agenda (iPhone, Google, Outlook) ---------- */
@@ -605,7 +646,7 @@
   function menuAgenda(id, ancre) {
     var i = byId(id); if (!i || !i.due) return;
     var old = $(".calmenu"); if (old) { old.remove(); if (old.dataset.id === id) return; }
-    var g = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(i.txt) + "&dates=" + gDate(i) + "&ctz=Europe/Paris&details=" + encodeURIComponent((i.details || "") + "\nRappel de Vide ta tête");
+    var g = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(i.txt) + "&dates=" + gDate(i) + "&ctz=Europe/Paris&details=" + encodeURIComponent((i.details || "") + "\nRappel de Oyla");
     var st = fromYmd(i.due); if (i.heure) { var p = i.heure.split(":"); st.setHours(+p[0], +p[1]); }
     var o = "https://outlook.live.com/calendar/0/deeplink/compose?subject=" + encodeURIComponent(i.txt) + "&startdt=" + encodeURIComponent(i.heure ? st.toISOString() : i.due) + (i.heure ? "&enddt=" + encodeURIComponent(new Date(st.getTime() + 3600000).toISOString()) : "&allday=true");
     var box = document.createElement("div"); box.className = "calmenu"; box.dataset.id = id;
@@ -619,7 +660,7 @@
       var https = j.url, webcal = https.replace(/^https:/, "webcal:");
       $("#calApple").href = webcal;
       $("#calGoogle").href = "https://calendar.google.com/calendar/r?cid=" + encodeURIComponent(webcal);
-      $("#calOutlook").href = "https://outlook.live.com/calendar/0/addfromweb?url=" + encodeURIComponent(https) + "&name=" + encodeURIComponent("Vide ta tête");
+      $("#calOutlook").href = "https://outlook.live.com/calendar/0/addfromweb?url=" + encodeURIComponent(https) + "&name=" + encodeURIComponent("Oyla");
       $("#calCopie").onclick = function () { try { navigator.clipboard.writeText(https); toast("Lien de ton agenda copié."); } catch (x) { prompt("Copie ce lien :", https); } };
     });
   }
@@ -640,7 +681,7 @@
       call("msgs", { conv: o.dataset.conv }).then(function (j) {
         if (!j.msgs) return toast("Discussion introuvable.");
         S.conv = o.dataset.conv;
-        S.chat = j.msgs.map(function (m) { var me = m.role === "user", x = m.meta || {}; return { r: me ? "me" : "ai", t: m.content, id: m.id, got: x.got || [], choix: x.choix || [], doc: x.document || null, aide: !!x.aide, img: x.image_url || null, param: x.param || null, jeu: x.jeu || null, outil: x.outil || null }; });
+        S.chat = j.msgs.map(function (m) { var me = m.role === "user", x = m.meta || {}; return { r: me ? "me" : "ai", t: me ? m.content : propreTxt(m.content), id: m.id, got: x.got || [], choix: x.choix || [], doc: x.document || null, produits: x.produits || [], aide: !!x.aide, img: x.image_url || null, param: x.param || null, jeu: x.jeu || null, outil: x.outil || null }; });
         save(); fermeMenu(); go("assistant");
       });
     }
@@ -771,7 +812,7 @@
   }
   var pjCur = null;
   function ouvrirProjet(id) {
-    pjCur = id ? (S.projets || []).filter(function (p) { return p.id === id; })[0] : { id: "", nom: "", description: "", objectifs: "", notes: "", espace: S.esp };
+    pjCur = id ? (S.projets || []).filter(function (p) { return p.id === id; })[0] : { id: "", nom: "", description: "", objectifs: "", notes: "", espace: pjEsp || S.esp };
     if (!pjCur) return;
     $("#pNom").value = pjCur.nom || ""; $("#pDesc").value = pjCur.description || ""; $("#pObj").value = pjCur.objectifs || ""; $("#pNotes").value = pjCur.notes || "";
     var it = vivants().filter(function (i) { return pjCur.id && i.projet_id === pjCur.id; }), f = it.filter(function (i) { return i.done; }).length;
@@ -781,6 +822,58 @@
     go("projet");
     if (!pjCur.id) $("#pNom").focus();
   }
+  /* ---------- Mon espace : tout ce qui est à elle, au même endroit ---------- */
+  function lsJson(k) { try { return JSON.parse(localStorage.getItem(k)) || null; } catch (e) { return null; } }
+  function renderEspace() {
+    var V0 = vivants().filter(dansEsp), auj = new Date().toISOString().slice(0, 10), lim = new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10);
+    var taches = V0.filter(function (i) { return i.genre === "tache" && !i.done; }).length;
+    var rdv = V0.filter(function (i) { return i.due && !i.done && i.due >= auj && i.due <= lim; }).sort(function (a, b) { return (a.due + (a.heure || "")) < (b.due + (b.heure || "")) ? -1 : 1; });
+    var mem = V0.filter(function (i) { return i.genre !== "tache" && i.genre !== "rdv"; }).length;
+    var pj = (S.projets || []).filter(function (p) { return !p.archive && (p.espace || "perso") === S.esp; }).length;
+    var outils = (lsJson("vtt.outils1") || []).length, cv = lsJson("vtt.cv1"), lg = lsJson("vtt.langue1");
+    var serie = lg && (lg.dernier === auj || lg.dernier === new Date(Date.now() - 864e5).toISOString().slice(0, 10)) ? lg.serie : 0;
+    var T = [
+      ["taches", "✅", "Mes tâches", taches ? taches + " à faire" : "Rien à faire"],
+      ["agenda", "🗓️", "Mon agenda", rdv.length ? "Prochain : " + rdv[0].txt : "Rien de prévu"],
+      ["projets", "🚀", "Mes projets", pj ? pj + " projet" + (pj > 1 ? "s" : "") : "Aucun projet"],
+      ["memoire", "🧠", "Ma mémoire", mem ? mem + " élément" + (mem > 1 ? "s" : "") : "Vide pour l'instant"],
+      ["outils", "🧩", "Mes outils", outils ? outils + " outil" + (outils > 1 ? "s" : "") : "Demande-m'en un"],
+      ["cv", "📄", "Mon CV", cv && (cv.prenom || cv.nom) ? ((cv.prenom || "") + " " + (cv.nom || "")).trim() : "Créer mon CV"],
+      ["langue", "🌍", "Mes langues", serie ? "🔥 " + serie + " jour" + (serie > 1 ? "s" : "") : "Commencer une langue"],
+      ["qr", "🔳", "QR code", "Créer un QR code"],
+      ["c:mail_jetable", "📮", "Mail jetable", "Une adresse en un clic"],
+      ["morpion", "🎮", "Morpion", "Contre l'ordi ou un ami"],
+      ["respirer", "🌿", "Respirer", "Une minute pour souffler"]
+    ];
+    $("#esGrille").innerHTML = T.map(function (x) { return '<button type="button" class="es-tuile" ' + (x[0].indexOf("c:") === 0 ? 'data-es-outil="' + x[0].slice(2) + '"' : 'data-go="' + x[0] + '"') + '><span aria-hidden="true">' + x[1] + "</span><b>" + x[2] + "</b><small>" + esc(x[3]) + "</small></button>"; }).join("");
+  }
+  $("#esGrille").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-es-outil]"); if (!b) return;
+    S.chat.push({ r: "ai", t: "Voici ton adresse e-mail jetable. Les messages arrivent juste en dessous.", outil: b.dataset.esOutil, local: true }); save(); go("assistant"); renderChat(); debutReponse();
+  });
+
+  /* ---------- page Mes projets ---------- */
+  var pjEsp = null;
+  function renderPageProjets() {
+    var esp = pjEsp || S.esp;
+    $$("[data-pjesp]").forEach(function (b) { b.classList.toggle("on", b.dataset.pjesp === esp); });
+    var L = (S.projets || []).filter(function (p) { return !p.archive && (p.espace || "perso") === esp; });
+    $("#pjNouveau").hidden = !S.tok;
+    if (!S.tok) { $("#pjListe").innerHTML = '<p class="ap">Les projets demandent un compte : ouvre le menu \u2630 puis Mon compte. Ensuite, parle-moi de tes projets, je les crée et je les suis pour toi.</p>'; return; }
+    $("#pjListe").innerHTML = L.length ? '<div class="pj-cartes">' + L.map(function (p) {
+      var it = vivants().filter(function (i) { return i.projet_id === p.id; }), f = it.filter(function (i) { return i.done; }).length, pc = it.length ? Math.round(100 * f / it.length) : 0;
+      var proch = it.filter(function (i) { return !i.done; }).sort(function (a, b) { return (a.due || "9") < (b.due || "9") ? -1 : 1; })[0];
+      return '<button type="button" class="pj-carte" data-pjo="' + esc(p.id) + '"><b>' + esc(p.nom) + "</b>" + (p.description ? "<small>" + esc(p.description) + "</small>" : "") +
+        '<div class="pj-barre"><i style="width:' + pc + '%"></i></div><span class="pj-info">' + (it.length ? f + " sur " + it.length + " fait" + (f > 1 ? "s" : "") + " · " + pc + " %" : "Aucune tâche liée") + "</span>" +
+        (proch ? '<span class="pj-proch">Prochaine étape : ' + esc(proch.txt) + (proch.due ? " (" + esc(dLab(proch.due, proch.heure)) + ")" : "") + "</span>" : "") + "</button>";
+    }).join("") + "</div>" : '<p class="ap">Aucun projet ' + (esp === "pro" ? "pro" : "perso") + ' pour l\'instant. Crée-en un, ou parle-moi d\'un projet dans la discussion (« je veux lancer... »), je le crée et je le suis pour toi.</p>';
+  }
+  $("#v-projets").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-pjesp]"); if (b) { pjEsp = b.dataset.pjesp; renderPageProjets(); return; }
+    var c = e.target.closest("[data-pjo]"); if (c) { ouvrirProjet(c.dataset.pjo); return; }
+    if (e.target.id === "pjNouveau") ouvrirProjet("");
+  });
+
   $("#pItems").addEventListener("click", function (e) { actionLigne(e); if (pjCur) ouvrirProjet(pjCur.id); });
   $("#pSave").addEventListener("click", function () {
     var nom = $("#pNom").value.trim(); if (!nom) { toast("Donne un nom au projet."); return; }
@@ -800,7 +893,7 @@
   });
   $("#pDel").addEventListener("click", function () {
     if (!confirm("Supprimer ce projet ? Les tâches liées restent dans ta liste.")) return;
-    call("projet_del", { id: pjCur.id }).then(function () { S.projets = S.projets.filter(function (p) { return p.id !== pjCur.id; }); S.items.forEach(function (i) { if (i.projet_id === pjCur.id) i.projet_id = null; }); save(); toast("Projet supprimé."); montrerCarte("projets"); });
+    call("projet_del", { id: pjCur.id }).then(function () { S.projets = S.projets.filter(function (p) { return p.id !== pjCur.id; }); S.items.forEach(function (i) { if (i.projet_id === pjCur.id) i.projet_id = null; }); save(); toast("Projet supprimé."); go("projets"); });
   });
 
   /* ======================= MOI : compte, réglages, données ======================= */
@@ -825,12 +918,60 @@
       b.disabled = false;
       if (!j.token) return toast(j.error === "expire" ? "Ce code a expiré. Redemande-en un." : "Code incorrect.");
       S.tok = j.token; S.user = j.user; S.since = ""; save();
+      if (window.VTT.syncPlus) setTimeout(window.VTT.syncPlus, 500);
+      if (window.VTT.apresConnexion) setTimeout(window.VTT.apresConnexion, 300);
       toast(j.nouveau ? "Bienvenue ! Ton compte est créé." : "Te revoilà !");
       sync().then(function () { renderMoi(); });
     }).catch(function () { b.disabled = false; toast("Connexion impossible. Réessaie."); });
   });
+  /* ---------- compte avec clé privée (sans e-mail), via la fonction vtt-plus ---------- */
+  var API2 = API + "-plus";
+  function call2(a, b) { b = b || {}; b.a = a; if (S.tok) b.t = S.tok; return fetch(API2, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(b) }).then(function (r) { return r.json().catch(function () { return {}; }); }); }
+  function finirConnexion(j, msg) {
+    S.tok = j.token; S.user = j.user; S.since = ""; save();
+    if (window.VTT.syncPlus) setTimeout(window.VTT.syncPlus, 500);
+    if (window.VTT.apresConnexion) setTimeout(window.VTT.apresConnexion, 300);
+    if (msg) toast(msg);
+    sync().then(function () { renderMoi(); });
+  }
+  function montrerCle(cle, apres) {
+    $("#cleTxt").textContent = cle; $("#cleOk").checked = false; $("#cleFini").disabled = true;
+    $("#compteOff").hidden = true; $("#compteOn").hidden = true; $("#cleAffiche").hidden = false; window.scrollTo(0, 0);
+    $("#cleFini").onclick = function () { $("#cleAffiche").hidden = true; apres(); };
+  }
+  $("#cleOk").addEventListener("change", function () { $("#cleFini").disabled = !this.checked; });
+  $("#cleCopie").addEventListener("click", function () { var c = $("#cleTxt").textContent; (navigator.clipboard ? navigator.clipboard.writeText(c) : Promise.reject()).then(function () { toast("Clé copiée. Colle-la dans tes notes ou ton gestionnaire de mots de passe."); }).catch(function () { toast("Sélectionne la clé et copie-la."); }); });
+  $("#cleDl").addEventListener("click", function () { var c = $("#cleTxt").textContent; telecharger("cle-vide-ta-tete.txt", new Blob(["Ma clé privée Oyla\n\n" + c + "\n\nPour te connecter : https://jdjweb.app/videtatete/ puis Compte, « J'ai déjà une clé privée ».\nNe la donne à personne.\n"], { type: "text/plain" })); });
+  $("#cleCreer").addEventListener("click", function () {
+    var b = this; b.disabled = true;
+    call2("cle_creer", { appareil: appareil() }).then(function (j) {
+      b.disabled = false;
+      if (!j.cle) return toast(j.error === "quota" ? "Trop de comptes créés depuis ici, réessaie plus tard." : "Création impossible, réessaie.");
+      var tmp = j; montrerCle(j.cle, function () { finirConnexion(tmp, "Bienvenue ! Ton compte est créé."); });
+    }).catch(function () { b.disabled = false; toast("Pas de connexion."); });
+  });
+  $("#cleJai").addEventListener("click", function () { $("#loginEtape1").hidden = true; $("#loginAutres").hidden = true; $("#loginCle").hidden = false; $("#cleIn").focus(); });
+  $("#cleRetour").addEventListener("click", function () { $("#loginEtape1").hidden = false; $("#loginAutres").hidden = false; $("#loginCle").hidden = true; });
+  $("#cleGo").addEventListener("click", function () {
+    var c = $("#cleIn").value.trim(); if (c.replace(/[^a-z0-9]/gi, "").length < 20) { toast("La clé ressemble à VTT-XXXX-XXXX-XXXX-XXXX-XXXX."); return; }
+    var b = this; b.disabled = true;
+    call2("cle_login", { cle: c, appareil: appareil() }).then(function (j) {
+      b.disabled = false;
+      if (!j.token) return toast(j.error === "quota" ? "Trop d'essais, réessaie dans un moment." : "Clé incorrecte.");
+      $("#cleIn").value = ""; finirConnexion(j, "Te revoilà !");
+    }).catch(function () { b.disabled = false; toast("Pas de connexion."); });
+  });
+  var cleConf = false;
+  $("#cleNouv").addEventListener("click", function () {
+    var b = this;
+    if (!cleConf) { cleConf = true; b.querySelector("span").textContent = "Créer une nouvelle clé ? (l'ancienne ne marchera plus) Touche encore"; setTimeout(function () { cleConf = false; b.querySelector("span").textContent = "Clé privée (connexion sans e-mail)"; }, 4000); return; }
+    cleConf = false; b.querySelector("span").textContent = "Clé privée (connexion sans e-mail)";
+    call2("cle_nouvelle").then(function (j) { if (!j.cle) return toast("Impossible, réessaie."); montrerCle(j.cle, function () { renderMoi(); toast("Ta nouvelle clé est active."); }); });
+  });
   function appareil() { var u = navigator.userAgent; return (/iPhone|iPad/.test(u) ? "iPhone ou iPad" : /Android/.test(u) ? "Android" : /Mac/.test(u) ? "Mac" : /Windows/.test(u) ? "PC Windows" : "Navigateur") + (window.matchMedia("(display-mode: standalone)").matches ? " (appli)" : ""); }
-  function deco(silencieux) { S.tok = ""; S.user = null; S.since = ""; S.convs = []; save(); if (!silencieux) toast("Tu es déconnecté. Ce qui est sur cet appareil reste."); else toast("Ta session a expiré, reconnecte-toi (menu ☰, Mon compte)."); render(); }
+  function deco(silencieux) { S.tok = ""; S.user = null; S.since = ""; S.convs = []; save();
+    try { ["vtt.salons", "vtt.msgs", "vtt.pins1", "vtt.lienH", "vtt.invite", "vtt.bienvenue"].forEach(function (k) { localStorage.removeItem(k); }); } catch (x) { /* rien */ }
+    if (!silencieux) { location.replace(location.pathname); return; } if (!silencieux) toast("Tu es déconnecté. Ce qui est sur cet appareil reste."); else toast("Ta session a expiré, reconnecte-toi dans Réglages, Mon compte."); render(); }
 
   var moiInfo = null;
   function renderMoi() {
@@ -838,11 +979,13 @@
     $("#compteOff").hidden = on; $("#compteOn").hidden = !on; $("#agendaSync").hidden = !on; $("#syncBtn").hidden = !on; $("#sessBtn").hidden = !on; if (on) lienAgenda(); $("#donneesCompte").hidden = !on; $("#santeLigne").hidden = !on; $("#mesCats").hidden = !on;
     $("#webOk").checked = S.web !== false;
     if (!on) return;
-    $("#compteInfo").textContent = (S.user && S.user.email) || "";
+    $("#cleAffiche").hidden = true;
+    $("#compteInfo").textContent = (S.user && S.user.email) || (S.user && S.user.cle ? "Compte avec clé privée" : "");
     call("moi").then(function (j) {
       if (!j.user) return; moiInfo = j; S.user = j.user; save();
       var lim = j.plan.msgs_jour, n = j.msgs_auj;
-      $("#compteInfo").textContent = j.user.email; $("#avatar").textContent = j.user.email.charAt(0).toUpperCase(); $("#aboNom").textContent = j.plan.nom || "Gratuit";
+      var sansMail = /@videtatete\.invalid$/.test(j.user.email);
+      $("#compteInfo").textContent = sansMail ? "Compte avec clé privée" : j.user.email; $("#avatar").textContent = sansMail ? "🔑" : j.user.email.charAt(0).toUpperCase(); $("#aboNom").textContent = j.plan.nom || "Gratuit";
       $("#jauge").style.width = Math.min(100, Math.round(100 * n / lim)) + "%";
       $("#compteQuota").textContent = n + "/" + lim + " messages aujourd'hui · " + j.memoire + " souvenir" + (j.memoire > 1 ? "s" : "");
       $("#santeOk").checked = !!j.user.consent_sante;
@@ -860,7 +1003,7 @@
   $("#addCat").addEventListener("click", function () { var v = $("#newCat").value.trim(); if (!v) return; call("cat_add", { nom: v }).then(function () { $("#newCat").value = ""; renderMoi(); toast("Catégorie ajoutée."); }); });
   $("#catsPerso").addEventListener("click", function (e) { var c = e.target.closest("[data-catdel]"); if (c) call("cat_del", { nom: c.dataset.catdel }).then(function () { renderMoi(); }); });
   $("#exportBtn").addEventListener("click", function () {
-    if (!S.tok) { telecharger("vide-ta-tete-export.json", new Blob([JSON.stringify({ app: "Vide ta tête", exporte_le: new Date().toISOString(), memoire: vivants(), discussion: S.chat }, null, 2)], { type: "application/json" })); return; }
+    if (!S.tok) { telecharger("vide-ta-tete-export.json", new Blob([JSON.stringify({ app: "Oyla", exporte_le: new Date().toISOString(), memoire: vivants(), discussion: S.chat }, null, 2)], { type: "application/json" })); return; }
     call("export").then(function (j) { delete j._s; telecharger("vide-ta-tete-export.json", new Blob([JSON.stringify(j, null, 2)], { type: "application/json" })); toast("Export téléchargé."); });
   });
   $("#sessBtn").addEventListener("click", function () {
@@ -985,12 +1128,8 @@
 
   /* ======================= iPhone et installation ======================= */
   var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
-  if (ios && !S.iosHide) $("#iosBar").hidden = false;
-  $("#iosClose").addEventListener("click", function () { $("#iosBar").hidden = true; S.iosHide = true; save(); });
-  var promptEv = null;
-  window.addEventListener("beforeinstallprompt", function (e) { if (ios) return; e.preventDefault(); promptEv = e; $("#installBtn").hidden = false; });
-  $("#installBtn").addEventListener("click", function () { if (!promptEv) return; promptEv.prompt(); promptEv = null; $("#installBtn").hidden = true; });
-  if (!ios && "serviceWorker" in navigator) window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+  $("#iosClose").addEventListener("click", function () { $("#iosBar").hidden = true; });
+  // installation et notifications : installer.js
 
   /* ======================= rendu ======================= */
   function rappelJour() {
@@ -1002,6 +1141,7 @@
     if (cur === "assistant") renderChat();
     if (cur === "hist") renderHist();
     if (cur === "agenda") renderAgenda();
+    if (cur === "espace") renderEspace();
     if (cur === "taches") renderTaches();
     if (cur === "memoire") renderMemoire();
     if (cur === "moi") renderMoi();
@@ -1010,7 +1150,15 @@
   }
   save(); renderEsp(); grow();
   var h0 = (location.hash || "").slice(1);
-  if (!ouvrirLien()) go(["assistant", "moi", "respirer", "morpion"].indexOf(h0) >= 0 ? h0 : "assistant", false);
+  // premier écran : continuer sur le site, ou installer sur iPhone / Android, puis création du compte
+  var appliOuverte = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  var vuBienvenue = false; try { vuBienvenue = !!localStorage.getItem("vtt.bienvenue"); } catch (x) { /* rien */ }
+  if (appliOuverte) { $("#bvStores").hidden = true; $("#bvSite").textContent = "Créer mon compte"; $(".bv-fin").hidden = true; }
+  $("#bvSite").addEventListener("click", function () { try { localStorage.setItem("vtt.bienvenue", "1"); } catch (x) { /* rien */ } go("moi"); });
+  $("#bvIos").addEventListener("click", function () { if (window.VTT.installer) window.VTT.installer(null, "ios-safari"); });
+  $("#bvAndroid").addEventListener("click", function () { if (window.VTT.installer) window.VTT.installer(null, "and-chrome"); });
+  if (!S.tok && !vuBienvenue && !/^(i=|@|s=)/.test(h0)) { go("bienvenue", false); ouvrirLien(); }
+  else if (!ouvrirLien() && !/^(i=|@|s=)/.test(h0)) go(document.getElementById("v-" + h0) && ["salon", "invite", "partie", "partage", "outil", "projet"].indexOf(h0) < 0 ? h0 : "messages", false);
   window.addEventListener("hashchange", function () { ouvrirLien(); });
   rappelJour();
   if (S.tok) sync();

@@ -1,0 +1,17 @@
+{
+  "name": "Swipop - ta pause de 2 minutes",
+  "short_name": "Swipop",
+  "description": "Mini-jeux, respiration, casse-têtes et sondages à glisser du doigt.",
+  "start_url": "/swipop/?src=pwa",
+  "scope": "/swipop/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FF5A36",
+  "theme_color": "#FF5A36",
+  "lang": "fr",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
