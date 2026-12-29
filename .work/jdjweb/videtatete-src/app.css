@@ -245,3 +245,30 @@ body.pro{--bg:#EEF0F6}
 .plein{width:100%;max-width:100%}
 .classement{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:4px;font-size:15px}
 .invit{margin-top:8px;border:2px solid var(--irisL)}
+/* v6 : un seul écran comme les autres IA, menu latéral */
+.top{gap:8px;padding-left:8px;padding-right:8px}
+.icone{width:44px;height:44px;border:0;border-radius:14px;background:transparent;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none}
+.icone:hover{background:var(--card)}
+.icone svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.icone.droite{margin-left:auto}
+.espbadge:empty{display:none}
+.espbadge{font-size:12.5px;font-weight:800;color:#fff;background:var(--violet);border-radius:10px;padding:2px 8px}
+.voile{position:fixed;inset:0;background:rgba(20,16,40,.35);z-index:20;opacity:0;transition:opacity .2s}
+.tiroir{position:fixed;top:0;bottom:0;left:0;width:min(86vw,330px);z-index:21;background:var(--bg);box-shadow:4px 0 30px rgba(0,0,0,.15);padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;overflow-y:auto;transform:translateX(-102%);transition:transform .22s ease}
+body.menu-ouvert .tiroir{transform:none}
+body.menu-ouvert .voile{opacity:1}
+.tiroir .espace{margin:0;align-self:flex-start}
+.tiroir .btn{min-height:50px;font-size:16px;flex:none}
+.raccourcis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.raccourcis button{min-height:46px;border-radius:14px;border:0;background:var(--card);font-weight:800;font-size:14.5px;cursor:pointer;box-shadow:0 1px 0 var(--line);color:var(--ink)}
+.tiroir .lab{margin:4px 0 -4px}
+.tiroir .liste .it{padding:6px 6px 6px 12px}
+.tiroir .ap{font-size:13.5px;color:var(--soft);margin:0;list-style:none}
+.bas-tiroir{margin-top:auto;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding-top:8px;border-top:1px solid var(--line)}
+.bas-tiroir .lien{text-decoration:none}
+.compose{bottom:0;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+.toast{bottom:150px}
+.carte-liste{gap:10px}
+.carte-liste .it{box-shadow:none;border:1px solid var(--line)}
+.carte-liste .cherche{min-height:44px}
+@media (prefers-reduced-motion:reduce){.tiroir,.voile{transition:none}}

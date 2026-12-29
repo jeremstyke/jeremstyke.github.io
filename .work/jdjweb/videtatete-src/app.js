@@ -130,7 +130,7 @@
 
   /* ---------- navigation ---------- */
   var cur = "assistant";
-  var TAB = { partage: "assistant", hist: "assistant", projet: "memoire", respirer: "assistant", morpion: "assistant" };
+  var TAB = {};
   function go(v, push) {
     if (!document.getElementById("v-" + v)) v = "assistant";
     cur = v;
@@ -145,8 +145,8 @@
   document.addEventListener("click", function (e) { var b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });
 
   /* ---------- espaces Perso / Pro ---------- */
-  function renderEsp() { $$(".espace button").forEach(function (b) { b.setAttribute("aria-checked", b.dataset.esp === S.esp ? "true" : "false"); }); document.body.classList.toggle("pro", S.esp === "pro"); }
-  $$(".espace button").forEach(function (b) { b.addEventListener("click", function () { if (S.esp === b.dataset.esp) return; S.esp = b.dataset.esp; save(); renderEsp(); render(); toast(S.esp === "pro" ? "Espace Pro : travail, clients, business." : "Espace Perso : vie privée, famille, maison."); }); });
+  function renderEsp() { $("#espBadge").textContent = S.esp === "pro" ? "Pro" : ""; $$(".espace button").forEach(function (b) { b.setAttribute("aria-checked", b.dataset.esp === S.esp ? "true" : "false"); }); document.body.classList.toggle("pro", S.esp === "pro"); }
+  $$(".espace button").forEach(function (b) { b.addEventListener("click", function () { if (S.esp === b.dataset.esp) return; S.esp = b.dataset.esp; save(); renderEsp(); renderHist(); render(); toast(S.esp === "pro" ? "Espace Pro : travail, clients, business." : "Espace Perso : vie privée, famille, maison."); }); });
 
   /* ======================= ASSISTANT ======================= */
   var dump = $("#dump"), chat = $("#chat"), busy = false, pj = null, pos = null;
@@ -164,7 +164,7 @@
 
   function bulle(m, k, L) {
     if (m.r === "me") return '<div class="msg me" data-k="' + k + '">' + esc(m.t) + (m.pj ? '<span class="pjtag">' + esc(m.pj) + "</span>" : "") + "</div>";
-    var h = '<div class="msg ai">' + md(m.t) + '</div><button type="button" class="partlien" data-part="' + k + '">Partager</button>';
+    var h = '<div class="msg ai">' + md(m.t) + '</div>' + (m.local ? "" : '<button type="button" class="partlien" data-part="' + k + '">Partager</button>');
     if (m.img) h += '<div class="imgbox"><img src="' + esc(m.img) + '" alt="Image créée par l\'assistant" loading="lazy"><div class="row3"><button type="button" class="cal" data-imgdl="' + k + '">Télécharger</button><button type="button" class="cal" data-part="' + k + '">Partager</button></div></div>';
     if (m.aide) h += '<div class="help">Tu n\'es pas seul. Appelle le <a href="tel:3114">3114</a>, gratuit, 24 h/24, pour parler à quelqu\'un. En cas d\'urgence : <a href="tel:15">15</a> ou <a href="tel:112">112</a>.</div>';
     if (m.doc) h += '<div class="docu"><p><b>' + esc(m.doc.titre) + '</b></p><p class="ap">' + esc(m.doc.contenu.slice(0, 220)) + (m.doc.contenu.length > 220 ? "..." : "") + '</p><div class="row3"><button type="button" class="cal" data-doc="pdf" data-k="' + k + '">PDF</button><button type="button" class="cal" data-doc="word" data-k="' + k + '">Word</button><button type="button" class="cal" data-doc="copie" data-k="' + k + '">Copier</button>' + (navigator.share ? '<button type="button" class="cal" data-doc="part" data-k="' + k + '">Partager</button>' : "") + "</div></div>";
@@ -173,7 +173,8 @@
       return '<li><i style="background:' + (COUL[i.tas] || "#C9B8F0") + '"></i><span>' + esc(i.txt) + "<small>" + esc(i.due ? dLab(i.due, i.heure) : (GNOM[i.genre] || "") + " · " + i.cat) + (i.certain ? "" : " · à confirmer") + "</small></span>" +
         (i.due ? '<a class="cal" href="' + ics(i) + '" download="rappel.ics">' + ICAL + "Agenda</a>" : "") + "</li>";
     }).join("") + "</ul></div>";
-    if (m.outil === "qr" && m.param) h += qrHtml(k, m.param);
+    if (CARTE_TXT[m.outil]) h += carteHtml(m.outil);
+    else if (m.outil === "qr" && m.param) h += qrHtml(k, m.param);
     else if (m.outil === "quiz" && m.jeu) h += quizHtml(k);
     else if (m.outil && k === L.length - 1) h += outilHtml(m.outil);
     if (m.choix && m.choix.length && k === L.length - 1 && !busy) h += '<div class="chips">' + m.choix.map(function (c) { return '<button type="button" class="chip" data-chip="' + esc(c) + '">' + esc(c) + "</button>"; }).join("") + "</div>";
@@ -184,10 +185,8 @@
     var h = L.length ? L.map(bulle).join("") : '<div class="msg ai">' + md(accueil()) + '</div><div class="chips">' + SUGG[S.esp].map(function (c) { return '<button type="button" class="chip" data-chip="' + esc(c) + '">' + esc(c) + "</button>"; }).join("") + "</div>";
     if (busy) h += '<div class="msg ai wait" aria-label="L\'assistant réfléchit"><span>●</span> <span>●</span> <span>●</span><em>' + (pj ? "Je lis ton document..." : "Je réfléchis...") + "</em></div>";
     chat.innerHTML = h;
-    $("#newChat").hidden = !L.length;
-    $("#histBtn").hidden = !S.tok;
     $("#sendBtn").disabled = busy;
-    $("#fineTxt").textContent = S.tok ? "Connecté : l'assistant se souvient de tout et c'est synchronisé." : "Sans compte, tout reste sur cet appareil. Crée un compte dans Moi pour que l'assistant se souvienne de tout.";
+    $("#fineTxt").textContent = S.tok ? "Connecté : l'assistant se souvient de tout et c'est synchronisé." : "Sans compte, tout reste sur cet appareil. Crée un compte (menu ☰) pour que l'assistant se souvienne de tout.";
     if (L.length && L[L.length - 1].outil) initOutil(L[L.length - 1].outil);
     L.forEach(function (m, k) { if (m.outil === "qr" && m.param) dessineQr(k); if (m.outil === "quiz" && m.jeu) quizRender(k); });
   }
@@ -238,6 +237,7 @@
     if (busy) return;
     if (!txt && pj) txt = "Voici un document, aide-moi.";
     if (!txt) { toast("Écris d'abord ton message."); dump.focus(); return; }
+    if (!pj) for (var rc = 0; rc < RX_CARTE.length; rc++) if (RX_CARTE[rc][0].test(txt)) { S.chat.push({ r: "me", t: txt, id: uid("m") }); dump.value = ""; S.draft = ""; grow(); montrerCarte(RX_CARTE[rc][1]); return; }
     var mid = uid("m"), fichier = pj;
     S.chat.push({ r: "me", t: txt.slice(0, 3000), id: mid, pj: fichier ? fichier.nom : null });
     dump.value = ""; S.draft = ""; grow(); pj = null; renderPj(); busy = true; save(); renderChat(); bas();
@@ -248,19 +248,77 @@
     if (pos) body.position = pos;
     call("chat", body).then(function (j) {
       busy = false;
-      if (j._s === 429) { S.chat.pop(); dump.value = txt; S.draft = txt; save(); renderChat(); toast(S.tok ? "Tu as utilisé tes messages du jour. Ils reviennent demain." : "Tu as utilisé tes messages du jour. Crée un compte dans Moi pour en avoir plus."); return; }
+      if (j._s === 429) { S.chat.pop(); dump.value = txt; S.draft = txt; save(); renderChat(); toast(S.tok ? "Tu as utilisé tes messages du jour. Ils reviennent demain." : "Tu as utilisé tes messages du jour. Crée un compte (menu ☰) pour en avoir plus."); return; }
       if (j._s !== 200 || !j.reponse) throw new Error("ai");
       var ids = (j.ranger || []).map(function (r) { return addItem(r, S.conv); });
       S.chat.push({ r: "ai", t: j.reponse, id: j.mid || null, got: ids, aide: !!j.aide, choix: (j.choix || []).slice(0, 4), doc: j.document || null, outil: j.outil || null, param: j.param || null, jeu: j.jeu || null, img: j.image_url || null });
       if (S.chat.length > 60) S.chat = S.chat.slice(-60);
       if (j.plein) toast("Ta mémoire est pleine : certaines infos n'ont pas été gardées.");
-      if (j.sante && S.tok && !(S.user && S.user.consent_sante)) toast("Les infos de santé ne sont gardées que si tu l'acceptes dans Moi.");
+      if (j.sante && S.tok && !(S.user && S.user.consent_sante)) toast("Les infos de santé ne sont gardées que si tu l'acceptes (menu ☰, Mon compte).");
       save(); renderChat(); bas();
       if (S.tok) setTimeout(sync, 800);
     }).catch(function () { busy = false; S.chat.pop(); dump.value = txt; S.draft = txt; if (fichier) { pj = fichier; renderPj(); } save(); renderChat(); toast("Je n'arrive pas à joindre l'assistant. Vérifie ta connexion et réessaie."); });
   }
   $("#sendBtn").addEventListener("click", send);
-  $("#newChat").addEventListener("click", function () { S.chat = []; S.conv = ""; save(); renderChat(); toast("Nouvelle discussion. Ce qui est rangé reste rangé."); });
+  function nouvelle() { S.chat = []; S.conv = ""; save(); fermeMenu(); go("assistant"); dump.focus(); }
+  $("#newChat").addEventListener("click", nouvelle);
+  $("#newChat2").addEventListener("click", nouvelle);
+
+  /* ---------- menu (discussions, Perso/Pro, compte) ---------- */
+  function ouvreMenu() { renderHist(); $("#tiroir").hidden = false; $("#voile").hidden = false; requestAnimationFrame(function () { document.body.classList.add("menu-ouvert"); }); $("#menuBtn").setAttribute("aria-expanded", "true"); }
+  function fermeMenu() { document.body.classList.remove("menu-ouvert"); $("#menuBtn").setAttribute("aria-expanded", "false"); setTimeout(function () { if (!document.body.classList.contains("menu-ouvert")) { $("#tiroir").hidden = true; $("#voile").hidden = true; } }, 220); }
+  $("#menuBtn").addEventListener("click", function () { if (document.body.classList.contains("menu-ouvert")) fermeMenu(); else ouvreMenu(); });
+  $("#voile").addEventListener("click", fermeMenu);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") fermeMenu(); });
+  $("#tiroir").addEventListener("click", function (e) { if (e.target.closest("[data-go]")) fermeMenu(); var c = e.target.closest("[data-carte]"); if (c) { montrerCarte(c.dataset.carte); fermeMenu(); } });
+
+  /* ---------- tes listes, affichées dans la discussion quand tu les demandes ---------- */
+  var CARTE_TXT = { taches: "Voici tes tâches à faire :", agenda: "Voici ce qui arrive :", memoire: "Voici ta mémoire :", projets: "Voici tes projets :" };
+  function montrerCarte(c) { S.chat.push({ r: "ai", t: CARTE_TXT[c], outil: c, local: true }); save(); go("assistant"); renderChat(); bas(); }
+  var RX_CARTE = [[/^(montre[- ]?moi |affiche |voir |ouvre )?(mes |la liste de mes )?t[aâ]ches( à faire)?\s*[?!.]*$/i, "taches"], [/^(montre[- ]?moi |affiche |voir |ouvre )?(mon |l')?agenda\s*[?!.]*$|^(mes )?rendez-vous\s*[?!.]*$/i, "agenda"], [/^(montre[- ]?moi |affiche |voir |ouvre )?(ma )?m[ée]moire\s*[?!.]*$/i, "memoire"], [/^(montre[- ]?moi |affiche |voir |ouvre )?(mes )?projets\s*[?!.]*$/i, "projets"]];
+  function carteHtml(c) {
+    var L;
+    if (c === "taches") {
+      L = aFaire().sort(function (a, b) { return (a.priorite || 2) - (b.priorite || 2) || (a.due || "9999").localeCompare(b.due || "9999") || a.at - b.at; });
+      return '<div class="outil carte-liste">' + (L.length ? '<ul class="liste">' + L.slice(0, 50).map(function (i) { return ligne(i, true); }).join("") + "</ul>" : '<p class="ap">Rien à faire pour l\'instant. Dis-moi ce que tu as en tête, je crée les tâches.</p>') + '<div class="ajout"><input class="tacheRapide" placeholder="Ajouter une tâche" maxlength="200" aria-label="Ajouter une tâche"><button type="button" class="btn main petit" data-tache-add>Ajouter</button></div></div>';
+    }
+    if (c === "agenda") {
+      var max = ymd(new Date(Date.now() + 30 * 86400000));
+      L = vivants().filter(function (i) { return dansEsp(i) && i.due && !i.done && i.due <= max; }).sort(function (a, b) { return a.due.localeCompare(b.due) || (a.heure || "99").localeCompare(b.heure || "99"); });
+      return '<div class="outil carte-liste">' + (L.length ? '<ul class="liste">' + L.map(function (i) { return ligne(i, true); }).join("") + "</ul>" : '<p class="ap">Rien de prévu dans les 30 prochains jours.</p>') + "</div>";
+    }
+    if (c === "memoire") {
+      L = vivants().filter(function (i) { return dansEsp(i) && i.tas !== "faire"; }).sort(function (a, b) { return b.at - a.at; });
+      return '<div class="outil carte-liste"><input type="search" class="cherche memq" placeholder="Rechercher dans ta mémoire" aria-label="Rechercher dans ta mémoire"><ul class="liste memres">' + memLignes(L, "") + "</ul></div>";
+    }
+    if (c === "projets") {
+      L = (S.projets || []).filter(function (p) { return !p.archive && (p.espace || "perso") === S.esp; });
+      return '<div class="outil carte-liste">' + (L.length ? '<ul class="liste">' + L.map(function (p) { var it = vivants().filter(function (i) { return i.projet_id === p.id; }), f = it.filter(function (i) { return i.done; }).length; return '<li class="it"><button type="button" class="t lienbloc" data-pj="' + esc(p.id) + '"><b>' + esc(p.nom) + "</b><small>" + (it.length ? f + " sur " + it.length + " fait" + (f > 1 ? "s" : "") : "Aucune tâche liée") + "</small></button></li>"; }).join("") + "</ul>" : '<p class="ap">' + (S.tok ? "Parle-moi d'un projet (\u00ab je veux lancer... \u00bb), je le crée et je le suis pour toi." : "Les projets demandent un compte (menu \u2630, Mon compte).") + "</p>") + (S.tok ? '<button type="button" class="btn ghost" data-pj="">Nouveau projet</button>' : "") + "</div>";
+    }
+    return "";
+  }
+  function memLignes(L, q) {
+    q = norm(q);
+    var R = q ? L.filter(function (i) { return norm(i.txt + " " + (i.details || "") + " " + i.cat).indexOf(q) >= 0; }) : L;
+    if (!R.length) return '<li class="ap">' + (q ? "Rien trouvé. Pose-moi la question, je cherche aussi dans tes anciennes discussions." : "Rien pour l'instant : je range ici tes idées, notes et infos.") + "</li>";
+    return R.slice(0, 60).map(function (i) {
+      var lab = [GNOM[i.genre], i.cat, i.due ? dLab(i.due, i.heure) : "", i.certain ? "" : "À confirmer"].filter(Boolean).join(" · ");
+      return '<li class="it" data-id="' + esc(i.id) + '"><span class="t"><b>' + esc(i.txt) + "</b><small>" + esc(lab) + "</small>" + (i.details ? '<small class="det">' + esc(i.details) + "</small>" : "") + '</span><span class="acts">' + (i.certain ? "" : '<button type="button" class="ib" data-a="conf" aria-label="Confirmer">' + IOK + "</button>") + '<button type="button" class="ib" data-a="x" aria-label="Oublier">' + IX + "</button></span></li>";
+    }).join("");
+  }
+  chat.addEventListener("click", function (e) {
+    var box = e.target.closest(".carte-liste"); if (!box) return;
+    var pjb = e.target.closest("[data-pj]"); if (pjb) { ouvrirProjet(pjb.dataset.pj); return; }
+    if (e.target.closest("[data-tache-add]")) { var inp = box.querySelector(".tacheRapide"), v = inp.value.trim(); if (!v) return; addItem({ txt: v, genre: "tache", tas: "faire", cat: S.esp === "pro" ? "Travail" : "Tâches", espace: S.esp }); save(); pushSoon(); renderChat(); toast("Tâche ajoutée."); return; }
+    var b = e.target.closest("[data-a]"); if (!b) return;
+    var li = b.closest("[data-id]"), it = li && byId(li.dataset.id); if (!it) return;
+    if (b.dataset.a === "ok") { it.done = !it.done; toast(it.done ? "Bravo, une de moins." : "Remis à faire."); }
+    if (b.dataset.a === "x") { it.deleted = true; toast("Supprimé."); }
+    if (b.dataset.a === "conf") { it.certain = true; toast("Confirmé."); }
+    touch(it); renderChat();
+  });
+  chat.addEventListener("input", function (e) { if (!e.target.classList.contains("memq")) return; var ul = e.target.parentNode.querySelector(".memres"); ul.innerHTML = memLignes(vivants().filter(function (i) { return dansEsp(i) && i.tas !== "faire"; }).sort(function (a, b) { return b.at - a.at; }), e.target.value); });
+  chat.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.classList.contains("tacheRapide")) { e.preventDefault(); e.target.parentNode.querySelector("[data-tache-add]").click(); } });
 
   // Pièce jointe : photo ou PDF (10 Mo max), envoyée avec le prochain message
   function renderPj() { $("#pjBox").hidden = !pj; $("#pjNom").textContent = pj ? pj.nom : ""; }
@@ -451,10 +509,12 @@
   /* ---------- historique des discussions (avec compte) ---------- */
   function renderHist() {
     var L = (S.convs || []).filter(function (c) { return !c.deleted; });
+    if (!S.tok) { $("#histList").innerHTML = '<li class="ap">Crée un compte (Mon compte) pour retrouver toutes tes discussions sur tous tes appareils.</li>'; return; }
+    L = L.filter(function (c) { return (c.espace || "perso") === S.esp; });
     $("#histList").innerHTML = L.length ? L.map(function (c) {
       var d = new Date(c.updated_at);
       return '<li class="it"><button type="button" class="t lienbloc" data-conv="' + esc(c.id) + '"><b>' + esc(c.titre || "Discussion") + "</b><small>" + d.getDate() + " " + MOIS[d.getMonth()] + (c.espace === "pro" ? " · Pro" : "") + '</small></button><button type="button" class="ib" data-convdel="' + esc(c.id) + '" aria-label="Supprimer la discussion">' + IX + "</button></li>";
-    }).join("") : '<li class="empty">Tes discussions apparaîtront ici.</li>';
+    }).join("") : '<li class="ap">Tes discussions apparaîtront ici.</li>';
   }
   $("#histList").addEventListener("click", function (e) {
     var o = e.target.closest("[data-conv]"), d = e.target.closest("[data-convdel]");
@@ -463,7 +523,7 @@
         if (!j.msgs) return toast("Discussion introuvable.");
         S.conv = o.dataset.conv;
         S.chat = j.msgs.map(function (m) { var me = m.role === "user", x = m.meta || {}; return { r: me ? "me" : "ai", t: m.content, id: m.id, got: x.got || [], choix: x.choix || [], doc: x.document || null, aide: !!x.aide, img: x.image_url || null, param: x.param || null, jeu: x.jeu || null, outil: x.outil || null }; });
-        save(); go("assistant");
+        save(); fermeMenu(); go("assistant");
       });
     }
     if (d && confirm("Supprimer cette discussion ? Ce qui a été rangé reste dans ta mémoire.")) {
@@ -622,7 +682,7 @@
   });
   $("#pDel").addEventListener("click", function () {
     if (!confirm("Supprimer ce projet ? Les tâches liées restent dans ta liste.")) return;
-    call("projet_del", { id: pjCur.id }).then(function () { S.projets = S.projets.filter(function (p) { return p.id !== pjCur.id; }); S.items.forEach(function (i) { if (i.projet_id === pjCur.id) i.projet_id = null; }); save(); toast("Projet supprimé."); mf = "projets"; go("memoire"); });
+    call("projet_del", { id: pjCur.id }).then(function () { S.projets = S.projets.filter(function (p) { return p.id !== pjCur.id; }); S.items.forEach(function (i) { if (i.projet_id === pjCur.id) i.projet_id = null; }); save(); toast("Projet supprimé."); montrerCarte("projets"); });
   });
 
   /* ======================= MOI : compte, réglages, données ======================= */
@@ -652,7 +712,7 @@
     }).catch(function () { b.disabled = false; toast("Connexion impossible. Réessaie."); });
   });
   function appareil() { var u = navigator.userAgent; return (/iPhone|iPad/.test(u) ? "iPhone ou iPad" : /Android/.test(u) ? "Android" : /Mac/.test(u) ? "Mac" : /Windows/.test(u) ? "PC Windows" : "Navigateur") + (window.matchMedia("(display-mode: standalone)").matches ? " (appli)" : ""); }
-  function deco(silencieux) { S.tok = ""; S.user = null; S.since = ""; S.convs = []; save(); if (!silencieux) toast("Tu es déconnecté. Ce qui est sur cet appareil reste."); else toast("Ta session a expiré, reconnecte-toi dans Moi."); render(); }
+  function deco(silencieux) { S.tok = ""; S.user = null; S.since = ""; S.convs = []; save(); if (!silencieux) toast("Tu es déconnecté. Ce qui est sur cet appareil reste."); else toast("Ta session a expiré, reconnecte-toi (menu ☰, Mon compte)."); render(); }
 
   var moiInfo = null;
   function renderMoi() {
@@ -832,7 +892,7 @@
   }
   save(); renderEsp(); grow();
   var h0 = (location.hash || "").slice(1);
-  if (!ouvrirLien()) go(["assistant", "agenda", "taches", "memoire", "moi", "respirer", "morpion", "hist"].indexOf(h0) >= 0 ? h0 : "assistant", false);
+  if (!ouvrirLien()) go(["assistant", "moi", "respirer", "morpion"].indexOf(h0) >= 0 ? h0 : "assistant", false);
   window.addEventListener("hashchange", function () { ouvrirLien(); });
   rappelJour();
   if (S.tok) sync();
