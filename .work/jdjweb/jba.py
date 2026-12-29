@@ -77,7 +77,7 @@ FAQ = [
     ('Do I need to sign up?', 'No. Open the app and your temporary address is ready. Your addresses are kept on your iPhone.'),
     ('Can I choose my own address?', 'Yes. Pick a name or create a random one, and keep several addresses side by side. A random address is more private: anyone who types the same name can read its inbox.'),
     ('What should I use it for?', 'Verification codes, confirmation links, free trials, Wi-Fi login pages and newsletters you do not want in your real inbox. Not for bank, work or government accounts.'),
-    ('Is it on Android or on a computer?', 'The app is for iPhone and iPad. On a computer or an Android phone, use the free inbox on this page, right in your browser.'),
+    ('Is it on Android or on a computer?', 'Jetbox Mail is an iPhone and iPad app.'),
 ]
 
 
@@ -120,18 +120,13 @@ def accueil(P, HOST, guides):
     t += ''.join('<script type="application/ld+json">%s</script>' % json.dumps(x, ensure_ascii=False) for x in ld)
     t += '<style>%s%s</style><script defer src="%s/t.js"></script></head><body>' % (CSS, css_boite(), P)
     t += ('<header class="hero"><div class="in"><div class="top"><a class="brand" href="%s/"><img src="%s/app/icon.png" alt="" width="36" height="36">Jetbox Mail</a>'
-          '<nav><a href="#web">Use it online</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="%s/guides/">Guides</a></nav></div>'
+          '<nav><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="%s/guides/">Guides</a></nav></div>'
           '<div class="grille"><div><span class="trait"></span><h1>A free temp email on your iPhone</h1>'
           '<p class="lead">Get a disposable address in one tap, receive verification codes and links, and keep your real inbox free of spam. No sign-up, no account.</p>'
           '%s<p class="note">%s</p></div>'
           '<div class="tel"><img src="%s/app/inbox.jpg" alt="The Jetbox Mail inbox on iPhone, with a verification code ready to copy" width="660" height="1434" fetchpriority="high"></div></div></div></header>'
           ) % (P, P, P, bouton(P), 'Free for iPhone and iPad.' if EN_LIGNE else 'The app is being reviewed by Apple. It will be free for iPhone and iPad.', P)
-    # 29 déc 2026 (Jeremy : « fait le mieux selon toi ») : une boîte web simple sous l'appli, pour Google et les ordinateurs
-    t += ('<section class="web" id="web"><div class="in"><div class="webg"><div><h2>No iPhone at hand? Use it right here</h2>'
-          '<p>Your temporary address is ready here, in your browser, with no sign-up. New emails show up within seconds and codes are highlighted so you can copy them in one tap.</p>'
-          '<p class="petitn">A temp address is public: anyone who types the same name can read it. Never use it for your bank or anything personal. Emails are deleted after 10 days.</p></div>'
-          '<div class="appw" id="app" aria-live="polite"></div></div></div></section>'
-          '<script src="%s/inbox.js?v=20261229" defer></script>') % P
+    # 29 déc 2026 (11h08, Jeremy : « Jetboxmail c'est plus un outil web ») : plus de boîte web, l'appli seulement
     t += '<main><div class="in">'
     t += '<div class="points" id="how">' + ''.join('<div class="point"><h3>%s</h3><p>%s</p></div>' % x for x in [
         ('One tap, one address', 'Open the app and your temporary address is ready to copy. Need another one? Tap New.'),
@@ -174,7 +169,7 @@ def ios_only(out, P, HOST):
     # 1) tout ce qui n'est pas gardé disparaît (boîte web, pubs, PWA, page annonceurs, page VPN...)
     for f in glob.glob(os.path.join(out, '*')):
         n = os.path.basename(f)
-        if n in GARDER or n in ('t.js', 'inbox.js', 'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'logo.svg'):
+        if n in GARDER or n in ('t.js', 'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'logo.svg'):
             continue
         if os.path.isdir(f):
             for h in glob.glob(os.path.join(f, '**', '*'), recursive=True):
@@ -192,7 +187,7 @@ def ios_only(out, P, HOST):
     # 2) guides : plus d'extension, de bot, de compte ni de Pro ; encart appli à la fin
     g = os.path.join(out, 'guides')
     # guides sur des fonctions qui n'existent plus (extension, compte, Pro, transfert) : renvoi vers l'accueil
-    RETIRES = ('temp-mail-chrome-extension', 'temporary-email-with-password', 'temp-mail-forward')
+    RETIRES = ('temp-mail-chrome-extension', 'temporary-email-with-password', 'temp-mail-forward', 'temporary-email-to-send-and-receive')
     for r in RETIRES:
         if os.path.isdir(os.path.join(g, r)): w(os.path.join(g, r, 'index.html'), stub(home))
     btn = bouton(P, True).replace('class="store petit', 'class="store')
