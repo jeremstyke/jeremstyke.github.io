@@ -23,9 +23,7 @@ PRIVATE BY DESIGN
 - Your addresses are stored only on your iPhone
 - Emails are deleted for good after 10 days
 
-Good to know: Jetbox Mail only receives emails, it cannot send them. Anyone who knows an address can open its inbox, so use a random address and never use it for banking or important accounts.
-
-Also available as a Telegram bot and a Chrome extension."""
+Good to know: Jetbox Mail only receives emails, it cannot send them. Anyone who knows an address can open its inbox, so use a random address and never use it for banking or important accounts."""
 VLOC = {"description": DESC, "keywords": "temp mail,disposable email,temporary email,burner email,fake email,anonymous inbox,spam,code",
         "promotionalText": "A free temporary email address in one tap. Sign up anywhere, copy verification codes in one tap and keep spam out of your real inbox. No account needed.",
         "supportUrl": "https://jetboxmail.com/", "marketingUrl": "https://jetboxmail.com/"}

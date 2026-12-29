@@ -2,9 +2,10 @@ import { Linking, ScrollView, StyleSheet, Text } from "react-native";
 import { choixPubDisponibles, ouvrirChoixPub } from "../lib/pub";
 import * as StoreReview from "expo-store-review";
 import Constants from "expo-constants";
-import { BOT, C, F, SITE } from "../lib/theme";
+import { C, F } from "../lib/theme";
 import { Button, Card } from "../lib/ui";
 
+const LEGAL = "https://jeremstyke.github.io/apps/en/jetboxmail";
 const Q = ({ q, a }: { q: string; a: string }) => (<><Text style={s.q}>{q}</Text><Text style={s.a}>{a}</Text></>);
 
 export default function About() {
@@ -18,16 +19,11 @@ export default function About() {
         <Q q="Can I get notified?" a="Yes. Turn on notifications and you get an alert as soon as an email reaches one of your addresses, with the code when there is one. You can turn them off anytime in your iPhone settings." />
         <Q q="Can I send emails?" a="No, Jetbox Mail only receives emails." />
       </Card>
-      <Card>
-        <Text style={s.h}>Also on Telegram and Chrome</Text>
-        <Text style={s.a}>Get your emails in Telegram with our bot, or on your computer with the Jetbox Mail extension for Chrome.</Text>
-        <Button title="Open the Telegram bot" kind="sun" onPress={() => Linking.openURL(BOT)} style={{ marginBottom: 10 }} />
-        <Button title="Get the Chrome extension" kind="soft" onPress={() => Linking.openURL("https://chromewebstore.google.com/detail/adgoombmenkgkbgmiepihfhfepmkplok")} />
-      </Card>
       <Button title="Rate Jetbox Mail" kind="soft" onPress={() => StoreReview.requestReview().catch(() => {})} style={{ marginBottom: 10 }} />
-      <Button title="Privacy policy" kind="soft" onPress={() => Linking.openURL(SITE + "/privacy")} style={{ marginBottom: 10 }} />
+      <Button title="Privacy policy" kind="soft" onPress={() => Linking.openURL(LEGAL + "/privacy/")} style={{ marginBottom: 10 }} />
+      <Button title="Terms of use" kind="soft" onPress={() => Linking.openURL(LEGAL + "/terms/")} style={{ marginBottom: 10 }} />
       {choixPubDisponibles() ? <Button title="Ad choices" kind="soft" onPress={ouvrirChoixPub} style={{ marginBottom: 10 }} /> : null}
-      <Button title="Help and contact" kind="soft" onPress={() => Linking.openURL("mailto:contact@adresse-temporaire.fr?subject=Jetbox%20Mail%20iPhone")} />
+      <Button title="Help and contact" kind="soft" onPress={() => Linking.openURL(LEGAL + "/support/")} />
       <Text style={s.v}>Jetbox Mail {Constants.expoConfig?.version || ""}</Text>
     </ScrollView>
   );

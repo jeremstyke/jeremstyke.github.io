@@ -6,4 +6,3 @@ export const C = {
 export const F = { title: "BricolageGrotesque_800ExtraBold", semi: "BricolageGrotesque_600SemiBold" };
 export const DOMAIN = "jetboxmail.com";
 export const SITE = "https://jetboxmail.com";
-export const BOT = "https://t.me/JetboxMailBot?start=src_iosapp";

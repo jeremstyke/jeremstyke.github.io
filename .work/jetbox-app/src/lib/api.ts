@@ -1,4 +1,4 @@
-// Same server as the Telegram bot @JetboxMailBot (Supabase function tmail).
+// Same server as the Jetbox Mail website (Supabase function tmail).
 const API = "https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/tmail";
 
 export type Msg = { id: number; from: string; subject: string; preview: string; at: string };

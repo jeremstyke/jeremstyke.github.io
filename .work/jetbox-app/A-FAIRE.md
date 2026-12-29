@@ -31,3 +31,5 @@ Tous les liens légaux de l'appli vont vers le site Jeremstyke Apps (une fois pu
 Choisir la version fr ou en selon la langue de l'appli.
 Remplacer SITE + "/privacy" (src/app/about.tsx) ; ajouter « Conditions » et « Assistance ».
 Changer aussi l'URL de confidentialité (appInfoLocalizations.privacyPolicyUrl) et l'URL d'assistance (appStoreVersionLocalizations.supportUrl, sur la nouvelle version) par l'API App Store Connect (secrets ASC_KEY_P8 et ASC_KEY_ID, workflow GitHub), pour chaque langue de la fiche. Jeremy n'a rien à faire à la main (demande du 28 déc 2026).
+
+29 déc 2026 (Jeremy) : plus de Telegram ni d'extension Chrome dans l'appli ni sur la fiche. Liens légaux de l'appli et de la fiche passés sur jeremstyke.github.io/apps/en/jetboxmail/ (privacy, terms, support). 1.0 retirée de la vérification, nouveau build renvoyé (script tools/asc/jetbox_maj.py).
