@@ -231,7 +231,7 @@ Promise.all([rpc('https://txvrlvcxfnylnrpdrxtt.supabase.co','sb_publishable_7aA-
  var tot=L.reduce(function(t,x){return t+x[1]},0),max=L[0][1];
  document.getElementById('jst-sites').innerHTML=L.map(function(x){var m=SITES[x[0]];return '<li style="--c:'+m[2]+';--w:'+Math.max(4,Math.round(x[1]/max*100))+'%"><a href="'+m[3]+'"><img src="'+H+'/logos/'+m[1]+'.png" alt="" width="28" height="28"><span class="jn">'+m[0]+'</span><span class="jb"><i></i></span><b>'+f.format(x[1])+'</b></a></li>'}).join('');
  var APPS=[['cvlibre','CVLibre',c.appli,EN?'app opens':"ouvertures de l'appli"],['quioffreaqui','Qui offre à qui',a.tirages,EN?'gift draws (site and app)':'tirages au sort (site et appli)'],
-  ['jetboxmail','Jetbox Mail',a.mails,EN?'emails received (site, extension, bot)':'e-mails reçus (site, extension, bot)'],['qrcodepanda','QR Code Panda',a.scans,EN?'QR code scans':'scans de QR codes'],['dailyblocks','Daily Blocks',a.parties,EN?'games played':'parties jouées']];
+  ['jetboxmail','Jetbox Mail',a.mails,EN?'emails received':'e-mails reçus'],['qrcodepanda','QR Code Panda',a.scans,EN?'QR code scans':'scans de QR codes'],['dailyblocks','Daily Blocks',a.parties,EN?'games played':'parties jouées']];
  document.getElementById('jst-apps').innerHTML=APPS.filter(function(x){return +x[2]>=10}).map(function(x){return '<div class="jst-app"><img src="'+G+'/apps/'+x[0]+'/icon-96.png" alt="" width="48" height="48"><span><b>'+f.format(+x[2])+'</b><em>'+x[3]+'</em><small>'+x[1]+'</small></span></div>'}).join('');
  var sec=document.getElementById('chiffres');sec.hidden=false;
  var tb=document.getElementById('jst-tot'),go=function(){var t0=null;function st(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/1400),e=1-Math.pow(1-p,3);tb.textContent=f.format(Math.round(tot*e));if(p<1)requestAnimationFrame(st)}requestAnimationFrame(st);sec.classList.add('vu')};
@@ -277,8 +277,7 @@ def appliquer(t, en, arts, host, blog_html=''):
     t = re.sub(r'<!--jdj-stats-->.*?<!--/jdj-stats-->', '', t, flags=re.S)
     t = re.sub(r'<(style|script) id="jdj-stats-(css|js)">.*?</(style|script)>', '', t, flags=re.S)
     k = t.find('<section class="sec" id="sites"')
-    if k > 0:
-        t = t[:k] + extensions(en, host) + t[k:]
+    # 29 déc 2026 (Jeremy) : extensions Chrome dépubliées, plus de section Extensions sur la vitrine
     t = re.sub(r'<!--jdj-arts-->.*?<!--/jdj-arts-->', '', t, flags=re.S)
     t = re.sub(r'<style id="jdj-plus">.*?</style>', '', t, flags=re.S)
     t = re.sub(r'<script id="jdj-plus-js">.*?</script>', '', t, flags=re.S)

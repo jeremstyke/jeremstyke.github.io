@@ -33,6 +33,7 @@ def build(src=None):
             t = re.sub(r'"(id|start_url|scope)":\s*"/', lambda m: '"%s": "%s/' % (m.group(1), P), t)
         if t != o: open(f, 'w', encoding='utf-8').write(t)
     shutil.rmtree(tmp, ignore_errors=True)
+    import jba; jba.ios_only(out, P, HOST)   # 29 déc 2026 : mini-site de l'appli iPhone seulement
 
 def stub(url, garder_boite=False):
     # garder_boite : la boîte ouverte sur jetboxmail.com (jb.cur, propre à ce domaine) suit sur la nouvelle adresse

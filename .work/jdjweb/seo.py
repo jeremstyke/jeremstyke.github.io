@@ -10,7 +10,7 @@ SITES = [  # (nom, chemin ou URL, description FR, description EN, langues)
     ('Qui offre à qui', 'https://qui-offre-a-qui.fr/', "tirage au sort de cadeaux (Père Noël secret, Secret Santa) par e-mail ou lien privé, avec exclusions et listes d'envies", 'gift draw (Secret Santa) by email or private link, with exclusions and wish lists', 'fr'),
     ('QR Code Panda', '/qrcodepanda/', 'générateur de QR codes gratuit (lien, Wi-Fi, vCard, réseaux sociaux), QR codes dynamiques modifiables', 'free QR code generator (link, Wi-Fi, vCard, social networks) and editable dynamic QR codes', 'fr, en'),
     ('Daily Blocks', '/dailyblocks/', 'jeu de puzzle de blocs gratuit pour iPhone et iPad, avec un défi du jour identique pour tous', 'free block puzzle game for iPhone and iPad with a daily challenge, the same for everyone', 'fr, en'),
-    ('Jetbox Mail', '/jetboxmail/', 'adresse e-mail jetable gratuite (en anglais), aussi en extension Chrome, bot Telegram et appli iPhone', 'free disposable email address, also as a Chrome extension, Telegram bot and iPhone app', 'en'),
+    ('Jetbox Mail', '/jetboxmail/', 'appli iPhone d\'adresse e-mail jetable gratuite (en anglais)', 'free disposable email app for iPhone', 'en'),
 ]
 APPS = [('CVLibre', 'cvlibre'), ('Qui offre à qui', 'quioffreaqui'), ('QR Code Panda', 'qrcodepanda'), ('Jetbox Mail', 'jetboxmail'), ('Daily Blocks', 'dailyblocks')]
 
