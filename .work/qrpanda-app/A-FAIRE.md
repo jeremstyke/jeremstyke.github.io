@@ -1,6 +1,6 @@
 # PROCHAINE MISE À JOUR (demande de Jeremy, 30 déc 2026) : LE LUI RAPPELER AVANT DE PRÉPARER LA VERSION
-- Plusieurs langues : l'appli parle déjà FR, EN, ES, DE, IT, PT ; vérifier avec Jeremy ce qu'il veut en plus (fiche App Store dans ces langues, mini-site jdjweb.app/qrcodepanda/ au-delà de FR/EN, autres langues).
-- QR codes dynamiques dans l'appli (lien modifiable après impression, scans). Ensuite, faire pointer vers l'appli les passages des guides du mini-site qui en parlent (comparatifs QR Code Generator et QR Code Monkey, Canva, QR code qui ne marche plus).
+- DÉCIDÉ (30 déc 2026, 3h40) : fiche App Store ET mini-site jdjweb.app/qrcodepanda/ dans les 6 langues de l'appli (FR, EN, ES, DE, IT, PT).
+- DÉCIDÉ : QR codes dynamiques dans l'appli, GRATUITS (lien modifiable après impression) ; pour voir les stats (scans) d'un QR code, il faut regarder une vidéo récompensée AdMob. Repartir du code retiré le 13 déc (historique git : src/app/(onglets)/modifiables.tsx, src/app/dyn/, src/lib/dyn.ts). Ensuite, faire pointer vers l'appli les passages des guides du mini-site qui en parlent (comparatifs QR Code Generator et QR Code Monkey, Canva, QR code qui ne marche plus).
 - Proposé, à confirmer : compteur anonyme (ouvertures, QR créés, scans) pour la page des stats, avec la fiche confidentialité « Interaction avec le produit ».
 - Avant d'envoyer : tools/asc/liens_jdjweb.py.
 
