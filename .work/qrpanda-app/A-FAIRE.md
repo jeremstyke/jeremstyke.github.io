@@ -1,3 +1,9 @@
+# PROCHAINE MISE À JOUR (demande de Jeremy, 30 déc 2026) : LE LUI RAPPELER AVANT DE PRÉPARER LA VERSION
+- Plusieurs langues : l'appli parle déjà FR, EN, ES, DE, IT, PT ; vérifier avec Jeremy ce qu'il veut en plus (fiche App Store dans ces langues, mini-site jdjweb.app/qrcodepanda/ au-delà de FR/EN, autres langues).
+- QR codes dynamiques dans l'appli (lien modifiable après impression, scans). Ensuite, faire pointer vers l'appli les passages des guides du mini-site qui en parlent (comparatifs QR Code Generator et QR Code Monkey, Canva, QR code qui ne marche plus).
+- Proposé, à confirmer : compteur anonyme (ouvertures, QR créés, scans) pour la page des stats, avec la fiche confidentialité « Interaction avec le produit ».
+- Avant d'envoyer : tools/asc/liens_jdjweb.py.
+
 # QR Code Panda (13 déc 2026, 19h40)
 
 Décision de Jeremy : appli entièrement gratuite, sans pub, SANS compte et SANS QR codes modifiables (statiques seulement).
