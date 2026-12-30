@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f2a22">
+<title>Ploya : votre agent emploi (prototype)</title>
+<meta name="description" content="Ploya trouve les offres faites pour vous, adapte votre CV et écrit votre lettre pour chaque offre, et suit vos candidatures.">
+<style>
+:root{--bg:#f4f1ea;--card:#fffdf8;--ink:#14201b;--ink2:#56635c;--line:#ddd6c8;--green:#0f6b4f;--green2:#0b5640;--mint:#dff0e7;--amber:#b4590a;--amberw:#fbeedd;--red:#b42318;--r:14px;
+--f:ui-rounded,"SF Pro Rounded","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--f);padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+a{color:var(--green)}button{font:inherit}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:10px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:22px;letter-spacing:-.02em;text-decoration:none;color:var(--ink)}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--green);display:grid;place-items:center;color:#fff;font-style:normal;font-size:16px}
+.proto{margin-left:auto;font-size:12px;font-weight:700;color:var(--amber);background:var(--amberw);padding:4px 10px;border-radius:999px}
+main{max-width:760px;margin:0 auto;padding:18px}
+h1{font-size:28px;line-height:1.15;letter-spacing:-.02em;margin:6px 0 8px}
+h2{font-size:20px;margin:22px 0 10px}
+.sub{color:var(--ink2);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:0 0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:12px;border:0;background:var(--green);color:#fff;font-weight:700;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--green2)}.btn[disabled]{opacity:.55;cursor:default}
+.btn.ghost{background:transparent;color:var(--green);border:1.5px solid var(--green)}
+.btn.full{width:100%}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #8cc9b1;outline-offset:2px}
+label.l{display:block;font-weight:700;margin:14px 0 6px}
+input[type=text],textarea,select{width:100%;min-height:48px;border:1px solid #cfc7b6;border-radius:12px;padding:10px 12px;font:16px var(--f);background:#fff;color:var(--ink)}
+textarea{min-height:140px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 200px}
+.msg{margin:10px 0 0;font-weight:700}.msg.e{color:var(--red)}.msg.ok{color:var(--green)}
+.drop{display:block;border:2px dashed #cfc7b6;border-radius:var(--r);padding:22px;text-align:center;cursor:pointer;background:#fff}
+.drop b{display:block;font-size:17px}.drop span{color:var(--ink2);font-size:14px}
+.or{display:flex;align-items:center;gap:10px;color:var(--ink2);font-size:14px;margin:16px 0}.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
+.offer{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:start}
+.score{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:17px;background:var(--mint);color:var(--green2)}
+.score.mid{background:var(--amberw);color:var(--amber)}.score.low{background:#eee9df;color:var(--ink2)}
+.offer h3{margin:0;font-size:17px;line-height:1.3}
+.meta{color:var(--ink2);font-size:14px;margin:2px 0 6px}
+.ex{color:var(--ink2);font-size:14px;margin:0 0 10px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.tag{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--mint);color:var(--green2)}
+.tag.miss{background:var(--amberw);color:var(--amber)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs-in{max-width:760px;margin:0 auto;display:flex}
+.tabs button{flex:1;border:0;background:none;padding:10px 4px 12px;color:var(--ink2);font-size:13px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tabs button span{font-size:21px}.tabs button[aria-current=page]{color:var(--green)}
+.tabs .badge{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:var(--amber);color:#fff;font-size:11px;line-height:18px;margin-left:2px}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(20,32,27,.45);display:flex;align-items:flex-end;justify-content:center}
+.sheet-in{background:var(--bg);width:100%;max-width:760px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 18px calc(24px + env(safe-area-inset-bottom))}
+.x{float:right;border:0;background:none;font-size:28px;line-height:1;cursor:pointer;color:var(--ink2)}
+.step{display:flex;gap:10px;align-items:center;font-weight:700;margin:16px 0 8px}
+.step i{width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px;flex:none}
+.wait{color:var(--ink2);font-style:italic}
+.letter{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:15px}
+.cand{display:flex;gap:12px;align-items:flex-start}
+.cand .info{flex:1;min-width:0}.cand h3{margin:0;font-size:16px}
+.st{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:#eee9df;color:var(--ink2);white-space:nowrap}
+.st.envoyee{background:var(--mint);color:var(--green2)}.st.relance{background:var(--amberw);color:var(--amber)}.st.entretien{background:#e2e9fb;color:#2449a8}.st.refus{background:#f6e1df;color:var(--red)}
+.empty{text-align:center;color:var(--ink2);padding:30px 10px}
+.note{font-size:13px;color:var(--ink2)}
+.hide{display:none!important}
+@media (prefers-reduced-motion:no-preference){.sheet-in{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in"><a class="logo" href="./"><i>P</i>Ploya</a><span class="proto">Prototype</span></div></header>
+
+<main>
+  <!-- PROFIL -->
+  <section id="v-profil" class="hide">
+    <h1>Votre profil</h1>
+    <p class="sub">Ploya a besoin de votre CV pour trouver les bonnes offres et l'adapter à chacune. Il reste sur votre appareil.</p>
+    <div class="card">
+      <label class="drop" for="cvfile"><b>📄 Importer mon CV</b><span>PDF ou photo, les infos sont lues par l'IA</span></label>
+      <input id="cvfile" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" class="hide">
+      <div class="or">ou</div>
+      <label class="l" for="cvtxt">Décrivez votre parcours en quelques lignes</label>
+      <textarea id="cvtxt" placeholder="Par exemple : 5 ans aide-soignante en EHPAD à Lyon, diplôme d'État en 2019, à l'aise avec les personnes âgées..."></textarea>
+      <button class="btn full" id="cvgo" style="margin-top:12px">Lire mon parcours</button>
+      <p class="msg" id="cvmsg" role="status" hidden></p>
+    </div>
+    <div class="card" id="cvok" hidden>
+      <b id="cvname"></b><div class="meta" id="cvsum"></div>
+      <label class="l" for="pq">Poste recherché</label>
+      <input id="pq" type="text" placeholder="Aide-soignante, commercial, développeur...">
+      <label class="l" for="pv">Ville</label>
+      <input id="pv" type="text" placeholder="Lyon, Bordeaux, 75011...">
+      <button class="btn full" id="psave" style="margin-top:14px">Voir mes offres</button>
+    </div>
+  </section>
+
+  <!-- OFFRES -->
+  <section id="v-offres" class="hide">
+    <h1>Vos offres du jour</h1>
+    <p class="sub" id="osub"></p>
+    <div id="olist"></div>
+    <button class="btn ghost full hide" id="omore">Voir plus d'offres</button>
+  </section>
+
+  <!-- CANDIDATURES -->
+  <section id="v-cands" class="hide">
+    <h1>Vos candidatures</h1>
+    <p class="sub">Ploya vous dit quand relancer. Rien n'est envoyé sans vous.</p>
+    <div id="clist"></div>
+  </section>
+</main>
+
+<nav class="tabs" aria-label="Navigation"><div class="tabs-in">
+  <button data-v="offres"><span>🔎</span>Offres</button>
+  <button data-v="cands"><span>📋</span>Candidatures<em class="badge hide" id="cbadge"></em></button>
+  <button data-v="profil"><span>👤</span>Profil</button>
+</div></nav>
+
+<div class="sheet hide" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shtitle"><div class="sheet-in" id="shin"></div></div>
+
+<script>
+(function(){
+"use strict";
+var AI="https://cvlibre-ai-production.up.railway.app";
+var $=function(s){return document.querySelector(s)};
+function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem("ploya."+k)||"null");localStorage.setItem("ploya."+k,JSON.stringify(v))}catch(e){return null}}
+var S={cv:ls("cv"),q:ls("q")||"",ville:ls("ville")||"",cands:ls("cands")||[],dev:ls("dev")};
+if(!S.dev){S.dev=Array.from(crypto.getRandomValues(new Uint8Array(12))).map(function(b){return("0"+b.toString(16)).slice(-2)}).join("");ls("dev",S.dev)}
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function post(path,body){return fetch(AI+path,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw j;return j})})}
+function errTxt(e){var k=e&&e.error;return k==="limit"||k==="limit_tl"?"Limite du jour atteinte pour l'IA gratuite, réessayez demain.":k==="busy"?"L'IA est très demandée, réessayez dans un moment.":k==="slow"?"Un instant, encore 3 secondes.":"Ça n'a pas marché, réessayez."}
+function day(d){return new Date(d||Date.now()).toISOString().slice(0,10)}
+function daysSince(d){return Math.floor((Date.now()-Date.parse(d))/864e5)}
+
+/* --- navigation --- */
+var cur="";
+function show(v){
+  if(v!=="profil"&&!S.cv)v="profil";
+  cur=v;["profil","offres","cands"].forEach(function(x){$("#v-"+x).classList.toggle("hide",x!==v)});
+  document.querySelectorAll(".tabs button").forEach(function(b){b.setAttribute("aria-current",b.dataset.v===v?"page":"false")});
+  if(v==="offres")loadOffres(false);if(v==="cands")renderCands();if(v==="profil")renderProfil();
+  window.scrollTo(0,0);
+}
+document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){show(b.dataset.v)}});
+
+/* --- profil --- */
+function renderProfil(){
+  var ok=!!S.cv;$("#cvok").hidden=!ok;
+  if(ok){$("#cvname").textContent=(S.cv.name||"Votre CV")+(S.cv.title?" · "+S.cv.title:"");
+    var n=(S.cv.exp||[]).length;$("#cvsum").textContent=n+" expérience"+(n>1?"s":"")+" · "+((S.cv.skills||"").split(",").filter(Boolean).length)+" compétences lues";
+    $("#pq").value=S.q||S.cv.title||"";$("#pv").value=S.ville||S.cv.city||""}
+}
+function gotCv(cv){S.cv=cv;ls("cv",cv);var m=$("#cvmsg");m.hidden=false;m.className="msg ok";m.textContent="C'est lu ! Vérifiez le poste et la ville.";renderProfil();$("#pq").focus()}
+function readFill(body){var m=$("#cvmsg"),b=$("#cvgo");m.hidden=false;m.className="msg";m.textContent="L'IA lit votre parcours...";b.disabled=true;
+  post("/fill",body).then(function(j){b.disabled=false;if(!j.cv)throw{};gotCv(j.cv)}).catch(function(e){b.disabled=false;m.className="msg e";m.textContent=errTxt(e)})}
+$("#cvgo").onclick=function(){var t=$("#cvtxt").value.trim();if(t.length<20){var m=$("#cvmsg");m.hidden=false;m.className="msg e";m.textContent="Écrivez au moins une ou deux phrases, ou importez votre CV.";return}readFill({text:t})};
+$("#cvfile").onchange=function(){var f=this.files[0];if(!f)return;if(f.size>4e6){var m=$("#cvmsg");m.hidden=false;m.className="msg e";m.textContent="Fichier trop lourd (4 Mo maximum).";return}
+  var r=new FileReader();r.onload=function(){readFill({file:{type:f.type,data:String(r.result).split(",")[1]},text:$("#cvtxt").value.trim()})};r.readAsDataURL(f)};
+$("#psave").onclick=function(){S.q=$("#pq").value.trim();S.ville=$("#pv").value.trim();ls("q",S.q);ls("ville",S.ville);OF={k:"",page:0,list:[]};show("offres")};
+
+/* --- score local (sans IA) --- */
+var STOP={de:1,la:1,le:1,les:1,des:1,et:1,en:1,un:1,une:1,du:1,au:1,aux:1,pour:1,avec:1,sur:1,dans:1,par:1,vous:1,nous:1,est:1,sont:1,"à":1,"h/f":1,poste:1,profil:1,mission:1,missions:1,ans:1,"expérience":1};
+function words(t){return(String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").match(/[a-z0-9+#]{3,}/g)||[]).filter(function(w){return!STOP[w]})}
+var CVW=null;
+function cvWords(){if(CVW)return CVW;var c=S.cv||{},t=[c.title,c.skills,c.summary].concat((c.exp||[]).map(function(e){return e.role+" "+e.desc})).concat((c.edu||[]).map(function(e){return e.degree})).join(" ");CVW={};words(t).forEach(function(w){CVW[w]=1});return CVW}
+function scoreOf(o){var cw=cvWords(),tw=words(o.titre),dw=words(o.desc),qw=words(S.q),s=0,h=0,seen={};
+  tw.forEach(function(w){if(cw[w]||qw.indexOf(w)>=0)s+=3});
+  dw.forEach(function(w){if(seen[w])return;seen[w]=1;h++;if(cw[w])s+=1});
+  var v=Math.round(35+Math.min(60,s*60/Math.max(12,Math.min(40,h/3+tw.length*3))));return Math.max(30,Math.min(96,v))}
+
+/* --- offres --- */
+var OF={k:"",page:0,list:[]};
+function loadOffres(more){
+  var k=S.q+"|"+S.ville;
+  if(!more&&OF.k===k&&OF.list.length){renderOffres();return}
+  if(!more){OF={k:k,page:0,list:[]};CVW=null;$("#olist").innerHTML='<p class="wait">Ploya cherche les offres pour « '+esc(S.q)+' »'+(S.ville?" à "+esc(S.ville):"")+'...</p>'}
+  $("#osub").textContent=(S.q||"Toutes les offres")+(S.ville?" · "+S.ville:"")+" · triées selon votre CV";
+  post("/jobs",{q:S.q,ville:S.ville,page:OF.page}).then(function(j){
+    var seen={};OF.list.forEach(function(o){seen[o.url]=1});
+    (j.offres||[]).forEach(function(o){if(!seen[o.url]){o.score=scoreOf(o);OF.list.push(o)}});
+    OF.list.sort(function(a,b){return b.score-a.score});OF.more=(j.offres||[]).length>=10&&OF.page<5;renderOffres();
+  }).catch(function(e){$("#olist").innerHTML='<div class="card empty">'+esc(errTxt(e))+'</div>'});
+}
+function renderOffres(){
+  var el=$("#olist");
+  if(!OF.list.length){el.innerHTML='<div class="card empty">Aucune offre trouvée. Essayez un intitulé plus simple ou une ville plus grande dans votre <a href="#" data-go="profil">profil</a>.</div>';$("#omore").classList.add("hide");return}
+  var done={};S.cands.forEach(function(c){done[c.url]=1});
+  el.innerHTML=OF.list.map(function(o,i){var c=o.score>=70?"":o.score>=55?" mid":" low";
+    return '<article class="card offer"><div class="score'+c+'" title="Correspondance estimée avec votre CV">'+o.score+'</div><div><h3>'+esc(o.titre)+'</h3><div class="meta">'+esc([o.entreprise,o.lieu,o.salaire].filter(Boolean).join(" · "))+'</div><p class="ex">'+esc(o.desc)+'</p>'+
+      (done[o.url]?'<span class="tag">✓ Dans vos candidatures</span>':'<button class="btn" data-prep="'+i+'">Préparer ma candidature</button>')+'</div></article>'}).join("");
+  $("#omore").classList.toggle("hide",!OF.more);
+}
+$("#omore").onclick=function(){OF.page++;this.classList.add("hide");loadOffres(true)};
+document.addEventListener("click",function(e){var t=e.target.closest("[data-prep],[data-go]");if(!t)return;e.preventDefault();if(t.dataset.go)show(t.dataset.go);else prep(OF.list[+t.dataset.prep])});
+
+/* --- préparation d'une candidature --- */
+function sheet(html){$("#shin").innerHTML='<button class="x" aria-label="Fermer" id="shx">×</button>'+html;$("#sheet").classList.remove("hide");document.body.style.overflow="hidden";$("#shx").onclick=closeSheet;$("#shx").focus()}
+function closeSheet(){$("#sheet").classList.add("hide");document.body.style.overflow=""}
+$("#sheet").onclick=function(e){if(e.target===this)closeSheet()};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSheet()});
+function prep(o){
+  var P={o:o,tailor:null,letter:null};
+  sheet('<h2 id="shtitle" style="margin-top:0">'+esc(o.titre)+'</h2><div class="meta">'+esc([o.entreprise,o.lieu].filter(Boolean).join(" · "))+'</div>'+
+    '<div class="step"><i>1</i>Votre CV adapté à cette offre</div><div id="p1" class="card"><p class="wait">Ploya compare votre CV à l\'offre...</p></div>'+
+    '<div class="step"><i>2</i>Votre lettre de motivation</div><div id="p2" class="card"><p class="wait">En attente du CV adapté...</p></div>'+
+    '<div class="step"><i>3</i>Postuler</div><div class="card"><p class="note" style="margin-top:0">Ploya ouvre l\'offre : vous envoyez vous-même votre candidature, puis il vous rappelle quand relancer.</p>'+
+    '<div class="row"><button class="btn" id="papply">Ouvrir l\'offre et postuler</button><button class="btn ghost" id="plater">Garder pour plus tard</button></div></div>');
+  var cvj=JSON.stringify(S.cv);
+  post("/tailor",{ad:(o.titre+"\n"+(o.entreprise||"")+"\n"+o.desc).slice(0,5000),cv:cvj,dev:S.dev}).then(function(j){
+    var T=j.tailor||{};P.tailor=T;
+    $("#p1").innerHTML='<p style="margin:0 0 6px"><b>Correspondance avant adaptation : '+(+T.match||0)+' %</b></p>'+
+      (T.title?'<p style="margin:0 0 6px"><b>Titre :</b> '+esc(T.title)+'</p>':'')+
+      (T.summary?'<p style="margin:0 0 8px"><b>Profil :</b> '+esc(T.summary)+'</p>':'')+
+      (T.skills?'<div class="tags">'+String(T.skills).split(",").map(function(s){return s.trim()?'<span class="tag">'+esc(s.trim())+'</span>':""}).join("")+'</div>':'')+
+      ((T.missing||[]).length?'<p class="note" style="margin:10px 0 4px">Demandé dans l\'offre mais absent de votre CV (à ajouter seulement si c\'est vrai) :</p><div class="tags">'+T.missing.map(function(s){return'<span class="tag miss">'+esc(s)+'</span>'}).join("")+'</div>':'')+
+      ((T.tips||[]).length?'<p class="note" style="margin:10px 0 4px">Conseils pour cette candidature :</p><ul style="margin:0;padding-left:20px">'+T.tips.map(function(s){return"<li>"+esc(s)+"</li>"}).join("")+'</ul>':'');
+    $("#p2").innerHTML='<p class="wait">Ploya écrit votre lettre...</p>';
+    return post("/letter",{job:{title:o.titre,company:o.entreprise||"",ad:o.desc},cv:cvj,tone:"classique"});
+  }).then(function(j){
+    if(!j)return;P.letter=j.letter;
+    $("#p2").innerHTML=(j.letter.subject?'<p style="margin:0 0 8px"><b>Objet :</b> '+esc(j.letter.subject)+'</p>':'')+'<div class="letter" id="ltxt" contenteditable="true">'+esc(j.letter.body)+'</div><p class="note">Vous pouvez modifier la lettre directement ci-dessus.</p><button class="btn ghost" id="lcopy">Copier la lettre</button>';
+    $("#lcopy").onclick=function(){var t=$("#ltxt").innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$("#lcopy").textContent="✓ Copiée"}).catch(function(){})};
+  }).catch(function(e){var p=P.tailor?"#p2":"#p1";$(p).innerHTML='<p class="msg e">'+esc(errTxt(e))+'</p>'});
+  function add(st){var l=$("#ltxt");S.cands.unshift({url:o.url,titre:o.titre,entreprise:o.entreprise||"",lieu:o.lieu||"",st:st,d:day(),lettre:l?l.innerText:"",match:P.tailor?P.tailor.match:null});ls("cands",S.cands);badge();closeSheet();renderOffres()}
+  $("#papply").onclick=function(){window.open(o.url,"_blank","noopener");add("envoyee")};
+  $("#plater").onclick=function(){add("afaire")};
+}
+
+/* --- candidatures --- */
+var LAB={afaire:"À envoyer",envoyee:"Envoyée",relance:"Relancée",entretien:"Entretien",refus:"Refus"};
+function aRelancer(c){return(c.st==="envoyee"&&daysSince(c.d)>=7)||(c.st==="relance"&&daysSince(c.dr||c.d)>=10)}
+function badge(){var n=S.cands.filter(aRelancer).length,b=$("#cbadge");b.textContent=n;b.classList.toggle("hide",!n)}
+function renderCands(){
+  var el=$("#clist");
+  if(!S.cands.length){el.innerHTML='<div class="card empty">Aucune candidature pour l\'instant.<br><br><button class="btn" data-go="offres">Voir mes offres</button></div>';return}
+  el.innerHTML=S.cands.map(function(c,i){var rl=aRelancer(c);
+    return '<div class="card"><div class="cand"><div class="info"><h3>'+esc(c.titre)+'</h3><div class="meta">'+esc([c.entreprise,c.lieu].filter(Boolean).join(" · "))+' · le '+esc(c.d.split("-").reverse().join("/"))+'</div>'+
+      (rl?'<p style="margin:6px 0;color:var(--amber);font-weight:700">⏰ C\'est le moment de relancer</p><button class="btn" data-rel="'+i+'">Préparer ma relance</button> ':'')+
+      '<a href="'+esc(c.url)+'" target="_blank" rel="noopener" style="font-size:14px">Voir l\'offre</a></div>'+
+      '<select aria-label="Statut" data-st="'+i+'" style="width:auto;min-height:38px;padding:4px 8px;font-size:14px">'+Object.keys(LAB).map(function(k){return'<option value="'+k+'"'+(k===c.st?" selected":"")+'>'+LAB[k]+'</option>'}).join("")+'</select></div></div>'}).join("");
+  el.querySelectorAll("[data-st]").forEach(function(s){s.onchange=function(){var c=S.cands[+s.dataset.st];c.st=s.value;if(s.value==="relance")c.dr=day();if(s.value==="envoyee")c.d=day();ls("cands",S.cands);badge();renderCands()}});
+}
+document.addEventListener("click",function(e){var t=e.target.closest("[data-rel]");if(!t)return;var c=S.cands[+t.dataset.rel],n=(S.cv&&S.cv.name)||"";
+  var txt="Bonjour,\n\nJe me permets de revenir vers vous au sujet de ma candidature au poste de "+c.titre+(c.entreprise?" chez "+c.entreprise:"")+", envoyée le "+c.d.split("-").reverse().join("/")+".\n\nCe poste m'intéresse toujours beaucoup et je reste disponible pour un échange à votre convenance.\n\nBien cordialement,\n"+n;
+  sheet('<h2 id="shtitle" style="margin-top:0">Votre message de relance</h2><div class="letter" id="rtxt" contenteditable="true">'+esc(txt)+'</div><div class="row" style="margin-top:12px"><button class="btn" id="rcopy">Copier le message</button><button class="btn ghost" id="rdone">C\'est envoyé</button></div>');
+  $("#rcopy").onclick=function(){(navigator.clipboard?navigator.clipboard.writeText($("#rtxt").innerText):Promise.reject()).then(function(){$("#rcopy").textContent="✓ Copié"}).catch(function(){})};
+  $("#rdone").onclick=function(){c.st="relance";c.dr=day();ls("cands",S.cands);badge();closeSheet();renderCands()};
+});
+
+badge();show(S.cv?"offres":"profil");
+})();
+</script>
+</body>
+</html>

@@ -148,6 +148,8 @@ def main(dest):
         open(os.path.join(d, 'manifest.webmanifest'), 'w').write(_json.dumps(man, ensure_ascii=False, indent=1))
     open(os.path.join(dest, 'sw.js'), 'w').write(SW)
     shutil.copytree('jdjweb/logos', os.path.join(dest, 'logos'))
+    # 30 déc 2026 (Jeremy) : prototype Ploya, l'agent emploi (jdjweb.app/ploya/, noindex)
+    if os.path.isdir(os.path.join(ICI, 'ploya-src')): shutil.copytree(os.path.join(ICI, 'ploya-src'), os.path.join(dest, 'ploya'))
     sys.path.insert(0, ICI)
     os.environ.update(JDJ_HOST=HOST, JDJ_PREFIX='')
     import guides
