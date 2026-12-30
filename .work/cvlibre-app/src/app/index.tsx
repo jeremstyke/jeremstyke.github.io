@@ -2,7 +2,7 @@
 import { L, EN, PAYS, PAGE } from "../lib/i18n";
 import { router } from "expo-router";
 import { useMemo } from "react";
-import { Alert, Image, Pressable, ScrollView, StyleSheet, Text, View, useColorScheme } from "react-native";
+import { Alert, Image, Linking, Pressable, ScrollView, StyleSheet, Text, View, useColorScheme } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { WebView } from "react-native-webview";
 import Svg, { Path } from "react-native-svg";
@@ -113,6 +113,14 @@ export default function Accueil() {
         <Ligne icone="dossier" titre={L("Mes CV et lettres", "My resumes and letters")} texte={L("Gardés sur ce téléphone", "Saved on this phone")} onPress={() => router.push("/compte")} />
       </View>
 
+      {/* 30 déc 2026 (Jeremy) : encadré vers le site. Règle Apple 3.1.1 : jamais d'argent ici (pas de prix, pas d'option payante). */}
+      <Pressable accessibilityRole="link" accessibilityLabel={L("Encore plus d'outils sur cvlibre.com", "Even more tools on cvlibre.com")} onPress={() => Linking.openURL(EN ? "https://cvlibre.com/en/?src=app_ios" : "https://cvlibre.com/mes-offres/?src=app_ios")}
+        style={({ pressed }) => [st.site, pressed && { opacity: 0.85 }]}>
+        <Text style={st.siteT}>{L("✨ Encore plus d'outils sur cvlibre.com", "✨ Even more tools on cvlibre.com")}</Text>
+        <Text style={st.siteS}>{L("Les offres d'emploi classées selon votre CV, votre candidature préparée en un clic, les courriers (démission, relance) et les modèles Word.", "Job offers, cover letters, resignation and follow-up letters, and Word templates.")}</Text>
+        <Text style={st.siteL}>{L("Ouvrir cvlibre.com ›", "Open cvlibre.com ›")}</Text>
+      </Pressable>
+
       <Contact style={{ marginTop: 10 }} />
     </ScrollView>
   );
@@ -139,6 +147,10 @@ const fabrique_st = () => StyleSheet.create({
   suivi: { flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: C.carte, borderRadius: 18, padding: 14, marginTop: 12, ...ombre() },
   tuileT: { fontSize: 16, fontWeight: "800", color: C.encre },
   tuileS: { fontSize: 13, color: C.encre2, marginTop: 4, lineHeight: 18 },
+  site: { backgroundColor: C.bleuPale, borderRadius: 18, padding: 16, marginTop: 14 },
+  siteT: { fontSize: 16, fontWeight: "800", color: C.encre },
+  siteS: { fontSize: 14, color: C.encre2, marginTop: 4, lineHeight: 20 },
+  siteL: { fontSize: 14, fontWeight: "800", color: "#1f4fd8", marginTop: 8 },
 });
 let st = fabrique_st();
 surTheme(() => { st = fabrique_st(); });
