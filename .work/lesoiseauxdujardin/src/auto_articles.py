@@ -2490,7 +2490,7 @@ g("meilleure-mangeoire-fenetre/",
   "Ventouses, plateau amovible, toit, miroir : 10 mangeoires de fenêtre comparées d'après les fiches des fabricants, de l'entrée de gamme au haut de gamme.",
   """
 <p>Une bonne mangeoire de fenêtre est transparente, tient par au moins trois ou quatre ventouses, possède un toit et un plateau amovible percé de trous pour évacuer la pluie. Sur ces critères, la <strong>Nature Anywhere Birds-I-View</strong> et la <strong>Nature's Hangout House</strong> sont les plus complètes de notre sélection. Pour un budget plus serré, les petits modèles <strong>Royal Gardineer</strong> et <strong>Relaxdays</strong> suffisent pour une première expérience.</p>
-<p>Ce type de mangeoire offre un spectacle qu'aucune autre ne donne : une mésange à 30 cm de votre café du matin. Elle a aussi ses limites, que nous détaillons plus bas.</p>
+<p>Ce type de mangeoire offre un spectacle qu'aucune autre ne donne : une mésange à 30 cm de votre café du matin. Elle a aussi ses limites, que nous détaillons plus bas. Si vous avez un balcon, comparez avec les autres solutions dans notre guide <a href="{R}mangeoire-balcon/">quelle mangeoire pour un balcon</a>.</p>
 {CTA}
 <div class="note"><strong>Comment nous avons fait cette sélection</strong> : à partir des fiches publiées par les fabricants et les revendeurs, sans test en main.</div>
 
@@ -4700,7 +4700,7 @@ g("proteger-la-mangeoire-des-chats/",
 <h2>Choisir une mangeoire plus sûre</h2>
 <p>Une mangeoire suspendue, qui bouge un peu au vent, est plus difficile à atteindre qu'un plateau posé. Un modèle en silo, avec un toit, garde aussi les graines propres, ce qui compte autant pour la santé des oiseaux. Pour comparer les modèles, voyez notre sélection des <a href="{R}meilleure-mangeoire-oiseaux/">meilleures mangeoires pour oiseaux</a>.</p>
 <p><a href="{AMZ:mangeoire oiseaux suspendre silo}" """ + A + """>Voir les mangeoires à suspendre sur Amazon</a></p>
-<p>Vous habitez en appartement ? Une <a href="{R}meilleure-mangeoire-fenetre/">mangeoire de fenêtre</a> fixée en hauteur, loin d'un appui où un chat peut se poser, reste une bonne solution pour observer les oiseaux de près.</p>
+<p>Vous habitez en appartement ? Une <a href="{R}meilleure-mangeoire-fenetre/">mangeoire de fenêtre</a> fixée en hauteur, loin d'un appui où un chat peut se poser, reste une bonne solution pour observer les oiseaux de près. Pour le reste de l'installation, voyez notre guide de la <a href="{R}mangeoire-balcon/">mangeoire pour balcon</a>.</p>
 
 <h2>Si le chat est le vôtre</h2>
 <p>Le guide de la LPO Tarn liste plusieurs gestes pour les propriétaires de chats :</p>
@@ -4801,3 +4801,80 @@ g("etourneau-sansonnet/",
        ("Que mange l'étourneau sansonnet en hiver ?",
         "Au jardin, surtout de la graisse végétale sans sel, des fruits mûrs posés au sol et des vers de farine. Dans la nature, il mange aussi des larves, des graines et des baies.")],
   short="Étourneau sansonnet", cat="Observer")
+
+# ---------------------------------------------------------------- 30 déc 2026 : mangeoire pour balcon (tâche articles du jour, mercredi)
+AUTO_META['mangeoire-balcon/'] = ('🏙️', 'ciel')
+g("mangeoire-balcon/",
+  "Mangeoire pour balcon : choisir et installer en ville",
+  "Mangeoire pour balcon : laquelle choisir et comment l'installer en appartement",
+  "Mangeoire pour balcon : modèle de fenêtre, silo à suspendre ou à fixer à la rambarde, emplacement, propreté, pigeons et voisins. Nos conseils pour nourrir en ville.",
+  """
+<p><strong>En bref</strong> : sur un balcon, choisissez une mangeoire fermée (silo ou mangeoire de fenêtre avec toit) plutôt qu'un plateau ouvert, placez-la à l'abri du vent et de la pluie, et surveillez ce qui tombe au sol. C'est la clé pour nourrir les mésanges et les moineaux sans attirer les pigeons ni fâcher les voisins.</p>
+<p>Pas besoin de jardin pour aider les oiseaux en hiver. Les fiches de la LPO le rappellent : une mangeoire installée sur un balcon aide aussi les oiseaux à passer la période froide. En ville, les visiteurs les plus fréquents sont souvent les mésanges, les moineaux, le rouge-gorge ou le merle. Voici comment choisir le bon modèle pour un petit espace et l'installer sans créer de problème dans l'immeuble.</p>
+{CTA}
+
+<h2>Quelle mangeoire choisir pour un balcon ?</h2>
+<p>Sur un balcon, l'espace est compté et les graines qui tombent finissent chez le voisin du dessous. Le bon modèle est donc compact, fermé, et garde la nourriture au sec. Voici les trois grandes familles, avec leurs avantages.</p>
+<table>
+<thead><tr><th>Type de mangeoire</th><th>Où la mettre</th><th>Points forts</th><th>Limites</th></tr></thead>
+<tbody>
+<tr><td>Mangeoire de fenêtre à ventouses</td><td>Sur la vitre ou la porte-fenêtre</td><td>Prend zéro place au sol, observation de très près</td><td>Petite réserve, à remplir souvent ; vitre à garder propre</td></tr>
+<tr><td>Silo (distributeur de graines) à suspendre</td><td>Crochet sous le balcon du dessus, potence fixée au mur</td><td>Graines au sec, peu de gaspillage, attire surtout les petits oiseaux</td><td>Demande un point d'accroche solide</td></tr>
+<tr><td>Mangeoire à fixer sur la rambarde</td><td>Serrée sur le garde-corps avec une attache ou un support</td><td>Pas de perçage, facile à remplir</td><td>À bien serrer ; ne rien laisser dépasser au-dessus du vide</td></tr>
+</tbody>
+</table>
+<p>Évitez le simple plateau ouvert : selon la fiche « mangeoires » des Refuges LPO, un plateau doit être nettoyé idéalement tous les jours, et il laisse les graines s'éparpiller. Sur un balcon, un distributeur fermé est bien plus simple à vivre. La même fiche le décrit comme bien adapté aux graines de tournesol noir et de niger.</p>
+<p><strong>Mangeoire de fenêtre</strong> : idéale si vous n'avez qu'un rebord ou une petite loggia. Comparez les modèles dans notre sélection des <a href="{R}meilleure-mangeoire-fenetre/">meilleures mangeoires de fenêtre</a>.</p>
+<p><a href="{AMZ:mangeoire oiseaux fenetre ventouse}" """ + A + """>Voir les mangeoires de fenêtre sur Amazon</a></p>
+<p><strong>Silo à suspendre</strong> : le choix le plus propre si vous avez un crochet ou une potence.</p>
+<p><a href="{AMZ:mangeoire silo oiseaux suspendre metal}" """ + A + """>Voir les mangeoires silo sur Amazon</a></p>
+<p><strong>Mangeoire pour rambarde</strong> : pratique quand on ne peut pas percer.</p>
+<p><a href="{AMZ:mangeoire oiseaux balcon rambarde}" """ + A + """>Voir les mangeoires pour balcon sur Amazon</a></p>
+
+<h2>Où la placer sur le balcon</h2>
+<p>La fiche des Refuges LPO donne trois critères pour l'emplacement d'une mangeoire : un endroit <strong>abrité des intempéries</strong>, <strong>plutôt ensoleillé</strong>, et <strong>bien dégagé</strong> pour que les oiseaux voient arriver un prédateur. Elle conseille aussi de pouvoir les observer depuis une fenêtre, ce qui tombe bien en appartement.</p>
+<ul>
+<li><strong>Côté abrité</strong> : sous le balcon du dessus ou contre un mur, loin du vent dominant. Les graines restent sèches et la mangeoire ne se balance pas.</li>
+<li><strong>Hors de portée des chats</strong> : en hauteur, loin d'un rebord ou d'une jardinière où un chat peut se poster. Notre page <a href="{R}proteger-la-mangeoire-des-chats/">protéger la mangeoire des chats</a> détaille les astuces.</li>
+<li><strong>Attention aux vitres</strong> : de grandes baies vitrées peuvent provoquer des chocs. Si un oiseau tape contre vos carreaux, lisez notre guide sur <a href="{R}oiseau-qui-tape-a-la-fenetre/">l'oiseau qui tape à la fenêtre</a>.</li>
+<li><strong>Jamais au-dessus du vide sans fixation</strong> : une mangeoire qui tombe d'un étage est un vrai danger pour les passants. Tout doit être solidement attaché.</li>
+</ul>
+<p>Pensez aussi aux plantes : quelques jardinières avec des plantes de balcon donnent aux oiseaux un endroit où se poser et se cacher avant de venir manger.</p>
+
+<h2>Quoi donner sur un balcon</h2>
+<p>Les règles sont les mêmes qu'au jardin : graines de tournesol noir, cacahuètes non salées et non grillées, boules de graisse sans filet, et jamais de pain ni de lait. Tout est détaillé dans notre guide <a href="{R}quelles-graines-pour-les-oiseaux/">quelles graines pour les oiseaux</a>.</p>
+<p>En appartement, une astuce aide beaucoup : préférez des <strong>graines décortiquées</strong> (tournesol décortiqué, cœurs de tournesol). Les oiseaux ne laissent pas d'écorces derrière eux, donc presque rien ne tombe sur le balcon ni chez le voisin.</p>
+<p><a href="{AMZ:graines tournesol decortiquees oiseaux}" """ + A + """>Voir les graines de tournesol décortiquées sur Amazon</a></p>
+<p>Pour la période, la LPO conseille de nourrir de novembre à mars environ, en commençant avec les vrais froids, et d'arrêter quand la douceur revient. Notre <a href="{R}nourrir-les-oiseaux-du-jardin/">guide complet pour nourrir les oiseaux</a> explique pourquoi.</p>
+
+<h2>Pigeons, voisins et copropriété : les règles à connaître</h2>
+<p>C'est le point le plus important en ville. Nourrir les petits oiseaux n'est pas interdit, mais <strong>nourrir les pigeons l'est presque partout</strong>. Le règlement sanitaire départemental, dans la version reprise par de nombreux départements (par exemple à Paris), interdit à son article 120 de jeter ou déposer des graines dans les lieux publics quand cela attire les animaux errants ou sauvages, et son article 26 interdit de les attirer de façon systématique ou habituelle. Le code de la santé publique (article R1331-54) interdit aussi de nourrir les animaux, notamment les pigeons, de façon habituelle quand cela cause une insalubrité.</p>
+<p>Concrètement, pour rester du bon côté :</p>
+<ul>
+<li><strong>Utilisez une mangeoire fermée</strong> avec de petites ouvertures et peu de place pour se poser : les pigeons, trop gros, ont du mal à s'en servir.</li>
+<li><strong>Ne jetez jamais de graines</strong> sur le balcon, le rebord ou par-dessus la rambarde.</li>
+<li><strong>Balayez ce qui tombe</strong> au pied de la mangeoire, chaque jour si possible.</li>
+<li><strong>Lisez votre règlement de copropriété ou votre bail</strong> : certains interdisent de fixer quoi que ce soit en façade ou sur les garde-corps. En cas de doute, demandez au syndic.</li>
+<li><strong>Prévenez le voisin du dessous</strong> si votre balcon est au-dessus du sien : un mot gentil évite bien des tensions.</li>
+</ul>
+<p>Les règles varient d'un département et d'une commune à l'autre : consultez le règlement sanitaire de votre département et les arrêtés de votre mairie.</p>
+
+<h2>Garder la mangeoire propre</h2>
+<p>Les mangeoires sont des lieux où les maladies des oiseaux se transmettent. La fiche des Refuges LPO conseille de nettoyer les distributeurs chaque semaine (et les plateaux idéalement chaque jour), de retirer la nourriture non consommée, et d'utiliser du savon de Marseille ou du savon noir plutôt que de l'eau de javel pour le nettoyage courant. Sur un balcon, nettoyez à l'extérieur ou dans une bassine réservée à cet usage, avec des gants, puis lavez-vous les mains.</p>
+<p>Si vous ajoutez un point d'eau, changez-la souvent et pensez au gel : voir notre page <a href="{R}eau-pour-les-oiseaux-en-hiver/">de l'eau pour les oiseaux en hiver</a>.</p>
+
+<h2>Les oiseaux ne viennent pas ? Patience</h2>
+<p>En ville, une nouvelle mangeoire peut rester ignorée plusieurs jours, voire quelques semaines : les oiseaux doivent d'abord la repérer et s'y sentir en sécurité. Remplissez-la chaque matin, toujours au même endroit, et évitez de la déplacer sans arrêt. Un balcon très haut, sans arbre à proximité, est souvent visité plus tard qu'un balcon bas donnant sur une cour arborée.</p>
+<p>Pour reconnaître vos premiers visiteurs, nos fiches <a href="{R}mesange-charbonniere/">mésange charbonnière</a> et <a href="{R}moineau-domestique/">moineau domestique</a> sont un bon point de départ.</p>
+
+<p class="sources"><strong>Sources</strong> : <a href="https://occitanie.lpo.fr/wp-content/uploads/2017/11/ficherefugeslpo_mangeoires_br.pdf" target="_blank" rel="noopener">Refuges LPO : fiche mangeoires</a> ; <a href="https://cdn.paris.fr/paris/2020/02/26/7a8f8a73793007f7c6da9e17dc69f4c1.ai" target="_blank" rel="noopener">Ville de Paris : règlement sanitaire, articles 26 et 120</a> (vérifié le 30 décembre 2026).</p>
+""",
+  faq=[("Peut-on mettre une mangeoire sur un balcon en appartement ?",
+        "Oui, la LPO rappelle qu'une mangeoire sur un balcon aide aussi les oiseaux en hiver. Vérifiez seulement votre règlement de copropriété ou votre bail, et évitez que des graines tombent chez les voisins ou attirent les pigeons."),
+       ("Quelle mangeoire pour balcon n'attire pas les pigeons ?",
+        "Une mangeoire fermée, type silo ou mangeoire de fenêtre avec toit, avec de petites ouvertures et peu de place pour se poser. Évitez les plateaux ouverts et ne jetez jamais de graines au sol."),
+       ("Est-il interdit de nourrir les oiseaux sur son balcon ?",
+        "Nourrir les petits oiseaux n'est pas interdit en soi, mais nourrir les pigeons l'est presque partout par le règlement sanitaire départemental. Les règles varient selon le département et la commune."),
+       ("Comment éviter que les graines salissent le balcon ?",
+        "Choisissez des graines décortiquées, une mangeoire fermée, et balayez ce qui tombe chaque jour. Nettoyez la mangeoire chaque semaine au savon de Marseille ou au savon noir.")],
+  short="Mangeoire pour balcon", cat="Mangeoires")

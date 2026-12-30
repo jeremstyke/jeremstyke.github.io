@@ -11,8 +11,8 @@
 - [x] nichoir-avec-camera/ | nichoir avec caméra | Nichoirs | observer sans déranger
 - [x] abri-pour-oiseaux-en-hiver/ | abri pour oiseaux en hiver | Nichoirs | dortoirs, nichoirs laissés en place, haies denses, ce qui aide vraiment par grand froid
 - [x] (15 déc 2026) faut-il-nourrir-les-oiseaux-en-hiver/ | faut-il nourrir les oiseaux en hiver | Nourrir | arguments pour et contre, bonnes pratiques (propreté, régularité, eau), ce qu'il faut éviter
-- [ ] mangeoire-balcon/ | mangeoire pour balcon | Mangeoires | ventouse, fenêtre, petit espace
-- [ ] mangeoire-sur-balcon-en-ville/ | mangeoire sur balcon en appartement | Mangeoires | règlement de copropriété, mangeoire de fenêtre, propreté, espèces de ville
+- [x] mangeoire-balcon/ | mangeoire pour balcon | Mangeoires | ventouse, fenêtre, petit espace (publié le 30 déc 2026)
+- [x] mangeoire-sur-balcon-en-ville/ | mangeoire sur balcon en appartement | Mangeoires | règlement de copropriété, mangeoire de fenêtre, propreté, espèces de ville (fusionné dans mangeoire-balcon/ le 30 déc 2026 (même intention))
 - [ ] bain-pour-oiseaux/ | bain pour oiseaux | Nourrir | utilité, profondeur, emplacement à l'abri des chats, entretien, hiver ; lien vers le top abreuvoirs
 - [x] proteger-la-mangeoire-des-chats/ | protéger la mangeoire des chats | Mangeoires | hauteur, emplacement, collerette (22 déc 2026)
 - [ ] mangeoire-envahie-par-les-pigeons/ | mangeoire envahie par les pigeons | Mangeoires | grilles, mangeoires à cage, nourrir petit, nettoyer le sol
