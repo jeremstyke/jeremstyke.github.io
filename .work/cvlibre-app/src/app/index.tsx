@@ -14,6 +14,10 @@ import { Bouton, Contact } from "../lib/ui";
 import { aRelancer, candidatures } from "../lib/candidatures";
 import { interstitiel } from "../lib/pub";
 import { useUtilisateur } from "../lib/compte";
+import * as WebBrowser from "expo-web-browser";
+import { aujourdhui } from "../lib/candidatures";
+import { aUnCv, scoreOffre } from "../lib/correspondance";
+import { stat } from "../lib/stats";
 
 const ICONES: Record<string, string> = {
   lettre: "M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4",
@@ -42,7 +46,7 @@ function Ligne({ titre, texte, onPress, alerte, trait }: { titre: string; texte:
 }
 // 31 déc 2026 (Jeremy : « trop fouillis ») : accueil épuré dans l'esprit du site. Un seul bouton principal, la recherche, 3 offres, une liste simple.
 const API = "https://cvlibre-ai-production.up.railway.app/jobs";
-type Mini = { id: string; titre: string; entreprise: string; lieu: string; contrat: string };
+type Mini = { id: string; titre: string; entreprise: string; lieu: string; contrat: string; url: string; desc?: string; note?: number };
 export default function Accueil() {
   useColorScheme(); // redessine l'écran quand le mode sombre change
   const ins = useSafeAreaInsets();
@@ -74,10 +78,23 @@ export default function Accueil() {
     if (!qCv && !vCv) { setPourVous(null); return; }
     let fini = false;
     fetch(API, { method: "POST", headers: { "content-type": "application/json", Origin: "https://cvlibre.com" }, body: JSON.stringify(EN ? { q: qCv, ville: vCv, page: 0, lang: "en", cc: "US", rayon: 30 } : { q: qCv, ville: vCv, page: 0, rayon: 30 }) })
-      .then((r) => r.json()).then((j) => { if (!fini) setPourVous((Array.isArray(j.offres) ? j.offres : []).filter((o: any) => o && o.titre).slice(0, 3)); })
+      .then((r) => r.json()).then((j) => {
+        if (fini) return;
+        const l: Mini[] = (Array.isArray(j.offres) ? j.offres : []).filter((o: any) => o && o.titre && o.url).map((o: any) => ({ ...o, note: aUnCv() ? scoreOffre(o, qCv) : 0 }));
+        l.sort((a, b) => (b.note || 0) - (a.note || 0));
+        setPourVous(l.slice(0, 3));
+      })
       .catch(() => { if (!fini) setPourVous([]); });
     return () => { fini = true; };
   }, [qCv, vCv]);
+  // L'offre s'ouvre directement ; au retour, on propose de l'ajouter au suivi (comme dans Offres d'emploi)
+  function ouvrirOffre(o: Mini) {
+    stat("offre_clic", "/accueil");
+    WebBrowser.openBrowserAsync(o.url, { presentationStyle: WebBrowser.WebBrowserPresentationStyle.PAGE_SHEET, controlsColor: "#1f4fd8", dismissButtonStyle: "close" }).then(() => {
+      Alert.alert(L("Avez-vous postulé ?", "Did you apply?"), L(`${o.titre}${o.entreprise ? " chez " + o.entreprise : ""}. CVLibre vous rappellera de relancer dans 7 jours.`, `${o.titre}${o.entreprise ? " at " + o.entreprise : ""}. CVLibre will remind you to follow up in 7 days.`),
+        [{ text: L("Non, pas encore", "Not yet"), style: "cancel" }, { text: L("Oui, ajouter à mon suivi", "Yes, add to my tracker"), onPress: () => { candidatures.ajouter({ co: o.entreprise || L("Entreprise", "Company"), job: o.titre, date: aujourdhui(), delay: 7, url: o.url, note: "", st: "envoyee" }); stat("offre_postule", "/accueil"); } }]);
+    }).catch(() => {});
+  }
   function chercherOffres(q?: string) {
     const t = (q ?? recherche).trim();
     interstitiel(() => router.push(t ? { pathname: "/offres", params: { q: t } } : "/offres"));
@@ -122,8 +139,11 @@ export default function Accueil() {
         <Text style={st.h2}>{L("Offres pour vous", "Jobs for you")}</Text>
         <View style={st.bloc}>
           {pourVous.length ? pourVous.map((o, i) => (
-            <Pressable key={o.id} accessibilityRole="button" onPress={() => chercherOffres(qCv)} style={({ pressed }) => [st.offre, i > 0 && st.traitHaut, pressed && { backgroundColor: C.appui }]}>
-              <Text style={st.offreT} numberOfLines={1}>{o.titre}</Text>
+            <Pressable key={o.id} accessibilityRole="button" onPress={() => ouvrirOffre(o)} style={({ pressed }) => [st.offre, i > 0 && st.traitHaut, pressed && { backgroundColor: C.appui }]}>
+              <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+                <Text style={[st.offreT, { flex: 1 }]} numberOfLines={1}>{o.titre}</Text>
+                {o.note ? <Text style={[st.note, o.note >= 70 ? st.noteFort : null]}>{o.note} %</Text> : null}
+              </View>
               <Text style={st.offreS} numberOfLines={1}>{[o.entreprise, o.lieu, o.contrat].filter(Boolean).join(" · ")}</Text>
             </Pressable>
           )) : pourVous === null ? null : <View style={st.offre}>{qCv || vCv ? <ActivityIndicator color={C.bleu} /> : null}</View>}
@@ -167,6 +187,8 @@ const fabrique_st = () => StyleSheet.create({
   compteBtn: { width: 36, height: 36, borderRadius: 18, borderWidth: 1, borderColor: C.trait, backgroundColor: C.carte, alignItems: "center", justifyContent: "center" },
   cvCarte: { flexDirection: "row", gap: 16, backgroundColor: C.carte, borderRadius: 16, borderWidth: 1, borderColor: C.trait, padding: 14 },
   mini: { width: 86, height: 122, borderRadius: 6, overflow: "hidden", backgroundColor: "#fff", borderWidth: 1, borderColor: C.trait },
+  note: { fontSize: 12.5, fontWeight: "700", color: C.encre2, backgroundColor: C.fond, borderRadius: 8, paddingHorizontal: 7, paddingVertical: 2, overflow: "hidden" },
+  noteFort: { color: C.bleu, backgroundColor: C.bleuPale },
   cvNom: { fontSize: 17, fontWeight: "800", color: C.encre },
   cvTitre: { fontSize: 14, color: C.encre2, marginTop: 2 },
 });

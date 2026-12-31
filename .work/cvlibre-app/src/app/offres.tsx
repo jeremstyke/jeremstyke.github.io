@@ -15,6 +15,7 @@ import { C, surTheme } from "../lib/theme";
 import { Bouton, Champ } from "../lib/ui";
 import { stat } from "../lib/stats";
 import { PavePub } from "../lib/pub";
+import { aUnCv, scoreOffre } from "../lib/correspondance";
 import { Alerte, changerAlerte, lireAlerte, marquerVues } from "../lib/alerte";
 
 const API = "https://cvlibre-ai-production.up.railway.app/jobs";
@@ -98,7 +99,8 @@ function salaireFr(s: string) {
   return String(s || "").replace(/ per hour/i, " de l'heure").replace(/ per year/i, " par an").replace(/ per month/i, " par mois").replace(/ per week/i, " par semaine").replace(/ per day/i, " par jour");
 }
 
-function CarteOffre({ o, nouvelle }: { o: Offre; nouvelle?: boolean }) {
+function CarteOffre({ o, nouvelle, q }: { o: Offre; nouvelle?: boolean; q?: string }) {
+  const note = aUnCv() ? scoreOffre(o, q) : 0;
   const [ouvert, setOuvert] = useState(false);
   const [ajoutee, setAjoutee] = useState(false);
   const [form, setForm] = useState(false);
@@ -129,7 +131,10 @@ function CarteOffre({ o, nouvelle }: { o: Offre; nouvelle?: boolean }) {
           {nouvelle ? <Text style={st.nouv}>{L("Nouvelle", "New")}</Text> : null}
           <Text style={[st.src, o.own && st.srcOwn]} numberOfLines={1}>{o.own ? L("Publiée sur CVLibre · entreprise vérifiée", "Posted on CVLibre · verified employer") : source(o.url)}</Text>
         </View>
-        <Text style={st.titre}>{o.titre}</Text>
+        <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 8 }}>
+          <Text style={[st.titre, { flex: 1 }]}>{o.titre}</Text>
+          {note ? <Text style={[st.note, note >= 70 ? st.noteFort : null]} accessibilityLabel={L(`Correspond à ${note} % à votre CV`, `${note}% match with your resume`)}>{note} %</Text> : null}
+        </View>
         <Text style={st.meta}>{[o.entreprise, o.lieu].filter(Boolean).join(" · ") || L("Entreprise non précisée", "Company not specified")}</Text>
         {meta ? <Text style={st.date}>{meta}</Text> : null}
         {o.own && ouvert && desc ? <Text style={st.desc}>{desc}</Text> : null}
@@ -325,7 +330,7 @@ export default function Offres() {
       </Modal>
       {nouv.size ? <Text style={st.nouvN}>{L(`${nouv.size} nouvelle${nouv.size > 1 ? "s" : ""} offre${nouv.size > 1 ? "s" : ""} depuis votre dernière visite`, `${nouv.size} new job${nouv.size > 1 ? "s" : ""} since your last visit`)}</Text> : null}
       {/* 17 déc 2026 (Jeremy) : un pavé pub 300 x 250 toutes les 5 offres */}
-      {offres.map((o, i) => <View key={o.id}><CarteOffre o={o} nouvelle={nouv.has(String(o.id))} />{(i + 1) % 5 === 0 && i < offres.length - 1 ? <View style={{ marginTop: 16 }}><PavePub /></View> : null}</View>)}
+      {offres.map((o, i) => <View key={o.id}><CarteOffre o={o} q={faite.q} nouvelle={nouv.has(String(o.id))} />{(i + 1) % 5 === 0 && i < offres.length - 1 ? <View style={{ marginTop: 16 }}><PavePub /></View> : null}</View>)}
       {offres.length && !fin ? <Bouton titre={L("Voir plus d'offres", "Show more jobs")} type="contour" onPress={() => chercher(page + 1)} charge={charge && page >= 0 && offres.length > 0} style={{ marginTop: 6 }} /> : null}
       {charge && !offres.length && cherche ? <ActivityIndicator style={{ marginTop: 20 }} color={C.bleu} /> : null}
       {offres.length ? <Text style={st.source}>{L("Offres « Publiée sur CVLibre » : déposées par des entreprises vérifiées. Offres externes : fournies par Careerjet et La bonne alternance, vous postulez sur leur site.", "“Posted on CVLibre” jobs come from verified employers. External jobs are provided by Careerjet: you apply on their site.")}</Text> : null}
@@ -362,6 +367,8 @@ const fabrique_st = () => StyleSheet.create({
   source: { fontSize: 13, color: C.gris, marginTop: 18, lineHeight: 18 },
   src: { fontSize: 12.5, color: C.gris, flexShrink: 1 },
   srcOwn: { color: "#166534", fontWeight: "700" },
+  note: { fontSize: 12.5, fontWeight: "700", color: C.encre2, backgroundColor: C.fond, borderRadius: 8, paddingHorizontal: 7, paddingVertical: 2, overflow: "hidden", marginTop: 1 },
+  noteFort: { color: C.bleu, backgroundColor: C.bleuPale },
   mT: { fontSize: 24, fontWeight: "800", color: C.encre, marginBottom: 4 },
 });
 let st = fabrique_st();
