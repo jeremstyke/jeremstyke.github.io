@@ -8,7 +8,7 @@ import { Bouton, s } from "../../composants/ui";
 import StatsDetail from "../../composants/StatsDetail";
 import { C } from "../../lib/theme";
 import { L, connecte, moi, statsDyn, lienDyn } from "../../lib/dyn";
-import { statsDebloquees, videoRecompense } from "../../lib/pub";
+import { statsDebloquees, statsJusqua, videoRecompense } from "../../lib/pub";
 
 export default function Stats() {
   const ins = useSafeAreaInsets();
@@ -16,13 +16,13 @@ export default function Stats() {
   const [codes, setCodes] = useState<any[]>([]), [mois, setMois] = useState(0), [qui, setQui] = useState("");
   const [charge, setCharge] = useState(false);
   const [ouvert, setOuvert] = useState(""), [det, setDet] = useState<Record<string, any>>({});
-  const [libre, setLibre] = useState(false), [vid, setVid] = useState("");
+  const [libre, setLibre] = useState(false), [vid, setVid] = useState(""), [jusqua, setJusqua] = useState(0);
 
   const charger = useCallback(async () => {
     setCharge(true);
     const c = await connecte(); setOk(c);
     if (c) { const j = await moi(); if (j && j.ok) { setCodes(j.codes || []); setMois(j.mois || 0); setQui(j.email || ""); } else setOk(false); }
-    setLibre(await statsDebloquees());
+    setLibre(await statsDebloquees()); setJusqua(await statsJusqua());
     setCharge(false);
   }, []);
   useFocusEffect(useCallback(() => { charger(); }, [charger]));
@@ -36,7 +36,7 @@ export default function Stats() {
     setVid(L("Chargement de la vidéo…", "Loading the video…"));
     const r = await videoRecompense();
     if (r === "pasfini") { setVid(L("Regardez la vidéo jusqu'au bout pour débloquer les statistiques.", "Watch the video to the end to unlock the statistics.")); return; }
-    setLibre(true); setVid(""); // vidéo vue, ou aucune vidéo disponible : on ne bloque pas
+    setLibre(true); setVid(""); setJusqua(await statsJusqua()); // vidéo vue, ou aucune vidéo disponible : on ne bloque pas
   }
   const total = codes.reduce((a, c) => a + (c.scans || 0), 0);
   const date = (d: string) => { try { return new Date(d).toLocaleDateString(); } catch { return ""; } };
@@ -99,6 +99,7 @@ export default function Stats() {
             ) : null}
           </View>
         ))}
+        {jusqua > Date.now() ? <Text style={{ color: C.ok, fontSize: 13, textAlign: "center", marginBottom: 6, fontWeight: "700" }}>{L("🔓 Stats débloquées jusqu'à ", "🔓 Stats unlocked until ") + new Date(jusqua).toLocaleString([], { weekday: "short", hour: "2-digit", minute: "2-digit" })}</Text> : null}
         {codes.length ? <Text style={{ color: C.doux, fontSize: 13, textAlign: "center", marginBottom: 6 }}>{L("Touchez un QR code pour voir le détail : les 30 derniers jours, les appareils et les régions.", "Tap a QR code to see the details: last 30 days, devices and regions.")}</Text> : null}
         {qui ? <Text style={{ color: C.doux, fontSize: 12.5, textAlign: "center", marginTop: 6 }}>{L("Connecté : ", "Signed in: ") + qui}</Text> : null}
       </>)}

@@ -118,6 +118,7 @@ export async function interstitiel(): Promise<void> {
 
 // Vidéo avec récompense (31 déc 2026, Jeremy) : regarder une vidéo débloque les stats des QR codes dynamiques pendant 24 h.
 const CLE_STATS = "qrpanda.stats.jusqua";
+export async function statsJusqua(): Promise<number> { return Number(await AsyncStorage.getItem(CLE_STATS).catch(() => 0)) || 0; }
 export async function statsDebloquees(): Promise<boolean> { const t = Number(await AsyncStorage.getItem(CLE_STATS).catch(() => 0)) || 0; return t > Date.now(); }
 export function videoRecompense(): Promise<"ok" | "pasfini" | "indispo"> {
   return new Promise((fin) => {
