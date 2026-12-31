@@ -16,16 +16,16 @@ type Fiche = { id: string; emoji: string; titre: string; resume: string; points:
 const FR: Fiche[] = [
   { id: "entretien", emoji: "🎤", titre: "Réussir son entretien d'embauche", resume: "Préparer, se présenter, répondre et conclure sans stress.",
     points: ["Relisez l'offre et votre CV : préparez un exemple concret pour chaque compétence demandée.", "Renseignez-vous sur l'entreprise (activité, clients, valeurs) en 15 minutes.", "Préparez une présentation de 2 minutes : qui vous êtes, ce que vous savez faire, pourquoi ce poste.", "Arrivez 10 minutes en avance, ou testez votre connexion pour une visio.", "Gardez 2 ou 3 questions à poser à la fin : missions, équipe, suite du recrutement."],
-    lien: "https://cvlibre.com/blog/entretien-embauche-questions/", action: { titre: "S'entraîner avec l'IA", route: "/entretien" } },
+    lien: "https://cvlibre.com/blog/reussir-entretien-embauche/", action: { titre: "S'entraîner avec l'IA", route: "/entretien" } },
   { id: "questions", emoji: "💬", titre: "Les questions pièges", resume: "Défauts, salaire, « pourquoi vous ? » : les bonnes réponses.",
     points: ["« Vos défauts ? » : un vrai défaut, sans gravité pour le poste, et ce que vous faites pour l'améliorer.", "« Pourquoi vous ? » : 2 ou 3 atouts liés à l'offre, chacun avec un exemple.", "« Pourquoi avez-vous quitté votre poste ? » : restez positif, parlez de ce que vous cherchez.", "Salaire : donnez une fourchette réaliste, renseignée sur les offres du même métier.", "Un trou dans le CV : expliquez simplement ce que vous avez fait ou appris."],
-    lien: "https://cvlibre.com/blog/trou-dans-le-cv/", action: { titre: "S'entraîner avec l'IA", route: "/entretien" } },
+    lien: "https://cvlibre.com/blog/entretien-embauche-questions/", action: { titre: "S'entraîner avec l'IA", route: "/entretien" } },
   { id: "recherche", emoji: "🧭", titre: "Organiser sa recherche d'emploi", resume: "Une méthode simple pour postuler plus et mieux.",
     points: ["Choisissez 1 ou 2 métiers cibles et une zone (le rayon en km dans Offres d'emploi).", "Adaptez le titre et le profil du CV à chaque type de poste.", "Fixez-vous un rythme : par exemple 5 candidatures soignées par semaine.", "Notez chaque candidature dans « Mes candidatures » pour savoir quand relancer.", "Activez l'alerte du matin ou par e-mail pour postuler parmi les premiers."],
-    action: { titre: "Voir les offres d'emploi", route: "/offres" } },
+    lien: "https://cvlibre.com/blog/organiser-sa-recherche-d-emploi/", action: { titre: "Voir les offres d'emploi", route: "/offres" } },
   { id: "francetravail", emoji: "🏛️", titre: "S'inscrire à France Travail", resume: "Les étapes et les documents à préparer.",
     points: ["L'inscription se fait en ligne sur francetravail.fr, rubrique « S'inscrire, se réinscrire ».", "Préparez votre carte Vitale (numéro de sécurité sociale), votre RIB, votre CV et les documents sur vos derniers emplois.", "Pour une première inscription, un rendez-vous avec un conseiller vous est proposé ensuite.", "Certaines personnes sont inscrites automatiquement : vérifiez votre situation sur francetravail.fr.", "En cas de doute, le 3949 répond aux questions sur l'inscription."],
-    lien: "https://www.francetravail.fr/candidat/vos-droits-et-demarches/vos-demarches-aupres-de-FT/linscription-et-le-rendez-vous-e.html" },
+    lien: "https://cvlibre.com/blog/inscription-france-travail/" },
   { id: "cv", emoji: "📄", titre: "Un CV que les recruteurs lisent", resume: "Une page, claire, adaptée à l'offre.",
     points: ["Un titre de CV qui reprend le nom du poste visé.", "Un profil de 3 lignes : votre métier, vos points forts, ce que vous cherchez.", "Des expériences avec des verbes d'action et des résultats concrets.", "Les compétences demandées dans l'offre, avec les mêmes mots.", "Relisez l'orthographe et exportez en PDF."],
     lien: "https://cvlibre.com/blog/comment-faire-un-cv/", action: { titre: "Modifier mon CV", route: "/cv" } },
@@ -33,10 +33,10 @@ const FR: Fiche[] = [
     points: ["Objet du mail : « Candidature : nom du poste, votre prénom et nom ».", "3 paragraphes : vous, eux, ce que vous apportez ensemble.", "Citez un détail précis de l'entreprise ou de l'offre.", "Joignez le CV en PDF avec un nom de fichier propre (Prenom-Nom-CV.pdf).", "Terminez par une proposition d'échange."],
     lien: "https://cvlibre.com/mail-de-candidature/", action: { titre: "Écrire ma lettre", route: "/lettre" } },
   { id: "spontanee", emoji: "🚪", titre: "La candidature spontanée", resume: "Pour accéder aux postes qui ne sont pas encore publiés.",
-    points: ["Visez des entreprises proches de chez vous, dans votre métier.", "Adressez-vous à une personne précise (responsable ou recruteur) quand c'est possible.", "Dites quel type de poste vous cherchez et ce que vous savez faire.", "Proposez un court échange plutôt que de demander « un emploi ».", "Relancez une fois, une semaine plus tard."] },
+    points: ["Visez des entreprises proches de chez vous, dans votre métier.", "Adressez-vous à une personne précise (responsable ou recruteur) quand c'est possible.", "Dites quel type de poste vous cherchez et ce que vous savez faire.", "Proposez un court échange plutôt que de demander « un emploi ».", "Relancez une fois, une semaine plus tard."], lien: "https://cvlibre.com/blog/candidature-spontanee/" },
   { id: "relance", emoji: "🔁", titre: "Relancer sans déranger", resume: "Quand et comment relancer après une candidature ou un entretien.",
     points: ["Après une candidature : relancez au bout de 7 à 10 jours.", "Après un entretien : un mail de remerciement le jour même ou le lendemain.", "Restez court : rappelez le poste, votre motivation, votre disponibilité.", "Une relance suffit, deux au maximum.", "CVLibre vous rappelle le jour où relancer dans « Mes candidatures »."],
-    lien: "https://cvlibre.com/relance-apres-entretien/", action: { titre: "Mes candidatures", route: "/candidatures" } },
+    lien: "https://cvlibre.com/blog/relancer-une-candidature/", action: { titre: "Mes candidatures", route: "/candidatures" } },
 ];
 
 const US: Fiche[] = [
