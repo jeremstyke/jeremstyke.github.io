@@ -14,7 +14,7 @@ import { aujourdhui, candidatures } from "../lib/candidatures";
 import { C, surTheme } from "../lib/theme";
 import { Bouton, Champ } from "../lib/ui";
 import { stat } from "../lib/stats";
-import { PavePub } from "../lib/pub";
+import { PubNative } from "../lib/pub";
 import { aUnCv, scoreOffre } from "../lib/correspondance";
 import { Alerte, changerAlerte, lireAlerte, marquerVues } from "../lib/alerte";
 
@@ -329,8 +329,8 @@ export default function Offres() {
         </ScrollView>
       </Modal>
       {nouv.size ? <Text style={st.nouvN}>{L(`${nouv.size} nouvelle${nouv.size > 1 ? "s" : ""} offre${nouv.size > 1 ? "s" : ""} depuis votre dernière visite`, `${nouv.size} new job${nouv.size > 1 ? "s" : ""} since your last visit`)}</Text> : null}
-      {/* 17 déc 2026 (Jeremy) : un pavé pub 300 x 250 toutes les 5 offres */}
-      {offres.map((o, i) => <View key={o.id}><CarteOffre o={o} q={faite.q} nouvelle={nouv.has(String(o.id))} />{(i + 1) % 5 === 0 && i < offres.length - 1 ? <View style={{ marginTop: 16 }}><PavePub /></View> : null}</View>)}
+      {/* 31 déc 2026 (Jeremy) : une pub native toutes les 5 offres (à la place du pavé 300 x 250) */}
+      {offres.map((o, i) => <View key={o.id}><CarteOffre o={o} q={faite.q} nouvelle={nouv.has(String(o.id))} />{(i + 1) % 5 === 0 && i < offres.length - 1 ? <View style={{ marginTop: 10 }}><PubNative /></View> : null}</View>)}
       {offres.length && !fin ? <Bouton titre={L("Voir plus d'offres", "Show more jobs")} type="contour" onPress={() => chercher(page + 1)} charge={charge && page >= 0 && offres.length > 0} style={{ marginTop: 6 }} /> : null}
       {charge && !offres.length && cherche ? <ActivityIndicator style={{ marginTop: 20 }} color={C.bleu} /> : null}
       {offres.length ? <Text style={st.source}>{L("Offres « Publiée sur CVLibre » : déposées par des entreprises vérifiées. Offres externes : fournies par Careerjet et La bonne alternance, vous postulez sur leur site.", "“Posted on CVLibre” jobs come from verified employers. External jobs are provided by Careerjet: you apply on their site.")}</Text> : null}

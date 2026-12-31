@@ -8,7 +8,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { activerNotif, ajouterJours, aRelancer, aujourdhui, candidatures, dateRelance, DELAIS, frDate, lireDate, notifActives, planifier, STATUTS, useRappelMail, type Cand, type Statut } from "../lib/candidatures";
 import { C, R, sombre, surTheme } from "../lib/theme";
 import { Aide, Bouton, Carte, Champ, Contact } from "../lib/ui";
-import { PavePub } from "../lib/pub";
+import { PubNative } from "../lib/pub";
 
 function Puce({ texte, actif, onPress }: { texte: string; actif: boolean; onPress: () => void }) {
   return (
@@ -139,10 +139,10 @@ export default function Candidatures() {
       <Bouton titre={L("Comment relancer ? Conseils et modèle", "How to follow up? Tips and template")} type="lien" onPress={() => Linking.openURL(EN ? "https://cvlibre.com/en/thank-you-email-after-interview/?src=app" : "https://cvlibre.com/relance-apres-entretien/?src=app").catch(() => {})} style={{ alignSelf: "center", marginTop: -6, marginBottom: 10 }} />
 
       {dues.length ? <Text style={st.h}>{L("À relancer", "To follow up")}</Text> : null}
-      {/* 31 déc 2026 (Jeremy) : un pavé pub toutes les 5 candidatures, comme dans les offres d'emploi */}
-      {dues.map((x, i) => <View key={x.id}><Ligne x={x} />{(i + 1) % 5 === 0 ? <View style={{ marginBottom: 10 }}><PavePub /></View> : null}</View>)}
+      {/* 31 déc 2026 (Jeremy) : une pub native toutes les 5 candidatures, comme dans les offres d'emploi */}
+      {dues.map((x, i) => <View key={x.id}><Ligne x={x} />{(i + 1) % 5 === 0 ? <View style={{ marginBottom: 10 }}><PubNative /></View> : null}</View>)}
       {autres.length ? <Text style={st.h}>{L("Mes candidatures", "My applications")}</Text> : null}
-      {autres.map((x, i) => <View key={x.id}><Ligne x={x} />{(dues.length + i + 1) % 5 === 0 ? <View style={{ marginBottom: 10 }}><PavePub /></View> : null}</View>)}
+      {autres.map((x, i) => <View key={x.id}><Ligne x={x} />{(dues.length + i + 1) % 5 === 0 ? <View style={{ marginBottom: 10 }}><PubNative /></View> : null}</View>)}
       {!liste.length ? (
         <View style={[st.carte, { alignItems: "center", paddingVertical: 28 }]}>
           <Text style={{ fontSize: 34 }}>📬</Text>
