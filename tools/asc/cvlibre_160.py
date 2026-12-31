@@ -80,11 +80,12 @@ print("CONFIDENTIALITE ok")
 
 # Dernier build 1.6.0 traité par Apple (on attend jusqu'à 20 min)
 bid = None
-for _ in range(40):
+for _ in range(50):
     s, bs = req("GET", f"/v1/builds?filter[app]={APP}&filter[preReleaseVersion.version]={VERSION}&sort=-uploadedDate&limit=1", quiet=True)
     d = bs.get("data") or []
     if d: print("BUILD", d[0]["attributes"]["version"], d[0]["attributes"]["processingState"])
-    if d and d[0]["attributes"]["processingState"] == "VALID": bid = d[0]["id"]; break
+    mini = int(os.environ.get("BUILD") or 0)  # numéro de build minimum attendu (entrée « build » du workflow)
+    if d and d[0]["attributes"]["processingState"] == "VALID" and int(d[0]["attributes"]["version"]) >= mini: bid = d[0]["id"]; break
     time.sleep(30)
 if not bid: raise SystemExit("Pas de build 1.6.0 prêt")
 s, bd = req("GET", f"/v1/builds/{bid}", quiet=True)
