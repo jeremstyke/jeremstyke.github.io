@@ -15,6 +15,7 @@ import { cvStore } from "../lib/store";
 import { stat } from "../lib/stats";
 import Svg, { Path } from "react-native-svg";
 import { entretienAccès, entretienCommence, videoEntretien } from "../lib/pub";
+import { Seance, ajouterSeance, lireSeances, supprimerSeance } from "../lib/historiqueEntretien";
 
 const API = "https://cvlibre-ai-production.up.railway.app/interview";
 const NIVEAUX: [string, string][] = EN ? [["entry level", "Entry-level"], ["a few years", "A few years"], ["experienced", "Experienced"]] : [["debutant", "Débutant"], ["quelques annees", "Quelques années"], ["experimente", "Expérimenté"]];
@@ -50,6 +51,10 @@ export default function Entretien() {
   const [msg, setMsg] = useState("");
   const [fini, setFini] = useState(false);
   const scroll = useRef<any>(null);
+  // 31 déc 2026 (Jeremy) : « Mes entraînements », historique sur le téléphone
+  const [seances, setSeances] = useState<Seance[]>([]);
+  const [vue, setVue] = useState<Seance | null>(null);
+  useEffect(() => { lireSeances().then(setSeances); }, [fini]);
   // 31 déc 2026 (Jeremy) : gros micro pour répondre à voix haute, et l'IA lit les questions et ses conseils
   const LANGUE = EN ? "en-US" : "fr-FR";
   const [ecoute, setEcoute] = useState(false);
@@ -122,10 +127,34 @@ export default function Entretien() {
     if (passer) setRes(r);
     setFb(null); setRep(""); setMsg(""); silence();
     if (i + 1 < qs.length) { setI(i + 1); setTimeout(() => scroll.current?.scrollTo({ y: 0, animated: true }), 50); }
-    else { setFini(true); stat("int_done", "/entretien"); }
+    else {
+      setFini(true); stat("int_done", "/entretien");
+      const n = r.filter((x) => x.score);
+      if (n.length) ajouterSeance({ poste: poste.trim(), niveau, moyenne: Math.round(n.reduce((a, x) => a + (x.score || 0), 0) / n.length * 10) / 10, items: r }).then(() => lireSeances().then(setSeances));
+    }
   }
   const notes = res.filter((r) => r.score);
   const moyenne = notes.length ? Math.round(notes.reduce((a, r) => a + (r.score || 0), 0) / notes.length * 10) / 10 : 0;
+
+  if (vue) return (
+    <ScrollView style={{ flex: 1, backgroundColor: C.fond }} contentContainerStyle={{ padding: 20, paddingBottom: ins.bottom + 60 }}>
+      <Pressable accessibilityRole="button" onPress={() => setVue(null)} hitSlop={8}><Text style={[st.ecouter, { marginBottom: 14 }]}>{L("‹ Mes entraînements", "‹ My practice sessions")}</Text></Pressable>
+      <View style={st.carte}>
+        <Text style={st.petit}>{dateCourte(vue.d)}</Text>
+        <Text style={[st.grand, { marginTop: 4 }]}>{vue.poste}</Text>
+        <Text style={st.texte}>{L("Note moyenne : ", "Average score: ")}<Text style={{ fontWeight: "800" }}>{String(vue.moyenne).replace(".", EN ? "." : ",")}/10</Text></Text>
+        {vue.items.map((r, k) => (
+          <View key={k} style={{ marginTop: 16, paddingTop: 14, borderTopWidth: 1, borderTopColor: C.trait }}>
+            <View style={{ flexDirection: "row", gap: 10 }}><Text style={[st.recapQ, { fontWeight: "700" }]}>{r.q}</Text><Text style={st.recapN}>{r.passee ? L("Passée", "Skipped") : r.score + "/10"}</Text></View>
+            {r.good ? <View style={[st.bloc, { marginTop: 10 }]}><Text style={st.blocT}>{L("Ce qui va", "What works")}</Text><Text style={st.texte}>{r.good}</Text></View> : null}
+            {r.improve ? <View style={st.bloc}><Text style={st.blocT}>{L("À améliorer", "To improve")}</Text><Text style={st.texte}>{r.improve}</Text></View> : null}
+          </View>
+        ))}
+        <Bouton titre={L("Refaire cet entretien", "Practice this interview again")} onPress={() => { setPoste(vue.poste); if (NIVEAUX.some(([v]) => v === vue.niveau)) setNiveau(vue.niveau); setQs([]); setFini(false); setVue(null); stat("int_redo", "/entretien"); }} style={{ marginTop: 16 }} />
+        <Bouton titre={L("Supprimer", "Delete")} type="contour" onPress={() => { supprimerSeance(vue.id).then(() => lireSeances().then(setSeances)); setVue(null); }} style={{ marginTop: 10 }} />
+      </View>
+    </ScrollView>
+  );
 
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: C.fond }} behavior={Platform.OS === "ios" ? "padding" : undefined} keyboardVerticalOffset={90}>
@@ -153,14 +182,16 @@ export default function Entretien() {
             <Text style={st.note}>{acces === "video" ? L("Votre entraînement gratuit du jour est utilisé. Une courte vidéo débloque les entraînements pendant 24 h.", "Your free practice for today is used. A short video unlocks practice for 24 hours.") : L("Un entraînement gratuit par jour. Ensuite, une courte vidéo débloque 24 h d'entraînements.", "One free practice a day. After that, a short video unlocks 24 hours of practice.")}</Text>
             {msg ? <Text style={st.msg}>{msg}</Text> : null}
             <Text style={st.note}>{L("Vos réponses sont envoyées à l'IA pour être évaluées, puis ne sont pas conservées.", "Your answers are sent to the AI to be assessed, then not kept.")}</Text>
+            {seances.length ? <MesEntrainements seances={seances} ouvrir={setVue} /> : null}
           </>
         ) : fini ? (
           <View style={st.carte}>
             <Text style={st.grand}>{L("Note moyenne : ", "Average score: ")}{String(moyenne).replace(".", EN ? "." : ",")}/10</Text>
             <Text style={st.texte}>{moyenne >= 7 ? L("Très bien, vous êtes prêt. Le jour J, gardez des réponses aussi concrètes.", "Great job, you are ready. Keep your answers this concrete on the day.") : moyenne >= 5 ? L("Bon début. Travaillez les points à améliorer, puis recommencez.", "Good start. Work on the points to improve, then practice again.") : L("Continuez à vous entraîner en vous inspirant des exemples.", "Keep practicing, using the example answers.")}</Text>
             {res.map((r, k) => (
-              <View key={k} style={st.recap}><Text style={st.recapQ}>{r.q}</Text><Text style={st.recapN}>{r.passee ? L("Passée", "Skipped") : r.score + "/10"}</Text></View>
+              <View key={k} style={st.recap}><View style={{ flex: 1 }}><Text style={st.recapQ}>{r.q}</Text>{r.improve ? <Text style={st.recapA}>{L("À travailler : ", "To work on: ")}{r.improve}</Text> : null}</View><Text style={st.recapN}>{r.passee ? L("Passée", "Skipped") : r.score + "/10"}</Text></View>
             ))}
+            <Text style={st.note}>{L("Ce bilan est enregistré dans « Mes entraînements », sur ce téléphone.", "This summary is saved in “My practice sessions”, on this phone.")}</Text>
             <Bouton titre={L("Recommencer", "Practice again")} onPress={() => { setQs([]); setFini(false); }} style={{ marginTop: 16 }} />
             <Bouton titre={L("Voir des offres d'emploi", "See jobs")} type="contour" onPress={() => router.push("/offres")} style={{ marginTop: 10 }} />
           </View>
@@ -210,6 +241,38 @@ export default function Entretien() {
   );
 }
 
+function dateCourte(t: number) {
+  try { return new Date(t).toLocaleDateString(EN ? "en-US" : "fr-FR", { day: "numeric", month: "long", year: "numeric" }); } catch { return ""; }
+}
+function MesEntrainements({ seances, ouvrir }: { seances: Seance[]; ouvrir: (s: Seance) => void }) {
+  const notes = seances.slice(0, 8).reverse();
+  const prem = notes[0]?.moyenne || 0, der = notes[notes.length - 1]?.moyenne || 0, ecart = Math.round((der - prem) * 10) / 10;
+  return (
+    <View style={{ marginTop: 26 }}>
+      <Text style={st.grand}>{L("Mes entraînements", "My practice sessions")}</Text>
+      {notes.length > 1 ? (
+        <View style={[st.carte, { marginBottom: 12 }]}>
+          <Text style={st.blocT}>{L("Votre progression", "Your progress")}</Text>
+          <View style={{ flexDirection: "row", alignItems: "flex-end", gap: 6, height: 70, marginTop: 8 }}>
+            {notes.map((x) => <View key={x.id} style={{ flex: 1, height: Math.max(6, x.moyenne * 7), borderRadius: 4, backgroundColor: x.moyenne >= 7 ? "#16a34a" : x.moyenne >= 5 ? "#f59e0b" : "#dc2626" }} />)}
+          </View>
+          <Text style={[st.petit, { marginTop: 8 }]}>{ecart > 0 ? L(`+${String(ecart).replace(".", ",")} point depuis vos premiers entraînements. Continuez !`, `+${ecart} since your first sessions. Keep going!`) : L(`Vos ${notes.length} derniers entraînements.`, `Your last ${notes.length} sessions.`)}</Text>
+        </View>
+      ) : null}
+      {seances.map((x) => (
+        <Pressable key={x.id} accessibilityRole="button" onPress={() => ouvrir(x)} style={({ pressed }) => [st.carte, { marginBottom: 10, flexDirection: "row", alignItems: "center", gap: 12 }, pressed && { opacity: 0.7 }]}>
+          <View style={{ flex: 1 }}>
+            <Text style={st.blocT} numberOfLines={1}>{x.poste}</Text>
+            <Text style={st.petit}>{dateCourte(x.d)}</Text>
+          </View>
+          <Text style={[st.recapN, { fontSize: 17 }]}>{String(x.moyenne).replace(".", EN ? "." : ",")}/10</Text>
+          <Text style={{ fontSize: 20, color: C.gris }}>›</Text>
+        </Pressable>
+      ))}
+    </View>
+  );
+}
+
 const fabrique_st = () => StyleSheet.create({
   intro: { fontSize: 16, color: C.encre2, marginBottom: 16, lineHeight: 22 },
   label: { fontSize: 15, fontWeight: "700", color: C.encre, marginBottom: 8 },
@@ -238,6 +301,7 @@ const fabrique_st = () => StyleSheet.create({
   microOn: { backgroundColor: "#dc2626", shadowColor: "#dc2626" },
   ecouter: { fontSize: 14.5, fontWeight: "700", color: C.bleu },
   petit: { fontSize: 13.5, color: C.encre2 },
+  recapA: { fontSize: 13.5, color: C.encre2, lineHeight: 18, marginTop: 4 },
   recapN: { fontSize: 14, fontWeight: "800", color: C.encre },
 });
 let st = fabrique_st();
