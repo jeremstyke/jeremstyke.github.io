@@ -111,7 +111,7 @@ export default function Conseils() {
       {liste.map((f, i) => (
         <Fragment key={f.id}>
           <CarteFiche f={f} />
-          {i === 2 || i === 8 ? <View style={{ marginBottom: 10 }}><PubNative /></View> : null}
+          {(i + 1) % 5 === 0 && i < liste.length - 1 ? <View style={{ marginBottom: 10 }}><PubNative /></View> : null}
         </Fragment>
       ))}
     </ScrollView>
