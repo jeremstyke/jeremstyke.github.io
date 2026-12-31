@@ -9,6 +9,8 @@ import os, re, glob, html, json, shutil
 STORE_ID = '6850423748'
 STORE = 'https://apps.apple.com/app/id' + STORE_ID
 LEGAL = {'fr': 'https://jeremstyke.github.io/apps/qrcodepanda/', 'en': 'https://jeremstyke.github.io/apps/en/qrcodepanda/'}
+# 31 dec 2026 : pages legales dans le mini-site (legal_mini.py)
+LEG = {'fr': {'privacy/': 'confidentialite/', 'terms/': 'conditions/', 'support/': 'assistance/'}, 'en': {'privacy/': 'en/privacy/', 'terms/': 'en/terms/', 'support/': 'en/support/'}}
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'qrpanda-src')
 GARDER_DOSSIERS = {'guides', 'img', 'og', 'ph', 'assets', 'vendor', 'logos', 'art', 'en'}
 GARDER_EN = {'guides'}
@@ -129,8 +131,8 @@ def stub(url):
 
 
 def pied(l, P):
-    t = T[l]; L = LEGAL[l]; g = P + ('/en' if l == 'en' else '') + '/guides/'
-    return ('<footer class="qp"><div class="in"><nav><a href="%s">%s</a><a href="%sprivacy/">%s</a><a href="%sterms/">%s</a><a href="%ssupport/">%s</a>'
+    t = T[l]; L = P + '/'; g = P + ('/en' if l == 'en' else '') + '/guides/'
+    return ('<footer class="qp"><div class="in"><nav><a href="%s">%s</a><a href="%s' + LEG[l]['privacy/'] + '">%s</a><a href="%s' + LEG[l]['terms/'] + '">%s</a><a href="%s' + LEG[l]['support/'] + '">%s</a>'
             '<a href="mailto:contact@qrcodegratuit.org">%s</a><a href="%s%s">%s</a><a href="https://jdjweb.app/">JDJWeb</a></nav>'
             '<div>&copy; 2026 QR Code Panda</div></div></footer>') % (g, t['foot'][0], L, t['foot'][1], L, t['foot'][2], L, t['foot'][3], t['foot'][4],
                                                                      P, t['lang_lnk'][1] if t['lang_lnk'][1] != '/' else '/', t['lang_lnk'][0])
@@ -188,7 +190,7 @@ def mini_site(out, P, HOST):
         if rel in ('index.html', 'en/index.html'): continue
         if (en and top in GARDER_EN) or (not en and top in GARDER_DOSSIERS - {'en'}): continue
         legal = {'confidentialite': 'privacy/', 'privacy': 'privacy/', 'mentions-legales': 'terms/', 'legal': 'terms/', 'contact': 'support/'}.get(top)
-        w(f, stub(LEGAL['en' if en else 'fr'] + legal if legal else home['en' if en else 'fr']))
+        w(f, stub(HOST + P + '/' + LEG['en' if en else 'fr'][legal] if legal else home['en' if en else 'fr']))
     # 3) guides : encart vers l'appli, pied de page de l'appli, plus de lien « Mes QR codes » ni vers le générateur
     guides = {'fr': [], 'en': []}
     for l, g in (('fr', os.path.join(out, 'guides')), ('en', os.path.join(out, 'en', 'guides'))):
@@ -214,6 +216,7 @@ def mini_site(out, P, HOST):
             if os.path.basename(os.path.dirname(f)) != 'guides':
                 m = re.search(r'<h1>(.*?)</h1>', t, re.S)
                 if m: guides[l].append((os.path.basename(os.path.dirname(f)), re.sub('<[^>]+>', '', m.group(1))))
+    import legal_mini; legal_mini.ecrire(out, P, HOST, legal_mini.QR)
     w(os.path.join(out, 'index.html'), accueil('fr', P, HOST, guides['fr']))
     w(os.path.join(out, 'en', 'index.html'), accueil('en', P, HOST, guides['en']))
     # 4) plus d'appli web installable ; sitemap et llms.txt de l'appli

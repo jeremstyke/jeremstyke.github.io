@@ -98,7 +98,7 @@ def pied(P):
     return ('<footer><div class="in"><nav><a href="%s/">Jetbox Mail</a><a href="%s/guides/">Guides</a><a href="%sprivacy/">Privacy</a>'
             '<a href="%sterms/">Terms</a><a href="%ssupport/">Support</a><a href="mailto:contact@jetboxmail.com">Contact</a>'
             '<a href="https://jdjweb.app/">JDJWeb</a></nav><div>&copy; 2026 Jetbox Mail. Use for fraud, harassment or any illegal activity is forbidden.</div></div></footer>'
-            ) % (P, P, LEGAL, LEGAL, LEGAL)
+            ) % (P, P, P + '/', P + '/', P + '/')
 
 
 def css_boite():
@@ -178,7 +178,7 @@ def ios_only(out, P, HOST):
                 if os.path.isdir(h): os.rmdir(h)
             os.makedirs(f); w(os.path.join(f, 'index.html'), stub(home))
         elif n.endswith('.html'):
-            dest = {'privacy.html': LEGAL + 'privacy/', 'legal.html': LEGAL + 'terms/'}.get(n, home)
+            dest = {'privacy.html': home + 'privacy/', 'legal.html': home + 'terms/'}.get(n, home)
             w(f, stub(dest))
         else:
             os.remove(f)
@@ -216,6 +216,7 @@ def ios_only(out, P, HOST):
             t = re.sub(r'<div class="cta">.*?</div>', '', t, flags=re.S)
             t = re.sub(r'(<main[^>]*>)', lambda m: m.group(1) + ENCART % {'P': P, 'btn': btn}, t, count=1)
         w(f, t)
+    import legal_mini; legal_mini.ecrire(out, P, HOST, legal_mini.JB)
     w(os.path.join(out, 'index.html'), accueil(P, HOST, guides))
     # 3) sitemap et llms.txt
     urls = [home, home + 'guides/'] + [home + 'guides/%s/' % s for s, _ in guides]
