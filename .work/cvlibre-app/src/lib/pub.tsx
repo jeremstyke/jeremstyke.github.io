@@ -5,7 +5,7 @@ import { getTrackingPermissionsAsync, requestTrackingPermissionsAsync } from "ex
 import { useEffect, useState } from "react";
 import { Image, Platform, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import mobileAds, { AdEventType, AdsConsent, AdsConsentPrivacyOptionsRequirementStatus, BannerAd, BannerAdSize, InterstitialAd, NativeAdView, NativeAsset, NativeAssetType, NativeMediaView, useNativeAd } from "react-native-google-mobile-ads";
+import mobileAds, { AdEventType, AdsConsent, AdsConsentPrivacyOptionsRequirementStatus, BannerAd, BannerAdSize, InterstitialAd, RewardedInterstitialAd, RewardedAdEventType, NativeAdView, NativeAsset, NativeAssetType, NativeMediaView, useNativeAd } from "react-native-google-mobile-ads";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { C } from "./theme";
 import { EN } from "./i18n";
@@ -14,6 +14,7 @@ export const ADMOB = {
   appId: "ca-app-pub-8638687738606649~8734101524",
   banniere: "ca-app-pub-8638687738606649/6416281134",
   interstitiel: "ca-app-pub-8638687738606649/7229448169",
+  recompense: "ca-app-pub-8638687738606649/7835042693", // 31 déc 2026 (Jeremy) : « Récompense CVLibre » (interstitiel avec récompense), entraînement à l'entretien
   natifAccueil: "ca-app-pub-8638687738606649/8955135363", // 31 déc 2026 (Jeremy) : bloc « Natif accueil » (natif avancé)
 };
 
@@ -134,4 +135,32 @@ export function PubNative() {
       {nativeAd.callToAction ? <NativeAsset assetType={NativeAssetType.CALL_TO_ACTION}><Text style={{ marginTop: 10, textAlign: "center", backgroundColor: C.bleu, color: "#ffffff", fontWeight: "800", fontSize: 15, paddingVertical: 11, borderRadius: 12, overflow: "hidden" }}>{nativeAd.callToAction}</Text></NativeAsset> : null}
     </NativeAdView>
   );
+}
+
+// Entraînement à l'entretien (31 déc 2026, Jeremy) : le premier entraînement de chaque jour est gratuit ;
+// ensuite, une vidéo avec récompense débloque 24 h d'entraînements. Si aucune vidéo n'est disponible, on laisse passer.
+const CLE_LIBRE = "cvlibre.entretien.jusqua", CLE_JOUR = "cvlibre.entretien.jour";
+const jourIci = () => new Date().toDateString();
+export async function entretienAccès(): Promise<"libre" | "video"> {
+  const jusqua = Number(await AsyncStorage.getItem(CLE_LIBRE).catch(() => 0)) || 0;
+  if (jusqua > Date.now()) return "libre";
+  const j = await AsyncStorage.getItem(CLE_JOUR).catch(() => null);
+  return j === jourIci() ? "video" : "libre";
+}
+export async function entretienCommence() { await AsyncStorage.setItem(CLE_JOUR, jourIci()).catch(() => {}); }
+export function videoEntretien(): Promise<"ok" | "pasfini" | "indispo"> {
+  return new Promise((fin) => {
+    if (!pret) { fin("indispo"); return; }
+    let gagne = false, fait = false;
+    const ad = RewardedInterstitialAd.createForAdRequest(ADMOB.recompense);
+    const finir = (r: "ok" | "pasfini" | "indispo") => { if (fait) return; fait = true; try { off.forEach((f) => f()); } catch {} fin(r); };
+    const off = [
+      ad.addAdEventListener(RewardedAdEventType.LOADED, () => { ad.show().catch(() => finir("indispo")); }),
+      ad.addAdEventListener(RewardedAdEventType.EARNED_REWARD, () => { gagne = true; AsyncStorage.setItem(CLE_LIBRE, String(Date.now() + 24 * 3600 * 1000)).catch(() => {}); }),
+      ad.addAdEventListener(AdEventType.CLOSED, () => finir(gagne ? "ok" : "pasfini")),
+      ad.addAdEventListener(AdEventType.ERROR, () => finir("indispo")),
+    ];
+    setTimeout(() => finir(gagne ? "ok" : "indispo"), 20000);
+    ad.load();
+  });
 }

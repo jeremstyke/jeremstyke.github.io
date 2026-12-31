@@ -32,7 +32,7 @@ NOTES = """1. No account is needed: the resume, cover letters and applications a
 
 2. What is new in 1.6.0: a simpler design, jobs for you on the home screen with a match score computed on the device from the resume, a distance filter, job alerts (local notification each morning, or a daily email the user confirms by email and can unsubscribe from in one click), an interview practice screen (AI asks interview questions, reads them aloud with the system voice, and reviews the answers; the user can answer by typing or with a microphone button that uses Apple speech recognition, after asking for the microphone and speech recognition permissions), and a Tips and guides screen. Employers do not use the app: the "Hiring?" link opens the website.
 
-3. The app contains no in-app purchase, no paid content and no price. It shows ads (Google AdMob) with the consent form required in Europe and the App Tracking Transparency prompt.
+3. The app contains no in-app purchase, no paid content and no price. It shows ads (Google AdMob) with the consent form required in Europe and the App Tracking Transparency prompt. Interview practice: the first session each day is free; after that the user can watch an optional rewarded ad to unlock 24 hours of practice (if no ad is available, practice stays open). Nothing is ever sold.
 
 4. To test: open the app, tap "Create my resume" (or "Créer mon CV"), fill in a job title and a city, then go back to the home screen to see "Jobs for you". Interview practice and Tips and guides are in the list on the home screen."""
 

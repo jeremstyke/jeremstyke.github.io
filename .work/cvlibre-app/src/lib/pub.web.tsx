@@ -9,3 +9,6 @@ export function PavePub() { return null; }
 export function useBanniereVisible() { return false; }
 
 export function PubNative() { return null; }
+export async function entretienAccès(): Promise<"libre" | "video"> { return "libre"; }
+export async function entretienCommence() {}
+export function videoEntretien(): Promise<"ok" | "pasfini" | "indispo"> { return Promise.resolve("ok"); }

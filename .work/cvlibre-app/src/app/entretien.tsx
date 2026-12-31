@@ -14,6 +14,7 @@ import { Bouton, Champ } from "../lib/ui";
 import { cvStore } from "../lib/store";
 import { stat } from "../lib/stats";
 import Svg, { Path } from "react-native-svg";
+import { entretienAccès, entretienCommence, videoEntretien } from "../lib/pub";
 
 const API = "https://cvlibre-ai-production.up.railway.app/interview";
 const NIVEAUX: [string, string][] = EN ? [["entry level", "Entry-level"], ["a few years", "A few years"], ["experienced", "Experienced"]] : [["debutant", "Débutant"], ["quelques annees", "Quelques années"], ["experimente", "Expérimenté"]];
@@ -86,13 +87,21 @@ export default function Entretien() {
     if (cv.skills) t += "\n" + cv.skills;
     return t.slice(0, 3000);
   }
+  const [acces, setAcces] = useState<"libre" | "video">("libre");
+  useEffect(() => { entretienAccès().then(setAcces); }, [qs.length, fini]);
   async function commencer() {
     if (poste.trim().length < 2) { setMsg(L("Indiquez le poste pour lequel vous vous préparez.", "Enter the job you are preparing for.")); return; }
+    if ((await entretienAccès()) === "video") {
+      setMsg(L("Chargement de la vidéo…", "Loading the video…"));
+      const r = await videoEntretien();
+      if (r === "pasfini") { setMsg(L("Regardez la vidéo jusqu'au bout pour débloquer l'entraînement.", "Watch the video to the end to unlock practice.")); return; }
+      setAcces("libre");
+    }
     setCharge(true); setMsg("");
     const j = await appel({ action: "start", job: poste.trim(), level: niveau, ad: offre.trim(), cv: resumeCv() });
     setCharge(false);
     if (!j || !Array.isArray(j.questions)) { setMsg(erreur(j && j.error)); return; }
-    stat("int_start", "/entretien");
+    stat("int_start", "/entretien"); entretienCommence();
     setQs(j.questions); setI(0); setRes([]); setFb(null); setRep(""); setFini(false);
     setTimeout(() => scroll.current?.scrollTo({ y: 0, animated: true }), 50);
   }
@@ -140,7 +149,8 @@ export default function Entretien() {
                 <Switch value={avecCv} onValueChange={setAvecCv} trackColor={{ true: C.bleu }} />
               </View>
             ) : null}
-            <Bouton titre={L("Commencer l'entretien", "Start the interview")} onPress={commencer} charge={charge} style={{ marginTop: 10 }} />
+            <Bouton titre={acces === "video" ? L("▶ Regarder une courte vidéo et commencer", "▶ Watch a short video and start") : L("Commencer l'entretien", "Start the interview")} onPress={commencer} charge={charge} style={{ marginTop: 10 }} />
+            <Text style={st.note}>{acces === "video" ? L("Votre entraînement gratuit du jour est utilisé. Une courte vidéo débloque les entraînements pendant 24 h.", "Your free practice for today is used. A short video unlocks practice for 24 hours.") : L("Un entraînement gratuit par jour. Ensuite, une courte vidéo débloque 24 h d'entraînements.", "One free practice a day. After that, a short video unlocks 24 hours of practice.")}</Text>
             {msg ? <Text style={st.msg}>{msg}</Text> : null}
             <Text style={st.note}>{L("Vos réponses sont envoyées à l'IA pour être évaluées, puis ne sont pas conservées.", "Your answers are sent to the AI to be assessed, then not kept.")}</Text>
           </>
