@@ -1,4 +1,4 @@
-// Accueil (onglet Créer) : choisir ce qu'on veut partager, et les derniers QR codes.
+// Accueil (onglet Créer) : choisir ce qu'on veut partager. 31 déc 2026 (Jeremy) : plus de « Mes derniers QR codes » (ils sont dans l'onglet Mes QR codes).
 import React, { useEffect, useState } from "react";
 import { ScrollView, View, Text, Pressable, Image, StyleSheet } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -44,20 +44,6 @@ export default function Accueil() {
         ); })}
       </View>
 
-      {l.length ? (<>
-        <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "baseline", marginTop: 8 }}>
-          <Text style={st.h2}>{t("recents")}</Text>
-          <Text style={{ color: C.bleu, fontWeight: "800" }} onPress={() => router.navigate("/codes")}>{t("voirTout")}</Text>
-        </View>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 12, paddingBottom: 6, paddingRight: 4 }}>
-          {l.slice(0, 8).map((c) => (
-            <Pressable key={c.id} onPress={() => router.push(`/code/${c.id}`)} style={({ pressed }) => [st.recent, pressed && { opacity: 0.85 }]}>
-              <View style={{ backgroundColor: c.style.bg, padding: 4, borderRadius: 10 }}><QR texte={contenu(c.type, c.champs)} style={c.style} taille={96} /></View>
-              <Text numberOfLines={1} style={{ fontWeight: "800", color: C.encre, marginTop: 8, width: 104 }}>{c.nom}</Text>
-            </Pressable>
-          ))}
-        </ScrollView>
-      </>) : null}
     </ScrollView>
   );
 }
