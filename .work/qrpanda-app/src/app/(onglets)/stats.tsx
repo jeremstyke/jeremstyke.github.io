@@ -64,7 +64,7 @@ export default function Stats() {
         </View>
       ) : (<>
         <View style={{ flexDirection: "row", gap: 8, marginBottom: 14 }}>
-          {[[String(codes.length), L("QR dynamiques", "Dynamic QR")], [String(total), L("scans au total", "total scans")], [String(mois), L("scans ce mois", "scans this month")]].map(([n, l]) => (
+          {[[String(codes.length), L("QR dynamiques", "Dynamic QR")], [String(total), L("scans au total", "total scans")], [String(codes.filter((c) => (c.scans || 0) > 0).length), L("QR déjà scannés", "QR scanned")]].map(([n, l]) => (
             <View key={l} style={[s.carte, { flex: 1, alignItems: "center", padding: 12, marginBottom: 0 }]}>
               <Text style={{ fontSize: 22, fontWeight: "800", color: C.encre }}>{n}</Text>
               <Text style={{ fontSize: 12, color: C.doux, textAlign: "center" }}>{l}</Text>
