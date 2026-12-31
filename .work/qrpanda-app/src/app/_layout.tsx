@@ -19,6 +19,7 @@ export default function Racine() {
           <Stack.Screen name="creer" options={{ title: "", headerBackTitle: t("retour") }} />
           <Stack.Screen name="code/[id]" options={{ title: "" }} />
           <Stack.Screen name="dynamique" options={{ title: "", headerBackTitle: t("retour") }} />
+          <Stack.Screen name="compte" options={{ title: "", headerBackTitle: t("retour") }} />
         </Stack>
       </SafeAreaInsetsContext.Provider>
       <BannierePub />

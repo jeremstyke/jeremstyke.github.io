@@ -1,6 +1,6 @@
 // Éditeur d'un QR code (ouvert depuis l'accueil avec un type, ou depuis « Modifier » avec un id).
 import React, { useEffect, useRef, useState } from "react";
-import { ScrollView, View, Text, Pressable, Image, Platform, KeyboardAvoidingView, Switch } from "react-native";
+import { ScrollView, View, Text, Pressable, Image, Platform, KeyboardAvoidingView } from "react-native";
 import { L, connecte, creerDyn, modifierDyn, erreur } from "../lib/dyn";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useLocalSearchParams, router, Stack } from "expo-router";
@@ -40,12 +40,12 @@ export default function Creer() {
   const [msg, setMsg] = useState("");
   // 31 déc 2026 (Jeremy) : QR code dynamique gratuit (destination modifiable après impression)
   const [dyn, setDyn] = useState(dynP === "1");
-  // 31 déc 2026 (Jeremy) : pour un nouveau lien, on demande d'abord « statique ou dynamique ? » ; dynamique = connexion par e-mail
-  const [choix, setChoix] = useState<"" | "s" | "d">(dynP === "1" ? "d" : dynP === "0" ? "s" : "");
-  async function choisirType(c: "s" | "d") {
+  useEffect(() => { if (dynP === "1" && !id) connecte().then((c) => { if (!c) router.push("/compte"); }); }, []);
+  // 31 déc 2026 (Jeremy) : interrupteur Statique / Dynamique en haut du formulaire ; dynamique = compte (connexion par e-mail)
+  async function choisirType(d: boolean) {
     Haptics.selectionAsync().catch(() => {});
-    setChoix(c); setDyn(c === "d");
-    if (c === "d" && !(await connecte())) router.push("/dynamique");
+    setDyn(d);
+    if (d && !(await connecte())) router.push("/compte");
   }
   const ref = useRef<any>(null);
 
@@ -65,7 +65,7 @@ export default function Creer() {
     const nomFinal = nom.trim() || (type === "lien" ? (champs.url || "").replace(/^https?:\/\//, "").slice(0, 40) : t(type as Cle));
     let ch = champs;
     if (type === "lien" && dyn) {
-      if (!(await connecte())) { flash(L("Connectez-vous d'abord pour créer un QR code dynamique.", "Sign in first to create a dynamic QR code.")); router.push("/dynamique"); return null; }
+      if (!(await connecte())) { flash(L("Connectez-vous d'abord pour créer un QR code dynamique.", "Sign in first to create a dynamic QR code.")); router.push("/compte"); return null; }
       const dest = contenu("lien", { url: champs.url || "" });
       if (!dest) { flash(t("remplir")); return null; }
       const j = champs.dyn ? await modifierDyn(champs.dyn, nomFinal, dest) : await creerDyn(nomFinal, dest);
@@ -98,23 +98,6 @@ export default function Creer() {
                   <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>{[style.fg, ...PALETTE.filter((c) => c !== style.fg), "#f5a623", "#db2777"].map((c, i) => <Pressable key={c + i} accessibilityLabel={c} onPress={() => setStyle((s0) => ({ ...s0, logoCouleur: c }))} style={pastille(c, (style.logoCouleur || style.fg) === c)}>{(style.logoCouleur || style.fg) === c ? <Text style={{ color: "#fff", fontWeight: "900" }}>✓</Text> : null}</Pressable>)}</View>
                 </View>
               ) : null;
-  if (!id && !cid && type === "lien" && !choix) return (
-    <ScrollView style={{ flex: 1, backgroundColor: C.fond }} contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
-      <Stack.Screen options={{ title: t(type as Cle), headerShadowVisible: false, headerStyle: { backgroundColor: C.bleu }, headerTintColor: C.blanc, headerTitleStyle: { color: C.blanc, fontWeight: "800" } }} />
-      <Text style={{ fontSize: 22, fontWeight: "800", color: C.encre, marginBottom: 6 }}>{L("Quel QR code voulez-vous créer ?", "Which QR code do you want to create?")}</Text>
-      <Text style={{ fontSize: 15, color: C.doux, marginBottom: 18 }}>{L("Les deux sont gratuits.", "Both are free.")}</Text>
-      {([["s", L("QR code statique", "Static QR code"), L("Le lien est inscrit dans le QR code. Sans compte. Il ne peut plus être changé après impression.", "The link is written into the QR code. No account. It cannot be changed after printing."), I.qr],
-         ["d", L("QR code dynamique", "Dynamic QR code"), L("Changez le lien quand vous voulez, même après impression, et voyez combien de fois il est scanné. Connexion avec votre adresse e-mail.", "Change the link whenever you want, even after printing, and see how many times it is scanned. Sign in with your email address."), I.qr]] as const).map(([k, titre, txt]) => (
-        <Pressable key={k} accessibilityRole="button" onPress={() => choisirType(k)} style={({ pressed }) => [s.carte, { marginBottom: 12, borderWidth: 1, borderColor: C.ligne }, pressed && { opacity: 0.75 }]}>
-          <View style={{ flexDirection: "row", alignItems: "center", gap: 8, marginBottom: 6 }}>
-            <Text style={{ fontSize: 17, fontWeight: "800", color: C.encre, flex: 1 }}>{titre}</Text>
-          </View>
-          <Text style={{ fontSize: 14.5, color: C.doux, lineHeight: 20 }}>{txt}</Text>
-        </Pressable>
-      ))}
-    </ScrollView>
-  );
-
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: C.fond }} behavior={Platform.OS === "ios" ? "padding" : undefined} keyboardVerticalOffset={90}>
       <Stack.Screen options={{ title: cid ? t("modifier") : t(type as Cle), headerShadowVisible: false, headerStyle: { backgroundColor: C.bleu }, headerTintColor: C.blanc, headerTitleStyle: { color: C.blanc, fontWeight: "800" } }} />
@@ -128,21 +111,23 @@ export default function Creer() {
 
         <View style={{ padding: 16 }}>
           <View style={s.carte}>
-            {CHAMPS[type].map(([k, l, o]) => <Champ key={type + k} label={t(l)} value={champs[k] || ""} onChangeText={(v) => set(k, v)} {...(o || {})} placeholder={(o as any)?.placeholder || (k === "url" ? t("phLien") : "")} />)}
             {type === "lien" ? (
-              <View style={{ backgroundColor: C.pale, borderRadius: 14, padding: 12, marginBottom: 12 }}>
-                <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
-                  <View style={{ flex: 1 }}>
-                    <Text style={{ fontWeight: "800", color: C.encre, fontSize: 15 }}>{L("QR code dynamique", "Dynamic QR code")}</Text>
-                    <Text style={{ color: C.doux, fontSize: 13, marginTop: 2, lineHeight: 18 }}>{L("Changez le lien après impression, sans changer le QR code, et voyez le nombre de scans. Gratuit.", "Change the link after printing, without changing the QR code, and see how many scans. Free.")}</Text>
-                  </View>
-                  <Switch value={dyn} onValueChange={setDyn} trackColor={{ true: C.bleu }} accessibilityLabel={L("QR code dynamique", "Dynamic QR code")} />
+              <View style={{ marginBottom: 14 }}>
+                <View accessibilityRole="tablist" style={{ flexDirection: "row", backgroundColor: C.pale, borderRadius: 12, padding: 4 }}>
+                  {([[false, L("Statique", "Static")], [true, L("Dynamique", "Dynamic")]] as const).map(([d, lib]) => (
+                    <Pressable key={String(d)} accessibilityRole="tab" accessibilityState={{ selected: dyn === d }} onPress={() => choisirType(d)}
+                      style={{ flex: 1, paddingVertical: 9, borderRadius: 9, alignItems: "center", backgroundColor: dyn === d ? C.blanc : "transparent", shadowColor: "#000", shadowOpacity: dyn === d ? 0.08 : 0, shadowRadius: 4, shadowOffset: { width: 0, height: 1 } }}>
+                      <Text style={{ fontWeight: "800", fontSize: 15, color: dyn === d ? C.bleu : C.doux }}>{lib}</Text>
+                    </Pressable>
+                  ))}
                 </View>
+                <Text style={{ color: C.doux, fontSize: 13, marginTop: 8, lineHeight: 18 }}>{dyn ? L("Gratuit. Changez le lien quand vous voulez, même après impression, et suivez les scans dans Stats. Compte avec votre e-mail.", "Free. Change the link anytime, even after printing, and track scans in Stats. Account with your email.") : L("Le lien est inscrit dans le QR code. Sans compte, mais il ne pourra plus être changé après impression.", "The link is written into the QR code. No account, but it cannot be changed after printing.")}</Text>
                 {dyn && champs.dyn ? <Text style={{ color: C.bleu, fontSize: 13, marginTop: 8, fontWeight: "700" }}>{"qrcodegratuit.org/r/" + champs.dyn}</Text> : null}
                 {dyn && !champs.dyn ? <Text style={{ color: C.doux, fontSize: 13, marginTop: 8 }}>{L("Le QR code dynamique est créé quand vous enregistrez.", "The dynamic QR code is created when you save.")}</Text> : null}
                 {!dyn && champs.dyn ? <Text style={{ color: C.rouge, fontSize: 13, marginTop: 8 }}>{L("Si vous enregistrez, ce QR code redeviendra un lien simple. Le code déjà imprimé continuera de mener au dernier lien enregistré.", "If you save, this QR code becomes a plain link again. The printed code will keep leading to the last saved link.")}</Text> : null}
               </View>
             ) : null}
+            {CHAMPS[type].map(([k, l, o]) => <Champ key={type + k} label={t(l)} value={champs[k] || ""} onChangeText={(v) => set(k, v)} {...(o || {})} placeholder={(o as any)?.placeholder || (k === "url" ? t("phLien") : "")} />)}
             {type === "wifi" ? <><Text style={s.lab}>{t("securite")}</Text><View style={{ flexDirection: "row", flexWrap: "wrap" }}>{["WPA", "WEP", "nopass"].map((k) => <Puce key={k} titre={k === "nopass" ? t("sansMdp") : k} actif={(champs.secu || "WPA") === k} onPress={() => set("secu", k)} />)}</View></> : null}
             <Champ label={t("nomCode")} value={nom} onChangeText={setNom} />
           </View>

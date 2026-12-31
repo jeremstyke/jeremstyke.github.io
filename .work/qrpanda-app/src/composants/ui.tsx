@@ -15,6 +15,7 @@ export function Icone({ d, c = C.encre, t = 20 }: { d: string; c?: string; t?: n
   return <Svg width={t} height={t} viewBox="0 0 24 24"><Path d={d} fill="none" stroke={c} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" /></Svg>;
 }
 export const I = {
+  stats: "M4 20V10M10 20V4M16 20v-7M22 20H2",
   partager: "M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6",
   photo: "M4 7h3l2-3h6l2 3h3v12H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z",
   enregistrer: "M5 3h11l3 3v15H5zM8 3v5h7M8 21v-7h8v7",

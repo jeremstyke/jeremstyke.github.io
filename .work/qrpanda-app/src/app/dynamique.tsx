@@ -1,6 +1,6 @@
 // Connexion pour les QR codes dynamiques (31 déc 2026) : code reçu par e-mail, comme sur le site. Suppression du compte possible ici.
 import React, { useEffect, useState } from "react";
-import { ScrollView, View, Text, Alert, Platform, KeyboardAvoidingView } from "react-native";
+import { ScrollView, View, Text, Alert, Platform, KeyboardAvoidingView, Pressable } from "react-native";
 import { router, Stack } from "expo-router";
 import { Bouton, Champ, s } from "../composants/ui";
 import { C } from "../lib/theme";
@@ -10,7 +10,8 @@ export default function Dynamique() {
   const [ok, setOk] = useState<boolean | null>(null);
   const [email, setEmail] = useState(""), [code, setCode] = useState(""), [etape, setEtape] = useState(1);
   const [msg, setMsg] = useState(""), [charge, setCharge] = useState(false), [qui, setQui] = useState("");
-  useEffect(() => { connecte().then((c) => { setOk(c); if (c) moi().then((j) => { if (j && j.ok) setQui(j.email || ""); else setOk(false); }); }); }, []);
+  const [codes, setCodes] = useState<any[]>([]), [mois, setMois] = useState(0);
+  useEffect(() => { connecte().then((c) => { setOk(c); if (c) moi().then((j) => { if (j && j.ok) { setQui(j.email || ""); setCodes(j.codes || []); setMois(j.mois || 0); } else setOk(false); }); }); }, []);
   async function envoyer() {
     setCharge(true); setMsg("");
     const j = await envoyerCode(email.trim()); setCharge(false);
@@ -22,6 +23,7 @@ export default function Dynamique() {
     const j = await verifierCode(email.trim(), code.trim()); setCharge(false);
     if (!j.ok) { setMsg(erreur(j)); return; }
     setOk(true); setQui(email.trim());
+    moi().then((m) => { if (m && m.ok) { setCodes(m.codes || []); setMois(m.mois || 0); } });
     if (router.canGoBack()) router.back();
   }
   function supprimer() {
@@ -32,14 +34,24 @@ export default function Dynamique() {
   }
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
-      <Stack.Screen options={{ title: L("QR codes dynamiques", "Dynamic QR codes") }} />
+      <Stack.Screen options={{ title: L("Mon compte", "My account") }} />
       <ScrollView style={s.ecran} contentContainerStyle={{ padding: 16 }} keyboardShouldPersistTaps="handled">
         <View style={s.carte}>
-          <Text style={s.h2}>{L("QR codes dynamiques gratuits", "Free dynamic QR codes")}</Text>
+          <Text style={s.h2}>{ok ? L("Mon compte", "My account") : L("Connexion", "Sign in")}</Text>
           <Text style={{ color: C.doux, lineHeight: 21, marginBottom: 14 }}>{L("Un QR code dynamique mène vers un lien que vous pouvez changer à tout moment, même après l'avoir imprimé. Vous voyez aussi combien de fois il est scanné. Pour les retrouver et les modifier, connectez-vous avec votre e-mail : nous vous envoyons un code, sans mot de passe.", "A dynamic QR code leads to a link you can change at any time, even after printing it. You also see how many times it is scanned. To find and edit them, sign in with your email: we send you a code, no password.")}</Text>
           {ok ? (<>
             <Text style={{ color: C.ok, fontWeight: "800", marginBottom: 12 }}>{L("✓ Connecté", "✓ Signed in") + (qui ? " : " + qui : "")}</Text>
-            <Bouton titre={L("Créer un QR code dynamique", "Create a dynamic QR code")} onPress={() => router.replace({ pathname: "/creer", params: { type: "lien" } })} />
+            <View style={{ flexDirection: "row", gap: 8, marginBottom: 14 }}>
+              {[[String(codes.length), L("QR dynamiques", "Dynamic QR")], [String(codes.reduce((a, c) => a + (c.scans || 0), 0)), L("scans au total", "total scans")], [String(mois), L("scans ce mois", "scans this month")]].map(([n, l]) => (
+                <View key={l} style={{ flex: 1, backgroundColor: C.pale, borderRadius: 12, padding: 10, alignItems: "center" }}>
+                  <Text style={{ fontSize: 20, fontWeight: "800", color: C.encre }}>{n}</Text>
+                  <Text style={{ fontSize: 12, color: C.doux, textAlign: "center" }}>{l}</Text>
+                </View>
+              ))}
+            </View>
+            <Bouton titre={L("Voir mes stats", "See my stats")} onPress={() => router.push("/stats")} />
+            <View style={{ height: 10 }} />
+            <Bouton titre={L("Créer un QR code dynamique", "Create a dynamic QR code")} type="doux" onPress={() => router.push({ pathname: "/creer", params: { type: "lien", dyn: "1" } })} />
             <View style={{ height: 10 }} />
             <Bouton titre={L("Se déconnecter", "Sign out")} type="doux" onPress={async () => { await deconnecter(); setOk(false); setEtape(1); }} />
             <View style={{ height: 10 }} />
