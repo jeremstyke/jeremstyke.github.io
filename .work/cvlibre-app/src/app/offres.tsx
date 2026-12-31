@@ -144,6 +144,41 @@ function CarteOffre({ o, nouvelle }: { o: Offre; nouvelle?: boolean }) {
   );
 }
 
+const RAYONS = [5, 10, 20, 30, 50, 100];
+// 31 déc 2026 (Jeremy) : alerte emploi par e-mail, 1 e-mail par jour au maximum, confirmation par e-mail, désabonnement en un clic.
+function AlerteMail({ q, ville }: { q: string; ville: string }) {
+  const [ouvert, setOuvert] = useState(false);
+  const [mail, setMail] = useState(cvStore.get().email || "");
+  const [charge, setCharge] = useState(false), [msg, setMsg] = useState(""), [fait, setFait] = useState(false);
+  async function creer() {
+    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(mail.trim())) { setMsg(L("Indiquez un e-mail valide.", "Enter a valid email.")); return; }
+    setCharge(true); setMsg("");
+    try {
+      const r = await fetch("https://zltqrnflowxkycrjmhbx.supabase.co/functions/v1/cvlibre-alertes", { method: "POST", headers: { "content-type": "application/json", Origin: "https://cvlibre.com" }, body: JSON.stringify({ action: "add", email: mail.trim(), q, ville, lang: EN ? "en" : "fr" }) });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && !j.error) { setFait(true); stat("alerte_mail_ok", "/offres"); }
+      else setMsg(j.error === "email" ? L("Cet e-mail ne semble pas valide.", "This email does not look valid.") : j.error === "trop" ? L("Vous avez déjà beaucoup d'alertes. Supprimez-en une depuis un e-mail d'alerte.", "You already have many alerts. Remove one from an alert email.") : L("L'alerte n'a pas pu être créée. Réessayez.", "The alert could not be created. Please try again."));
+    } catch { setMsg(L("Connexion impossible. Réessayez.", "Unable to connect. Please try again.")); }
+    setCharge(false);
+  }
+  return (
+    <View style={[st.alerte, { flexDirection: "column", alignItems: "stretch", gap: 0, marginTop: 10 }]}>
+      <Pressable accessibilityRole="button" accessibilityState={{ expanded: ouvert }} onPress={() => setOuvert(!ouvert)} style={{ flexDirection: "row", alignItems: "center" }}>
+        <View style={{ flex: 1 }}>
+          <Text style={st.alerteT}>{L("✉️ Recevoir ces offres par e-mail", "✉️ Get these jobs by email")}</Text>
+          <Text style={st.alerteS}>{L("1 e-mail par jour au maximum, seulement s'il y a du nouveau. Désabonnement en un clic.", "At most 1 email a day, only when there is something new. Unsubscribe in one click.")}</Text>
+        </View>
+        <Text style={{ fontSize: 24, color: C.bleu, fontWeight: "700", marginLeft: 8 }}>{ouvert ? "−" : "+"}</Text>
+      </Pressable>
+      {ouvert ? (fait ? <Text style={[st.alerteS, { marginTop: 10, color: C.vert, fontWeight: "700" }]}>{L("C'est presque fini : ouvrez l'e-mail que nous venons d'envoyer et confirmez votre alerte.", "Almost done: open the email we just sent and confirm your alert.")}</Text> : <View style={{ marginTop: 12 }}>
+        <Champ label={L("Votre e-mail", "Your email")} value={mail} onChangeText={setMail} keyboardType="email-address" autoCapitalize="none" autoCorrect={false} textContentType="emailAddress" />
+        {msg ? <Text style={[st.alerteS, { color: C.rouge, marginTop: -6, marginBottom: 8 }]}>{msg}</Text> : null}
+        <Bouton titre={L("Créer mon alerte", "Create my alert")} onPress={creer} charge={charge} />
+      </View>) : null}
+    </View>
+  );
+}
+
 export default function Offres() {
   const ins = useSafeAreaInsets();
   const [q, setQ] = useState("");
@@ -154,6 +189,9 @@ export default function Offres() {
   const contrat0 = contrat;
   const [temps, setTemps] = useState("");
   const temps0 = temps;
+  // 31 déc 2026 (Jeremy) : on choisit le rayon autour de la ville, comme sur le site
+  const [rayon, setRayon] = useState(20);
+  const rayon0 = rayon;
   const [offres, setOffres] = useState<Offre[]>([]);
   const [page, setPage] = useState(0);
   const [fin, setFin] = useState(false);
@@ -169,9 +207,9 @@ export default function Offres() {
   useEffect(() => {
     lireAlerte().then(setAlerte).catch(() => {});
     AsyncStorage.getItem(CLE).then((s) => {
-      if (!s) return; try { const v = JSON.parse(s); setQ(v.q || ""); setVille(v.ville || ""); setContrat(v.contrat || ""); setTemps(v.temps || "");
+      if (!s) return; try { const v = JSON.parse(s); setQ(v.q || ""); setVille(v.ville || ""); setContrat(v.contrat || ""); setTemps(v.temps || ""); if (v.rayon) setRayon(v.rayon);
         // ouverte depuis la notification du matin, ou recherche déjà faite : on montre tout de suite les offres
-        if (v.q || v.ville) chercher(0, { q: v.q || "", ville: v.ville || "", contrat: v.contrat || "", temps: v.temps || "" });
+        if (v.q || v.ville) chercher(0, { q: v.q || "", ville: v.ville || "", contrat: v.contrat || "", temps: v.temps || "", rayon: v.rayon || 20 });
       } catch {} }).catch(() => {});
   }, [auto]);
 
@@ -211,14 +249,14 @@ export default function Offres() {
     setGeo(false);
   }
 
-  async function chercher(p: number, v?: { q: string; ville: string; contrat: string; temps?: string }) {
-    const q = v ? v.q : q0, ville = v ? v.ville : ville0, contrat = v ? v.contrat : contrat0, temps = v ? v.temps || "" : temps0;
+  async function chercher(p: number, v?: { q: string; ville: string; contrat: string; temps?: string; rayon?: number }) {
+    const q = v ? v.q : q0, ville = v ? v.ville : ville0, contrat = v ? v.contrat : contrat0, temps = v ? v.temps || "" : temps0, rayon = v ? v.rayon || 20 : rayon0;
     if (!q.trim() && !ville.trim()) { setMsg(L("Indiquez un métier ou une ville.", "Enter a job title or a city.")); return; }
     setCharge(true); setMsg(""); setCherche(true);
     if (p === 0) { stat("offre_recherche", "/offres"); }
-    if (p === 0) AsyncStorage.setItem(CLE, JSON.stringify({ q, ville, contrat, temps })).catch(() => {});
+    if (p === 0) AsyncStorage.setItem(CLE, JSON.stringify({ q, ville, contrat, temps, rayon })).catch(() => {});
     try {
-      const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json", Origin: "https://cvlibre.com" }, body: JSON.stringify(EN ? { q: q.trim(), ville: ville.trim(), contrat: "", temps: temps === "m" ? "p" : temps, page: p, lang: "en", cc: "US" } : { q: q.trim(), ville: ville.trim(), contrat, temps, page: p }) });
+      const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json", Origin: "https://cvlibre.com" }, body: JSON.stringify(EN ? { q: q.trim(), ville: ville.trim(), contrat: "", temps: temps === "m" ? "p" : temps, page: p, lang: "en", cc: "US", rayon } : { q: q.trim(), ville: ville.trim(), contrat, temps, page: p, rayon }) });
       const j = await r.json();
       const liste: Offre[] = Array.isArray(j.offres) ? j.offres.filter((o: any) => o && o.titre && o.url) : [];
       const miennes = p === 0 ? await offresCvlibre(q, ville) : [];
@@ -243,6 +281,14 @@ export default function Offres() {
       <Pressable accessibilityRole="button" onPress={autourDeMoi} disabled={geo} hitSlop={6} style={{ alignSelf: "flex-start", marginTop: -6, marginBottom: 14, flexDirection: "row", alignItems: "center", gap: 6 }}>
         {geo ? <ActivityIndicator size="small" color={C.bleu} /> : null}<Text style={st.lien}>{L("📍 Autour de moi", "📍 Near me")}</Text>
       </Pressable>
+      {ville.trim() ? <><Text style={st.label}>{L("Rayon autour de la ville", "Distance from the city")}</Text>
+      <View style={st.puces}>
+        {RAYONS.map((r) => (
+          <Pressable key={r} accessibilityRole="button" accessibilityState={{ selected: rayon === r }} onPress={() => setRayon(r)} style={[st.puce, rayon === r && st.puceOn]}>
+            <Text style={[st.puceT, rayon === r && { color: C.blanc }]}>{r} {EN ? "mi" : "km"}</Text>
+          </Pressable>
+        ))}
+      </View></> : null}
       {EN ? null : <><Text style={st.label}>Contrat</Text>
       <View style={st.puces}>
         {CONTRATS.map(([v, l]) => (
@@ -270,6 +316,7 @@ export default function Offres() {
           <Switch value={alerteIci} onValueChange={basculerAlerte} trackColor={{ true: C.bleu }} accessibilityLabel={L("Me prévenir chaque matin des nouvelles offres", "Notify me every morning about new jobs")} />
         </View>
       ) : null}
+      {offres.length && (faite.q || faite.ville) ? <AlerteMail q={faite.q} ville={faite.ville} /> : null}
       {nouv.size ? <Text style={st.nouvN}>{L(`${nouv.size} nouvelle${nouv.size > 1 ? "s" : ""} offre${nouv.size > 1 ? "s" : ""} depuis votre dernière visite`, `${nouv.size} new job${nouv.size > 1 ? "s" : ""} since your last visit`)}</Text> : null}
       {offres.length ? <Text style={st.nb}>{offres.length} {EN ? (offres.length > 1 ? "jobs" : "job") : "offre" + (offres.length > 1 ? "s" : "")}</Text> : null}
       {/* 17 déc 2026 (Jeremy) : un pavé pub 300 x 250 toutes les 5 offres */}

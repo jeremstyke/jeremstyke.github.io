@@ -41,6 +41,7 @@ export default function Layout() {
         <Stack.Screen name="candidatures" options={{ title: L("Mes candidatures", "My applications") }} />
         <Stack.Screen name="connexion" options={{ title: L("Mon compte", "My account") }} />
         <Stack.Screen name="compte" options={{ title: L("Mes CV et lettres", "My resumes and letters") }} />
+        <Stack.Screen name="conseils" options={{ title: L("Conseils et guides", "Tips and guides") }} />
         <Stack.Screen name="entretien" options={{ title: L("Entraînement à l'entretien", "Interview practice") }} />
       </Stack>
       </View>

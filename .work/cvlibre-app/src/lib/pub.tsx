@@ -3,16 +3,18 @@
 import { usePathname } from "expo-router";
 import { getTrackingPermissionsAsync, requestTrackingPermissionsAsync } from "expo-tracking-transparency";
 import { useEffect, useState } from "react";
-import { Platform, View } from "react-native";
+import { Image, Platform, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import mobileAds, { AdEventType, AdsConsent, AdsConsentPrivacyOptionsRequirementStatus, BannerAd, BannerAdSize, InterstitialAd } from "react-native-google-mobile-ads";
+import mobileAds, { AdEventType, AdsConsent, AdsConsentPrivacyOptionsRequirementStatus, BannerAd, BannerAdSize, InterstitialAd, NativeAdView, NativeAsset, NativeAssetType, NativeMediaView, useNativeAd } from "react-native-google-mobile-ads";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { C } from "./theme";
+import { EN } from "./i18n";
 
 export const ADMOB = {
   appId: "ca-app-pub-8638687738606649~8734101524",
   banniere: "ca-app-pub-8638687738606649/6416281134",
   interstitiel: "ca-app-pub-8638687738606649/7229448169",
+  natifAccueil: "ca-app-pub-8638687738606649/8955135363", // 31 déc 2026 (Jeremy) : bloc « Natif accueil » (natif avancé)
 };
 
 let pret = false, choixPossibles = false;
@@ -107,5 +109,29 @@ export function PavePub() {
     <View style={{ alignItems: "center", marginTop: 4, marginBottom: 16, display: vide ? "none" : "flex" }}>
       <BannerAd unitId={ADMOB.banniere} size={BannerAdSize.MEDIUM_RECTANGLE} onAdFailedToLoad={() => setVide(true)} onAdLoaded={() => setVide(false)} />
     </View>
+  );
+}
+
+// Pub native « Natif accueil » (31 déc 2026, Jeremy) : une carte au style de l'appli sur l'accueil, avec la mention « Annonce ».
+// Rien ne s'affiche si aucune pub n'est prête ou si le consentement ne le permet pas.
+export function PubNative() {
+  const [ok, setOk] = useState(pret);
+  useEffect(() => { abonnes.add(setOk); demarrerPub(); return () => { abonnes.delete(setOk); }; }, []);
+  const { status, nativeAd } = useNativeAd({ adUnitId: ok ? ADMOB.natifAccueil : null });
+  if (status !== "loaded" || !nativeAd) return null;
+  return (
+    <NativeAdView nativeAd={nativeAd} style={{ backgroundColor: C.carte, borderRadius: 18, padding: 14, marginTop: 14, shadowColor: C.ombre, shadowOpacity: 0.08, shadowRadius: 14, shadowOffset: { width: 0, height: 6 }, elevation: 3 }}>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+        {nativeAd.icon ? <NativeAsset assetType={NativeAssetType.ICON}><Image source={{ uri: nativeAd.icon.url }} style={{ width: 40, height: 40, borderRadius: 10 }} /></NativeAsset> : null}
+        <View style={{ flex: 1 }}>
+          <NativeAsset assetType={NativeAssetType.HEADLINE}><Text numberOfLines={1} style={{ fontSize: 15, fontWeight: "800", color: C.encre }}>{nativeAd.headline}</Text></NativeAsset>
+          {nativeAd.advertiser ? <NativeAsset assetType={NativeAssetType.ADVERTISER}><Text numberOfLines={1} style={{ fontSize: 12.5, color: C.gris }}>{nativeAd.advertiser}</Text></NativeAsset> : null}
+        </View>
+        <Text style={{ fontSize: 11, fontWeight: "800", color: C.gris, borderWidth: 1, borderColor: C.trait, borderRadius: 6, paddingHorizontal: 6, paddingVertical: 2, overflow: "hidden" }}>{EN ? "Ad" : "Annonce"}</Text>
+      </View>
+      <NativeMediaView style={{ width: "100%", aspectRatio: 1.91, marginTop: 10, borderRadius: 12, overflow: "hidden" }} resizeMode="cover" />
+      {nativeAd.body ? <NativeAsset assetType={NativeAssetType.BODY}><Text numberOfLines={2} style={{ fontSize: 14, color: C.encre2, marginTop: 8, lineHeight: 19 }}>{nativeAd.body}</Text></NativeAsset> : null}
+      {nativeAd.callToAction ? <NativeAsset assetType={NativeAssetType.CALL_TO_ACTION}><Text style={{ marginTop: 10, textAlign: "center", backgroundColor: C.bleu, color: "#ffffff", fontWeight: "800", fontSize: 15, paddingVertical: 11, borderRadius: 12, overflow: "hidden" }}>{nativeAd.callToAction}</Text></NativeAsset> : null}
+    </NativeAdView>
   );
 }
