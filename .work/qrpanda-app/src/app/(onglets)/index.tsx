@@ -44,16 +44,6 @@ export default function Accueil() {
         ); })}
       </View>
 
-      {/* 31 déc 2026 (Jeremy) : QR codes dynamiques gratuits */}
-      <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: "/creer", params: { type: "lien", dyn: "1" } })} style={({ pressed }) => [{ flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: C.blanc, borderRadius: 18, padding: 14, marginTop: 14, borderWidth: 2, borderColor: C.pale }, pressed && { opacity: 0.85 }]}>
-        <View style={[st.bulle, { backgroundColor: C.pale }]}><Icone d={I.qr} c={C.bleu} t={22} /></View>
-        <View style={{ flex: 1 }}>
-          <Text style={{ fontWeight: "800", color: C.encre, fontSize: 16 }}>{LANGUE === "fr" ? "QR code dynamique" : "Dynamic QR code"} <Text style={{ color: C.ok, fontSize: 13 }}>{LANGUE === "fr" ? "Gratuit et illimité" : "Free and unlimited"}</Text></Text>
-          <Text style={{ color: C.doux, fontSize: 13, marginTop: 2 }}>{LANGUE === "fr" ? "Changez le lien après impression, voyez les scans" : "Change the link after printing, see the scans"}</Text>
-        </View>
-        <Text style={{ color: C.doux, fontSize: 22 }}>›</Text>
-      </Pressable>
-
       {l.length ? (<>
         <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "baseline", marginTop: 8 }}>
           <Text style={st.h2}>{t("recents")}</Text>
