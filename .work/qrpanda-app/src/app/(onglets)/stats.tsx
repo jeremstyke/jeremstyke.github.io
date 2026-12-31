@@ -48,6 +48,7 @@ export default function Stats() {
         <Text style={{ flex: 1, fontSize: 28, fontWeight: "800", color: C.encre }}>{L("Stats", "Stats")}</Text>
         {ok ? <Pressable accessibilityRole="button" onPress={() => router.push("/compte")} hitSlop={8}><Text style={{ color: C.bleu, fontWeight: "800" }}>{L("Mon compte", "My account")}</Text></Pressable> : null}
       </View>
+      <Text style={{ color: C.doux, fontSize: 15, lineHeight: 21, marginTop: -6, marginBottom: 16 }}>{L("Combien de fois vos QR codes dynamiques ont été scannés. Les QR codes statiques ne comptent pas les scans.", "How many times your dynamic QR codes have been scanned. Static QR codes do not count scans.")}</Text>
 
       {ok === null ? <ActivityIndicator color={C.bleu} style={{ marginTop: 30 }} /> : !ok ? (
         <View style={s.carte}>
@@ -64,7 +65,7 @@ export default function Stats() {
         </View>
       ) : (<>
         <View style={{ flexDirection: "row", gap: 8, marginBottom: 14 }}>
-          {[[String(codes.length), L("QR dynamiques", "Dynamic QR")], [String(total), L("scans au total", "total scans")], [String(codes.filter((c) => (c.scans || 0) > 0).length), L("QR déjà scannés", "QR scanned")]].map(([n, l]) => (
+          {[[String(codes.length), L("QR codes dynamiques", "dynamic QR codes")], [String(total), L("scans en tout", "scans in total")], [String(codes.filter((c) => (c.scans || 0) > 0).length), L("déjà scannés", "already scanned")]].map(([n, l]) => (
             <View key={l} style={[s.carte, { flex: 1, alignItems: "center", padding: 12, marginBottom: 0 }]}>
               <Text style={{ fontSize: 22, fontWeight: "800", color: C.encre }}>{n}</Text>
               <Text style={{ fontSize: 12, color: C.doux, textAlign: "center" }}>{l}</Text>
@@ -81,12 +82,12 @@ export default function Stats() {
             <Pressable accessibilityRole="button" onPress={() => ouvrir(c.id)} style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
               <View style={{ flex: 1 }}>
                 <Text style={{ fontWeight: "800", color: C.encre, fontSize: 16 }} numberOfLines={1}>{c.nom || lienDyn(c.id).replace("https://", "")}</Text>
-                <Text style={{ color: C.doux, fontSize: 13, marginTop: 2 }} numberOfLines={1}>{String(c.dest || "").replace(/^https?:\/\//, "")}</Text>
+                <Text style={{ color: C.doux, fontSize: 13, marginTop: 2 }} numberOfLines={1}>{L("Mène vers ", "Opens ") + String(c.dest || "").replace(/^https?:\/\//, "")}</Text>
                 <Text style={{ color: C.doux, fontSize: 12.5, marginTop: 2 }}>{c.dernier_scan ? L("Dernier scan : ", "Last scan: ") + date(c.dernier_scan) : L("Pas encore scanné", "Not scanned yet")}</Text>
               </View>
               <View style={{ alignItems: "center" }}>
                 <Text style={{ fontSize: 22, fontWeight: "800", color: C.bleu }}>{c.scans || 0}</Text>
-                <Text style={{ fontSize: 12, color: C.doux }}>{L("scans", "scans")}</Text>
+                <Text style={{ fontSize: 12, color: C.doux }}>{(c.scans || 0) > 1 ? L("scans", "scans") : L("scan", "scan")}</Text>
               </View>
               <Text style={{ fontSize: 20, color: C.doux }}>{ouvert === c.id ? "⌃" : "⌄"}</Text>
             </Pressable>
@@ -98,6 +99,7 @@ export default function Stats() {
             ) : null}
           </View>
         ))}
+        {codes.length ? <Text style={{ color: C.doux, fontSize: 13, textAlign: "center", marginBottom: 6 }}>{L("Touchez un QR code pour voir le détail : les 30 derniers jours, les appareils et les régions.", "Tap a QR code to see the details: last 30 days, devices and regions.")}</Text> : null}
         {qui ? <Text style={{ color: C.doux, fontSize: 12.5, textAlign: "center", marginTop: 6 }}>{L("Connecté : ", "Signed in: ") + qui}</Text> : null}
       </>)}
     </ScrollView>
