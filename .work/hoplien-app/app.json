@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "Hoplien",
+    "slug": "hoplien",
+    "scheme": "hoplien",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#2F4BFF"
+    },
+    "ios": {
+      "bundleIdentifier": "com.hoplien.app",
+      "supportsTablet": true,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleAllowMixedLocalizations": true,
+        "CFBundleLocalizations": ["fr", "en"]
+      }
+    },
+    "web": { "favicon": "./assets/favicon.png", "output": "single" },
+    "plugins": ["expo-router"],
+    "experiments": { "typedRoutes": false },
+    "owner": "folka"
+  }
+}
