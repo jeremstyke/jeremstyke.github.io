@@ -32,7 +32,7 @@ def main(dest):
     # guides.py build, nc et ct ne sont plus construits ; leurs anciennes pages renvoient vers l'accueil (fermes-pages.txt).
     # PDF Démarches est encore construit pour garder /pdfdemarches/compte/ et /pdfdemarches/mes-documents/ (récupérer ses documents,
     # supprimer son compte) ; toutes ses autres pages renvoient vers l'accueil (voir plus bas).
-    for s in ('demarches', 'qr', 'jb', 'db', 'vtt', 'swp'):   # hp (Hoplien) retiré : fermé le 29 déc 2026   # db : mini-site Daily Blocks (29 déc 2026)
+    for s in ('demarches', 'qr', 'jb', 'db', 'mct', 'vtt', 'swp'):   # hp (Hoplien) retiré : fermé le 29 déc 2026   # db : mini-site Daily Blocks (29 déc 2026)
         subprocess.run([sys.executable, os.path.join(ICI, s + '.py'), 'build'], env=env, check=True)
 
     def reecrit(t):
@@ -176,7 +176,7 @@ def main(dest):
         rel = os.path.relpath(f, dest)
         if rel in ('index.html', 'en/index.html', '404.html'): continue
         t = open(f, encoding='utf-8').read()
-        mini = rel.replace(os.sep, '/').split('/')[0] in ('jetboxmail', 'qrcodepanda', 'dailyblocks') and 'location.replace' not in t[:900] and '/d/' not in '/' + rel.replace(os.sep, '/')   # mini-sites des applis (29 déc 2026)
+        mini = rel.replace(os.sep, '/').split('/')[0] in ('jetboxmail', 'qrcodepanda', 'dailyblocks', 'memecointycoon') and 'location.replace' not in t[:900] and '/d/' not in '/' + rel.replace(os.sep, '/')   # mini-sites des applis (29 déc 2026)
         if 'jdj-badge' not in t and not mini: continue
         t = re.sub(r'<!--jdj-top-->.*?<!--/jdj-top-->', '', t, flags=re.S)
         m = rx_body.search(t)
