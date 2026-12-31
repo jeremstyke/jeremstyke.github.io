@@ -70,6 +70,14 @@ T = {
 }
 
 CSS = """
+.dyn{background:linear-gradient(135deg,#3346E0,#5B6CF5);color:#fff;border-radius:24px;padding:28px 24px;margin:40px 0}
+.dyn h2{color:#fff;margin:10px 0 10px}
+.dyn p{color:#e3e7ff;line-height:1.6;max-width:62ch}
+.dyn ul{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+.dyn li{background:rgba(255,255,255,.12);border-radius:12px;padding:11px 14px 11px 40px;position:relative;font-weight:600}
+.dyn li:before{content:"✓";position:absolute;left:14px;top:10px;font-weight:800;color:#bff5c9}
+.dyn-b{display:inline-block;background:#fff;color:#3346E0;font-weight:800;font-size:13px;border-radius:999px;padding:5px 12px}
+
 :root{--b:#3346E0;--bd:#2433b8;--ink:#141a33;--mu:#5a6385;--line:#e2e6f3;--paper:#f5f7fd;--sun:#FFD23F}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Figtree",system-ui,sans-serif}
@@ -167,6 +175,15 @@ def accueil(l, P, HOST, guides):
     for cls, (ti, tx, img) in (('duo', t['d1']), ('duo inv', t['d2'])):
         h += ('<section class="%s"><div class="ecran"><img src="%s/app/%s-%s.jpg" alt="" width="660" height="1434" loading="lazy"></div>'
               '<div><h2>%s</h2><p>%s</p></div></section>') % (cls, P, img, l, ti, tx)
+    # 31 déc 2026 (Jeremy) : QR codes dynamiques gratuits et illimités (version 1.2.0, en vérification chez Apple : « Bientôt dans l'appli »)
+    DY = {'fr': ("Bientôt dans l'appli", "QR codes dynamiques, gratuits et illimités",
+                 "Un QR code dynamique garde la même image, mais vous pouvez changer le lien vers lequel il mène, quand vous voulez. Pratique pour un menu, une affiche, une carte de visite ou un flyer déjà imprimés.",
+                 ["Créez autant de QR codes dynamiques que vous voulez, gratuitement", "Changez le lien même après impression, sans réimprimer", "Suivez les scans dans l'onglet Stats : 30 derniers jours, appareils, régions", "Un compte avec votre adresse e-mail, sans mot de passe"]),
+          'en': ("Coming soon to the app", "Dynamic QR codes, free and unlimited",
+                 "A dynamic QR code keeps the same image, but you can change the link it opens, whenever you want. Handy for a menu, a poster, a business card or a flyer that is already printed.",
+                 ["Create as many dynamic QR codes as you want, for free", "Change the link even after printing, no reprint needed", "Track scans in the Stats tab: last 30 days, devices, regions", "An account with your email address, no password"])}[l]
+    h += ('<section class="dyn" id="dynamique"><span class="dyn-b">%s</span><h2>%s</h2><p>%s</p><ul>%s</ul></section>'
+          % (DY[0], DY[1], DY[2], ''.join('<li>%s</li>' % html.escape(x) for x in DY[3])))
     h += '<section class="faq" id="faq"><h2>%s</h2>' % t['qh'] + ''.join('<details><summary>%s</summary><p>%s</p></details>' % (html.escape(q), html.escape(r)) for q, r in t['faq']) + '</section>'
     if guides:
         h += '<h2>%s</h2><ul class="guides">%s</ul>' % (t['gh'], ''.join('<li><a href="%s/guides/%s/">%s</a></li>' % (base, s, html.escape(n)) for s, n in guides))
