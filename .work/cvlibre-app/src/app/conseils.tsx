@@ -37,6 +37,24 @@ const FR: Fiche[] = [
   { id: "relance", emoji: "🔁", titre: "Relancer sans déranger", resume: "Quand et comment relancer après une candidature ou un entretien.",
     points: ["Après une candidature : relancez au bout de 7 à 10 jours.", "Après un entretien : un mail de remerciement le jour même ou le lendemain.", "Restez court : rappelez le poste, votre motivation, votre disponibilité.", "Une relance suffit, deux au maximum.", "CVLibre vous rappelle le jour où relancer dans « Mes candidatures »."],
     lien: "https://cvlibre.com/blog/relancer-une-candidature/", action: { titre: "Mes candidatures", route: "/candidatures" } },
+  { id: "visio", emoji: "💻", titre: "Entretien en visio", resume: "Matériel, lumière, regard caméra.",
+    points: ["La veille, ouvrez le lien une fois et testez micro et caméra.", "Placez-vous face à la lumière, avec un fond simple et rangé.", "Écran à hauteur des yeux, téléphone posé à l'horizontale.", "Regardez la caméra quand vous parlez, pas votre image.", "En cas de coupure, reconnectez-vous ou appelez le recruteur, sans paniquer."],
+    lien: "https://cvlibre.com/blog/entretien-en-visio/", action: { titre: "S'entraîner avec l'IA", route: "/entretien" } },
+  { id: "premier", emoji: "🌱", titre: "Premier emploi sans expérience", resume: "Valoriser stages, jobs d'été et qualités.",
+    points: ["Stages, jobs d'été, bénévolat, sport : tout compte, décrivez ce que vous y avez fait.", "Visez les offres « débutant accepté », l'alternance et l'intérim.", "Un CV d'une page, avec la formation en haut si besoin.", "Dans la lettre, la motivation fait la différence.", "Les missions locales aident les 16 à 25 ans."],
+    lien: "https://cvlibre.com/blog/trouver-premier-emploi/", action: { titre: "Créer mon CV", route: "/cv" } },
+  { id: "salaire", emoji: "💶", titre: "Parler salaire en entretien", resume: "Se renseigner et donner une fourchette.",
+    points: ["Regardez les salaires des offres du même métier et de la même région.", "Précisez toujours brut ou net, mensuel ou annuel.", "Donnez une fourchette dont le bas est ce que vous accepteriez vraiment.", "Vous pouvez demander d'abord la fourchette prévue pour le poste.", "Pensez aussi au télétravail, aux horaires, aux primes et aux transports."],
+    lien: "https://cvlibre.com/blog/negocier-son-salaire/" },
+  { id: "reconversion", emoji: "🔀", titre: "Changer de métier", resume: "Les étapes d'une reconversion réussie.",
+    points: ["Faites le point sur ce que vous aimez et savez faire.", "Parlez à des gens du métier, testez par une immersion en entreprise.", "Renseignez-vous sur les formations et votre compte personnel de formation.", "Mettez en avant vos compétences transférables sur le CV.", "En entretien, présentez votre changement comme un choix réfléchi."],
+    lien: "https://cvlibre.com/blog/reconversion-professionnelle/" },
+  { id: "alternance", emoji: "🎓", titre: "Trouver une alternance", resume: "Où chercher et quand postuler.",
+    points: ["Pour septembre, commencez à chercher dès le début de l'année.", "Filtrez le contrat « Alternance » dans Offres d'emploi.", "Demandez à votre école ou CFA les offres des entreprises partenaires.", "Envoyez des candidatures spontanées aux entreprises proches.", "Indiquez le rythme école et entreprise sur votre CV."],
+    lien: "https://cvlibre.com/blog/trouver-une-alternance/", action: { titre: "Voir les offres d'emploi", route: "/offres" } },
+  { id: "refus", emoji: "💪", titre: "Rebondir après un refus", resume: "Répondre, demander un retour, continuer.",
+    points: ["Répondez toujours par un mail court et poli.", "Demandez ce qui vous a manqué pour être retenu.", "Notez les questions difficiles et retravaillez-les.", "Gardez plusieurs candidatures en cours en même temps.", "Un refus juge une candidature, pas votre valeur."],
+    lien: "https://cvlibre.com/blog/apres-un-refus/", action: { titre: "S'entraîner avec l'IA", route: "/entretien" } },
 ];
 
 const US: Fiche[] = [
@@ -62,7 +80,7 @@ function CarteFiche({ f }: { f: Fiche }) {
   return (
     <View style={st.carte}>
       <Pressable accessibilityRole="button" accessibilityState={{ expanded: o }} onPress={() => { if (!o) stat("conseil_ouvert", "/conseils", f.id); setO(!o); }} style={({ pressed }) => [st.tete, pressed && { opacity: 0.85 }]}>
-        <View style={st.emoji}><Text style={{ fontSize: 24 }}>{f.emoji}</Text></View>
+        <View style={st.emoji}><Text style={{ fontSize: 20 }}>{f.emoji}</Text></View>
         <View style={{ flex: 1 }}>
           <Text style={st.titre}>{f.titre}</Text>
           <Text style={st.resume}>{f.resume}</Text>
@@ -93,7 +111,7 @@ export default function Conseils() {
       {liste.map((f, i) => (
         <Fragment key={f.id}>
           <CarteFiche f={f} />
-          {i === 2 ? <View style={{ marginBottom: 14 }}><PubNative /></View> : null}
+          {i === 2 || i === 8 ? <View style={{ marginBottom: 10 }}><PubNative /></View> : null}
         </Fragment>
       ))}
     </ScrollView>
@@ -102,20 +120,20 @@ export default function Conseils() {
 
 const fabrique = () => StyleSheet.create({
   intro: { fontSize: 16, color: C.encre2, lineHeight: 23, marginBottom: 16 },
-  carte: { backgroundColor: C.carte, borderRadius: 20, padding: 16, marginBottom: 14, shadowColor: C.ombre, shadowOpacity: 0.07, shadowRadius: 14, shadowOffset: { width: 0, height: 6 }, elevation: 2 },
+  carte: { backgroundColor: C.carte, borderRadius: 14, borderWidth: 1, borderColor: C.trait, padding: 16, marginBottom: 10 },
   tete: { flexDirection: "row", alignItems: "center", gap: 14 },
-  emoji: { width: 48, height: 48, borderRadius: 14, backgroundColor: C.bleuPale, alignItems: "center", justifyContent: "center" },
-  titre: { fontSize: 17, fontWeight: "800", color: C.encre },
+  emoji: { width: 40, height: 40, borderRadius: 10, backgroundColor: C.fond, alignItems: "center", justifyContent: "center" },
+  titre: { fontSize: 16, fontWeight: "700", color: C.encre },
   resume: { fontSize: 14, color: C.encre2, marginTop: 2, lineHeight: 19 },
-  plus: { fontSize: 26, color: C.bleu, fontWeight: "700", marginLeft: 4 },
+  plus: { fontSize: 24, color: C.chevron, fontWeight: "400", marginLeft: 4 },
   point: { flexDirection: "row", gap: 12, marginBottom: 12, alignItems: "flex-start" },
-  num: { width: 24, height: 24, borderRadius: 12, backgroundColor: C.bleuFond, alignItems: "center", justifyContent: "center", marginTop: 1 },
-  numT: { color: "#fff", fontWeight: "800", fontSize: 13 },
-  pointT: { flex: 1, fontSize: 15.5, color: C.encre, lineHeight: 22 },
-  btn: { backgroundColor: C.bleuFond, borderRadius: 12, paddingVertical: 11, paddingHorizontal: 16 },
-  btnT: { color: "#fff", fontWeight: "800", fontSize: 15 },
-  btn2: { backgroundColor: C.bleuPale, borderRadius: 12, paddingVertical: 11, paddingHorizontal: 16 },
-  btn2T: { color: C.bleu, fontWeight: "800", fontSize: 15 },
+  num: { width: 22, height: 22, borderRadius: 11, backgroundColor: C.bleuPale, alignItems: "center", justifyContent: "center", marginTop: 1 },
+  numT: { color: C.bleu, fontWeight: "800", fontSize: 12 },
+  pointT: { flex: 1, fontSize: 15, color: C.encre, lineHeight: 22 },
+  btn: { backgroundColor: C.bleuFond, borderRadius: 10, paddingVertical: 10, paddingHorizontal: 14 },
+  btnT: { color: "#fff", fontWeight: "700", fontSize: 15 },
+  btn2: { borderRadius: 10, paddingVertical: 10, paddingHorizontal: 4 },
+  btn2T: { color: C.bleu, fontWeight: "700", fontSize: 15 },
 });
 let st = fabrique();
 surTheme(() => { st = fabrique(); });

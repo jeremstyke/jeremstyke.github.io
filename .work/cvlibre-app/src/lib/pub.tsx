@@ -120,7 +120,7 @@ export function PubNative() {
   const { status, nativeAd } = useNativeAd({ adUnitId: ok ? ADMOB.natifAccueil : null });
   if (status !== "loaded" || !nativeAd) return null;
   return (
-    <NativeAdView nativeAd={nativeAd} style={{ backgroundColor: C.carte, borderRadius: 18, padding: 14, marginTop: 14, shadowColor: C.ombre, shadowOpacity: 0.08, shadowRadius: 14, shadowOffset: { width: 0, height: 6 }, elevation: 3 }}>
+    <NativeAdView nativeAd={nativeAd} style={{ backgroundColor: C.carte, borderRadius: 14, padding: 14, borderWidth: 1, borderColor: C.trait }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
         {nativeAd.icon ? <NativeAsset assetType={NativeAssetType.ICON}><Image source={{ uri: nativeAd.icon.url }} style={{ width: 40, height: 40, borderRadius: 10 }} /></NativeAsset> : null}
         <View style={{ flex: 1 }}>

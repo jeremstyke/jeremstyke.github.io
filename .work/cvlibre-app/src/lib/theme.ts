@@ -3,10 +3,10 @@
 import { L, EN, PAYS, PAGE } from "./i18n";
 import { Appearance } from "react-native";
 const CLAIR = {
-  encre: "#172033", encre2: "#4a5568", gris: "#6b7385",
+  encre: "#10213f", encre2: "#4a5a78", gris: "#6b7891",
   bleu: "#1f4fd8", bleuFond: "#1f4fd8", bleuPale: "#e8eefc",
-  fond: "#f3f5f8", carte: "#ffffff", champ: "#eef1f6", appui: "#f6f8fc",
-  blanc: "#ffffff", trait: "#dfe5ee", traitFort: "#dde3ee", chevron: "#a0aec0",
+  fond: "#f4f7fd", carte: "#ffffff", champ: "#ffffff", appui: "#f2f5fb",
+  blanc: "#ffffff", trait: "#dbe1ec", traitFort: "#cfd7e6", chevron: "#a0aec0",
   logo1: "#0b1f5c", logo2: "#0a6cf0", alerte: "#b45309", alerteFonce: "#9a5b00",
   vert: "#17633C", rouge: "#b42318", ombre: "#0b1f5c",
   avisFond: "#fff8e6", avisT: "#3d2a00", avisS: "#6b5426",

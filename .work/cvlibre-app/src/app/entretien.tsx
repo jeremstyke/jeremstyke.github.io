@@ -160,7 +160,7 @@ const fabrique_st = () => StyleSheet.create({
   ligneT: { flex: 1, fontSize: 15, fontWeight: "600", color: C.encre },
   msg: { marginTop: 12, fontSize: 15, color: C.encre2, lineHeight: 21 },
   note: { marginTop: 16, fontSize: 13, color: C.gris, lineHeight: 18 },
-  carte: { backgroundColor: C.carte, borderRadius: 18, padding: 18, shadowColor: C.ombre, shadowOpacity: 0.08, shadowRadius: 14, shadowOffset: { width: 0, height: 6 }, elevation: 3 },
+  carte: { backgroundColor: C.carte, borderRadius: 14, padding: 18, borderWidth: 1, borderColor: C.trait },
   barre: { height: 6, borderRadius: 6, backgroundColor: C.bleuPale, overflow: "hidden", marginBottom: 12 },
   barreIn: { height: 6, backgroundColor: C.bleu },
   n: { fontSize: 14, fontWeight: "700", color: C.encre2 },

@@ -6,7 +6,8 @@ import * as Location from "expo-location";
 import * as WebBrowser from "expo-web-browser";
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, Alert, Linking, Modal, Pressable, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
+import { ActionSheetIOS, ActivityIndicator, Alert, Linking, Modal, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from "react-native";
+import Svg, { Path } from "react-native-svg";
 import { cvStore } from "../lib/store";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { aujourdhui, candidatures } from "../lib/candidatures";
@@ -102,8 +103,6 @@ function CarteOffre({ o, nouvelle }: { o: Offre; nouvelle?: boolean }) {
   const [ajoutee, setAjoutee] = useState(false);
   const [form, setForm] = useState(false);
   const desc = String(o.desc || "");
-  const court = desc.length > 260 ? desc.slice(0, 260).replace(/\s+\S*$/, "") + "..." : desc;
-  const tags = [o.contrat, o.duree, salaireFr(o.salaire)].filter(Boolean);
   function postule() {
     candidatures.ajouter({ co: o.entreprise || L("Entreprise", "Company"), job: o.titre, date: aujourdhui(), delay: 7, url: o.url, note: "", st: "envoyee" });
     setAjoutee(true); stat("offre_postule", "/offres");
@@ -121,28 +120,33 @@ function CarteOffre({ o, nouvelle }: { o: Offre; nouvelle?: boolean }) {
           [{ text: L("Non, pas encore", "Not yet"), style: "cancel", onPress: () => stat("offre_question_non", "/offres") }, { text: L("Oui, ajouter à mon suivi", "Yes, add to my tracker"), onPress: postule }]);
       }).catch(() => {});
   }
+  // 31 déc 2026 (Jeremy : « trop fouillis ») : carte sobre, toute la carte ouvre l'offre
+  const meta = [o.contrat, o.duree, salaireFr(o.salaire), o.date ? depuis(o.date) : ""].filter(Boolean).join(" · ");
   return (
     <View style={st.carte}>
-      {nouvelle ? <Text style={st.nouv}>{L("Nouvelle", "New")}</Text> : null}
-      <Text style={[st.src, o.own && st.srcOwn]}>{o.own ? L("Publiée sur CVLibre · entreprise vérifiée", "Posted on CVLibre · verified employer") : L("Offre externe · ", "External job · ") + source(o.url)}</Text>
-      <Text style={st.titre}>{o.titre}</Text>
-      <Text style={st.meta}>{[o.entreprise, o.lieu].filter(Boolean).join(" · ") || L("Entreprise non précisée", "Company not specified")}</Text>
-      {tags.length ? <View style={st.tags}>{tags.map((t) => <Text key={t} style={st.tag}>{t}</Text>)}</View> : null}
-      {desc ? <Text style={st.desc}>{ouvert ? desc : court}</Text> : null}
-      {desc.length > 260 ? <Pressable onPress={() => setOuvert(!ouvert)} hitSlop={6}><Text style={st.lien}>{ouvert ? L("Réduire", "Show less") : L("Lire la suite", "Read more")}</Text></Pressable> : null}
-      {o.date ? <Text style={st.date}>{depuis(o.date)}</Text> : null}
+      <Pressable accessibilityRole="button" accessibilityLabel={o.titre} onPress={() => (o.own ? setOuvert(!ouvert) : voir())} style={({ pressed }) => pressed && { opacity: 0.7 }}>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 8, marginBottom: 4 }}>
+          {nouvelle ? <Text style={st.nouv}>{L("Nouvelle", "New")}</Text> : null}
+          <Text style={[st.src, o.own && st.srcOwn]} numberOfLines={1}>{o.own ? L("Publiée sur CVLibre · entreprise vérifiée", "Posted on CVLibre · verified employer") : source(o.url)}</Text>
+        </View>
+        <Text style={st.titre}>{o.titre}</Text>
+        <Text style={st.meta}>{[o.entreprise, o.lieu].filter(Boolean).join(" · ") || L("Entreprise non précisée", "Company not specified")}</Text>
+        {meta ? <Text style={st.date}>{meta}</Text> : null}
+        {o.own && ouvert && desc ? <Text style={st.desc}>{desc}</Text> : null}
+      </Pressable>
       {o.own ? (<>
         <Bouton titre={ajoutee ? L("Candidature envoyée", "Application sent") : L("Postuler avec mon CV", "Apply with my resume")} desactive={ajoutee} onPress={() => setForm(true)} style={{ marginTop: 12 }} />
         <Pressable onPress={() => WebBrowser.openBrowserAsync(o.url).catch(() => {})} hitSlop={6}><Text style={[st.lien, { textAlign: "center", marginTop: 10 }]}>{L("Voir l'offre et l'entreprise", "See the job and the company")}</Text></Pressable>
         <Postuler o={o} ouvert={form} fermer={() => setForm(false)} fait={() => { candidatures.ajouter({ co: o.entreprise || L("Entreprise", "Company"), job: o.titre, date: aujourdhui(), delay: 7, url: o.url, note: L("Candidature envoyée sur CVLibre", "Applied on CVLibre"), st: "envoyee" }); setAjoutee(true); }} />
       </>) : (
-      <View style={{ flexDirection: "row", gap: 10, marginTop: 12 }}>
-        <Bouton titre={L("Voir l'offre", "View job")} onPress={voir} style={{ flex: 1 }} />
-        <Bouton titre={ajoutee ? L("Ajoutée", "Added") : L("J'ai postulé", "I applied")} type="contour" desactive={ajoutee} onPress={postule} style={{ flex: 1 }} />
+      <View style={st.actions}>
+        <Pressable onPress={voir} hitSlop={8}><Text style={st.lien}>{L("Voir l'offre", "View job")}</Text></Pressable>
+        <Pressable onPress={ajoutee ? undefined : postule} hitSlop={8}><Text style={[st.lien, { color: ajoutee ? C.vert : C.encre2 }]}>{ajoutee ? L("✓ Dans mon suivi", "✓ Tracked") : L("J'ai postulé", "I applied")}</Text></Pressable>
       </View>)}
     </View>
   );
 }
+
 
 const RAYONS = [5, 10, 20, 30, 50, 100];
 // 31 déc 2026 (Jeremy) : alerte emploi par e-mail, 1 e-mail par jour au maximum, confirmation par e-mail, désabonnement en un clic.
@@ -162,15 +166,10 @@ function AlerteMail({ q, ville }: { q: string; ville: string }) {
     setCharge(false);
   }
   return (
-    <View style={[st.alerte, { flexDirection: "column", alignItems: "stretch", gap: 0, marginTop: 10 }]}>
-      <Pressable accessibilityRole="button" accessibilityState={{ expanded: ouvert }} onPress={() => setOuvert(!ouvert)} style={{ flexDirection: "row", alignItems: "center" }}>
-        <View style={{ flex: 1 }}>
-          <Text style={st.alerteT}>{L("✉️ Recevoir ces offres par e-mail", "✉️ Get these jobs by email")}</Text>
-          <Text style={st.alerteS}>{L("1 e-mail par jour au maximum, seulement s'il y a du nouveau. Désabonnement en un clic.", "At most 1 email a day, only when there is something new. Unsubscribe in one click.")}</Text>
-        </View>
-        <Text style={{ fontSize: 24, color: C.bleu, fontWeight: "700", marginLeft: 8 }}>{ouvert ? "−" : "+"}</Text>
-      </Pressable>
-      {ouvert ? (fait ? <Text style={[st.alerteS, { marginTop: 10, color: C.vert, fontWeight: "700" }]}>{L("C'est presque fini : ouvrez l'e-mail que nous venons d'envoyer et confirmez votre alerte.", "Almost done: open the email we just sent and confirm your alert.")}</Text> : <View style={{ marginTop: 12 }}>
+    <View style={st.bloc}>
+      <Text style={st.alerteT}>{L("Par e-mail", "By email")}</Text>
+      <Text style={st.alerteS}>{L("1 e-mail par jour au maximum, seulement s'il y a du nouveau. Désabonnement en un clic.", "At most 1 email a day, only when there is something new. Unsubscribe in one click.")}</Text>
+      {true ? (fait ? <Text style={[st.alerteS, { marginTop: 10, color: C.vert, fontWeight: "700" }]}>{L("C'est presque fini : ouvrez l'e-mail que nous venons d'envoyer et confirmez votre alerte.", "Almost done: open the email we just sent and confirm your alert.")}</Text> : <View style={{ marginTop: 12 }}>
         <Champ label={L("Votre e-mail", "Your email")} value={mail} onChangeText={setMail} keyboardType="email-address" autoCapitalize="none" autoCorrect={false} textContentType="emailAddress" />
         {msg ? <Text style={[st.alerteS, { color: C.rouge, marginTop: -6, marginBottom: 8 }]}>{msg}</Text> : null}
         <Bouton titre={L("Créer mon alerte", "Create my alert")} onPress={creer} charge={charge} />
@@ -202,16 +201,23 @@ export default function Offres() {
   const [alerte, setAlerte] = useState<Alerte | null>(null);
   const [nouv, setNouv] = useState<Set<string>>(new Set());
   const [faite, setFaite] = useState({ q: "", ville: "" });
-  const { auto } = useLocalSearchParams<{ auto?: string }>();
+  const { auto, q: qParam } = useLocalSearchParams<{ auto?: string; q?: string }>();
+  const [alerteOuverte, setAlerteOuverte] = useState(false);
+  function choisir(titre: string, options: [string, string][], actuel: string, ok: (v: string) => void) {
+    const libelles = options.map(([v, l]) => (v === actuel ? "✓ " : "") + l);
+    if (Platform.OS === "ios") ActionSheetIOS.showActionSheetWithOptions({ title: titre, options: [...libelles, L("Annuler", "Cancel")], cancelButtonIndex: libelles.length }, (i) => { if (i < options.length) ok(options[i][0]); });
+    else Alert.alert(titre, "", [...options.map(([v, l]) => ({ text: l, onPress: () => ok(v) })), { text: L("Annuler", "Cancel"), style: "cancel" as const }]);
+  }
 
   useEffect(() => {
     lireAlerte().then(setAlerte).catch(() => {});
     AsyncStorage.getItem(CLE).then((s) => {
+      if (qParam) { setQ(String(qParam)); chercher(0, { q: String(qParam), ville: "", contrat: "", temps: "", rayon: 20 }); return; }
       if (!s) return; try { const v = JSON.parse(s); setQ(v.q || ""); setVille(v.ville || ""); setContrat(v.contrat || ""); setTemps(v.temps || ""); if (v.rayon) setRayon(v.rayon);
         // ouverte depuis la notification du matin, ou recherche déjà faite : on montre tout de suite les offres
         if (v.q || v.ville) chercher(0, { q: v.q || "", ville: v.ville || "", contrat: v.contrat || "", temps: v.temps || "", rayon: v.rayon || 20 });
       } catch {} }).catch(() => {});
-  }, [auto]);
+  }, [auto, qParam]);
 
   const alerteIci = !!alerte && alerte.q.trim().toLowerCase() === faite.q.trim().toLowerCase() && alerte.ville.trim().toLowerCase() === faite.ville.trim().toLowerCase();
   async function basculerAlerte(on: boolean) {
@@ -275,50 +281,49 @@ export default function Offres() {
 
   return (
     <ScrollView style={{ backgroundColor: C.fond }} contentContainerStyle={{ padding: 20, paddingBottom: ins.bottom + 80 }} keyboardShouldPersistTaps="handled">
-      <Text style={st.intro}>{L("Des offres d'emploi partout en France, mises à jour chaque jour.", "Job openings across the United States, updated every day.")}</Text>
-      <Champ label={L("Métier", "Job title")} placeholder={L("Ex. Vendeuse, Comptable, Cariste", "E.g. Cashier, Accountant, Warehouse Associate")} value={q} onChangeText={setQ} returnKeyType="search" onSubmitEditing={() => chercher(0)} autoCorrect={false} />
-      <Champ label={L("Ville", "City or ZIP code")} placeholder={L("Ex. Lyon", "E.g. Austin, TX")} value={ville} onChangeText={setVille} returnKeyType="search" onSubmitEditing={() => chercher(0)} autoCorrect={false} />
-      <Pressable accessibilityRole="button" onPress={autourDeMoi} disabled={geo} hitSlop={6} style={{ alignSelf: "flex-start", marginTop: -6, marginBottom: 14, flexDirection: "row", alignItems: "center", gap: 6 }}>
-        {geo ? <ActivityIndicator size="small" color={C.bleu} /> : null}<Text style={st.lien}>{L("📍 Autour de moi", "📍 Near me")}</Text>
-      </Pressable>
-      {ville.trim() ? <><Text style={st.label}>{L("Rayon autour de la ville", "Distance from the city")}</Text>
-      <View style={st.puces}>
-        {RAYONS.map((r) => (
-          <Pressable key={r} accessibilityRole="button" accessibilityState={{ selected: rayon === r }} onPress={() => setRayon(r)} style={[st.puce, rayon === r && st.puceOn]}>
-            <Text style={[st.puceT, rayon === r && { color: C.blanc }]}>{r} {EN ? "mi" : "km"}</Text>
-          </Pressable>
-        ))}
-      </View></> : null}
-      {EN ? null : <><Text style={st.label}>Contrat</Text>
-      <View style={st.puces}>
-        {CONTRATS.map(([v, l]) => (
-          <Pressable key={v} accessibilityRole="button" accessibilityState={{ selected: contrat === v }} onPress={() => setContrat(v)} style={[st.puce, contrat === v && st.puceOn]}>
-            <Text style={[st.puceT, contrat === v && { color: C.blanc }]}>{l}</Text>
-          </Pressable>
-        ))}
-      </View></>}
-      <Text style={st.label}>{L("Temps de travail", "Hours")}</Text>
-      <View style={st.puces}>
-        {TEMPS.map(([v, l]) => (
-          <Pressable key={v || "tous"} accessibilityRole="button" accessibilityState={{ selected: temps === v }} onPress={() => setTemps(v)} style={[st.puce, temps === v && st.puceOn]}>
-            <Text style={[st.puceT, temps === v && { color: C.blanc }]}>{l}</Text>
-          </Pressable>
-        ))}
+      <View style={st.bloc0}>
+        <View style={st.champ}>
+          <Svg width={19} height={19} viewBox="0 0 24 24" fill="none"><Path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5" stroke={C.gris} strokeWidth={2.2} strokeLinecap="round" /></Svg>
+          <TextInput value={q} onChangeText={setQ} placeholder={L("Métier (ex. vendeuse, cariste)", "Job title (e.g. cashier)")} placeholderTextColor={C.gris} returnKeyType="search" onSubmitEditing={() => chercher(0)} autoCorrect={false} style={st.input} accessibilityLabel={L("Métier", "Job title")} />
+        </View>
+        <View style={[st.champ, st.traitHaut]}>
+          <Svg width={19} height={19} viewBox="0 0 24 24" fill="none"><Path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" stroke={C.gris} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" /></Svg>
+          <TextInput value={ville} onChangeText={setVille} placeholder={L("Ville", "City or ZIP code")} placeholderTextColor={C.gris} returnKeyType="search" onSubmitEditing={() => chercher(0)} autoCorrect={false} style={st.input} accessibilityLabel={L("Ville", "City")} />
+          {ville.trim() ? <Pressable accessibilityRole="button" accessibilityLabel={L("Rayon", "Distance")} hitSlop={8} onPress={() => choisir(L("Rayon autour de la ville", "Distance from the city"), RAYONS.map((r) => [String(r), r + (EN ? " mi" : " km")]), String(rayon), (v) => setRayon(Number(v)))}>
+            <Text style={st.rayon}>{rayon} {EN ? "mi" : "km"} ▾</Text>
+          </Pressable> : null}
+        </View>
       </View>
-      <Bouton titre={L("Rechercher", "Search")} onPress={() => chercher(0)} charge={charge && page === 0} style={{ marginTop: 6 }} />
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingVertical: 12 }}>
+        {EN ? null : <Pressable accessibilityRole="button" onPress={() => choisir("Contrat", CONTRATS, contrat, setContrat)} style={[st.puce, !!contrat && st.puceOn]}><Text style={[st.puceT, !!contrat && st.puceTOn]}>{contrat ? (CONTRATS.find((c) => c[0] === contrat) || ["", ""])[1] : "Contrat"} ▾</Text></Pressable>}
+        <Pressable accessibilityRole="button" onPress={() => choisir(L("Temps de travail", "Hours"), TEMPS, temps, setTemps)} style={[st.puce, !!temps && st.puceOn]}><Text style={[st.puceT, !!temps && st.puceTOn]}>{temps ? (TEMPS.find((t) => t[0] === temps) || ["", ""])[1] : L("Temps de travail", "Hours")} ▾</Text></Pressable>
+        <Pressable accessibilityRole="button" onPress={autourDeMoi} disabled={geo} style={st.puce}>{geo ? <ActivityIndicator size="small" color={C.bleu} /> : <Text style={st.puceT}>{L("Autour de moi", "Near me")}</Text>}</Pressable>
+      </ScrollView>
+      <Bouton titre={L("Rechercher", "Search")} onPress={() => chercher(0)} charge={charge && page === 0} />
       {msg ? <Text style={st.msg}>{msg}</Text> : null}
-      {offres.length && (faite.q || faite.ville) ? (
-        <View style={st.alerte}>
-          <View style={{ flex: 1 }}>
-            <Text style={st.alerteT}>{L("🔔 Me prévenir chaque matin", "🔔 Notify me every morning")}</Text>
-            <Text style={st.alerteS}>{L(`Les offres ${faite.q ? "« " + faite.q + " »" : ""}${faite.ville ? " à " + faite.ville : ""}, à 8 h 45.`, `${faite.q ? "“" + faite.q + "” jobs" : "Jobs"}${faite.ville ? " near " + faite.ville : ""}, at 8:45 am.`)}</Text>
-          </View>
-          <Switch value={alerteIci} onValueChange={basculerAlerte} trackColor={{ true: C.bleu }} accessibilityLabel={L("Me prévenir chaque matin des nouvelles offres", "Notify me every morning about new jobs")} />
+      {offres.length ? (
+        <View style={st.entete}>
+          <Text style={st.nb}>{offres.length} {EN ? (offres.length > 1 ? "jobs" : "job") : "offre" + (offres.length > 1 ? "s" : "")}</Text>
+          {faite.q || faite.ville ? <Pressable accessibilityRole="button" onPress={() => setAlerteOuverte(true)} hitSlop={8}><Text style={st.lien}>{alerteIci ? L("🔔 Alerte activée", "🔔 Alert on") : L("🔔 Créer une alerte", "🔔 Create an alert")}</Text></Pressable> : null}
         </View>
       ) : null}
-      {offres.length && (faite.q || faite.ville) ? <AlerteMail q={faite.q} ville={faite.ville} /> : null}
+      <Modal visible={alerteOuverte} animationType="slide" presentationStyle="pageSheet" onRequestClose={() => setAlerteOuverte(false)}>
+        <ScrollView style={{ backgroundColor: C.fond }} contentContainerStyle={{ padding: 22, paddingBottom: 60 }} keyboardShouldPersistTaps="handled">
+          <Text style={st.mT}>{L("Alerte emploi", "Job alert")}</Text>
+          <Text style={[st.meta, { marginBottom: 18 }]}>{[faite.q, faite.ville].filter(Boolean).join(" · ")}</Text>
+          <View style={[st.bloc, { flexDirection: "row", alignItems: "center", gap: 12 }]}>
+            <View style={{ flex: 1 }}>
+              <Text style={st.alerteT}>{L("Notification chaque matin", "Notification every morning")}</Text>
+              <Text style={st.alerteS}>{L("Les nouvelles offres de cette recherche, à 8 h 45.", "New jobs for this search, at 8:45 am.")}</Text>
+            </View>
+            <Switch value={alerteIci} onValueChange={basculerAlerte} trackColor={{ true: C.bleu }} accessibilityLabel={L("Notification chaque matin", "Notification every morning")} />
+          </View>
+          <View style={{ height: 12 }} />
+          <AlerteMail q={faite.q} ville={faite.ville} />
+          <Bouton titre={L("Fermer", "Close")} type="contour" onPress={() => setAlerteOuverte(false)} style={{ marginTop: 18 }} />
+        </ScrollView>
+      </Modal>
       {nouv.size ? <Text style={st.nouvN}>{L(`${nouv.size} nouvelle${nouv.size > 1 ? "s" : ""} offre${nouv.size > 1 ? "s" : ""} depuis votre dernière visite`, `${nouv.size} new job${nouv.size > 1 ? "s" : ""} since your last visit`)}</Text> : null}
-      {offres.length ? <Text style={st.nb}>{offres.length} {EN ? (offres.length > 1 ? "jobs" : "job") : "offre" + (offres.length > 1 ? "s" : "")}</Text> : null}
       {/* 17 déc 2026 (Jeremy) : un pavé pub 300 x 250 toutes les 5 offres */}
       {offres.map((o, i) => <View key={o.id}><CarteOffre o={o} nouvelle={nouv.has(String(o.id))} />{(i + 1) % 5 === 0 && i < offres.length - 1 ? <View style={{ marginTop: 16 }}><PavePub /></View> : null}</View>)}
       {offres.length && !fin ? <Bouton titre={L("Voir plus d'offres", "Show more jobs")} type="contour" onPress={() => chercher(page + 1)} charge={charge && page >= 0 && offres.length > 0} style={{ marginTop: 6 }} /> : null}
@@ -329,30 +334,34 @@ export default function Offres() {
 }
 
 const fabrique_st = () => StyleSheet.create({
-  intro: { fontSize: 16, color: C.encre2, marginBottom: 16, lineHeight: 22 },
-  label: { fontSize: 15, fontWeight: "700", color: C.encre, marginBottom: 8 },
-  puces: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginBottom: 12 },
-  puce: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 999, borderWidth: 1.5, borderColor: C.trait, backgroundColor: C.carte },
-  puceOn: { backgroundColor: C.bleuFond, borderColor: C.bleuFond },
-  puceT: { fontSize: 15, fontWeight: "600", color: C.encre },
+  bloc0: { backgroundColor: C.carte, borderRadius: 14, borderWidth: 1, borderColor: C.trait, overflow: "hidden" },
+  champ: { flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 14 },
+  input: { flex: 1, fontSize: 16, color: C.encre, paddingVertical: 13 },
+  traitHaut: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: C.trait },
+  rayon: { fontSize: 14, fontWeight: "700", color: C.bleu },
+  puce: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 999, borderWidth: 1, borderColor: C.trait, backgroundColor: C.carte, minHeight: 36, justifyContent: "center" },
+  puceOn: { backgroundColor: C.bleuPale, borderColor: C.bleu },
+  puceT: { fontSize: 14, fontWeight: "600", color: C.encre2 },
+  puceTOn: { color: C.bleu },
   msg: { marginTop: 14, fontSize: 15, color: C.encre2, lineHeight: 21 },
-  nb: { marginTop: 18, marginBottom: 4, fontSize: 14, fontWeight: "700", color: C.encre2 },
-  carte: { backgroundColor: C.carte, borderRadius: 18, padding: 16, marginTop: 12, shadowColor: C.ombre, shadowOpacity: 0.08, shadowRadius: 14, shadowOffset: { width: 0, height: 6 }, elevation: 3 },
-  titre: { fontSize: 17, fontWeight: "800", color: C.encre, lineHeight: 22 },
-  meta: { fontSize: 14, color: C.encre2, marginTop: 4 },
-  tags: { flexDirection: "row", flexWrap: "wrap", gap: 6, marginTop: 8 },
-  tag: { fontSize: 13, fontWeight: "700", color: C.bleu, backgroundColor: C.bleuPale, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999, overflow: "hidden" },
+  entete: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginTop: 22, marginBottom: 2 },
+  nb: { fontSize: 14, color: C.encre2 },
+  carte: { backgroundColor: C.carte, borderRadius: 14, borderWidth: 1, borderColor: C.trait, padding: 16, marginTop: 10 },
+  titre: { fontSize: 16.5, fontWeight: "700", color: C.encre, lineHeight: 22 },
+  meta: { fontSize: 14, color: C.encre2, marginTop: 3 },
   desc: { fontSize: 15, color: C.encre, marginTop: 10, lineHeight: 21 },
-  lien: { fontSize: 15, color: C.bleu, fontWeight: "700", marginTop: 6 },
-  date: { fontSize: 13, color: C.gris, marginTop: 8 },
-  alerte: { flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: C.bleuPale, borderRadius: 16, padding: 14, marginTop: 18 },
-  alerteT: { fontSize: 16, fontWeight: "800", color: C.encre },
+  lien: { fontSize: 15, color: C.bleu, fontWeight: "700" },
+  date: { fontSize: 13, color: C.gris, marginTop: 6 },
+  actions: { flexDirection: "row", justifyContent: "space-between", marginTop: 12, paddingTop: 12, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: C.trait },
+  bloc: { backgroundColor: C.carte, borderRadius: 14, borderWidth: 1, borderColor: C.trait, padding: 16 },
+  alerte: { flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: C.bleuPale, borderRadius: 14, padding: 14 },
+  alerteT: { fontSize: 16, fontWeight: "700", color: C.encre },
   alerteS: { fontSize: 14, color: C.encre2, marginTop: 2, lineHeight: 19 },
-  nouv: { alignSelf: "flex-start", fontSize: 12, fontWeight: "800", color: "#166534", backgroundColor: "#dff3e6", paddingHorizontal: 9, paddingVertical: 3, borderRadius: 999, overflow: "hidden", marginBottom: 6 },
-  nouvN: { marginTop: 12, fontSize: 15, fontWeight: "700", color: "#166534" },
+  nouv: { fontSize: 11.5, fontWeight: "800", color: "#166534", backgroundColor: "#dff3e6", paddingHorizontal: 8, paddingVertical: 2, borderRadius: 999, overflow: "hidden" },
+  nouvN: { marginTop: 12, fontSize: 14, fontWeight: "700", color: "#166534" },
   source: { fontSize: 13, color: C.gris, marginTop: 18, lineHeight: 18 },
-  src: { fontSize: 12.5, color: C.gris, marginBottom: 4 },
-  srcOwn: { color: "#166534", fontWeight: "800" },
+  src: { fontSize: 12.5, color: C.gris, flexShrink: 1 },
+  srcOwn: { color: "#166534", fontWeight: "700" },
   mT: { fontSize: 24, fontWeight: "800", color: C.encre, marginBottom: 4 },
 });
 let st = fabrique_st();
