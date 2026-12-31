@@ -3,5 +3,7 @@
   "NSCameraUsageDescription": "The camera is used to take a photo of your old resume to fill in the form.",
   "NSPhotoLibraryUsageDescription": "Your photos are used to add your resume photo or an image of your old resume.",
   "NSUserTrackingUsageDescription": "This lets us show more relevant ads, which pay for CVLibre and keep it free.",
-  "NSLocationWhenInUseUsageDescription": "CVLibre uses your location, only when you ask, to find jobs near you."
+  "NSLocationWhenInUseUsageDescription": "CVLibre uses your location, only when you ask, to find jobs near you.",
+  "NSMicrophoneUsageDescription": "CVLibre uses the microphone so you can answer out loud during interview practice.",
+  "NSSpeechRecognitionUsageDescription": "CVLibre turns your voice into text for interview practice."
 }

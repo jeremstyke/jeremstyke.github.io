@@ -27,31 +27,35 @@ function Ligne({ x }: { x: Cand }) {
       { text: L("Annuler", "Cancel"), style: "cancel" as const },
     ]);
   }
+  // 31 déc 2026 (Jeremy : « il faut faire plus joli ») : carte sobre, initiale de l'entreprise, statut en couleur, actions en pied de carte
+  const [fond, texte] = coulStatut(x.st);
   return (
-    <Carte style={due ? { borderWidth: 2, borderColor: "#f5a623" } : undefined}>
-      <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 10 }}>
+    <View style={[st.carte, due && { borderColor: "#f5a623", borderWidth: 1.5 }]}>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+        <View style={[st.init, { backgroundColor: fond }]}><Text style={[st.initT, { color: texte }]}>{(x.co || "?").trim().charAt(0).toUpperCase()}</Text></View>
         <View style={{ flex: 1 }}>
-          <Text style={st.co}>{x.co}</Text>
-          <Text style={st.job}>{x.job}</Text>
+          <Text style={st.job} numberOfLines={2}>{x.job}</Text>
+          <Text style={st.co} numberOfLines={1}>{x.co}</Text>
         </View>
-        <Pressable accessibilityRole="button" accessibilityLabel={L("Statut : ", "Status: ") + statut + L(". Changer le statut", ". Change status")} onPress={changerStatut}
-          style={{ backgroundColor: coulStatut(x.st)[0], paddingHorizontal: 12, paddingVertical: 6, borderRadius: 999 }}>
-          <Text maxFontSizeMultiplier={1.3} style={{ color: coulStatut(x.st)[1], fontWeight: "800", fontSize: 14 }}>{statut}</Text>
+        <Pressable accessibilityRole="button" accessibilityLabel={L("Statut : ", "Status: ") + statut + L(". Changer le statut", ". Change status")} onPress={changerStatut} hitSlop={6}
+          style={{ backgroundColor: fond, paddingHorizontal: 10, paddingVertical: 5, borderRadius: 999 }}>
+          <Text maxFontSizeMultiplier={1.3} style={{ color: texte, fontWeight: "700", fontSize: 13 }}>{statut} ▾</Text>
         </Pressable>
       </View>
-      <Text style={st.meta}>{L("Envoyée le ", "Applied on ")}{frDate(x.date)}</Text>
-      {d ? <Text style={[st.meta, due && { color: C.alerteFonce, fontWeight: "800" }]}>{due ? L("🔔 À relancer maintenant", "🔔 Follow up now") : L(`Relance prévue le ${frDate(d)}`, `Follow-up planned on ${frDate(d)}`)}</Text> : null}
-      {x.note ? <Text style={[st.meta, { fontStyle: "italic" }]}>{x.note}</Text> : null}
-      <View style={{ flexDirection: "row", gap: 10, marginTop: 12, flexWrap: "wrap" }}>
-        {due ? <Bouton titre={L("J'ai relancé", "I followed up")} onPress={() => candidatures.modifier(x.id, { st: "relancee", relance: ajouterJours(aujourdhui(), 7) })} style={{ flexGrow: 1 }} /> : null}
-        <Bouton titre={L("Changer le statut", "Change status")} type="contour" onPress={changerStatut} style={{ flexGrow: 1 }} />
-        {x.st !== "refus" && x.st !== "offre" ? <Bouton titre={L("✉️ E-mail de relance", "✉️ Follow-up email")} type="lien" onPress={() => mailRelance(x)} /> : null}
-        {x.url ? <Bouton titre={L("Voir l'annonce", "View job posting")} type="lien" onPress={() => Linking.openURL(/^https?:\/\//.test(x.url) ? x.url : "https://" + x.url).catch(() => {})} /> : null}
+      <View style={st.infos}>
+        <Text style={st.meta}>{L("Envoyée le ", "Applied on ")}{frDate(x.date)}</Text>
+        {d ? <Text style={[st.meta, due && { color: C.alerteFonce, fontWeight: "700" }]}>{due ? L("🔔 À relancer aujourd'hui", "🔔 Follow up today") : L(`Relance le ${frDate(d)}`, `Follow up on ${frDate(d)}`)}</Text> : null}
       </View>
-    </Carte>
+      {x.note ? <Text style={[st.meta, { marginTop: 6 }]} numberOfLines={2}>{x.note}</Text> : null}
+      {due ? <Bouton titre={L("J'ai relancé", "I followed up")} onPress={() => candidatures.modifier(x.id, { st: "relancee", relance: ajouterJours(aujourdhui(), 7) })} style={{ marginTop: 12 }} /> : null}
+      <View style={st.pied}>
+        {x.st !== "refus" && x.st !== "offre" ? <Pressable onPress={() => mailRelance(x)} hitSlop={6}><Text style={st.lien}>{L("E-mail de relance", "Follow-up email")}</Text></Pressable> : null}
+        {x.url ? <Pressable onPress={() => Linking.openURL(/^https?:\/\//.test(x.url) ? x.url : "https://" + x.url).catch(() => {})} hitSlop={6}><Text style={st.lien}>{L("Voir l'annonce", "View posting")}</Text></Pressable> : null}
+        <Pressable onPress={changerStatut} hitSlop={6}><Text style={[st.lien, { color: C.encre2 }]}>{L("Modifier", "Edit")}</Text></Pressable>
+      </View>
+    </View>
   );
 }
-
 
 // Couleur du badge de statut (16 déc 2026, Jeremy : le statut doit se voir) : [fond, texte]
 const COUL_STATUT_CLAIR: Record<string, [string, string]> = {
@@ -110,14 +114,43 @@ export default function Candidatures() {
 
   return (
     <ScrollView style={{ backgroundColor: C.fond }} contentContainerStyle={{ padding: 20, paddingBottom: ins.bottom + 30 }} keyboardShouldPersistTaps="handled">
-      <Text style={{ fontSize: 16, color: C.encre2, lineHeight: 22, marginBottom: 14 }}>{L("Notez où vous avez postulé. CVLibre vous dit quand relancer, pour ne laisser filer aucune réponse.", "Keep track of where you applied. CVLibre tells you when to follow up, so you never miss an answer.")}</Text>
-
-      <View style={{ flexDirection: "row", gap: 10, marginBottom: 14 }}>
-        {[[liste.length, L("Candidatures", "Applications")], [dues.length, L("À relancer", "To follow up")], [ent, L("Entretiens", "Interviews")]].map(([n, l]) => (
-          <View key={l as string} style={st.stat}><Text style={st.statN}>{n}</Text><Text style={st.statL}>{l}</Text></View>
+      <View style={{ flexDirection: "row", gap: 10, marginBottom: 16 }}>
+        {[[liste.length, L("Envoyées", "Sent"), C.bleu], [dues.length, L("À relancer", "To follow up"), dues.length ? "#c2410c" : C.encre2], [ent, L("Entretiens", "Interviews"), "#166534"]].map(([n, l, c]) => (
+          <View key={l as string} style={st.stat}><Text style={[st.statN, { color: c as string }]}>{n as number}</Text><Text style={st.statL}>{l as string}</Text></View>
         ))}
       </View>
 
+      {form ? (
+        <Carte>
+          <Champ label={L("Entreprise", "Company")} value={co} onChangeText={setCo} placeholder={L("Ex. : Boulangerie Martin", "E.g. Riverside Bakery")} autoCapitalize="words" />
+          <Champ label={L("Poste", "Job title")} value={job} onChangeText={setJob} placeholder={L("Ex. : Vendeur ou vendeuse", "E.g. Sales Associate")} />
+          <Champ label={L("Envoyée le", "Applied on")} value={date} onChangeText={setDate} placeholder={L("16/12/2026", "12/16/2026")} keyboardType="numbers-and-punctuation" />
+          <Text style={{ fontSize: 15, fontWeight: "700", color: C.encre, marginBottom: 8 }}>{L("Relancer après", "Follow up after")}</Text>
+          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
+            {DELAIS.map(([n, l]) => <Puce key={n} texte={l} actif={delay === n} onPress={() => setDelay(n)} />)}
+          </View>
+          <Champ label={L("Lien de l'annonce (facultatif)", "Job posting link (optional)")} value={url} onChangeText={setUrl} placeholder="https://..." autoCapitalize="none" keyboardType="url" />
+          <Champ label={L("Note (facultatif)", "Note (optional)")} value={note} onChangeText={setNote} placeholder={L("Ex. : contact Mme Durand", "E.g. contact: Ms. Johnson")} />
+          <Bouton titre={L("Ajouter la candidature", "Add application")} onPress={ajouter} />
+          <Bouton titre={L("Annuler", "Cancel")} type="lien" onPress={() => setForm(false)} />
+        </Carte>
+      ) : <Bouton titre={L("+ Ajouter une candidature", "+ Add an application")} onPress={() => setForm(true)} style={{ marginBottom: 14 }} />}
+      <Bouton titre={L("Comment relancer ? Conseils et modèle", "How to follow up? Tips and template")} type="lien" onPress={() => Linking.openURL(EN ? "https://cvlibre.com/en/thank-you-email-after-interview/?src=app" : "https://cvlibre.com/relance-apres-entretien/?src=app").catch(() => {})} style={{ alignSelf: "center", marginTop: -6, marginBottom: 10 }} />
+
+      {dues.length ? <Text style={st.h}>{L("À relancer", "To follow up")}</Text> : null}
+      {dues.map((x) => <Ligne key={x.id} x={x} />)}
+      {autres.length ? <Text style={st.h}>{L("Mes candidatures", "My applications")}</Text> : null}
+      {autres.map((x) => <Ligne key={x.id} x={x} />)}
+      {!liste.length ? (
+        <View style={[st.carte, { alignItems: "center", paddingVertical: 28 }]}>
+          <Text style={{ fontSize: 34 }}>📬</Text>
+          <Text style={[st.job, { marginTop: 8, textAlign: "center" }]}>{L("Aucune candidature pour l'instant", "No applications yet")}</Text>
+          <Text style={[st.meta, { textAlign: "center", marginTop: 6 }]}>{L("Postulez à une offre ou ajoutez une candidature : CVLibre vous dira quand relancer.", "Apply to a job or add an application: CVLibre will tell you when to follow up.")}</Text>
+          <Bouton titre={L("Voir les offres d'emploi", "See jobs")} type="contour" onPress={() => router.push("/offres")} style={{ marginTop: 14, alignSelf: "stretch" }} />
+        </View>
+      ) : null}
+
+      <Text style={st.h}>{L("Rappels", "Reminders")}</Text>
       <Carte>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
           <Text style={{ flex: 1, fontSize: 16, fontWeight: "700", color: C.encre, lineHeight: 22 }}>{L("🔔 Me prévenir le jour de la relance", "🔔 Remind me on follow-up day")}</Text>
@@ -144,28 +177,6 @@ export default function Candidatures() {
         )}
       </Carte>
 
-      {form ? (
-        <Carte>
-          <Champ label={L("Entreprise", "Company")} value={co} onChangeText={setCo} placeholder={L("Ex. : Boulangerie Martin", "E.g. Riverside Bakery")} autoCapitalize="words" />
-          <Champ label={L("Poste", "Job title")} value={job} onChangeText={setJob} placeholder={L("Ex. : Vendeur ou vendeuse", "E.g. Sales Associate")} />
-          <Champ label={L("Envoyée le", "Applied on")} value={date} onChangeText={setDate} placeholder={L("16/12/2026", "12/16/2026")} keyboardType="numbers-and-punctuation" />
-          <Text style={{ fontSize: 15, fontWeight: "700", color: C.encre, marginBottom: 8 }}>{L("Relancer après", "Follow up after")}</Text>
-          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
-            {DELAIS.map(([n, l]) => <Puce key={n} texte={l} actif={delay === n} onPress={() => setDelay(n)} />)}
-          </View>
-          <Champ label={L("Lien de l'annonce (facultatif)", "Job posting link (optional)")} value={url} onChangeText={setUrl} placeholder="https://..." autoCapitalize="none" keyboardType="url" />
-          <Champ label={L("Note (facultatif)", "Note (optional)")} value={note} onChangeText={setNote} placeholder={L("Ex. : contact Mme Durand", "E.g. contact: Ms. Johnson")} />
-          <Bouton titre={L("Ajouter la candidature", "Add application")} onPress={ajouter} />
-          <Bouton titre={L("Annuler", "Cancel")} type="lien" onPress={() => setForm(false)} />
-        </Carte>
-      ) : <Bouton titre={L("+ Ajouter une candidature", "+ Add an application")} onPress={() => setForm(true)} style={{ marginBottom: 14 }} />}
-      <Bouton titre={L("Comment relancer ? Conseils et modèle", "How to follow up? Tips and template")} type="lien" onPress={() => Linking.openURL(EN ? "https://cvlibre.com/en/thank-you-email-after-interview/?src=app" : "https://cvlibre.com/relance-apres-entretien/?src=app").catch(() => {})} style={{ alignSelf: "center", marginTop: -6, marginBottom: 10 }} />
-
-      {dues.length ? <Text style={st.h}>{L("À relancer", "To follow up")}</Text> : null}
-      {dues.map((x) => <Ligne key={x.id} x={x} />)}
-      {autres.length ? <Text style={st.h}>{L("Mes candidatures", "My applications")}</Text> : null}
-      {autres.map((x) => <Ligne key={x.id} x={x} />)}
-      {!liste.length ? <Aide style={{ textAlign: "center", marginTop: 8 }}>{L("Aucune candidature pour l'instant. Ajoutez la première dès que vous envoyez votre CV.", "No applications yet. Add the first one as soon as you send your resume.")}</Aide> : null}
 
       <Contact style={{ marginTop: 8 }} />
     </ScrollView>
@@ -173,15 +184,21 @@ export default function Candidatures() {
 }
 
 const fabrique_st = () => StyleSheet.create({
-  stat: { flex: 1, backgroundColor: C.carte, borderRadius: R, paddingVertical: 12, alignItems: "center" },
-  statN: { fontSize: 24, fontWeight: "900", color: C.bleu },
-  statL: { fontSize: 12, color: C.encre2, marginTop: 2, textAlign: "center" },
-  puce: { borderWidth: 1.5, borderColor: C.trait, borderRadius: 999, paddingVertical: 9, paddingHorizontal: 14, backgroundColor: C.carte },
-  puceT: { fontSize: 15, fontWeight: "700", color: C.encre },
-  h: { fontSize: 19, fontWeight: "800", color: C.encre, marginTop: 6, marginBottom: 10 },
-  co: { fontSize: 18, fontWeight: "800", color: C.encre },
-  job: { fontSize: 16, color: C.encre, marginTop: 2 },
-  meta: { fontSize: 14, color: C.encre2, marginTop: 4, lineHeight: 20 },
+  stat: { flex: 1, backgroundColor: C.carte, borderRadius: 14, borderWidth: 1, borderColor: C.trait, paddingVertical: 14, alignItems: "center" },
+  statN: { fontSize: 26, fontWeight: "800" },
+  statL: { fontSize: 12.5, color: C.encre2, marginTop: 2, textAlign: "center" },
+  puce: { borderWidth: 1, borderColor: C.trait, borderRadius: 999, paddingVertical: 8, paddingHorizontal: 14, backgroundColor: C.carte },
+  puceT: { fontSize: 15, fontWeight: "600", color: C.encre },
+  h: { fontSize: 18, fontWeight: "800", color: C.encre, marginTop: 10, marginBottom: 10 },
+  carte: { backgroundColor: C.carte, borderRadius: 14, borderWidth: 1, borderColor: C.trait, padding: 16, marginBottom: 10 },
+  init: { width: 42, height: 42, borderRadius: 12, alignItems: "center", justifyContent: "center" },
+  initT: { fontSize: 18, fontWeight: "800" },
+  job: { fontSize: 16.5, fontWeight: "700", color: C.encre, lineHeight: 21 },
+  co: { fontSize: 14, color: C.encre2, marginTop: 2 },
+  infos: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", gap: 6, marginTop: 12 },
+  meta: { fontSize: 13.5, color: C.encre2, lineHeight: 19 },
+  pied: { flexDirection: "row", flexWrap: "wrap", gap: 18, marginTop: 12, paddingTop: 12, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: C.trait },
+  lien: { fontSize: 14.5, fontWeight: "700", color: C.bleu },
 });
 let st = fabrique_st();
 surTheme(() => { st = fabrique_st(); });

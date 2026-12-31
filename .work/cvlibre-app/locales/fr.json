@@ -3,5 +3,7 @@
   "NSCameraUsageDescription": "L'appareil photo sert à photographier votre ancien CV pour remplir le formulaire.",
   "NSPhotoLibraryUsageDescription": "Vos photos servent à ajouter votre photo de CV ou une image de votre ancien CV.",
   "NSUserTrackingUsageDescription": "Cela permet d'afficher des publicités plus adaptées, qui financent CVLibre et le gardent gratuit.",
-  "NSLocationWhenInUseUsageDescription": "CVLibre utilise votre position, seulement quand vous le demandez, pour trouver les offres d'emploi près de chez vous."
+  "NSLocationWhenInUseUsageDescription": "CVLibre utilise votre position, seulement quand vous le demandez, pour trouver les offres d'emploi près de chez vous.",
+  "NSMicrophoneUsageDescription": "CVLibre utilise le micro pour que vous puissiez répondre à voix haute pendant l'entraînement à l'entretien.",
+  "NSSpeechRecognitionUsageDescription": "CVLibre transforme votre voix en texte pour l'entraînement à l'entretien."
 }

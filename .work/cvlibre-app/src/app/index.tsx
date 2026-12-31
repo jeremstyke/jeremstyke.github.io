@@ -72,6 +72,7 @@ export default function Accueil() {
   const html = useMemo(() => (commence ? cvHtml(cv, "apercu") : ""), [cv, commence]);
   // 3 offres pour vous, d'après le titre et la ville du CV
   const [recherche, setRecherche] = useState("");
+  const [villeR, setVilleR] = useState(((cv as any).city || "").trim());
   const [pourVous, setPourVous] = useState<Mini[] | null>(null);
   const qCv = (cv.title || "").trim(), vCv = ((cv as any).city || "").trim();
   useEffect(() => {
@@ -95,9 +96,9 @@ export default function Accueil() {
         [{ text: L("Non, pas encore", "Not yet"), style: "cancel" }, { text: L("Oui, ajouter à mon suivi", "Yes, add to my tracker"), onPress: () => { candidatures.ajouter({ co: o.entreprise || L("Entreprise", "Company"), job: o.titre, date: aujourdhui(), delay: 7, url: o.url, note: "", st: "envoyee" }); stat("offre_postule", "/accueil"); } }]);
     }).catch(() => {});
   }
-  function chercherOffres(q?: string) {
-    const t = (q ?? recherche).trim();
-    interstitiel(() => router.push(t ? { pathname: "/offres", params: { q: t } } : "/offres"));
+  function chercherOffres(q?: string, v?: string) {
+    const t = (q ?? recherche).trim(), w = (v ?? villeR).trim();
+    interstitiel(() => router.push(t || w ? { pathname: "/offres", params: { q: t, ville: w } } : "/offres"));
   }
   return (
     <ScrollView style={{ backgroundColor: C.fond }} contentContainerStyle={{ padding: 22, paddingTop: ins.top + 14, paddingBottom: ins.bottom + 30 }} keyboardShouldPersistTaps="handled">
@@ -128,15 +129,24 @@ export default function Accueil() {
       ) : null}
       <Bouton titre={commence ? L("Modifier mon CV", "Edit my resume") : L("Créer mon CV", "Build my resume")} onPress={() => router.push("/cv")} style={{ marginTop: commence ? 12 : 4 }} />
 
-      <Text style={st.label}>{L("Ou cherchez une offre", "Or search for a job")}</Text>
-      <View style={st.recherche}>
-        <Svg width={19} height={19} viewBox="0 0 24 24" fill="none"><Path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5" stroke={C.gris} strokeWidth={2.2} strokeLinecap="round" /></Svg>
-        <TextInput value={recherche} onChangeText={setRecherche} placeholder={L("Métier, ville", "Job title, city")} placeholderTextColor={C.gris} returnKeyType="search" onSubmitEditing={() => chercherOffres()} autoCorrect={false}
-          style={{ flex: 1, fontSize: 16, color: C.encre, paddingVertical: 12 }} accessibilityLabel={L("Rechercher une offre d'emploi", "Search for a job")} />
+      {/* 31 déc 2026 (Jeremy : « offres d'emploi pas assez clair, juste une petite barre ») : vraie recherche, puis Mes offres du jour */}
+      <Text style={st.h2}>{L("Offres d'emploi", "Jobs")}</Text>
+      <View style={st.chercheCarte}>
+        <View style={st.champ}>
+          <Svg width={19} height={19} viewBox="0 0 24 24" fill="none"><Path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5" stroke={C.gris} strokeWidth={2.2} strokeLinecap="round" /></Svg>
+          <TextInput value={recherche} onChangeText={setRecherche} placeholder={L("Métier (ex. vendeuse, cariste)", "Job title (e.g. cashier)")} placeholderTextColor={C.gris} returnKeyType="search" onSubmitEditing={() => chercherOffres()} autoCorrect={false}
+            style={st.input} accessibilityLabel={L("Métier", "Job title")} />
+        </View>
+        <View style={[st.champ, st.traitHaut]}>
+          <Svg width={19} height={19} viewBox="0 0 24 24" fill="none"><Path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" stroke={C.gris} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" /></Svg>
+          <TextInput value={villeR} onChangeText={setVilleR} placeholder={L("Ville", "City or ZIP code")} placeholderTextColor={C.gris} returnKeyType="search" onSubmitEditing={() => chercherOffres()} autoCorrect={false}
+            style={st.input} accessibilityLabel={L("Ville", "City")} />
+        </View>
+        <View style={{ padding: 12, paddingTop: 4 }}><Bouton titre={L("Rechercher des offres", "Search jobs")} onPress={() => chercherOffres()} /></View>
       </View>
 
+      <Text style={st.h2}>{L("Mes offres du jour", "My jobs of the day")}</Text>
       {pourVous !== null ? (<>
-        <Text style={st.h2}>{L("Offres pour vous", "Jobs for you")}</Text>
         <View style={st.bloc}>
           {pourVous.length ? pourVous.map((o, i) => (
             <Pressable key={o.id} accessibilityRole="button" onPress={() => ouvrirOffre(o)} style={({ pressed }) => [st.offre, i > 0 && st.traitHaut, pressed && { backgroundColor: C.appui }]}>
@@ -146,10 +156,16 @@ export default function Accueil() {
               </View>
               <Text style={st.offreS} numberOfLines={1}>{[o.entreprise, o.lieu, o.contrat].filter(Boolean).join(" · ")}</Text>
             </Pressable>
-          )) : pourVous === null ? null : <View style={st.offre}>{qCv || vCv ? <ActivityIndicator color={C.bleu} /> : null}</View>}
+          )) : <View style={st.offre}><ActivityIndicator color={C.bleu} /></View>}
         </View>
-        <Pressable onPress={() => chercherOffres(qCv)} hitSlop={6}><Text style={[st.lienBleu, { marginTop: 10 }]}>{L("Voir toutes les offres", "See all jobs")}</Text></Pressable>
-      </>) : null}
+        <Pressable onPress={() => chercherOffres(qCv, vCv)} hitSlop={6}><Text style={[st.lienBleu, { marginTop: 10 }]}>{L("Voir toutes mes offres", "See all my jobs")}</Text></Pressable>
+      </>) : (
+        <Pressable accessibilityRole="button" onPress={() => router.push("/cv")} style={({ pressed }) => [st.bloc, { padding: 16 }, pressed && { backgroundColor: C.appui }]}>
+          <Text style={st.offreT}>{L("Vos offres, choisies selon votre CV", "Jobs picked for your resume")}</Text>
+          <Text style={[st.offreS, { lineHeight: 20 }]}>{L("Indiquez le métier visé et votre ville dans votre CV : chaque jour, l'IA vous montre ici les offres qui vous correspondent, avec un score.", "Add the job you want and your city to your resume: every day, AI shows you the jobs that fit you here, with a score.")}</Text>
+          <Text style={[st.lienBleu, { marginTop: 8 }]}>{commence ? L("Compléter mon CV", "Complete my resume") : L("Créer mon CV", "Build my resume")}</Text>
+        </Pressable>
+      )}
 
       <View style={[st.bloc, { marginTop: 26 }]}>
         <Ligne titre={L("Lettre de motivation", "Cover letter")} texte={lettreCommencee(lettre) ? L("Reprendre ma lettre", "Continue my letter") : L("Écrite avec l'aide de l'IA", "Written with AI help")} onPress={() => interstitiel(allerLettre)} />
@@ -172,6 +188,9 @@ const fabrique_st = () => StyleSheet.create({
   lead: { fontSize: 16, color: C.encre2, lineHeight: 23, marginTop: 10, marginBottom: 18 },
   h2: { fontSize: 18, fontWeight: "800", color: C.encre, marginTop: 28, marginBottom: 10 },
   label: { fontSize: 14, color: C.encre2, marginTop: 26, marginBottom: 8 },
+  chercheCarte: { backgroundColor: C.carte, borderRadius: 16, borderWidth: 1, borderColor: C.trait, overflow: "hidden" },
+  champ: { flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 14 },
+  input: { flex: 1, fontSize: 16, color: C.encre, paddingVertical: 14 },
   recherche: { flexDirection: "row", alignItems: "center", gap: 10, backgroundColor: C.carte, borderRadius: 14, borderWidth: 1, borderColor: C.trait, paddingHorizontal: 14 },
   bloc: { backgroundColor: C.carte, borderRadius: 16, borderWidth: 1, borderColor: C.trait, overflow: "hidden" },
   offre: { paddingVertical: 13, paddingHorizontal: 16, minHeight: 56, justifyContent: "center" },

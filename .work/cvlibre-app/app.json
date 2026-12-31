@@ -84,6 +84,13 @@
             "en"
           ]
         }
+      ],
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "CVLibre utilise le micro pour que vous puissiez répondre à voix haute pendant l'entraînement à l'entretien.",
+          "speechRecognitionPermission": "CVLibre transforme votre voix en texte pour l'entraînement à l'entretien."
+        }
       ]
     ],
     "experiments": {

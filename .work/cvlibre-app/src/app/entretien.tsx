@@ -1,8 +1,11 @@
 // Entraînement à l'entretien (31 déc 2026, Jeremy) : comme sur cvlibre.com/entrainement-entretien/.
-// L'IA pose 6 questions pour le poste visé, la personne répond (clavier ou dictée du clavier iOS),
+// L'IA pose 6 questions pour le poste visé, la personne répond (gros micro, clavier ou dictée), l'IA lit les questions et ses conseils à voix haute,
 // puis reçoit une note, ce qui va, ce qu'il faut améliorer et un exemple. Rien n'est gardé sur le serveur.
 import { L, EN } from "../lib/i18n";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import * as Speech from "expo-speech";
+import { ExpoSpeechRecognitionModule, useSpeechRecognitionEvent } from "expo-speech-recognition";
+import * as Haptics from "expo-haptics";
 import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { router } from "expo-router";
@@ -10,6 +13,7 @@ import { C, surTheme } from "../lib/theme";
 import { Bouton, Champ } from "../lib/ui";
 import { cvStore } from "../lib/store";
 import { stat } from "../lib/stats";
+import Svg, { Path } from "react-native-svg";
 
 const API = "https://cvlibre-ai-production.up.railway.app/interview";
 const NIVEAUX: [string, string][] = EN ? [["entry level", "Entry-level"], ["a few years", "A few years"], ["experienced", "Experienced"]] : [["debutant", "Débutant"], ["quelques annees", "Quelques années"], ["experimente", "Expérimenté"]];
@@ -45,6 +49,34 @@ export default function Entretien() {
   const [msg, setMsg] = useState("");
   const [fini, setFini] = useState(false);
   const scroll = useRef<any>(null);
+  // 31 déc 2026 (Jeremy) : gros micro pour répondre à voix haute, et l'IA lit les questions et ses conseils
+  const LANGUE = EN ? "en-US" : "fr-FR";
+  const [ecoute, setEcoute] = useState(false);
+  const [voix, setVoix] = useState(true);
+  const [parle, setParle] = useState(false);
+  const base = useRef("");
+  useSpeechRecognitionEvent("start", () => setEcoute(true));
+  useSpeechRecognitionEvent("end", () => setEcoute(false));
+  useSpeechRecognitionEvent("result", (e) => { const t = e.results[0]?.transcript || ""; setRep((base.current ? base.current + " " : "") + t); });
+  useSpeechRecognitionEvent("error", (e) => { setEcoute(false); if (e.error === "not-allowed") setMsg(L("Autorisez le micro et la reconnaissance vocale pour CVLibre dans Réglages.", "Allow the microphone and speech recognition for CVLibre in Settings.")); });
+  function lire(t: string) {
+    if (!t) return;
+    Speech.stop(); setParle(true);
+    Speech.speak(t, { language: LANGUE, rate: 0.98, onDone: () => setParle(false), onStopped: () => setParle(false), onError: () => setParle(false) });
+  }
+  function silence() { Speech.stop(); setParle(false); }
+  async function micro() {
+    if (ecoute) { ExpoSpeechRecognitionModule.stop(); return; }
+    silence(); setMsg("");
+    const p = await ExpoSpeechRecognitionModule.requestPermissionsAsync().catch(() => ({ granted: false }));
+    if (!p.granted) { setMsg(L("Autorisez le micro et la reconnaissance vocale pour CVLibre dans Réglages.", "Allow the microphone and speech recognition for CVLibre in Settings.")); return; }
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
+    base.current = rep.trim();
+    ExpoSpeechRecognitionModule.start({ lang: LANGUE, interimResults: true, continuous: true, addsPunctuation: true });
+  }
+  // La question est lue à voix haute quand elle s'affiche
+  useEffect(() => { if (voix && qs[i] && !fini) lire(qs[i]); }, [qs, i]);
+  useEffect(() => () => { Speech.stop(); try { ExpoSpeechRecognitionModule.abort(); } catch {} }, []);
 
   function resumeCv() {
     if (!aCv || !avecCv) return "";
@@ -65,6 +97,7 @@ export default function Entretien() {
     setTimeout(() => scroll.current?.scrollTo({ y: 0, animated: true }), 50);
   }
   async function valider() {
+    if (ecoute) { try { ExpoSpeechRecognitionModule.stop(); } catch {} }
     if (rep.trim().length < 3) { setMsg(L("Écrivez ou dictez d'abord votre réponse.", "Type or dictate your answer first.")); return; }
     setCharge(true); setMsg("");
     const j = await appel({ action: "feedback", job: poste.trim(), question: qs[i], answer: rep.trim() });
@@ -73,11 +106,12 @@ export default function Entretien() {
     const r: Res = { q: qs[i], score: j.score, good: j.good, improve: j.improve, example: j.example };
     stat("int_answer", "/entretien", String(j.score));
     setFb(r); setRes([...res, r]);
+    if (voix) lire([r.good, r.improve].filter(Boolean).join(" "));
   }
   function suivante(passer?: boolean) {
     const r = passer ? [...res, { q: qs[i], passee: true }] : res;
     if (passer) setRes(r);
-    setFb(null); setRep(""); setMsg("");
+    setFb(null); setRep(""); setMsg(""); silence();
     if (i + 1 < qs.length) { setI(i + 1); setTimeout(() => scroll.current?.scrollTo({ y: 0, animated: true }), 50); }
     else { setFini(true); stat("int_done", "/entretien"); }
   }
@@ -125,7 +159,23 @@ export default function Entretien() {
             <View style={st.barre}><View style={[st.barreIn, { width: `${Math.round(i / qs.length * 100)}%` }]} /></View>
             <Text style={st.n}>{L(`Question ${i + 1} sur ${qs.length}`, `Question ${i + 1} of ${qs.length}`)}</Text>
             <Text style={st.q}>{qs[i]}</Text>
-            <Champ label={L("Votre réponse", "Your answer")} aide={L("Astuce : touchez le micro du clavier pour répondre à voix haute.", "Tip: tap the keyboard microphone to answer out loud.")} value={rep} onChangeText={setRep} multiline editable={!fb} style={{ minHeight: 130, textAlignVertical: "top" }} />
+            <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginTop: -6, marginBottom: 14 }}>
+              <Pressable accessibilityRole="button" onPress={() => (parle ? silence() : lire(qs[i]))} hitSlop={8}><Text style={st.ecouter}>{parle ? L("■ Arrêter la lecture", "■ Stop reading") : L("🔊 Écouter la question", "🔊 Listen to the question")}</Text></Pressable>
+              <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+                <Text style={st.petit}>{L("Voix de l'IA", "AI voice")}</Text>
+                <Switch value={voix} onValueChange={(v) => { setVoix(v); if (!v) silence(); }} trackColor={{ true: C.bleu }} style={{ transform: [{ scale: 0.8 }] }} accessibilityLabel={L("Voix de l'IA", "AI voice")} />
+              </View>
+            </View>
+            {!fb ? (
+              <View style={{ alignItems: "center", marginBottom: 16 }}>
+                <Pressable accessibilityRole="button" accessibilityLabel={ecoute ? L("Arrêter l'enregistrement", "Stop recording") : L("Répondre à voix haute", "Answer out loud")} onPress={micro}
+                  style={({ pressed }) => [st.micro, ecoute && st.microOn, pressed && { transform: [{ scale: 0.95 }] }]}>
+                  <Svg width={36} height={36} viewBox="0 0 24 24" fill="none"><Path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4M9 21h6" stroke="#fff" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" /></Svg>
+                </Pressable>
+                <Text style={[st.petit, { marginTop: 10, fontWeight: "700", color: ecoute ? "#c2410c" : C.encre2 }]}>{ecoute ? L("Je vous écoute… touchez pour arrêter", "Listening… tap to stop") : L("Touchez le micro et répondez à voix haute", "Tap the mic and answer out loud")}</Text>
+              </View>
+            ) : null}
+            <Champ label={L("Votre réponse", "Your answer")} aide={L("Vous pouvez aussi écrire ou corriger votre réponse ici.", "You can also type or edit your answer here.")} value={rep} onChangeText={setRep} multiline editable={!fb} style={{ minHeight: 110, textAlignVertical: "top" }} />
             {!fb ? (
               <View style={{ flexDirection: "row", gap: 10 }}>
                 <Bouton titre={L("Valider", "Check")} onPress={valider} charge={charge} style={{ flex: 2 }} />
@@ -136,7 +186,8 @@ export default function Entretien() {
                 <Text style={[st.score, (fb.score || 0) >= 7 ? st.ok : (fb.score || 0) >= 5 ? st.moy : st.bas]}>{fb.score}/10</Text>
                 {fb.good ? <View style={st.bloc}><Text style={st.blocT}>{L("Ce qui va", "What works")}</Text><Text style={st.texte}>{fb.good}</Text></View> : null}
                 {fb.improve ? <View style={st.bloc}><Text style={st.blocT}>{L("À améliorer", "To improve")}</Text><Text style={st.texte}>{fb.improve}</Text></View> : null}
-                {fb.example ? <View style={[st.bloc, { backgroundColor: C.bleuPale }]}><Text style={st.blocT}>{L("Une réponse plus forte", "A stronger answer")}</Text><Text style={st.texte}>{fb.example}</Text></View> : null}
+                {fb.example ? <View style={[st.bloc, { backgroundColor: C.bleuPale }]}><Text style={st.blocT}>{L("Une réponse plus forte", "A stronger answer")}</Text><Text style={st.texte}>{fb.example}</Text>
+                  <Pressable onPress={() => lire(fb.example || "")} hitSlop={6}><Text style={[st.ecouter, { marginTop: 8 }]}>{L("🔊 Écouter cet exemple", "🔊 Listen to this example")}</Text></Pressable></View> : null}
                 <Bouton titre={i + 1 < qs.length ? L("Question suivante", "Next question") : L("Voir mon résultat", "See my results")} onPress={() => suivante()} style={{ marginTop: 6 }} />
               </View>
             )}
@@ -173,6 +224,10 @@ const fabrique_st = () => StyleSheet.create({
   grand: { fontSize: 22, fontWeight: "800", color: C.encre, marginBottom: 8 },
   recap: { flexDirection: "row", justifyContent: "space-between", gap: 12, paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: C.trait },
   recapQ: { flex: 1, fontSize: 14, color: C.encre, lineHeight: 19 },
+  micro: { width: 84, height: 84, borderRadius: 42, backgroundColor: C.bleuFond, alignItems: "center", justifyContent: "center", shadowColor: "#1f4fd8", shadowOpacity: 0.3, shadowRadius: 12, shadowOffset: { width: 0, height: 6 } },
+  microOn: { backgroundColor: "#dc2626", shadowColor: "#dc2626" },
+  ecouter: { fontSize: 14.5, fontWeight: "700", color: C.bleu },
+  petit: { fontSize: 13.5, color: C.encre2 },
   recapN: { fontSize: 14, fontWeight: "800", color: C.encre },
 });
 let st = fabrique_st();

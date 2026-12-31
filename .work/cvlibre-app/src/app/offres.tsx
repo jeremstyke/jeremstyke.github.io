@@ -206,7 +206,7 @@ export default function Offres() {
   const [alerte, setAlerte] = useState<Alerte | null>(null);
   const [nouv, setNouv] = useState<Set<string>>(new Set());
   const [faite, setFaite] = useState({ q: "", ville: "" });
-  const { auto, q: qParam } = useLocalSearchParams<{ auto?: string; q?: string }>();
+  const { auto, q: qParam, ville: vParam } = useLocalSearchParams<{ auto?: string; q?: string; ville?: string }>();
   const [alerteOuverte, setAlerteOuverte] = useState(false);
   function choisir(titre: string, options: [string, string][], actuel: string, ok: (v: string) => void) {
     const libelles = options.map(([v, l]) => (v === actuel ? "✓ " : "") + l);
@@ -217,12 +217,12 @@ export default function Offres() {
   useEffect(() => {
     lireAlerte().then(setAlerte).catch(() => {});
     AsyncStorage.getItem(CLE).then((s) => {
-      if (qParam) { setQ(String(qParam)); chercher(0, { q: String(qParam), ville: "", contrat: "", temps: "", rayon: 20 }); return; }
+      if (qParam || vParam) { setQ(String(qParam || "")); setVille(String(vParam || "")); chercher(0, { q: String(qParam || ""), ville: String(vParam || ""), contrat: "", temps: "", rayon: 20 }); return; }
       if (!s) return; try { const v = JSON.parse(s); setQ(v.q || ""); setVille(v.ville || ""); setContrat(v.contrat || ""); setTemps(v.temps || ""); if (v.rayon) setRayon(v.rayon);
         // ouverte depuis la notification du matin, ou recherche déjà faite : on montre tout de suite les offres
         if (v.q || v.ville) chercher(0, { q: v.q || "", ville: v.ville || "", contrat: v.contrat || "", temps: v.temps || "", rayon: v.rayon || 20 });
       } catch {} }).catch(() => {});
-  }, [auto, qParam]);
+  }, [auto, qParam, vParam]);
 
   const alerteIci = !!alerte && alerte.q.trim().toLowerCase() === faite.q.trim().toLowerCase() && alerte.ville.trim().toLowerCase() === faite.ville.trim().toLowerCase();
   async function basculerAlerte(on: boolean) {
