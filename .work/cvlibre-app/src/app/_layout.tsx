@@ -23,7 +23,11 @@ export default function Layout() {
   useEffect(() => {
     const url = derniere?.notification.request.content.data?.url;
     if (typeof url === "string" && url === "/candidatures") router.push("/candidatures");
-    if (typeof url === "string" && url === "/offres") { stat("alerte_offres_ouverte"); router.push({ pathname: "/offres", params: { auto: String(Date.now()) } }); }
+    if (typeof url === "string" && url === "/offres") {
+      const d: any = derniere?.notification.request.content.data || {};
+      stat(d.q || d.ville ? "alerte_push_ouverte" : "alerte_offres_ouverte");
+      router.push({ pathname: "/offres", params: d.q || d.ville ? { q: String(d.q || ""), ville: String(d.ville || ""), auto: String(Date.now()) } : { auto: String(Date.now()) } });
+    }
   }, [derniere]);
   return (
     <SafeAreaProvider>

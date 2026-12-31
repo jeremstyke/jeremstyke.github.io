@@ -17,6 +17,7 @@ import { stat } from "../lib/stats";
 import { PubNative } from "../lib/pub";
 import { aUnCv, scoreOffre } from "../lib/correspondance";
 import { Alerte, changerAlerte, lireAlerte, marquerVues } from "../lib/alerte";
+import { AlertePush, activerAlertePush, couperAlertePush, lireAlertePush } from "../lib/alertePush";
 
 const API = "https://cvlibre-ai-production.up.railway.app/jobs";
 const CLE = "cvlibre.offres.recherche";
@@ -208,6 +209,20 @@ export default function Offres() {
   const [faite, setFaite] = useState({ q: "", ville: "" });
   const { auto, q: qParam, ville: vParam } = useLocalSearchParams<{ auto?: string; q?: string; ville?: string }>();
   const [alerteOuverte, setAlerteOuverte] = useState(false);
+  const [push, setPush] = useState<AlertePush | null>(null);
+  const [pushCharge, setPushCharge] = useState(false);
+  useEffect(() => { lireAlertePush().then(setPush).catch(() => {}); }, []);
+  const pushIci = !!push && push.q.trim().toLowerCase() === faite.q.trim().toLowerCase() && push.ville.trim().toLowerCase() === faite.ville.trim().toLowerCase();
+  async function basculerPush(on: boolean) {
+    setPushCharge(true);
+    try {
+      if (!on) { await couperAlertePush(); setPush(null); stat("alerte_push_off", "/offres"); return; }
+      const r = await activerAlertePush(faite.q.trim(), faite.ville.trim());
+      if (r === "refus") { Alert.alert(L("Notifications désactivées", "Notifications are off"), L("Autorisez les notifications de CVLibre dans Réglages pour être prévenu des nouvelles offres.", "Allow CVLibre notifications in Settings to hear about new jobs."), [{ text: "OK", style: "cancel" }, { text: L("Réglages", "Settings"), onPress: () => Linking.openSettings().catch(() => {}) }]); return; }
+      if (r === "erreur") { Alert.alert(L("Alerte non créée", "Alert not created"), L("L'alerte n'a pas pu être créée. Vérifiez votre connexion et réessayez.", "The alert could not be created. Check your connection and try again.")); return; }
+      setPush(await lireAlertePush()); stat("alerte_push_on", "/offres");
+    } finally { setPushCharge(false); }
+  }
   function choisir(titre: string, options: [string, string][], actuel: string, ok: (v: string) => void) {
     const libelles = options.map(([v, l]) => (v === actuel ? "✓ " : "") + l);
     if (Platform.OS === "ios") ActionSheetIOS.showActionSheetWithOptions({ title: titre, options: [...libelles, L("Annuler", "Cancel")], cancelButtonIndex: libelles.length }, (i) => { if (i < options.length) ok(options[i][0]); });
@@ -309,7 +324,7 @@ export default function Offres() {
       {offres.length ? (
         <View style={st.entete}>
           <Text style={st.nb}>{offres.length} {EN ? (offres.length > 1 ? "jobs" : "job") : "offre" + (offres.length > 1 ? "s" : "")}</Text>
-          {faite.q || faite.ville ? <Pressable accessibilityRole="button" onPress={() => setAlerteOuverte(true)} hitSlop={8}><Text style={st.lien}>{alerteIci ? L("🔔 Alerte activée", "🔔 Alert on") : L("🔔 Créer une alerte", "🔔 Create an alert")}</Text></Pressable> : null}
+          {faite.q || faite.ville ? <Pressable accessibilityRole="button" onPress={() => setAlerteOuverte(true)} hitSlop={8}><Text style={st.lien}>{alerteIci || pushIci ? L("🔔 Alerte activée", "🔔 Alert on") : L("🔔 Créer une alerte", "🔔 Create an alert")}</Text></Pressable> : null}
         </View>
       ) : null}
       <Modal visible={alerteOuverte} animationType="slide" presentationStyle="pageSheet" onRequestClose={() => setAlerteOuverte(false)}>
@@ -322,6 +337,14 @@ export default function Offres() {
               <Text style={st.alerteS}>{L("Les nouvelles offres de cette recherche, à 8 h 45.", "New jobs for this search, at 8:45 am.")}</Text>
             </View>
             <Switch value={alerteIci} onValueChange={basculerAlerte} trackColor={{ true: C.bleu }} accessibilityLabel={L("Notification chaque matin", "Notification every morning")} />
+          </View>
+          <View style={{ height: 12 }} />
+          <View style={[st.bloc, { flexDirection: "row", alignItems: "center", gap: 12 }]}>
+            <View style={{ flex: 1 }}>
+              <Text style={st.alerteT}>{L("Notification à chaque nouvelle offre", "Notification for every new job")}</Text>
+              <Text style={st.alerteS}>{L("Dès qu'une offre paraît pour cette recherche, de 8 h à 21 h. Une seule alerte de ce type à la fois.", "As soon as a job is posted for this search, from 8 am to 9 pm. One alert of this kind at a time.")}</Text>
+            </View>
+            {pushCharge ? <ActivityIndicator color={C.bleu} /> : <Switch value={pushIci} onValueChange={basculerPush} trackColor={{ true: C.bleu }} accessibilityLabel={L("Notification à chaque nouvelle offre", "Notification for every new job")} />}
           </View>
           <View style={{ height: 12 }} />
           <AlerteMail q={faite.q} ville={faite.ville} />

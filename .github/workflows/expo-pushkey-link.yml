@@ -1,0 +1,20 @@
+# Relie la clé push Apple déjà chez Expo à une appli (31 déc 2026, CVLibre : alerte à chaque nouvelle offre).
+name: "Expo : clé push d'une appli"
+on:
+  workflow_dispatch:
+    inputs:
+      full: { description: "Appli Expo", default: "@folka/cvlibre" }
+      bundle: { description: "Bundle iOS", default: "com.cvlibre.app" }
+jobs:
+  lier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          FULL: ${{ inputs.full }}
+          BUNDLE: ${{ inputs.bundle }}
+        run: node tools/expo/push_key_link.mjs
