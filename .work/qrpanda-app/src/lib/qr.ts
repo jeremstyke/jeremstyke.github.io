@@ -13,7 +13,7 @@ const esc = (s: string) => String(s || "").replace(/([\\;,:"])/g, "\\$1");
 export function contenu(type: TypeQR, c: Champs): string {
   const v = (k: string) => (c[k] || "").trim();
   switch (type) {
-    case "lien": { const u = v("url"); return u && !/^[a-z][a-z0-9+.-]*:/i.test(u) ? "https://" + u : u; }
+    case "lien": { if (v("dyn")) return "https://qrcodegratuit.org/r/" + v("dyn"); const u = v("url"); return u && !/^[a-z][a-z0-9+.-]*:/i.test(u) ? "https://" + u : u; }
     case "texte": return v("texte");
     case "wifi": return v("ssid") ? `WIFI:T:${v("secu") || "WPA"};S:${esc(v("ssid"))};P:${esc(v("mdp"))};;` : "";
     case "contact": return v("prenom") || v("nom") || v("tel") || v("email") ? ["BEGIN:VCARD", "VERSION:3.0", `N:${v("nom")};${v("prenom")};;;`, `FN:${(v("prenom") + " " + v("nom")).trim()}`, v("societe") && `ORG:${v("societe")}`, v("tel") && `TEL;TYPE=CELL:${v("tel")}`, v("email") && `EMAIL:${v("email")}`, "END:VCARD"].filter(Boolean).join("\n") : "";
