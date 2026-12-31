@@ -40,6 +40,13 @@ export default function Creer() {
   const [msg, setMsg] = useState("");
   // 31 déc 2026 (Jeremy) : QR code dynamique gratuit (destination modifiable après impression)
   const [dyn, setDyn] = useState(dynP === "1");
+  // 31 déc 2026 (Jeremy) : pour un nouveau lien, on demande d'abord « statique ou dynamique ? » ; dynamique = connexion par e-mail
+  const [choix, setChoix] = useState<"" | "s" | "d">(dynP === "1" ? "d" : dynP === "0" ? "s" : "");
+  async function choisirType(c: "s" | "d") {
+    Haptics.selectionAsync().catch(() => {});
+    setChoix(c); setDyn(c === "d");
+    if (c === "d" && !(await connecte())) router.push("/dynamique");
+  }
   const ref = useRef<any>(null);
 
   useEffect(() => { if (id) code(String(id)).then((c) => { if (c) { setCid(c.id); setType(c.type); setChamps(c.champs); setStyle(c.style); setNom(c.nom); setDyn(!!c.champs.dyn); } }); }, [id]);
@@ -91,6 +98,23 @@ export default function Creer() {
                   <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>{[style.fg, ...PALETTE.filter((c) => c !== style.fg), "#f5a623", "#db2777"].map((c, i) => <Pressable key={c + i} accessibilityLabel={c} onPress={() => setStyle((s0) => ({ ...s0, logoCouleur: c }))} style={pastille(c, (style.logoCouleur || style.fg) === c)}>{(style.logoCouleur || style.fg) === c ? <Text style={{ color: "#fff", fontWeight: "900" }}>✓</Text> : null}</Pressable>)}</View>
                 </View>
               ) : null;
+  if (!id && !cid && type === "lien" && !choix) return (
+    <ScrollView style={{ flex: 1, backgroundColor: C.fond }} contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
+      <Stack.Screen options={{ title: t(type as Cle), headerShadowVisible: false, headerStyle: { backgroundColor: C.bleu }, headerTintColor: C.blanc, headerTitleStyle: { color: C.blanc, fontWeight: "800" } }} />
+      <Text style={{ fontSize: 22, fontWeight: "800", color: C.encre, marginBottom: 6 }}>{L("Quel QR code voulez-vous créer ?", "Which QR code do you want to create?")}</Text>
+      <Text style={{ fontSize: 15, color: C.doux, marginBottom: 18 }}>{L("Les deux sont gratuits.", "Both are free.")}</Text>
+      {([["s", L("QR code statique", "Static QR code"), L("Le lien est inscrit dans le QR code. Sans compte. Il ne peut plus être changé après impression.", "The link is written into the QR code. No account. It cannot be changed after printing."), I.qr],
+         ["d", L("QR code dynamique", "Dynamic QR code"), L("Changez le lien quand vous voulez, même après impression, et voyez combien de fois il est scanné. Connexion avec votre adresse e-mail.", "Change the link whenever you want, even after printing, and see how many times it is scanned. Sign in with your email address."), I.qr]] as const).map(([k, titre, txt]) => (
+        <Pressable key={k} accessibilityRole="button" onPress={() => choisirType(k)} style={({ pressed }) => [s.carte, { marginBottom: 12, borderWidth: 1, borderColor: C.ligne }, pressed && { opacity: 0.75 }]}>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 8, marginBottom: 6 }}>
+            <Text style={{ fontSize: 17, fontWeight: "800", color: C.encre, flex: 1 }}>{titre}</Text>
+          </View>
+          <Text style={{ fontSize: 14.5, color: C.doux, lineHeight: 20 }}>{txt}</Text>
+        </Pressable>
+      ))}
+    </ScrollView>
+  );
+
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: C.fond }} behavior={Platform.OS === "ios" ? "padding" : undefined} keyboardVerticalOffset={90}>
       <Stack.Screen options={{ title: cid ? t("modifier") : t(type as Cle), headerShadowVisible: false, headerStyle: { backgroundColor: C.bleu }, headerTintColor: C.blanc, headerTitleStyle: { color: C.blanc, fontWeight: "800" } }} />
