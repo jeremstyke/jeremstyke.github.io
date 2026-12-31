@@ -6,7 +6,8 @@ import * as Location from "expo-location";
 import * as WebBrowser from "expo-web-browser";
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, Alert, Linking, Pressable, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
+import { ActivityIndicator, Alert, Linking, Modal, Pressable, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
+import { cvStore } from "../lib/store";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { aujourdhui, candidatures } from "../lib/candidatures";
 import { C, surTheme } from "../lib/theme";
@@ -17,7 +18,70 @@ import { Alerte, changerAlerte, lireAlerte, marquerVues } from "../lib/alerte";
 
 const API = "https://cvlibre-ai-production.up.railway.app/jobs";
 const CLE = "cvlibre.offres.recherche";
-type Offre = { id: string; titre: string; entreprise: string; lieu: string; contrat: string; duree: string; salaire: string; date: string; desc: string; url: string };
+type Offre = { id: string; titre: string; entreprise: string; lieu: string; contrat: string; duree: string; salaire: string; date: string; desc: string; url: string; own?: boolean };
+// 31 déc 2026 (Jeremy) : offres publiées sur CVLibre par des entreprises vérifiées, en premier, avec candidature directe
+const SB = "https://zltqrnflowxkycrjmhbx.supabase.co/rest/v1/", KEY = "sb_publishable_KVXGhm7oHvaymjzOZyfp6A_03X6EcXr";
+const PLI = (t: string) => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+async function offresCvlibre(q: string, ville: string): Promise<Offre[]> {
+  try {
+    const r = await fetch(SB + "job_posts?select=id,company,title,city,contract,hours,salary,description,approved_at&country=eq." + (EN ? "US" : "FR") + "&status=eq.approved&expires_at=gt." + encodeURIComponent(new Date().toISOString()) + "&order=approved_at.desc&limit=200", { headers: { apikey: KEY } });
+    const l: any[] = r.ok ? await r.json() : [];
+    const mots = PLI(q).split(/[^a-z0-9]+/).filter((w) => w.length > 2), v = PLI(ville).replace(/[^a-z0-9]/g, "");
+    return l.filter((o) => (!mots.length || mots.some((w) => PLI(o.title + " " + o.description).includes(w))) && (!v || PLI(o.city).replace(/[^a-z0-9]/g, "").includes(v)))
+      .map((o) => ({ id: "cvl-" + o.id, own: true, titre: o.title, entreprise: o.company, lieu: o.city, contrat: o.contract, duree: o.hours || "", salaire: o.salary || "", date: o.approved_at, desc: o.description || "", url: (EN ? "https://cvlibre.com/en/jobs/job/?id=" : "https://cvlibre.com/offres-emploi/offre/?id=") + o.id }));
+  } catch { return []; }
+}
+function source(u: string) {
+  let h = ""; try { h = new URL(u).hostname.replace(/^www\./, ""); } catch {}
+  const K: Record<string, string> = { careerjet: "Careerjet", francetravail: "France Travail", jooble: "Jooble", labonnealternance: "La bonne alternance", indeed: "Indeed" };
+  for (const k in K) if (h.includes(k)) return K[k];
+  return h || L("site partenaire", "partner site");
+}
+
+function Postuler({ o, ouvert, fermer, fait }: { o: Offre; ouvert: boolean; fermer: () => void; fait: () => void }) {
+  const cv = cvStore.get();
+  const aCv = !!(cv.title || cv.summary || (cv.exp || []).some((x) => x && (x.role || x.desc)));
+  const [nom, setNom] = useState(cv.name || ""), [mail, setMail] = useState(cv.email || ""), [tel, setTel] = useState(cv.phone || ""), [mot, setMot] = useState("");
+  const [ok, setOk] = useState(false), [charge, setCharge] = useState(false), [msg, setMsg] = useState(""), [envoye, setEnvoye] = useState("");
+  async function envoyer() {
+    if (nom.trim().length < 2) { setMsg(L("Indiquez votre prénom et votre nom.", "Enter your full name.")); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(mail.trim())) { setMsg(L("Indiquez un e-mail valide pour que le recruteur puisse vous répondre.", "Enter a valid email so the employer can reply.")); return; }
+    if (!ok) { setMsg(L("Cochez l'accord pour envoyer votre candidature.", "Turn on the consent to send your application.")); return; }
+    const c: any = {}; ["name", "title", "email", "phone", "city", "link", "summary", "skills", "hobbies", "exp", "edu", "langs"].forEach((k) => { if ((cv as any)[k]) c[k] = (cv as any)[k]; });
+    setCharge(true); setMsg("");
+    try {
+      const r = await fetch(SB + "rpc/job_apply", { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify({ p_job: o.id.replace(/^cvl-/, ""), p_name: nom.trim(), p_email: mail.trim(), p_phone: tel.trim() || null, p_message: mot.trim() || null, p_cv: c }) });
+      const j = await r.json();
+      if (j && j.ok) { stat("job_apply", "/offres"); setEnvoye(j.deja ? L("Vous aviez déjà postulé : le recruteur a bien votre candidature.", "You had already applied: the employer has your application.") : L("Le recruteur la retrouve dans son espace CVLibre et vous répondra par e-mail ou par téléphone.", "The employer sees it in their CVLibre space and will reply by email or phone.")); fait(); }
+      else setMsg(({ offre: L("Cette offre n'est plus disponible.", "This job is no longer available."), limite: L("Vous avez envoyé beaucoup de candidatures aujourd'hui. Réessayez demain.", "You have sent many applications today. Try again tomorrow."), cv: L("Votre CV est trop long pour être envoyé.", "Your resume is too long to send.") } as any)[j && j.raison] || L("L'envoi n'a pas marché. Réessayez.", "Sending failed. Try again."));
+    } catch { setMsg(L("Pas de connexion, réessayez.", "No connection, try again.")); }
+    setCharge(false);
+  }
+  return (
+    <Modal visible={ouvert} animationType="slide" presentationStyle="pageSheet" onRequestClose={fermer}>
+      <ScrollView style={{ backgroundColor: C.fond }} contentContainerStyle={{ padding: 20, paddingBottom: 60 }} keyboardShouldPersistTaps="handled">
+        <Text style={st.mT}>{envoye ? L("✅ Candidature envoyée", "✅ Application sent") : L("Postuler", "Apply")}</Text>
+        <Text style={st.meta}>{o.titre}{o.entreprise ? " · " + o.entreprise : ""}{o.lieu ? " · " + o.lieu : ""}</Text>
+        {envoye ? (<>
+          <Text style={[st.desc, { marginTop: 14 }]}>{envoye} {L("Elle est ajoutée à Mes candidatures.", "It has been added to My applications.")}</Text>
+          <Bouton titre={L("Fermer", "Close")} onPress={fermer} style={{ marginTop: 18 }} />
+        </>) : (<>
+          <View style={[st.alerte, { marginTop: 14, marginBottom: 14 }]}><Text style={[st.alerteS, { flex: 1 }]}>{aCv ? L("📄 Votre CV de l'appli sera envoyé : ", "📄 Your resume from the app will be sent: ") + (cv.title || L("Mon CV", "My resume")) + "." : L("Vous n'avez pas encore de CV dans l'appli. Créez-le d'abord (quelques minutes), puis revenez sur cette offre.", "You have no resume in the app yet. Build it first (a few minutes), then come back to this job.")}</Text></View>
+          {aCv ? (<>
+            <Champ label={L("Prénom et nom", "Full name")} value={nom} onChangeText={setNom} autoComplete="name" />
+            <Champ label="E-mail" value={mail} onChangeText={setMail} keyboardType="email-address" autoCapitalize="none" autoComplete="email" />
+            <Champ label={L("Téléphone", "Phone")} value={tel} onChangeText={setTel} keyboardType="phone-pad" autoComplete="tel" />
+            <Champ label={L("Votre message (facultatif)", "Your message (optional)")} value={mot} onChangeText={setMot} multiline placeholder={L("Quelques lignes pour vous présenter au recruteur.", "A few lines to introduce yourself to the employer.")} />
+            <View style={[st.alerte, { marginTop: 0 }]}><Text style={[st.alerteS, { flex: 1 }]}>{L("J'accepte que mon CV, mes coordonnées et mon message soient transmis à ", "I agree that my resume, contact details and message are sent to ") + (o.entreprise || L("ce recruteur", "this employer")) + L(" pour cette candidature.", " for this application.")}</Text><Switch value={ok} onValueChange={setOk} trackColor={{ true: C.bleu }} /></View>
+            <Bouton titre={L("Envoyer ma candidature", "Send my application")} onPress={envoyer} charge={charge} style={{ marginTop: 16 }} />
+          </>) : <Bouton titre={L("Créer mon CV", "Build my resume")} onPress={() => { fermer(); router.push("/cv"); }} style={{ marginTop: 6 }} />}
+          {msg ? <Text style={st.msg}>{msg}</Text> : null}
+          <Bouton titre={L("Annuler", "Cancel")} type="contour" onPress={fermer} style={{ marginTop: 10 }} />
+        </>)}
+      </ScrollView>
+    </Modal>
+  );
+}
 // 1.5 (21 déc 2026, Jeremy) : temps de travail, comme sur le site (f temps plein, p temps partiel, m mi-temps).
 const TEMPS: [string, string][] = EN ? [["", "All"], ["f", "Full-time"], ["p", "Part-time"]] : [["", "Tous"], ["f", "Temps plein"], ["p", "Temps partiel"], ["m", "Mi-temps"]];
 const CONTRATS: [string, string][] = [["", "Tous"], ["CDI", "CDI"], ["CDD", "CDD"], ["MIS", "Intérim"], ["SAI", "Saisonnier"], ["ALT", "Alternance"]];
@@ -36,6 +100,7 @@ function salaireFr(s: string) {
 function CarteOffre({ o, nouvelle }: { o: Offre; nouvelle?: boolean }) {
   const [ouvert, setOuvert] = useState(false);
   const [ajoutee, setAjoutee] = useState(false);
+  const [form, setForm] = useState(false);
   const desc = String(o.desc || "");
   const court = desc.length > 260 ? desc.slice(0, 260).replace(/\s+\S*$/, "") + "..." : desc;
   const tags = [o.contrat, o.duree, salaireFr(o.salaire)].filter(Boolean);
@@ -59,16 +124,22 @@ function CarteOffre({ o, nouvelle }: { o: Offre; nouvelle?: boolean }) {
   return (
     <View style={st.carte}>
       {nouvelle ? <Text style={st.nouv}>{L("Nouvelle", "New")}</Text> : null}
+      <Text style={[st.src, o.own && st.srcOwn]}>{o.own ? L("Publiée sur CVLibre · entreprise vérifiée", "Posted on CVLibre · verified employer") : L("Offre externe · ", "External job · ") + source(o.url)}</Text>
       <Text style={st.titre}>{o.titre}</Text>
       <Text style={st.meta}>{[o.entreprise, o.lieu].filter(Boolean).join(" · ") || L("Entreprise non précisée", "Company not specified")}</Text>
       {tags.length ? <View style={st.tags}>{tags.map((t) => <Text key={t} style={st.tag}>{t}</Text>)}</View> : null}
       {desc ? <Text style={st.desc}>{ouvert ? desc : court}</Text> : null}
       {desc.length > 260 ? <Pressable onPress={() => setOuvert(!ouvert)} hitSlop={6}><Text style={st.lien}>{ouvert ? L("Réduire", "Show less") : L("Lire la suite", "Read more")}</Text></Pressable> : null}
       {o.date ? <Text style={st.date}>{depuis(o.date)}</Text> : null}
+      {o.own ? (<>
+        <Bouton titre={ajoutee ? L("Candidature envoyée", "Application sent") : L("Postuler avec mon CV", "Apply with my resume")} desactive={ajoutee} onPress={() => setForm(true)} style={{ marginTop: 12 }} />
+        <Pressable onPress={() => WebBrowser.openBrowserAsync(o.url).catch(() => {})} hitSlop={6}><Text style={[st.lien, { textAlign: "center", marginTop: 10 }]}>{L("Voir l'offre et l'entreprise", "See the job and the company")}</Text></Pressable>
+        <Postuler o={o} ouvert={form} fermer={() => setForm(false)} fait={() => { candidatures.ajouter({ co: o.entreprise || L("Entreprise", "Company"), job: o.titre, date: aujourdhui(), delay: 7, url: o.url, note: L("Candidature envoyée sur CVLibre", "Applied on CVLibre"), st: "envoyee" }); setAjoutee(true); }} />
+      </>) : (
       <View style={{ flexDirection: "row", gap: 10, marginTop: 12 }}>
         <Bouton titre={L("Voir l'offre", "View job")} onPress={voir} style={{ flex: 1 }} />
         <Bouton titre={ajoutee ? L("Ajoutée", "Added") : L("J'ai postulé", "I applied")} type="contour" desactive={ajoutee} onPress={postule} style={{ flex: 1 }} />
-      </View>
+      </View>)}
     </View>
   );
 }
@@ -150,7 +221,8 @@ export default function Offres() {
       const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json", Origin: "https://cvlibre.com" }, body: JSON.stringify(EN ? { q: q.trim(), ville: ville.trim(), contrat: "", temps: temps === "m" ? "p" : temps, page: p, lang: "en", cc: "US" } : { q: q.trim(), ville: ville.trim(), contrat, temps, page: p }) });
       const j = await r.json();
       const liste: Offre[] = Array.isArray(j.offres) ? j.offres.filter((o: any) => o && o.titre && o.url) : [];
-      setOffres(p === 0 ? liste : [...offres, ...liste.filter((o) => !offres.some((x) => x.id === o.id))]);
+      const miennes = p === 0 ? await offresCvlibre(q, ville) : [];
+      setOffres(p === 0 ? [...miennes, ...liste] : [...offres, ...liste.filter((o) => !offres.some((x) => x.id === o.id))]);
       if (p === 0) setFaite({ q: q.trim(), ville: ville.trim() });
       const avant = await marquerVues((q.trim() + "|" + ville.trim()).toLowerCase(), liste.map((o) => String(o.id)));
       const n = avant ? liste.filter((o) => !avant.has(String(o.id))).map((o) => String(o.id)) : [];
@@ -204,7 +276,7 @@ export default function Offres() {
       {offres.map((o, i) => <View key={o.id}><CarteOffre o={o} nouvelle={nouv.has(String(o.id))} />{(i + 1) % 5 === 0 && i < offres.length - 1 ? <View style={{ marginTop: 16 }}><PavePub /></View> : null}</View>)}
       {offres.length && !fin ? <Bouton titre={L("Voir plus d'offres", "Show more jobs")} type="contour" onPress={() => chercher(page + 1)} charge={charge && page >= 0 && offres.length > 0} style={{ marginTop: 6 }} /> : null}
       {charge && !offres.length && cherche ? <ActivityIndicator style={{ marginTop: 20 }} color={C.bleu} /> : null}
-      {offres.length ? <Text style={st.source}>{L("Offres fournies par Careerjet et La bonne alternance. CVLibre ne recrute pas et ne trie pas les candidatures.", "Jobs provided by Careerjet. CVLibre is not the employer and does not screen applications.")}</Text> : null}
+      {offres.length ? <Text style={st.source}>{L("Offres « Publiée sur CVLibre » : déposées par des entreprises vérifiées. Offres externes : fournies par Careerjet et La bonne alternance, vous postulez sur leur site.", "“Posted on CVLibre” jobs come from verified employers. External jobs are provided by Careerjet: you apply on their site.")}</Text> : null}
     </ScrollView>
   );
 }
@@ -232,6 +304,9 @@ const fabrique_st = () => StyleSheet.create({
   nouv: { alignSelf: "flex-start", fontSize: 12, fontWeight: "800", color: "#166534", backgroundColor: "#dff3e6", paddingHorizontal: 9, paddingVertical: 3, borderRadius: 999, overflow: "hidden", marginBottom: 6 },
   nouvN: { marginTop: 12, fontSize: 15, fontWeight: "700", color: "#166534" },
   source: { fontSize: 13, color: C.gris, marginTop: 18, lineHeight: 18 },
+  src: { fontSize: 12.5, color: C.gris, marginBottom: 4 },
+  srcOwn: { color: "#166534", fontWeight: "800" },
+  mT: { fontSize: 24, fontWeight: "800", color: C.encre, marginBottom: 4 },
 });
 let st = fabrique_st();
 surTheme(() => { st = fabrique_st(); });

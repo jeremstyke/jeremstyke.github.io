@@ -114,8 +114,8 @@ export default function Accueil() {
         <View style={st.sep} />
         <Ligne icone="dossier" titre={L("Mes CV et lettres", "My resumes and letters")} texte={L("Gardés sur ce téléphone", "Saved on this phone")} onPress={() => router.push("/compte")} />
         <View style={st.sep} />
-        {/* 31 déc 2026 (Jeremy) : entraînement à l'entretien avec l'IA, sur le site */}
-        <Ligne icone="entretien" titre={L("Entraînement à l'entretien", "Interview practice")} texte={L("L'IA joue le recruteur et vous conseille", "AI plays the recruiter and coaches you")} onPress={() => Linking.openURL(EN ? "https://cvlibre.com/en/interview-practice/?src=app_ios" : "https://cvlibre.com/entrainement-entretien/?src=app_ios")} />
+        {/* 31 déc 2026 (Jeremy) : entraînement à l'entretien avec l'IA, dans l'appli */}
+        <Ligne icone="entretien" titre={L("Entraînement à l'entretien", "Interview practice")} texte={L("L'IA joue le recruteur et vous conseille", "AI plays the recruiter and coaches you")} onPress={() => interstitiel(() => router.push("/entretien"))} />
       </View>
 
       {/* 30 déc 2026 (Jeremy) : encadré vers le site. Règle Apple 3.1.1 : jamais d'argent ici (pas de prix, pas d'option payante). */}
