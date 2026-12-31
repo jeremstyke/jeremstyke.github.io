@@ -182,9 +182,9 @@ def page(t):
           "li.appendChild(em);li.appendChild(nm);li.appendChild(ch);return li}"
           "fetch(%s,{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){"
           "var l=(d.gainers&&d.gainers.length?d.gainers:(d.top_coins||[])).slice(0,5);ul.innerHTML='';"
-          "if(!l.length){ul.innerHTML='<li class="e">'+err+'</li>'}l.forEach(function(c){ul.appendChild(row(c))});"
+          "if(!l.length){ul.innerHTML='<li class=e>'+err+'</li>'}l.forEach(function(c){ul.appendChild(row(c))});"
           "var k={players:d.players,coins:d.coins,chains:d.chains,trades24:d.trades24};for(var x in k){var el=document.getElementById('n-'+x);if(el&&k[x]!=null)el.textContent=fmt(k[x])}"
-          "}).catch(function(){ul.innerHTML='<li class="e">'+err+'</li>'})})();") % (json.dumps(t['lang']), json.dumps(e(t['err'])), json.dumps(t['holders']), json.dumps(STATS))
+          "}).catch(function(){ul.innerHTML='<li class=e>'+err+'</li>'})})();") % (json.dumps(t['lang']), json.dumps(e(t['err'])), json.dumps(t['holders']), json.dumps(STATS))
     nums = ''.join('<div><b id="n-%s">&nbsp;</b><span>%s</span></div>' % (k, e(l)) for k, l in zip(('players', 'coins', 'chains', 'trades24'), t['n']))
     return ('<!DOCTYPE html><html lang="%(lang)s"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
             '<title>%(title)s</title><meta name="description" content="%(desc)s"><link rel="canonical" href="%(canon)s">'
