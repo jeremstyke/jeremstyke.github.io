@@ -21,6 +21,8 @@ const ICONES: Record<string, string> = {
   dossier: "M3 7a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z",
   offres: "M4 8h16v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M4 13h16",
   compte: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0",
+  entretien: "M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4M9 21h6",
+  recruteur: "M3 21V8l6-4 6 4v13M15 21V11h6v10M3 21h18M7 11h4M7 15h4",
 };
 function Icone({ nom, couleur = C.bleu, taille = 22 }: { nom: string; couleur?: string; taille?: number }) {
   return <Svg width={taille} height={taille} viewBox="0 0 24 24" fill="none"><Path d={ICONES[nom]} stroke={couleur} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" /></Svg>;
@@ -111,14 +113,28 @@ export default function Accueil() {
         <Ligne icone="candidatures" titre={L("Mes candidatures", "My applications")} texte={nbRelance ? L(`${nbRelance} à relancer aujourd'hui`, `${nbRelance} to follow up today`) : L("Un rappel le jour où relancer", "A reminder on the day to follow up")} alerte={nbRelance > 0} onPress={() => interstitiel(() => router.push("/candidatures"))} />
         <View style={st.sep} />
         <Ligne icone="dossier" titre={L("Mes CV et lettres", "My resumes and letters")} texte={L("Gardés sur ce téléphone", "Saved on this phone")} onPress={() => router.push("/compte")} />
+        <View style={st.sep} />
+        {/* 31 déc 2026 (Jeremy) : entraînement à l'entretien avec l'IA, sur le site */}
+        <Ligne icone="entretien" titre={L("Entraînement à l'entretien", "Interview practice")} texte={L("L'IA joue le recruteur et vous conseille", "AI plays the recruiter and coaches you")} onPress={() => Linking.openURL(EN ? "https://cvlibre.com/en/interview-practice/?src=app_ios" : "https://cvlibre.com/entrainement-entretien/?src=app_ios")} />
       </View>
 
       {/* 30 déc 2026 (Jeremy) : encadré vers le site. Règle Apple 3.1.1 : jamais d'argent ici (pas de prix, pas d'option payante). */}
       <Pressable accessibilityRole="link" accessibilityLabel={L("Encore plus d'outils sur cvlibre.com", "Even more tools on cvlibre.com")} onPress={() => Linking.openURL(EN ? "https://cvlibre.com/en/?src=app_ios" : "https://cvlibre.com/mes-offres/?src=app_ios")}
         style={({ pressed }) => [st.site, pressed && { opacity: 0.85 }]}>
         <Text style={st.siteT}>{L("✨ Encore plus d'outils sur cvlibre.com", "✨ Even more tools on cvlibre.com")}</Text>
-        <Text style={st.siteS}>{L("Les offres d'emploi classées selon votre CV, votre candidature préparée en un clic, les courriers (démission, relance) et les modèles Word.", "Job offers, cover letters, resignation and follow-up letters, and Word templates.")}</Text>
+        <Text style={st.siteS}>{L("Les offres d'emploi classées selon votre CV, votre candidature préparée en un clic, l'entraînement à l'entretien et les courriers (démission, relance).", "Jobs for your resume, cover letters, interview practice and follow-up letters.")}</Text>
         <Text style={st.siteL}>{L("Ouvrir cvlibre.com ›", "Open cvlibre.com ›")}</Text>
+      </Pressable>
+
+      {/* 31 déc 2026 (Jeremy) : « Vous recrutez ? » vers l'espace recruteur du site (publication gratuite, aucun prix ici : règle Apple 3.1.1) */}
+      <Pressable accessibilityRole="link" accessibilityLabel={L("Vous recrutez ? Espace recruteur sur cvlibre.com", "Hiring? Employer space on cvlibre.com")} onPress={() => Linking.openURL(EN ? "https://cvlibre.com/en/employers/?src=app_ios" : "https://cvlibre.com/recruteurs/?src=app_ios")}
+        style={({ pressed }) => [st.rec, pressed && { opacity: 0.85 }]}>
+        <View style={st.recI}><Icone nom="recruteur" couleur="#ffffff" taille={22} /></View>
+        <View style={{ flex: 1 }}>
+          <Text style={st.recT}>{L("Vous recrutez ?", "Hiring?")}</Text>
+          <Text style={st.recS}>{L("Publiez vos offres et recevez les candidatures avec CV dans votre espace recruteur.", "Post your jobs and get applications with resumes in your employer space.")}</Text>
+        </View>
+        <Text style={st.recL}>›</Text>
       </Pressable>
 
       <Contact style={{ marginTop: 10 }} />
@@ -151,6 +167,11 @@ const fabrique_st = () => StyleSheet.create({
   siteT: { fontSize: 16, fontWeight: "800", color: C.encre },
   siteS: { fontSize: 14, color: C.encre2, marginTop: 4, lineHeight: 20 },
   siteL: { fontSize: 14, fontWeight: "800", color: "#1f4fd8", marginTop: 8 },
+  rec: { flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: "#10213f", borderRadius: 18, padding: 16, marginTop: 12 },
+  recI: { width: 42, height: 42, borderRadius: 12, backgroundColor: "rgba(255,255,255,0.14)", alignItems: "center", justifyContent: "center" },
+  recT: { fontSize: 16, fontWeight: "800", color: "#ffffff" },
+  recS: { fontSize: 13.5, color: "#dce3f0", marginTop: 2, lineHeight: 19 },
+  recL: { fontSize: 26, color: "#ffffff", fontWeight: "300" },
 });
 let st = fabrique_st();
 surTheme(() => { st = fabrique_st(); });
