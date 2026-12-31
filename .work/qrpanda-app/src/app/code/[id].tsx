@@ -46,11 +46,14 @@ export default function Detail() {
         {c.champs.dyn ? (
           <View style={{ backgroundColor: C.pale, borderRadius: 12, padding: 12, marginTop: 12, alignSelf: "stretch" }}>
             <Text style={{ fontWeight: "800", color: C.encre }}>{L("QR code dynamique", "Dynamic QR code")}</Text>
+            {libre ? (<>
             <Text style={{ color: C.doux, marginTop: 4 }}>{st ? L(`${st.code.scans || 0} scans au total, ${st.mois || 0} ce mois-ci`, `${st.code.scans || 0} scans in total, ${st.mois || 0} this month`) : L("Chargement des scans…", "Loading scans…")}</Text>
             {st && st.code.dernier_scan ? <Text style={{ color: C.doux, marginTop: 2, fontSize: 13 }}>{L("Dernier scan : ", "Last scan: ") + new Date(st.code.dernier_scan).toLocaleString()}</Text> : null}
-            {st && libre ? <StatsDetail st={st} /> : null}
-            {st && !libre ? <Text onPress={regarder} style={{ color: C.bleu, fontWeight: "800", marginTop: 8 }}>{L("▶ Voir les statistiques détaillées (une courte vidéo débloque 24 h)", "▶ See detailed statistics (a short video unlocks 24 h)")}</Text> : null}
-            {vid ? <Text style={{ color: C.doux, marginTop: 6, fontSize: 13 }}>{vid}</Text> : null}
+            {st ? <StatsDetail st={st} /> : null}
+            </>) : (<>
+              <Text onPress={regarder} style={{ color: C.bleu, fontWeight: "800", marginTop: 6 }}>{L("▶ Voir les stats de ce QR code (une courte vidéo débloque 24 h)", "▶ See this QR code's stats (a short video unlocks 24 h)")}</Text>
+              {vid ? <Text style={{ color: C.doux, marginTop: 6, fontSize: 13 }}>{vid}</Text> : null}
+            </>)}
             <Text style={{ color: C.doux, marginTop: 6, fontSize: 13 }}>{L("Pour changer le lien, touchez Modifier : le QR code imprimé reste le même.", "To change the link, tap Edit: the printed QR code stays the same.")}</Text>
             <Text onPress={() => router.push("/stats")} style={{ color: C.bleu, fontWeight: "700", marginTop: 8 }}>{L("Voir toutes mes stats", "See all my stats")}</Text>
           </View>

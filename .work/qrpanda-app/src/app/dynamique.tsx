@@ -42,7 +42,7 @@ export default function Dynamique() {
           {ok ? (<>
             <Text style={{ color: C.ok, fontWeight: "800", marginBottom: 12 }}>{L("✓ Connecté", "✓ Signed in") + (qui ? " : " + qui : "")}</Text>
             <View style={{ flexDirection: "row", gap: 8, marginBottom: 14 }}>
-              {[[String(codes.length), L("QR dynamiques", "Dynamic QR")], [String(codes.reduce((a, c) => a + (c.scans || 0), 0)), L("scans au total", "total scans")], [String(mois), L("scans ce mois", "scans this month")]].map(([n, l]) => (
+              {[[String(codes.length), L("QR codes dynamiques", "Dynamic QR codes")]].map(([n, l]) => (
                 <View key={l} style={{ flex: 1, backgroundColor: C.pale, borderRadius: 12, padding: 10, alignItems: "center" }}>
                   <Text style={{ fontSize: 20, fontWeight: "800", color: C.encre }}>{n}</Text>
                   <Text style={{ fontSize: 12, color: C.doux, textAlign: "center" }}>{l}</Text>

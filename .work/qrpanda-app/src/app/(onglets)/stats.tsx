@@ -1,5 +1,5 @@
 // Onglet Stats (31 déc 2026, Jeremy) : tous les QR codes dynamiques du compte avec leurs scans.
-// Toucher un code ouvre ses statistiques détaillées (30 jours, appareils, régions), débloquées par une courte vidéo pour 24 h.
+// 31 déc 2026 (Jeremy) : la courte vidéo débloque l'accès aux stats (toute la page) pendant 24 h ; ensuite tout est libre, détail compris.
 import React, { useCallback, useState } from "react";
 import { ScrollView, View, Text, Pressable, RefreshControl, ActivityIndicator } from "react-native";
 import { router, useFocusEffect } from "expo-router";
@@ -55,6 +55,13 @@ export default function Stats() {
           <Text style={{ color: C.doux, lineHeight: 21, marginBottom: 14 }}>{L("Connectez-vous avec votre e-mail pour voir combien de fois chacun de vos QR codes dynamiques est scanné, et changer leur lien quand vous voulez. Gratuit.", "Sign in with your email to see how many times each of your dynamic QR codes is scanned, and change their link anytime. Free.")}</Text>
           <Bouton titre={L("Se connecter", "Sign in")} onPress={() => router.push("/compte")} />
         </View>
+      ) : !libre ? (
+        <View style={s.carte}>
+          <Text style={s.h2}>{L("Vos stats sont prêtes", "Your stats are ready")}</Text>
+          <Text style={{ color: C.doux, lineHeight: 21, marginBottom: 14 }}>{L("Regardez une courte vidéo pour voir les stats de vos " + codes.length + " QR codes dynamiques pendant 24 h : scans, 30 derniers jours, appareils et régions.", "Watch a short video to see the stats of your " + codes.length + " dynamic QR codes for 24 hours: scans, last 30 days, devices and regions.")}</Text>
+          <Bouton titre={L("▶ Regarder la vidéo et voir mes stats", "▶ Watch the video and see my stats")} onPress={regarder} />
+          {vid ? <Text style={{ color: C.doux, marginTop: 10, fontSize: 13 }}>{vid}</Text> : null}
+        </View>
       ) : (<>
         <View style={{ flexDirection: "row", gap: 8, marginBottom: 14 }}>
           {[[String(codes.length), L("QR dynamiques", "Dynamic QR")], [String(total), L("scans au total", "total scans")], [String(mois), L("scans ce mois", "scans this month")]].map(([n, l]) => (
@@ -86,10 +93,7 @@ export default function Stats() {
             {ouvert === c.id ? (
               <View style={{ marginTop: 10, borderTopWidth: 1, borderTopColor: C.ligne, paddingTop: 8 }}>
                 <Text style={{ color: C.bleu, fontSize: 13, fontWeight: "700" }}>{lienDyn(c.id).replace("https://", "")}</Text>
-                {!det[c.id] ? <ActivityIndicator color={C.bleu} style={{ marginTop: 10 }} /> : libre ? <StatsDetail st={det[c.id]} /> : (
-                  <Text onPress={regarder} style={{ color: C.bleu, fontWeight: "800", marginTop: 10 }}>{L("▶ Voir les statistiques détaillées (une courte vidéo débloque 24 h)", "▶ See detailed statistics (a short video unlocks 24 h)")}</Text>
-                )}
-                {vid ? <Text style={{ color: C.doux, marginTop: 6, fontSize: 13 }}>{vid}</Text> : null}
+                {!det[c.id] ? <ActivityIndicator color={C.bleu} style={{ marginTop: 10 }} /> : <StatsDetail st={det[c.id]} />}
               </View>
             ) : null}
           </View>
