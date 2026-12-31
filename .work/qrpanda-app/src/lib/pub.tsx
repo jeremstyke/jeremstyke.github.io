@@ -7,7 +7,7 @@ import { getTrackingPermissionsAsync, requestTrackingPermissionsAsync } from "ex
 import { useEffect, useState } from "react";
 import { AppState, Platform, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import mobileAds, { AdEventType, AdsConsent, AdsConsentPrivacyOptionsRequirementStatus, BannerAd, BannerAdSize, InterstitialAd } from "react-native-google-mobile-ads";
+import mobileAds, { AdEventType, AdsConsent, AdsConsentPrivacyOptionsRequirementStatus, BannerAd, BannerAdSize, InterstitialAd, RewardedAd, RewardedAdEventType } from "react-native-google-mobile-ads";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { C } from "./theme";
 
@@ -15,6 +15,7 @@ export const ADMOB = {
   appId: "ca-app-pub-8638687738606649~7842062346",
   banniere: "ca-app-pub-8638687738606649/3929728334",
   interstitiel: "ca-app-pub-8638687738606649/3738156646",
+  recompense: "ca-app-pub-8638687738606649/8182261124", // 31 déc 2026 : vidéo qui débloque les stats des QR codes dynamiques pour 24 h
 };
 
 let pret = false, choixPossibles = false;
@@ -113,4 +114,24 @@ export async function interstitiel(): Promise<void> {
     await AsyncStorage.setItem(CLE_INTER, String(Date.now()));
     await new Promise<void>((ok) => { finInter = ok; inter!.show().catch(() => { finInter = null; ok(); }); });
   } catch {}
+}
+
+// Vidéo avec récompense (31 déc 2026, Jeremy) : regarder une vidéo débloque les stats des QR codes dynamiques pendant 24 h.
+const CLE_STATS = "qrpanda.stats.jusqua";
+export async function statsDebloquees(): Promise<boolean> { const t = Number(await AsyncStorage.getItem(CLE_STATS).catch(() => 0)) || 0; return t > Date.now(); }
+export function videoRecompense(): Promise<"ok" | "pasfini" | "indispo"> {
+  return new Promise((fin) => {
+    if (!pret) { fin("indispo"); return; }
+    let gagne = false, fait = false;
+    const finir = (r: "ok" | "pasfini" | "indispo") => { if (fait) return; fait = true; try { off.forEach((f) => f()); } catch {} fin(r); };
+    const ad = RewardedAd.createForAdRequest(ADMOB.recompense);
+    const off = [
+      ad.addAdEventListener(RewardedAdEventType.LOADED, () => { ad.show().catch(() => finir("indispo")); }),
+      ad.addAdEventListener(RewardedAdEventType.EARNED_REWARD, () => { gagne = true; AsyncStorage.setItem(CLE_STATS, String(Date.now() + 24 * 3600 * 1000)).catch(() => {}); }),
+      ad.addAdEventListener(AdEventType.CLOSED, () => finir(gagne ? "ok" : "pasfini")),
+      ad.addAdEventListener(AdEventType.ERROR, () => finir("indispo")),
+    ];
+    setTimeout(() => finir(gagne ? "ok" : "indispo"), 20000);
+    ad.load();
+  });
 }
