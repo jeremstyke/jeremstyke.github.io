@@ -34,6 +34,16 @@ def main(dest):
     # supprimer son compte) ; toutes ses autres pages renvoient vers l'accueil (voir plus bas).
     for s in ('demarches', 'qr', 'jb', 'db', 'mct', 'vtt', 'swp'):   # hp (Hoplien) retiré : fermé le 29 déc 2026   # db : mini-site Daily Blocks (29 déc 2026)
         subprocess.run([sys.executable, os.path.join(ICI, s + '.py'), 'build'], env=env, check=True)
+    # 31 déc 2026 (Jeremy) : le mini-site Jetbox Mail revient sur jetboxmail.com (copié par jbx.py dans le dépôt adresse-temporaire).
+    # Les anciennes adresses jdjweb.app/jetboxmail/... renvoient vers la même page sur jetboxmail.com.
+    jbd = os.path.join(dest, 'jetboxmail')
+    for f in glob.glob(os.path.join(jbd, '**', '*.html'), recursive=True):
+        rel = os.path.relpath(f, jbd).replace(os.sep, '/')
+        rel = rel[:-len('index.html')] if rel.endswith('index.html') else rel
+        u = 'https://jetboxmail.com/' + rel
+        open(f, 'w', encoding='utf-8').write('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Jetbox Mail</title>'
+            '<link rel="canonical" href="%s"><script>location.replace(%r+location.search+location.hash)</script>'
+            '<noscript><meta http-equiv="refresh" content="0; url=%s"></noscript></head><body><p><a href="%s">Jetbox Mail</a></p></body></html>' % (u, u, u, u))
 
     def reecrit(t):
         t = t.replace('https://jeremstyke.github.io/jdjweb/', HOST + '/')

@@ -17,8 +17,15 @@ APPLE = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path 
 def bouton(P, petit=False):
     c = 'store' + (' petit' if petit else '')
     if EN_LIGNE:
-        return '<a class="%s" href="%s?src=jdjweb">%s<span><small>Download on the</small>App Store</span></a>' % (c, STORE, APPLE)
-    return '<span class="%s bientot">%s<span><small>Coming soon on the</small>App Store</span></span>' % (c, APPLE)
+        return '<a class="%s" href="%s?src=jetboxmail">%s<span><small>Download on the</small>App Store</span></a>' % (c, STORE, APPLE) + tg_btn(c)
+    return '<span class="%s bientot">%s<span><small>Coming soon on the</small>App Store</span></span>' % (c, APPLE) + tg_btn(c)
+
+
+# 31 déc 2026 (Jeremy) : Jetbox Mail sur Telegram, seulement en mini app (le bot renvoie vers jetboxmail.com/tg/)
+TGBOT = 'https://t.me/JetboxMailBot?start=src_site'
+TGSVG = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.2 1.8 11.7c-1-.3-1-1 .2-1.5L20.6 3c.9-.3 1.6.2 1.3 1.3z"/></svg>')
+def tg_btn(c):
+    return ' <a class="%s tg" href="%s">%s<span><small>Use it now on</small>Telegram</span></a>' % (c, TGBOT, TGSVG)
 
 
 CSS = """
@@ -41,6 +48,7 @@ h1{font-size:clamp(40px,5.6vw,64px);margin:0 0 18px;font-weight:700}
 .store{display:inline-flex;align-items:center;gap:12px;background:#fff;color:var(--ink);text-decoration:none;border-radius:14px;padding:12px 22px 12px 18px;font-family:"Familjen Grotesk",system-ui,sans-serif;font-weight:700;font-size:22px;line-height:1.05}
 .store svg{width:30px;height:30px}.store small{display:block;font:600 12px "Public Sans",system-ui,sans-serif;color:#4a5672}
 .store.bientot{background:transparent;color:#fff;border:2px solid var(--line)}.store.bientot small{color:var(--mist)}
+.store.tg{background:#2AABEE;color:#fff;margin-top:10px}.store.tg small{color:#e3f4fd}
 .store.petit{font-size:18px;padding:9px 18px 9px 14px}.store.petit svg{width:24px;height:24px}
 .note{font-size:14px;color:var(--mist);margin:14px 0 0}
 .tel{justify-self:center;width:min(330px,80vw);border-radius:38px 38px 0 0;overflow:hidden;border:7px solid #2a3a63;border-bottom:0;box-shadow:0 30px 60px rgba(0,0,0,.35);margin-top:10px}
