@@ -21,7 +21,10 @@ def ecrire(out, P, HOST, carte):
         if not os.path.exists(src): continue
         faits.add(d)
         t = fix(open(src, encoding='utf-8').read())
-        t = t.replace('"/apps/', '"%s/apps/' % GH).replace('"/sites/', '"%s/sites/' % GH)   # mentions légales et icônes restent sur jeremstyke.github.io
+        # 1er janv. 2027 (Jeremy) : plus de liens vers jeremstyke.github.io ; icônes et mentions légales servies par jdjweb.app
+        t = t.replace('"/apps/', '"https://jdjweb.app/apps/').replace('"/sites/favicon.ico', '"%s/favicon.ico' % HOST).replace('"/sites/', '"https://jdjweb.app/apps/')
+        nom = 'Jetbox Mail' if 'jetboxmail' in HOST else 'JDJ<span style="color:#2F5BEA">Web</span>'
+        t = t.replace('<a class="brand" href="/">Jeremstyke</a>', '<a class="brand" href="%s/">%s</a>' % (HOST, nom)).replace('Jeremstyke Apps', 'JDJWeb')
         f = os.path.join(out, d, 'index.html')
         os.makedirs(os.path.dirname(f), exist_ok=True)
         open(f, 'w', encoding='utf-8').write(t); n += 1

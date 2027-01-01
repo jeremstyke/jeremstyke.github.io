@@ -10,4 +10,5 @@ export const DEG = ["#1EA0FF", "#4A3CFF", "#8A2BF2"] as const;
 // Domaine des liens courts : hoplien.fr tant que hopl.fr n'est pas branché.
 export const DOMAINE = "hoplien.fr";
 export const SITE = "https://" + DOMAINE;
-export const LEGAL = "https://jeremstyke.github.io/apps";
+// Pages légales : sur le mini-site JDJWeb (1er janv. 2027, demande de Jeremy : tout sur jdjweb.app).
+export const LEGAL = "https://jdjweb.app/hopl";

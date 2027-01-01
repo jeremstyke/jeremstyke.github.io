@@ -13,7 +13,7 @@ import { useLiens } from "../../lib/useLiens";
 export default function Compte() {
   const ins = useSafeAreaInsets();
   const { email, charger } = useLiens();
-  const base = LEGAL + (FR ? "/hopl" : "/en/hopl");
+  const lien = (fr: string, en: string) => LEGAL + (FR ? "/" + fr + "/" : "/en/" + en + "/");
   const Ligne = ({ titre, onPress, rouge, fin }: { titre: string; onPress: () => void; rouge?: boolean; fin?: boolean }) => (
     <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => [s.ligne, !fin && s.sep, pressed && { backgroundColor: C.surface2 }]}>
       <Text style={[s.lT, rouge && { color: C.rouge }]}>{titre}</Text>{!rouge && <Text style={s.chev}>›</Text>}
@@ -36,9 +36,9 @@ export default function Compte() {
       )}
       <View style={s.group}>
         <Ligne titre={t.rate} onPress={() => StoreReview.requestReview().catch(() => {})} />
-        <Ligne titre={t.help} onPress={() => Linking.openURL(base + "/support/")} />
-        <Ligne titre={t.privacy} onPress={() => Linking.openURL(base + "/privacy/")} />
-        <Ligne titre={t.terms} onPress={() => Linking.openURL(base + "/terms/")} fin />
+        <Ligne titre={t.help} onPress={() => Linking.openURL(lien("assistance", "support"))} />
+        <Ligne titre={t.privacy} onPress={() => Linking.openURL(lien("confidentialite", "privacy"))} />
+        <Ligne titre={t.terms} onPress={() => Linking.openURL(lien("conditions", "terms"))} fin />
       </View>
       {!!email && (
         <View style={s.group}>

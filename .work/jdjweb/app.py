@@ -48,7 +48,7 @@ def main(dest):
     def reecrit(t):
         t = t.replace('https://jeremstyke.github.io/jdjweb/', HOST + '/')
         t = t.replace('/jdjweb/', '/')   # liens, logos et script de langue de la vitrine
-        t = t.replace('"/apps/', '"https://jeremstyke.github.io/apps/')
+        # 1er janv. 2027 (Jeremy) : les pages /apps/ (icônes, pages légales, mentions légales) sont servies par jdjweb.app lui-même
         t = t.replace('<span class="d">jetboxmail.com</span>', '<span class="d">jdjweb/jetboxmail</span>')
         t = re.sub(r'https://(?:www\.)?jetboxmail\.com/', HOST + '/jetboxmail/', t)   # site Jetbox Mail sur JDJWeb (28 déc 2026)
         return t
@@ -197,6 +197,18 @@ def main(dest):
         open(f, 'w', encoding='utf-8').write(t); nb += 1
     print('barre JDJWeb :', nb, 'pages')
     # fichiers de la racine
+    # 1er janv. 2027 (Jeremy : « tout doit arriver sur jdjweb ») : plus aucun lien visible vers jeremstyke.github.io.
+    # Les pages /apps/ (icônes, pages légales des applis, mentions légales) sont recopiées dans jdjweb.app.
+    racine = os.path.abspath(os.path.join(ICI, '..', '..'))
+    shutil.copytree(os.path.join(racine, 'apps'), os.path.join(dest, 'apps'), dirs_exist_ok=True)
+    marque = '<a class="brand" href="%s/">JDJ<span style="color:#2F5BEA">Web</span></a>' % HOST
+    nfix = 0
+    for f in glob.glob(os.path.join(dest, '**', '*.html'), recursive=True):
+        t = open(f, encoding='utf-8').read(); t0 = t
+        t = t.replace('https://jeremstyke.github.io/apps/', HOST + '/apps/').replace('https://jeremstyke.github.io/sites/favicon.ico', HOST + '/favicon.ico')
+        t = t.replace('<a class="brand" href="/">Jeremstyke</a>', marque).replace('Jeremstyke Apps', 'JDJWeb')
+        if t != t0: open(f, 'w', encoding='utf-8').write(t); nfix += 1
+    print('liens jeremstyke.github.io remplacés :', nfix, 'pages')
     open(os.path.join(dest, 'CNAME'), 'w').write('jdjweb.app\n')
     open(os.path.join(dest, '.nojekyll'), 'w').write('')
     shutil.copy('ads.txt', os.path.join(dest, 'ads.txt'))

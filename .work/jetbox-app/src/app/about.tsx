@@ -5,7 +5,7 @@ import Constants from "expo-constants";
 import { C, F } from "../lib/theme";
 import { Button, Card } from "../lib/ui";
 
-const LEGAL = "https://jeremstyke.github.io/apps/en/jetboxmail";
+const LEGAL = "https://jetboxmail.com";  // 1 Jan 2027 (Jeremy): legal pages on the Jetbox Mail site, not jeremstyke.github.io
 const Q = ({ q, a }: { q: string; a: string }) => (<><Text style={s.q}>{q}</Text><Text style={s.a}>{a}</Text></>);
 
 export default function About() {
