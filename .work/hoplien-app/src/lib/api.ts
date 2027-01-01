@@ -1,4 +1,4 @@
-// Même serveur que le site Hoplien (fonction Supabase hop). Les liens courts sont en hoplien.fr.
+// Hopl : même serveur que l'ancien site Hoplien (fonction Supabase hop). Les liens courts sont en hoplien.fr.
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { FR } from "./i18n";
 const API = "https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/hop";

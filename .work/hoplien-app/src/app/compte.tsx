@@ -11,7 +11,7 @@ import { C, LEGAL } from "../lib/theme";
 export default function Compte() {
   const [email, setEmail] = useState("");
   useEffect(() => { session().then((s) => setEmail(s.email)); }, []);
-  const base = LEGAL + (FR ? "/hoplien" : "/en/hoplien");
+  const base = LEGAL + (FR ? "/hopl" : "/en/hopl");
   const pages = { p: "/privacy/", c: "/terms/", a: "/support/" };
   const B = ({ titre, onPress, rouge }: { titre: string; onPress: () => void; rouge?: boolean }) => (
     <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => [s.b, pressed && { opacity: 0.8 }]}><Text style={[s.bT, rouge && { color: C.rouge }]}>{titre}</Text></Pressable>
@@ -28,7 +28,7 @@ export default function Compte() {
       <B rouge titre={t.delAccount} onPress={() => Alert.alert(t.delAccQ, t.delAccS, [{ text: t.cancel, style: "cancel" }, { text: t.delete, style: "destructive", onPress: async () => {
         try { await supprimerCompte(); router.back(); } catch { Alert.alert(t.err.reseau); }
       } }])} />
-      <Text style={s.v}>Hoplien {Constants.expoConfig?.version || ""}</Text>
+      <Text style={s.v}>Hopl {Constants.expoConfig?.version || ""}</Text>
     </ScrollView>
   );
 }

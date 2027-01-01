@@ -1,7 +1,9 @@
-// Textes de l'appli en français et en anglais (langue du téléphone).
-const loc = (() => { try { return Intl.DateTimeFormat().resolvedOptions().locale || "en"; } catch { return "en"; } })();
-export const FR = loc.toLowerCase().startsWith("fr");
-export const LOCALE = FR ? "fr-FR" : "en-US";
+// Textes de l'appli en 6 langues (langue du téléphone, anglais sinon).
+const loc = (() => { try { return Intl.DateTimeFormat().resolvedOptions().locale || "en"; } catch { return "en"; } })().toLowerCase();
+type L = "fr" | "en" | "es" | "de" | "pt" | "it";
+export const LANG: L = (["fr", "es", "de", "pt", "it"].find(l => loc.startsWith(l)) as L) || "en";
+export const FR = LANG === "fr";
+export const LOCALE = loc;
 const T = {
   fr: {
     title: "Raccourcir un lien", paste: "Colle ton lien ici", shorten: "Raccourcir", busy: "Un instant...", alias: "Fin du lien (facultatif)",
@@ -12,9 +14,9 @@ const T = {
     open: "Ouvrir la destination", del: "Supprimer ce lien", delQ: "Supprimer ce lien ?", delS: "Le lien court ne marchera plus.", cancel: "Annuler", delete: "Supprimer",
     email: "Ton adresse e-mail", sendCode: "Recevoir un code", codeSent: (e: string) => "Code envoyé à " + e + ". Il est valable 15 minutes.", code: "Code à 6 chiffres", verify: "Valider", otherEmail: "Changer d'adresse",
     account: "Mon compte", logout: "Se déconnecter", delAccount: "Supprimer mon compte", delAccQ: "Supprimer ton compte ?", delAccS: "Tes liens et leurs statistiques seront supprimés. Les liens courts ne marcheront plus.",
-    privacy: "Confidentialité", terms: "Conditions d'utilisation", help: "Aide et contact", rate: "Noter Hoplien",
+    privacy: "Confidentialité", terms: "Conditions d'utilisation", help: "Aide et contact", rate: "Noter Hopl",
     err: { vide: "Colle un lien d'abord.", long: "Ce lien est trop long.", invalide: "Ce lien n'est pas valide.", protocole: "Seuls les liens http et https sont acceptés.", identifiants: "Ce lien contient un mot de passe : refusé.",
-      raccourcisseur: "Ce lien est déjà un lien court.", boucle: "Impossible de raccourcir un lien Hoplien.", interdit: "Ce site n'est pas accepté.", dangereux: "Ce lien est signalé comme dangereux.",
+      raccourcisseur: "Ce lien est déjà un lien court.", boucle: "Impossible de raccourcir un lien Hopl.", interdit: "Ce site n'est pas accepté.", dangereux: "Ce lien est signalé comme dangereux.",
       limite: "Trop de liens d'un coup. Réessaie dans un moment.", alias: "Fin du lien : 3 à 40 lettres, chiffres ou tirets.", reserve: "Cette fin de lien est réservée.", pris: "Cette fin de lien est déjà prise.",
       email: "Cette adresse e-mail n'est pas valide.", code: "Code incorrect.", expire: "Code expiré, demande-en un nouveau.", essais: "Trop d'essais, demande un nouveau code.",
       reseau: "Pas de connexion, réessaie.", serveur: "Petit souci, réessaie." } as Record<string, string>,
@@ -29,14 +31,82 @@ const T = {
     open: "Open the destination", del: "Delete this link", delQ: "Delete this link?", delS: "The short link will stop working.", cancel: "Cancel", delete: "Delete",
     email: "Your email address", sendCode: "Get a code", codeSent: (e: string) => "Code sent to " + e + ". It is valid for 15 minutes.", code: "6-digit code", verify: "Confirm", otherEmail: "Use another email",
     account: "My account", logout: "Sign out", delAccount: "Delete my account", delAccQ: "Delete your account?", delAccS: "Your links and their stats will be deleted. The short links will stop working.",
-    privacy: "Privacy policy", terms: "Terms of use", help: "Help and contact", rate: "Rate Hoplien",
+    privacy: "Privacy policy", terms: "Terms of use", help: "Help and contact", rate: "Rate Hopl",
     err: { vide: "Paste a link first.", long: "This link is too long.", invalide: "This link is not valid.", protocole: "Only http and https links are accepted.", identifiants: "This link contains a password: refused.",
-      raccourcisseur: "This link is already a short link.", boucle: "You cannot shorten a Hoplien link.", interdit: "This site is not accepted.", dangereux: "This link is flagged as dangerous.",
+      raccourcisseur: "This link is already a short link.", boucle: "You cannot shorten a Hopl link.", interdit: "This site is not accepted.", dangereux: "This link is flagged as dangerous.",
       limite: "Too many links at once. Try again in a moment.", alias: "Link ending: 3 to 40 letters, numbers or dashes.", reserve: "This link ending is reserved.", pris: "This link ending is already taken.",
       email: "This email address is not valid.", code: "Wrong code.", expire: "Code expired, ask for a new one.", essais: "Too many tries, ask for a new code.",
       reseau: "No connection, try again.", serveur: "Something went wrong, try again." } as Record<string, string>,
     blocked: "Blocked", myLinksN: (n: number) => n + (n === 1 ? " link" : " links"),
   },
+  es: {
+    title: "Acortar un enlace", paste: "Pega tu enlace aquí", shorten: "Acortar", busy: "Un momento...", alias: "Final del enlace (opcional)",
+    aliasHint: "Ejemplo: mi-cv", yourLink: "Tu enlace corto", copy: "Copiar", copied: "Copiado ✓", share: "Compartir", newOne: "Otro enlace",
+    myLinks: "Mis enlaces", loginTitle: "Guarda tus enlaces y sus clics", loginSub: "Inicia sesión con tu correo: tus enlaces y sus estadísticas te siguen a todas partes. Sin contraseña.",
+    login: "Iniciar sesión", none: "Aún no hay enlaces", noneSub: "Acorta tu primer enlace arriba: sus clics aparecerán aquí.",
+    clicks: (n: number) => n + (n === 1 ? " clic" : " clics"), last: "Último clic", never: "aún sin clics", days30: "Últimos 30 días", total: "Clics en total", today: "Hoy", week: "7 días",
+    open: "Abrir el destino", del: "Eliminar este enlace", delQ: "¿Eliminar este enlace?", delS: "El enlace corto dejará de funcionar.", cancel: "Cancelar", delete: "Eliminar",
+    email: "Tu correo electrónico", sendCode: "Recibir un código", codeSent: (e: string) => "Código enviado a " + e + ". Es válido 15 minutos.", code: "Código de 6 cifras", verify: "Confirmar", otherEmail: "Usar otro correo",
+    account: "Mi cuenta", logout: "Cerrar sesión", delAccount: "Eliminar mi cuenta", delAccQ: "¿Eliminar tu cuenta?", delAccS: "Tus enlaces y sus estadísticas se eliminarán. Los enlaces cortos dejarán de funcionar.",
+    privacy: "Privacidad", terms: "Condiciones de uso", help: "Ayuda y contacto", rate: "Valorar Hopl",
+    err: { vide: "Pega un enlace primero.", long: "Este enlace es demasiado largo.", invalide: "Este enlace no es válido.", protocole: "Solo se aceptan enlaces http y https.", identifiants: "Este enlace contiene una contraseña: rechazado.",
+      raccourcisseur: "Este enlace ya es un enlace corto.", boucle: "No se puede acortar un enlace de Hopl.", interdit: "Este sitio no está permitido.", dangereux: "Este enlace está marcado como peligroso.",
+      limite: "Demasiados enlaces a la vez. Inténtalo de nuevo en un momento.", alias: "Final del enlace: de 3 a 40 letras, cifras o guiones.", reserve: "Este final de enlace está reservado.", pris: "Este final de enlace ya está en uso.",
+      email: "Este correo no es válido.", code: "Código incorrecto.", expire: "Código caducado, pide uno nuevo.", essais: "Demasiados intentos, pide un código nuevo.",
+      reseau: "Sin conexión, inténtalo de nuevo.", serveur: "Algo ha fallado, inténtalo de nuevo." } as Record<string, string>,
+    blocked: "Bloqueado", myLinksN: (n: number) => n + (n === 1 ? " enlace" : " enlaces"),
+  },
+  de: {
+    title: "Link kürzen", paste: "Link hier einfügen", shorten: "Kürzen", busy: "Einen Moment...", alias: "Link-Ende (optional)",
+    aliasHint: "Beispiel: mein-lebenslauf", yourLink: "Dein Kurzlink", copy: "Kopieren", copied: "Kopiert ✓", share: "Teilen", newOne: "Noch ein Link",
+    myLinks: "Meine Links", loginTitle: "Behalte deine Links und ihre Klicks", loginSub: "Melde dich mit deiner E-Mail an: Deine Links und ihre Statistiken begleiten dich überall. Ohne Passwort.",
+    login: "Anmelden", none: "Noch keine Links", noneSub: "Kürze oben deinen ersten Link: Seine Klicks erscheinen hier.",
+    clicks: (n: number) => n + (n === 1 ? " Klick" : " Klicks"), last: "Letzter Klick", never: "noch keine Klicks", days30: "Letzte 30 Tage", total: "Klicks gesamt", today: "Heute", week: "7 Tage",
+    open: "Ziel öffnen", del: "Diesen Link löschen", delQ: "Diesen Link löschen?", delS: "Der Kurzlink funktioniert dann nicht mehr.", cancel: "Abbrechen", delete: "Löschen",
+    email: "Deine E-Mail-Adresse", sendCode: "Code erhalten", codeSent: (e: string) => "Code an " + e + " gesendet. Er ist 15 Minuten gültig.", code: "6-stelliger Code", verify: "Bestätigen", otherEmail: "Andere E-Mail verwenden",
+    account: "Mein Konto", logout: "Abmelden", delAccount: "Mein Konto löschen", delAccQ: "Dein Konto löschen?", delAccS: "Deine Links und ihre Statistiken werden gelöscht. Die Kurzlinks funktionieren dann nicht mehr.",
+    privacy: "Datenschutz", terms: "Nutzungsbedingungen", help: "Hilfe und Kontakt", rate: "Hopl bewerten",
+    err: { vide: "Füge zuerst einen Link ein.", long: "Dieser Link ist zu lang.", invalide: "Dieser Link ist ungültig.", protocole: "Nur http- und https-Links sind erlaubt.", identifiants: "Dieser Link enthält ein Passwort: abgelehnt.",
+      raccourcisseur: "Dieser Link ist bereits ein Kurzlink.", boucle: "Ein Hopl-Link kann nicht gekürzt werden.", interdit: "Diese Website ist nicht erlaubt.", dangereux: "Dieser Link ist als gefährlich gemeldet.",
+      limite: "Zu viele Links auf einmal. Versuche es gleich noch einmal.", alias: "Link-Ende: 3 bis 40 Buchstaben, Ziffern oder Bindestriche.", reserve: "Dieses Link-Ende ist reserviert.", pris: "Dieses Link-Ende ist schon vergeben.",
+      email: "Diese E-Mail-Adresse ist ungültig.", code: "Falscher Code.", expire: "Code abgelaufen, fordere einen neuen an.", essais: "Zu viele Versuche, fordere einen neuen Code an.",
+      reseau: "Keine Verbindung, versuche es noch einmal.", serveur: "Etwas ist schiefgelaufen, versuche es noch einmal." } as Record<string, string>,
+    blocked: "Gesperrt", myLinksN: (n: number) => n + (n === 1 ? " Link" : " Links"),
+  },
+  pt: {
+    title: "Encurtar um link", paste: "Cole o seu link aqui", shorten: "Encurtar", busy: "Um momento...", alias: "Final do link (opcional)",
+    aliasHint: "Exemplo: meu-cv", yourLink: "O seu link curto", copy: "Copiar", copied: "Copiado ✓", share: "Partilhar", newOne: "Outro link",
+    myLinks: "Os meus links", loginTitle: "Guarde os seus links e os cliques", loginSub: "Entre com o seu e-mail: os seus links e as estatísticas acompanham-no em todo o lado. Sem palavra-passe.",
+    login: "Entrar", none: "Ainda não há links", noneSub: "Encurte o seu primeiro link acima: os cliques aparecem aqui.",
+    clicks: (n: number) => n + (n === 1 ? " clique" : " cliques"), last: "Último clique", never: "ainda sem cliques", days30: "Últimos 30 dias", total: "Cliques no total", today: "Hoje", week: "7 dias",
+    open: "Abrir o destino", del: "Apagar este link", delQ: "Apagar este link?", delS: "O link curto deixará de funcionar.", cancel: "Cancelar", delete: "Apagar",
+    email: "O seu e-mail", sendCode: "Receber um código", codeSent: (e: string) => "Código enviado para " + e + ". É válido durante 15 minutos.", code: "Código de 6 dígitos", verify: "Confirmar", otherEmail: "Usar outro e-mail",
+    account: "A minha conta", logout: "Terminar sessão", delAccount: "Apagar a minha conta", delAccQ: "Apagar a sua conta?", delAccS: "Os seus links e as estatísticas serão apagados. Os links curtos deixarão de funcionar.",
+    privacy: "Privacidade", terms: "Termos de utilização", help: "Ajuda e contacto", rate: "Avaliar o Hopl",
+    err: { vide: "Cole um link primeiro.", long: "Este link é demasiado longo.", invalide: "Este link não é válido.", protocole: "Só são aceites links http e https.", identifiants: "Este link contém uma palavra-passe: recusado.",
+      raccourcisseur: "Este link já é um link curto.", boucle: "Não é possível encurtar um link do Hopl.", interdit: "Este site não é aceite.", dangereux: "Este link está assinalado como perigoso.",
+      limite: "Demasiados links de uma vez. Tente de novo daqui a pouco.", alias: "Final do link: 3 a 40 letras, números ou hífenes.", reserve: "Este final de link está reservado.", pris: "Este final de link já está a ser usado.",
+      email: "Este e-mail não é válido.", code: "Código errado.", expire: "Código expirado, peça um novo.", essais: "Demasiadas tentativas, peça um novo código.",
+      reseau: "Sem ligação, tente de novo.", serveur: "Algo correu mal, tente de novo." } as Record<string, string>,
+    blocked: "Bloqueado", myLinksN: (n: number) => n + (n === 1 ? " link" : " links"),
+  },
+  it: {
+    title: "Accorcia un link", paste: "Incolla qui il tuo link", shorten: "Accorcia", busy: "Un momento...", alias: "Fine del link (facoltativa)",
+    aliasHint: "Esempio: mio-cv", yourLink: "Il tuo link breve", copy: "Copia", copied: "Copiato ✓", share: "Condividi", newOne: "Un altro link",
+    myLinks: "I miei link", loginTitle: "Conserva i tuoi link e i loro clic", loginSub: "Accedi con la tua e-mail: i tuoi link e le loro statistiche ti seguono ovunque. Senza password.",
+    login: "Accedi", none: "Ancora nessun link", noneSub: "Accorcia il tuo primo link qui sopra: i suoi clic appariranno qui.",
+    clicks: (n: number) => n + (n === 1 ? " clic" : " clic"), last: "Ultimo clic", never: "ancora nessun clic", days30: "Ultimi 30 giorni", total: "Clic totali", today: "Oggi", week: "7 giorni",
+    open: "Apri la destinazione", del: "Elimina questo link", delQ: "Eliminare questo link?", delS: "Il link breve smetterà di funzionare.", cancel: "Annulla", delete: "Elimina",
+    email: "Il tuo indirizzo e-mail", sendCode: "Ricevi un codice", codeSent: (e: string) => "Codice inviato a " + e + ". È valido per 15 minuti.", code: "Codice a 6 cifre", verify: "Conferma", otherEmail: "Usa un'altra e-mail",
+    account: "Il mio account", logout: "Esci", delAccount: "Elimina il mio account", delAccQ: "Eliminare il tuo account?", delAccS: "I tuoi link e le loro statistiche verranno eliminati. I link brevi smetteranno di funzionare.",
+    privacy: "Privacy", terms: "Condizioni d'uso", help: "Aiuto e contatti", rate: "Valuta Hopl",
+    err: { vide: "Incolla prima un link.", long: "Questo link è troppo lungo.", invalide: "Questo link non è valido.", protocole: "Sono accettati solo link http e https.", identifiants: "Questo link contiene una password: rifiutato.",
+      raccourcisseur: "Questo link è già un link breve.", boucle: "Non puoi accorciare un link di Hopl.", interdit: "Questo sito non è accettato.", dangereux: "Questo link è segnalato come pericoloso.",
+      limite: "Troppi link in una volta. Riprova tra poco.", alias: "Fine del link: da 3 a 40 lettere, cifre o trattini.", reserve: "Questa fine del link è riservata.", pris: "Questa fine del link è già in uso.",
+      email: "Questo indirizzo e-mail non è valido.", code: "Codice errato.", expire: "Codice scaduto, richiedine uno nuovo.", essais: "Troppi tentativi, richiedi un nuovo codice.",
+      reseau: "Nessuna connessione, riprova.", serveur: "Qualcosa è andato storto, riprova." } as Record<string, string>,
+    blocked: "Bloccato", myLinksN: (n: number) => n + (n === 1 ? " link" : " link"),
+  },
 };
-export const t = FR ? T.fr : T.en;
+export const t = T[LANG];
 export const errText = (r?: string) => t.err[r || "serveur"] || t.err.serveur;
