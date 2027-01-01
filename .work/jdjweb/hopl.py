@@ -6,6 +6,7 @@ import os, sys, shutil, html, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from guides import HOST, PRE, OUT
 import legal_mini
+from hopl_articles import ARTICLES
 ICI = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ICI, 'hopl-src')
 SLUG = 'hopl'
@@ -60,6 +61,12 @@ details[open] summary:after{content:"\\2212"}details p{margin:0 0 16px;color:#3d
 .end{text-align:center;background:var(--encre);color:#fff;border-radius:30px;padding:46px 22px;margin:0 0 60px}
 .end h2{font-size:clamp(30px,4.6vw,46px);margin:0 0 12px}.end p{color:#c9d0f2;margin:0 0 24px}
 .end .store{background:var(--soleil);color:var(--encre)}.end .store.off{background:transparent;color:#c9d0f2;border-color:#3a4275}
+.latest{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;list-style:none;margin:0;padding:0}@media(max-width:800px){.latest{grid-template-columns:1fr}}
+.latest a{display:block;height:100%;background:var(--blanc);border:1px solid var(--trait);border-radius:22px;padding:20px;text-decoration:none}.latest a:hover{border-color:var(--bleu)}
+.latest b{display:block;font-size:18px;line-height:1.3;margin:0 0 6px}.latest span{color:#3d4470;font-size:15px}.more{display:inline-block;margin:16px 0 0;font-weight:800;color:var(--bleu)}
+.prose{max-width:720px;padding:10px 0 50px}.prose h1{font-size:clamp(32px,5vw,48px);margin:10px 0 12px}.prose .meta{color:var(--gris);font-size:14px;margin:0 0 24px}
+.prose h2{font-size:26px;margin:36px 0 12px}.prose h3{font-size:20px;margin:24px 0 8px}.prose p,.prose li{color:#262c52}.prose li{margin:0 0 6px}
+.crumb{font-size:14px;color:var(--gris);padding:8px 0 0}.crumb a{color:var(--gris)}
 footer{border-top:1px solid var(--trait);padding:24px 0 40px;font-size:14px;color:var(--gris)}
 footer .w{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between}footer a{color:var(--gris)}
 """
@@ -84,7 +91,8 @@ T = {
    ('Dans quelles langues est l\u2019appli ?', 'Français, anglais, espagnol, allemand, portugais et italien.'),
    ('Je peux supprimer mon compte ?', 'Oui, dans Mon compte. Ton e-mail, tes liens et leurs clics sont effacés tout de suite.')],
   end_h='Ton prochain lien sera court.', end_p='Hopl arrive sur iPhone et iPad.',
-  priv='Confidentialité', terms='Conditions', help='Assistance', more='Les autres applis de JDJWeb', other='en/', other_lbl='EN'),
+  priv='Confidentialité', terms='Conditions', help='Assistance', more='Les autres applis de JDJWeb', other='en/', other_lbl='EN',
+  arts='Articles', latest='Derniers articles', all='Tous les articles', lst_title='Articles et conseils sur les liens courts | Hopl', lst_desc='Guides simples pour raccourcir un lien, le personnaliser, le partager et suivre ses clics, avec l\u2019appli Hopl.', lst_h1='Articles et conseils', faqh='Questions fréquentes', upd='Publié le', cta='Essayez Hopl, gratuit et sans pub', g='guides'),
  'en': dict(lang='en', dir='en/', home=HOST + '/en/', legal=('en/privacy', 'en/terms', 'en/support'),
   title='Hopl: shorten a link and see its clicks, on iPhone',
   desc='Hopl is a free iPhone app with no ads to shorten a long link in one tap and track its clicks day by day.',
@@ -104,7 +112,8 @@ T = {
    ('What languages is the app in?', 'English, French, Spanish, German, Portuguese and Italian.'),
    ('Can I delete my account?', 'Yes, in My account. Your email, your links and their clicks are erased right away.')],
   end_h='Your next link will be short.', end_p='Hopl is coming to iPhone and iPad.',
-  priv='Privacy', terms='Terms', help='Support', more='More apps by JDJWeb', other='', other_lbl='FR'),
+  priv='Privacy', terms='Terms', help='Support', more='More apps by JDJWeb', other='', other_lbl='FR',
+  arts='Guides', latest='Latest guides', all='All guides', lst_title='Guides and tips about short links | Hopl', lst_desc='Simple guides to shorten a link, customise it, share it and track its clicks, with the Hopl app.', lst_h1='Guides and tips', faqh='FAQ', upd='Published on', cta='Try Hopl, free with no ads', g='guides'),
 }
 BARS = [3, 5, 4, 7, 6, 9, 8, 6, 11, 10, 13, 12, 15, 19]
 
@@ -131,13 +140,13 @@ def page(t):
             '<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">'
             '<style>%(css)s</style><script type="application/ld+json">%(ld)s</script></head><body>'
             '<div class="w"><header class="nav"><a class="brand" href="%(P)s/%(dir)s"><img src="%(a)s/icon-64.png" alt="" width="40" height="40">Hopl</a>'
-            '<nav aria-label="Langue"><a href="%(P)s/"%(cfr)s>FR</a><a href="%(P)s/en/"%(cen)s>EN</a></nav></header>'
+            '<nav aria-label="Menu"><a href="%(P)s/%(dir)sguides/">%(arts_l)s</a><a href="%(P)s/"%(cfr)s>FR</a><a href="%(P)s/en/"%(cen)s>EN</a></nav></header>'
             '<main><section class="hero"><div><h1>%(h1)s</h1><p class="lead">%(lead)s</p>%(btn)s<p class="note">%(note)s</p></div>'
             '<div class="demo" aria-hidden="true"><div class="long">%(long)s</div><div class="arrow">\u2193</div>'
             '<div class="short"><b>%(dom)s/%(code)s</b><span>%(copy)s</span></div>'
             '<div class="chart"><div class="h"><span>%(clicks)s</span><b>%(total)s</b></div><div class="bars">%(bars)s</div></div></div></section>'
             '<section class="s"><h2>%(ft)s</h2><ul class="feat">%(feats)s</ul></section>'
-            '<section class="s"><h2>%(faq)s</h2>%(faqs)s</section>'
+            '%(latest_block)s<section class="s"><h2>%(faq)s</h2>%(faqs)s</section>'
             '<section class="end"><h2>%(end_h)s</h2><p>%(end_p)s</p>%(btn)s</section></main></div>'
             '<footer><div class="w"><span>Hopl</span><span><a href="%(pv)s">%(priv)s</a> \u00a0 <a href="%(tm)s">%(terms)s</a> \u00a0 <a href="%(hp)s">%(help)s</a></span>'
             '<a href="%(home)s">%(more)s</a></div></footer></body></html>') % dict(
@@ -145,7 +154,66 @@ def page(t):
         cfr=' aria-current="page"' if t['lang'] == 'fr' else '', cen=' aria-current="page"' if t['lang'] == 'en' else '',
         lead=e(t['lead']), note=e(t['note']), long=e(t['long']), dom=DOM, code=e(t['code']), copy=e(t['copy']), clicks=e(t['clicks']),
         total=e(t['total']), bars=bars, ft=e(t['ft']), feats=feats, faq=e(t['faq']), faqs=faqs, end_h=e(t['end_h']), end_p=e(t['end_p']),
-        pv=pv, tm=tm, hp=hp, priv=e(t['priv']), terms=e(t['terms']), help=e(t['help']), more=e(t['more']))
+        pv=pv, tm=tm, hp=hp, priv=e(t['priv']), terms=e(t['terms']), help=e(t['help']), more=e(t['more']), latest_block=derniers(t), arts_l=e(t['arts']))
+
+
+def derniers(t):
+    e = html.escape; k = t['lang']
+    if not ARTICLES: return ''
+    li = ''.join('<li><a href="%s/%sguides/%s/"><b>%s</b><span>%s</span></a></li>' % (P, t['dir'], a[k]['slug'], e(a[k]['h1']), e(a[k]['intro'])) for a in ARTICLES[:3])
+    return '<section class="s"><h2>%s</h2><ul class="latest">%s</ul><a class="more" href="%s/%sguides/">%s</a></section>' % (e(t['latest']), li, P, t['dir'], e(t['all']))
+
+def coque(t, title, desc, canon, alt_fr, alt_en, corps, ld=''):
+    e = html.escape; a = P + '/a'
+    btn = ('<a class="store" href="%s">%s%s</a>' % (STORE, APPLE, e(t['get']))) if STORE else ('<span class="store off">%s%s</span>' % (APPLE, e(t['soon'])))
+    pv, tm, hp = (P + '/' + x + '/' for x in t['legal'])
+    return ('<!DOCTYPE html><html lang="%s"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
+            '<title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s">'
+            '<link rel="alternate" hreflang="fr" href="%s"><link rel="alternate" hreflang="en" href="%s"><link rel="alternate" hreflang="x-default" href="%s">'
+            '<meta property="og:type" content="article"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s">'
+            '<meta property="og:image" content="%s%s/icon.png"><meta name="twitter:card" content="summary"><meta name="theme-color" content="#EDF1FF">'
+            '<link rel="icon" href="%s/icon-64.png"><link rel="apple-touch-icon" href="%s/icon-180.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+            '<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet"><style>%s</style>%s</head><body>'
+            '<div class="w"><header class="nav"><a class="brand" href="%s/%s"><img src="%s/icon-64.png" alt="" width="40" height="40">Hopl</a>'
+            '<nav aria-label="Menu"><a href="%s/%sguides/" aria-current="page">%s</a><a href="%s">FR</a><a href="%s">EN</a></nav></header>'
+            '<main>%s<section class="end"><h2>%s</h2><p>%s</p>%s</section></main></div>'
+            '<footer><div class="w"><span>Hopl</span><span><a href="%s">%s</a> \u00a0 <a href="%s">%s</a> \u00a0 <a href="%s">%s</a></span><a href="%s">%s</a></div></footer></body></html>') % (
+        t['lang'], e(title), e(desc), canon, alt_fr, alt_en, alt_en, e(title), e(desc), canon, HOST, a, a, a, CSS, ld, P, t['dir'], a,
+        P, t['dir'], e(t['arts']), alt_fr.replace(HOST, ''), alt_en.replace(HOST, ''), corps, e(t['cta']), e(t['end_p']), btn,
+        pv, e(t['priv']), tm, e(t['terms']), hp, e(t['help']), t['home'], e(t['more']))
+
+def art_page(t, a):
+    e = html.escape; k = t['lang']; x = a[k]
+    canon = URL + '/' + t['dir'] + 'guides/' + x['slug'] + '/'
+    fr = URL + '/guides/' + a['fr']['slug'] + '/'; en = URL + '/en/guides/' + a['en']['slug'] + '/'
+    faq = ''.join('<h3>%s</h3><p>%s</p>' % (e(q), e(r)) for q, r in x['faq'])
+    ld = '<script type="application/ld+json">%s</script><script type="application/ld+json">%s</script>' % (
+        json.dumps({'@context': 'https://schema.org', '@type': 'Article', 'headline': x['h1'], 'description': x['desc'], 'datePublished': a['date'], 'dateModified': a['date'],
+                    'inLanguage': k, 'mainEntityOfPage': canon, 'image': HOST + P + '/a/icon.png', 'author': {'@type': 'Organization', 'name': 'JDJWeb'}, 'publisher': {'@type': 'Organization', 'name': 'JDJWeb', 'url': HOST + '/'}}, ensure_ascii=False),
+        json.dumps({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': r}} for q, r in x['faq']]}, ensure_ascii=False))
+    d = a['date'].split('-'); dt = ('%s/%s/%s' % (d[2], d[1], d[0])) if k == 'fr' else ('%s-%s-%s' % (d[0], d[1], d[2]))
+    corps = ('<p class="crumb"><a href="%s/%s">Hopl</a> \u203a <a href="%s/%sguides/">%s</a></p><article class="prose"><h1>%s</h1><p class="meta">%s %s</p>%s<h2>%s</h2>%s</article>'
+             % (P, t['dir'], P, t['dir'], e(t['arts']), e(x['h1']), e(t['upd']), dt, x['body'], e(t['faqh']), faq))
+    return coque(t, x['title'], x['desc'], canon, fr, en, corps, ld)
+
+def list_page(t):
+    e = html.escape; k = t['lang']
+    canon = URL + '/' + t['dir'] + 'guides/'
+    li = ''.join('<li><a href="%s/%sguides/%s/"><b>%s</b><span>%s</span></a></li>' % (P, t['dir'], a[k]['slug'], e(a[k]['h1']), e(a[k]['intro'])) for a in ARTICLES)
+    corps = '<section class="s" style="padding-top:20px"><h1 style="font-size:clamp(34px,5vw,52px);margin:0 0 24px">%s</h1><ul class="latest">%s</ul></section>' % (e(t['lst_h1']), li)
+    return coque(t, t['lst_title'], t['lst_desc'], canon, URL + '/guides/', URL + '/en/guides/', corps)
+
+def articles(base):
+    urls = [URL + '/', URL + '/en/']
+    for k in ('fr', 'en'):
+        t = T[k]; d = os.path.join(base, t['dir'], 'guides'); os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(list_page(t)); urls.append(URL + '/' + t['dir'] + 'guides/')
+        for a in ARTICLES:
+            dd = os.path.join(d, a[k]['slug']); os.makedirs(dd, exist_ok=True)
+            open(os.path.join(dd, 'index.html'), 'w', encoding='utf-8').write(art_page(t, a)); urls.append(URL + '/' + t['dir'] + 'guides/' + a[k]['slug'] + '/')
+    lm = ARTICLES[0]['date'] if ARTICLES else ''
+    open(os.path.join(base, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+        ''.join('<url><loc>%s</loc>%s</url>\n' % (u, ('<lastmod>%s</lastmod>' % lm) if lm else '') for u in urls) + '</urlset>\n')
 
 def build():
     base = os.path.join(OUT, SLUG)
@@ -155,6 +223,7 @@ def build():
         d = os.path.join(base, T[k]['dir'])
         os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page(T[k]))
+    articles(base)
     n = legal_mini.ecrire(base, P, HOST, LEGAL)
     print('Hopl :', base, '+', n, 'pages légales')
 
