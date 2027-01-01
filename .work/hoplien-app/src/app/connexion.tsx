@@ -1,11 +1,12 @@
 // Connexion par e-mail : un code à 6 chiffres arrive par e-mail, sans mot de passe.
 import { useState } from "react";
-import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput } from "react-native";
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput } from "react-native";
 import { router } from "expo-router";
 import * as Haptics from "expo-haptics";
 import { envoyerCode, verifier } from "../lib/api";
 import { errText, t } from "../lib/i18n";
 import { C } from "../lib/theme";
+import { BoutonG } from "../lib/ui";
 
 export default function Connexion() {
   const [email, setEmail] = useState("");
@@ -28,32 +29,28 @@ export default function Connexion() {
   };
 
   return (
-    <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+    <KeyboardAvoidingView style={{ flex: 1, backgroundColor: C.fond }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
       <ScrollView contentContainerStyle={{ padding: 20 }} keyboardShouldPersistTaps="handled">
         <Text style={s.h}>{t.loginTitle}</Text>
         <Text style={s.sub}>{etape === "email" ? t.loginSub : t.codeSent(email.trim().toLowerCase())}</Text>
         {etape === "email" ? (
-          <TextInput value={email} onChangeText={(v) => { setEmail(v); setErr(""); }} placeholder={t.email} placeholderTextColor={C.gris} autoFocus autoCapitalize="none" autoCorrect={false}
+          <TextInput value={email} onChangeText={(v) => { setEmail(v); setErr(""); }} placeholder={t.email} placeholderTextColor={C.faible} selectionColor={C.cyan} autoFocus autoCapitalize="none" autoCorrect={false}
             keyboardType="email-address" textContentType="emailAddress" autoComplete="email" returnKeyType="send" onSubmitEditing={envoyer} style={s.in} />
         ) : (
-          <TextInput value={code} onChangeText={(v) => { setCode(v.replace(/\D/g, "").slice(0, 16)); setErr(""); }} placeholder={t.code} placeholderTextColor={C.gris} autoFocus
+          <TextInput value={code} onChangeText={(v) => { setCode(v.replace(/\D/g, "").slice(0, 16)); setErr(""); }} placeholder={t.code} placeholderTextColor={C.faible} selectionColor={C.cyan} autoFocus
             keyboardType="number-pad" textContentType="oneTimeCode" autoComplete="one-time-code" returnKeyType="done" onSubmitEditing={valider} style={[s.in, { letterSpacing: 4, fontSize: 22, fontWeight: "800" }]} />
         )}
         {!!err && <Text style={s.err}>{err}</Text>}
-        <Pressable accessibilityRole="button" disabled={busy} onPress={etape === "email" ? envoyer : valider} style={({ pressed }) => [s.btn, (pressed || busy) && { opacity: 0.8 }]}>
-          {busy ? <ActivityIndicator color={C.blanc} /> : <Text style={s.btnT}>{etape === "email" ? t.sendCode : t.verify}</Text>}
-        </Pressable>
+        <BoutonG titre={etape === "email" ? t.sendCode : t.verify} busy={busy} onPress={etape === "email" ? envoyer : valider} style={{ marginTop: 16 }} />
         {etape === "code" && <Pressable accessibilityRole="button" onPress={() => { setEtape("email"); setCode(""); setErr(""); }} style={{ marginTop: 16, alignSelf: "center" }}><Text style={s.lk}>{t.otherEmail}</Text></Pressable>}
       </ScrollView>
     </KeyboardAvoidingView>
   );
 }
 const s = StyleSheet.create({
-  h: { fontSize: 24, fontWeight: "800", color: C.encre, letterSpacing: -0.3 },
-  sub: { fontSize: 15, color: C.gris, lineHeight: 21, marginTop: 6, marginBottom: 18 },
-  in: { backgroundColor: C.blanc, borderRadius: 14, minHeight: 54, paddingHorizontal: 14, fontSize: 17, color: C.encre, borderWidth: 1.5, borderColor: C.trait },
-  err: { color: C.rouge, fontSize: 14, marginTop: 10 },
-  btn: { marginTop: 14, minHeight: 52, borderRadius: 14, backgroundColor: C.bleu, alignItems: "center", justifyContent: "center" },
-  btnT: { fontSize: 17, fontWeight: "800", color: C.blanc },
-  lk: { color: C.bleu, fontSize: 15, fontWeight: "700" },
+  h: { fontSize: 30, fontWeight: "800", color: C.texte, letterSpacing: -0.8 },
+  sub: { fontSize: 15, color: C.doux, lineHeight: 22, marginTop: 8, marginBottom: 22 },
+  in: { backgroundColor: C.surface, borderRadius: 18, minHeight: 58, paddingHorizontal: 16, fontSize: 17, color: C.texte, borderWidth: 1, borderColor: C.ligne },
+  err: { color: C.rouge, fontSize: 14, marginTop: 10, fontWeight: "600" },
+  lk: { color: "#8FA8FF", fontSize: 15, fontWeight: "700" },
 });
