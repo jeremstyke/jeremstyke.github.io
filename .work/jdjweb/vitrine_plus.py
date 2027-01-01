@@ -4,7 +4,7 @@
 #     (date « datePublished », titre, image de partage). CVLibre et Qui offre à qui sont lus dans leurs dépôts.
 #  2. Animations : entrée de l'accueil, icônes qui flottent, apparition au défilement, compteurs, survols.
 #     Tout est coupé si le visiteur a demandé moins d'animations (prefers-reduced-motion).
-import os, re, glob, html, subprocess, tempfile
+import os, shutil, re, glob, html, subprocess, tempfile
 
 # dossier ou dépôt -> (nom du site, logo, couleur, adresse de base, dossier des sources)
 SITES_LOC = {
@@ -74,6 +74,17 @@ def articles(dest):
                 continue
             a = _lire(f, dom, cible)
             if a and a['url'].startswith(dom):
+                # 1er janv. 2027 : l'image de la carte est recopiée sur jdjweb.app (l'image chargée depuis l'autre site
+                # ne s'affichait pas sur iPhone)
+                img = a.get('img') or ''
+                if img.startswith(dom):
+                    chemin = img[len(dom):].split('?')[0].split('#')[0]
+                    src = os.path.join(cible, chemin.lstrip('/'))
+                    if chemin and '..' not in chemin and os.path.isfile(src):
+                        dst = os.path.join(dest, 'ext', depot.lower().replace('.', '-'), chemin.lstrip('/'))
+                        os.makedirs(os.path.dirname(dst), exist_ok=True)
+                        if not os.path.exists(dst): shutil.copy(src, dst)
+                        a['img'] = 'https://jdjweb.app/ext/%s/%s' % (depot.lower().replace('.', '-'), chemin.lstrip('/'))
                 a.update(site=nom, logo=logo, c=c); tous.append(a)
     return tous
 
