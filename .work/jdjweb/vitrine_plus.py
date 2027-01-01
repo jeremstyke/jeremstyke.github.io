@@ -158,7 +158,7 @@ CSS = '''<style id="jdj-plus">
  .fan img{opacity:0;animation:jdjFan .9s cubic-bezier(.2,.9,.25,1.25) forwards,jdjFlo 6s ease-in-out infinite}
  .fan img:nth-child(1){animation-delay:.35s,1.3s}.fan img:nth-child(2){animation-delay:.45s,2.1s;animation-duration:.9s,7s}
  .fan img:nth-child(3){animation-delay:.55s,1.6s;animation-duration:.9s,5.4s}.fan img:nth-child(4){animation-delay:.65s,2.5s;animation-duration:.9s,6.6s}
- .fan img:nth-child(5){animation-delay:.75s,1.9s;animation-duration:.9s,7.4s}
+ .fan img:nth-child(5){animation-delay:.75s,1.9s;animation-duration:.9s,7.4s}.fan img:nth-child(6){animation-delay:.85s,2.3s;animation-duration:.9s,6.2s}
  @keyframes jdjFan{from{opacity:0;translate:0 70px;scale:.5}to{opacity:1;translate:0 0;scale:1}}
  @keyframes jdjFlo{0%,100%{opacity:1;translate:0 0}50%{opacity:1;translate:0 -10px}}
  html.jdj-an .rv{opacity:0;translate:0 26px;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0ms)}
