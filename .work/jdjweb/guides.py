@@ -38,29 +38,19 @@ def fix_root(root, slug):
 J = HOST + PRE   # adresse de base des sites JDJWeb
 APPS_B = [('cvlibre', 'CVLibre'), ('quioffreaqui', 'Qui offre à qui'), ('qrcodepanda', 'QR Code Panda'), ('jetboxmail', 'Jetbox Mail'), ('dailyblocks', 'Daily Blocks')]
 SITES_B = [('CVLibre', 'https://cvlibre.com/', 'cvlibre'), ('Qui offre à qui', 'https://qui-offre-a-qui.fr/', 'qoaq')]   # 29 déc 2026 : seuls outils web restants   # 29 déc 2026 : sites fermés retirés
-CSS_B = ('<style>.jdj-badge{position:relative;display:flex;justify-content:center;padding:22px 16px 18px;font:400 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif}'
- '.jdj-badge *{box-sizing:border-box}'
- '.jdj-pill{display:inline-flex;align-items:center;gap:8px;background:#14161B;color:#fff!important;text-decoration:none!important;font:700 13px/1 system-ui,-apple-system,sans-serif;padding:9px 14px 9px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,22,27,.18)}'
- '.jdj-pill b{display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:#2F5BEA;font-size:11px;color:#fff}'
- '.jdj-pop{position:absolute;left:50%;bottom:calc(100% - 14px);transform:translate(-50%,6px);width:min(600px,94vw);max-height:70vh;overflow:auto;background:#fff;color:#14161B;border:1px solid #E4E7EE;border-radius:18px;box-shadow:0 18px 50px rgba(20,22,27,.22);padding:16px 16px 12px;opacity:0;visibility:hidden;transition:opacity .15s,transform .15s,visibility .15s;z-index:2147483000;text-align:left}'
- '.jdj-badge:hover .jdj-pop,.jdj-badge:focus-within .jdj-pop{opacity:1;visibility:visible;transform:translate(-50%,0)}'
- '.jdj-pop h3{margin:0 0 8px;font:700 12.5px/1.2 system-ui,-apple-system,sans-serif;color:#5B6170;letter-spacing:0}'
- '.jdj-g{display:grid;gap:4px;margin:0 0 12px;padding:0;list-style:none}.jdj-ga{grid-template-columns:repeat(5,1fr)}.jdj-gs{grid-template-columns:repeat(3,1fr)}'
- '.jdj-g a{display:flex;align-items:center;gap:8px;padding:6px;border-radius:10px;color:#14161B!important;text-decoration:none!important;font:600 13px/1.2 system-ui,-apple-system,sans-serif}'
- '.jdj-g a:hover,.jdj-g a:focus{background:#F1F3F8}.jdj-ga a{flex-direction:column;text-align:center;font-size:12px}'
- '.jdj-g img{width:28px;height:28px;border-radius:8px;flex:none;margin:0;border:0}.jdj-ga img{width:44px;height:44px;border-radius:11px}'
- '.jdj-all{display:block;text-align:center;font:700 13px/1 system-ui,-apple-system,sans-serif;color:#2F5BEA!important;text-decoration:none!important;padding:6px}'
- '@media (max-width:520px){.jdj-ga{grid-template-columns:repeat(3,1fr)}.jdj-gs{grid-template-columns:repeat(2,1fr)}}'
- '@media (prefers-reduced-motion:reduce){.jdj-pop{transition:none}}</style>')
+# 1er janv. 2027 (Jeremy) : la pastille JDJWeb n'est plus qu'un joli lien vers jdjweb.app (plus de panneau au survol).
+CSS_B = ('<style>.jdj-badge{display:flex;justify-content:center;padding:26px 16px 22px}'
+ '.jdj-pill{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#14161B!important;text-decoration:none!important;'
+ 'font:500 13.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;padding:7px 16px 7px 7px;border-radius:999px;border:1px solid #E4E7EE;'
+ 'box-shadow:0 1px 2px rgba(20,22,27,.06),0 6px 18px rgba(47,91,234,.10);transition:transform .15s,box-shadow .15s}'
+ '.jdj-pill:hover{transform:translateY(-1px);box-shadow:0 2px 4px rgba(20,22,27,.08),0 10px 24px rgba(47,91,234,.18)}'
+ '.jdj-pill:focus-visible{outline:3px solid #8FA8FF;outline-offset:3px}'
+ '.jdj-pill b{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#2F5BEA,#7B4DFF);color:#fff;font:800 13px/1 system-ui,-apple-system,sans-serif}'
+ '.jdj-pill span{color:#5B6170}.jdj-pill strong{font-weight:800;color:#14161B;letter-spacing:-.01em}.jdj-pill strong i{font-style:normal;color:#2F5BEA}'
+ '@media (prefers-reduced-motion:reduce){.jdj-pill{transition:none}}@media print{.jdj-badge{display:none}}</style>')
 def badge(en=False):
-    tx = ('Applis iPhone et iPad', 'Outils web', 'Tout voir sur JDJWeb', 'JDJWeb : toutes nos applis et nos outils web', '/', '/apps/') if not en else \
-         ('iPhone and iPad apps', 'Web tools', 'See everything on JDJWeb', 'JDJWeb: all our apps and web tools', '/en/', '/apps/en/')
-    apps = ''.join('<li><a href="%s%s%s/"><img src="%s/apps/%s/icon-96.png" alt="" loading="lazy" width="44" height="44">%s</a></li>' % (GH, tx[5], s, GH, s, n) for s, n in APPS_B)
-    sites = ''.join('<li><a href="%s"><img src="%s/jdjweb/logos/%s.png" alt="" loading="lazy" width="28" height="28">%s</a></li>' % (u, GH, l, n) for n, u, l in SITES_B)
-    return ('<div class="jdj-badge">' + CSS_B +
-            '<a class="jdj-pill" href="%s%s" title="%s"><b>J</b>JDJ<span style="color:#8FA8FF;margin-left:-6px">Web</span></a>' % (J, tx[4], tx[3]) +
-            '<div class="jdj-pop"><h3>%s</h3><ul class="jdj-g jdj-ga">%s</ul><h3>%s</h3><ul class="jdj-g jdj-gs">%s</ul><a class="jdj-all" href="%s%s">%s</a></div>' % (tx[0], apps, tx[1], sites, J, tx[4], tx[2]) +
-            '<!--/jdj-badge--></div>')
+    return ('<div class="jdj-badge">' + CSS_B + '<a class="jdj-pill" href="%s%s"><b>J</b><span>%s <strong>JDJ<i>Web</i></strong></span></a><!--/jdj-badge--></div>'
+            % (HOST, '/en/' if en else '/', 'Made by' if en else 'Fait par'))
 BADGE = badge()
 BADGE_EN = badge(True)
 def place(t, badge=BADGE):
