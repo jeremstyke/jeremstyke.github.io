@@ -9,7 +9,7 @@ import * as Haptics from "expo-haptics";
 import * as Sharing from "expo-sharing";
 import { File, Paths } from "expo-file-system";
 import { C, F } from "../../lib/theme";
-import { attUrl, Full, message, remove } from "../../lib/api";
+import { attUrl, authHeaders, Full, message, remove } from "../../lib/api";
 import { load, markSeen } from "../../lib/store";
 import { findCode, sender } from "../../lib/code";
 
@@ -52,7 +52,7 @@ export default function Message() {
       const name = a.name.replace(/[\\/:*?"<>|]/g, "_") || "attachment";
       const dest = new File(Paths.cache, `${a.id}-${name}`);
       if (dest.exists) dest.delete();
-      const f = await File.downloadFileAsync(attUrl(local, a.id), dest);
+      const f = await File.downloadFileAsync(attUrl(local, a.id), dest, { headers: await authHeaders() });
       if (await Sharing.isAvailableAsync()) await Sharing.shareAsync(f.uri, { dialogTitle: a.name });
     } catch (_) { Alert.alert("Could not open the attachment", "Check your connection and try again."); }
     setBusy(null);

@@ -4,7 +4,7 @@ import { Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleShee
 import { router } from "expo-router";
 import { C, DOMAIN, F } from "../lib/theme";
 import { Button, Card } from "../lib/ui";
-import { isFree } from "../lib/api";
+import { mine, release, reserve } from "../lib/api";
 import { Box, forget, load, okName, randomName, subscribe, use } from "../lib/store";
 
 export default function Addresses() {
@@ -13,10 +13,11 @@ export default function Addresses() {
   const [name, setName] = useState("");
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
+  const [own, setOwn] = useState<string[]>([]);
 
   useEffect(() => {
     const sync = async () => { const s = await load(); setBoxes(s.boxes); setCurrent(s.current); };
-    sync();
+    sync(); mine().then(setOwn);
     return subscribe(sync);
   }, []);
 
@@ -26,15 +27,28 @@ export default function Addresses() {
     const n = name.trim().toLowerCase().replace(/@.*$/, "");
     if (!okName(n)) { setMsg("Use 3 to 40 characters: letters, numbers, dots, dashes or underscores."); return; }
     setBusy(true); setMsg("");
-    const free = await isFree(n);
+    try {
+      const me = await reserve(n);
+      setOwn(me.addrs || [n]);
+    } catch (e) {
+      const k = (e as Error).message;
+      setBusy(false);
+      setMsg(k === "taken" ? "This name is taken. Try another one." : k === "limit" ? `You already have your own name: ${own[0] || ""}@${DOMAIN}. Remove it first to choose another one.` : k === "addr" ? "This name is not available. Try another one." : "Connection problem, try again.");
+      return;
+    }
     setBusy(false);
-    if (!free) { setMsg("This name is taken. Try another one."); return; }
     await use(n); setName(""); router.back();
   };
-  const drop = (l: string) => Alert.alert("Remove this address?", `${l}@${DOMAIN} will be removed from this list. You can add it back later by choosing the same name.`, [
-    { text: "Cancel", style: "cancel" },
-    { text: "Remove", style: "destructive", onPress: () => forget(l) },
-  ]);
+  const drop = (l: string) => {
+    const priv = own.includes(l);
+    Alert.alert("Remove this address?", priv ? `${l}@${DOMAIN} and its emails will be deleted. Someone else will be able to take this name.` : `${l}@${DOMAIN} will be removed from this list.`, [
+      { text: "Cancel", style: "cancel" },
+      { text: "Remove", style: "destructive", onPress: async () => {
+        if (priv) { try { const me = await release(l); setOwn(me.addrs || []); } catch (_) { setOwn(own.filter((x) => x !== l)); } }
+        forget(l);
+      } },
+    ]);
+  };
 
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
@@ -50,14 +64,14 @@ export default function Addresses() {
           </View>
           {!!msg && <Text style={s.err}>{msg}</Text>}
           <Button title={busy ? "Checking..." : "Use this address"} kind="sun" onPress={choose} disabled={busy || !name.trim()} />
-          <Text style={s.note}>Anyone who types the same name can read its inbox. For sign ups, a random address is more private.</Text>
+          <Text style={s.note}>Your chosen name is private: only this iPhone can read its inbox. One chosen name per iPhone.</Text>
         </Card>
 
         {boxes.length > 0 && <Text style={s.h2}>On this iPhone</Text>}
         {boxes.map((b) => (
           <Pressable key={b.local} accessibilityRole="button" onPress={() => pick(b.local)} onLongPress={() => drop(b.local)}
             style={({ pressed }) => [s.row, b.local === current && s.on, pressed && { opacity: 0.7 }]}>
-            <Text style={s.addr} numberOfLines={1}>{b.local}<Text style={{ color: C.soft }}>@{DOMAIN}</Text></Text>
+            <Text style={s.addr} numberOfLines={1}>{own.includes(b.local) ? "🔒 " : ""}{b.local}<Text style={{ color: C.soft }}>@{DOMAIN}</Text></Text>
             {b.local === current ? <Text style={s.badge}>In use</Text> : (
               <Pressable accessibilityRole="button" accessibilityLabel="Remove" onPress={() => drop(b.local)} hitSlop={10}><Text style={s.x}>✕</Text></Pressable>
             )}
