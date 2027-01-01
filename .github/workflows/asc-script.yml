@@ -31,3 +31,9 @@ jobs:
         run: |
           pip install -q pyjwt cryptography requests
           cd tools/asc && python3 "${{ inputs.script }}"
+      - name: Fichiers produits (tools/asc/sortie)
+        uses: actions/upload-artifact@v4
+        with:
+          name: sortie
+          path: tools/asc/sortie
+          if-no-files-found: ignore
