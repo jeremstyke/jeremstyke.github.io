@@ -14,7 +14,7 @@ else:
     gid = r["data"]["id"]
 print("GROUPE", gid)
 s, t = req("GET", "/v1/betaTesters?filter[email]=" + EMAIL, quiet=True)
-if t.get("data"):
+if False:
     req("POST", f"/v1/betaGroups/{gid}/relationships/betaTesters", {"data": [{"type": "betaTesters", "id": t["data"][0]["id"]}]})
 else:
     req("POST", "/v1/betaTesters", {"data": {"type": "betaTesters", "attributes": {"email": EMAIL, "firstName": "Jeremy", "lastName": "Jury"},
