@@ -1,6 +1,9 @@
 # Hopl : groupe TestFlight interne + Jeremy comme testeur (1er janv. 2027).
 from asc import req, APP
-EMAIL = "jbe.jury@icloud.com"
+s, u = req("GET", "/v1/users?limit=20", quiet=True)
+USERS = [x["attributes"].get("username") for x in u.get("data", [])]
+print("USERS", USERS)
+EMAIL = USERS[0] if USERS else "jbe.jury@icloud.com"
 s, g = req("GET", f"/v1/apps/{APP}/betaGroups", quiet=True)
 grp = [x for x in g.get("data", []) if x["attributes"].get("isInternalGroup")]
 if grp:
