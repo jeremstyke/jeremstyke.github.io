@@ -37,3 +37,39 @@ const u = StyleSheet.create({
   bT: { color: C.texte, fontSize: 16, fontWeight: "700" },
   c: { backgroundColor: C.surface, borderRadius: 22, padding: 18, borderWidth: 1, borderColor: C.ligne },
 });
+
+// Ligne d'un lien dans une liste : initiale du site, lien court, site, clics et petites barres sur 14 jours.
+import { router } from "expo-router";
+import { Lien } from "./api";
+import { court, hote, jours } from "./util";
+import { t } from "./i18n";
+export function Barres({ j, h = 16 }: { j: Record<string, number>; h?: number }) {
+  const d = jours(j, 14), max = Math.max(1, ...d.map((x) => x.n));
+  return (
+    <View style={{ flexDirection: "row", alignItems: "flex-end", height: h, gap: 2 }}>
+      {d.map((x) => <View key={x.d} style={{ width: 3, height: Math.max(2, (x.n / max) * h), borderRadius: 2, backgroundColor: x.n ? C.cyan : "rgba(255,255,255,0.12)" }} />)}
+    </View>
+  );
+}
+export function LienItem({ item, marge = 20 }: { item: Lien; marge?: number }) {
+  return (
+    <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: "/lien/[code]", params: { code: item.code } })} style={({ pressed }) => [li.item, { marginHorizontal: marge }, pressed && { backgroundColor: C.surface2 }]}>
+      <View style={li.ic}><Text style={li.icT}>{(hote(item.url)[0] || "?").toUpperCase()}</Text></View>
+      <View style={{ flex: 1, minWidth: 0 }}>
+        <Text style={li.iL} numberOfLines={1}>{court(item.code)}</Text>
+        <Text style={li.iU} numberOfLines={1}>{item.statut !== "ok" ? t.blocked + " · " : ""}{hote(item.url)}</Text>
+      </View>
+      <View style={{ alignItems: "flex-end", marginLeft: 12 }}>
+        <Text style={li.iN}>{(item.clicks || 0).toLocaleString()}</Text>
+        <Barres j={item.jours} />
+      </View>
+    </Pressable>
+  );
+}
+const li = StyleSheet.create({
+  item: { flexDirection: "row", alignItems: "center", backgroundColor: C.surface, marginBottom: 10, padding: 14, borderRadius: 20, borderWidth: 1, borderColor: C.ligne, gap: 12 },
+  ic: { width: 40, height: 40, borderRadius: 12, backgroundColor: "rgba(61,107,255,0.16)", alignItems: "center", justifyContent: "center" },
+  icT: { color: "#8FA8FF", fontSize: 17, fontWeight: "800" },
+  iL: { fontSize: 16, fontWeight: "700", color: C.texte }, iU: { fontSize: 13, color: C.doux, marginTop: 3 },
+  iN: { fontSize: 17, fontWeight: "800", color: C.texte, marginBottom: 4 },
+});

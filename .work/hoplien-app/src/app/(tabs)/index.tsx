@@ -1,25 +1,17 @@
-// Accueil : raccourcir un lien, puis la liste de mes liens avec leurs clics (compte par e-mail). Thème sombre premium.
-import { useCallback, useEffect, useState } from "react";
+// Onglet Raccourcir : coller un lien, le raccourcir, le copier ou le partager ; les 3 derniers liens en dessous.
+import { useState } from "react";
 import { ActivityIndicator, FlatList, Image, KeyboardAvoidingView, Platform, Pressable, RefreshControl, Share, StyleSheet, Text, TextInput, View } from "react-native";
-import { router, useFocusEffect } from "expo-router";
+import { router } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { LinearGradient } from "expo-linear-gradient";
 import * as Clipboard from "expo-clipboard";
 import * as Haptics from "expo-haptics";
-import { creer, Lien, memo, moi, onSession, session } from "../lib/api";
-import { errText, t } from "../lib/i18n";
-import { C, DEG } from "../lib/theme";
-import { BoutonG, Carte, CarteG } from "../lib/ui";
-import { court, hote, jours } from "../lib/util";
-
-function Barres({ j, h = 22 }: { j: Record<string, number>; h?: number }) {
-  const d = jours(j, 14), max = Math.max(1, ...d.map((x) => x.n));
-  return (
-    <View style={{ flexDirection: "row", alignItems: "flex-end", height: h, gap: 2 }}>
-      {d.map((x) => <View key={x.d} style={{ width: 3, height: Math.max(2, (x.n / max) * h), borderRadius: 2, backgroundColor: x.n ? C.cyan : "rgba(255,255,255,0.12)" }} />)}
-    </View>
-  );
-}
+import { creer } from "../../lib/api";
+import { useLiens } from "../../lib/useLiens";
+import { errText, t } from "../../lib/i18n";
+import { C, DEG } from "../../lib/theme";
+import { BoutonG, CarteG, LienItem } from "../../lib/ui";
+import { court } from "../../lib/util";
 
 export default function Accueil() {
   const ins = useSafeAreaInsets();
@@ -29,20 +21,8 @@ export default function Accueil() {
   const [err, setErr] = useState("");
   const [res, setRes] = useState<{ code: string; court: string } | null>(null);
   const [copied, setCopied] = useState(false);
-  const [email, setEmail] = useState("");
-  const [liens, setLiens] = useState<Lien[] | null>(null);
-  const [load, setLoad] = useState(false);
+  const { email, liens, load, charger } = useLiens();
   const [focus, setFocus] = useState(false);
-
-  const charger = useCallback(async () => {
-    const s = await session(); setEmail(s.email);
-    if (!s.t) { setLiens(null); return; }
-    setLoad(true);
-    try { const m = await moi(); if (m) { memo.liens = m.liens; setLiens(m.liens); } else setLiens(null); } catch { /* garde la liste */ }
-    setLoad(false);
-  }, []);
-  useFocusEffect(useCallback(() => { charger(); }, [charger]));
-  useEffect(() => onSession(() => { charger(); }), [charger]);
 
   const go = async () => {
     if (busy) return;
@@ -56,14 +36,13 @@ export default function Accueil() {
   };
   const coller = async () => { const v = await Clipboard.getStringAsync().catch(() => ""); if (v) { setUrl(v.trim()); setErr(""); Haptics.selectionAsync().catch(() => {}); } };
   const copier = async (s: string) => { await Clipboard.setStringAsync(s); Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {}); setCopied(true); setTimeout(() => setCopied(false), 1500); };
-  const total = (liens || []).reduce((a, l) => a + (l.clicks || 0), 0);
 
   const tete = (
     <View>
       <LinearGradient colors={["rgba(74,60,255,0.35)", "rgba(7,9,25,0)"]} style={[s.halo, { height: 320 + ins.top }]} pointerEvents="none" />
       <View style={[s.top, { paddingTop: ins.top + 10 }]}>
         <View style={s.brand}>
-          <Image source={require("../../assets/logo.png")} style={s.logo} />
+          <Image source={require("../../../assets/logo.png")} style={s.logo} />
           <Text style={s.brandT}>Hopl</Text>
         </View>
         <Pressable accessibilityRole="button" accessibilityLabel={email ? t.account : t.login} hitSlop={10} onPress={() => router.push(email ? "/compte" : "/connexion")} style={({ pressed }) => [s.pill, pressed && { opacity: 0.8 }]}>
@@ -98,19 +77,20 @@ export default function Accueil() {
           </CarteG>
         )}
 
-        <View style={s.bar}>
-          <Text style={s.h2}>{t.myLinks}</Text>
-          {load ? <ActivityIndicator color={C.doux} /> : liens ? <Text style={s.cnt}>{t.myLinksN(liens.length)} · {t.clicks(total)}</Text> : null}
-        </View>
-
+        {!!email && liens && liens.length > 0 && (
+          <View style={s.bar}>
+            <Text style={s.h2}>{t.recent}</Text>
+            <Pressable accessibilityRole="button" hitSlop={8} onPress={() => router.push("/liens")}><Text style={s.all}>{t.seeAll}</Text></Pressable>
+          </View>
+        )}
+        {load && !liens && <ActivityIndicator color={C.doux} style={{ marginTop: 30 }} />}
         {!email && (
-          <LinearGradient colors={DEG} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={s.promo}>
+          <LinearGradient colors={DEG} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[s.promo, { marginTop: 28 }]}>
             <Text style={s.promoT}>{t.loginTitle}</Text>
             <Text style={s.promoS}>{t.loginSub}</Text>
             <Pressable accessibilityRole="button" onPress={() => router.push("/connexion")} style={({ pressed }) => [s.promoB, pressed && { opacity: 0.9 }]}><Text style={s.promoBT}>{t.login}</Text></Pressable>
           </LinearGradient>
         )}
-        {!!email && liens && !liens.length && <Carte><Text style={s.cT}>{t.none}</Text><Text style={s.cS}>{t.noneSub}</Text></Carte>}
       </View>
     </View>
   );
@@ -118,25 +98,13 @@ export default function Accueil() {
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: C.fond }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
       <FlatList
-        data={email ? liens || [] : []}
+        data={email ? (liens || []).slice(0, 3) : []}
         keyExtractor={(l) => l.code}
         ListHeaderComponent={tete}
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={{ paddingBottom: 40 + ins.bottom }}
         refreshControl={<RefreshControl refreshing={false} onRefresh={charger} tintColor={C.doux} />}
-        renderItem={({ item }) => (
-          <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: "/lien/[code]", params: { code: item.code } })} style={({ pressed }) => [s.item, pressed && { backgroundColor: C.surface2 }]}>
-            <View style={s.ic}><Text style={s.icT}>{(hote(item.url)[0] || "?").toUpperCase()}</Text></View>
-            <View style={{ flex: 1, minWidth: 0 }}>
-              <Text style={s.iL} numberOfLines={1}>{court(item.code)}</Text>
-              <Text style={s.iU} numberOfLines={1}>{item.statut !== "ok" ? t.blocked + " · " : ""}{hote(item.url)}</Text>
-            </View>
-            <View style={{ alignItems: "flex-end", marginLeft: 12 }}>
-              <Text style={s.iN}>{(item.clicks || 0).toLocaleString()}</Text>
-              <Barres j={item.jours} h={16} />
-            </View>
-          </Pressable>
-        )}
+        renderItem={({ item }) => <LienItem item={item} />}
       />
     </KeyboardAvoidingView>
   );
@@ -166,16 +134,10 @@ const s = StyleSheet.create({
   actMain: { backgroundColor: C.texte },
   actT: { fontSize: 16, fontWeight: "800", color: C.texte },
   bar: { flexDirection: "row", alignItems: "baseline", justifyContent: "space-between", paddingTop: 34, paddingBottom: 14 },
-  h2: { fontSize: 22, fontWeight: "800", color: C.texte, letterSpacing: -0.5 }, cnt: { color: C.doux, fontSize: 13, fontWeight: "600" },
+  h2: { fontSize: 20, fontWeight: "800", color: C.texte, letterSpacing: -0.5 }, all: { color: "#8FA8FF", fontSize: 15, fontWeight: "700" },
   promo: { borderRadius: 24, padding: 20 },
   promoT: { color: "#fff", fontSize: 21, fontWeight: "800", letterSpacing: -0.4 },
   promoS: { color: "rgba(255,255,255,0.85)", fontSize: 15, lineHeight: 21, marginTop: 6 },
   promoB: { marginTop: 16, alignSelf: "flex-start", backgroundColor: "#fff", borderRadius: 14, paddingHorizontal: 20, minHeight: 46, justifyContent: "center" },
   promoBT: { color: "#2A1D9E", fontSize: 16, fontWeight: "800" },
-  cT: { fontSize: 18, fontWeight: "800", color: C.texte }, cS: { fontSize: 15, color: C.doux, lineHeight: 21, marginTop: 6 },
-  item: { flexDirection: "row", alignItems: "center", backgroundColor: C.surface, marginHorizontal: 20, marginBottom: 10, padding: 14, borderRadius: 20, borderWidth: 1, borderColor: C.ligne, gap: 12 },
-  ic: { width: 40, height: 40, borderRadius: 12, backgroundColor: "rgba(61,107,255,0.16)", alignItems: "center", justifyContent: "center" },
-  icT: { color: "#8FA8FF", fontSize: 17, fontWeight: "800" },
-  iL: { fontSize: 16, fontWeight: "700", color: C.texte }, iU: { fontSize: 13, color: C.doux, marginTop: 3 },
-  iN: { fontSize: 17, fontWeight: "800", color: C.texte, marginBottom: 4 },
 });

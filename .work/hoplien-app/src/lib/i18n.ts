@@ -6,7 +6,7 @@ export const FR = LANG === "fr";
 export const LOCALE = loc;
 const T = {
   fr: {
-    title: "Raccourcir un lien", pasteBtn: "Coller", paste: "Colle ton lien ici", shorten: "Raccourcir", busy: "Un instant...", alias: "Fin du lien (facultatif)",
+    title: "Raccourcir un lien", pasteBtn: "Coller", recent: "Derniers liens", seeAll: "Tout voir", yourLinks: "Tes liens", allClicks: "Clics en tout", linksK: "Liens", paste: "Colle ton lien ici", shorten: "Raccourcir", busy: "Un instant...", alias: "Fin du lien (facultatif)",
     aliasHint: "Exemple : mon-cv", yourLink: "Ton lien court", copy: "Copier", copied: "Copié ✓", share: "Partager", newOne: "Un autre lien",
     myLinks: "Mes liens", loginTitle: "Retrouve tes liens et leurs clics", loginSub: "Connecte-toi avec ton e-mail : tes liens et leurs statistiques te suivent partout. Sans mot de passe.",
     login: "Se connecter", none: "Aucun lien pour l'instant", noneSub: "Raccourcis ton premier lien ci-dessus : ses clics s'afficheront ici.",
@@ -23,7 +23,7 @@ const T = {
     blocked: "Bloqué", myLinksN: (n: number) => n + (n > 1 ? " liens" : " lien"),
   },
   en: {
-    title: "Shorten a link", pasteBtn: "Paste", paste: "Paste your link here", shorten: "Shorten", busy: "One moment...", alias: "Link ending (optional)",
+    title: "Shorten a link", pasteBtn: "Paste", recent: "Recent links", seeAll: "See all", yourLinks: "Your links", allClicks: "Total clicks", linksK: "Links", paste: "Paste your link here", shorten: "Shorten", busy: "One moment...", alias: "Link ending (optional)",
     aliasHint: "Example: my-resume", yourLink: "Your short link", copy: "Copy", copied: "Copied ✓", share: "Share", newOne: "Another link",
     myLinks: "My links", loginTitle: "Keep your links and their clicks", loginSub: "Sign in with your email: your links and their stats follow you everywhere. No password.",
     login: "Sign in", none: "No links yet", noneSub: "Shorten your first link above: its clicks will show here.",
@@ -40,7 +40,7 @@ const T = {
     blocked: "Blocked", myLinksN: (n: number) => n + (n === 1 ? " link" : " links"),
   },
   es: {
-    title: "Acortar un enlace", pasteBtn: "Pegar", paste: "Pega tu enlace aquí", shorten: "Acortar", busy: "Un momento...", alias: "Final del enlace (opcional)",
+    title: "Acortar un enlace", pasteBtn: "Pegar", recent: "Últimos enlaces", seeAll: "Ver todo", yourLinks: "Tus enlaces", allClicks: "Clics en total", linksK: "Enlaces", paste: "Pega tu enlace aquí", shorten: "Acortar", busy: "Un momento...", alias: "Final del enlace (opcional)",
     aliasHint: "Ejemplo: mi-cv", yourLink: "Tu enlace corto", copy: "Copiar", copied: "Copiado ✓", share: "Compartir", newOne: "Otro enlace",
     myLinks: "Mis enlaces", loginTitle: "Guarda tus enlaces y sus clics", loginSub: "Inicia sesión con tu correo: tus enlaces y sus estadísticas te siguen a todas partes. Sin contraseña.",
     login: "Iniciar sesión", none: "Aún no hay enlaces", noneSub: "Acorta tu primer enlace arriba: sus clics aparecerán aquí.",
@@ -57,7 +57,7 @@ const T = {
     blocked: "Bloqueado", myLinksN: (n: number) => n + (n === 1 ? " enlace" : " enlaces"),
   },
   de: {
-    title: "Link kürzen", pasteBtn: "Einfügen", paste: "Link hier einfügen", shorten: "Kürzen", busy: "Einen Moment...", alias: "Link-Ende (optional)",
+    title: "Link kürzen", pasteBtn: "Einfügen", recent: "Letzte Links", seeAll: "Alle ansehen", yourLinks: "Deine Links", allClicks: "Klicks gesamt", linksK: "Links", paste: "Link hier einfügen", shorten: "Kürzen", busy: "Einen Moment...", alias: "Link-Ende (optional)",
     aliasHint: "Beispiel: mein-lebenslauf", yourLink: "Dein Kurzlink", copy: "Kopieren", copied: "Kopiert ✓", share: "Teilen", newOne: "Noch ein Link",
     myLinks: "Meine Links", loginTitle: "Behalte deine Links und ihre Klicks", loginSub: "Melde dich mit deiner E-Mail an: Deine Links und ihre Statistiken begleiten dich überall. Ohne Passwort.",
     login: "Anmelden", none: "Noch keine Links", noneSub: "Kürze oben deinen ersten Link: Seine Klicks erscheinen hier.",
@@ -74,7 +74,7 @@ const T = {
     blocked: "Gesperrt", myLinksN: (n: number) => n + (n === 1 ? " Link" : " Links"),
   },
   pt: {
-    title: "Encurtar um link", pasteBtn: "Colar", paste: "Cole o seu link aqui", shorten: "Encurtar", busy: "Um momento...", alias: "Final do link (opcional)",
+    title: "Encurtar um link", pasteBtn: "Colar", recent: "Links recentes", seeAll: "Ver tudo", yourLinks: "Os seus links", allClicks: "Cliques no total", linksK: "Links", paste: "Cole o seu link aqui", shorten: "Encurtar", busy: "Um momento...", alias: "Final do link (opcional)",
     aliasHint: "Exemplo: meu-cv", yourLink: "O seu link curto", copy: "Copiar", copied: "Copiado ✓", share: "Partilhar", newOne: "Outro link",
     myLinks: "Os meus links", loginTitle: "Guarde os seus links e os cliques", loginSub: "Entre com o seu e-mail: os seus links e as estatísticas acompanham-no em todo o lado. Sem palavra-passe.",
     login: "Entrar", none: "Ainda não há links", noneSub: "Encurte o seu primeiro link acima: os cliques aparecem aqui.",
@@ -91,7 +91,7 @@ const T = {
     blocked: "Bloqueado", myLinksN: (n: number) => n + (n === 1 ? " link" : " links"),
   },
   it: {
-    title: "Accorcia un link", pasteBtn: "Incolla", paste: "Incolla qui il tuo link", shorten: "Accorcia", busy: "Un momento...", alias: "Fine del link (facoltativa)",
+    title: "Accorcia un link", pasteBtn: "Incolla", recent: "Link recenti", seeAll: "Vedi tutto", yourLinks: "I tuoi link", allClicks: "Clic totali", linksK: "Link", paste: "Incolla qui il tuo link", shorten: "Accorcia", busy: "Un momento...", alias: "Fine del link (facoltativa)",
     aliasHint: "Esempio: mio-cv", yourLink: "Il tuo link breve", copy: "Copia", copied: "Copiato ✓", share: "Condividi", newOne: "Un altro link",
     myLinks: "I miei link", loginTitle: "Conserva i tuoi link e i loro clic", loginSub: "Accedi con la tua e-mail: i tuoi link e le loro statistiche ti seguono ovunque. Senza password.",
     login: "Accedi", none: "Ancora nessun link", noneSub: "Accorcia il tuo primo link qui sopra: i suoi clic appariranno qui.",
