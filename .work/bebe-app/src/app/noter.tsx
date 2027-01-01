@@ -4,6 +4,7 @@ import { router, Stack, useLocalSearchParams } from "expo-router";
 import { useMemo, useState } from "react";
 import { Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useBebe } from "../composants/bebes";
 import { IconeGenre } from "../composants/icones";
 import { Bouton, Champ, Puce, T, vibrer } from "../composants/ui";
 import { dernier, dernierPoids, heure, ilYa } from "../lib/calc";
@@ -37,7 +38,9 @@ export default function Noter() {
   const ins = useSafeAreaInsets();
   const q = useLocalSearchParams<{ k?: string; id?: string }>();
   const events = useStore((e) => e.events);
-  const ev = useMemo(() => liste(events), [events]);
+  const bebeActif = useStore((e) => e.bebeActif);
+  const ev = useMemo(() => liste(events, bebeActif), [events, bebeActif]);
+  const bb = useBebe();
   const existant: Ev | undefined = q.id ? events[q.id] : undefined;
   const k = (existant?.kind || q.k || "bib") as Kind;
   const g = GENRES[k];
@@ -67,7 +70,7 @@ export default function Noter() {
       <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: ins.bottom + 30 }} keyboardShouldPersistTaps="handled">
         <View style={{ flexDirection: "row", alignItems: "center", gap: 12, marginBottom: 18 }}>
           <View style={{ width: 52, height: 52, borderRadius: 18, backgroundColor: g.fond, alignItems: "center", justifyContent: "center" }}><IconeGenre k={k} c={g.encre} t={28} /></View>
-          <T f="titre" style={{ fontSize: 26 }}>{titre}</T>
+          <View style={{ flex: 1 }}><T f="titre" style={{ fontSize: 26 }}>{titre}</T>{bb.nb > 1 && <T f="gras" style={{ color: C.doux }}>pour {bb.prenom}</T>}</View>
         </View>
 
         {k === "couche" && !existant ? (

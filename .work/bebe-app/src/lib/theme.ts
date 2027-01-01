@@ -9,8 +9,8 @@ export const C = {
   jaune: "#FFF1C9", jauneEncre: "#8A6400",
   relais: "#FFF1E8", relaisEncre: "#4A3428",
   rouge: "#C8323F",
-  // Mode nuit : très sombre et rouge, pour ne réveiller personne
-  nuitFond: "#0B0708", nuitCarte: "#26110F", nuitBouton: "#3A1714", nuitTexte: "#F0B0A6", nuitDoux: "#C98A80", nuitLigne: "#4A2A27",
+  // Mode nuit : ciel de nuit bleu profond, lumière douce et chaude, pour ne réveiller personne
+  nuitFond: "#100E24", nuitCarte: "#1C1938", nuitBouton: "#262046", nuitTexte: "#EDE6FF", nuitDoux: "#9A93C4", nuitLigne: "#2E2954", nuitAmbre: "#F4C38E", nuitAmbrePale: "#25204A",
 };
 
 export const F = {

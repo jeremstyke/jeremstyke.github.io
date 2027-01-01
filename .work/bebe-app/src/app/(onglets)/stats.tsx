@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Carte, T } from "../../composants/ui";
 import { duree, jourCourt, nuitsCompletes, parJour } from "../../lib/calc";
 import { BannierePub } from "../../lib/pub";
+import { ChoixBebe, useBebe } from "../../composants/bebes";
 import { liste, useStore } from "../../lib/store";
 import { C } from "../../lib/theme";
 
@@ -37,8 +38,9 @@ function Compare({ titre, cette, avant, fmt }: { titre: string; cette: number; a
 export default function Stats() {
   const ins = useSafeAreaInsets();
   const events = useStore((e) => e.events);
-  const bebe = useStore((e) => e.profil?.bebe) || "Bébé";
-  const ev = useMemo(() => liste(events), [events]);
+  const bebe = useBebe().prenom;
+  const bebeActif = useStore((e) => e.bebeActif);
+  const ev = useMemo(() => liste(events, bebeActif), [events, bebeActif]);
   const sem = parJour(ev, 7), avant = parJour(ev, 7, 7);
   const moy = (a: any[], f: (j: any) => number) => { const v = a.filter((j) => j.bibs || j.couches || j.sommeil); return v.length ? v.reduce((s, j) => s + f(j), 0) / v.length : 0; };
   const nuits = nuitsCompletes(ev);
@@ -46,6 +48,7 @@ export default function Stats() {
   return (
     <ScrollView style={{ backgroundColor: C.fond }} contentContainerStyle={{ paddingTop: ins.top + 10, paddingHorizontal: 20, paddingBottom: 120, gap: 14 }}>
       <T f="titre" style={{ fontSize: 28 }}>Les stats de {bebe}</T>
+      <ChoixBebe />
       {vide && <Carte><T style={{ color: C.doux }}>Les statistiques apparaîtront dès les premiers biberons, couches et dodos notés.</T></Carte>}
       {nuits >= 2 && <Carte style={{ backgroundColor: C.violetPale }}><T f="titre" style={{ fontSize: 18, color: "#4335C4" }}>Bravo, nuits complètes depuis {nuits} jours</T><T style={{ color: "#4335C4", marginTop: 2 }}>Aucun biberon noté entre 22 h et 6 h.</T></Carte>}
       <View style={{ flexDirection: "row", gap: 10 }}>

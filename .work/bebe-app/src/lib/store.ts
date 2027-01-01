@@ -10,11 +10,13 @@ const URL = "https://txvrlvcxfnylnrpdrxtt.supabase.co/rest/v1/rpc/";
 const CLE = "sb_publishable_7aA-njoU5fU2ialO0ExwQQ_REHjAEIe"; // clé publique (pas un secret), l'accès passe par l'identifiant de famille
 
 export type Ev = { id: string; kind: Kind; t: string; data: any; auteur: string; supprime?: boolean };
+export type Bebe = { id: string; prenom: string; naissance: string | null };
+export type Parrainage = { code: string; sansPubJusqu: string | null; filleuls: number; aParrain: boolean };
 export type Membre = { id: string; prenom: string; role: "parent" | "garde"; vu?: string };
 export type Profil = { famille: string; moi: Membre; bebe: string; naissance: string | null; nuitAuto: boolean };
 
-type Etat = { pret: boolean; profil: Profil | null; events: Record<string, Ev>; membres: Membre[]; enLigne: boolean };
-let etat: Etat = { pret: false, profil: null, events: {}, membres: [], enLigne: true };
+type Etat = { pret: boolean; profil: Profil | null; events: Record<string, Ev>; membres: Membre[]; enLigne: boolean; nuit: boolean; bebes: Bebe[]; bebeActif: string; parrainage: Parrainage | null };
+let etat: Etat = { pret: false, profil: null, events: {}, membres: [], enLigne: true, nuit: false, bebes: [], bebeActif: "", parrainage: null };
 const abonnes = new Set<() => void>();
 function changer(p: Partial<Etat>) { etat = { ...etat, ...p }; abonnes.forEach((f) => f()); }
 export function useStore<T>(sel: (e: Etat) => T): T {
@@ -23,8 +25,10 @@ export function useStore<T>(sel: (e: Etat) => T): T {
   return sel(etat);
 }
 export const lire = () => etat;
+export function setEcranNuit(v: boolean) { if (etat.nuit !== v) changer({ nuit: v }); }
 
-const K = { profil: "msb.profil", events: "msb.events", file: "msb.file", pull: "msb.pull", membres: "msb.membres" };
+const K = { profil: "msb.profil", events: "msb.events", file: "msb.file", pull: "msb.pull", membres: "msb.membres", bebes: "msb.bebes", actif: "msb.actif", parr: "msb.parrainage" };
+const TOUTES = () => [K.profil, K.events, K.file, K.pull, K.membres, K.bebes, K.actif, K.parr];
 let file: Ev[] = [];
 let dernierPull: string | null = null;
 
@@ -37,10 +41,12 @@ async function rpc(nom: string, corps: any) {
 
 export async function charger() {
   try {
-    const [p, e, f, d, m] = await Promise.all([K.profil, K.events, K.file, K.pull, K.membres].map((k) => AsyncStorage.getItem(k)));
+    const [p, e, f, d, m, b, a, pa] = await Promise.all([K.profil, K.events, K.file, K.pull, K.membres, K.bebes, K.actif, K.parr].map((k) => AsyncStorage.getItem(k)));
     file = f ? JSON.parse(f) : [];
     dernierPull = d || null;
-    changer({ pret: true, profil: p ? JSON.parse(p) : null, events: e ? JSON.parse(e) : {}, membres: m ? JSON.parse(m) : [] });
+    const profil: Profil | null = p ? JSON.parse(p) : null;
+    const bebes: Bebe[] = b ? JSON.parse(b) : profil ? [{ id: profil.famille, prenom: profil.bebe, naissance: profil.naissance }] : [];
+    changer({ pret: true, profil, events: e ? JSON.parse(e) : {}, membres: m ? JSON.parse(m) : [], bebes, bebeActif: a && bebes.some((x) => x.id === a) ? a : profil?.famille || "", parrainage: pa ? JSON.parse(pa) : null });
   } catch { changer({ pret: true }); }
   demarrerSync();
 }
@@ -59,6 +65,7 @@ export async function creerFamille(bebe: string, naissance: string | null, preno
   const famille = uuid();
   const moi: Membre = { id: uuid(), prenom: prenom.trim() || "Parent", role: "parent" };
   await setProfil({ famille, moi, bebe: bebe.trim(), naissance, nuitAuto: true });
+  majBebesLocal([{ id: famille, prenom: bebe.trim(), naissance }], famille);
   try { await rpc("msb_creer", { f: famille, p_bebe: bebe.trim(), p_naissance: naissance }); await rpc("msb_membre", { f: famille, p_id: moi.id, p_prenom: moi.prenom, p_role: "parent" }); } catch {}
   synchro();
 }
@@ -70,16 +77,42 @@ export async function rejoindre(famille: string, prenom: string, role: "parent" 
   const moi: Membre = { id: uuid(), prenom: prenom.trim() || (role === "garde" ? "Garde" : "Parent"), role };
   await rpc("msb_membre", { f: famille, p_id: moi.id, p_prenom: moi.prenom, p_role: role });
   await setProfil({ famille, moi, bebe: info.bebe || "", naissance: info.naissance || null, nuitAuto: true });
+  majBebesLocal(info.bebes || [{ id: famille, prenom: info.bebe || "", naissance: info.naissance || null }], famille);
   dernierPull = null; await AsyncStorage.removeItem(K.pull);
   changer({ events: {} });
   await synchro();
 }
 
-export async function majBebe(bebe: string, naissance: string | null) {
-  const p = etat.profil; if (!p) return;
-  await setProfil({ ...p, bebe, naissance });
-  try { await rpc("msb_creer", { f: p.famille, p_bebe: bebe, p_naissance: naissance }); } catch {}
+function majBebesLocal(bebes: Bebe[], actif?: string) {
+  const a = actif || etat.bebeActif;
+  const bebeActif = bebes.some((x) => x.id === a) ? a : bebes[0]?.id || "";
+  changer({ bebes, bebeActif });
+  AsyncStorage.setItem(K.bebes, JSON.stringify(bebes)).catch(() => {});
+  AsyncStorage.setItem(K.actif, bebeActif).catch(() => {});
 }
+export function choisirBebe(id: string) { majBebesLocal(etat.bebes, id); }
+export const MAX_BEBES = 6;
+// Ajoute ou modifie un bébé (jusqu'à 6 par famille). Le premier bébé a l'identifiant de la famille.
+export async function majBebe(id: string | null, prenom: string, naissance: string | null): Promise<string> {
+  const p = etat.profil; if (!p) return "";
+  const bid = id || uuid();
+  const liste = etat.bebes.some((x) => x.id === bid) ? etat.bebes.map((x) => (x.id === bid ? { id: bid, prenom, naissance } : x)) : etat.bebes.concat({ id: bid, prenom, naissance });
+  majBebesLocal(liste, id ? undefined : bid);
+  if (bid === p.famille) await setProfil({ ...p, bebe: prenom, naissance });
+  try { await rpc("msb_bebe", { f: p.famille, p_id: bid, p_prenom: prenom, p_naissance: naissance }); } catch {}
+  return bid;
+}
+export async function retirerBebe(id: string) {
+  const p = etat.profil; if (!p || id === p.famille) return;
+  majBebesLocal(etat.bebes.filter((x) => x.id !== id));
+  try { await rpc("msb_bebe_retirer", { f: p.famille, p_id: id }); } catch {}
+}
+// Parrainage : le parrain gagne 1 mois sans pub quand la famille parrainée utilise vraiment l'appli
+export async function entrerCodeParrain(code: string): Promise<string> {
+  const p = etat.profil; if (!p) return "inconnu";
+  try { const r = await rpc("msb_parrainer", { f: p.famille, p_code: code }); synchro(); return r || "erreur"; } catch { return "reseau"; }
+}
+export function sansPub() { const j = etat.parrainage?.sansPubJusqu; return !!j && new Date(j).getTime() > Date.now(); }
 export async function majPrenom(prenom: string) {
   const p = etat.profil; if (!p) return;
   const moi = { ...p.moi, prenom };
@@ -97,21 +130,21 @@ export async function retirerMembre(id: string) {
 export async function toutSupprimer() {
   const p = etat.profil;
   if (p) { try { await rpc("msb_supprimer_famille", { f: p.famille }); } catch {} }
-  await AsyncStorage.multiRemove([K.profil, K.events, K.file, K.pull, K.membres]).catch(() => {});
+  await AsyncStorage.multiRemove(TOUTES()).catch(() => {});
   file = []; dernierPull = null;
-  changer({ profil: null, events: {}, membres: [] });
+  changer({ profil: null, events: {}, membres: [], bebes: [], bebeActif: "", parrainage: null });
 }
 // Quitte la famille sur ce téléphone seulement
 export async function quitter() {
   const p = etat.profil;
   if (p) { try { await rpc("msb_retirer", { f: p.famille, p_id: p.moi.id }); } catch {} }
-  await AsyncStorage.multiRemove([K.profil, K.events, K.file, K.pull, K.membres]).catch(() => {});
+  await AsyncStorage.multiRemove(TOUTES()).catch(() => {});
   file = []; dernierPull = null;
-  changer({ profil: null, events: {}, membres: [] });
+  changer({ profil: null, events: {}, membres: [], bebes: [], bebeActif: "", parrainage: null });
 }
 
 export function ajouter(kind: Kind, data: any = {}, t?: Date): Ev {
-  const e: Ev = { id: uuid(), kind, t: (t || new Date()).toISOString(), data, auteur: etat.profil?.moi.prenom || "" };
+  const e: Ev = { id: uuid(), kind, t: (t || new Date()).toISOString(), data: { ...data, b: data?.b || etat.bebeActif || undefined }, auteur: etat.profil?.moi.prenom || "" };
   enregistrer(e);
   return e;
 }
@@ -169,6 +202,12 @@ export async function synchro() {
       AsyncStorage.setItem(K.membres, JSON.stringify(membres)).catch(() => {});
       if (!moiEncore && p.moi.role === "garde") { await quitter(); return; } // accès retiré par un parent
       if ((info.bebe || "") !== p.bebe || (info.naissance || null) !== p.naissance) await setProfil({ ...p, bebe: info.bebe || "", naissance: info.naissance || null });
+      if (info.bebes && JSON.stringify(info.bebes) !== JSON.stringify(etat.bebes)) majBebesLocal(info.bebes);
+      if (info.code) {
+        const parrainage: Parrainage = { code: info.code, sansPubJusqu: info.sans_pub_jusqu || null, filleuls: info.filleuls || 0, aParrain: !!info.a_parrain };
+        changer({ parrainage });
+        AsyncStorage.setItem(K.parr, JSON.stringify(parrainage)).catch(() => {});
+      }
     }
   } catch { changer({ enLigne: false }); }
 }
@@ -182,8 +221,10 @@ function demarrerSync() {
 }
 
 // Liste triée (plus récent d'abord), sans les éléments supprimés
-export function liste(events: Record<string, Ev>): Ev[] {
-  return Object.values(events).filter((e) => !e.supprime).sort((a, b) => (a.t < b.t ? 1 : -1));
+// Filtrée sur un bébé : les anciennes notes sans bébé appartiennent au premier bébé (identifiant de la famille)
+export function liste(events: Record<string, Ev>, bebe?: string): Ev[] {
+  const f = etat.profil?.famille;
+  return Object.values(events).filter((e) => !e.supprime && (!bebe || (e.data?.b || f) === bebe)).sort((a, b) => (a.t < b.t ? 1 : -1));
 }
 
 export function lienInvitation(role: "parent" | "garde") {

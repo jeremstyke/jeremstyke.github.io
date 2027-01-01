@@ -32,12 +32,15 @@ ACCUEIL = '''<img class="ic" src="/monsuivibebe/icone.png" alt="Icône de l'appl
 <h1>Suivre son bébé ne devrait jamais être payant</h1>
 <p>Biberons, couches, dodos, soins, médicaments et poids : tout se note en un geste, et toute la famille voit la même chose en direct. Gratuit, sans compte.</p>
 <a class="btn" href="%s">Télécharger sur l'App Store</a>
+<div class="carte" id="parr" style="display:none;background:var(--miel)"><b>Tu as été parrainé !</b><br>Installe l'appli, puis au démarrage touche « J'ai un code de parrainage » et entre le code <b id="pcode" style="font-size:22px;letter-spacing:2px"></b></div>
+<script>(function(){var c=(new URLSearchParams(location.search).get('parrain')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);if(c.length===6){document.getElementById('pcode').textContent=c;document.getElementById('parr').style.display='block'}})();</script>
 <div class="g" style="margin-top:22px">
 <div style="background:var(--peche)"><b>Un appui, c'est noté</b><br>Le biberon reprend la dernière quantité. Appui long pour les détails.</div>
 <div style="background:var(--menthe)"><b>Les deux parents synchronisés</b><br>Ce que l'un note, l'autre le voit tout de suite.</div>
 <div style="background:var(--lilas)"><b>Il fait ses nuits ?</b><br>L'appli le voit et ajuste le prochain biberon.</div>
 <div style="background:var(--ciel)"><b>Mode nounou et grands-parents</b><br>Une version très simple, avec l'essentiel à savoir.</div>
 <div style="background:var(--rose)"><b>Médicaments et vaccins</b><br>Dernière prise, dernier poids, vaccins faits. Jamais de calcul de dose.</div>
+<div style="background:var(--lilas)"><b>Jumeaux, frères et sœurs</b><br>Jusqu'à 6 bébés dans la même famille, chacun son suivi.</div>
 <div style="background:var(--miel)"><b>Courbe de poids et stats</b><br>Lait, sommeil, couches sur 7 jours, comparés à la semaine d'avant.</div>
 </div>
 <h2>Questions</h2>

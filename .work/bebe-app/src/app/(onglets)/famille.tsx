@@ -6,7 +6,8 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { IconeGenre } from "../../composants/icones";
 import { Bouton, Carte, Champ, T } from "../../composants/ui";
 import { choixPubDisponibles, ouvrirChoixPub } from "../../lib/pub";
-import { majBebe, majPrenom, quitter, retirerMembre, setNuitAuto, toutSupprimer, useStore } from "../../lib/store";
+import { entrerCodeParrain, majBebe, majPrenom, MAX_BEBES, quitter, retirerBebe, retirerMembre, sansPub, setNuitAuto, toutSupprimer, useStore } from "../../lib/store";
+import { teinteBebe } from "../../composants/bebes";
 import { C } from "../../lib/theme";
 
 const lienWeb = (f: string, r: string) => "https://jdjweb.app/monsuivibebe/rejoindre/#f=" + f + "&r=" + r;
@@ -24,21 +25,33 @@ export default function Famille() {
   const ins = useSafeAreaInsets();
   const profil = useStore((e) => e.profil)!;
   const membres = useStore((e) => e.membres);
-  const [bebe, setBebe] = useState(profil.bebe);
-  const [naiss, setNaiss] = useState(fr(profil.naissance));
+  const bebes = useStore((e) => e.bebes);
+  const parr = useStore((e) => e.parrainage);
+  const [edite, setEdite] = useState<string | null>(null); // id du bébé modifié, "nouveau" pour en ajouter un
+  const [bebe, setBebe] = useState("");
+  const [naiss, setNaiss] = useState("");
   const [prenom, setPrenom] = useState(profil.moi.prenom);
-  const change = bebe !== profil.bebe || naiss !== fr(profil.naissance) || prenom !== profil.moi.prenom;
+  const [code, setCode] = useState("");
+  const [msgCode, setMsgCode] = useState("");
+  const noms = bebes.map((b) => b.prenom || "bébé").join(" et ") || profil.bebe || "bébé";
+  const ouvrir = (id: string | null) => { const b = bebes.find((x) => x.id === id); setEdite(id || "nouveau"); setBebe(b?.prenom || ""); setNaiss(fr(b?.naissance || null)); };
+  const parrainer = () => parr && Share.share({ message: `J'utilise Mon suivi bébé pour noter les biberons, couches et dodos, c'est gratuit et on le partage à deux. Installe-le et entre mon code ${parr.code} dans Famille : https://jdjweb.app/monsuivibebe/?parrain=${parr.code}` }).catch(() => {});
+  const valider = async () => {
+    const r = await entrerCodeParrain(code);
+    setMsgCode(({ ok: "Merci ! Ton parrain gagnera 1 mois sans pub quand tu auras utilisé l'appli quelques jours.", code: "Ce code n'existe pas. Vérifie-le.", soi: "C'est ton propre code.", deja: "Tu as déjà un parrain.", trop_tard: "Le code se met dans les 7 jours après l'installation." } as any)[r] || "Pas de connexion, réessaie.");
+  };
+  const jours = parr?.sansPubJusqu ? new Date(parr.sansPubJusqu) : null;
 
   const inviter = (role: "parent" | "garde") => Share.share({ message: role === "garde"
-    ? `Tu peux noter les biberons, couches et dodos de ${profil.bebe || "bébé"} pendant que tu le gardes, avec l'appli gratuite Mon suivi bébé : ${lienWeb(profil.famille, "garde")}`
-    : `Rejoins le suivi de ${profil.bebe || "bébé"} sur Mon suivi bébé, on verra tout en direct à deux : ${lienWeb(profil.famille, "parent")}` }).catch(() => {});
+    ? `Tu peux noter les biberons, couches et dodos de ${noms} pendant que tu le gardes, avec l'appli gratuite Mon suivi bébé : ${lienWeb(profil.famille, "garde")}`
+    : `Rejoins le suivi de ${noms} sur Mon suivi bébé, on verra tout en direct à deux : ${lienWeb(profil.famille, "parent")}` }).catch(() => {});
 
   return (
     <ScrollView style={{ backgroundColor: C.fond }} contentContainerStyle={{ paddingTop: ins.top + 10, paddingHorizontal: 20, paddingBottom: 120, gap: 14 }} keyboardShouldPersistTaps="handled">
       <T f="titre" style={{ fontSize: 28 }}>Famille</T>
 
       <Carte>
-        <T f="titre" style={{ fontSize: 18, marginBottom: 4 }}>Qui suit {profil.bebe || "bébé"}</T>
+        <T f="titre" style={{ fontSize: 18, marginBottom: 4 }}>Qui suit {noms}</T>
         {membres.map((m) => (
           <View key={m.id} style={{ flexDirection: "row", alignItems: "center", paddingVertical: 10, borderTopWidth: 1, borderTopColor: "#EEF1FA" }}>
             <View style={{ flex: 1 }}><T f="gras" style={{ fontSize: 16 }}>{m.prenom}{m.id === profil.moi.id ? " (toi)" : ""}</T><T style={{ color: C.doux, fontSize: 13 }}>{m.role === "garde" ? "Garde l'enfant" : "Parent"}</T></View>
@@ -54,20 +67,51 @@ export default function Famille() {
       </Carte>
 
       <Carte>
-        <T f="titre" style={{ fontSize: 18, marginBottom: 8 }}>Bébé et toi</T>
-        <T f="gras" style={{ marginBottom: 6 }}>Prénom de bébé</T>
-        <Champ valeur={bebe} onChange={setBebe} />
-        <T f="gras" style={{ marginTop: 12, marginBottom: 6 }}>Date de naissance</T>
-        <Champ valeur={naiss} onChange={setNaiss} placeholder="JJ/MM/AAAA" clavier="numbers-and-punctuation" />
-        <T f="gras" style={{ marginTop: 12, marginBottom: 6 }}>Ton prénom</T>
-        <Champ valeur={prenom} onChange={setPrenom} />
-        {change && <Bouton titre="Enregistrer" style={{ marginTop: 14 }} onPress={async () => { await majBebe(bebe.trim(), lireDate(naiss)); if (prenom.trim() && prenom !== profil.moi.prenom) await majPrenom(prenom.trim()); }} />}
+        <T f="titre" style={{ fontSize: 18, marginBottom: 4 }}>{bebes.length > 1 ? "Les bébés" : "Bébé"}</T>
+        {bebes.map((b, i) => (
+          <View key={b.id} style={{ borderTopWidth: 1, borderTopColor: "#EEF1FA", paddingVertical: 8 }}>
+            <Pressable accessibilityRole="button" onPress={() => (edite === b.id ? setEdite(null) : ouvrir(b.id))} style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 44 }}>
+              <View style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: teinteBebe(i), alignItems: "center", justifyContent: "center" }}><T f="titre" style={{ fontSize: 16 }}>{(b.prenom || "B").slice(0, 1).toUpperCase()}</T></View>
+              <View style={{ flex: 1 }}><T f="gras" style={{ fontSize: 16 }}>{b.prenom || "Bébé"}</T><T style={{ color: C.doux, fontSize: 13 }}>{b.naissance ? "Né(e) le " + fr(b.naissance) : "Date de naissance à ajouter"}</T></View>
+              <T f="gras" style={{ color: C.violet }}>{edite === b.id ? "Fermer" : "Modifier"}</T>
+            </Pressable>
+            {edite === b.id && <FicheBebe bebe={bebe} setBebe={setBebe} naiss={naiss} setNaiss={setNaiss} enregistrer={async () => { await majBebe(b.id, bebe.trim(), lireDate(naiss)); setEdite(null); }}
+              retirer={b.id !== profil.famille && profil.moi.role === "parent" ? () => confirmer("Retirer " + (b.prenom || "ce bébé") + " ?", "Ses notes restent enregistrées mais il n'apparaîtra plus.", "Retirer", () => { retirerBebe(b.id); setEdite(null); }) : undefined} />}
+          </View>
+        ))}
+        {edite === "nouveau" && <View style={{ borderTopWidth: 1, borderTopColor: "#EEF1FA", paddingTop: 8 }}><T f="gras" style={{ fontSize: 16 }}>Nouveau bébé</T>
+          <FicheBebe bebe={bebe} setBebe={setBebe} naiss={naiss} setNaiss={setNaiss} enregistrer={async () => { if (bebe.trim()) { await majBebe(null, bebe.trim(), lireDate(naiss)); setEdite(null); } }} /></View>}
+        {profil.moi.role === "parent" && bebes.length < MAX_BEBES && edite !== "nouveau" && <Bouton titre="Ajouter un bébé" fond={C.violetPale} encre={C.violet} style={{ marginTop: 10 }} onPress={() => ouvrir(null)} />}
+        <T style={{ color: C.doux, fontSize: 13, marginTop: 8 }}>Jumeaux, frères et sœurs : jusqu'à {MAX_BEBES} bébés. Choisis le bébé en haut de l'accueil, chaque note est rangée au bon endroit.</T>
       </Carte>
+
+      <Carte>
+        <T f="titre" style={{ fontSize: 18, marginBottom: 8 }}>Toi</T>
+        <T f="gras" style={{ marginBottom: 6 }}>Ton prénom</T>
+        <Champ valeur={prenom} onChange={setPrenom} />
+        {prenom.trim() !== profil.moi.prenom && !!prenom.trim() && <Bouton titre="Enregistrer" style={{ marginTop: 14 }} onPress={() => majPrenom(prenom.trim())} />}
+      </Carte>
+
+      {profil.moi.role === "parent" && parr && <Carte style={{ backgroundColor: C.jaune }}>
+        <T f="titre" style={{ fontSize: 18, marginBottom: 4 }}>1 mois sans pub, offert</T>
+        <T style={{ marginBottom: 10 }}>Fais découvrir l'appli à d'autres parents. Dès qu'une famille l'utilise pour de vrai, tu gagnes 1 mois sans publicité. Ça se cumule.</T>
+        <View style={{ backgroundColor: C.blanc, borderRadius: 16, padding: 12, alignItems: "center", marginBottom: 10 }}><T style={{ color: C.doux, fontSize: 13 }}>Ton code</T><T f="titre" style={{ fontSize: 26, letterSpacing: 3 }} selectable>{parr.code}</T></View>
+        <Bouton titre="Inviter une famille" fond={C.encre} onPress={parrainer} />
+        {(parr.filleuls > 0 || sansPub()) && <T f="gras" style={{ marginTop: 10, color: C.jauneEncre }}>{parr.filleuls > 0 ? parr.filleuls + (parr.filleuls > 1 ? " familles parrainées" : " famille parrainée") + ". " : ""}{sansPub() && jours ? "Sans pub jusqu'au " + jours.toLocaleDateString("fr-FR") + "." : ""}</T>}
+        {!parr.aParrain && <View style={{ marginTop: 14 }}>
+          <T f="gras" style={{ marginBottom: 6 }}>On t'a donné un code ?</T>
+          <View style={{ flexDirection: "row", gap: 8, alignItems: "center" }}>
+            <View style={{ flex: 1 }}><Champ valeur={code} onChange={(v: string) => setCode(v.toUpperCase())} placeholder="Code de parrainage" /></View>
+            <Bouton titre="Valider" desactive={code.trim().length < 6} onPress={valider} />
+          </View>
+          {!!msgCode && <T style={{ marginTop: 6, fontSize: 13 }}>{msgCode}</T>}
+        </View>}
+      </Carte>}
 
       <Carte>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
           <IconeGenre k="nuit" c={C.violet} />
-          <View style={{ flex: 1 }}><T f="gras" style={{ fontSize: 16 }}>Mode nuit automatique</T><T style={{ color: C.doux, fontSize: 13 }}>De 21 h à 7 h : écran sombre et rouge, gros boutons.</T></View>
+          <View style={{ flex: 1 }}><T f="gras" style={{ fontSize: 16 }}>Mode nuit automatique</T><T style={{ color: C.doux, fontSize: 13 }}>De 21 h à 7 h : écran sombre et doux, gros boutons.</T></View>
           <Switch value={profil.nuitAuto} onValueChange={setNuitAuto} trackColor={{ true: C.violet }} />
         </View>
       </Carte>
@@ -77,9 +121,22 @@ export default function Famille() {
         {choixPubDisponibles() && <Pressable onPress={ouvrirChoixPub} style={{ minHeight: 44, justifyContent: "center" }}><T f="gras" style={{ color: C.violet }}>Mes choix sur la publicité</T></Pressable>}
         <Pressable onPress={() => Linking.openURL("mailto:contact@qrcodegratuit.org?subject=Mon%20suivi%20b%C3%A9b%C3%A9")} style={{ minHeight: 44, justifyContent: "center" }}><T f="gras" style={{ color: C.violet }}>Une idée, un souci ? Écris-nous</T></Pressable>
         <Pressable onPress={() => confirmer("Quitter ce suivi ?", "Le suivi reste pour les autres membres. Tu pourras le rejoindre avec une nouvelle invitation.", "Quitter", () => quitter())} style={{ minHeight: 44, justifyContent: "center" }}><T f="gras" style={{ color: C.rouge }}>Quitter ce suivi sur ce téléphone</T></Pressable>
-        {profil.moi.role === "parent" && <Pressable onPress={() => confirmer("Tout supprimer ?", "Toutes les données de " + (profil.bebe || "bébé") + " seront effacées pour toute la famille. C'est définitif.", "Tout supprimer", () => toutSupprimer())} style={{ minHeight: 44, justifyContent: "center" }}><T f="gras" style={{ color: C.rouge }}>Supprimer toutes les données</T></Pressable>}
+        {profil.moi.role === "parent" && <Pressable onPress={() => confirmer("Tout supprimer ?", "Toutes les données de " + noms + " seront effacées pour toute la famille. C'est définitif.", "Tout supprimer", () => toutSupprimer())} style={{ minHeight: 44, justifyContent: "center" }}><T f="gras" style={{ color: C.rouge }}>Supprimer toutes les données</T></Pressable>}
       </Carte>
       <T style={{ color: C.doux, fontSize: 12, textAlign: "center" }}>Mon suivi bébé : suivre son bébé ne devrait jamais être payant.</T>
     </ScrollView>
+  );
+}
+
+function FicheBebe({ bebe, setBebe, naiss, setNaiss, enregistrer, retirer }: { bebe: string; setBebe: (v: string) => void; naiss: string; setNaiss: (v: string) => void; enregistrer: () => void; retirer?: () => void }) {
+  return (
+    <View style={{ paddingTop: 6 }}>
+      <T f="gras" style={{ marginBottom: 6 }}>Prénom</T>
+      <Champ valeur={bebe} onChange={setBebe} />
+      <T f="gras" style={{ marginTop: 12, marginBottom: 6 }}>Date de naissance</T>
+      <Champ valeur={naiss} onChange={setNaiss} placeholder="JJ/MM/AAAA" clavier="numbers-and-punctuation" />
+      <Bouton titre="Enregistrer" style={{ marginTop: 12 }} desactive={!bebe.trim()} onPress={enregistrer} />
+      {retirer && <Pressable accessibilityRole="button" onPress={retirer} style={{ minHeight: 44, justifyContent: "center", alignItems: "center" }}><T f="gras" style={{ color: C.rouge }}>Retirer ce bébé</T></Pressable>}
+    </View>
   );
 }

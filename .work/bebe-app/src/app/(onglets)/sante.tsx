@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Circle, Path } from "react-native-svg";
+import { ChoixBebe, useBebe } from "../../composants/bebes";
 import { IconeGenre } from "../../composants/icones";
 import { Carte, T } from "../../composants/ui";
 import { heure, ilYa, texte } from "../../lib/calc";
@@ -37,7 +38,9 @@ function Courbe({ pts }: { pts: { t: number; v: number }[] }) {
 export default function Sante() {
   const ins = useSafeAreaInsets();
   const events = useStore((e) => e.events);
-  const ev = useMemo(() => liste(events), [events]);
+  const bebeActif = useStore((e) => e.bebeActif);
+  const ev = useMemo(() => liste(events, bebeActif), [events, bebeActif]);
+  const bb = useBebe();
   const meds = ev.filter((e) => e.kind === "med");
   const parMed: Record<string, typeof meds[0]> = {};
   for (const m of meds) { const n = (m.data?.nom || "Médicament").trim(); if (!parMed[n]) parMed[n] = m; }
@@ -46,7 +49,8 @@ export default function Sante() {
   const vaccins = ev.filter((e) => e.kind === "vaccin");
   return (
     <ScrollView style={{ backgroundColor: C.fond }} contentContainerStyle={{ paddingTop: ins.top + 10, paddingHorizontal: 20, paddingBottom: 120, gap: 14 }}>
-      <T f="titre" style={{ fontSize: 28 }}>Santé</T>
+      <T f="titre" style={{ fontSize: 28 }}>Santé{bb.nb > 1 ? " de " + bb.prenom : ""}</T>
+      <ChoixBebe />
 
       <Carte>
         <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}><T f="titre" style={{ fontSize: 18 }}>Médicaments</T><Ajouter k="med" titre="Noter" /></View>

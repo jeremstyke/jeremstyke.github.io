@@ -5,7 +5,7 @@ import { KeyboardAvoidingView, Platform, Pressable, ScrollView, View } from "rea
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Nuage } from "../composants/icones";
 import { Bouton, Champ, T } from "../composants/ui";
-import { creerFamille } from "../lib/store";
+import { creerFamille, entrerCodeParrain } from "../lib/store";
 import { C } from "../lib/theme";
 
 // Date tapée en JJ/MM/AAAA -> AAAA-MM-JJ
@@ -23,6 +23,8 @@ export default function Bienvenue() {
   const [naiss, setNaiss] = useState("");
   const [prenom, setPrenom] = useState("");
   const [encours, setEncours] = useState(false);
+  const [code, setCode] = useState("");
+  const [voirCode, setVoirCode] = useState(false);
   const dateOk = !naiss.trim() || !!lireDate(naiss);
   const ok = bebe.trim().length > 0 && dateOk;
   return (
@@ -39,10 +41,18 @@ export default function Bienvenue() {
         {!dateOk && <T style={{ color: C.rouge, marginTop: 4 }}>Écris la date comme ceci : 14/09/2026</T>}
         <T f="gras" style={{ marginTop: 16, marginBottom: 6 }}>Ton prénom</T>
         <Champ valeur={prenom} onChange={setPrenom} placeholder="Pour savoir qui a noté quoi" />
+        <T style={{ color: C.doux, fontSize: 13, marginTop: 10 }}>Jumeaux ou plusieurs enfants ? Tu pourras ajouter les autres bébés ensuite, dans Famille.</T>
+        {voirCode ? (<>
+          <T f="gras" style={{ marginTop: 16, marginBottom: 6 }}>Code de parrainage</T>
+          <Champ valeur={code} onChange={(v: string) => setCode(v.toUpperCase())} placeholder="Ex. K7PM2Q" />
+        </>) : (
+          <Pressable accessibilityRole="button" onPress={() => setVoirCode(true)} style={{ marginTop: 8, minHeight: 44, justifyContent: "center" }}><T f="gras" style={{ color: C.violet }}>J'ai un code de parrainage</T></Pressable>
+        )}
 
         <Bouton titre={encours ? "Un instant..." : "Commencer"} desactive={!ok || encours} style={{ marginTop: 26 }} onPress={async () => {
           setEncours(true);
           await creerFamille(bebe, lireDate(naiss), prenom);
+          if (code.trim().length >= 6) await entrerCodeParrain(code.trim());
           router.replace("/");
         }} />
         <Pressable accessibilityRole="button" onPress={() => router.push("/rejoindre")} style={{ marginTop: 18, minHeight: 48, alignItems: "center", justifyContent: "center" }}>

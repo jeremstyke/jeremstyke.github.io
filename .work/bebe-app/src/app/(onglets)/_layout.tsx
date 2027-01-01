@@ -6,6 +6,7 @@ import { C, F } from "../../lib/theme";
 
 export default function Onglets() {
   const garde = useStore((e) => e.profil?.moi.role === "garde");
+  const nuit = useStore((e) => e.nuit);
   const icone = (nom: any) => ({ focused }: { focused: boolean }) => (
     <View style={{ width: 52, height: 34, borderRadius: 17, alignItems: "center", justifyContent: "center", backgroundColor: focused ? C.violetPale : "transparent" }}><IconeOnglet nom={nom} /></View>
   );
@@ -13,7 +14,7 @@ export default function Onglets() {
     <Tabs screenOptions={{
       headerShown: false, tabBarActiveTintColor: C.violet, tabBarInactiveTintColor: C.doux,
       tabBarLabelStyle: { fontFamily: F.gras, fontSize: 12 },
-      tabBarStyle: garde ? { display: "none" } : { borderTopWidth: 0, borderTopLeftRadius: 26, borderTopRightRadius: 26, height: 88, paddingTop: 8, position: "absolute", shadowColor: "#26244A", shadowOpacity: 0.07, shadowRadius: 14, elevation: 8 },
+      tabBarStyle: garde || nuit ? { display: "none" } : { borderTopWidth: 0, borderTopLeftRadius: 26, borderTopRightRadius: 26, height: 88, paddingTop: 8, position: "absolute", shadowColor: "#26244A", shadowOpacity: 0.07, shadowRadius: 14, elevation: 8 },
     }}>
       <Tabs.Screen name="index" options={{ title: "Accueil", tabBarIcon: icone("accueil") }} />
       <Tabs.Screen name="stats" options={{ title: "Stats", tabBarIcon: icone("stats"), href: garde ? null : undefined }} />
