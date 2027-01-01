@@ -11,5 +11,7 @@ for l in vl["data"]:
         if se["attributes"]["screenshotDisplayType"] != "APP_IPHONE_67": continue
         s, sh = req("GET", f"/v1/appScreenshotSets/{se['id']}/appScreenshots", quiet=True)
         for i, x in enumerate(sh["data"]):
-            u = x["attributes"]["imageAsset"]["templateUrl"].replace("{w}", "300").replace("{h}", "650").replace("{f}", "jpg")
-            print("IMG%d %s" % (i + 1, base64.b64encode(requests.get(u, timeout=30).content).decode()))
+            u = x["attributes"]["imageAsset"]["templateUrl"].replace("{w}", "230").replace("{h}", "500").replace("{f}", "jpg")
+            b = base64.b64encode(requests.get(u, timeout=30).content).decode()
+            print("LEN", i + 1, len(b), u[:60], flush=True)
+            for k in range(0, len(b), 3000): print("IMG%d:%03d:%s" % (i + 1, k // 3000, b[k:k + 3000]), flush=True)
