@@ -206,7 +206,7 @@ def main(dest):
     for f in glob.glob(os.path.join(dest, '**', '*.html'), recursive=True):
         t = open(f, encoding='utf-8').read(); t0 = t
         t = t.replace('https://jeremstyke.github.io/apps/', HOST + '/apps/').replace('https://jeremstyke.github.io/sites/favicon.ico', HOST + '/favicon.ico')
-        t = t.replace('<a class="brand" href="/">Jeremstyke</a>', marque).replace('Jeremstyke Apps', 'JDJWeb')
+        t = re.sub(r'<a class="brand" href="[^"]*">Jeremstyke</a>', marque, t).replace('Jeremstyke Apps', 'JDJWeb')
         if t != t0: open(f, 'w', encoding='utf-8').write(t); nfix += 1
     print('liens jeremstyke.github.io remplacés :', nfix, 'pages')
     open(os.path.join(dest, 'CNAME'), 'w').write('jdjweb.app\n')
