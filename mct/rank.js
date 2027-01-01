@@ -3,32 +3,32 @@
 // A card at the top of the Leaders tab opens them. Data from the Supabase function mct-ton (action 'ranks').
 (() => {
   const TX = {
-    id: { t: 'Kontes minggu ini', pl: '📈 Keuntungan', rf: '👥 Pengundang', dg: '💎 Pengetuk', ends: 'Berakhir dalam', prizes: 'Hadiah Senin dalam TON asli', you: 'kamu', rank: 'Peringkatmu',
+    id: { t: 'Peringkat minggu ini', pl: '📈 Keuntungan', rf: '👥 Pengundang', dg: '💎 Pengetuk', ends: 'Berakhir dalam', prizes: 'Hadiah Senin dalam uang game', you: 'kamu', rank: 'Peringkatmu',
       nobody: 'Belum ada: ambil posisi teratas!', err: 'Masalah koneksi, coba lagi.', close: 'Tutup',
       plx: 'Total keuntungan trading terbaik sejak Senin (untung dikurangi rugi). Hanya trading yang dihitung, bukan bonus, tambang atau stars. Minimal 3 transaksi.', plme: (g, n) => 'Minggumu: ' + g + ' · ' + n + ' transaksi',
       rfx: 'Paling banyak teman yang benar-benar bermain (3 hari berbeda).', rfb: '👥 Undang temanku', dgx: 'Paling banyak ketukan berlian minggu ini.', dgb: '💎 Ketuk berlian', plb: '🪙 Ke pasar',
       u: { pl: '', rf: 'teman', dg: 'ketukan' } },
-    fa: { t: 'مسابقه‌های هفته', pl: '📈 سود', rf: '👥 دعوت‌کننده', dg: '💎 ضربه‌زن', ends: 'پایان تا', prizes: 'جوایز دوشنبه با TON واقعی', you: 'تو', rank: 'رتبه تو',
+    fa: { t: 'رتبه‌بندی هفته', pl: '📈 سود', rf: '👥 دعوت‌کننده', dg: '💎 ضربه‌زن', ends: 'پایان تا', prizes: 'جوایز دوشنبه با پول بازی', you: 'تو', rank: 'رتبه تو',
       nobody: 'هنوز کسی نیست: اول شو!', err: 'مشکل اتصال، دوباره امتحان کن.', close: 'بستن',
       plx: 'بیشترین سود کل معاملات از دوشنبه (سود منهای زیان). فقط معامله حساب می‌شود، نه جایزه، استخراج یا ستاره. حداقل 3 معامله.', plme: (g, n) => 'هفته تو: ' + g + ' · ' + n + ' معامله',
       rfx: 'بیشترین دوستانی که واقعاً بازی می‌کنند (3 روز مختلف).', rfb: '👥 دعوت از دوستانم', dgx: 'بیشترین ضربه روی الماس در این هفته.', dgb: '💎 ضربه به الماس', plb: '🪙 رفتن به بازار',
       u: { pl: '', rf: 'دوست', dg: 'ضربه' } },
-    ru: { t: 'Конкурсы недели', pl: '📈 Прибыль', rf: '👥 Реферер', dg: '💎 Тапер', ends: 'До конца', prizes: 'Призы в понедельник в настоящих TON', you: 'ты', rank: 'Твоё место',
+    ru: { t: 'Рейтинг недели', pl: '📈 Прибыль', rf: '👥 Реферер', dg: '💎 Тапер', ends: 'До конца', prizes: 'Призы в понедельник в игровых деньгах', you: 'ты', rank: 'Твоё место',
       nobody: 'Пока никого: займи первое место!', err: 'Проблема с соединением, попробуй ещё раз.', close: 'Закрыть',
       plx: 'Лучший общий торговый результат с понедельника (прибыль минус убытки). Считается только торговля, не бонусы, майнинг или звёзды. Минимум 3 сделки.', plme: (g, n) => 'Твоя неделя: ' + g + ' · ' + n + ' сделок',
       rfx: 'Больше всего друзей, которые реально играют (3 разных дня).', rfb: '👥 Пригласить друзей', dgx: 'Больше всего нажатий на алмаз за неделю.', dgb: '💎 Нажимать на алмаз', plb: '🪙 На рынок',
       u: { pl: '', rf: 'друзей', dg: 'нажатий' } },
-    en: { t: 'Contests of the week', pl: '📈 Gains', rf: '👥 Sponsor', dg: '💎 Tapper', ends: 'Ends in', prizes: 'Monday prizes in real TON', you: 'you', rank: 'Your rank',
+    en: { t: 'Ranking of the week', pl: '📈 Profit', rf: '👥 Sponsor', dg: '💎 Tapper', ends: 'Ends in', prizes: 'Monday prizes in game cash', you: 'you', rank: 'Your rank',
       nobody: 'Nobody yet: take the lead!', err: 'Connection problem, try again.', close: 'Close',
       plx: 'The best total trading gain since Monday (gains minus losses). Only trading counts, not bonuses, mining or stars. At least 3 trades.', plme: (g, n) => 'Your week: ' + g + ' · ' + n + ' trades',
       rfx: 'The most friends who really play (3 different days).', rfb: '👥 Invite my friends', dgx: 'The most taps on the diamond this week.', dgb: '💎 Tap the diamond', plb: '🪙 Go to the market',
       u: { pl: '', rf: 'friends', dg: 'taps' } },
-    fr: { t: 'Concours de la semaine', pl: '📈 Gains', rf: '👥 Parrain', dg: '💎 Tapeur', ends: 'Fin dans', prizes: 'Gains du lundi en vrais TON', you: 'toi', rank: 'Ton rang',
+    fr: { t: 'Classement de la semaine', pl: '📈 Bénéfice', rf: '👥 Parrain', dg: '💎 Tapeur', ends: 'Fin dans', prizes: 'Gains du lundi en argent du jeu', you: 'toi', rank: 'Ton rang',
       nobody: 'Personne pour l\'instant : prends la tête !', err: 'Problème de connexion, réessaie.', close: 'Fermer',
       plx: 'Le meilleur gain total en trading depuis lundi (gains moins pertes). Seul le trading compte, pas les bonus, le minage ou les étoiles. Au moins 3 trades.', plme: (g, n) => 'Ta semaine : ' + g + ' · ' + n + ' trades',
       rfx: 'Le plus d\'amis qui jouent vraiment (3 jours différents).', rfb: '👥 Inviter mes amis', dgx: 'Le plus de tapes sur le diamant cette semaine.', dgb: '💎 Taper le diamant', plb: '🪙 Aller au marché',
       u: { pl: '', rf: 'amis', dg: 'tapes' } },
-    ar: { t: 'مسابقات الأسبوع', pl: '📈 الأرباح', rf: '👥 داعٍ', dg: '💎 ضاغط', ends: 'تنتهي خلال', prizes: 'جوائز يوم الاثنين بعملة TON حقيقية', you: 'أنت', rank: 'ترتيبك',
+    ar: { t: 'ترتيب الأسبوع', pl: '📈 الأرباح', rf: '👥 داعٍ', dg: '💎 ضاغط', ends: 'تنتهي خلال', prizes: 'جوائز يوم الاثنين بنقود اللعبة', you: 'أنت', rank: 'ترتيبك',
       nobody: 'لا أحد بعد: تصدّر الترتيب!', err: 'مشكلة في الاتصال، حاول مرة أخرى.', close: 'إغلاق',
       plx: 'أفضل ربح إجمالي من التداول منذ الاثنين (الأرباح ناقص الخسائر). التداول فقط يُحتسب (لا المكافآت ولا التعدين ولا النجوم). 3 صفقات على الأقل.', plme: (g, n) => 'أسبوعك: ' + g + ' · ' + n + ' صفقات',
       rfx: 'أكثر عدد من الأصدقاء الذين يلعبون فعلًا (3 أيام مختلفة).', rfb: '👥 ادعُ أصدقائي', dgx: 'أكثر عدد من الضغطات على الماسة هذا الأسبوع.', dgb: '💎 اضغط على الماسة', plb: '🪙 إلى السوق',
@@ -55,12 +55,16 @@
   document.head.appendChild(st);
 
   // 16 oct 2026 (Jeremy): no button at the top: a "contests of the week" card at the top of the Leaders tab opens the three contests
+  // 1er janv. 2027 (Jeremy) : plus de TON à gagner ; la carte annonce le classement du meilleur bénéfice de la semaine sur les memecoins
   const CARD = {
-    id: { t: '🏆 Kontes minggu ini', x: '3 kontes, TON asli untuk dimenangkan setiap Senin', b: 'Lihat' },
-    fa: { t: '🏆 مسابقه‌های هفته', x: '3 مسابقه، هر دوشنبه TON واقعی ببر', b: 'دیدن' }, ru: { t: '🏆 Конкурсы недели', x: '3 конкурса, настоящие TON каждый понедельник', b: 'Смотреть' }, en: { t: '🏆 Contests of the week', x: '3 contests, real TON to win every Monday', b: 'See' },
-    fr: { t: '🏆 Concours de la semaine', x: '3 concours, de vrais TON à gagner chaque lundi', b: 'Voir' },
-    ar: { t: '🏆 مسابقات الأسبوع', x: '3 مسابقات، عملات TON حقيقية كل يوم اثنين', b: 'عرض' },
+    id: { t: '📈 Untung terbaik minggu ini', x: 'Trader memecoin terbaik sejak Senin, hadiah uang game', b: 'Lihat' },
+    fa: { t: '📈 بیشترین سود هفته', x: 'بهترین معامله‌گران میم‌کوین از دوشنبه، جایزه با پول بازی', b: 'دیدن' },
+    ru: { t: '📈 Лучшая прибыль недели', x: 'Лучшие трейдеры мемкоинов с понедельника, призы в игровых деньгах', b: 'Смотреть' },
+    en: { t: '📈 Best profit of the week', x: 'Top memecoin traders since Monday, game cash prizes', b: 'See' },
+    fr: { t: '📈 Meilleur bénéfice de la semaine', x: 'Les meilleurs traders de memecoins depuis lundi, avec de l\'argent du jeu à gagner', b: 'Voir' },
+    ar: { t: '📈 أفضل ربح هذا الأسبوع', x: 'أفضل متداولي الميم كوين منذ الاثنين، جوائز بنقود اللعبة', b: 'عرض' },
   };
+
   function card() {
     const v = document.getElementById('view'); if (!v) return;
     let lb = false; try { lb = VIEW === 'leaders'; } catch (e) {}
@@ -69,7 +73,7 @@
     const C = CARD[lg()] || CARD.en;
     const d = document.createElement('button'); d.id = 'rkcard'; d.type = 'button';
     d.style.cssText = 'display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--gold,#ffd43b);background:linear-gradient(135deg,rgba(255,212,59,.18),rgba(255,212,59,.04));border-radius:16px;padding:12px 14px;margin:0 0 12px;color:inherit';
-    d.innerHTML = '<span style="font-size:30px;line-height:1">💰</span><span style="flex:1"><b style="display:block">' + ec(C.t) + '</b><small style="opacity:.8">' + ec(C.x) + '</small></span><span style="background:var(--gold,#ffd43b);color:#1a1200;font-weight:800;border-radius:10px;padding:6px 12px">' + ec(C.b) + '</span>';
+    d.innerHTML = '<span style="font-size:30px;line-height:1">🏆</span><span style="flex:1"><b style="display:block">' + ec(C.t) + '</b><small style="opacity:.8">' + ec(C.x) + '</small></span><span style="background:var(--gold,#ffd43b);color:#1a1200;font-weight:800;border-radius:10px;padding:6px 12px">' + ec(C.b) + '</span>';
     d.onclick = () => { hp(); show(); };
     h.insertAdjacentElement('afterend', d);
   }
