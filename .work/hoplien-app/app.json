@@ -10,7 +10,7 @@
     "splash": {
       "image": "./assets/splash.png",
       "resizeMode": "contain",
-      "backgroundColor": "#2F4BFF"
+      "backgroundColor": "#2A3BF5"
     },
     "ios": {
       "bundleIdentifier": "com.hopl.app",
