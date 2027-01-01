@@ -17,3 +17,7 @@ for page in ["https://jdjweb.app/", "https://jdjweb.app/en/"]:
         s, f, body = get(h)
         js = re.search(r"location\.replace\('([^']+)", body)
         print("LIEN", s, h, "->", f, ("JS->" + js.group(1)) if js else "")
+for u in ["https://jetboxmail.com/", "https://jetboxmail.com/privacy/", "https://jetboxmail.com/support/", "https://jetboxmail.com/terms/"]:
+    s, f, body = get(u)
+    js = re.search(r"location\.replace\(['\"]([^'\"]+)", body)
+    print("EXT", s, u, "->", f, ("JS->" + js.group(1)) if js else "", body[:80].replace("\n", " ") if s != 200 else "")
