@@ -213,6 +213,7 @@ def main(dest):
     open(os.path.join(dest, '.nojekyll'), 'w').write('')
     shutil.copy('ads.txt', os.path.join(dest, 'ads.txt'))
     shutil.copy('app-ads.txt', os.path.join(dest, 'app-ads.txt'))   # AdMob des applis (29 déc 2026 : site des applis sur jdjweb.app)
+    import msb; msb.mini_site(dest)   # 1er janv. 2027 : mini-site de l'appli Mon suivi bébé
     import stats_prive   # page privée jdjweb.app/stats/ (28 déc 2026)
     stats_prive.ecrire(dest)
     import seo   # 28 déc 2026 : hreflang et données structurées de l'accueil, llms.txt pour les IA
