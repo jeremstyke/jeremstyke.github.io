@@ -39,7 +39,7 @@ export default function Liens() {
             <Carte style={{ marginBottom: 22 }}>
               <View style={s.chart}>
                 {d.map((x) => x.n ? <LinearGradient key={x.d} colors={[DEG[2], DEG[0]]} style={{ flex: 1, height: Math.max(4, (x.n / max) * 70), borderRadius: 4 }} />
-                  : <View key={x.d} style={{ flex: 1, height: 4, borderRadius: 2, backgroundColor: "rgba(255,255,255,0.10)" }} />)}
+                  : <View key={x.d} style={{ flex: 1, height: 4, borderRadius: 2, backgroundColor: "rgba(14,17,48,0.06)" }} />)}
               </View>
             </Carte>
           )}

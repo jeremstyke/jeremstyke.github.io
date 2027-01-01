@@ -5,7 +5,7 @@ import { C } from "../lib/theme";
 export default function Layout() {
   return (
     <>
-      <StatusBar style="light" />
+      <StatusBar style="dark" />
       <Stack screenOptions={{ headerStyle: { backgroundColor: C.fond }, headerTintColor: C.texte, headerTitleStyle: { fontWeight: "700" }, contentStyle: { backgroundColor: C.fond }, headerShadowVisible: false, headerBackTitle: "" }}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="connexion" options={{ title: "", presentation: "modal" }} />

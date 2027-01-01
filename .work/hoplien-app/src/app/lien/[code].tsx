@@ -48,7 +48,7 @@ export default function LienPage() {
         <View style={s.chart}>
           {d.map((x, i) => x.n ? (
             <LinearGradient key={x.d} colors={[DEG[2], DEG[0]]} style={{ flex: 1, height: Math.max(4, (x.n / max) * 130), borderRadius: 4 }} />
-          ) : <View key={x.d} style={{ flex: 1, height: 4, borderRadius: 2, backgroundColor: i === d.length - 1 ? C.doux : "rgba(255,255,255,0.10)" }} />)}
+          ) : <View key={x.d} style={{ flex: 1, height: 4, borderRadius: 2, backgroundColor: i === d.length - 1 ? C.doux : "rgba(14,17,48,0.06)" }} />)}
         </View>
         <View style={s.axis}><Text style={s.ax}>{new Date(d[0].d).toLocaleDateString(LOCALE, { day: "numeric", month: "short" })}</Text><Text style={s.ax}>{t.today}</Text></View>
         <View style={s.sep} />
@@ -64,7 +64,7 @@ const s = StyleSheet.create({
   big: { fontSize: 28, fontWeight: "800", color: C.texte, letterSpacing: -0.6 },
   dest: { fontSize: 14, color: C.doux, marginTop: 6, lineHeight: 19 },
   row: { flexDirection: "row", gap: 10, marginTop: 18 },
-  act: { flex: 1, minHeight: 48, borderRadius: 14, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(255,255,255,0.08)" },
+  act: { flex: 1, minHeight: 48, borderRadius: 14, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(14,17,48,0.06)" },
   actT: { fontSize: 16, fontWeight: "800", color: C.texte },
   stats: { flexDirection: "row", gap: 10, marginVertical: 16 },
   tile: { flex: 1, backgroundColor: C.surface, borderRadius: 20, paddingVertical: 16, paddingHorizontal: 14, borderWidth: 1, borderColor: C.ligne },

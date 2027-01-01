@@ -35,7 +35,7 @@ const u = StyleSheet.create({
   gT: { color: "#fff", fontSize: 17, fontWeight: "800", letterSpacing: 0.2 },
   b: { minHeight: 52, borderRadius: 16, backgroundColor: C.surface, borderWidth: 1, borderColor: C.ligne, alignItems: "center", justifyContent: "center", paddingHorizontal: 16 },
   bT: { color: C.texte, fontSize: 16, fontWeight: "700" },
-  c: { backgroundColor: C.surface, borderRadius: 22, padding: 18, borderWidth: 1, borderColor: C.ligne },
+  c: { backgroundColor: C.surface, borderRadius: 22, padding: 18, borderWidth: 1, borderColor: C.ligne, shadowColor: "#1B1F5C", shadowOpacity: 0.07, shadowRadius: 14, shadowOffset: { width: 0, height: 6 } },
 });
 
 // Ligne d'un lien dans une liste : initiale du site, lien court, site, clics et petites barres sur 14 jours.
@@ -47,7 +47,7 @@ export function Barres({ j, h = 16 }: { j: Record<string, number>; h?: number })
   const d = jours(j, 14), max = Math.max(1, ...d.map((x) => x.n));
   return (
     <View style={{ flexDirection: "row", alignItems: "flex-end", height: h, gap: 2 }}>
-      {d.map((x) => <View key={x.d} style={{ width: 3, height: Math.max(2, (x.n / max) * h), borderRadius: 2, backgroundColor: x.n ? C.cyan : "rgba(255,255,255,0.12)" }} />)}
+      {d.map((x) => <View key={x.d} style={{ width: 3, height: Math.max(2, (x.n / max) * h), borderRadius: 2, backgroundColor: x.n ? C.cyan : "rgba(14,17,48,0.06)" }} />)}
     </View>
   );
 }
@@ -67,9 +67,9 @@ export function LienItem({ item, marge = 20 }: { item: Lien; marge?: number }) {
   );
 }
 const li = StyleSheet.create({
-  item: { flexDirection: "row", alignItems: "center", backgroundColor: C.surface, marginBottom: 10, padding: 14, borderRadius: 20, borderWidth: 1, borderColor: C.ligne, gap: 12 },
-  ic: { width: 40, height: 40, borderRadius: 12, backgroundColor: "rgba(61,107,255,0.16)", alignItems: "center", justifyContent: "center" },
-  icT: { color: "#8FA8FF", fontSize: 17, fontWeight: "800" },
+  item: { flexDirection: "row", alignItems: "center", backgroundColor: C.surface, marginBottom: 10, padding: 14, borderRadius: 20, borderWidth: 1, borderColor: C.ligne, gap: 12, shadowColor: "#1B1F5C", shadowOpacity: 0.07, shadowRadius: 14, shadowOffset: { width: 0, height: 6 } },
+  ic: { width: 40, height: 40, borderRadius: 12, backgroundColor: "rgba(61,107,255,0.10)", alignItems: "center", justifyContent: "center" },
+  icT: { color: "#3D4BFF", fontSize: 17, fontWeight: "800" },
   iL: { fontSize: 16, fontWeight: "700", color: C.texte }, iU: { fontSize: 13, color: C.doux, marginTop: 3 },
   iN: { fontSize: 17, fontWeight: "800", color: C.texte, marginBottom: 4 },
 });

@@ -52,5 +52,5 @@ const s = StyleSheet.create({
   sub: { fontSize: 15, color: C.doux, lineHeight: 22, marginTop: 8, marginBottom: 22 },
   in: { backgroundColor: C.surface, borderRadius: 18, minHeight: 58, paddingHorizontal: 16, fontSize: 17, color: C.texte, borderWidth: 1, borderColor: C.ligne },
   err: { color: C.rouge, fontSize: 14, marginTop: 10, fontWeight: "600" },
-  lk: { color: "#8FA8FF", fontSize: 15, fontWeight: "700" },
+  lk: { color: "#3D4BFF", fontSize: 15, fontWeight: "700" },
 });

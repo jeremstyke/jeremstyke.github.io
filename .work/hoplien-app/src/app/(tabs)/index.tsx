@@ -39,7 +39,7 @@ export default function Accueil() {
 
   const tete = (
     <View>
-      <LinearGradient colors={["rgba(74,60,255,0.35)", "rgba(7,9,25,0)"]} style={[s.halo, { height: 320 + ins.top }]} pointerEvents="none" />
+      <LinearGradient colors={["rgba(74,60,255,0.13)", "rgba(245,246,251,0)"]} style={[s.halo, { height: 320 + ins.top }]} pointerEvents="none" />
       <View style={[s.top, { paddingTop: ins.top + 10 }]}>
         <View style={s.brand}>
           <Image source={require("../../../assets/logo.png")} style={s.logo} />
@@ -116,25 +116,25 @@ const s = StyleSheet.create({
   brand: { flexDirection: "row", alignItems: "center", gap: 10 },
   logo: { width: 34, height: 34, borderRadius: 9 },
   brandT: { color: C.texte, fontSize: 22, fontWeight: "800", letterSpacing: -0.5 },
-  pill: { minHeight: 38, minWidth: 38, borderRadius: 19, paddingHorizontal: 14, backgroundColor: "rgba(255,255,255,0.08)", borderWidth: 1, borderColor: C.ligne, alignItems: "center", justifyContent: "center" },
+  pill: { minHeight: 38, minWidth: 38, borderRadius: 19, paddingHorizontal: 14, backgroundColor: "rgba(14,17,48,0.06)", borderWidth: 1, borderColor: C.ligne, alignItems: "center", justifyContent: "center" },
   pillT: { color: C.texte, fontSize: 14, fontWeight: "700" },
   avatar: { color: C.texte, fontSize: 15, fontWeight: "800" },
   pad: { paddingHorizontal: 20 },
   h1: { color: C.texte, fontSize: 34, fontWeight: "800", letterSpacing: -1, marginTop: 18, marginBottom: 18 },
-  field: { flexDirection: "row", alignItems: "center", backgroundColor: C.surface, borderRadius: 18, borderWidth: 1, borderColor: C.ligne, paddingHorizontal: 16, minHeight: 58 },
+  field: { flexDirection: "row", alignItems: "center", backgroundColor: C.surface, borderRadius: 18, borderWidth: 1, borderColor: C.ligne, paddingHorizontal: 16, minHeight: 58, shadowColor: "#1B1F5C", shadowOpacity: 0.07, shadowRadius: 14, shadowOffset: { width: 0, height: 6 } },
   in: { flex: 1, minWidth: 0, fontSize: 17, color: C.texte, paddingVertical: 14 },
   pre: { color: C.faible, fontSize: 17, fontWeight: "700" },
-  paste: { backgroundColor: "rgba(255,255,255,0.08)", borderRadius: 12, paddingHorizontal: 12, paddingVertical: 7, marginLeft: 8 },
+  paste: { backgroundColor: "rgba(14,17,48,0.06)", borderRadius: 12, paddingHorizontal: 12, paddingVertical: 7, marginLeft: 8 },
   pasteT: { color: C.texte, fontSize: 13, fontWeight: "700" },
   err: { color: C.rouge, fontSize: 14, marginTop: 10, fontWeight: "600" },
   k: { color: C.doux, fontSize: 13, fontWeight: "600", marginBottom: 6 },
   resL: { color: C.texte, fontSize: 26, fontWeight: "800", letterSpacing: -0.5 },
   row: { flexDirection: "row", gap: 10, marginTop: 16 },
-  act: { flex: 1, minHeight: 48, borderRadius: 14, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(255,255,255,0.08)" },
+  act: { flex: 1, minHeight: 48, borderRadius: 14, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(14,17,48,0.06)" },
   actMain: { backgroundColor: C.texte },
   actT: { fontSize: 16, fontWeight: "800", color: C.texte },
   bar: { flexDirection: "row", alignItems: "baseline", justifyContent: "space-between", paddingTop: 34, paddingBottom: 14 },
-  h2: { fontSize: 20, fontWeight: "800", color: C.texte, letterSpacing: -0.5 }, all: { color: "#8FA8FF", fontSize: 15, fontWeight: "700" },
+  h2: { fontSize: 20, fontWeight: "800", color: C.texte, letterSpacing: -0.5 }, all: { color: "#3D4BFF", fontSize: 15, fontWeight: "700" },
   promo: { borderRadius: 24, padding: 20 },
   promoT: { color: "#fff", fontSize: 21, fontWeight: "800", letterSpacing: -0.4 },
   promoS: { color: "rgba(255,255,255,0.85)", fontSize: 15, lineHeight: 21, marginTop: 6 },
