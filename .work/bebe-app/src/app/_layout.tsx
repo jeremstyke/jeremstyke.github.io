@@ -1,10 +1,12 @@
 import { Fredoka_600SemiBold } from "@expo-google-fonts/fredoka";
 import { Nunito_600SemiBold, Nunito_700Bold, Nunito_800ExtraBold } from "@expo-google-fonts/nunito";
 import { useFonts } from "expo-font";
-import { Redirect, Stack, useSegments } from "expo-router";
+import { Redirect, router, Stack, useSegments } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, View } from "react-native";
+import { ActivityIndicator, Platform, View } from "react-native";
+import * as Notifications from "expo-notifications";
+import { chargerRappels, replanifierBientot } from "../lib/rappels";
 import { calculerNuit, charger, useStore } from "../lib/store";
 import { appliquerTheme, C, F } from "../lib/theme";
 
@@ -13,7 +15,15 @@ export default function Racine() {
   const pret = useStore((e) => e.pret);
   const profil = useStore((e) => e.profil);
   const seg = useSegments();
-  useEffect(() => { charger(); }, []);
+  useEffect(() => { charger(); chargerRappels(); }, []);
+  // Rappels : recalculés à chaque nouvelle note (la sienne ou celle de l'autre parent)
+  const events = useStore((e) => e.events);
+  useEffect(() => { if (pret) replanifierBientot(); }, [events, pret]);
+  useEffect(() => {
+    if (Platform.OS === "web") return;
+    const s = Notifications.addNotificationResponseReceivedListener((r) => { const d: any = r.notification.request.content.data || {}; if (d.k === "bib") router.push("/noter?k=bib"); });
+    return () => s.remove();
+  }, []);
   const [, tic] = useState(0);
   useEffect(() => { const t = setInterval(() => tic((n) => n + 1), 60000); return () => clearInterval(t); }, []);
   const nuit = useStore(calculerNuit);

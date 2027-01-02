@@ -9,6 +9,7 @@ import { choixPubDisponibles, ouvrirChoixPub } from "../../lib/pub";
 import { entrerCodeParrain, majBebe, majPrenom, MAX_BEBES, quitter, retirerBebe, retirerMembre, sansPub, setNuitAuto, toutSupprimer, useStore } from "../../lib/store";
 import { teinteBebe } from "../../composants/bebes";
 import { C } from "../../lib/theme";
+import { rappels, setRappelBiberon } from "../../lib/rappels";
 
 const lienWeb = (f: string, r: string, de?: string) => "https://jdjweb.app/monsuivibebe/rejoindre/#f=" + f + "&r=" + r + (de ? "&de=" + encodeURIComponent(de) : "");
 const fr = (iso: string | null) => (iso ? iso.split("-").reverse().join("/") : "");
@@ -39,6 +40,12 @@ export default function Famille() {
   const valider = async () => {
     const r = await entrerCodeParrain(code);
     setMsgCode(({ ok: "Merci ! Ton parrain gagnera 1 mois sans pub quand tu auras utilisé l'appli quelques jours.", code: "Ce code n'existe pas. Vérifie-le.", soi: "C'est ton propre code.", deja: "Tu as déjà un parrain.", trop_tard: "Le code se met dans les 7 jours après l'installation." } as any)[r] || "Pas de connexion, réessaie.");
+  };
+  const [rapBib, setRapBib] = useState(rappels().biberon);
+  const basculerRappel = async (on: boolean) => {
+    setRapBib(on);
+    const ok = await setRappelBiberon(on);
+    if (!ok) { setRapBib(false); Alert.alert("Notifications désactivées", "Pour recevoir les rappels, autorise les notifications de Mon suivi bébé dans les Réglages de l'iPhone.", [{ text: "Plus tard", style: "cancel" }, { text: "Ouvrir les Réglages", onPress: () => Linking.openSettings() }]); }
   };
   const jours = parr?.sansPubJusqu ? new Date(parr.sansPubJusqu) : null;
 
@@ -114,6 +121,11 @@ export default function Famille() {
           <View style={{ flex: 1 }}><T f="gras" style={{ fontSize: 16 }}>Mode nuit automatique</T><T style={{ color: C.doux, fontSize: 13 }}>Quand bébé dort, toute l'appli passe en couleurs sombres et douces. À son réveil, elle repasse en mode jour.</T></View>
           <Switch value={profil.nuitAuto} onValueChange={setNuitAuto} trackColor={{ true: C.violet }} />
         </View>
+        {Platform.OS !== "web" && <View style={{ flexDirection: "row", alignItems: "center", gap: 12, marginTop: 14, paddingTop: 14, borderTopWidth: 1, borderTopColor: C.ligne }}>
+          <IconeGenre k="bib" c={C.violet} />
+          <View style={{ flex: 1 }}><T f="gras" style={{ fontSize: 16 }}>Rappel du prochain biberon</T><T style={{ color: C.doux, fontSize: 13 }}>Une notification 10 minutes avant l'heure prévue. Rien quand bébé fait ses nuits.</T></View>
+          <Switch value={rapBib} onValueChange={basculerRappel} trackColor={{ true: C.violet }} />
+        </View>}
       </Carte>
 
       <Carte>

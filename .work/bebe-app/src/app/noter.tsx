@@ -11,6 +11,7 @@ import { dernier, dernierPoids, heure, ilYa } from "../lib/calc";
 import { ajouter, Ev, liste, lire, modifier, supprimer, useStore } from "../lib/store";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import { C, GENRES, Kind, NUIT_ACTIVE } from "../lib/theme";
+import { annulerRappelMed, rappelMedicament } from "../lib/rappels";
 
 const ML = [60, 90, 120, 150, 180, 210, 240];
 const SOINS: [string, string][] = [["bain", "Bain"], ["cheveux", "Cheveux lavés"], ["nez", "Nez"], ["creme", "Crème"], ["ongles", "Ongles"], ["cordon", "Cordon"], ["massage", "Massage"]];
@@ -64,6 +65,7 @@ export default function Noter() {
   const [data, setData] = useState<any>(existant ? { ...d0 } : k === "soin" ? { ...Object.fromEntries(SOINS.map(([c]) => [c, !!derSoin[c]])), bain: true } : k === "bib" ? { ml: dernier(ev, "bib")?.data?.ml || 120, type: dernier(ev, "bib")?.data?.type || "infantile" } : k === "med" ? { nom: "Paracétamol" } : {});
   const [fin, setFin] = useState<Date | null>(existant?.data?.fin ? new Date(existant.data.fin) : null);
   const [mlLibre, setMlLibre] = useState("");
+  const [rappelH, setRappelH] = useState(0); // rappel médicament demandé (heures), 0 = aucun
   const set = (c: string, v: any) => setData((x: any) => ({ ...x, [c]: v }));
   const poids = dernierPoids(ev);
   const derMed = k === "med" ? dernier(ev, "med", (e) => e.data?.nom === data.nom && e.id !== existant?.id) : null;
@@ -73,7 +75,9 @@ export default function Noter() {
     if (k === "bib" && mlLibre.trim()) d.ml = Number(mlLibre.replace(",", ".")) || d.ml;
     if (k === "dodo") { if (fin) d.fin = fin.toISOString(); else delete d.fin; }
     if (k === "mesure") { for (const c of ["kg", "cm", "pc"]) if (d[c] !== undefined && d[c] !== "") d[c] = Number(String(d[c]).replace(",", ".")) || undefined; }
-    if (existant) modifier({ ...existant, t: t.toISOString(), data: d }); else ajouter(k, d, t);
+    const e = existant ? { ...existant, t: t.toISOString(), data: d } : ajouter(k, d, t);
+    if (existant) modifier(e);
+    if (k === "med" && rappelH) { annulerRappelMed(e.id); rappelMedicament(e, rappelH).then((ok) => { if (!ok && Platform.OS !== "web") Alert.alert("Rappel non programmé", "Autorise les notifications de Mon suivi bébé dans les Réglages de l'iPhone pour recevoir ce rappel."); }); }
     router.back();
   }
   const titre = existant ? "Modifier" : k === "mesure" ? "Nouvelle mesure" : k === "med" ? "Médicament" : k === "note" ? "Note pour la famille" : g.nom;
@@ -146,6 +150,10 @@ export default function Noter() {
               )}
               <T f="gras" style={{ marginBottom: 8 }}>Dose donnée</T>
               <Champ valeur={data.dose || ""} onChange={(s) => set("dose", s)} placeholder={DOSE_AIDE[data.nom] || DOSE_AIDE.Autre} />
+              <T f="gras" style={{ marginTop: 16, marginBottom: 8 }}>Me rappeler</T>
+              <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+                {[0, 4, 6, 8, 12, 24].map((h) => <Puce key={h} titre={h ? "Dans " + h + " h" : "Non"} actif={rappelH === h} onPress={() => setRappelH(h)} />)}
+              </View>
               <T style={{ color: C.doux, fontSize: 13, marginTop: 8 }}>L'appli ne calcule jamais de dose. Suis l'ordonnance ou la notice, et en cas de doute, demande à ton pharmacien ou à ton médecin. Si ton enfant respire mal, appelle le 15.</T>
             </>)}
 
