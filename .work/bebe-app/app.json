@@ -55,12 +55,14 @@
               "ios": {
                 "supportedFamilies": [
                   "systemSmall",
-                  "systemMedium"
+                  "systemMedium",
+                  "accessoryRectangular"
                 ],
                 "initialLayout": "src/widgets/Resume.tsx"
               }
             }
-          ]
+          ],
+          "frequentUpdates": false
         }
       ]
     ],

@@ -10,6 +10,19 @@ const Resume = (p: ResumeProps, env: WidgetEnvironment) => {
   "widget";
   const violet = "#5B4BDB", encre = "#26244A", doux = "#5F5C84", peche = "#B4501F";
   const moyen = env.widgetFamily === "systemMedium";
+  const fam = env.widgetFamily || "systemSmall";
+  const quoi = p.dort ? "😴 Dort depuis" : (p.repasNom === "Tétée" ? "🤱 " : "🍼 ") + (p.repasNom || "Repas");
+  const tQuoi = p.dort ? p.dodoT : p.repasT;
+  // Écran verrouillé (2 janv. 2027, Jeremy : « des widgets qu'on peut ajouter sur son téléphone »)
+  if (fam === "accessoryRectangular") {
+    return (
+      <VStack alignment="leading" spacing={1} modifiers={[widgetURL("monsuivibebe://")]}>
+        <Text modifiers={[font({ size: 13, weight: "semibold", design: "rounded" })]}>{(p.prenom || "Bébé") + " · " + quoi}</Text>
+        {tQuoi ? <Text date={new Date(tQuoi)} dateStyle={p.dort ? "timer" : "relative"} modifiers={[font({ size: 18, weight: "bold", design: "rounded" })]} /> : <Text modifiers={[font({ size: 15, weight: "bold" })]}>Rien noté</Text>}
+        {!p.dort && (p.prochainT || p.prochainNuit) ? <Text modifiers={[font({ size: 12, design: "rounded" })]}>{"Prochain : " + (p.prochainNuit ? "au réveil" : new Date(p.prochainT).getHours() + " h " + String(new Date(p.prochainT).getMinutes()).padStart(2, "0"))}</Text> : null}
+      </VStack>
+    );
+  }
   const ligne = (titre: string, t: number, coul: string, vide: string) => (
     <VStack alignment="leading" spacing={1}>
       <Text modifiers={[font({ size: 12, weight: "semibold", design: "rounded" }), foregroundStyle(doux)]}>{titre}</Text>
