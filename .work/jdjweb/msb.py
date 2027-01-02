@@ -118,6 +118,10 @@ def mini_site(dest):
     import msb_invitation   # 2 janv. 2027 : vraie page d'invitation, personnalisée
     open(os.path.join(d, 'rejoindre', 'index.html'), 'w', encoding='utf-8').write(msb_invitation.page(STORE, VIVANT, MAIL))
     shutil.copy(os.path.join(ICI, 'monsuivibebe-src', 'invitation.png'), os.path.join(d, 'invitation.png'))
+    import msb_succes   # 2 janv. 2027 : page d'un succès partagé, qui ramène vers l'accueil
+    os.makedirs(os.path.join(d, 'succes'), exist_ok=True)
+    open(os.path.join(d, 'succes', 'index.html'), 'w', encoding='utf-8').write(msb_succes.page(STORE, VIVANT))
+    shutil.copy(os.path.join(ICI, 'monsuivibebe-src', 'succes.png'), os.path.join(d, 'succes.png'))
     import msb_accueil   # 2 janv. 2027 : vraie page d'accueil, très jolie
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(msb_accueil.accueil(STORE, VIVANT, lot['guides'], MAIL))
     open(os.path.join(d, 'sitemap.xml'), 'w').write(

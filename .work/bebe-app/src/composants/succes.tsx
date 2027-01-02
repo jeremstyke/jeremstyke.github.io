@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Modal, Pressable, Share, View } from "react-native";
 import { Bouton, T, vibrer } from "./ui";
 import { calculerSucces, Succes } from "../lib/succes";
-import { liste, useStore } from "../lib/store";
+import { lire, liste, useStore } from "../lib/store";
 import { C } from "../lib/theme";
 
 const CLE = "msb.succes";
@@ -14,7 +14,13 @@ export function useSucces() {
   return useMemo(() => calculerSucces(liste(events), bebes, membres, famille), [events, bebes, membres, famille]);
 }
 
-export const partagerSucces = (s: Succes) => Share.share({ message: `${s.emoji} ${s.titre} ! ${s.texte}\n\nSuivi avec l'appli Tibou : https://jdjweb.app/monsuivibebe/` }).catch(() => {});
+// Le lien ouvre une page spéciale du site (le succès en grand, puis « Découvrir Tibou »)
+export const partagerSucces = (s: Succes) => {
+  const st = lire(); const b = st.bebes.find((x) => x.id === s.bebe);
+  const p = b?.prenom || "";
+  const lien = "https://jdjweb.app/monsuivibebe/succes/#p=" + encodeURIComponent(p) + "&e=" + encodeURIComponent(s.emoji) + "&t=" + encodeURIComponent(s.titre) + "&x=" + encodeURIComponent(s.texte);
+  return Share.share({ message: `${s.emoji} ${p ? p + " : " : ""}${s.titre} ! ${s.texte}\n\n${lien}` }).catch(() => {});
+};
 
 export function AnnonceSucces() {
   const tous = useSucces();
