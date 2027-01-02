@@ -1,15 +1,17 @@
 // Santé : médicaments (heure de la dernière prise), poids et taille, vaccins faits.
-import { router } from "expo-router";
-import { useMemo, useState } from "react";
+import { router, useFocusEffect } from "expo-router";
+import { useCallback, useMemo, useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Circle, Path } from "react-native-svg";
 import { ChoixBebe, useBebe } from "../../composants/bebes";
 import { IconeGenre } from "../../composants/icones";
-import { Bouton, Carte, Puce, T } from "../../composants/ui";
+import { Bouton, Carte, Puce, T, vibrer } from "../../composants/ui";
+import { CALENDRIER, moisDate } from "../../lib/vaccins";
 import { exporterPDF } from "../../lib/export";
+import { BannierePub, PubNative, interstitiel } from "../../lib/pub";
 import { heure, ilYa, texte } from "../../lib/calc";
-import { liste, useStore } from "../../lib/store";
+import { ajouter, liste, useStore } from "../../lib/store";
 import { C, GENRES, Kind } from "../../lib/theme";
 
 function Ajouter({ k, titre }: { k: Kind; titre: string }) {
@@ -38,6 +40,7 @@ function Courbe({ pts }: { pts: { t: number; v: number }[] }) {
 
 export default function Sante() {
   const ins = useSafeAreaInsets();
+  useFocusEffect(useCallback(() => { interstitiel(); }, []));
   const events = useStore((e) => e.events);
   const bebeActif = useStore((e) => e.bebeActif);
   const ev = useMemo(() => liste(events, bebeActif), [events, bebeActif]);
@@ -48,9 +51,13 @@ export default function Sante() {
   const mesures = ev.filter((e) => e.kind === "mesure");
   const poids = mesures.filter((e) => e.data?.kg).map((e) => ({ t: new Date(e.t).getTime(), v: Number(e.data.kg) })).reverse();
   const vaccins = ev.filter((e) => e.kind === "vaccin");
+  const vaccinDe = (d: { id: string; nom: string }) => vaccins.find((v) => v.data?.cal === d.id || (v.data?.nom || "").trim().toLowerCase() === d.nom.toLowerCase());
+  const ids = new Set(CALENDRIER.flatMap((r) => r.doses.map((d) => d.id)));
+  const autres = vaccins.filter((v) => !ids.has(v.data?.cal) && !CALENDRIER.some((r) => r.doses.some((d) => d.nom.toLowerCase() === (v.data?.nom || "").trim().toLowerCase())));
   const [periode, setPeriode] = useState(30);
   const [enCours, setEnCours] = useState(false);
-  const pdf = async () => { setEnCours(true); try { await exporterPDF(bb, ev, periode); } catch {} setEnCours(false); };
+  const [pdfFait, setPdfFait] = useState(false);
+  const pdf = async () => { setEnCours(true); try { await exporterPDF(bb, ev, periode); setPdfFait(true); interstitiel(); } catch {} setEnCours(false); };
   return (
     <ScrollView style={{ backgroundColor: C.fond }} contentContainerStyle={{ paddingTop: ins.top + 10, paddingHorizontal: 20, paddingBottom: 120, gap: 14 }}>
       <T f="titre" style={{ fontSize: 28 }}>Santé{bb.nb > 1 ? " de " + bb.prenom : ""}</T>
@@ -62,6 +69,7 @@ export default function Sante() {
         <View style={{ flexDirection: "row", flexWrap: "wrap" }}>{[[7, "7 jours"], [30, "30 jours"], [90, "3 mois"]].map(([n, nom]) => <Puce key={n} titre={String(nom)} actif={periode === n} couleur={C.violet} onPress={() => setPeriode(Number(n))} />)}</View>
         <Bouton titre={enCours ? "Création du PDF..." : "Créer le PDF"} desactive={enCours} style={{ marginTop: 8 }} onPress={pdf} />
       </Carte>
+      {pdfFait && <PubNative />}
 
       <Carte>
         <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}><T f="titre" style={{ fontSize: 18 }}>Médicaments</T><Ajouter k="med" titre="Noter" /></View>
@@ -86,15 +94,43 @@ export default function Sante() {
       </Carte>
 
       <Carte>
-        <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}><T f="titre" style={{ fontSize: 18 }}>Vaccins faits</T><Ajouter k="vaccin" titre="Vaccin" /></View>
-        {!vaccins.length && <T style={{ color: C.doux }}>Note chaque vaccin fait, comme dans le carnet de santé. Le calendrier des vaccins arrive dans une prochaine version.</T>}
-        {vaccins.map((v) => (
-          <Pressable key={v.id} onPress={() => router.push({ pathname: "/noter", params: { id: v.id } })} style={{ flexDirection: "row", justifyContent: "space-between", paddingVertical: 9, borderTopWidth: 1, borderTopColor: C.ligne }}>
-            <T f="gras" style={{ flex: 1 }}>{v.data?.nom}</T><T style={{ color: C.doux }}>{new Date(v.t).toLocaleDateString("fr-FR")}</T>
-          </Pressable>
-        ))}
+        <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 4 }}><T f="titre" style={{ fontSize: 18 }}>Calendrier des vaccins</T><Ajouter k="vaccin" titre="Autre" /></View>
+        <T style={{ color: C.doux, fontSize: 13, marginBottom: 6 }}>Touche un vaccin quand il est fait. Le carnet de santé et ton médecin font foi.</T>
+        {CALENDRIER.filter((r) => r.mois <= 18 || (bb.naissance && moisDate(bb.naissance, r.mois - 24).getTime() < Date.now())).map((r) => {
+          const quand = bb.naissance ? moisDate(bb.naissance, r.mois) : null;
+          const faits = r.doses.filter((d) => vaccinDe(d)).length, oblig = r.doses.filter((d) => d.oblig);
+          const complet = oblig.every((d) => vaccinDe(d));
+          const retard = !complet && quand && quand.getTime() < Date.now();
+          const bientot = !complet && quand && !retard && quand.getTime() < Date.now() + 21 * 86400000;
+          return (
+            <View key={r.mois} style={{ borderTopWidth: 1, borderTopColor: C.ligne, paddingVertical: 10 }}>
+              <View style={{ flexDirection: "row", alignItems: "center", gap: 8, marginBottom: 4 }}>
+                <T f="titre" style={{ fontSize: 16, flex: 1 }}>{r.titre}{quand ? "  " : ""}<T style={{ color: C.doux, fontSize: 13 }}>{quand ? "vers le " + quand.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: quand.getFullYear() !== new Date().getFullYear() ? "numeric" : undefined }) : ""}</T></T>
+                {complet ? <T f="gras" style={{ color: C.mentheEncre, fontSize: 13 }}>✓ Fait</T> : retard ? <T f="gras" style={{ color: C.rouge, fontSize: 13 }}>À faire</T> : bientot ? <T f="gras" style={{ color: C.violet, fontSize: 13 }}>Bientôt</T> : faits ? <T style={{ color: C.doux, fontSize: 13 }}>{faits}/{r.doses.length}</T> : null}
+              </View>
+              {r.doses.map((d) => { const v = vaccinDe(d); return (
+                <Pressable key={d.id} accessibilityRole="checkbox" accessibilityState={{ checked: !!v }} onPress={() => v ? router.push({ pathname: "/noter", params: { id: v.id } }) : (vibrer(), ajouter("vaccin", { nom: d.nom, cal: d.id }))}
+                  style={{ flexDirection: "row", alignItems: "center", gap: 10, minHeight: 44, paddingVertical: 4 }}>
+                  <View style={{ width: 24, height: 24, borderRadius: 8, borderWidth: 2, borderColor: v ? C.mentheEncre : C.ligne, backgroundColor: v ? C.mentheEncre : "transparent", alignItems: "center", justifyContent: "center" }}>{v && <T f="gras" style={{ color: C.blanc, fontSize: 14 }}>✓</T>}</View>
+                  <View style={{ flex: 1 }}><T style={{ fontSize: 14, color: v ? C.doux : C.encre }}>{d.nom}</T>{!d.oblig && <T style={{ fontSize: 12, color: C.doux }}>Recommandé</T>}</View>
+                  {v && <T style={{ color: C.doux, fontSize: 12 }}>{new Date(v.t).toLocaleDateString("fr-FR")}</T>}
+                </Pressable>
+              ); })}
+            </View>
+          );
+        })}
+        {!bb.naissance && <T style={{ color: C.doux, fontSize: 13, marginTop: 6 }}>Ajoute la date de naissance dans Famille pour voir les dates prévues.</T>}
+        {!!autres.length && <>
+          <T f="titre" style={{ fontSize: 16, marginTop: 10 }}>Autres vaccins</T>
+          {autres.map((v) => (
+            <Pressable key={v.id} onPress={() => router.push({ pathname: "/noter", params: { id: v.id } })} style={{ flexDirection: "row", justifyContent: "space-between", paddingVertical: 9, borderTopWidth: 1, borderTopColor: C.ligne }}>
+              <T f="gras" style={{ flex: 1 }}>{v.data?.nom}</T><T style={{ color: C.doux }}>{new Date(v.t).toLocaleDateString("fr-FR")}</T>
+            </Pressable>
+          ))}
+        </>}
       </Carte>
       <T style={{ color: C.doux, fontSize: 12, textAlign: "center" }}>Mon suivi bébé aide à noter, il ne remplace pas l'avis d'un médecin. En cas d'urgence, appelle le 15.</T>
+      <BannierePub />
     </ScrollView>
   );
 }

@@ -1,7 +1,8 @@
 // Famille : inviter l'autre parent ou la personne qui garde (nounou, grand-parents), réglages, données.
-import { router } from "expo-router";
-import { useState } from "react";
+import { router, useFocusEffect } from "expo-router";
+import { useCallback, useState } from "react";
 import { Alert, Linking, Platform, Pressable, ScrollView, Share, Switch, View } from "react-native";
+import { BannierePub, interstitiel } from "../../lib/pub";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { IconeGenre } from "../../composants/icones";
 import { Bouton, Carte, Champ, T } from "../../composants/ui";
@@ -24,6 +25,7 @@ function confirmer(titre: string, msg: string, ok: string, f: () => void) {
 
 export default function Famille() {
   const ins = useSafeAreaInsets();
+  useFocusEffect(useCallback(() => { interstitiel(); }, []));
   const profil = useStore((e) => e.profil)!;
   const membres = useStore((e) => e.membres);
   const bebes = useStore((e) => e.bebes);
@@ -136,6 +138,7 @@ export default function Famille() {
         {profil.moi.role === "parent" && <Pressable onPress={() => confirmer("Tout supprimer ?", "Toutes les données de " + noms + " seront effacées pour toute la famille. C'est définitif.", "Tout supprimer", () => toutSupprimer())} style={{ minHeight: 44, justifyContent: "center" }}><T f="gras" style={{ color: C.rouge }}>Supprimer toutes les données</T></Pressable>}
       </Carte>
       <T style={{ color: C.doux, fontSize: 12, textAlign: "center" }}>Mon suivi bébé : suivre son bébé ne devrait jamais être payant.</T>
+      <BannierePub />
     </ScrollView>
   );
 }

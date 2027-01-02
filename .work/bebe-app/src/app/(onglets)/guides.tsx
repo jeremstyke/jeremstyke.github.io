@@ -8,7 +8,7 @@ import { ChoixBebe, useBebe } from "../../composants/bebes";
 import { T } from "../../composants/ui";
 import { couverture } from "../../lib/couvertures";
 import { Guide, minutes, moisRevolus, useGuides } from "../../lib/guides";
-import { PubNative } from "../../lib/pub";
+import { BannierePub, PubNative } from "../../lib/pub";
 import { C } from "../../lib/theme";
 
 const ouvrir = (g: Guide) => router.push({ pathname: "/guide", params: { id: g.id } });
@@ -106,10 +106,11 @@ export default function Guides() {
         <PubNative />
       </>}
       <Titre txt="Mois par mois" sous="De la naissance à 1 an" />
-      {carrousel(mensuels.map((g) => <Tuile key={g.id} g={g} largeur={170} marque={g === duMois ? "Ce mois-ci" : "Mois " + g.mois} />))}
+      {carrousel(mensuels.map((g) => <Tuile key={g.id} g={g} largeur={170} marque={g === duMois ? "En ce moment" : g.mois === 1 ? "0 mois" : (g.mois! - 1) + " mois"} />))}
       {!!autres.length && <Titre txt="Tous les autres guides" />}
       {autres.map((g, i) => <Fragment key={g.id}><Ligne g={g} />{i % 4 === 3 && <PubNative />}</Fragment>)}
       <T style={{ color: C.doux, fontSize: 12, textAlign: "center", marginTop: 8 }}>Ces guides donnent des repères généraux et ne remplacent pas l'avis d'un médecin. En cas d'urgence, appelle le 15.</T>
+      <BannierePub />
     </ScrollView>
   );
 }

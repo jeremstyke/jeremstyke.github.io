@@ -83,7 +83,7 @@
   {
    "id": "mois-2",
    "mois": 2,
-   "titre": "Le 2e mois de bébé",
+   "titre": "Bébé à 1 mois",
    "emoji": "😊",
    "resume": "Les premiers vrais sourires, les premiers gazouillis et les premiers vaccins.",
    "de": 1,
@@ -163,7 +163,7 @@
   {
    "id": "mois-3",
    "mois": 3,
-   "titre": "Le 3e mois de bébé",
+   "titre": "Bébé à 2 mois",
    "emoji": "🙌",
    "resume": "Il tient mieux sa tête, découvre ses mains et gazouille de plus en plus.",
    "de": 2,
@@ -237,7 +237,7 @@
   {
    "id": "mois-4",
    "mois": 4,
-   "titre": "Le 4e mois de bébé",
+   "titre": "Bébé à 3 mois",
    "emoji": "😄",
    "resume": "Il rit aux éclats, attrape les objets, et la diversification peut se préparer.",
    "de": 3,
@@ -322,7 +322,7 @@
   {
    "id": "mois-5",
    "mois": 5,
-   "titre": "Le 5e mois de bébé",
+   "titre": "Bébé à 4 mois",
    "emoji": "🔄",
    "resume": "Il se retourne, explore tout avec la bouche, et goûte peut-être ses premières purées.",
    "de": 4,
@@ -398,7 +398,7 @@
   {
    "id": "mois-6",
    "mois": 6,
-   "titre": "Le 6e mois de bébé",
+   "titre": "Bébé à 5 mois",
    "emoji": "🪑",
    "resume": "Il tient assis avec un appui, babille et découvre de nouveaux goûts.",
    "de": 5,
@@ -475,7 +475,7 @@
   {
    "id": "mois-7",
    "mois": 7,
-   "titre": "Le 7e mois de bébé",
+   "titre": "Bébé à 6 mois",
    "emoji": "🧸",
    "resume": "Il tient assis seul, passe les objets d'une main à l'autre et reconnaît son prénom.",
    "de": 6,
@@ -551,7 +551,7 @@
   {
    "id": "mois-8",
    "mois": 8,
-   "titre": "Le 8e mois de bébé",
+   "titre": "Bébé à 7 mois",
    "emoji": "🐛",
    "resume": "Il commence à se déplacer et peut se méfier des inconnus.",
    "de": 7,
@@ -629,7 +629,7 @@
   {
    "id": "mois-9",
    "mois": 9,
-   "titre": "Le 9e mois de bébé",
+   "titre": "Bébé à 8 mois",
    "emoji": "🐾",
    "resume": "Quatre pattes, la pince des doigts et les premiers « mama ».",
    "de": 8,
@@ -704,7 +704,7 @@
   {
    "id": "mois-10",
    "mois": 10,
-   "titre": "Le 10e mois de bébé",
+   "titre": "Bébé à 9 mois",
    "emoji": "🧍",
    "resume": "Il se met debout en s'accrochant, fait « au revoir » et comprend de plus en plus.",
    "de": 9,
@@ -781,7 +781,7 @@
   {
    "id": "mois-11",
    "mois": 11,
-   "titre": "Le 11e mois de bébé",
+   "titre": "Bébé à 10 mois",
    "emoji": "🚶",
    "resume": "Il marche en se tenant, montre du doigt et imite tout ce que tu fais.",
    "de": 10,
@@ -856,7 +856,7 @@
   {
    "id": "mois-12",
    "mois": 12,
-   "titre": "Le 12e mois de bébé",
+   "titre": "Bébé à 11 mois",
    "emoji": "🎂",
    "resume": "Un an ! Premiers pas, premiers mots, et une année entière de découvertes.",
    "de": 11,

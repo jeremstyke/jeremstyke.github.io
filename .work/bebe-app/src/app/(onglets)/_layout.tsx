@@ -1,6 +1,8 @@
 import { Tabs } from "expo-router";
 import { View } from "react-native";
+import { BoutonAjout } from "../../composants/ajout";
 import { IconeOnglet } from "../../composants/icones";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useStore } from "../../lib/store";
 import { C, F } from "../../lib/theme";
 
@@ -9,7 +11,9 @@ export default function Onglets() {
   const icone = (nom: any) => ({ focused }: { focused: boolean }) => (
     <View style={{ width: 52, height: 34, borderRadius: 17, alignItems: "center", justifyContent: "center", backgroundColor: focused ? C.violetPale : "transparent" }}><IconeOnglet nom={nom} /></View>
   );
+  const ins = useSafeAreaInsets();
   return (
+    <View style={{ flex: 1 }}>
     <Tabs screenOptions={{
       headerShown: false, tabBarActiveTintColor: C.violet, tabBarInactiveTintColor: C.doux,
       tabBarLabelStyle: { fontFamily: F.gras, fontSize: 12 },
@@ -21,5 +25,7 @@ export default function Onglets() {
       <Tabs.Screen name="guides" options={{ title: "Guides", tabBarIcon: icone("guides"), href: garde ? null : undefined }} />
       <Tabs.Screen name="famille" options={{ title: "Famille", tabBarIcon: icone("famille"), href: garde ? null : undefined }} />
     </Tabs>
+    <BoutonAjout bas={garde ? ins.bottom + 20 : 100} />
+    </View>
   );
 }

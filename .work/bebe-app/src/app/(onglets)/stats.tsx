@@ -4,8 +4,10 @@ import { ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Carte, T } from "../../composants/ui";
 import { duree, jourCourt, nuitsCompletes, parJour } from "../../lib/calc";
-import { BannierePub, interstitiel } from "../../lib/pub";
-import { useFocusEffect } from "expo-router";
+import { BannierePub, interstitiel, PubNative } from "../../lib/pub";
+import { router, useFocusEffect } from "expo-router";
+import { Pressable } from "react-native";
+import { useSucces } from "../../composants/succes";
 import { useCallback } from "react";
 import { ChoixBebe, useBebe } from "../../composants/bebes";
 import { liste, useStore } from "../../lib/store";
@@ -47,13 +49,38 @@ export default function Stats() {
   const sem = parJour(ev, 7), avant = parJour(ev, 7, 7);
   const moy = (a: any[], f: (j: any) => number) => { const v = a.filter((j) => j.bibs || j.couches || j.sommeil); return v.length ? v.reduce((s, j) => s + f(j), 0) / v.length : 0; };
   const nuits = nuitsCompletes(ev);
+  // 2 janv. 2027 (Jeremy) : combien bébé a bu aujourd'hui, et la moyenne sur 7 et 30 jours (jours complets, hors aujourd'hui)
+  const auj = parJour(ev, 1)[0];
+  const moyLait = (n: number) => { const v = parJour(ev, n, 1).filter((j) => j.ml > 0); return v.length ? Math.round(v.reduce((a, j) => a + j.ml, 0) / v.length) : 0; };
+  const m7 = moyLait(7), m30 = moyLait(30);
+  const teteesAuj = ev.filter((e) => e.kind === "bib" && e.data?.mode === "sein" && new Date(e.t) >= auj.d).length;
   const vide = !ev.length;
+  const succes = useSucces(); const nbOk = succes.filter((x) => x.ok).length;
+  const derniers = succes.filter((x) => x.ok).slice(-4);
   return (
     <ScrollView style={{ backgroundColor: C.fond }} contentContainerStyle={{ paddingTop: ins.top + 10, paddingHorizontal: 20, paddingBottom: 120, gap: 14 }}>
       <T f="titre" style={{ fontSize: 28 }}>Les stats de {bebe}</T>
       <ChoixBebe />
+      <Pressable accessibilityRole="button" onPress={() => router.push("/succes")} style={{ flexDirection: "row", alignItems: "center", backgroundColor: C.violetPale, borderRadius: 20, padding: 14, gap: 10 }}>
+        <T style={{ fontSize: 26, lineHeight: 34 }}>🏅</T>
+        <View style={{ flex: 1 }}><T f="titre" style={{ fontSize: 17, color: C.violet }}>Succès</T><T style={{ fontSize: 13, color: C.violet }}>{nbOk} sur {succes.length} débloqués {derniers.map((x) => x.emoji).join(" ")}</T></View>
+        <T f="gras" style={{ color: C.violet, fontSize: 20 }}>›</T>
+      </Pressable>
       {vide && <Carte><T style={{ color: C.doux }}>Les statistiques apparaîtront dès les premiers biberons, couches et dodos notés.</T></Carte>}
       {nuits >= 2 && <Carte style={{ backgroundColor: C.violetPale }}><T f="titre" style={{ fontSize: 18, color: C.violet }}>Bravo, nuits complètes depuis {nuits} jours</T><T style={{ color: C.violet, marginTop: 2 }}>Aucun repas noté entre 22 h et 6 h.</T></Carte>}
+      {!vide && <Carte style={{ backgroundColor: C.peche }}>
+        <T f="titre" style={{ fontSize: 17, color: C.pecheEncre }}>Lait bu</T>
+        <View style={{ flexDirection: "row", marginTop: 10 }}>
+          {([["Aujourd'hui", auj.ml, auj.bibs - teteesAuj > 0 ? (auj.bibs - teteesAuj) + " biberon" + (auj.bibs - teteesAuj > 1 ? "s" : "") : "aucun biberon"], ["Moyenne 7 jours", m7, "par jour"], ["Moyenne 30 jours", m30, "par jour"]] as [string, number, string][]).map(([t, v, sous], i) => (
+            <View key={i} style={{ flex: 1, alignItems: "center", borderLeftWidth: i ? 1 : 0, borderColor: C.pecheEncre + "33" }}>
+              <T style={{ fontSize: 12, color: C.pecheEncre }}>{t}</T>
+              <T f="titre" style={{ fontSize: i ? 22 : 28, color: C.pecheEncre }}>{v ? v + " ml" : "-"}</T>
+              <T style={{ fontSize: 11, color: C.pecheEncre }}>{sous}</T>
+            </View>
+          ))}
+        </View>
+        {teteesAuj > 0 && <T style={{ fontSize: 12, color: C.pecheEncre, marginTop: 10, textAlign: "center" }}>+ {teteesAuj} tétée{teteesAuj > 1 ? "s" : ""} aujourd'hui (non comptées en ml)</T>}
+      </Carte>}
       <View style={{ flexDirection: "row", gap: 10 }}>
         <Compare titre="Lait par jour" cette={moy(sem, (j) => j.ml)} avant={moy(avant, (j) => j.ml)} fmt={(n) => Math.round(n) + " ml"} />
         <Compare titre="Sommeil noté par jour" cette={moy(sem, (j) => j.sommeil)} avant={moy(avant, (j) => j.sommeil)} fmt={(n) => duree(n)} />
@@ -62,6 +89,7 @@ export default function Stats() {
         <Compare titre="Repas par jour" cette={moy(sem, (j) => j.bibs)} avant={moy(avant, (j) => j.bibs)} fmt={(n) => String(Math.round(n * 10) / 10).replace(".", ",")} />
         <Compare titre="Couches par jour" cette={moy(sem, (j) => j.couches)} avant={moy(avant, (j) => j.couches)} fmt={(n) => String(Math.round(n * 10) / 10).replace(".", ",")} />
       </View>
+      {!vide && <PubNative />}
       <Carte><T f="titre" style={{ fontSize: 17 }}>Lait bu (ml)</T><Barres jours={sem} val={(j) => j.ml} couleur="#F07A45" fmt={(n) => String(n)} /></Carte>
       <Carte><T f="titre" style={{ fontSize: 17 }}>Sommeil noté</T><Barres jours={sem} val={(j) => j.sommeil / 3600000} couleur="#7A6FF0" fmt={(n) => String(Math.round(n * 10) / 10).replace(".", ",") + "h"} /></Carte>
       <Carte><T f="titre" style={{ fontSize: 17 }}>Couches</T><Barres jours={sem} val={(j) => j.couches} couleur="#2BA58B" fmt={(n) => String(n)} /></Carte>

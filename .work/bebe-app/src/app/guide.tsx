@@ -7,10 +7,10 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { T } from "../composants/ui";
 import { couverture } from "../lib/couvertures";
 import { Guide, guideParId, minutes, useGuides } from "../lib/guides";
-import { interstitielGuide, PubNative } from "../lib/pub";
+import { BannierePub, interstitielGuide, PubNative } from "../lib/pub";
 import { C } from "../lib/theme";
 
-const age = (g: Guide) => g.mois ? "Mois " + g.mois : g.a >= 36 ? "Dès " + g.de + " mois" : "De " + g.de + " à " + g.a + " mois";
+const age = (g: Guide) => g.mois ? "De " + g.de + " à " + g.a + " mois" : g.a >= 36 ? "Dès " + g.de + " mois" : "De " + g.de + " à " + g.a + " mois";
 
 function Intertitre({ txt }: { txt: string }) {
   return (
@@ -77,6 +77,7 @@ export default function LireGuide() {
         </>}
         <T style={{ color: C.doux, fontSize: 12, marginTop: 24 }}>Repères généraux, qui ne remplacent pas l'avis d'un médecin. En cas d'urgence, appelle le 15.</T>
       </View>
+      <BannierePub />
     </ScrollView>
   );
 }

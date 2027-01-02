@@ -10,6 +10,7 @@ import { Bouton, Champ, Puce, T, vibrer } from "../composants/ui";
 import { dernier, dernierPoids, heure, ilYa } from "../lib/calc";
 import { ajouter, chronoAnnuler, chronoCote, chronoFin, Ev, liste, lire, modifier, supprimer, tempsCote, useStore } from "../lib/store";
 import DateTimePicker from "@react-native-community/datetimepicker";
+import { pas, Roue } from "../composants/roue";
 import { C, GENRES, Kind, NUIT_ACTIVE } from "../lib/theme";
 import { annulerRappelMed, rappelMedicament } from "../lib/rappels";
 
@@ -93,7 +94,7 @@ export default function Noter() {
   const d0 = existant?.data || {};
   const derSoin = dernier(ev, "soin")?.data || { bain: true };
   const [t, setT] = useState(existant ? new Date(existant.t) : new Date());
-  const [data, setData] = useState<any>(existant ? { ...d0 } : k === "soin" ? { ...Object.fromEntries(SOINS.map(([c]) => [c, !!derSoin[c]])), bain: true } : k === "bib" ? { ml: dernier(ev, "bib")?.data?.ml || 120, type: dernier(ev, "bib")?.data?.type || "infantile" } : k === "med" ? { nom: "Paracétamol" } : {});
+  const [data, setData] = useState<any>(existant ? { ...d0 } : k === "soin" ? { ...Object.fromEntries(SOINS.map(([c]) => [c, !!derSoin[c]])), bain: true } : k === "bib" ? { ml: dernier(ev, "bib", (e) => !!e.data?.ml)?.data?.ml || 120, type: dernier(ev, "bib")?.data?.type || "infantile" } : k === "med" ? { nom: "Paracétamol" } : {});
   const [fin, setFin] = useState<Date | null>(existant?.data?.fin ? new Date(existant.data.fin) : null);
   const [mlLibre, setMlLibre] = useState("");
   const [rappelH, setRappelH] = useState(0);
@@ -154,18 +155,20 @@ export default function Noter() {
             {k !== "mesure" && k !== "vaccin" && <Heure t={t} set={setT} titre={k === "dodo" ? "Début" : "Heure"} />}
 
             {k === "bib" && mode === "sein" && (<>
-              {(["g", "d"] as const).map((c) => (
-                <View key={c} style={{ marginBottom: 12 }}>
-                  <T f="gras" style={{ marginBottom: 8 }}>Sein {c === "g" ? "gauche" : "droit"} (minutes)</T>
-                  <View style={{ flexDirection: "row", flexWrap: "wrap" }}>{[0, 5, 10, 15, 20, 30].map((m) => <Puce key={m} titre={m ? m + " min" : "Non"} actif={(Number(data[c]) || 0) === m} couleur={C.pecheEncre} onPress={() => set(c, m)} />)}</View>
-                </View>
-              ))}
+              <View style={{ flexDirection: "row", gap: 12, marginBottom: 12 }}>
+                {(["g", "d"] as const).map((c) => (
+                  <View key={c} style={{ flex: 1 }}>
+                    <T f="gras" style={{ marginBottom: 8, textAlign: "center" }}>Sein {c === "g" ? "gauche" : "droit"}</T>
+                    <Roue valeurs={pas(0, 60, 1)} valeur={Number(data[c]) || 0} set={(v) => set(c, v)} unite="min" accent={C.pecheEncre} />
+                  </View>
+                ))}
+              </View>
             </>)}
 
             {k === "bib" && mode === "bib" && (<>
               <T f="gras" style={{ marginBottom: 8 }}>Quantité</T>
-              <View style={{ flexDirection: "row", flexWrap: "wrap" }}>{ML.map((m) => <Puce key={m} titre={m + " ml"} actif={!mlLibre && data.ml === m} couleur={C.pecheEncre} onPress={() => { setMlLibre(""); set("ml", m); }} />)}</View>
-              <Champ valeur={mlLibre} onChange={setMlLibre} placeholder="Autre quantité (ml)" clavier="number-pad" style={{ marginBottom: 16 }} />
+              <Roue valeurs={pas(10, 360, 10)} valeur={Number(data.ml) || 120} set={(v) => set("ml", v)} unite="ml" accent={C.pecheEncre} />
+              <View style={{ height: 16 }} />
               <T f="gras" style={{ marginBottom: 8 }}>Lait</T>
               <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
                 <Puce titre="Lait infantile" actif={data.type !== "maternel"} couleur={C.pecheEncre} onPress={() => set("type", "infantile")} />
@@ -218,12 +221,19 @@ export default function Noter() {
 
             {k === "mesure" && (<>
               <Heure t={t} set={setT} titre="Date" />
-              <T f="gras" style={{ marginBottom: 6 }}>Poids (kg)</T>
-              <Champ valeur={data.kg !== undefined ? String(data.kg) : ""} onChange={(s) => set("kg", s)} placeholder={poids ? String(poids.data.kg).replace(".", ",") : "Ex. 6,3"} clavier="decimal-pad" />
-              <T f="gras" style={{ marginTop: 14, marginBottom: 6 }}>Taille (cm)</T>
-              <Champ valeur={data.cm !== undefined ? String(data.cm) : ""} onChange={(s) => set("cm", s)} placeholder="Facultatif" clavier="decimal-pad" />
-              <T f="gras" style={{ marginTop: 14, marginBottom: 6 }}>Périmètre crânien (cm)</T>
-              <Champ valeur={data.pc !== undefined ? String(data.pc) : ""} onChange={(s) => set("pc", s)} placeholder="Facultatif" clavier="decimal-pad" />
+              <T f="gras" style={{ marginBottom: 8 }}>Poids</T>
+              <Roue valeurs={pas(1, 20, 0.05)} valeur={data.kg !== undefined && data.kg !== "" ? Number(String(data.kg).replace(",", ".")) : Number(poids?.data?.kg) || 4} set={(v) => set("kg", v)} unite="kg" format={(v) => v.toFixed(2).replace(".", ",")} accent={C.jauneEncre} />
+              {([["cm", "Taille", pas(40, 120, 0.5), 60], ["pc", "Périmètre crânien", pas(30, 56, 0.5), 40]] as [string, string, number[], number][]).map(([c, nom, vals, def]) => (
+                <View key={c} style={{ marginTop: 16 }}>
+                  {data[c] === undefined || data[c] === "" ? (
+                    <Pressable accessibilityRole="button" onPress={() => { vibrer(); set(c, def); }} style={{ minHeight: 44, justifyContent: "center" }}><T f="gras" style={{ color: C.violet }}>+ Ajouter : {nom.toLowerCase()}</T></Pressable>
+                  ) : (<>
+                    <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}><T f="gras">{nom}</T>
+                      <Pressable onPress={() => set(c, undefined)} style={{ minHeight: 44, justifyContent: "center", paddingHorizontal: 6 }}><T style={{ color: C.doux }}>Retirer</T></Pressable></View>
+                    <Roue valeurs={vals} valeur={Number(String(data[c]).replace(",", ".")) || def} set={(v) => set(c, v)} unite="cm" format={(v) => String(v).replace(".", ",")} accent={C.jauneEncre} />
+                  </>)}
+                </View>
+              ))}
             </>)}
 
             {k === "vaccin" && (<>
