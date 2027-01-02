@@ -101,7 +101,7 @@ export default function Accueil() {
         )}
         <View style={{ marginTop: 14, backgroundColor: C.blanc, borderRadius: 26, padding: 14, paddingHorizontal: 18, flexDirection: "row", alignItems: "center", gap: 12 }}>
           {dodo ? (
-            <View style={{ flex: 1 }}><T style={{ fontSize: 13, color: C.doux }}>{bb.prenom} dort depuis {heure(dodo.t)}</T><T f="titre" style={{ fontSize: 24 }}>{duree(Date.now() - new Date(dodo.t).getTime())}</T></View>
+            <View style={{ flex: 1 }}><T style={{ fontSize: 13, color: C.doux }}>{bb.prenom} dort depuis</T><T f="titre" style={{ fontSize: 24 }}>{duree(Date.now() - new Date(dodo.t).getTime())}</T><T style={{ fontSize: 12, color: C.doux }}>endormi à {heure(dodo.t)}</T></View>
           ) : prevu ? (
             <View style={{ flex: 1 }}><T style={{ fontSize: 13, color: C.doux }}>{prevu.nuit ? "Il fait ses nuits, prochain repas" : allaite ? "Prochaine tétée vers" : "Prochain biberon vers"}</T><T f="titre" style={{ fontSize: 24 }}>{prevu.nuit ? "au réveil" : heure(prevu.quand)}</T></View>
           ) : (
@@ -166,7 +166,7 @@ function Relais({ ev }: { ev: Ev[] }) {
     <View style={{ marginTop: 14, backgroundColor: C.relais, borderRadius: 22, padding: 14 }}>
       <T f="titre" style={{ fontSize: 17, marginBottom: 6, color: C.relaisEncre }}>À savoir</T>
       <T style={{ color: C.relaisEncre }}>Dernier biberon : {b ? heure(b.t) + (b.data?.ml ? " (" + b.data.ml + " ml)" : "") + ", " + ilYa(b.t) : "pas encore noté"}</T>
-      {d && <T style={{ color: C.relaisEncre }}>{d.data?.fin ? "Réveillé à " + heure(d.data.fin) : "Dort depuis " + heure(d.t)}</T>}
+      {d && <T style={{ color: C.relaisEncre }}>{d.data?.fin ? "Réveillé à " + heure(d.data.fin) : "Dort depuis " + duree(Date.now() - new Date(d.t).getTime())}</T>}
       {m && Date.now() - new Date(m.t).getTime() < 24 * 3600000 && <T style={{ color: C.relaisEncre }}>Médicament : {texte(m)} à {heure(m.t)}</T>}
       {n && Date.now() - new Date(n.t).getTime() < 24 * 3600000 && <T style={{ color: C.relaisEncre }}>Note de {n.auteur} : {n.data?.texte}</T>}
     </View>
