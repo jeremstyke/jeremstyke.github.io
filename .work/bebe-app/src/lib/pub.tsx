@@ -2,13 +2,13 @@
 // - Bannière discrète en bas de l'accueil et des stats. Jamais en mode nuit, jamais pour la personne qui garde l'enfant,
 //   jamais dans les formulaires.
 // - Parrainage : aucune pub pendant les mois sans pub gagnés (sansPub).
-// - Interstitiel seulement à l'ouverture d'un guide (arrive avec les guides), au plus une fois par heure. Jamais après avoir noté.
+// - Interstitiel à l'ouverture d'un guide ou des Stats : un seul plein écran toutes les 3 h, jamais les 2 premiers jours. Jamais après avoir noté.
 // Ordre au lancement : demande « Autoriser le suivi » d'Apple, puis message de consentement Google (RGPD), puis la pub.
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { getTrackingPermissionsAsync, requestTrackingPermissionsAsync } from "expo-tracking-transparency";
 import { useEffect, useState } from "react";
 import { AppState, Image, Platform, Text, View } from "react-native";
-import { sansPub, useStore } from "./store";
+import { calculerNuit, lire, sansPub, useStore } from "./store";
 import mobileAds, { AdEventType, AdsConsent, AdsConsentPrivacyOptionsRequirementStatus, BannerAd, BannerAdSize, InterstitialAd, NativeAdView, NativeAsset, NativeAssetType, NativeMediaView, useNativeAd } from "react-native-google-mobile-ads";
 import { C } from "./theme";
 
@@ -29,6 +29,7 @@ function appliActive(): Promise<void> {
 export function demarrerPub() {
   if (demarre) return demarre;
   demarre = (async () => {
+    AsyncStorage.getItem("msb.pub.debut").then((v) => { if (!v) AsyncStorage.setItem("msb.pub.debut", String(Date.now())); }).catch(() => {});
     if (Platform.OS === "ios") {
       try { await appliActive(); await new Promise((r) => setTimeout(r, 800)); const t = await getTrackingPermissionsAsync(); if (t.status === "undetermined") await requestTrackingPermissionsAsync(); } catch {}
     }
@@ -72,16 +73,24 @@ function chargerInter() {
     inter.load();
   } catch {}
 }
-// À appeler seulement à l'ouverture d'un guide : au plus une fois par heure
-export async function interstitielGuide(): Promise<void> {
+// Interstitiel (2 janv. 2027, Jeremy : « privilégie toujours l'UX, mais je dois gagner de l'argent ») :
+// à l'ouverture d'un guide ou des Stats, au plus UN plein écran toutes les 3 heures dans toute l'appli,
+// jamais les 2 premiers jours, jamais en mode nuit, jamais pour la personne qui garde, jamais pendant un mois sans pub.
+const CLE_DEBUT = "msb.pub.debut";
+export async function interstitiel(): Promise<void> {
   try {
-    if (!pret || !inter || !interPret || sansPub()) return;
+    const e = lire();
+    if (!pret || !inter || !interPret || sansPub() || calculerNuit(e) || e.profil?.moi.role === "garde") return;
+    let debut = Number(await AsyncStorage.getItem(CLE_DEBUT)) || 0;
+    if (!debut) { debut = Date.now(); await AsyncStorage.setItem(CLE_DEBUT, String(debut)); }
+    if (Date.now() - debut < 2 * 86400000) return;
     const der = Number(await AsyncStorage.getItem(CLE_INTER)) || 0;
-    if (Date.now() - der < 3600000) return;
+    if (Date.now() - der < 3 * 3600000) return;
     await AsyncStorage.setItem(CLE_INTER, String(Date.now()));
     await new Promise<void>((ok) => { finInter = ok; inter!.show().catch(() => { finInter = null; ok(); }); });
   } catch {}
 }
+export const interstitielGuide = interstitiel;
 
 // Pub native dans la liste des guides (2 janv. 2027) : une carte au style de l'appli, avec la mention « Annonce ».
 // Rien ne s'affiche sans pub prête, sans consentement, ou pendant un mois sans pub gagné par parrainage.

@@ -4,7 +4,9 @@ import { ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Carte, T } from "../../composants/ui";
 import { duree, jourCourt, nuitsCompletes, parJour } from "../../lib/calc";
-import { BannierePub } from "../../lib/pub";
+import { BannierePub, interstitiel } from "../../lib/pub";
+import { useFocusEffect } from "expo-router";
+import { useCallback } from "react";
 import { ChoixBebe, useBebe } from "../../composants/bebes";
 import { liste, useStore } from "../../lib/store";
 import { C } from "../../lib/theme";
@@ -36,6 +38,7 @@ function Compare({ titre, cette, avant, fmt }: { titre: string; cette: number; a
 }
 
 export default function Stats() {
+  useFocusEffect(useCallback(() => { interstitiel(); }, []));
   const ins = useSafeAreaInsets();
   const events = useStore((e) => e.events);
   const bebe = useBebe().prenom;
