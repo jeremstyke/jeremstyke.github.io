@@ -1,0 +1,26 @@
+// Couvertures des guides, incluses dans l'appli (générées par tools/msb_couvertures.py). Un nouveau guide sans couverture locale prend celle du site.
+const L: Record<string, any> = {
+  "bain-de-bebe": require("../../assets/guides/bain-de-bebe.webp"),
+  "coliques-pleurs": require("../../assets/guides/coliques-pleurs.webp"),
+  "combien-de-biberons": require("../../assets/guides/combien-de-biberons.webp"),
+  "diversification": require("../../assets/guides/diversification.webp"),
+  "fievre-quand-consulter": require("../../assets/guides/fievre-quand-consulter.webp"),
+  "mois-1": require("../../assets/guides/mois-1.webp"),
+  "mois-10": require("../../assets/guides/mois-10.webp"),
+  "mois-11": require("../../assets/guides/mois-11.webp"),
+  "mois-12": require("../../assets/guides/mois-12.webp"),
+  "mois-2": require("../../assets/guides/mois-2.webp"),
+  "mois-3": require("../../assets/guides/mois-3.webp"),
+  "mois-4": require("../../assets/guides/mois-4.webp"),
+  "mois-5": require("../../assets/guides/mois-5.webp"),
+  "mois-6": require("../../assets/guides/mois-6.webp"),
+  "mois-7": require("../../assets/guides/mois-7.webp"),
+  "mois-8": require("../../assets/guides/mois-8.webp"),
+  "mois-9": require("../../assets/guides/mois-9.webp"),
+  "poids-premiers-jours": require("../../assets/guides/poids-premiers-jours.webp"),
+  "poussees-dentaires": require("../../assets/guides/poussees-dentaires.webp"),
+  "preparer-rendez-vous-pediatre": require("../../assets/guides/preparer-rendez-vous-pediatre.webp"),
+  "sommeil-en-securite": require("../../assets/guides/sommeil-en-securite.webp"),
+  "vaccins-bebe": require("../../assets/guides/vaccins-bebe.webp"),
+};
+export const couverture = (id: string) => L[id] || { uri: "https://jdjweb.app/monsuivibebe/guides/img/" + id + ".webp" };

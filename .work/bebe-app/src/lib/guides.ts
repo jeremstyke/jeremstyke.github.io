@@ -35,3 +35,6 @@ export function moisRevolus(naissance: string | null): number | null {
   if (a.getDate() < n.getDate()) m--;
   return Math.max(0, m);
 }
+
+// Temps de lecture (200 mots par minute)
+export const minutes = (g: Guide) => Math.max(2, Math.ceil(g.blocs.reduce((n, b) => n + b.slice(1).join(" ").split(/\s+/).length, 0) / 180));
