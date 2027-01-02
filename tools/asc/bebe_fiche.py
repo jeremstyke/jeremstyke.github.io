@@ -1,10 +1,10 @@
-# Mon suivi bébé : remplit la fiche App Store en français et envoie les captures (2 janv. 2027). N'envoie rien à Apple pour vérification.
+# Tibou : remplit la fiche App Store en français et envoie les captures (2 janv. 2027). N'envoie rien à Apple pour vérification.
 import os
 os.environ["APP"] = "6855256110"
 import glob, hashlib, requests
 from asc import req, APP
 
-DESC = """Mon suivi bébé, c'est l'appli gratuite pour noter la journée de bébé en un geste et la partager en direct avec l'autre parent, la nounou ou les grands-parents.
+DESC = """Tibou, c'est l'appli gratuite pour noter la journée de bébé en un geste et la partager en direct avec l'autre parent, la nounou ou les grands-parents.
 
 UN APPUI, C'EST NOTÉ
 - Biberon, tétée, couche, dodo, bain, médicament, poids : un appui suffit
@@ -43,17 +43,17 @@ GRATUIT ET SANS COMPTE
 - Jamais de pub la nuit ni pendant que vous notez
 - Vos données restent sur votre téléphone et sur un serveur en Europe, et vous pouvez tout supprimer à tout moment
 
-Mon suivi bébé aide à noter, il ne remplace pas l'avis d'un médecin et ne calcule jamais de dose de médicament. En cas d'urgence, appelez le 15."""
+Tibou aide à noter, il ne remplace pas l'avis d'un médecin et ne calcule jamais de dose de médicament. En cas d'urgence, appelez le 15."""
 
 VLOC = {"description": DESC,
         "keywords": "bebe,suivi,biberon,allaitement,tetee,couche,sommeil,nourrisson,naissance,parents,maman,papa,jumeaux",
         "promotionalText": "Biberons, couches et dodos notés en un geste et partagés en direct entre parents. Rappels, mode nuit, PDF pour le pédiatre, un guide par mois. Gratuit, sans compte.",
         "supportUrl": "https://jdjweb.app/monsuivibebe/assistance/", "marketingUrl": "https://jdjweb.app/monsuivibebe/"}
-ILOC = {"name": "Mon suivi bébé", "subtitle": "Biberon, couche, dodo à deux", "privacyPolicyUrl": "https://jdjweb.app/monsuivibebe/confidentialite/"}
+ILOC = {"name": "Tibou : suivi bébé", "subtitle": "Biberon, couche, dodo à deux", "privacyPolicyUrl": "https://jdjweb.app/monsuivibebe/confidentialite/"}
 
 s, j = req("GET", f"/v1/apps/{APP}/appStoreVersions?filter[platform]=IOS", quiet=True)
 ver = j["data"][0]; print("VERSION", ver["attributes"]["versionString"], ver["attributes"]["appStoreState"])
-req("PATCH", f"/v1/appStoreVersions/{ver['id']}", {"data": {"type": "appStoreVersions", "id": ver["id"], "attributes": {"copyright": "2027 Mon suivi bébé"}}}, quiet=True)
+req("PATCH", f"/v1/appStoreVersions/{ver['id']}", {"data": {"type": "appStoreVersions", "id": ver["id"], "attributes": {"copyright": "2027 Tibou"}}}, quiet=True)
 s, j = req("GET", f"/v1/appStoreVersions/{ver['id']}/appStoreVersionLocalizations", quiet=True)
 print("LOCALES", [l["attributes"]["locale"] for l in j["data"]])
 loc = next((l for l in j["data"] if l["attributes"]["locale"].startswith("fr")), None)
