@@ -57,8 +57,7 @@
                   "systemSmall",
                   "systemMedium",
                   "accessoryRectangular"
-                ],
-                "initialLayout": "src/widgets/Resume.tsx"
+                ]
               }
             }
           ],
