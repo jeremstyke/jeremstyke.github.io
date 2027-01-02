@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { ActivityIndicator, Platform, View } from "react-native";
 import * as Notifications from "expo-notifications";
 import { chargerRappels, replanifierBientot } from "../lib/rappels";
+import { majWidget } from "../lib/widget";
 import { calculerNuit, charger, useStore } from "../lib/store";
 import { appliquerTheme, C, F } from "../lib/theme";
 
@@ -18,7 +19,7 @@ export default function Racine() {
   useEffect(() => { charger(); chargerRappels(); }, []);
   // Rappels : recalculés à chaque nouvelle note (la sienne ou celle de l'autre parent)
   const events = useStore((e) => e.events);
-  useEffect(() => { if (pret) replanifierBientot(); }, [events, pret]);
+  useEffect(() => { if (pret) { replanifierBientot(); majWidget(); } }, [events, pret]);
   useEffect(() => {
     if (Platform.OS === "web") return;
     const s = Notifications.addNotificationResponseReceivedListener((r) => { const d: any = r.notification.request.content.data || {}; if (d.k === "bib") router.push("/noter?k=bib"); });

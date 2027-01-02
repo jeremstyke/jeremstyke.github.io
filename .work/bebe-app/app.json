@@ -32,7 +32,9 @@
         {
           "iosAppId": "ca-app-pub-8638687738606649~4701572302",
           "userTrackingUsageDescription": "Cela permet d'afficher des publicités plus adaptées, qui gardent Mon suivi bébé gratuit.",
-          "skAdNetworkItems": ["cstr6suwn9.skadnetwork"]
+          "skAdNetworkItems": [
+            "cstr6suwn9.skadnetwork"
+          ]
         }
       ],
       [
@@ -40,9 +42,31 @@
         {
           "userTrackingPermission": "Cela permet d'afficher des publicités plus adaptées, qui gardent Mon suivi bébé gratuit."
         }
+      ],
+      [
+        "expo-widgets",
+        {
+          "groupIdentifier": "group.com.monsuivibebe.app",
+          "widgets": [
+            {
+              "name": "Resume",
+              "displayName": "Mon suivi bébé",
+              "description": "Dernier repas, sommeil et prochain repas de bébé.",
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall",
+                  "systemMedium"
+                ],
+                "initialLayout": "src/widgets/Resume.tsx"
+              }
+            }
+          ]
+        }
       ]
     ],
-    "experiments": { "typedRoutes": false },
+    "experiments": {
+      "typedRoutes": false
+    },
     "owner": "folka"
   }
 }
