@@ -10,6 +10,7 @@ import os, shutil, re, glob, html, subprocess, tempfile
 SITES_LOC = {
     'qrcodepanda': ('QR Code Panda', 'qr', '#2D3FD3'),
     'jetboxmail': ('Jetbox Mail', 'jetbox', '#2852B8'),
+    'monsuivibebe': ('Mon suivi bébé', 'msb', '#5B4BDB'),   # 2 janv. 2027 : guides de l'appli
 }
 SITES_EXT = {   # dépôt -> (nom, logo, couleur, domaine)
     'qui-offre-a-qui': ('Qui offre à qui', 'qoaq', '#1F7A57', 'https://qui-offre-a-qui.fr'),

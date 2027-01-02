@@ -119,6 +119,7 @@ def main(dest):
         for x_p in ('sitemap.xml', 'llms.txt', 'robots.txt'):
             if os.path.exists(os.path.join(pdf, x_p)): os.remove(os.path.join(pdf, x_p))
     sys.path.insert(0, ICI)
+    import msb; msb.mini_site(dest)   # mini-site Mon suivi bébé : avant les derniers articles de l'accueil et la barre JDJWeb
     import vitrine_plus
     arts = vitrine_plus.articles(dest)
     import blog   # blog JDJWeb (28 déc 2026) : /blog/ et /en/blog/
@@ -180,7 +181,6 @@ def main(dest):
         return ('<!--jdj-top--><div class="jdj-top">' + BAR_CSS +
                 '<a href="%s" aria-label="JDJWeb"><b>J</b><strong>JDJWeb</strong></a>' % accueil +
                 '<nav class="jdj-menu">' + ''.join('<a class="jdj-tous" href="%s"><span>%s</span></a>' % (u, n) for n, u in L) + '</nav></div><!--/jdj-top-->')
-    import msb; msb.mini_site(dest)   # 1er janv. 2027 : mini-site de l'appli Mon suivi bébé  (avant la barre JDJWeb)
     rx_body = re.compile(r'<body[^>]*>', re.I)
     nb = 0
     for f in glob.glob(os.path.join(dest, '**', '*.html'), recursive=True):

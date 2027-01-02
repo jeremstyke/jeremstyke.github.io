@@ -77,7 +77,8 @@
      "Sa peau ou le blanc de ses yeux jaunit de plus en plus.",
      "Le cordon rougit, coule ou sent mauvais."
     ]
-   ]
+   ],
+   "date": "2027-01-02"
   },
   {
    "id": "mois-2",
@@ -156,7 +157,8 @@
      "Il a de la fièvre, surtout avant trois mois.",
      "Il pleure de façon inhabituelle, inconsolable, ou semble très mou."
     ]
-   ]
+   ],
+   "date": "2027-01-02"
   },
   {
    "id": "mois-3",
@@ -229,7 +231,8 @@
      "Il ne suit pas du regard et ne sourit pas.",
      "Il a de la fièvre avant trois mois ou boit nettement moins."
     ]
-   ]
+   ],
+   "date": "2027-01-02"
   },
   {
    "id": "mois-4",
@@ -313,7 +316,8 @@
      "Il semble ne pas entendre ou ne pas voir correctement.",
      "Il perd des compétences qu'il avait acquises."
     ]
-   ]
+   ],
+   "date": "2027-01-02"
   },
   {
    "id": "mois-5",
@@ -388,7 +392,8 @@
      "Il ne porte jamais les objets à la bouche et ne s'intéresse pas à ce qui l'entoure.",
      "Il a une réaction (plaques, gonflement, vomissements) après un nouvel aliment."
     ]
-   ]
+   ],
+   "date": "2027-01-02"
   },
   {
    "id": "mois-6",
@@ -464,7 +469,8 @@
      "Il ne babille pas et ne réagit pas à son prénom ou aux bruits.",
      "Il semble très raide ou très mou."
     ]
-   ]
+   ],
+   "date": "2027-01-02"
   },
   {
    "id": "mois-7",
@@ -539,7 +545,8 @@
      "Il ne réagit pas à son prénom ni aux sons.",
      "Il ne s'intéresse pas aux personnes qui l'entourent."
     ]
-   ]
+   ],
+   "date": "2027-01-02"
   },
   {
    "id": "mois-8",
@@ -616,7 +623,8 @@
      "Il ne babille plus ou a perdu des compétences.",
      "Il ne s'intéresse pas à ce qui l'entoure."
     ]
-   ]
+   ],
+   "date": "2027-01-02"
   },
   {
    "id": "mois-9",
@@ -690,7 +698,8 @@
      "Il ne babille pas, ne réagit pas à son prénom.",
      "Il ne regarde pas ce que tu lui montres du doigt."
     ]
-   ]
+   ],
+   "date": "2027-01-02"
   },
   {
    "id": "mois-10",
@@ -766,7 +775,8 @@
      "Il ne fait aucun geste pour communiquer.",
      "Il a perdu des acquis."
     ]
-   ]
+   ],
+   "date": "2027-01-02"
   },
   {
    "id": "mois-11",
@@ -840,7 +850,8 @@
      "Il ne montre rien du doigt et ne fait pas de gestes pour communiquer.",
      "Il ne dit aucune syllabe et ne babille pas."
     ]
-   ]
+   ],
+   "date": "2027-01-02"
   },
   {
    "id": "mois-12",
@@ -922,7 +933,8 @@
      "Il ne dit aucune syllabe, ne montre pas du doigt.",
      "Il a perdu des compétences qu'il avait acquises."
     ]
-   ]
+   ],
+   "date": "2027-01-02"
   },
   {
    "id": "sommeil-en-securite",
@@ -1022,7 +1034,8 @@
      "p",
      "En cas de doute sur une situation particulière (bébé prématuré, reflux, matériel), parles-en à ton pédiatre, à ta sage-femme ou à la PMI."
     ]
-   ]
+   ],
+   "date": "2027-01-02"
   },
   {
    "id": "combien-de-biberons",
@@ -1113,7 +1126,8 @@
      "Il semble très fatigué, mou, ou perd du poids.",
      "Tu as un doute : ton médecin ou la PMI sont là pour ça."
     ]
-   ]
+   ],
+   "date": "2027-01-02"
   },
   {
    "id": "fievre-quand-consulter",
@@ -1203,7 +1217,8 @@
      "p",
      "Avec le PDF pour le médecin, dans l'onglet Santé, tu as tout cela sur une seule page."
     ]
-   ]
+   ],
+   "date": "2027-01-02"
   },
   {
    "id": "coliques-pleurs",
@@ -1282,7 +1297,8 @@
      "Ses pleurs te paraissent différents : plus aigus, plaintifs, ou il est anormalement mou.",
      "Tu te sens débordé ou triste depuis plusieurs jours : parles-en aussi pour toi."
     ]
-   ]
+   ],
+   "date": "2027-01-02"
   },
   {
    "id": "diversification",
@@ -1378,7 +1394,8 @@
      "Il refuse tout pendant plusieurs semaines ou prend mal du poids.",
      "Il s'étouffe souvent en mangeant."
     ]
-   ]
+   ],
+   "date": "2027-01-02"
   },
   {
    "id": "poids-premiers-jours",
@@ -1445,7 +1462,8 @@
      "Sa courbe stagne ou chute sur plusieurs pesées.",
      "Il boit peu, mouille peu ses couches, semble très fatigué ou jaune."
     ]
-   ]
+   ],
+   "date": "2027-01-02"
   },
   {
    "id": "vaccins-bebe",
@@ -1510,7 +1528,8 @@
      "p",
      "Dans l'onglet Santé de Mon suivi bébé, note chaque vaccin avec sa date : toute la famille le voit, et la liste apparaît dans le PDF pour le médecin. Tu peux aussi ajouter une note libre si bébé a eu un peu de fièvre le soir."
     ]
-   ]
+   ],
+   "date": "2027-01-02"
   },
   {
    "id": "poussees-dentaires",
@@ -1580,7 +1599,8 @@
      "p",
      "Note les nuits agitées dans Mon suivi bébé avec une note libre (« poussée dentaire ? ») : tu y verras plus clair au fil des semaines."
     ]
-   ]
+   ],
+   "date": "2027-01-02"
   },
   {
    "id": "bain-de-bebe",
@@ -1656,7 +1676,8 @@
      "La peau présente des rougeurs qui s'étendent, des croûtes ou des plaques qui ne passent pas.",
      "Bébé pleure beaucoup à chaque bain malgré tes ajustements."
     ]
-   ]
+   ],
+   "date": "2027-01-02"
   },
   {
    "id": "preparer-rendez-vous-pediatre",
@@ -1729,7 +1750,8 @@
      "p",
      "Note dans l'appli les nouvelles mesures (poids, taille, tour de tête) et les vaccins faits : la courbe se met à jour, et l'autre parent, qui n'était peut-être pas là, voit tout."
     ]
-   ]
+   ],
+   "date": "2027-01-02"
   }
  ]
 }

@@ -86,8 +86,8 @@ def page_guide(g, tous, i, store, vivant):
         autour = [x for x in tous if not x.get('mois') and x['id'] != g['id']]
     autour = [x for x in autour if x['id'] != g['id']][:3]
     meta = '<div class="meta"><span>%s</span><span>%d min de lecture</span></div>' % ('Mois %d' % g['mois'] if g.get('mois') else 'Guide pratique', minutes)
-    ld = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":%s,"description":%s,"image":"https://jdjweb.app%s/guides/img/%s.webp","inLanguage":"fr","publisher":{"@type":"Organization","name":"JDJWeb"}}</script>' % (
-        json_s(g['titre']), json_s(g['resume']), BASE, g['id'])
+    ld = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":%s,"description":%s,"image":"https://jdjweb.app%s/guides/img/%s.webp","inLanguage":"fr","datePublished":"%s","dateModified":"%s","publisher":{"@type":"Organization","name":"JDJWeb"}}</script>' % (
+        json_s(g['titre']), json_s(g['resume']), BASE, g['id'], g.get('date', '2027-01-02'), g.get('maj', g.get('date', '2027-01-02')))
     return (tete(g['titre'] + ' | Mon suivi bébé', g['resume'], '%s/guides/%s/' % (BASE, g['id']), '%s/guides/img/%s.webp' % (BASE, g['id'])).replace('</head>', ld + '</head>', 1)
             + '<main class="art" style="--c:%s"><div class="ariane"><a href="%s/">Mon suivi bébé</a> › <a href="%s/guides/">Guides</a></div>' % (COULEURS[i % len(COULEURS)], BASE, BASE)
             + '<img class="couv" src="%s/guides/img/%s.webp" alt="" width="1200" height="630">' % (BASE, g['id'])
