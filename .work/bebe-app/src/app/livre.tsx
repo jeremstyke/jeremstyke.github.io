@@ -11,6 +11,7 @@ import { rappels, setRappelPhoto } from "../lib/rappels";
 import { PREMIERES } from "../lib/souvenirs";
 import { Ev, liste, supprimer, useStore } from "../lib/store";
 import { C } from "../lib/theme";
+import { CarteCompte } from "../composants/carteCompte";
 
 const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
 const dateLongue = (t: string) => { const d = new Date(t); return d.getDate() + " " + MOIS[d.getMonth()] + " " + d.getFullYear(); };
@@ -46,6 +47,7 @@ export default function Livre() {
   return (
     <ScrollView style={{ backgroundColor: C.fond }} contentContainerStyle={{ padding: 20, paddingBottom: ins.bottom + 40, gap: 14 }}>
       <Stack.Screen options={{ title: "Le livre de " + bb.prenom }} />
+      <CarteCompte ou="livre" jours={2} />
       <T style={{ color: C.doux }}>{souvenirs.length ? souvenirs.length + " souvenir" + (souvenirs.length > 1 ? "s" : "") + ", visibles seulement par ta famille." : "Une photo par jour, et dans un an tu auras le film de sa première année."}</T>
       <View style={{ flexDirection: "row", gap: 10 }}>
         <Bouton titre="📸  Photo du jour" style={{ flex: 1 }} onPress={() => { vibrer(); router.push("/souvenir"); }} />

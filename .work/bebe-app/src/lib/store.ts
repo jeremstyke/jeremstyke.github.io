@@ -1,5 +1,5 @@
 // Données de Tibou : tout est gardé sur le téléphone et synchronisé avec les autres membres de la famille
-// (parents, nounou, grand-parents) par l'identifiant secret de la famille. Pas de compte, pas d'e-mail.
+// (parents, nounou, grand-parents) par l'identifiant secret de la famille. Compte par e-mail facultatif (2 janv. 2027) pour changer de téléphone.
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Crypto from "expo-crypto";
 import { useEffect, useState } from "react";
@@ -17,8 +17,8 @@ export type Chrono = { b: string; debut: string; g: number; d: number; cote: "g"
 export type Membre = { id: string; prenom: string; role: "parent" | "garde"; vu?: string };
 export type Profil = { famille: string; moi: Membre; bebe: string; naissance: string | null; nuitAuto: boolean };
 
-type Etat = { pret: boolean; profil: Profil | null; events: Record<string, Ev>; membres: Membre[]; enLigne: boolean; nuitForcee: boolean | null; nuit: boolean; bebes: Bebe[]; bebeActif: string; parrainage: Parrainage | null; chrono: Chrono | null; avatars: Record<string, string> };
-let etat: Etat = { pret: false, profil: null, events: {}, membres: [], enLigne: true, nuitForcee: null, nuit: false, bebes: [], bebeActif: "", parrainage: null, chrono: null, avatars: {} };
+type Etat = { pret: boolean; profil: Profil | null; events: Record<string, Ev>; membres: Membre[]; enLigne: boolean; nuitForcee: boolean | null; nuit: boolean; bebes: Bebe[]; bebeActif: string; parrainage: Parrainage | null; chrono: Chrono | null; avatars: Record<string, string>; compte: string | null };
+let etat: Etat = { pret: false, profil: null, events: {}, membres: [], enLigne: true, nuitForcee: null, nuit: false, bebes: [], bebeActif: "", parrainage: null, chrono: null, avatars: {}, compte: null };
 const abonnes = new Set<() => void>();
 function changer(p: Partial<Etat>) { etat = { ...etat, ...p }; abonnes.forEach((f) => f()); }
 export function useStore<T>(sel: (e: Etat) => T): T {
@@ -48,8 +48,8 @@ export function calculerNuit(e: Etat) {
   return !!e.profil?.nuitAuto && dort;
 }
 
-const K = { profil: "msb.profil", events: "msb.events", file: "msb.file", pull: "msb.pull", membres: "msb.membres", bebes: "msb.bebes", actif: "msb.actif", parr: "msb.parrainage", chrono: "msb.chrono", avatars: "msb.avatars" };
-const TOUTES = () => [K.profil, K.events, K.file, K.pull, K.membres, K.bebes, K.actif, K.parr, K.chrono, K.avatars];
+const K = { profil: "msb.profil", events: "msb.events", file: "msb.file", pull: "msb.pull", membres: "msb.membres", bebes: "msb.bebes", actif: "msb.actif", parr: "msb.parrainage", chrono: "msb.chrono", avatars: "msb.avatars", compte: "msb.compte" };
+const TOUTES = () => [K.profil, K.events, K.file, K.pull, K.membres, K.bebes, K.actif, K.parr, K.chrono, K.avatars, K.compte];
 let file: Ev[] = [];
 let dernierPull: string | null = null;
 
@@ -62,12 +62,12 @@ async function rpc(nom: string, corps: any) {
 
 export async function charger() {
   try {
-    const [p, e, f, d, m, b, a, pa, ch, av] = await Promise.all([K.profil, K.events, K.file, K.pull, K.membres, K.bebes, K.actif, K.parr, K.chrono, K.avatars].map((k) => AsyncStorage.getItem(k)));
+    const [p, e, f, d, m, b, a, pa, ch, av, co] = await Promise.all([K.profil, K.events, K.file, K.pull, K.membres, K.bebes, K.actif, K.parr, K.chrono, K.avatars, K.compte].map((k) => AsyncStorage.getItem(k)));
     file = f ? JSON.parse(f) : [];
     dernierPull = d || null;
     const profil: Profil | null = p ? JSON.parse(p) : null;
     const bebes: Bebe[] = b ? JSON.parse(b) : profil ? [{ id: profil.famille, prenom: profil.bebe, naissance: profil.naissance }] : [];
-    changer({ pret: true, profil, events: e ? JSON.parse(e) : {}, membres: m ? JSON.parse(m) : [], bebes, bebeActif: a && bebes.some((x) => x.id === a) ? a : profil?.famille || "", parrainage: pa ? JSON.parse(pa) : null, chrono: ch ? JSON.parse(ch) : null, avatars: av ? JSON.parse(av) : {} });
+    changer({ pret: true, profil, events: e ? JSON.parse(e) : {}, membres: m ? JSON.parse(m) : [], bebes, bebeActif: a && bebes.some((x) => x.id === a) ? a : profil?.famille || "", parrainage: pa ? JSON.parse(pa) : null, chrono: ch ? JSON.parse(ch) : null, avatars: av ? JSON.parse(av) : {}, compte: co || null });
   } catch { changer({ pret: true }); }
   demarrerSync();
 }
@@ -150,18 +150,35 @@ export async function retirerMembre(id: string) {
 // Supprime toutes les données de la famille (serveur et téléphone). Obligation RGPD.
 export async function toutSupprimer() {
   const p = etat.profil;
-  if (p) { try { await require("./photos").supprimerToutesPhotos(); } catch {} try { await rpc("msb_supprimer_famille", { f: p.famille }); } catch {} }
+  if (p) { try { await require("./compte").oublierCompte(); } catch {} try { await require("./photos").supprimerToutesPhotos(); } catch {} try { await rpc("msb_supprimer_famille", { f: p.famille }); } catch {} }
   await AsyncStorage.multiRemove(TOUTES()).catch(() => {});
   file = []; dernierPull = null;
-  changer({ profil: null, events: {}, membres: [], bebes: [], bebeActif: "", parrainage: null });
+  changer({ profil: null, events: {}, membres: [], bebes: [], bebeActif: "", parrainage: null, compte: null });
+}
+// Compte facultatif (2 janv. 2027) : l'e-mail relié à ce membre, gardé sur le téléphone
+export async function setCompte(email: string | null) {
+  changer({ compte: email });
+  if (email) await AsyncStorage.setItem(K.compte, email).catch(() => {}); else await AsyncStorage.removeItem(K.compte).catch(() => {});
+}
+// Nouveau téléphone : on reprend le même membre de la même famille (retrouvé par le compte), puis tout se resynchronise
+export async function restaurer(famille: string, moi: Membre, email: string) {
+  const info = await rpc("msb_famille", { f: famille });
+  if (!info) throw new Error("introuvable");
+  await setProfil({ famille, moi, bebe: info.bebe || "", naissance: info.naissance || null, nuitAuto: true });
+  majBebesLocal(info.bebes || [{ id: famille, prenom: info.bebe || "", naissance: info.naissance || null }], famille);
+  dernierPull = null; await AsyncStorage.removeItem(K.pull);
+  file = []; sauverFile();
+  changer({ events: {} });
+  await setCompte(email);
+  await synchro();
 }
 // Quitte la famille sur ce téléphone seulement
 export async function quitter() {
   const p = etat.profil;
-  if (p) { try { await rpc("msb_retirer", { f: p.famille, p_id: p.moi.id }); } catch {} }
+  if (p) { try { await require("./compte").oublierCompte(); } catch {} try { await rpc("msb_retirer", { f: p.famille, p_id: p.moi.id }); } catch {} }
   await AsyncStorage.multiRemove(TOUTES()).catch(() => {});
   file = []; dernierPull = null;
-  changer({ profil: null, events: {}, membres: [], bebes: [], bebeActif: "", parrainage: null });
+  changer({ profil: null, events: {}, membres: [], bebes: [], bebeActif: "", parrainage: null, compte: null });
 }
 
 // Photo de profil d'un bébé ou d'un membre (2 janv. 2027). photo = identifiant de la photo privée, ou null pour la retirer.

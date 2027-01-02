@@ -30,7 +30,7 @@ export function Puce({ titre, actif, onPress, couleur = C.violet, fondActif }: {
 
 export function Champ({ valeur, onChange, placeholder, clavier, style, multiline }: { valeur: string; onChange: (s: string) => void; placeholder?: string; clavier?: any; style?: any; multiline?: boolean }) {
   return (
-    <TextInput value={valeur} onChangeText={onChange} placeholder={placeholder} placeholderTextColor="#8E8BAA" keyboardType={clavier} multiline={multiline}
+    <TextInput value={valeur} onChangeText={onChange} placeholder={placeholder} placeholderTextColor="#8E8BAA" keyboardType={clavier} multiline={multiline} {...(clavier === "email-address" ? { autoCapitalize: "none", autoCorrect: false, autoComplete: "email", textContentType: "emailAddress" } as any : {})}
       style={[{ backgroundColor: C.blanc, borderRadius: 16, borderWidth: 2, borderColor: C.ligne, paddingHorizontal: 14, paddingVertical: 12, fontFamily: F.texte, fontSize: 17, color: C.encre, minHeight: 52 }, style]} />
   );
 }

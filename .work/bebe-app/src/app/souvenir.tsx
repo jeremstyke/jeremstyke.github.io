@@ -5,11 +5,13 @@ import { ActivityIndicator, Alert, Image, Linking, Pressable, ScrollView, View }
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useBebe } from "../composants/bebes";
 import { Bouton, Champ, Puce, T, vibrer } from "../composants/ui";
-import { nouvellePhoto } from "../lib/photos";
+import { nouvellePhoto, supprimerPhoto } from "../lib/photos";
 import { interstitiel } from "../lib/pub";
 import { PREMIERES } from "../lib/souvenirs";
-import { ajouter, liste, useStore } from "../lib/store";
+import { ajouter, liste, supprimer, useStore } from "../lib/store";
+import { debutJour } from "../lib/calc";
 import { C } from "../lib/theme";
+import { peutProposer, plusTard } from "../lib/compte";
 
 export default function Souvenir() {
   const ins = useSafeAreaInsets();
@@ -19,6 +21,8 @@ export default function Souvenir() {
   const bebeActif = useStore((e) => e.bebeActif);
   const faites = useMemo(() => new Set(liste(events, bebeActif).filter((e) => e.kind === "souvenir" && e.data?.premiere).map((e) => e.data.premiere)), [events, bebeActif]);
   const [premiere, setPremiere] = useState<string | undefined>(q.premiere);
+  // 2 janv. 2027 (Jeremy : « la photo du jour, on doit mettre qu'une seule photo ») : une seule photo du jour par bébé ; en ajouter une autre la remplace
+  const dejaJour = useMemo(() => { const d = debutJour(new Date()); return liste(events, bebeActif).find((e) => e.kind === "souvenir" && e.data?.photo && !e.data?.premiere && new Date(e.t) >= d); }, [events, bebeActif]);
   const [legende, setLegende] = useState("");
   const [photo, setPhoto] = useState<{ id: string; local: string } | null>(null);
   const [envoi, setEnvoi] = useState(false);
@@ -37,14 +41,24 @@ export default function Souvenir() {
   const p = PREMIERES.find((x) => x.id === premiere);
   const enregistrer = () => {
     vibrer();
+    if (photo && !p && dejaJour) { supprimer(dejaJour.id); supprimerPhoto(dejaJour.data.photo); }
     ajouter("souvenir", { photo: photo?.id, premiere: p?.id, premiereNom: p ? p.emoji + " " + p.nom : undefined, legende: legende.trim() || undefined });
-    router.back();
+    // 2 janv. 2027 : après une photo, proposer le compte pour la garder pour toujours (au plus une fois par semaine)
+    if (photo) peutProposer(7).then((oui) => { if (oui) { plusTard(); router.replace({ pathname: "/compte", params: { raison: "photo" } }); } else router.back(); });
+    else router.back();
   };
 
   return (
     <ScrollView style={{ backgroundColor: C.fond }} contentContainerStyle={{ padding: 20, paddingBottom: ins.bottom + 40 }} keyboardShouldPersistTaps="handled">
       <T f="titre" style={{ fontSize: 26 }}>{p ? p.emoji + " " + p.nom : "La photo du jour"}</T>
       <T style={{ color: C.doux, marginTop: 4, marginBottom: 16 }}>Pour le livre de {bb.prenom}. Visible seulement par ta famille.</T>
+      {!p && dejaJour && (
+        <View style={{ backgroundColor: C.jaune, borderRadius: 20, padding: 14, marginBottom: 14, gap: 8 }}>
+          <T f="gras" style={{ color: C.jauneEncre }}>La photo du jour est déjà faite ✓</T>
+          <T style={{ color: C.jauneEncre, fontSize: 14 }}>Une seule photo par jour : si tu en ajoutes une nouvelle, elle remplacera celle d'aujourd'hui. Pour un grand moment, choisis plutôt une grande première plus bas.</T>
+          <Pressable accessibilityRole="button" onPress={() => router.replace({ pathname: "/photo", params: { id: dejaJour.id } })} style={{ minHeight: 44, justifyContent: "center" }}><T f="gras" style={{ color: C.jauneEncre }}>Voir la photo du jour ›</T></Pressable>
+        </View>
+      )}
 
       {photo ? (
         <View style={{ borderRadius: 24, overflow: "hidden", marginBottom: 12 }}>
@@ -70,7 +84,7 @@ export default function Souvenir() {
         {PREMIERES.filter((x) => !faites.has(x.id) || x.id === premiere).map((x) => <Puce key={x.id} titre={x.emoji + " " + x.nom} actif={premiere === x.id} couleur={C.jauneEncre} onPress={() => setPremiere(premiere === x.id ? undefined : x.id)} />)}
       </View>
 
-      <Bouton titre="Ajouter au livre" style={{ marginTop: 22 }} desactive={envoi || (!photo && !p && !legende.trim())} onPress={enregistrer} />
+      <Bouton titre={photo && !p && dejaJour ? "Remplacer la photo du jour" : "Ajouter au livre"} style={{ marginTop: 22 }} desactive={envoi || (!photo && !p && !legende.trim())} onPress={enregistrer} />
     </ScrollView>
   );
 }

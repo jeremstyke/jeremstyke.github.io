@@ -49,6 +49,7 @@ export default function Racine() {
         <Stack.Screen name="succes" options={{ title: "Succès" }} />
         <Stack.Screen name="livre" options={{ title: "Le livre de bébé" }} />
         <Stack.Screen name="souvenir" options={{ presentation: "modal", title: "" }} />
+        <Stack.Screen name="compte" options={{ presentation: "modal", title: "" }} />
         <Stack.Screen name="photo" options={{ presentation: "fullScreenModal", headerShown: false }} />
       </Stack>
       {profil && <AnnonceSucces />}

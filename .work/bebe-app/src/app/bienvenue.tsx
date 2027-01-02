@@ -58,7 +58,10 @@ export default function Bienvenue() {
         <Pressable accessibilityRole="button" onPress={() => router.push("/rejoindre")} style={{ marginTop: 18, minHeight: 48, alignItems: "center", justifyContent: "center" }}>
           <T f="gras" style={{ color: C.violet, fontSize: 16 }}>J'ai reçu une invitation</T>
         </Pressable>
-        <T style={{ textAlign: "center", color: C.doux, fontSize: 13, marginTop: 14 }}>Pas de compte, pas d'e-mail. Les données servent seulement au suivi de ton bébé.</T>
+        <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: "/compte", params: { mode: "retrouver" } })} style={{ minHeight: 48, alignItems: "center", justifyContent: "center" }}>
+          <T f="gras" style={{ color: C.violet, fontSize: 16 }}>J'ai déjà un compte</T>
+        </Pressable>
+        <T style={{ textAlign: "center", color: C.doux, fontSize: 13, marginTop: 14 }}>Pas besoin de compte pour commencer. Les données servent seulement au suivi de ton bébé.</T>
       </ScrollView>
     </KeyboardAvoidingView>
   );

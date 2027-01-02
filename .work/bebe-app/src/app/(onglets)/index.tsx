@@ -11,6 +11,7 @@ import { T, vibrer } from "../../composants/ui";
 import { age, dernier, dernierPoids, dodoEnCours, duree, heure, ilYa, nuitsCompletes, prochainBiberon, texte, debutJour } from "../../lib/calc";
 import { BannierePub } from "../../lib/pub";
 import { urlsPhotos } from "../../lib/photos";
+import { CarteCompte } from "../../composants/carteCompte";
 import { ajouter, calculerNuit, Ev, liste, modifier, setNuitForcee, supprimer, tempsCote, useStore } from "../../lib/store";
 import { C, GENRES, Kind } from "../../lib/theme";
 
@@ -138,7 +139,7 @@ export default function Accueil() {
           const debut = debutJour(new Date());
           const auj = sv.some((e) => new Date(e.t) >= debut);
           // 2 janv. 2027 (Jeremy : « quand je clique sur photo du jour, je vois pas la photo ») : la photo du jour s'ouvre en grand, avec sa miniature
-          const duJour = sv.filter((e) => new Date(e.t) >= debut && e.data?.photo).sort((a, b) => +new Date(b.t) - +new Date(a.t))[0];
+          const duJour = sv.filter((e) => new Date(e.t) >= debut && e.data?.photo).sort((a, b) => ((a.data?.premiere ? 1 : 0) - (b.data?.premiere ? 1 : 0)) || (+new Date(b.t) - +new Date(a.t)))[0];
           return (
             <Pressable accessibilityRole="button" onPress={() => { vibrer(); if (duJour) router.push({ pathname: "/photo", params: { id: duJour.id } }); else router.push(auj ? "/livre" : "/souvenir"); }} onLongPress={() => router.push("/livre")}
               style={{ marginTop: 14, backgroundColor: C.jaune, borderRadius: 22, padding: 14, flexDirection: "row", alignItems: "center", gap: 12 }}>
@@ -151,6 +152,7 @@ export default function Accueil() {
             </Pressable>
           );
         })()}
+        {!garde && ev.length >= 3 && <CarteCompte ou="accueil" style={{ marginTop: 14 }} />}
 
         <View style={{ marginTop: 16, flexDirection: "row", justifyContent: "space-between", alignItems: "baseline" }}>
           <T f="titre" style={{ fontSize: 19 }}>Aujourd'hui</T>

@@ -12,6 +12,8 @@ import { teinteBebe } from "../../composants/bebes";
 import { Avatar, AvatarModifiable } from "../../composants/avatar";
 import { C } from "../../lib/theme";
 import { rappels, setRappelBiberon } from "../../lib/rappels";
+import { CarteCompte } from "../../composants/carteCompte";
+import { oublierCompte } from "../../lib/compte";
 
 const lienWeb = (f: string, r: string, de?: string) => "https://tibou-app.com/rejoindre/#f=" + f + "&r=" + r + (de ? "&de=" + encodeURIComponent(de) : "");
 const fr = (iso: string | null) => (iso ? iso.split("-").reverse().join("/") : "");
@@ -28,6 +30,7 @@ export default function Famille() {
   const ins = useSafeAreaInsets();
   useFocusEffect(useCallback(() => { interstitiel(); }, []));
   const profil = useStore((e) => e.profil)!;
+  const compte = useStore((e) => e.compte);
   const membres = useStore((e) => e.membres);
   const bebes = useStore((e) => e.bebes);
   const parr = useStore((e) => e.parrainage);
@@ -131,6 +134,16 @@ export default function Famille() {
           <Switch value={rapBib} onValueChange={basculerRappel} trackColor={{ true: C.violet }} />
         </View>}
       </Carte>
+
+      {profil.moi.role === "parent" && (compte ? (
+        <Carte>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+            <T style={{ fontSize: 26 }}>✅</T>
+            <View style={{ flex: 1 }}><T f="gras" style={{ fontSize: 16 }}>Compte : {compte}</T><T style={{ color: C.doux, fontSize: 13 }}>Le suivi et les photos sont sauvegardés. Sur un nouveau téléphone, touche « J'ai déjà un compte ».</T></View>
+          </View>
+          <Pressable onPress={() => confirmer("Supprimer le compte ?", "Le suivi reste sur ce téléphone et pour la famille, mais tu ne pourras plus le retrouver avec ton e-mail.", "Supprimer", () => oublierCompte())} style={{ minHeight: 44, justifyContent: "center", marginTop: 6 }}><T f="gras" style={{ color: C.rouge }}>Supprimer mon compte</T></Pressable>
+        </Carte>
+      ) : <CarteCompte ou="famille" />)}
 
       <Carte>
         <Pressable onPress={() => router.push("/confidentialite")} style={{ minHeight: 44, justifyContent: "center" }}><T f="gras" style={{ color: C.violet }}>Confidentialité</T></Pressable>
