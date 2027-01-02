@@ -87,11 +87,13 @@ def main(dest):
         # 29 déc 2026 (23h40, Jeremy) : les 4 guides d'achat retournent sur leur propre domaine, sans rien à voir avec JDJWeb :
         # leurs anciennes pages ici renvoient vers la même page sur leur domaine
         dom = {'lesoiseauxdujardin': 'https://lesoiseauxdujardin.fr/', 'malistebebe': 'https://malistebebe.fr/',
-               'malistemariage': 'https://malistedemariage.fr/', 'vieillirchezsoi': 'https://vieillir-chez-soi.fr/'}
+               'malistemariage': 'https://malistedemariage.fr/', 'vieillirchezsoi': 'https://vieillir-chez-soi.fr/',
+               'cleantab': 'https://getcleantab.com/'}   # 2 janv. 2027 (Jeremy) : CleanTab revient sur son domaine
         t0 = rel_f.split('/', 1)
         if t0[0] in dom:
             r_p = t0[1] if len(t0) > 1 else ''
             r_p = r_p[:-len('index.html')] if r_p.endswith('index.html') else r_p
+            if t0[0] == 'cleantab' and r_p.endswith('/'): r_p = r_p.rstrip('/')   # getcleantab.com : pages en .html, servies sans extension
             u_d = dom[t0[0]] + r_p
             open(d, 'w', encoding='utf-8').write('<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Redirection</title>'
                 '<link rel="canonical" href="%s"><script>location.replace(%s)</script><noscript><meta http-equiv="refresh" content="0; url=%s"></noscript></head>'
