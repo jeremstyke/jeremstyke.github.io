@@ -53,7 +53,13 @@ def _lire(f, base_url, racine):
             'lang': (lg.group(1)[:2].lower() if lg else 'fr')}
 
 
+# 2 janv. 2027 (Jeremy) : les 4 sites affiliés n'apparaissent jamais sur JDJWeb (accueil, derniers articles, blog)
+AFFILIES = ('lesoiseauxdujardin', 'malistebebe', 'malistedemariage', 'vieillir-chez-soi', 'vieillirchezsoi', 'listedenaissance')
+
 def articles(dest):
+    return [a for a in _articles(dest) if not any(x in (a.get('url', '') + a.get('img', '')) for x in AFFILIES)]
+
+def _articles(dest):
     tous = []
     for d, (nom, logo, c) in SITES_LOC.items():
         racine = os.path.join(dest, d)
