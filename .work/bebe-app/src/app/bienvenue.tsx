@@ -31,7 +31,7 @@ export default function Bienvenue() {
     <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1, backgroundColor: C.fond }}>
       <ScrollView contentContainerStyle={{ padding: 24, paddingTop: ins.top + 30, paddingBottom: ins.bottom + 30 }} keyboardShouldPersistTaps="handled">
         <View style={{ alignItems: "center", marginBottom: 18 }}><Nuage dort={false} t={96} /></View>
-        <T f="titre" style={{ fontSize: 30, textAlign: "center" }}>Mon suivi bébé</T>
+        <T f="titre" style={{ fontSize: 30, textAlign: "center" }}>Tibou</T>
         <T style={{ textAlign: "center", color: C.doux, marginTop: 6, marginBottom: 26, fontSize: 16 }}>Biberons, couches, dodos et santé, en un geste.{"\n"}Gratuit, et partagé avec toute la famille.</T>
 
         <T f="gras" style={{ marginBottom: 6 }}>Prénom de bébé</T>

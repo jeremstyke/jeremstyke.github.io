@@ -51,7 +51,7 @@ export function htmlMedecin(bebe: Bebe, ev: Ev[], jours: number): string {
     <h2>Notes</h2>
     ${tableau(["Date et heure", "Moment", "Note"], notes.map((e) => [dateHeure(e.t), e.kind === "note" ? "Note" : esc(sansEmoji(texte(e))), esc(e.kind === "note" ? e.data?.texte : e.data?.remarque)]))}
 
-    <p class="pied">Notes prises par les parents avec l'appli Mon suivi bébé. Ce document n'est pas un avis médical.</p>
+    <p class="pied">Notes prises par les parents avec l'appli Tibou. Ce document n'est pas un avis médical.</p>
   </body></html>`;
 }
 

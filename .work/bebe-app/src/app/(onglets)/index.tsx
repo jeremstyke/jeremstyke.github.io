@@ -79,7 +79,7 @@ export default function Accueil() {
         <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
           <Nuage dort={!!dodo} />
           <View style={{ flex: 1 }}>
-            <T style={{ fontSize: 13, color: C.doux }} numberOfLines={1}>{garde ? "Tu gardes" : "Mon suivi bébé"}{!enLigne ? " - hors ligne" : ""}</T>
+            <T style={{ fontSize: 13, color: C.doux }} numberOfLines={1}>{garde ? "Tu gardes" : "Tibou"}{!enLigne ? " - hors ligne" : ""}</T>
             <T f="titre" style={{ fontSize: bb.nb > 1 ? 22 : 26 }} numberOfLines={1} adjustsFontSizeToFit>{bb.prenom}{age(bb.naissance) ? ", " + age(bb.naissance) : ""}</T>
           </View>
           <View style={{ flexDirection: "row" }}>

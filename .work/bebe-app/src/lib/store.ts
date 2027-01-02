@@ -1,4 +1,4 @@
-// Données de Mon suivi bébé : tout est gardé sur le téléphone et synchronisé avec les autres membres de la famille
+// Données de Tibou : tout est gardé sur le téléphone et synchronisé avec les autres membres de la famille
 // (parents, nounou, grand-parents) par l'identifiant secret de la famille. Pas de compte, pas d'e-mail.
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Crypto from "expo-crypto";

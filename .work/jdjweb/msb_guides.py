@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # 2 janv. 2027 (Jeremy : « les guides bébé, il faudrait des images et que ce soit beaucoup plus joli ») :
-# pages web des guides de Mon suivi bébé, avec couvertures illustrées (Twemoji, CC BY 4.0).
+# pages web des guides de Tibou, avec couvertures illustrées (Twemoji, CC BY 4.0).
 import html as H
 from msb_accueil import NUAGE, APPLE
 
@@ -51,7 +51,7 @@ def tete(titre, desc, canon, image):
             '<title>%s</title><meta name="description" content="%s"><link rel="canonical" href="https://jdjweb.app%s">'
             '<link rel="icon" href="%s/icone.png"><meta name="apple-itunes-app" content="app-id=6855256110">'
             '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:image" content="https://jdjweb.app%s"><meta property="og:type" content="article">%s</head><body><div class="w">'
-            '<header class="nav"><a class="marque" href="%s/">%sMon suivi bébé</a><nav><a href="%s/">L\'appli</a><a href="%s/guides/">Guides</a></nav></header>') % (
+            '<header class="nav"><a class="marque" href="%s/">%sTibou</a><nav><a href="%s/">L\'appli</a><a href="%s/guides/">Guides</a></nav></header>') % (
         H.escape(titre), H.escape(desc), canon, BASE, H.escape(titre), H.escape(desc), image, CSS, BASE, NUAGE, BASE, BASE)
 
 def pied():
@@ -88,11 +88,11 @@ def page_guide(g, tous, i, store, vivant):
     meta = '<div class="meta"><span>%s</span><span>%d min de lecture</span></div>' % ('Mois %d' % g['mois'] if g.get('mois') else 'Guide pratique', minutes)
     ld = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":%s,"description":%s,"image":"https://jdjweb.app%s/guides/img/%s.webp","inLanguage":"fr","datePublished":"%s","dateModified":"%s","publisher":{"@type":"Organization","name":"JDJWeb"}}</script>' % (
         json_s(g['titre']), json_s(g['resume']), BASE, g['id'], g.get('date', '2027-01-02'), g.get('maj', g.get('date', '2027-01-02')))
-    return (tete(g['titre'] + ' | Mon suivi bébé', g['resume'], '%s/guides/%s/' % (BASE, g['id']), '%s/guides/img/%s.webp' % (BASE, g['id'])).replace('</head>', ld + '</head>', 1)
-            + '<main class="art" style="--c:%s"><div class="ariane"><a href="%s/">Mon suivi bébé</a> › <a href="%s/guides/">Guides</a></div>' % (COULEURS[i % len(COULEURS)], BASE, BASE)
+    return (tete(g['titre'] + ' | Tibou', g['resume'], '%s/guides/%s/' % (BASE, g['id']), '%s/guides/img/%s.webp' % (BASE, g['id'])).replace('</head>', ld + '</head>', 1)
+            + '<main class="art" style="--c:%s"><div class="ariane"><a href="%s/">Tibou</a> › <a href="%s/guides/">Guides</a></div>' % (COULEURS[i % len(COULEURS)], BASE, BASE)
             + '<img class="couv" src="%s/guides/img/%s.webp" alt="" width="1200" height="630">' % (BASE, g['id'])
             + '<h1>%s</h1>%s<p class="chapo">%s</p>%s%s' % (H.escape(g['titre']), meta, H.escape(g['resume']), somm, corps)
-            + '<div class="appli"><img src="%s/icone.png" alt=""><div><h3>Note tout en un geste avec Mon suivi bébé</h3><p>Biberons, couches, dodos, santé et un guide pour chaque mois, partagés avec l\'autre parent. Gratuit, sans compte.</p>%s</div></div>' % (BASE, bouton(store, vivant))
+            + '<div class="appli"><img src="%s/icone.png" alt=""><div><h3>Note tout en un geste avec Tibou</h3><p>Biberons, couches, dodos, santé et un guide pour chaque mois, partagés avec l\'autre parent. Gratuit, sans compte.</p>%s</div></div>' % (BASE, bouton(store, vivant))
             + '<p class="note">Ce guide donne des repères généraux et ne remplace pas l\'avis de ton médecin, de ta sage-femme ou de la PMI. En cas d\'urgence, appelle le 15.</p></main>'
             + ('<section><div class="titrebloc"><h2>À lire aussi</h2></div><div class="grille">%s</div></section>' % ''.join(carte(x) for x in autour) if autour else '')
             + pied())
@@ -104,8 +104,8 @@ def json_s(s):
 def page_liste(tous, store, vivant):
     mensuels = [g for g in tous if g.get('mois')]
     prat = [g for g in tous if not g.get('mois')]
-    return (tete('Guides pour les parents, mois par mois | Mon suivi bébé', 'Un guide pour chaque mois de bébé et des conseils pratiques : sommeil, biberons, fièvre, coliques, diversification, vaccins, dents, bain.', BASE + '/guides/', BASE + '/guides/img/mois-1.webp')
-            + '<main><div class="heroliste"><div><div class="ariane"><a href="%s/">Mon suivi bébé</a> › Guides</div><h1>Les guides des jeunes parents</h1><p>Un guide pour chaque mois de bébé, et des conseils pratiques écrits simplement, pour les questions de tous les jours.</p>%s</div><img src="%s/guides/img/sommeil-en-securite.webp" alt="" width="1200" height="630"></div>' % (BASE, bouton(store, vivant), BASE)
+    return (tete('Guides pour les parents, mois par mois | Tibou', 'Un guide pour chaque mois de bébé et des conseils pratiques : sommeil, biberons, fièvre, coliques, diversification, vaccins, dents, bain.', BASE + '/guides/', BASE + '/guides/img/mois-1.webp')
+            + '<main><div class="heroliste"><div><div class="ariane"><a href="%s/">Tibou</a> › Guides</div><h1>Les guides des jeunes parents</h1><p>Un guide pour chaque mois de bébé, et des conseils pratiques écrits simplement, pour les questions de tous les jours.</p>%s</div><img src="%s/guides/img/sommeil-en-securite.webp" alt="" width="1200" height="630"></div>' % (BASE, bouton(store, vivant), BASE)
             + '<div class="titrebloc"><h2>Mois par mois</h2><p>Choisis l\'âge de ton bébé.</p></div><div class="mois">%s</div>' % ''.join('<a href="%s/guides/%s/"><small>Mois</small>%d</a>' % (BASE, g['id'], g['mois']) for g in mensuels)
             + '<div class="titrebloc"><h2>Guides pratiques</h2><p>Sommeil, biberons, santé, bain : l\'essentiel, sans jargon.</p></div><div class="grille">%s</div>' % ''.join(carte(g) for g in prat)
             + '<div class="titrebloc"><h2>Les 12 premiers mois</h2><p>Ce que bébé découvre, ses repas, son sommeil et les rendez-vous, mois après mois.</p></div><div class="grille">%s</div></main>' % ''.join(carte(g) for g in mensuels)

@@ -14,7 +14,7 @@ export function useSucces() {
   return useMemo(() => calculerSucces(liste(events), bebes, membres, famille), [events, bebes, membres, famille]);
 }
 
-export const partagerSucces = (s: Succes) => Share.share({ message: `${s.emoji} ${s.titre} ! ${s.texte}\n\nSuivi avec l'appli Mon suivi bébé : https://jdjweb.app/monsuivibebe/` }).catch(() => {});
+export const partagerSucces = (s: Succes) => Share.share({ message: `${s.emoji} ${s.titre} ! ${s.texte}\n\nSuivi avec l'appli Tibou : https://jdjweb.app/monsuivibebe/` }).catch(() => {});
 
 export function AnnonceSucces() {
   const tous = useSucces();

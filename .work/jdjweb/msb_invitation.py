@@ -12,12 +12,12 @@ def page(store, vivant, mail):
     bouton = ('<a class="store" href="%s">%s<span><small>Télécharger dans</small>l\'App Store</span></a>' % (store, APPLE)) if vivant else \
              ('<span class="store off">%s<span><small>Bientôt dans</small>l\'App Store</span></span>' % APPLE)
     t = '''<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tu es invité à suivre bébé | Mon suivi bébé</title>
-<meta name="description" content="On t'invite à suivre bébé dans Mon suivi bébé : biberons, couches et dodos partagés en direct. Gratuit, sans compte.">
+<title>Tu es invité à suivre bébé | Tibou</title>
+<meta name="description" content="On t'invite à suivre bébé dans Tibou : biberons, couches et dodos partagés en direct. Gratuit, sans compte.">
 <meta name="robots" content="noindex"><link rel="canonical" href="https://jdjweb.app/monsuivibebe/rejoindre/">
 <link rel="icon" href="/monsuivibebe/icone.png"><link rel="apple-touch-icon" href="/monsuivibebe/icone.png">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Mon suivi bébé">
-<meta property="og:title" content="Tu es invité à suivre bébé 🍼"><meta property="og:description" content="Biberons, couches et dodos partagés en direct, dans l'appli gratuite Mon suivi bébé.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Tibou">
+<meta property="og:title" content="Tu es invité à suivre bébé 🍼"><meta property="og:description" content="Biberons, couches et dodos partagés en direct, dans l'appli gratuite Tibou.">
 <meta property="og:image" content="https://jdjweb.app/monsuivibebe/invitation.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="apple-itunes-app" content="app-id=6855256110">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -59,7 +59,7 @@ footer{margin:60px 0 40px;text-align:center;color:var(--doux);font-size:14px}foo
 @media (max-width:860px){.n3,.n1{display:none}.n2{top:70px!important;width:90px!important}.hero{grid-template-columns:1fr;text-align:left}.vis{height:480px}.etapes,.tuiles{grid-template-columns:1fr}.tel{width:230px}.bulle.b1{left:2%;top:40px}}
 </style></head><body>
 <div class="ciel"><span class="n n1">%(nuage)s</span><span class="n n2">%(nuage)s</span><span class="n n3">%(nuage)s</span>
-<div class="w"><a class="marque" href="/monsuivibebe/"><img src="/monsuivibebe/icone.png" alt="">Mon suivi bébé</a>
+<div class="w"><a class="marque" href="/monsuivibebe/"><img src="/monsuivibebe/icone.png" alt="">Tibou</a>
 <div class="hero"><div>
 <div class="carteb" id="bebe" hidden><span id="avs"></span><span><b id="nom"></b><span id="age"></span></span></div>
 <h1 id="titre">Tu es invité à suivre <em>bébé</em></h1>
@@ -85,7 +85,7 @@ footer{margin:60px 0 40px;text-align:center;color:var(--doux);font-size:14px}foo
 <div class="tuile" style="background:var(--ciel)"><i>💊</i><b>Les soins</b><span>Dernier médicament donné, à quelle heure. Fini les doubles doses.</span></div>
 </div>
 <div class="rass"><span>💜 100 % gratuit</span><span>🔒 Sans compte</span><span>🇪🇺 Données en Europe</span><span>🌙 Pensé pour la nuit</span></div>
-<footer><a href="/monsuivibebe/">Mon suivi bébé</a> - <a href="/monsuivibebe/confidentialite/">Confidentialité</a> - <a href="/monsuivibebe/assistance/">Assistance</a></footer>
+<footer><a href="/monsuivibebe/">Tibou</a> - <a href="/monsuivibebe/confidentialite/">Confidentialité</a> - <a href="/monsuivibebe/assistance/">Assistance</a></footer>
 </main>
 <script>
 (function(){
@@ -100,7 +100,7 @@ function age(n){if(!n)return '';var d=new Date(n+'T12:00:00'),j=Math.floor((Date
 function texte(noms){var liste=noms.length>1?noms.slice(0,-1).join(', ')+' et '+noms[noms.length-1]:noms[0];
  var qui=de?de+' t\\'invite':'Tu es invité';
  $('titre').innerHTML='';$('titre').appendChild(document.createTextNode(qui+(garde?' à garder ':' à suivre ')));var em=document.createElement('em');em.textContent=liste;$('titre').appendChild(em);
- document.title=(de?de+' t\\'invite':'Tu es invité')+' à suivre '+liste+' | Mon suivi bébé';
+ document.title=(de?de+' t\\'invite':'Tu es invité')+' à suivre '+liste+' | Tibou';
  if(garde){$('sous').textContent='Pendant que tu gardes '+liste+', note les biberons, les couches et les dodos en un geste. Les parents voient tout en direct, et toi, tu as l\\'essentiel à savoir sous les yeux.';$('t2').textContent='Ce que tu auras sous la main'}
  else $('sous').textContent='Biberons, couches, dodos, soins : tout ce qui est noté pour '+liste+' apparaîtra chez toi en direct. Plus besoin de demander « il a mangé quand ? ».';}
 texte(['bébé']);

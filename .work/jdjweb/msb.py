@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# 1er janv. 2027 : mini-site de l'appli iPhone « Mon suivi bébé » sur jdjweb.app/monsuivibebe/
+# 1er janv. 2027 : mini-site de l'appli iPhone « Tibou » sur jdjweb.app/monsuivibebe/
 # Pages : accueil, rejoindre (lien d'invitation entre parents), confidentialité, assistance.
 import os, shutil, json, html as H
 
@@ -25,11 +25,11 @@ def page(titre, desc, corps, index=True, chemin=''):
             '<title>%s</title><meta name="description" content="%s">%s'
             '<link rel="canonical" href="https://jdjweb.app/%s/%s"><link rel="icon" href="/%s/icone.png">'
             '<meta name="apple-itunes-app" content="app-id=6855256110"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">%s</head><body><div class="w">%s'
-            '<footer><a href="/%s/">Mon suivi bébé</a> - <a href="/%s/confidentialite/">Confidentialité</a> - '
+            '<footer><a href="/%s/">Tibou</a> - <a href="/%s/confidentialite/">Confidentialité</a> - '
             '<a href="/%s/assistance/">Assistance</a> - <a href="https://jdjweb.app/">JDJWeb</a></footer></div></body></html>') % (
         titre, desc, '' if index else '<meta name="robots" content="noindex">', P, chemin, P, CSS, corps, P, P, P)
 
-ACCUEIL = '''<img class="ic" src="/monsuivibebe/icone.png" alt="Icône de l'appli Mon suivi bébé">
+ACCUEIL = '''<img class="ic" src="/monsuivibebe/icone.png" alt="Icône de l'appli Tibou">
 <h1>Suivre son bébé ne devrait jamais être payant</h1>
 <p>Biberons, couches, dodos, soins, médicaments et poids : tout se note en un geste, et toute la famille voit la même chose en direct. Gratuit, sans compte.</p>
 <a class="btn" href="%s">Télécharger sur l'App Store</a>
@@ -52,7 +52,7 @@ ACCUEIL = '''<img class="ic" src="/monsuivibebe/icone.png" alt="Icône de l'appl
 
 REJOINDRE = '''<img class="ic" src="/monsuivibebe/icone.png" alt="">
 <h1>Rejoindre le suivi</h1>
-<p id="msg">On t'a invité à suivre un bébé dans <b>Mon suivi bébé</b>.</p>
+<p id="msg">On t'a invité à suivre un bébé dans <b>Tibou</b>.</p>
 <div class="carte"><p><b>1.</b> Installe l'appli (gratuite).</p><a class="btn" href="%s">Télécharger sur l'App Store</a>
 <p style="margin-top:16px"><b>2.</b> Ouvre l'invitation dans l'appli.</p><a class="btn v" id="ouvrir" href="monsuivibebe://rejoindre">Ouvrir dans l'appli</a>
 <p class="doux" style="margin-top:16px">Si le bouton ne marche pas : copie le lien de cette page, puis dans l'appli, touche « J'ai reçu une invitation » et colle-le.</p>
@@ -60,13 +60,13 @@ REJOINDRE = '''<img class="ic" src="/monsuivibebe/icone.png" alt="">
 <script>
 (function(){var h=location.hash.slice(1),q={};h.split('&').forEach(function(x){var k=x.split('=');if(k[0])q[k[0]]=decodeURIComponent(k[1]||'')});
 if(!/^[0-9a-f-]{36}$/i.test(q.f||'')){document.getElementById('msg').textContent="Ce lien d'invitation est incomplet. Demande à la personne de te le renvoyer.";return}
-var r=q.r==='garde'?'garde':'parent';if(r==='garde')document.getElementById('msg').innerHTML="On t'a invité à garder un bébé dans <b>Mon suivi bébé</b>.";
+var r=q.r==='garde'?'garde':'parent';if(r==='garde')document.getElementById('msg').innerHTML="On t'a invité à garder un bébé dans <b>Tibou</b>.";
 document.getElementById('ouvrir').href='monsuivibebe://rejoindre?f='+q.f+'&r='+r;
 document.getElementById('copier').onclick=function(e){e.preventDefault();var t=location.href;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){e.target.textContent='Lien copié'},function(){prompt('Copie ce lien :',t)})};
 })();
 </script>''' % STORE
 
-CONFID = '''<h1>Confidentialité</h1><p class="doux">Mon suivi bébé, mise à jour le 1er janvier 2027</p>
+CONFID = '''<h1>Confidentialité</h1><p class="doux">Tibou, mise à jour le 1er janvier 2027</p>
 <div class="carte">
 <h2 style="margin-top:0">Ce que l'appli garde</h2>
 <p>Le prénom et la date de naissance du bébé, les prénoms des membres de la famille, et ce que vous notez (biberons, couches, dodos, soins, médicaments, mesures, vaccins, notes).</p>
@@ -94,11 +94,11 @@ def mini_site(dest):
     os.makedirs(d, exist_ok=True)
     shutil.copy(os.path.join(ICI, 'monsuivibebe-src', 'icone.png'), os.path.join(d, 'icone.png'))
     shutil.copytree(os.path.join(ICI, 'monsuivibebe-src', 'captures'), os.path.join(d, 'captures'), dirs_exist_ok=True)
-    pages = [('', "Mon suivi bébé : appli gratuite de suivi de bébé sur iPhone",
+    pages = [('', "Tibou : appli gratuite de suivi de bébé sur iPhone",
               "Biberons, couches, dodos, médicaments et poids notés en un geste, synchronisés entre les parents. Gratuit, sans compte.", ACCUEIL, True),
-             ('rejoindre/', 'Rejoindre le suivi | Mon suivi bébé', "Invitation à suivre un bébé dans l'appli Mon suivi bébé.", REJOINDRE, False),
-             ('confidentialite/', 'Confidentialité | Mon suivi bébé', "Politique de confidentialité de l'appli Mon suivi bébé.", CONFID, True),
-             ('assistance/', 'Assistance | Mon suivi bébé', "Aide et contact pour l'appli Mon suivi bébé.", ASSIST, True)]
+             ('rejoindre/', 'Rejoindre le suivi | Tibou', "Invitation à suivre un bébé dans l'appli Tibou.", REJOINDRE, False),
+             ('confidentialite/', 'Confidentialité | Tibou', "Politique de confidentialité de l'appli Tibou.", CONFID, True),
+             ('assistance/', 'Assistance | Tibou', "Aide et contact pour l'appli Tibou.", ASSIST, True)]
     for chemin, t, desc, corps, idx in pages:
         f = os.path.join(d, chemin, 'index.html'); os.makedirs(os.path.dirname(f), exist_ok=True)
         open(f, 'w', encoding='utf-8').write(page(t, desc, corps, idx, chemin))
@@ -122,4 +122,4 @@ def mini_site(dest):
     open(os.path.join(d, 'sitemap.xml'), 'w').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + ''.join('<url><loc>https://jdjweb.app/%s/%s</loc></url>\n' % (P, c) for c, _, _, _, i in pages if i) + '</urlset>\n')
-    print('mini-site Mon suivi bébé :', len(pages), 'pages')
+    print('mini-site Tibou :', len(pages), 'pages')

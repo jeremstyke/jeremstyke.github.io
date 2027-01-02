@@ -121,7 +121,7 @@ def main(dest):
         for x_p in ('sitemap.xml', 'llms.txt', 'robots.txt'):
             if os.path.exists(os.path.join(pdf, x_p)): os.remove(os.path.join(pdf, x_p))
     sys.path.insert(0, ICI)
-    import msb; msb.mini_site(dest)   # mini-site Mon suivi bébé : avant les derniers articles de l'accueil et la barre JDJWeb
+    import msb; msb.mini_site(dest)   # mini-site Tibou : avant les derniers articles de l'accueil et la barre JDJWeb
     import vitrine_plus
     arts = vitrine_plus.articles(dest)
     import blog   # blog JDJWeb (28 déc 2026) : /blog/ et /en/blog/

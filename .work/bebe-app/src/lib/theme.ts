@@ -1,4 +1,4 @@
-// Couleurs et polices de Mon suivi bébé (style doux et enfantin validé par Jeremy le 1er janv. 2027).
+// Couleurs et polices de Tibou (style doux et enfantin validé par Jeremy le 1er janv. 2027).
 const JOUR = {
   fond: "#EEF4FF", blanc: "#FFFFFF", encre: "#26244A", doux: "#5B5880", ligne: "#E3E8F5",
   violet: "#5B4BDB", violetPale: "#E6E1FF",

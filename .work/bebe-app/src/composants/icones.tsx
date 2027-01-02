@@ -1,4 +1,4 @@
-// Icônes mignonnes de Mon suivi bébé (dessinées à la main, trait épais et rond).
+// Icônes mignonnes de Tibou (dessinées à la main, trait épais et rond).
 import Svg, { Circle, Path, Rect } from "react-native-svg";
 import { C, type Kind } from "../lib/theme";
 

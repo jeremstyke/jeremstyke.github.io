@@ -1,4 +1,4 @@
-// Guides de Mon suivi bébé (2 janv. 2027) : un guide pour chaque mois de bébé + des guides pratiques.
+// Guides de Tibou (2 janv. 2027) : un guide pour chaque mois de bébé + des guides pratiques.
 // Livrés avec l'appli, puis mis à jour sans nouveau build depuis jdjweb.app/monsuivibebe/guides.json.
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useEffect, useState } from "react";

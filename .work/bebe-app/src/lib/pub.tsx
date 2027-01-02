@@ -1,4 +1,4 @@
-// Publicité AdMob de Mon suivi bébé (1er janv. 2027). Règle de Jeremy : l'UX d'abord, mais des revenus aussi.
+// Publicité AdMob de Tibou (1er janv. 2027). Règle de Jeremy : l'UX d'abord, mais des revenus aussi.
 // - Bannière discrète en bas de l'accueil et des stats. Jamais en mode nuit, jamais pour la personne qui garde l'enfant,
 //   jamais dans les formulaires.
 // - Parrainage : aucune pub pendant les mois sans pub gagnés (sansPub).

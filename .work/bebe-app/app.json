@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Mon suivi bébé",
+    "name": "Tibou",
     "slug": "monsuivibebe",
     "scheme": "monsuivibebe",
     "version": "1.0.0",
@@ -31,7 +31,7 @@
         "react-native-google-mobile-ads",
         {
           "iosAppId": "ca-app-pub-8638687738606649~4701572302",
-          "userTrackingUsageDescription": "Cela permet d'afficher des publicités plus adaptées, qui gardent Mon suivi bébé gratuit.",
+          "userTrackingUsageDescription": "Cela permet d'afficher des publicités plus adaptées, qui gardent Tibou gratuit.",
           "skAdNetworkItems": [
             "cstr6suwn9.skadnetwork"
           ]
@@ -40,7 +40,7 @@
       [
         "expo-tracking-transparency",
         {
-          "userTrackingPermission": "Cela permet d'afficher des publicités plus adaptées, qui gardent Mon suivi bébé gratuit."
+          "userTrackingPermission": "Cela permet d'afficher des publicités plus adaptées, qui gardent Tibou gratuit."
         }
       ],
       [
@@ -50,7 +50,7 @@
           "widgets": [
             {
               "name": "Resume",
-              "displayName": "Mon suivi bébé",
+              "displayName": "Tibou",
               "description": "Dernier repas, sommeil et prochain repas de bébé.",
               "ios": {
                 "supportedFamilies": [

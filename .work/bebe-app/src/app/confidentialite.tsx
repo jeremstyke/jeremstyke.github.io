@@ -6,7 +6,7 @@ const P = ({ children }: { children: any }) => <T style={{ marginBottom: 12, lin
 export default function Confidentialite() {
   return (
     <ScrollView contentContainerStyle={{ padding: 22 }}>
-      <P>Mon suivi bébé sert à noter les moments de la journée de ton bébé (biberons, couches, sommeil, soins, médicaments, mesures, vaccins) et à les partager avec les personnes que tu invites.</P>
+      <P>Tibou sert à noter les moments de la journée de ton bébé (biberons, couches, sommeil, soins, médicaments, mesures, vaccins) et à les partager avec les personnes que tu invites.</P>
       <P>Pas de compte ni d'e-mail. Ce que tu notes est gardé sur ton téléphone et sur un serveur sécurisé (Supabase, en Europe), rattaché à un identifiant secret de ta famille. Seules les personnes qui ont ton lien d'invitation peuvent le voir.</P>
       <P>Ces données ne sont jamais vendues ni utilisées pour la publicité. Tu peux tout supprimer à tout moment dans Famille, puis « Supprimer toutes les données ».</P>
       <P>L'appli est gratuite grâce à la publicité (Google AdMob). Avec ton accord, AdMob peut utiliser un identifiant publicitaire de ton téléphone. Tu peux changer ce choix dans Famille.</P>
