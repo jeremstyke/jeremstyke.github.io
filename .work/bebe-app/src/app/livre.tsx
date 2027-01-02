@@ -77,7 +77,7 @@ export default function Livre() {
         <View key={String(m)} style={{ gap: 10 }}>
           <T f="titre" style={{ fontSize: 20 }}>{titreMois(m)}</T>
           {liste.map((s) => (
-            <Pressable key={s.id} onLongPress={() => retirer(s)} style={{ backgroundColor: C.blanc, borderRadius: 22, overflow: "hidden" }}>
+            <Pressable key={s.id} onPress={() => router.push({ pathname: "/photo", params: { id: s.id } })} onLongPress={() => retirer(s)} style={{ backgroundColor: C.blanc, borderRadius: 22, overflow: "hidden" }}>
               {s.data?.photo ? (urls[s.data.photo] ? <Image source={{ uri: urls[s.data.photo] }} style={{ width: "100%", aspectRatio: 1 }} resizeMode="cover" /> : <View style={{ width: "100%", aspectRatio: 1, backgroundColor: C.ligne }} />) : null}
               <View style={{ padding: 12 }}>
                 {s.data?.premiereNom ? <T f="gras" style={{ color: C.jauneEncre }}>{s.data.premiereNom}</T> : null}

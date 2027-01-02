@@ -9,6 +9,7 @@ import { Bouton, Carte, Champ, T } from "../../composants/ui";
 import { choixPubDisponibles, ouvrirChoixPub } from "../../lib/pub";
 import { entrerCodeParrain, majBebe, majPrenom, MAX_BEBES, quitter, retirerBebe, retirerMembre, sansPub, setNuitAuto, toutSupprimer, useStore } from "../../lib/store";
 import { teinteBebe } from "../../composants/bebes";
+import { Avatar, AvatarModifiable } from "../../composants/avatar";
 import { C } from "../../lib/theme";
 import { rappels, setRappelBiberon } from "../../lib/rappels";
 
@@ -62,7 +63,8 @@ export default function Famille() {
       <Carte>
         <T f="titre" style={{ fontSize: 18, marginBottom: 4 }}>Qui suit {noms}</T>
         {membres.map((m) => (
-          <View key={m.id} style={{ flexDirection: "row", alignItems: "center", paddingVertical: 10, borderTopWidth: 1, borderTopColor: C.ligne }}>
+          <View key={m.id} style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 10, borderTopWidth: 1, borderTopColor: C.ligne }}>
+            {m.id === profil.moi.id ? <AvatarModifiable id={m.id} nom={m.prenom} t={44} /> : <Avatar id={m.id} nom={m.prenom} t={44} />}
             <View style={{ flex: 1 }}><T f="gras" style={{ fontSize: 16 }}>{m.prenom}{m.id === profil.moi.id ? " (toi)" : ""}</T><T style={{ color: C.doux, fontSize: 13 }}>{m.role === "garde" ? "Garde l'enfant" : "Parent"}</T></View>
             {m.id !== profil.moi.id && profil.moi.role === "parent" && (
               <Pressable accessibilityRole="button" onPress={() => confirmer("Retirer " + m.prenom + " ?", "Cette personne ne verra plus le suivi.", "Retirer", () => retirerMembre(m.id))} style={{ minHeight: 44, paddingHorizontal: 10, justifyContent: "center" }}><T f="gras" style={{ color: C.rouge }}>Retirer</T></Pressable>
@@ -80,7 +82,7 @@ export default function Famille() {
         {bebes.map((b, i) => (
           <View key={b.id} style={{ borderTopWidth: 1, borderTopColor: C.ligne, paddingVertical: 8 }}>
             <Pressable accessibilityRole="button" onPress={() => (edite === b.id ? setEdite(null) : ouvrir(b.id))} style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 44 }}>
-              <View style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: teinteBebe(i), alignItems: "center", justifyContent: "center" }}><T f="titre" style={{ fontSize: 16 }}>{(b.prenom || "B").slice(0, 1).toUpperCase()}</T></View>
+              <AvatarModifiable id={b.id} nom={b.prenom || "Bébé"} t={44} fond={teinteBebe(i)} />
               <View style={{ flex: 1 }}><T f="gras" style={{ fontSize: 16 }}>{b.prenom || "Bébé"}</T><T style={{ color: C.doux, fontSize: 13 }}>{b.naissance ? "Né(e) le " + fr(b.naissance) : "Date de naissance à ajouter"}</T></View>
               <T f="gras" style={{ color: C.violet }}>{edite === b.id ? "Fermer" : "Modifier"}</T>
             </Pressable>

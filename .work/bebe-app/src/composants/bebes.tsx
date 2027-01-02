@@ -1,4 +1,5 @@
 // Plusieurs bébés dans la même famille (jumeaux, frères et sœurs, jusqu'à 6) : choix du bébé affiché
+import { Avatar } from "./avatar";
 import { Pressable, ScrollView, View } from "react-native";
 import { Bebe, choisirBebe, useStore } from "../lib/store";
 import { C } from "../lib/theme";
@@ -28,9 +29,7 @@ export function ChoixBebe({ sombre = false }: { sombre?: boolean }) {
             onPress={() => { vibrer(); choisirBebe(b.id); }}
             style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 44, paddingLeft: 6, paddingRight: 14, borderRadius: 22,
               backgroundColor: sombre ? (on ? "#342C66" : "#1C1938") : on ? C.blanc : "transparent", borderWidth: on || sombre ? 0 : 1.5, borderColor: C.violetPale }}>
-            <View style={{ width: 32, height: 32, borderRadius: 16, backgroundColor: sombre ? "#262046" : teinteBebe(i), alignItems: "center", justifyContent: "center" }}>
-              <T f="titre" style={{ fontSize: 15, color: sombre ? "#F4C38E" : C.encre }}>{(b.prenom || "B").slice(0, 1).toUpperCase()}</T>
-            </View>
+            <Avatar id={b.id} nom={b.prenom || "Bébé"} t={32} fond={sombre ? "#262046" : teinteBebe(i)} encre={sombre ? "#F4C38E" : C.encre} />
             <T f="gras" style={{ color: sombre ? (on ? "#EDE6FF" : "#9A93C4") : on ? C.encre : C.doux }}>{b.prenom || "Bébé"}</T>
           </Pressable>
         );

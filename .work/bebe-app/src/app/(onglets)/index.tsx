@@ -5,6 +5,7 @@ import { Animated, Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Circle, Path } from "react-native-svg";
 import { ChoixBebe, useBebe } from "../../composants/bebes";
+import { Avatar } from "../../composants/avatar";
 import { IconeGenre, Nuage } from "../../composants/icones";
 import { T, vibrer } from "../../composants/ui";
 import { age, dernier, dernierPoids, dodoEnCours, duree, heure, ilYa, nuitsCompletes, prochainBiberon, texte, debutJour } from "../../lib/calc";
@@ -84,7 +85,7 @@ export default function Accueil() {
           </View>
           <View style={{ flexDirection: "row" }}>
             {[profil.moi, ...autres].slice(0, bb.nb > 1 ? 2 : 3).map((m, i) => { const c = couleursMembres()[i % 5]; return (
-              <View key={m.id} accessibilityLabel={m.prenom} style={{ width: 32, height: 32, borderRadius: 16, backgroundColor: c[0], borderWidth: 2, borderColor: C.fond, marginLeft: i ? -8 : 0, alignItems: "center", justifyContent: "center" }}><T f="gras" style={{ fontSize: 13, color: c[1] }}>{initiale(m.prenom)}</T></View>
+              <View key={m.id} style={{ marginLeft: i ? -8 : 0 }}><Avatar id={m.id} nom={m.prenom} t={32} fond={c[0]} encre={c[1]} bord={C.fond} /></View>
             ); })}
           </View>
           <Pressable accessibilityRole="button" accessibilityLabel={nuit ? "Revenir au mode jour" : "Passer en mode nuit"} onPress={() => setNuitForcee(!nuit)} style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: C.blanc, alignItems: "center", justifyContent: "center" }}><IconeGenre k="nuit" c={C.violet} t={22} /></Pressable>
@@ -154,7 +155,7 @@ export default function Accueil() {
         <View style={{ marginTop: 8, backgroundColor: C.blanc, borderRadius: 24, paddingHorizontal: 14 }}>
           {aujourd.length === 0 && <T style={{ color: C.doux, paddingVertical: 18, textAlign: "center" }}>Rien de noté aujourd'hui. Touche un bouton pour commencer.</T>}
           {aujourd.slice(0, 30).map((e, i) => (
-            <Pressable key={e.id} onPress={() => router.push({ pathname: "/noter", params: { id: e.id } })} style={{ flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 9, borderTopWidth: i ? 1 : 0, borderTopColor: C.ligne }}>
+            <Pressable key={e.id} onPress={() => router.push(e.kind === "souvenir" ? { pathname: "/photo", params: { id: e.id } } : { pathname: "/noter", params: { id: e.id } })} style={{ flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 9, borderTopWidth: i ? 1 : 0, borderTopColor: C.ligne }}>
               <T f="gras" style={{ width: 62, color: C.doux, fontSize: 14 }}>{heure(e.t)}</T>
               <View style={{ width: 32, height: 32, borderRadius: 10, backgroundColor: GENRES[e.kind].fond, alignItems: "center", justifyContent: "center" }}><IconeGenre k={e.kind} c={GENRES[e.kind].encre} t={18} /></View>
               <View style={{ flex: 1 }}><T style={{ fontSize: 15 }} numberOfLines={2}>{texte(e)}</T>{!!e.data?.remarque && <T style={{ fontSize: 13, color: C.doux }} numberOfLines={2}>« {e.data.remarque} »</T>}</View>

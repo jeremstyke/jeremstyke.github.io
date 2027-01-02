@@ -18,15 +18,15 @@ async function appel(corps: any) {
 }
 
 // Prend ou choisit une photo, la réduit et l'envoie. Renvoie l'identifiant de la photo, ou null si annulé.
-export async function nouvellePhoto(source: "camera" | "galerie"): Promise<{ id: string; local: string } | null> {
+export async function nouvellePhoto(source: "camera" | "galerie", carre = false): Promise<{ id: string; local: string } | null> {
   const perm = source === "camera" ? await ImagePicker.requestCameraPermissionsAsync() : await ImagePicker.requestMediaLibraryPermissionsAsync();
   if (!perm.granted) throw new Error("permission");
-  const opts: ImagePicker.ImagePickerOptions = { mediaTypes: ["images"], quality: 1, allowsEditing: false };
+  const opts: ImagePicker.ImagePickerOptions = carre ? { mediaTypes: ["images"], quality: 1, allowsEditing: true, aspect: [1, 1] } : { mediaTypes: ["images"], quality: 1, allowsEditing: false };
   const res = source === "camera" ? await ImagePicker.launchCameraAsync(opts) : await ImagePicker.launchImageLibraryAsync(opts);
   if (res.canceled || !res.assets?.[0]) return null;
   const a = res.assets[0];
   const large = (a.width || 0) >= (a.height || 0);
-  const petite = await manipulateAsync(a.uri, [{ resize: large ? { width: 1280 } : { height: 1280 } }], { compress: 0.7, format: SaveFormat.JPEG, base64: true });
+  const petite = await manipulateAsync(a.uri, [{ resize: carre ? { width: 512 } : large ? { width: 1280 } : { height: 1280 } }], { compress: 0.7, format: SaveFormat.JPEG, base64: true });
   const id = uuid();
   await appel({ action: "envoyer", id, jpeg: petite.base64 });
   cache[id] = { url: petite.uri, fin: Date.now() + 86400000 };

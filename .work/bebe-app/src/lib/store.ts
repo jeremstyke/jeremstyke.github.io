@@ -17,8 +17,8 @@ export type Chrono = { b: string; debut: string; g: number; d: number; cote: "g"
 export type Membre = { id: string; prenom: string; role: "parent" | "garde"; vu?: string };
 export type Profil = { famille: string; moi: Membre; bebe: string; naissance: string | null; nuitAuto: boolean };
 
-type Etat = { pret: boolean; profil: Profil | null; events: Record<string, Ev>; membres: Membre[]; enLigne: boolean; nuitForcee: boolean | null; nuit: boolean; bebes: Bebe[]; bebeActif: string; parrainage: Parrainage | null; chrono: Chrono | null };
-let etat: Etat = { pret: false, profil: null, events: {}, membres: [], enLigne: true, nuitForcee: null, nuit: false, bebes: [], bebeActif: "", parrainage: null, chrono: null };
+type Etat = { pret: boolean; profil: Profil | null; events: Record<string, Ev>; membres: Membre[]; enLigne: boolean; nuitForcee: boolean | null; nuit: boolean; bebes: Bebe[]; bebeActif: string; parrainage: Parrainage | null; chrono: Chrono | null; avatars: Record<string, string> };
+let etat: Etat = { pret: false, profil: null, events: {}, membres: [], enLigne: true, nuitForcee: null, nuit: false, bebes: [], bebeActif: "", parrainage: null, chrono: null, avatars: {} };
 const abonnes = new Set<() => void>();
 function changer(p: Partial<Etat>) { etat = { ...etat, ...p }; abonnes.forEach((f) => f()); }
 export function useStore<T>(sel: (e: Etat) => T): T {
@@ -48,8 +48,8 @@ export function calculerNuit(e: Etat) {
   return !!e.profil?.nuitAuto && dort;
 }
 
-const K = { profil: "msb.profil", events: "msb.events", file: "msb.file", pull: "msb.pull", membres: "msb.membres", bebes: "msb.bebes", actif: "msb.actif", parr: "msb.parrainage", chrono: "msb.chrono" };
-const TOUTES = () => [K.profil, K.events, K.file, K.pull, K.membres, K.bebes, K.actif, K.parr, K.chrono];
+const K = { profil: "msb.profil", events: "msb.events", file: "msb.file", pull: "msb.pull", membres: "msb.membres", bebes: "msb.bebes", actif: "msb.actif", parr: "msb.parrainage", chrono: "msb.chrono", avatars: "msb.avatars" };
+const TOUTES = () => [K.profil, K.events, K.file, K.pull, K.membres, K.bebes, K.actif, K.parr, K.chrono, K.avatars];
 let file: Ev[] = [];
 let dernierPull: string | null = null;
 
@@ -62,12 +62,12 @@ async function rpc(nom: string, corps: any) {
 
 export async function charger() {
   try {
-    const [p, e, f, d, m, b, a, pa, ch] = await Promise.all([K.profil, K.events, K.file, K.pull, K.membres, K.bebes, K.actif, K.parr, K.chrono].map((k) => AsyncStorage.getItem(k)));
+    const [p, e, f, d, m, b, a, pa, ch, av] = await Promise.all([K.profil, K.events, K.file, K.pull, K.membres, K.bebes, K.actif, K.parr, K.chrono, K.avatars].map((k) => AsyncStorage.getItem(k)));
     file = f ? JSON.parse(f) : [];
     dernierPull = d || null;
     const profil: Profil | null = p ? JSON.parse(p) : null;
     const bebes: Bebe[] = b ? JSON.parse(b) : profil ? [{ id: profil.famille, prenom: profil.bebe, naissance: profil.naissance }] : [];
-    changer({ pret: true, profil, events: e ? JSON.parse(e) : {}, membres: m ? JSON.parse(m) : [], bebes, bebeActif: a && bebes.some((x) => x.id === a) ? a : profil?.famille || "", parrainage: pa ? JSON.parse(pa) : null, chrono: ch ? JSON.parse(ch) : null });
+    changer({ pret: true, profil, events: e ? JSON.parse(e) : {}, membres: m ? JSON.parse(m) : [], bebes, bebeActif: a && bebes.some((x) => x.id === a) ? a : profil?.famille || "", parrainage: pa ? JSON.parse(pa) : null, chrono: ch ? JSON.parse(ch) : null, avatars: av ? JSON.parse(av) : {} });
   } catch { changer({ pret: true }); }
   demarrerSync();
 }
@@ -164,6 +164,14 @@ export async function quitter() {
   changer({ profil: null, events: {}, membres: [], bebes: [], bebeActif: "", parrainage: null });
 }
 
+// Photo de profil d'un bébé ou d'un membre (2 janv. 2027). photo = identifiant de la photo privée, ou null pour la retirer.
+export async function changerAvatar(cible: string, photo: string | null) {
+  const p = etat.profil; if (!p) return;
+  const avatars = { ...etat.avatars }; if (photo) avatars[cible] = photo; else delete avatars[cible];
+  changer({ avatars }); AsyncStorage.setItem(K.avatars, JSON.stringify(avatars)).catch(() => {});
+  try { await rpc("msb_avatar", { f: p.famille, m: p.moi.id, p_cible: cible, p_photo: photo }); } catch {}
+}
+
 export function ajouter(kind: Kind, data: any = {}, t?: Date): Ev {
   const e: Ev = { id: uuid(), kind, t: (t || new Date()).toISOString(), data: { ...data, b: data?.b || etat.bebeActif || undefined }, auteur: etat.profil?.moi.prenom || "" };
   enregistrer(e);
@@ -224,6 +232,7 @@ export async function synchro() {
       if (!moiEncore && p.moi.role === "garde") { await quitter(); return; } // accès retiré par un parent
       if ((info.bebe || "") !== p.bebe || (info.naissance || null) !== p.naissance) await setProfil({ ...p, bebe: info.bebe || "", naissance: info.naissance || null });
       if (info.bebes && JSON.stringify(info.bebes) !== JSON.stringify(etat.bebes)) majBebesLocal(info.bebes);
+      if (info.avatars && JSON.stringify(info.avatars) !== JSON.stringify(etat.avatars)) { changer({ avatars: info.avatars }); AsyncStorage.setItem(K.avatars, JSON.stringify(info.avatars)).catch(() => {}); }
       if (info.code) {
         const parrainage: Parrainage = { code: info.code, sansPubJusqu: info.sans_pub_jusqu || null, filleuls: info.filleuls || 0, aParrain: !!info.a_parrain };
         changer({ parrainage });
