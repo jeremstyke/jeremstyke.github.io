@@ -26,9 +26,25 @@ export function useStore<T>(sel: (e: Etat) => T): T {
 }
 export const lire = () => etat;
 export function setEcranNuit(v: boolean) { if (etat.nuit !== v) changer({ nuit: v }); }
-export function setNuitForcee(v: boolean | null) { changer({ nuitForcee: v }); }
+let dodoAuForcage: boolean | null = null;
+export function setNuitForcee(v: boolean | null) { dodoAuForcage = bebeDort(etat); changer({ nuitForcee: v }); }
+// Bébé dort : son dernier dodo (bébé affiché) n'a pas d'heure de réveil et a commencé il y a moins de 16 h
+export function bebeDort(e: Etat): boolean {
+  const f = e.profil?.famille; let der: Ev | null = null;
+  for (const x of Object.values(e.events)) {
+    if (x.kind !== "dodo" || x.supprime || (x.data?.b || f) !== e.bebeActif) continue;
+    if (!der || x.t > der.t) der = x;
+  }
+  return !!der && !der.data?.fin && Date.now() - new Date(der.t).getTime() < 16 * 3600000;
+}
 // Mode nuit : forcé par la lune, sinon automatique de 21 h à 7 h si le réglage est activé
-export function calculerNuit(e: Etat) { const h = new Date().getHours(); return e.nuitForcee ?? (!!e.profil?.nuitAuto && (h >= 21 || h < 7)); }
+// Mode nuit (2 janv. 2027, Jeremy) : automatique quand bébé dort, mode jour à son réveil.
+// La lune force le mode choisi jusqu'au prochain endormissement ou réveil.
+export function calculerNuit(e: Etat) {
+  const dort = bebeDort(e);
+  if (e.nuitForcee !== null && dodoAuForcage === dort) return e.nuitForcee;
+  return !!e.profil?.nuitAuto && dort;
+}
 
 const K = { profil: "msb.profil", events: "msb.events", file: "msb.file", pull: "msb.pull", membres: "msb.membres", bebes: "msb.bebes", actif: "msb.actif", parr: "msb.parrainage" };
 const TOUTES = () => [K.profil, K.events, K.file, K.pull, K.membres, K.bebes, K.actif, K.parr];

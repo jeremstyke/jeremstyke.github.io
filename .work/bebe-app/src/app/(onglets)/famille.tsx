@@ -111,7 +111,7 @@ export default function Famille() {
       <Carte>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
           <IconeGenre k="nuit" c={C.violet} />
-          <View style={{ flex: 1 }}><T f="gras" style={{ fontSize: 16 }}>Mode nuit automatique</T><T style={{ color: C.doux, fontSize: 13 }}>De 21 h à 7 h, toute l'appli passe en couleurs sombres et douces.</T></View>
+          <View style={{ flex: 1 }}><T f="gras" style={{ fontSize: 16 }}>Mode nuit automatique</T><T style={{ color: C.doux, fontSize: 13 }}>Quand bébé dort, toute l'appli passe en couleurs sombres et douces. À son réveil, elle repasse en mode jour.</T></View>
           <Switch value={profil.nuitAuto} onValueChange={setNuitAuto} trackColor={{ true: C.violet }} />
         </View>
       </Carte>

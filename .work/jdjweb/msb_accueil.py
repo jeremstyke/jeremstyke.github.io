@@ -126,8 +126,8 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--violet);outline-of
 <section class="nuitbloc" id="nuit">
   <div>
     <h2>La nuit, l'appli se fait toute douce</h2>
-    <p>De 21 h à 7 h, toute l'appli passe en couleurs sombres et chaudes, pour noter un biberon sans te réveiller complètement ni éblouir bébé.</p>
-    <ul class="liste" style="color:#ECE8F4"><li>Automatique, ou d'un appui sur la lune</li><li>Pas de publicité la nuit</li><li>Les mêmes boutons qu'en journée</li></ul>
+    <p>Dès que tu notes que bébé s'endort, toute l'appli passe en couleurs sombres et chaudes, pour noter un biberon sans te réveiller complètement ni éblouir bébé. À son réveil, elle repasse en mode jour toute seule.</p>
+    <ul class="liste" style="color:#ECE8F4"><li>Automatique quand bébé dort, ou d'un appui sur la lune</li><li>Pas de publicité la nuit</li><li>Les mêmes boutons qu'en journée</li></ul>
   </div>
   <div class="vis">''' + tel('nuit', "L'accueil de Mon suivi bébé en mode nuit") + '''</div>
 </section>
