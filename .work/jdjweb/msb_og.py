@@ -72,6 +72,16 @@ def main():
                      '<div class="txt">' + marque() + '<span class="pill" style="background:#fff;color:%s">%s %s</span><h1 style="margin-top:20px">%s</h1><div class="sous" style="display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden">%s</div><div class="puces"><span>Gratuit</span><span class="v">tibou-app.com</span></div></div>' % (c, g['emoji'], pill, H.escape(g['titre']), H.escape(g['resume'])))
             taille = 56 if len(g['titre']) < 28 else 46
             rendre(pg, 'guide-' + g['id'], corps, fond=f, lt=520, taille=taille)
+        # blog (2 janv. 2027)
+        from msb_blog_data import ARTICLES
+        rendre(pg, 'blog', deco('#FFE0EA', '#DCEBFF') + '<div class="txt">' + marque() + '<h1>Le blog des jeunes parents</h1><div class="sous">Comparatifs d\'applis de suivi bébé, allaitement, organisation à deux.</div><div class="puces"><span>Conseils simples</span><span class="v">tibou-app.com</span></div></div>'
+               + ''.join('<div style="position:absolute;left:%dpx;top:%dpx;width:170px;height:170px;border-radius:44px;background:#fff;display:grid;place-items:center;font-size:90px;box-shadow:0 18px 36px rgba(35,33,74,.14);transform:rotate(%ddeg)">%s</div>' % (x, y, r, a['emoji']) for (x, y, r), a in zip([(720, 80, -6), (930, 150, 5), (760, 320, 4), (960, 380, -5)], ARTICLES)), lt=580)
+        for i, a in enumerate(ARTICLES):
+            f, c = FOND[(i + 2) % len(FOND)]
+            corps = ('<div class="rond" style="width:420px;height:420px;background:#fff;right:-80px;top:-110px;opacity:.55"></div>'
+                     '<div style="position:absolute;right:110px;top:150px;width:330px;height:330px;border-radius:90px;background:#fff;display:grid;place-items:center;font-size:190px;box-shadow:0 26px 50px rgba(35,33,74,.16);transform:rotate(4deg)">%s</div>' % a['emoji'] +
+                     '<div class="txt">' + marque() + '<span class="pill" style="background:#fff;color:%s">%s</span><h1 style="margin-top:20px">%s</h1><div class="puces"><span>Blog</span><span class="v">tibou-app.com</span></div></div>' % (c, H.escape(a['tag']), H.escape(a['titre'])))
+            rendre(pg, 'blog-' + a['id'], corps, fond=f, lt=600, taille=50 if len(a['titre']) < 60 else 44)
         b.close()
     print('images de partage :', len(os.listdir(OUT)))
 

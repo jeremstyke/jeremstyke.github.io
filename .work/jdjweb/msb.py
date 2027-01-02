@@ -123,8 +123,14 @@ def mini_site(dest):
     os.makedirs(os.path.join(d, 'succes'), exist_ok=True)
     open(os.path.join(d, 'succes', 'index.html'), 'w', encoding='utf-8').write(msb_succes.page(STORE, VIVANT))
     shutil.copy(os.path.join(ICI, 'monsuivibebe-src', 'succes.png'), os.path.join(d, 'succes.png'))
+    import msb_blog   # 2 janv. 2027 : blog (comparatifs d'applis, articles SEO)
+    os.makedirs(os.path.join(d, 'blog'), exist_ok=True)
+    open(os.path.join(d, 'blog', 'index.html'), 'w', encoding='utf-8').write(msb_blog.page_liste(STORE, VIVANT)); pages.append(('blog/', '', '', '', True))
+    for a in msb_blog.ARTICLES:
+        f = os.path.join(d, 'blog', a['id'], 'index.html'); os.makedirs(os.path.dirname(f), exist_ok=True)
+        open(f, 'w', encoding='utf-8').write(msb_blog.page_article(a, STORE, VIVANT)); pages.append(('blog/%s/' % a['id'], '', '', '', True))
     import msb_accueil   # 2 janv. 2027 : vraie page d'accueil, très jolie
-    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(msb_accueil.accueil(STORE, VIVANT, lot['guides'], MAIL))
+    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(msb_accueil.accueil(STORE, VIVANT, lot['guides'], MAIL, msb_blog.ARTICLES))
     # 2 janv. 2027 (Jeremy : « des super belles images de partage pour toutes les pages ») : images faites par msb_og.py
     shutil.copytree(os.path.join(ICI, 'monsuivibebe-src', 'og'), os.path.join(d, 'og'), dirs_exist_ok=True)
     nog = 0
@@ -132,7 +138,8 @@ def mini_site(dest):
         if 'index.html' not in fichiers: continue
         rel = os.path.relpath(racine, d).replace(os.sep, '/'); rel = '' if rel == '.' else rel + '/'
         g = rel[len('guides/'):-1] if rel.startswith('guides/') and rel != 'guides/' else ''
-        nom = {'': 'accueil', 'guides/': 'guides', 'rejoindre/': 'invitation', 'succes/': 'succes', 'confidentialite/': 'confidentialite', 'assistance/': 'assistance'}.get(rel, 'guide-' + g if g else '')
+        b = rel[len('blog/'):-1] if rel.startswith('blog/') and rel != 'blog/' else ''
+        nom = 'blog-' + b if b else {'': 'accueil', 'guides/': 'guides', 'blog/': 'blog', 'rejoindre/': 'invitation', 'succes/': 'succes', 'confidentialite/': 'confidentialite', 'assistance/': 'assistance'}.get(rel, 'guide-' + g if g else '')
         if not nom or not os.path.exists(os.path.join(d, 'og', nom + '.jpg')): nom = 'guides' if g else 'accueil'
         f = os.path.join(racine, 'index.html'); t = open(f, encoding='utf-8').read()
         t = re.sub(r'<meta property="og:image(:width|:height)?" content="[^"]*">', '', t)

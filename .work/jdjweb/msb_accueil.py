@@ -15,13 +15,14 @@ BOUTON_ANDROID = '<a class="store" href="https://tibou-app.com/app/">%s<span><sm
 def tel(img, alt, cls=''):
     return '<figure class="tel %s"><img src="/monsuivibebe/captures/%s.webp" alt="%s" width="390" height="844" decoding="async"></figure>' % (cls, img, H.escape(alt))
 
-def accueil(store, vivant, guides, mail):
+def accueil(store, vivant, guides, mail, articles=()):
     bouton = ('<a class="store" href="%s">%s<span><small>Télécharger dans</small>l\'App Store</span></a>' % (store, APPLE)) if vivant else \
              ('<span class="store off">%s<span><small>Bientôt dans</small>l\'App Store</span></span>' % APPLE)
     bouton = '<span class="stores">' + bouton + BOUTON_ANDROID + '</span>'
     mois = [g for g in guides if g.get('mois')]
     prat = [g for g in guides if not g.get('mois')]
     # 2 janv. 2027 (Jeremy : « la page d'accueil est trop longue et les guides doivent apparaître ») : page courte, guides en cartes illustrées
+    carteb = lambda a: '<a class="gc" href="/monsuivibebe/blog/%s/"><img src="/monsuivibebe/og/blog-%s.jpg" alt="" width="600" height="315" loading="lazy" decoding="async"><span><b>%s</b>%s</span></a>' % (a['id'], a['id'], H.escape(a['titre']), H.escape(a['resume']))
     carte = lambda g: '<a class="gc" href="/monsuivibebe/guides/%s/"><img src="/monsuivibebe/guides/img/%s-p.webp" alt="" width="600" height="315" loading="lazy" decoding="async"><span><b>%s</b>%s</span></a>' % (g['id'], g['id'], H.escape(g['titre']), H.escape(g['resume']))
     lien = lambda g: '<a class="gd" href="/monsuivibebe/guides/%s/"><i>%s</i><span><b>%s</b>%s</span></a>' % (g['id'], g['emoji'], H.escape(g['titre']), H.escape(g['resume']))
     faq = [
@@ -90,7 +91,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--violet);outline-of
 </style></head><body>
 <div class="w">
 <header class="nav"><a class="marque" href="/monsuivibebe/">''' + NUAGE + '''Tibou : suivi bébé</a>
-<nav><a href="#fonctions">Fonctions</a><a href="/monsuivibebe/guides/">Guides</a><a href="#questions">Questions</a><a href="https://tibou-app.com/app/">Ouvrir l'appli</a></nav></header>
+<nav><a href="#fonctions">Fonctions</a><a href="/monsuivibebe/guides/">Guides</a><a href="/monsuivibebe/blog/">Blog</a><a href="#questions">Questions</a><a href="https://tibou-app.com/app/">Ouvrir l'appli</a></nav></header>
 
 <main>
 <div class="hero">
@@ -124,6 +125,12 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--violet);outline-of
   <a class="voir" href="/monsuivibebe/guides/">Voir tous les guides</a>
 </section>
 
+<section id="blog">
+  <div class="titre"><h2>Derniers articles du blog</h2><p>Comparatifs d'applis, allaitement, organisation à deux.</p></div>
+  <div class="gcov">''' + ''.join(carteb(a) for a in sorted(articles, key=lambda a: a['date'], reverse=True)[:4]) + '''</div>
+  <a class="voir" href="/monsuivibebe/blog/">Voir tous les articles</a>
+</section>
+
 <section id="questions">
   <div class="titre"><h2>Questions fréquentes</h2></div>
   ''' + ''.join('<details><summary>%s</summary><p>%s</p></details>' % (H.escape(q), H.escape(r)) for q, r in faq[:4]) + '''
@@ -131,6 +138,6 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--violet);outline-of
 </section>
 </main>
 
-<footer><div><a href="/monsuivibebe/guides/">Guides</a><a href="/monsuivibebe/confidentialite/">Confidentialité</a><a href="/monsuivibebe/assistance/">Assistance</a><a href="mailto:''' + mail + '''?subject=Mon%20suivi%20b%C3%A9b%C3%A9">Contact</a></div>
+<footer><div><a href="/monsuivibebe/guides/">Guides</a><a href="/monsuivibebe/blog/">Blog</a><a href="/monsuivibebe/confidentialite/">Confidentialité</a><a href="/monsuivibebe/assistance/">Assistance</a><a href="mailto:''' + mail + '''?subject=Mon%20suivi%20b%C3%A9b%C3%A9">Contact</a></div>
 <div>Tibou : suivi bébé aide à noter, mais ne remplace pas l'avis d'un médecin. En cas d'urgence, appelle le 15.</div></footer>
 </div></body></html>'''

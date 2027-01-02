@@ -51,12 +51,12 @@ def tete(titre, desc, canon, image):
             '<title>%s</title><meta name="description" content="%s"><link rel="canonical" href="https://jdjweb.app%s">'
             '<link rel="icon" href="%s/icone.png"><meta name="apple-itunes-app" content="app-id=6855256110">'
             '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:image" content="https://jdjweb.app%s"><meta property="og:type" content="article">%s</head><body><div class="w">'
-            '<header class="nav"><a class="marque" href="%s/">%sTibou : suivi bébé</a><nav><a href="%s/">L\'appli</a><a href="%s/guides/">Guides</a></nav></header>') % (
-        H.escape(titre), H.escape(desc), canon, BASE, H.escape(titre), H.escape(desc), image, CSS, BASE, NUAGE, BASE, BASE)
+            '<header class="nav"><a class="marque" href="%s/">%sTibou : suivi bébé</a><nav><a href="%s/">L\'appli</a><a href="%s/guides/">Guides</a><a href="%s/blog/">Blog</a></nav></header>') % (
+        H.escape(titre), H.escape(desc), canon, BASE, H.escape(titre), H.escape(desc), image, CSS, BASE, NUAGE, BASE, BASE, BASE)
 
 def pied():
-    return ('<footer><div><a href="%s/">L\'appli</a><a href="%s/guides/">Guides</a><a href="%s/confidentialite/">Confidentialité</a><a href="%s/assistance/">Assistance</a></div>'
-            '<div>Repères généraux, qui ne remplacent pas l\'avis d\'un médecin. En cas d\'urgence, appelle le 15. Illustrations Twemoji (CC BY 4.0).</div></footer></div></body></html>') % (BASE, BASE, BASE, BASE)
+    return ('<footer><div><a href="%s/">L\'appli</a><a href="%s/guides/">Guides</a><a href="%s/blog/">Blog</a><a href="%s/confidentialite/">Confidentialité</a><a href="%s/assistance/">Assistance</a></div>'
+            '<div>Repères généraux, qui ne remplacent pas l\'avis d\'un médecin. En cas d\'urgence, appelle le 15. Illustrations Twemoji (CC BY 4.0).</div></footer></div></body></html>') % (BASE, BASE, BASE, BASE, BASE)
 
 def carte(g):
     badge = '<span class="badge">%s</span>' % ('Mois %d' % g['mois'] if g.get('mois') else 'Guide pratique')
