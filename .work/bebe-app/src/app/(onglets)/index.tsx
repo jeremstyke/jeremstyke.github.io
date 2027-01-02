@@ -130,6 +130,23 @@ export default function Accueil() {
           </View>
         )}
 
+        {!garde && (() => {
+          // 2 janv. 2027 : entrée du livre de bébé (photo du jour)
+          const sv = ev.filter((e) => e.kind === "souvenir");
+          const auj = sv.some((e) => new Date(e.t) >= debutJour(new Date()));
+          return (
+            <Pressable accessibilityRole="button" onPress={() => { vibrer(); router.push(auj ? "/livre" : "/souvenir"); }} onLongPress={() => router.push("/livre")}
+              style={{ marginTop: 14, backgroundColor: C.jaune, borderRadius: 22, padding: 14, flexDirection: "row", alignItems: "center", gap: 12 }}>
+              <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: C.blanc, alignItems: "center", justifyContent: "center" }}><IconeGenre k="souvenir" c={C.jauneEncre} t={24} /></View>
+              <View style={{ flex: 1 }}>
+                <T f="titre" style={{ fontSize: 16, color: C.jauneEncre }}>{auj ? "Le livre de " + bb.prenom : "La photo du jour"}</T>
+                <T style={{ fontSize: 13, color: C.jauneEncre }}>{auj ? sv.length + " souvenir" + (sv.length > 1 ? "s" : "") + ", photo du jour faite ✓" : sv.length ? "Ajoute le souvenir d'aujourd'hui" : "Commence le livre de " + bb.prenom}</T>
+              </View>
+              <T f="gras" style={{ color: C.jauneEncre, fontSize: 20 }}>›</T>
+            </Pressable>
+          );
+        })()}
+
         <View style={{ marginTop: 16, flexDirection: "row", justifyContent: "space-between", alignItems: "baseline" }}>
           <T f="titre" style={{ fontSize: 19 }}>Aujourd'hui</T>
           <T style={{ fontSize: 13, color: C.doux }}>{[nbBib && nbBib + " biberon" + (nbBib > 1 ? "s" : "") + (mlJour ? ", " + mlJour + " ml" : ""), nbSein && nbSein + " tétée" + (nbSein > 1 ? "s" : "")].filter(Boolean).join(" · ") || "Rien noté"}</T>

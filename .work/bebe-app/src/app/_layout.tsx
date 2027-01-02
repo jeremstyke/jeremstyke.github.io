@@ -26,7 +26,7 @@ export default function Racine() {
   useEffect(() => { if (pret) majActivite(); }, [events, chrono, pret]);
   useEffect(() => {
     if (Platform.OS === "web") return;
-    const s = Notifications.addNotificationResponseReceivedListener((r) => { const d: any = r.notification.request.content.data || {}; if (d.k === "bib") router.push("/noter?k=bib"); });
+    const s = Notifications.addNotificationResponseReceivedListener((r) => { const d: any = r.notification.request.content.data || {}; if (d.k === "bib") router.push("/noter?k=bib"); else if (d.k === "photo") router.push("/souvenir?notif=1"); });
     return () => s.remove();
   }, []);
   const [, tic] = useState(0);
@@ -47,6 +47,8 @@ export default function Racine() {
         <Stack.Screen name="guide" options={{ title: "" }} />
         <Stack.Screen name="confidentialite" options={{ title: "Confidentialité" }} />
         <Stack.Screen name="succes" options={{ title: "Succès" }} />
+        <Stack.Screen name="livre" options={{ title: "Le livre de bébé" }} />
+        <Stack.Screen name="souvenir" options={{ presentation: "modal", title: "" }} />
       </Stack>
       {profil && <AnnonceSucces />}
     </View>

@@ -73,6 +73,7 @@ CONFID = '''<h1>Confidentialité</h1><p class="doux">Tibou, mise à jour le 1er 
 <p>Il n'y a pas de compte : ni e-mail, ni mot de passe, ni numéro de téléphone.</p>
 <h2>Où sont les données</h2>
 <p>Sur votre téléphone, et sur un serveur en Europe (Supabase, Paris) pour que la famille voie les mêmes informations. Seules les personnes qui ont le lien d'invitation de votre famille peuvent y accéder. Gardez ce lien pour vous.</p>
+<h2>Photos du livre de bébé</h2><p>Les photos que vous ajoutez au livre de bébé sont réduites sur votre téléphone puis gardées dans un espace privé, visible seulement par les membres de votre famille (aucun lien public). Retirer un souvenir supprime sa photo ; supprimer la famille supprime toutes les photos définitivement.</p>
 <h2>Publicité</h2>
 <p>L'appli affiche des publicités Google AdMob. Au premier lancement, l'iPhone vous demande si vous acceptez le suivi, puis un message vous laisse choisir vos préférences. Vous pouvez les changer à tout moment dans Famille, « Choix publicitaires ». Les données de santé de votre bébé ne sont jamais envoyées aux régies.</p>
 <h2>Supprimer vos données</h2>

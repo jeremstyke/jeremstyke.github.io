@@ -15,6 +15,7 @@ export function IconeGenre({ k, c, t = 24 }: { k: Kind | "nuit" | "plus" | "reto
       {(k === "med" || k === "vaccin") && (<><Rect {...p} x={3} y={8} width={18} height={8} rx={4} transform="rotate(-35 12 12)" /><Path {...p} d="M9.5 8.5l5 7" /></>)}
       {k === "mesure" && (<><Rect {...p} x={3} y={4} width={18} height={16} rx={5} /><Path {...p} d="M9 10a3 3 0 0 1 6 0M12 10l1.5-2" /></>)}
       {k === "note" && (<><Path {...p} d="M5 4h10l4 4v12H5z" /><Path {...p} d="M8 11h8M8 15h5" /></>)}
+      {k === "souvenir" && (<><Rect {...p} x={3} y={7} width={18} height={13} rx={4} /><Path {...p} d="M8 7l1.5-3h5L16 7" /><Circle {...p} cx={12} cy={13.5} r={3.2} /></>)}
       {k === "plus" && <Path {...p} d="M12 5v14M5 12h14" />}
       {k === "retour" && <Path {...p} d="M15 5l-7 7 7 7" />}
       {k === "partage" && (<><Path {...p} d="M12 3v12M7 8l5-5 5 5" /><Path {...p} d="M5 13v6h14v-6" /></>)}

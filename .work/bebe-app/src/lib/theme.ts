@@ -37,10 +37,10 @@ export const F = {
   normal: "Nunito_600SemiBold",
 };
 
-export type Kind = "bib" | "couche" | "dodo" | "soin" | "med" | "mesure" | "vaccin" | "note";
+export type Kind = "bib" | "couche" | "dodo" | "soin" | "med" | "mesure" | "vaccin" | "note" | "souvenir";
 
 const PAIRES: Record<Kind, [string, string]> = { bib: ["peche", "pecheEncre"], couche: ["menthe", "mentheEncre"], dodo: ["violetPale", "violet"], soin: ["ciel", "cielEncre"],
-  med: ["rose", "roseEncre"], mesure: ["jaune", "jauneEncre"], vaccin: ["rose", "roseEncre"], note: ["relais", "relaisEncre"] };
+  med: ["rose", "roseEncre"], mesure: ["jaune", "jauneEncre"], vaccin: ["rose", "roseEncre"], note: ["relais", "relaisEncre"], souvenir: ["jaune", "jauneEncre"] };
 export const GENRES: Record<Kind, { nom: string; fond: string; encre: string }> = {
   bib: { nom: "Biberon", fond: C.peche, encre: C.pecheEncre },
   couche: { nom: "Couche", fond: C.menthe, encre: C.mentheEncre },
@@ -50,4 +50,5 @@ export const GENRES: Record<Kind, { nom: string; fond: string; encre: string }> 
   mesure: { nom: "Poids", fond: C.jaune, encre: C.jauneEncre },
   vaccin: { nom: "Vaccin", fond: C.rose, encre: C.roseEncre },
   note: { nom: "Note", fond: C.relais, encre: C.relaisEncre },
+  souvenir: { nom: "Souvenir", fond: C.jaune, encre: C.jauneEncre },
 };

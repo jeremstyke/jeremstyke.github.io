@@ -7,12 +7,12 @@ import { IconeGenre } from "./icones";
 import { T, vibrer } from "./ui";
 import { C, GENRES, Kind } from "../lib/theme";
 
-const SECTIONS: [string, [Kind, string][]][] = [["Au quotidien", [["bib", "Repas"], ["couche", "Couche"], ["dodo", "Dodo"], ["soin", "Soins"]]], ["Santé", [["med", "Médicament"], ["mesure", "Poids, taille"], ["vaccin", "Vaccin"], ["note", "Note"]]]];
+const SECTIONS: [string, [Kind, string][]][] = [["Au quotidien", [["bib", "Repas"], ["couche", "Couche"], ["dodo", "Dodo"], ["soin", "Soins"]]], ["Santé", [["med", "Médicament"], ["mesure", "Poids, taille"], ["vaccin", "Vaccin"], ["note", "Note"]]], ["Souvenirs", [["souvenir", "Photo du jour"]]]];
 
 export function BoutonAjout({ bas }: { bas: number }) {
   const [ouvert, setOuvert] = useState(false);
   const ins = useSafeAreaInsets();
-  const aller = (k: Kind) => { vibrer(); setOuvert(false); router.push({ pathname: "/noter", params: { k } }); };
+  const aller = (k: Kind) => { vibrer(); setOuvert(false); router.push(k === "souvenir" ? "/souvenir" : { pathname: "/noter", params: { k } }); };
   return (<>
     <Pressable accessibilityRole="button" accessibilityLabel="Ajouter" onPress={() => { vibrer(); setOuvert(true); }}
       style={({ pressed }) => ({ position: "absolute", right: 18, bottom: bas, width: 52, height: 52, borderRadius: 26, backgroundColor: C.violet, alignItems: "center", justifyContent: "center", opacity: pressed ? 0.85 : 0.94,

@@ -150,7 +150,7 @@ export async function retirerMembre(id: string) {
 // Supprime toutes les données de la famille (serveur et téléphone). Obligation RGPD.
 export async function toutSupprimer() {
   const p = etat.profil;
-  if (p) { try { await rpc("msb_supprimer_famille", { f: p.famille }); } catch {} }
+  if (p) { try { await require("./photos").supprimerToutesPhotos(); } catch {} try { await rpc("msb_supprimer_famille", { f: p.famille }); } catch {} }
   await AsyncStorage.multiRemove(TOUTES()).catch(() => {});
   file = []; dernierPull = null;
   changer({ profil: null, events: {}, membres: [], bebes: [], bebeActif: "", parrainage: null });

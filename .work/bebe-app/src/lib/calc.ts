@@ -44,6 +44,7 @@ export function texte(e: Ev): string {
     case "mesure": return [d.kg && String(d.kg).replace(".", ",") + " kg", d.cm && d.cm + " cm", d.pc && "crâne " + d.pc + " cm"].filter(Boolean).join(", ") || "Mesure";
     case "vaccin": return "Vaccin" + (d.nom ? " : " + d.nom : "");
     case "note": return d.texte || "Note";
+    case "souvenir": return "📸 " + (d.legende || d.premiereNom || "Photo du jour");
   }
   return "";
 }

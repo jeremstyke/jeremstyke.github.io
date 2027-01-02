@@ -63,6 +63,14 @@
           ],
           "frequentUpdates": false
         }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Tibou a besoin de tes photos pour les ajouter au livre de bébé.",
+          "cameraPermission": "Tibou utilise l'appareil photo pour la photo du jour de bébé.",
+          "microphonePermission": false
+        }
       ]
     ],
     "experiments": {

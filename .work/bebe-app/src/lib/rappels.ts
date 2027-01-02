@@ -8,8 +8,8 @@ import { heure, prochainBiberon } from "./calc";
 import { Ev, liste, lire } from "./store";
 
 const CLE = "msb.rappels";
-export type Reglages = { biberon: boolean };
-let reglages: Reglages = { biberon: false };
+export type Reglages = { biberon: boolean; photo: boolean };
+let reglages: Reglages = { biberon: false, photo: false };
 const WEB = Platform.OS === "web";
 
 if (!WEB) Notifications.setNotificationHandler({
@@ -35,6 +35,21 @@ export async function setRappelBiberon(on: boolean): Promise<boolean> {
   reglages = { ...reglages, biberon: on };
   await AsyncStorage.setItem(CLE, JSON.stringify(reglages)).catch(() => {});
   await planifierBiberons();
+  return true;
+}
+
+// Photo du jour (2 janv. 2027) : une notification chaque soir à 19 h, qui ouvre directement l'ajout d'une photo au livre
+export async function setRappelPhoto(on: boolean, prenom?: string): Promise<boolean> {
+  if (on && !(await autoriser())) return false;
+  reglages = { ...reglages, photo: on };
+  await AsyncStorage.setItem(CLE, JSON.stringify(reglages)).catch(() => {});
+  if (WEB) return true;
+  await Notifications.cancelScheduledNotificationAsync("photo-jour").catch(() => {});
+  if (on) await Notifications.scheduleNotificationAsync({
+    identifier: "photo-jour",
+    content: { title: "📸 La photo du jour", body: "Un petit souvenir de " + (prenom || "bébé") + " pour son livre ?", data: { k: "photo" } },
+    trigger: { type: Notifications.SchedulableTriggerInputTypes.DAILY, hour: 19, minute: 0 },
+  }).catch(() => {});
   return true;
 }
 
