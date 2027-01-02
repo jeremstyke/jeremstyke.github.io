@@ -47,7 +47,7 @@ Mon suivi bébé aide à noter, il ne remplace pas l'avis d'un médecin et ne ca
 
 VLOC = {"description": DESC,
         "keywords": "bebe,suivi,biberon,allaitement,tetee,couche,sommeil,nourrisson,naissance,parents,maman,papa,jumeaux",
-        "promotionalText": "Biberons, couches et dodos notés en un geste, et partagés en direct entre les parents. Rappels, mode nuit, PDF pour le pédiatre et un guide pour chaque mois. Gratuit, sans compte.",
+        "promotionalText": "Biberons, couches et dodos notés en un geste et partagés en direct entre parents. Rappels, mode nuit, PDF pour le pédiatre, un guide par mois. Gratuit, sans compte.",
         "supportUrl": "https://jdjweb.app/monsuivibebe/assistance/", "marketingUrl": "https://jdjweb.app/monsuivibebe/"}
 ILOC = {"name": "Mon suivi bébé", "subtitle": "Biberon, couche, dodo à deux", "privacyPolicyUrl": "https://jdjweb.app/monsuivibebe/confidentialite/"}
 
