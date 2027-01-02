@@ -13,7 +13,7 @@ import { Avatar, AvatarModifiable } from "../../composants/avatar";
 import { C } from "../../lib/theme";
 import { rappels, setRappelBiberon } from "../../lib/rappels";
 
-const lienWeb = (f: string, r: string, de?: string) => "https://jdjweb.app/monsuivibebe/rejoindre/#f=" + f + "&r=" + r + (de ? "&de=" + encodeURIComponent(de) : "");
+const lienWeb = (f: string, r: string, de?: string) => "https://tibou-app.com/rejoindre/#f=" + f + "&r=" + r + (de ? "&de=" + encodeURIComponent(de) : "");
 const fr = (iso: string | null) => (iso ? iso.split("-").reverse().join("/") : "");
 function lireDate(s: string): string | null {
   const m = s.trim().match(/^(\d{1,2})[\/\.\- ](\d{1,2})[\/\.\- ](\d{4})$/);
@@ -39,7 +39,7 @@ export default function Famille() {
   const [msgCode, setMsgCode] = useState("");
   const noms = bebes.map((b) => b.prenom || "bébé").join(" et ") || profil.bebe || "bébé";
   const ouvrir = (id: string | null) => { const b = bebes.find((x) => x.id === id); setEdite(id || "nouveau"); setBebe(b?.prenom || ""); setNaiss(fr(b?.naissance || null)); };
-  const parrainer = () => parr && Share.share({ message: `J'utilise Tibou pour noter les biberons, couches et dodos, c'est gratuit et on le partage à deux. Installe-le et entre mon code ${parr.code} dans Famille : https://jdjweb.app/monsuivibebe/?parrain=${parr.code}` }).catch(() => {});
+  const parrainer = () => parr && Share.share({ message: `J'utilise Tibou pour noter les biberons, couches et dodos, c'est gratuit et on le partage à deux. Installe-le et entre mon code ${parr.code} dans Famille : https://tibou-app.com/?parrain=${parr.code}` }).catch(() => {});
   const valider = async () => {
     const r = await entrerCodeParrain(code);
     setMsgCode(({ ok: "Merci ! Ton parrain gagnera 1 mois sans pub quand tu auras utilisé l'appli quelques jours.", code: "Ce code n'existe pas. Vérifie-le.", soi: "C'est ton propre code.", deja: "Tu as déjà un parrain.", trop_tard: "Le code se met dans les 7 jours après l'installation." } as any)[r] || "Pas de connexion, réessaie.");

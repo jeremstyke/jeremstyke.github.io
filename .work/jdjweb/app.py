@@ -212,6 +212,23 @@ def main(dest):
         t = re.sub(r'<a class="brand" href="[^"]*">Jeremstyke</a>', marque, t).replace('Jeremstyke Apps', 'JDJWeb')
         if t != t0: open(f, 'w', encoding='utf-8').write(t); nfix += 1
     print('liens jeremstyke.github.io remplacés :', nfix, 'pages')
+    # 2 janv. 2027 (Jeremy) : Tibou a son propre site, tibou-app.com (dépôt tibou-site, recopié depuis /monsuivibebe/ toutes les 3 h).
+    # Sur jdjweb.app, les pages /monsuivibebe/ renvoient vers la même page sur tibou-app.com (les liens d'invitation gardent leur #...),
+    # leur adresse officielle (canonical) est tibou-app.com, et les liens de JDJWeb vers Tibou vont directement sur tibou-app.com.
+    TIBOU = 'https://tibou-app.com'
+    vers_tibou = ("<script>if(location.hostname==='jdjweb.app'||location.hostname==='www.jdjweb.app')location.replace('%s'"
+                  "+location.pathname.replace(/^\\/monsuivibebe/,'')+location.search+location.hash)</script>" % TIBOU)
+    nt = 0
+    for f in glob.glob(os.path.join(dest, '**', '*.html'), recursive=True):
+        rel = os.path.relpath(f, dest).replace(os.sep, '/')
+        t = open(f, encoding='utf-8').read(); t0 = t
+        if rel.startswith('monsuivibebe/'):
+            t = re.sub(r'(<link rel="canonical" href=")https://jdjweb\.app/monsuivibebe', r'\1' + TIBOU, t)
+            if 'tibou-app.com\'+location.pathname' not in t: t = re.sub(r'(<head[^>]*>)', r'\1' + vers_tibou.replace('\\', '\\\\'), t, count=1)
+        else:
+            t = t.replace('href="/monsuivibebe/', 'href="%s/' % TIBOU).replace('href="https://jdjweb.app/monsuivibebe/', 'href="%s/' % TIBOU)
+        if t != t0: open(f, 'w', encoding='utf-8').write(t); nt += 1
+    print('Tibou vers tibou-app.com :', nt, 'pages')
     open(os.path.join(dest, 'CNAME'), 'w').write('jdjweb.app\n')
     open(os.path.join(dest, '.nojekyll'), 'w').write('')
     shutil.copy('ads.txt', os.path.join(dest, 'ads.txt'))

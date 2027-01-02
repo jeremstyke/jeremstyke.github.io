@@ -48,8 +48,8 @@ Tibou aide à noter, il ne remplace pas l'avis d'un médecin et ne calcule jamai
 VLOC = {"description": DESC,
         "keywords": "bebe,suivi,biberon,allaitement,tetee,couche,sommeil,nourrisson,naissance,parents,maman,papa,jumeaux",
         "promotionalText": "Biberons, couches et dodos notés en un geste et partagés en direct entre parents. Rappels, mode nuit, PDF pour le pédiatre, un guide par mois. Gratuit, sans compte.",
-        "supportUrl": "https://jdjweb.app/monsuivibebe/assistance/", "marketingUrl": "https://jdjweb.app/monsuivibebe/"}
-ILOC = {"name": "Tibou : suivi bébé", "subtitle": "Biberon, couche, dodo à deux", "privacyPolicyUrl": "https://jdjweb.app/monsuivibebe/confidentialite/"}
+        "supportUrl": "https://tibou-app.com/assistance/", "marketingUrl": "https://tibou-app.com/"}
+ILOC = {"name": "Tibou : suivi bébé", "subtitle": "Biberon, couche, dodo à deux", "privacyPolicyUrl": "https://tibou-app.com/confidentialite/"}
 
 s, j = req("GET", f"/v1/apps/{APP}/appStoreVersions?filter[platform]=IOS", quiet=True)
 ver = j["data"][0]; print("VERSION", ver["attributes"]["versionString"], ver["attributes"]["appStoreState"])

@@ -18,7 +18,7 @@ export function useSucces() {
 export const partagerSucces = (s: Succes) => {
   const st = lire(); const b = st.bebes.find((x) => x.id === s.bebe);
   const p = b?.prenom || "";
-  const lien = "https://jdjweb.app/monsuivibebe/succes/#p=" + encodeURIComponent(p) + "&e=" + encodeURIComponent(s.emoji) + "&t=" + encodeURIComponent(s.titre) + "&x=" + encodeURIComponent(s.texte);
+  const lien = "https://tibou-app.com/succes/#p=" + encodeURIComponent(p) + "&e=" + encodeURIComponent(s.emoji) + "&t=" + encodeURIComponent(s.titre) + "&x=" + encodeURIComponent(s.texte);
   return Share.share({ message: `${s.emoji} ${p ? p + " : " : ""}${s.titre} ! ${s.texte}\n\n${lien}` }).catch(() => {});
 };
 
