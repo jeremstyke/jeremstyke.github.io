@@ -194,7 +194,7 @@ def page(t):
             '<meta name="theme-color" content="#170533"><link rel="icon" href="%(a)s/icon-64.png"><link rel="apple-touch-icon" href="%(a)s/icon-180.png">'
             '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
             '<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">'
-            '<style>%(css)s</style><script type="application/ld+json">%(ld)s</script></head><body>'
+            '<style>%(css)s%(cssg)s</style><script type="application/ld+json">%(ld)s</script></head><body>'
             '<div class="w"><header class="nav"><a class="brand" href="%(P)s/%(dir)s"><img src="%(a)s/icon-64.png" alt="" width="40" height="40">Meme Coin Tycoon</a>'
             '<nav aria-label="Language"><a href="%(P)s/"%(cen)s>EN</a><a href="%(P)s/fr/"%(cfr)s>FR</a></nav></header>'
             '<main><section class="hero"><div><h1>%(h1a)s<span class="up">%(h1b)s</span></h1><p class="lead">%(lead)s</p>'
@@ -208,12 +208,33 @@ def page(t):
             '<section class="end"><h2>%(end_h)s</h2><p>%(end_p)s</p><div class="cta"><a class="btn" href="%(lien)s">%(tg)s%(play)s</a></div></section></main></div>'
             '<footer><div class="w"><span>Meme Coin Tycoon</span><a href="%(home)s">%(more)s</a><a href="%(chan)s">@memecointycoon</a></div></footer>'
             '<script>%(js)s</script></body></html>') % dict(
-        t, title=e(t['title']), desc=e(t['desc']), canon=canon, alt_en=alt_en, alt_fr=alt_fr, host=HOST, a=a, P=P, css=CSS, ld=ld,
+        t, title=e(t['title']), desc=e(t['desc']), canon=canon, alt_en=alt_en, alt_fr=alt_fr, host=HOST, a=a, P=P, css=CSS, cssg=__import__('mct_guides').CSS_G, ld=ld,
         cen=' aria-current="page"' if t['lang'] == 'en' else '', cfr=' aria-current="page"' if t['lang'] == 'fr' else '',
         h1a=e(t['h1a']), h1b=e(t['h1b']), lead=e(t['lead']), lien=lien, tg=TG, play=e(t['play']), chan=CHAN, news=e(t['news']), free=e(t['free']),
         board=e(t['board']), board_live=e(t['board_live']), nums=nums, how=e(t['how']), how_i=e(t['how_i']), steps=steps, ft=e(t['ft']),
         ft_i=e(t['ft_i']), feats=feats, warn=e(t['warn']), faq=e(t['faq']), faqs=faqs, end_h=e(t['end_h']), end_p=e(t['end_p']),
         home=t['home'], more=e(t['more']), js=js)
+
+def tete_pied(lang, title, desc, canon, alts, og, extra):
+    e = html.escape
+    a = P + '/a'
+    import mct_guides
+    hl = ''.join('<link rel="alternate" hreflang="%s" href="%s">' % (k, v) for k, v in alts.items())
+    pre = '' if lang == 'en' else 'fr/'
+    haut = ('<!DOCTYPE html><html lang="%s"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
+            '<title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s">%s'
+            '<meta property="og:type" content="article"><meta property="og:title" content="%s"><meta property="og:description" content="%s">'
+            '<meta property="og:url" content="%s"><meta property="og:image" content="%s"><meta name="twitter:card" content="summary_large_image">'
+            '<meta name="theme-color" content="#170533"><link rel="icon" href="%s/icon-64.png"><link rel="apple-touch-icon" href="%s/icon-180.png">'
+            '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+            '<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">'
+            '<style>%s%s</style>%s</head><body><div class="w"><header class="nav"><a class="brand" href="%s/%s"><img src="%s/icon-64.png" alt="" width="40" height="40">Meme Coin Tycoon</a>'
+            '<nav aria-label="Menu"><a href="%s/%sguides/">Guides</a><a href="%s/"%s>EN</a><a href="%s/fr/"%s>FR</a></nav></header>') % (
+        lang, e(title), e(desc), canon, hl, e(title), e(desc), canon, og, a, a, CSS, mct_guides.CSS_G, extra, P, pre, a,
+        P, pre, P, ' aria-current="page"' if lang == 'en' else '', P, ' aria-current="page"' if lang == 'fr' else '')
+    bas = ('</div><footer><div class="w"><span>Meme Coin Tycoon</span><a href="%s/%s">%s</a><a href="%s">@memecointycoon</a></div></footer></body></html>'
+           % (P, pre, 'The game' if lang == 'en' else 'Le jeu', CHAN))
+    return haut, bas
 
 def build():
     base = os.path.join(OUT, SLUG)
@@ -223,6 +244,9 @@ def build():
         d = os.path.join(base, T[k]['dir'])
         os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page(T[k]))
+    # 2 janv. 2027 : rubrique Guides (EN et FR), bloc « Derniers guides » sur l'accueil, sitemap
+    import mct_guides
+    mct_guides.build(base, P, URL, HOST, CSS, TG, play, tete_pied)
     print('Meme Coin Tycoon :', base)
 
 if __name__ == '__main__' and sys.argv[1:] == ['build']:
