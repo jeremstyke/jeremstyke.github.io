@@ -1,5 +1,7 @@
 // Page des succès (depuis Stats)
+import { useEffect } from "react";
 import { Pressable, ScrollView, View } from "react-native";
+import { BannierePub, interstitiel } from "../lib/pub";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { partagerSucces, useSucces } from "../composants/succes";
 import { T } from "../composants/ui";
@@ -25,6 +27,7 @@ function Ligne({ s }: { s: Succes }) {
 export default function PageSucces() {
   const ins = useSafeAreaInsets();
   const tous = useSucces();
+  useEffect(() => { interstitiel(); }, []);
   const bebes = useStore((e) => e.bebes);
   const nb = tous.filter((s) => s.ok).length;
   const groupes: [string, Succes[]][] = [...bebes.map((b) => [b.prenom || "Bébé", tous.filter((s) => s.bebe === b.id)] as [string, Succes[]]), ["Vous, les parents", tous.filter((s) => !s.bebe)]];
@@ -37,6 +40,7 @@ export default function PageSucces() {
           {[...liste].sort((a, b) => Number(b.ok) - Number(a.ok)).map((s) => <Ligne key={s.id} s={s} />)}
         </View>
       ))}
+      <BannierePub />
     </ScrollView>
   );
 }

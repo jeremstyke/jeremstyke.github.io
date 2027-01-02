@@ -1,6 +1,6 @@
 // Santé : médicaments (heure de la dernière prise), poids et taille, vaccins faits.
-import { router } from "expo-router";
-import { useMemo, useState } from "react";
+import { router, useFocusEffect } from "expo-router";
+import { useCallback, useMemo, useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Circle, Path } from "react-native-svg";
@@ -9,7 +9,7 @@ import { IconeGenre } from "../../composants/icones";
 import { Bouton, Carte, Puce, T, vibrer } from "../../composants/ui";
 import { CALENDRIER, moisDate } from "../../lib/vaccins";
 import { exporterPDF } from "../../lib/export";
-import { BannierePub, PubNative } from "../../lib/pub";
+import { BannierePub, PubNative, interstitiel } from "../../lib/pub";
 import { heure, ilYa, texte } from "../../lib/calc";
 import { ajouter, liste, useStore } from "../../lib/store";
 import { C, GENRES, Kind } from "../../lib/theme";
@@ -40,6 +40,7 @@ function Courbe({ pts }: { pts: { t: number; v: number }[] }) {
 
 export default function Sante() {
   const ins = useSafeAreaInsets();
+  useFocusEffect(useCallback(() => { interstitiel(); }, []));
   const events = useStore((e) => e.events);
   const bebeActif = useStore((e) => e.bebeActif);
   const ev = useMemo(() => liste(events, bebeActif), [events, bebeActif]);
@@ -56,7 +57,7 @@ export default function Sante() {
   const [periode, setPeriode] = useState(30);
   const [enCours, setEnCours] = useState(false);
   const [pdfFait, setPdfFait] = useState(false);
-  const pdf = async () => { setEnCours(true); try { await exporterPDF(bb, ev, periode); setPdfFait(true); } catch {} setEnCours(false); };
+  const pdf = async () => { setEnCours(true); try { await exporterPDF(bb, ev, periode); setPdfFait(true); interstitiel(); } catch {} setEnCours(false); };
   return (
     <ScrollView style={{ backgroundColor: C.fond }} contentContainerStyle={{ paddingTop: ins.top + 10, paddingHorizontal: 20, paddingBottom: 120, gap: 14 }}>
       <T f="titre" style={{ fontSize: 28 }}>Santé{bb.nb > 1 ? " de " + bb.prenom : ""}</T>

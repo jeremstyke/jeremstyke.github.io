@@ -4,7 +4,7 @@ import { ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Carte, T } from "../../composants/ui";
 import { duree, jourCourt, nuitsCompletes, parJour } from "../../lib/calc";
-import { BannierePub, interstitiel } from "../../lib/pub";
+import { BannierePub, interstitiel, PubNative } from "../../lib/pub";
 import { router, useFocusEffect } from "expo-router";
 import { Pressable } from "react-native";
 import { useSucces } from "../../composants/succes";
@@ -89,6 +89,7 @@ export default function Stats() {
         <Compare titre="Repas par jour" cette={moy(sem, (j) => j.bibs)} avant={moy(avant, (j) => j.bibs)} fmt={(n) => String(Math.round(n * 10) / 10).replace(".", ",")} />
         <Compare titre="Couches par jour" cette={moy(sem, (j) => j.couches)} avant={moy(avant, (j) => j.couches)} fmt={(n) => String(Math.round(n * 10) / 10).replace(".", ",")} />
       </View>
+      {!vide && <PubNative />}
       <Carte><T f="titre" style={{ fontSize: 17 }}>Lait bu (ml)</T><Barres jours={sem} val={(j) => j.ml} couleur="#F07A45" fmt={(n) => String(n)} /></Carte>
       <Carte><T f="titre" style={{ fontSize: 17 }}>Sommeil noté</T><Barres jours={sem} val={(j) => j.sommeil / 3600000} couleur="#7A6FF0" fmt={(n) => String(Math.round(n * 10) / 10).replace(".", ",") + "h"} /></Carte>
       <Carte><T f="titre" style={{ fontSize: 17 }}>Couches</T><Barres jours={sem} val={(j) => j.couches} couleur="#2BA58B" fmt={(n) => String(n)} /></Carte>

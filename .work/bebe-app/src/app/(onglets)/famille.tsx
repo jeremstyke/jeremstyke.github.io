@@ -1,8 +1,8 @@
 // Famille : inviter l'autre parent ou la personne qui garde (nounou, grand-parents), réglages, données.
-import { router } from "expo-router";
-import { useState } from "react";
+import { router, useFocusEffect } from "expo-router";
+import { useCallback, useState } from "react";
 import { Alert, Linking, Platform, Pressable, ScrollView, Share, Switch, View } from "react-native";
-import { BannierePub } from "../../lib/pub";
+import { BannierePub, interstitiel } from "../../lib/pub";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { IconeGenre } from "../../composants/icones";
 import { Bouton, Carte, Champ, T } from "../../composants/ui";
@@ -25,6 +25,7 @@ function confirmer(titre: string, msg: string, ok: string, f: () => void) {
 
 export default function Famille() {
   const ins = useSafeAreaInsets();
+  useFocusEffect(useCallback(() => { interstitiel(); }, []));
   const profil = useStore((e) => e.profil)!;
   const membres = useStore((e) => e.membres);
   const bebes = useStore((e) => e.bebes);

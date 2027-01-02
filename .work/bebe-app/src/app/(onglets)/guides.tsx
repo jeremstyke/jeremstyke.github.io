@@ -8,7 +8,7 @@ import { ChoixBebe, useBebe } from "../../composants/bebes";
 import { T } from "../../composants/ui";
 import { couverture } from "../../lib/couvertures";
 import { Guide, minutes, moisRevolus, useGuides } from "../../lib/guides";
-import { PubNative } from "../../lib/pub";
+import { BannierePub, PubNative } from "../../lib/pub";
 import { C } from "../../lib/theme";
 
 const ouvrir = (g: Guide) => router.push({ pathname: "/guide", params: { id: g.id } });
@@ -110,6 +110,7 @@ export default function Guides() {
       {!!autres.length && <Titre txt="Tous les autres guides" />}
       {autres.map((g, i) => <Fragment key={g.id}><Ligne g={g} />{i % 4 === 3 && <PubNative />}</Fragment>)}
       <T style={{ color: C.doux, fontSize: 12, textAlign: "center", marginTop: 8 }}>Ces guides donnent des repères généraux et ne remplacent pas l'avis d'un médecin. En cas d'urgence, appelle le 15.</T>
+      <BannierePub />
     </ScrollView>
   );
 }

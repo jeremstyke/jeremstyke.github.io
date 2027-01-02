@@ -55,7 +55,7 @@ export function BannierePub() {
   if (!ok || sansPub()) return null;
   return (
     <View style={{ alignItems: "center", display: vide ? "none" : "flex", marginTop: 8 }}>
-      <BannerAd key={essai} unitId={ADMOB.banniere} size={BannerAdSize.BANNER} onAdFailedToLoad={() => setVide(true)} onAdLoaded={() => setVide(false)} />
+      <BannerAd key={essai} unitId={ADMOB.banniere} size={BannerAdSize.ANCHORED_ADAPTIVE_BANNER} onAdFailedToLoad={() => setVide(true)} onAdLoaded={() => setVide(false)} />
     </View>
   );
 }
@@ -74,8 +74,8 @@ function chargerInter() {
   } catch {}
 }
 // Interstitiel (2 janv. 2027, Jeremy : « privilégie toujours l'UX, mais je dois gagner de l'argent ») :
-// à l'ouverture d'un guide ou des Stats, au plus UN plein écran toutes les 3 heures dans toute l'appli,
-// jamais les 2 premiers jours, jamais en mode nuit, jamais pour la personne qui garde, jamais pendant un mois sans pub.
+// 2 janv. 2027 (Jeremy : « plus de pubs, sans faire de problème à l'UX ») : aux moments de pause seulement (guide, Stats, Santé,
+// Famille, Succès, après le PDF), jamais pendant une saisie ; au plus UN plein écran par heure, jamais le premier jour, jamais en mode nuit, jamais pour la personne qui garde, jamais pendant un mois sans pub.
 const CLE_DEBUT = "msb.pub.debut";
 export async function interstitiel(): Promise<void> {
   try {
@@ -83,9 +83,9 @@ export async function interstitiel(): Promise<void> {
     if (!pret || !inter || !interPret || sansPub() || calculerNuit(e) || e.profil?.moi.role === "garde") return;
     let debut = Number(await AsyncStorage.getItem(CLE_DEBUT)) || 0;
     if (!debut) { debut = Date.now(); await AsyncStorage.setItem(CLE_DEBUT, String(debut)); }
-    if (Date.now() - debut < 2 * 86400000) return;
+    if (Date.now() - debut < 86400000) return;
     const der = Number(await AsyncStorage.getItem(CLE_INTER)) || 0;
-    if (Date.now() - der < 3 * 3600000) return;
+    if (Date.now() - der < 3600000) return;
     await AsyncStorage.setItem(CLE_INTER, String(Date.now()));
     await new Promise<void>((ok) => { finInter = ok; inter!.show().catch(() => { finInter = null; ok(); }); });
   } catch {}
