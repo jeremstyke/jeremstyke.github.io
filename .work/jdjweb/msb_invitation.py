@@ -2,7 +2,7 @@
 # 2 janv. 2027 (Jeremy : « quand on invite notre parent, ça doit faire une super belle page ») :
 # jdjweb.app/monsuivibebe/rejoindre/#f=<famille>&r=parent|garde&de=<prénom de celui qui invite>
 # Le prénom et l'âge du bébé viennent de la RPC publique msb_invitation (prénoms seulement).
-from msb_accueil import NUAGE, APPLE, tel
+from msb_accueil import NUAGE, APPLE, BOUTON_ANDROID, tel
 
 SUPA = 'https://txvrlvcxfnylnrpdrxtt.supabase.co/rest/v1/rpc/msb_invitation'
 CLE = 'sb_publishable_7aA-njoU5fU2ialO0ExwQQ_REHjAEIe'   # clé publique (publishable)
@@ -11,6 +11,7 @@ CLE = 'sb_publishable_7aA-njoU5fU2ialO0ExwQQ_REHjAEIe'   # clé publique (publis
 def page(store, vivant, mail):
     bouton = ('<a class="store" href="%s">%s<span><small>Télécharger dans</small>l\'App Store</span></a>' % (store, APPLE)) if vivant else \
              ('<span class="store off">%s<span><small>Bientôt dans</small>l\'App Store</span></span>' % APPLE)
+    bouton = '<span class="stores">' + bouton + BOUTON_ANDROID + '</span>'
     t = '''<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tu es invité à suivre bébé | Tibou : suivi bébé</title>
 <meta name="description" content="On t'invite à suivre bébé dans Tibou : suivi bébé. Biberons, couches et dodos partagés en direct. Gratuit (financé par la pub), sans compte.">
@@ -39,7 +40,7 @@ h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;font-weight:600;line-height:1.
 .hero .sous{font-size:19px;color:var(--doux);margin:16px 0 26px;max-width:32em}
 .cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--violet);color:#fff;text-decoration:none;border-radius:18px;padding:17px 28px;font:800 19px Nunito,sans-serif;box-shadow:0 14px 28px -12px rgba(91,75,219,.7);min-height:56px}
 .cta:focus-visible,.store:focus-visible,.copier:focus-visible{outline:3px solid var(--encre);outline-offset:3px}
-.store{display:inline-flex;align-items:center;gap:12px;background:var(--encre);color:#fff;text-decoration:none;border-radius:16px;padding:12px 22px 12px 18px;font:700 19px Nunito,sans-serif;line-height:1.1}
+.stores{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.store{display:inline-flex;align-items:center;gap:12px;background:var(--encre);color:#fff;text-decoration:none;border-radius:16px;padding:12px 22px 12px 18px;font:700 19px Nunito,sans-serif;line-height:1.1}
 .store small{display:block;font-size:12px;font-weight:700;opacity:.8}.store.off{background:#fff;color:var(--encre);border:2px dashed #C9CFEA}
 .vis{position:relative;height:560px}.tel{margin:0;position:absolute;width:262px;border-radius:44px;background:#1c1b2b;padding:9px;box-shadow:0 30px 60px -20px rgba(38,36,74,.45)}
 .tel img{display:block;width:100%;height:auto;border-radius:36px}.vis .a{left:50%;transform:translateX(-50%) rotate(-3deg);z-index:2}

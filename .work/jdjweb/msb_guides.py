@@ -2,7 +2,7 @@
 # 2 janv. 2027 (Jeremy : « les guides bébé, il faudrait des images et que ce soit beaucoup plus joli ») :
 # pages web des guides de Tibou, avec couvertures illustrées (Twemoji, CC BY 4.0).
 import html as H
-from msb_accueil import NUAGE, APPLE
+from msb_accueil import NUAGE, APPLE, BOUTON_ANDROID
 
 BASE = '/monsuivibebe'
 CSS = '''<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,7 +27,7 @@ h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;font-weight:600;line-height:1.
 .sommaire{background:var(--vpale);border-radius:24px;padding:18px 24px;margin:26px 0 8px}.sommaire b{font:600 18px Fredoka,sans-serif}.sommaire ol{margin:8px 0 0;padding-left:22px}.sommaire a{text-decoration:none;font-weight:800}
 .appli{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;background:var(--encre);color:#fff;border-radius:30px;padding:26px 28px;margin:46px 0}
 .appli img{width:84px;height:84px;border-radius:22px}.appli h3{font-size:24px;margin-bottom:4px}.appli p{margin:0 0 12px;color:#C9C6E6;font-size:16px}
-.store{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--encre);text-decoration:none;border-radius:14px;padding:10px 18px 10px 14px;font:800 16px Nunito,sans-serif;line-height:1.1}.store small{display:block;font-size:11px;opacity:.75}.store.off{background:transparent;color:#fff;border:2px dashed #6E6B9A}.heroliste .store.off{color:var(--encre);border-color:#C9CFEA}
+.stores{display:flex;flex-wrap:wrap;gap:12px}.store{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--encre);text-decoration:none;border-radius:14px;padding:10px 18px 10px 14px;font:800 16px Nunito,sans-serif;line-height:1.1}.store small{display:block;font-size:11px;opacity:.75}.store.off{background:transparent;color:#fff;border:2px dashed #6E6B9A}.heroliste .store.off{color:var(--encre);border-color:#C9CFEA}
 .note{font-size:15px;color:var(--doux);background:#fff;border-radius:20px;padding:14px 18px}
 .grille{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .carte{display:block;background:#fff;border-radius:26px;overflow:hidden;text-decoration:none;color:var(--encre);transition:transform .15s,box-shadow .15s}
@@ -64,6 +64,9 @@ def carte(g):
         BASE, g['id'], BASE, g['id'], badge, H.escape(g['titre']), H.escape(g['resume']))
 
 def bouton(store, vivant):
+    return '<span class="stores">' + _apple(store, vivant) + BOUTON_ANDROID + '</span>'
+
+def _apple(store, vivant):
     return ('<a class="store" href="%s">%s<span><small>Télécharger dans</small>l\'App Store</span></a>' % (store, APPLE)) if vivant else \
            ('<span class="store off">%s<span><small>Bientôt dans</small>l\'App Store</span></span>' % APPLE)
 

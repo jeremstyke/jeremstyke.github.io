@@ -7,12 +7,18 @@ NUAGE = ('<svg viewBox="0 0 58 44" aria-hidden="true"><path d="M14 40h32a11 11 0
          '<circle cx="20" cy="32" r="3" fill="#FFC9B8"/><circle cx="42" cy="32" r="3" fill="#FFC9B8"/></svg>')
 APPLE = ('<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.6zM14.1 5.6c.6-.8 1.1-1.8 1-2.9-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3z"/></svg>')
 
+# 2 janv. 2027 (Jeremy : « bientôt sur l'App Store et télécharger sur Android, les deux à la suite ») : la PWA sur tibou-app.com/app/
+ANDROID = ('<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M6 18c0 .6.4 1 1 1h1v3.5c0 .8.7 1.5 1.5 1.5s1.5-.7 1.5-1.5V19h2v3.5c0 .8.7 1.5 1.5 1.5s1.5-.7 1.5-1.5V19h1c.6 0 1-.4 1-1V8H6v10zM3.5 8C2.7 8 2 8.7 2 9.5v7c0 .8.7 1.5 1.5 1.5S5 17.3 5 16.5v-7C5 8.7 4.3 8 3.5 8zm17 0c-.8 0-1.5.7-1.5 1.5v7c0 .8.7 1.5 1.5 1.5s1.5-.7 1.5-1.5v-7c0-.8-.7-1.5-1.5-1.5zm-4.97-5.84 1.3-1.3c.2-.2.2-.51 0-.71-.2-.2-.51-.2-.71 0l-1.48 1.48A5.84 5.84 0 0 0 12 1c-.96 0-1.86.23-2.66.63L7.85.15c-.2-.2-.51-.2-.71 0-.2.2-.2.51 0 .71l1.31 1.31A5.98 5.98 0 0 0 6 7h12c0-1.99-.97-3.75-2.47-4.84zM10 5H9V4h1v1zm5 0h-1V4h1v1z"/></svg>')
+BOUTON_ANDROID = '<a class="store" href="https://tibou-app.com/app/">%s<span><small>Dès maintenant sur</small>Android</span></a>' % ANDROID
+
+
 def tel(img, alt, cls=''):
     return '<figure class="tel %s"><img src="/monsuivibebe/captures/%s.webp" alt="%s" width="390" height="844" decoding="async"></figure>' % (cls, img, H.escape(alt))
 
 def accueil(store, vivant, guides, mail):
     bouton = ('<a class="store" href="%s">%s<span><small>Télécharger dans</small>l\'App Store</span></a>' % (store, APPLE)) if vivant else \
              ('<span class="store off">%s<span><small>Bientôt dans</small>l\'App Store</span></span>' % APPLE)
+    bouton = '<span class="stores">' + bouton + BOUTON_ANDROID + '</span>'
     mois = [g for g in guides if g.get('mois')][:6]
     prat = [g for g in guides if not g.get('mois')][:6]
     lien = lambda g: '<a class="gd" href="/monsuivibebe/guides/%s/"><i>%s</i><span><b>%s</b>%s</span></a>' % (g['id'], g['emoji'], H.escape(g['titre']), H.escape(g['resume']))
@@ -44,7 +50,7 @@ h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;font-weight:600;line-height:1.
 .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:34px 0 70px}
 .hero h1{font-size:clamp(40px,5.6vw,68px);letter-spacing:-.5px}.hero h1 em{font-style:normal;color:var(--violet)}
 .lead{font-size:20px;color:var(--doux);margin:20px 0 28px;max-width:34ch}
-.store{display:inline-flex;align-items:center;gap:12px;background:var(--encre);color:#fff;text-decoration:none;border-radius:16px;padding:12px 22px 12px 18px;font:700 19px Nunito,sans-serif;line-height:1.1}
+.stores{display:flex;flex-wrap:wrap;gap:12px;justify-content:inherit}.store{display:inline-flex;align-items:center;gap:12px;background:var(--encre);color:#fff;text-decoration:none;border-radius:16px;padding:12px 22px 12px 18px;font:700 19px Nunito,sans-serif;line-height:1.1}
 .store small{display:block;font-size:12px;font-weight:700;opacity:.8}.store.off{background:#fff;color:var(--encre);border:2px dashed #C9CFEA}
 .puces{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.puces span{background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:800;color:var(--doux)}
 .scene{position:relative;height:620px}
@@ -88,7 +94,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--violet);outline-of
     <h1>Suivre son bébé ne devrait <em>jamais</em> être payant.</h1>
     <p class="lead">Biberons, couches, dodos, soins et santé : tout se note en un geste, et toute la famille voit la même chose en direct.</p>
     ''' + bouton + '''
-    <div class="puces"><span>Gratuit, financé par la pub</span><span>Sans compte</span><span>À deux en direct</span><span>iPhone</span></div>
+    <div class="puces"><span>Gratuit, financé par la pub</span><span>Sans compte</span><span>À deux en direct</span><span>Android dès maintenant</span><span>iPhone bientôt</span></div>
   </div>
   <div class="scene">
     ''' + tel('accueil', "Écran d'accueil de Tibou : suivi bébé, avec le prochain biberon, boutons Biberon, Couche, Dodo", 'a') + tel('stats', 'Écran des statistiques de la semaine', 'b') + '''

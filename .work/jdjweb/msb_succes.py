@@ -2,12 +2,13 @@
 # 2 janv. 2027 (Jeremy : « quand on partage un succès, ça doit faire une page spéciale qui ramène sur l'accueil du site ») :
 # jdjweb.app/monsuivibebe/succes/#p=<prénom>&e=<emoji>&t=<titre>&x=<texte>
 # Rien n'est envoyé au serveur : la page lit juste le lien et affiche le succès, puis invite à découvrir Tibou.
-from msb_accueil import NUAGE, APPLE
+from msb_accueil import NUAGE, APPLE, BOUTON_ANDROID
 
 
 def page(store, vivant):
     bouton = ('<a class="store" href="%s">%s<span><small>Télécharger dans</small>l\'App Store</span></a>' % (store, APPLE)) if vivant else \
              ('<span class="store off">%s<span><small>Bientôt dans</small>l\'App Store</span></span>' % APPLE)
+    bouton = '<span class="stores">' + bouton + BOUTON_ANDROID + '</span>'
     t = '''<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Un nouveau succès | Tibou : suivi bébé</title>
 <meta name="description" content="Une première fois de bébé, gardée et partagée avec Tibou : suivi bébé, l'appli gratuite à deux.">
@@ -37,7 +38,7 @@ h1,h2{font-family:Fredoka,system-ui,sans-serif;font-weight:600;line-height:1.12;
 .pitch{margin:40px 0 0;text-align:center}.pitch h2{font-size:clamp(26px,4vw,34px);margin-bottom:10px}.pitch p{color:var(--doux);margin:0 auto 22px;max-width:32em}
 .boutons{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .cta{display:inline-flex;align-items:center;justify-content:center;background:var(--violet);color:#fff;text-decoration:none;border-radius:18px;padding:16px 26px;font:800 18px Nunito,sans-serif;min-height:52px;box-shadow:0 14px 28px -12px rgba(91,75,219,.7)}
-.store{display:inline-flex;align-items:center;gap:12px;background:var(--encre);color:#fff;text-decoration:none;border-radius:16px;padding:10px 20px 10px 16px;font:700 18px Nunito,sans-serif;line-height:1.1;min-height:52px}
+.stores{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.store{display:inline-flex;align-items:center;gap:12px;background:var(--encre);color:#fff;text-decoration:none;border-radius:16px;padding:10px 20px 10px 16px;font:700 18px Nunito,sans-serif;line-height:1.1;min-height:52px}
 .store small{display:block;font-size:12px;opacity:.8}.store.off{background:#fff;color:var(--encre);border:2px dashed #C9CFEA}
 .cta:focus-visible,.store:focus-visible{outline:3px solid var(--encre);outline-offset:3px}
 .tuiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:34px 0 0}.tuile{border-radius:22px;padding:18px;text-align:left}.tuile i{font-style:normal;font-size:28px}.tuile b{display:block;font:600 18px Fredoka,sans-serif;margin:4px 0}.tuile span{color:#4a4870;font-size:15px}
