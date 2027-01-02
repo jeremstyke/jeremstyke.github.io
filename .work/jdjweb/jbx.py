@@ -5,7 +5,9 @@
 # Les pages copiées portent la balise noindex (la copie adresse-temporaire.fr/jet/ reste cachée ; le worker la retire sur jetboxmail.com).
 # jdjweb.app/jetboxmail/... renvoie vers jetboxmail.com (voir app.py).
 # Usage : python3 .work/jdjweb/jbx.py /chemin/du/clone/adresse-temporaire   (depuis la racine de jeremstyke.github.io)
-import os, sys, glob, shutil, subprocess, tempfile
+import os, re, sys, glob, shutil, subprocess, tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import bandeau   # 2 janv. 2027 : même bandeau JDJWeb que sur jdjweb.app
 ICI = os.path.dirname(os.path.abspath(__file__))
 GARDER = {'tg', 'app-ads.txt', 'ads.txt', '1bd8c8377a47ff093f479d26ad3a5b4d.txt'}   # mini app Telegram, fichiers AdMob / vérification
 NOINDEX = '<meta name="robots" content="noindex">'
@@ -24,6 +26,9 @@ def main(repo):
         t = t.replace('(/jetboxmail\\.com$/.test(location.hostname)||/^\\/jetboxmail\\//.test(location.pathname))', '/jetboxmail\\.com$/.test(location.hostname)')
         if f.endswith('.html') and NOINDEX not in t:
             t = t.replace('<head>', '<head>' + NOINDEX, 1) if '<head>' in t else t.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + NOINDEX, 1)
+        if f.endswith('.html') and 'jdj-top' not in t:
+            m = re.search(r'<body[^>]*>', t)
+            if m: t = t[:m.end()] + bandeau.html(en=True) + t[m.end():]
         if t != o: open(f, 'w', encoding='utf-8').write(t)
     # 404 du worker
     open(os.path.join(src, '404.html'), 'w', encoding='utf-8').write(
