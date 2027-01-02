@@ -11,6 +11,7 @@ import { dernier, dernierPoids, heure, ilYa } from "../lib/calc";
 import { ajouter, chronoAnnuler, chronoCote, chronoFin, Ev, liste, lire, modifier, supprimer, tempsCote, useStore } from "../lib/store";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import { pas, Roue } from "../composants/roue";
+import { CALENDRIER, moisDate } from "../lib/vaccins";
 import { C, GENRES, Kind, NUIT_ACTIVE } from "../lib/theme";
 import { annulerRappelMed, rappelMedicament } from "../lib/rappels";
 
@@ -108,6 +109,7 @@ export default function Noter() {
 
   function enregistrer(extra?: any) {
     const d = { ...data, ...(extra || {}) };
+    delete d.plusTard; delete d.autre;
     if (k === "bib" && mode === "sein") { d.mode = "sein"; delete d.ml; delete d.type; d.g = Number(d.g) || 0; d.d = Number(d.d) || 0; }
     else if (k === "bib") { delete d.mode; delete d.g; delete d.d; delete d.cote; }
     if (k === "bib" && mode === "bib" && mlLibre.trim()) d.ml = Number(mlLibre.replace(",", ".")) || d.ml;
@@ -238,8 +240,38 @@ export default function Noter() {
 
             {k === "vaccin" && (<>
               <Heure t={t} set={setT} titre="Date" />
-              <T f="gras" style={{ marginBottom: 6 }}>Vaccin</T>
-              <Champ valeur={data.nom || ""} onChange={(s) => set("nom", s)} placeholder="Nom écrit dans le carnet de santé" />
+              <T f="gras" style={{ marginBottom: 8 }}>Quel vaccin ?</T>
+              {/* 2 janv. 2027 (Jeremy) : proposer les vaccins du calendrier, ceux du moment en premier */}
+              {(() => {
+                const faits = new Set(ev.filter((e) => e.kind === "vaccin" && e.id !== existant?.id).map((e) => e.data?.cal || (e.data?.nom || "").toLowerCase()));
+                const doses = CALENDRIER.flatMap((r) => r.doses.map((d) => ({ ...d, titre: r.titre, quand: bb.naissance ? moisDate(bb.naissance, r.mois).getTime() : 0 })))
+                  .filter((d) => !faits.has(d.id) && !faits.has(d.nom.toLowerCase()));
+                const bientot = doses.filter((d) => !bb.naissance || d.quand < Date.now() + 21 * 86400000);
+                const plusTard = doses.filter((d) => !bientot.includes(d));
+                const choix = (d: { id: string; nom: string }) => { vibrer(); setData((x: any) => ({ ...x, nom: d.nom, cal: d.id, autre: false })); };
+                const ligne = (d: typeof doses[0]) => {
+                  const actif = data.cal === d.id;
+                  return (
+                    <Pressable key={d.id} accessibilityRole="radio" accessibilityState={{ selected: actif }} onPress={() => choix(d)}
+                      style={{ flexDirection: "row", alignItems: "center", gap: 10, backgroundColor: actif ? C.rose : C.blanc, borderRadius: 16, padding: 12, marginBottom: 8, borderWidth: 2, borderColor: actif ? C.roseEncre : "transparent" }}>
+                      <View style={{ width: 22, height: 22, borderRadius: 11, borderWidth: 2, borderColor: actif ? C.roseEncre : C.ligne, alignItems: "center", justifyContent: "center" }}>{actif && <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: C.roseEncre }} />}</View>
+                      <View style={{ flex: 1 }}><T f="gras" style={{ fontSize: 14 }}>{d.nom}</T><T style={{ fontSize: 12, color: C.doux }}>{d.titre}{d.oblig ? " · obligatoire" : " · recommandé"}</T></View>
+                    </Pressable>
+                  );
+                };
+                return (<>
+                  {bientot.map(ligne)}
+                  {plusTard.length > 0 && (data.plusTard ? plusTard.map(ligne) : (
+                    <Pressable onPress={() => set("plusTard", true)} style={{ minHeight: 44, justifyContent: "center" }}><T f="gras" style={{ color: C.violet }}>Voir les vaccins des mois suivants ({plusTard.length})</T></Pressable>
+                  ))}
+                  <T f="gras" style={{ marginTop: 10, marginBottom: 6, fontSize: 13, color: C.doux }}>Autres vaccins</T>
+                  <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
+                    {["Grippe", "BCG (tuberculose)", "Varicelle", "Hépatite A", "Covid-19", "Bronchiolite (nirsévimab)"].map((n) => <Puce key={n} titre={n} actif={data.nom === n && !data.cal} couleur={C.roseEncre} onPress={() => { vibrer(); setData((x: any) => ({ ...x, nom: n, cal: undefined, autre: false })); }} />)}
+                    <Puce titre="Autre" actif={!!data.autre} couleur={C.roseEncre} onPress={() => setData((x: any) => ({ ...x, nom: "", cal: undefined, autre: true }))} />
+                  </View>
+                  {(data.autre || (data.nom && !data.cal && !["Grippe", "BCG (tuberculose)", "Varicelle", "Hépatite A", "Covid-19", "Bronchiolite (nirsévimab)"].includes(data.nom))) && <Champ valeur={data.nom || ""} onChange={(s) => set("nom", s)} placeholder="Nom écrit dans le carnet de santé" />}
+                </>);
+              })()}
             </>)}
 
             {k === "note" && <Champ valeur={data.texte || ""} onChange={(s) => set("texte", s)} placeholder="Ex. Il a bien mangé sa purée, un peu grognon après la sieste" multiline style={{ minHeight: 110, textAlignVertical: "top" }} />}
