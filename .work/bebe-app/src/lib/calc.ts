@@ -33,7 +33,7 @@ export function texte(e: Ev): string {
   const d = e.data || {};
   switch (e.kind) {
     case "bib": return "Biberon" + (d.ml ? " " + d.ml + " ml" : "") + (d.type === "maternel" ? " (lait maternel)" : "");
-    case "couche": return "Couche " + (d.pipi && d.selles ? "pipi et selles" : d.selles ? "selles" : "pipi");
+    case "couche": return "Couche " + (d.pipi && d.selles ? "💧💩 pipi et caca" : d.selles ? "💩 caca" : "💧 pipi");
     case "dodo": return d.fin ? "Sieste de " + duree(new Date(d.fin).getTime() - new Date(e.t).getTime()) : "Dort depuis " + heure(e.t);
     case "soin": {
       const l = [d.bain && "Bain", d.cheveux && "cheveux", d.nez && "nez", d.creme && "crème", d.ongles && "ongles", d.cordon && "cordon", d.massage && "massage"].filter(Boolean) as string[];

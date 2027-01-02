@@ -92,7 +92,7 @@ export default function Noter() {
         {k === "couche" && !existant ? (
           <>
             <Heure t={t} set={setT} />
-            {([["pipi", "Pipi", { pipi: true }], ["selles", "Selles", { selles: true }], ["deux", "Les deux", { pipi: true, selles: true }]] as [string, string, any][]).map(([c, nom, v]) => (
+            {([["pipi", "💧  Pipi", { pipi: true }], ["selles", "💩  Caca", { selles: true }], ["deux", "💧💩  Les deux", { pipi: true, selles: true }]] as [string, string, any][]).map(([c, nom, v]) => (
               <Bouton key={c} titre={nom} fond={C.menthe} encre={C.mentheEncre} style={{ marginBottom: 12, minHeight: 64 }} onPress={() => enregistrer(v)} />
             ))}
           </>
@@ -113,8 +113,8 @@ export default function Noter() {
 
             {k === "couche" && existant && (
               <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
-                <Puce titre="Pipi" actif={!!data.pipi} couleur={C.mentheEncre} onPress={() => set("pipi", !data.pipi)} />
-                <Puce titre="Selles" actif={!!data.selles} couleur={C.mentheEncre} onPress={() => set("selles", !data.selles)} />
+                <Puce titre="💧 Pipi" actif={!!data.pipi} couleur={C.mentheEncre} onPress={() => set("pipi", !data.pipi)} />
+                <Puce titre="💩 Caca" actif={!!data.selles} couleur={C.mentheEncre} onPress={() => set("selles", !data.selles)} />
               </View>
             )}
 
