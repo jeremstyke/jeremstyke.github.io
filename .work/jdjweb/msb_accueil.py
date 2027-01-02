@@ -25,15 +25,15 @@ def accueil(store, vivant, guides, mail):
         ("Où sont mes données ?", "Sur ton téléphone et sur un serveur en Europe, accessibles seulement avec le lien de ta famille. Tu peux tout supprimer à tout moment depuis l'appli."),
     ]
     return '''<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tibou : l'appli gratuite pour suivre bébé à deux, sur iPhone</title>
+<title>Tibou : suivi bébé, l'appli gratuite pour suivre bébé à deux</title>
 <meta name="description" content="Biberons, couches, dodos, soins, médicaments et poids notés en un geste, synchronisés entre les parents. Mode nuit, stats, PDF pour le pédiatre et un guide pour chaque mois. Gratuit, sans compte.">
 <link rel="canonical" href="https://jdjweb.app/monsuivibebe/"><link rel="icon" href="/monsuivibebe/icone.png"><link rel="apple-touch-icon" href="/monsuivibebe/icone.png">
-<meta property="og:title" content="Tibou : suivre son bébé ne devrait jamais être payant"><meta property="og:description" content="L'appli gratuite pour noter biberons, couches et dodos à deux, en un geste.">
+<meta property="og:title" content="Tibou : suivi bébé. Suivre son bébé ne devrait jamais être payant"><meta property="og:description" content="L'appli gratuite pour noter biberons, couches et dodos à deux, en un geste.">
 <meta property="og:image" content="https://jdjweb.app/monsuivibebe/captures/accueil.webp"><meta property="og:url" content="https://jdjweb.app/monsuivibebe/">
 <meta name="apple-itunes-app" content="app-id=6855256110">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Tibou","operatingSystem":"iOS","applicationCategory":"HealthApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"https://jdjweb.app/monsuivibebe/","inLanguage":"fr"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Tibou : suivi bébé","operatingSystem":"iOS","applicationCategory":"HealthApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"https://jdjweb.app/monsuivibebe/","inLanguage":"fr"}</script>
 <style>
 :root{--fond:#EEF4FF;--encre:#26244A;--doux:#5F5C84;--violet:#5B4BDB;--vpale:#E6E1FF;--peche:#FFE1D2;--pecheE:#B4501F;--menthe:#D3F0E6;--mentheE:#1C7A65;--ciel:#D9EEFF;--cielE:#2467A8;--rose:#FFE0EA;--roseE:#B0305A;--miel:#FFF1C9;--mielE:#8A6400;--nuit:#14131C}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--fond);color:var(--encre);font:600 17px/1.6 Nunito,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
@@ -79,7 +79,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--violet);outline-of
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gd{transition:none}}
 </style></head><body>
 <div class="w">
-<header class="nav"><a class="marque" href="/monsuivibebe/">''' + NUAGE + '''Tibou</a>
+<header class="nav"><a class="marque" href="/monsuivibebe/">''' + NUAGE + '''Tibou : suivi bébé</a>
 <nav><a href="#fonctions">Fonctions</a><a href="#nuit">Mode nuit</a><a href="/monsuivibebe/guides/">Guides</a><a href="#questions">Questions</a></nav></header>
 
 <main>
@@ -88,10 +88,10 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--violet);outline-of
     <h1>Suivre son bébé ne devrait <em>jamais</em> être payant.</h1>
     <p class="lead">Biberons, couches, dodos, soins et santé : tout se note en un geste, et toute la famille voit la même chose en direct.</p>
     ''' + bouton + '''
-    <div class="puces"><span>Gratuit</span><span>Sans compte</span><span>À deux en direct</span><span>iPhone</span></div>
+    <div class="puces"><span>Gratuit, financé par la pub</span><span>Sans compte</span><span>À deux en direct</span><span>iPhone</span></div>
   </div>
   <div class="scene">
-    ''' + tel('accueil', "Écran d'accueil de Tibou : prochain biberon, boutons Biberon, Couche, Dodo", 'a') + tel('stats', 'Écran des statistiques de la semaine', 'b') + '''
+    ''' + tel('accueil', "Écran d'accueil de Tibou : suivi bébé, avec le prochain biberon, boutons Biberon, Couche, Dodo", 'a') + tel('stats', 'Écran des statistiques de la semaine', 'b') + '''
     <div class="bulle b1">🍼 Biberon noté, 150 ml</div><div class="bulle b2">✨ Il fait ses nuits !</div><div class="bulle b3">👵 Mamie a noté : couche 💧</div>
   </div>
 </div>
@@ -99,7 +99,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--violet);outline-of
 <div class="bande">
   <div><b>1 appui</b><p>Le biberon reprend ta dernière quantité. Un appui long pour les détails.</p></div>
   <div><b>En direct</b><p>Ce que l'un des parents note, l'autre le voit dans la seconde.</p></div>
-  <div><b>0 €</b><p>Toutes les fonctions gratuites. Pas d'abonnement, pas de piège.</p></div>
+  <div><b>0 €</b><p>Toutes les fonctions gratuites, financées par la pub. Pas d'abonnement, pas de piège.</p></div>
 </div>
 
 <section id="fonctions">
@@ -129,7 +129,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--violet);outline-of
     <p>Dès que tu notes que bébé s'endort, toute l'appli passe en couleurs sombres et chaudes, pour noter un biberon sans te réveiller complètement ni éblouir bébé. À son réveil, elle repasse en mode jour toute seule.</p>
     <ul class="liste" style="color:#ECE8F4"><li>Automatique quand bébé dort, ou d'un appui sur la lune</li><li>Pas de publicité la nuit</li><li>Les mêmes boutons qu'en journée</li></ul>
   </div>
-  <div class="vis">''' + tel('nuit', "L'accueil de Tibou en mode nuit") + '''</div>
+  <div class="vis">''' + tel('nuit', "L'accueil de Tibou : suivi bébé en mode nuit") + '''</div>
 </section>
 
 <section class="duo inv">
@@ -156,9 +156,9 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--violet);outline-of
   ''' + ''.join('<details><summary>%s</summary><p>%s</p></details>' % (H.escape(q), H.escape(r)) for q, r in faq) + '''
 </section>
 
-<div class="fin">''' + NUAGE + '''<h2>Prêt à souffler un peu ?</h2><p>Gratuit, sans compte, et partagé avec toute la famille.</p>''' + bouton + '''</div>
+<div class="fin">''' + NUAGE + '''<h2>Prêt à souffler un peu ?</h2><p>Gratuit grâce à la pub, sans compte, et partagé avec toute la famille.</p>''' + bouton + '''</div>
 </main>
 
 <footer><div><a href="/monsuivibebe/guides/">Guides</a><a href="/monsuivibebe/confidentialite/">Confidentialité</a><a href="/monsuivibebe/assistance/">Assistance</a><a href="mailto:''' + mail + '''?subject=Mon%20suivi%20b%C3%A9b%C3%A9">Contact</a></div>
-<div>Tibou aide à noter, il ne remplace pas l'avis d'un médecin. En cas d'urgence, appelle le 15.</div></footer>
+<div>Tibou : suivi bébé aide à noter, mais ne remplace pas l'avis d'un médecin. En cas d'urgence, appelle le 15.</div></footer>
 </div></body></html>'''

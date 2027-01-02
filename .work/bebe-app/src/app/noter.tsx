@@ -121,7 +121,7 @@ export default function Noter() {
     if (k === "mesure") { for (const c of ["kg", "cm", "pc"]) if (d[c] !== undefined && d[c] !== "") d[c] = Number(String(d[c]).replace(",", ".")) || undefined; }
     const e = existant ? { ...existant, t: t.toISOString(), data: d } : ajouter(k, d, t);
     if (existant) modifier(e);
-    if (k === "med" && rappelH) { annulerRappelMed(e.id); rappelMedicament(e, rappelH).then((ok) => { if (!ok && Platform.OS !== "web") Alert.alert("Rappel non programmé", "Autorise les notifications de Tibou dans les Réglages de l'iPhone pour recevoir ce rappel."); }); }
+    if (k === "med" && rappelH) { annulerRappelMed(e.id); rappelMedicament(e, rappelH).then((ok) => { if (!ok && Platform.OS !== "web") Alert.alert("Rappel non programmé", "Autorise les notifications de Tibou : suivi bébé dans les Réglages de l'iPhone pour recevoir ce rappel."); }); }
     router.back();
   }
   const titre = existant ? "Modifier" : k === "bib" ? (mode === "sein" ? "Tétée" : "Biberon") : k === "mesure" ? "Nouvelle mesure" : k === "med" ? "Médicament" : k === "note" ? "Note pour la famille" : g.nom;

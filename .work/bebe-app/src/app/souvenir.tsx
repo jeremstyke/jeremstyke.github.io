@@ -29,7 +29,7 @@ export default function Souvenir() {
     vibrer(); setEnvoi(true);
     try { const p = await nouvellePhoto(src); if (p) setPhoto(p); }
     catch (e: any) {
-      if (String(e?.message) === "permission") Alert.alert("Accès refusé", src === "camera" ? "Autorise l'appareil photo pour Tibou dans les Réglages." : "Autorise l'accès aux photos pour Tibou dans les Réglages.", [{ text: "Plus tard" }, { text: "Réglages", onPress: () => Linking.openSettings() }]);
+      if (String(e?.message) === "permission") Alert.alert("Accès refusé", src === "camera" ? "Autorise l'appareil photo pour Tibou : suivi bébé dans les Réglages." : "Autorise l'accès aux photos pour Tibou : suivi bébé dans les Réglages.", [{ text: "Plus tard" }, { text: "Réglages", onPress: () => Linking.openSettings() }]);
       else Alert.alert("Photo non envoyée", "Vérifie ta connexion et réessaie.");
     }
     setEnvoi(false);

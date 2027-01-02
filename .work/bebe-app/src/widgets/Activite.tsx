@@ -19,7 +19,7 @@ const Activite = (p: ActiviteProps) => {
         <Text modifiers={[font({ size: 30 })]}>{emoji}</Text>
         <VStack alignment="leading" spacing={2}>
           <Text modifiers={[font({ size: 17, weight: "bold", design: "rounded" }), foregroundStyle("#FFFFFF")]}>{titre}</Text>
-          <Text modifiers={[font({ size: 13, design: "rounded" }), foregroundStyle("#A7A3BE")]}>{dodo ? "Tibou : touche pour noter le réveil" : "Tibou : touche pour terminer"}</Text>
+          <Text modifiers={[font({ size: 13, design: "rounded" }), foregroundStyle("#A7A3BE")]}>{dodo ? "Touche pour noter le réveil" : "Touche pour terminer"}</Text>
         </VStack>
         <Spacer />
         {chrono(28)}

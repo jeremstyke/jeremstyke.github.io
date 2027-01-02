@@ -81,7 +81,7 @@ export default function Accueil() {
         <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
           <Nuage dort={!!dodo} />
           <View style={{ flex: 1 }}>
-            <T style={{ fontSize: 13, color: C.doux }} numberOfLines={1}>{garde ? "Tu gardes" : "Tibou"}{!enLigne ? " - hors ligne" : ""}</T>
+            <T style={{ fontSize: 13, color: C.doux }} numberOfLines={1}>{garde ? "Tu gardes" : "Tibou : suivi bébé"}{!enLigne ? " - hors ligne" : ""}</T>
             <T f="titre" style={{ fontSize: bb.nb > 1 ? 22 : 26 }} numberOfLines={1} adjustsFontSizeToFit>{bb.prenom}{age(bb.naissance) ? ", " + age(bb.naissance) : ""}</T>
           </View>
           <Pressable accessibilityRole="button" accessibilityLabel="Voir la famille" hitSlop={8} disabled={garde} onPress={() => { vibrer(); router.navigate("/famille"); }} style={{ flexDirection: "row", paddingVertical: 6 }}>

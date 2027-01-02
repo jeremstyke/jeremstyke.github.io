@@ -9,12 +9,12 @@ def page(store, vivant):
     bouton = ('<a class="store" href="%s">%s<span><small>Télécharger dans</small>l\'App Store</span></a>' % (store, APPLE)) if vivant else \
              ('<span class="store off">%s<span><small>Bientôt dans</small>l\'App Store</span></span>' % APPLE)
     t = '''<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Un nouveau succès | Tibou</title>
-<meta name="description" content="Une première fois de bébé, gardée et partagée avec Tibou, l'appli gratuite de suivi de bébé à deux.">
+<title>Un nouveau succès | Tibou : suivi bébé</title>
+<meta name="description" content="Une première fois de bébé, gardée et partagée avec Tibou : suivi bébé, l'appli gratuite à deux.">
 <meta name="robots" content="noindex"><link rel="canonical" href="https://jdjweb.app/monsuivibebe/">
 <link rel="icon" href="/monsuivibebe/icone.png"><link rel="apple-touch-icon" href="/monsuivibebe/icone.png">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Tibou">
-<meta property="og:title" content="Un nouveau succès 🏅"><meta property="og:description" content="Les premières fois de bébé, gardées dans Tibou. Gratuit.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Tibou : suivi bébé">
+<meta property="og:title" content="Un nouveau succès 🏅"><meta property="og:description" content="Les premières fois de bébé, gardées dans Tibou : suivi bébé. Gratuit grâce à la pub.">
 <meta property="og:image" content="https://jdjweb.app/monsuivibebe/succes.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="apple-itunes-app" content="app-id=6855256110">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,7 +45,7 @@ footer{margin:50px 0 40px;text-align:center;color:var(--doux);font-size:14px}foo
 @media (max-width:640px){.tuiles{grid-template-columns:1fr}.n1{display:none}}
 </style></head><body>
 <div class="ciel"><span class="n n1">%(nuage)s</span><span class="n n2">%(nuage)s</span>
-<div class="w"><a class="marque" href="/monsuivibebe/"><img src="/monsuivibebe/icone.png" alt="">Tibou</a>
+<div class="w"><a class="marque" href="/monsuivibebe/"><img src="/monsuivibebe/icone.png" alt="">Tibou : suivi bébé</a>
 <div class="carte"><div class="medaille" id="e" aria-hidden="true">🏅</div>
 <div class="qui" id="qui">Un nouveau succès</div>
 <h1 id="t">Une belle première fois</h1>
@@ -53,14 +53,14 @@ footer{margin:50px 0 40px;text-align:center;color:var(--doux);font-size:14px}foo
 </div></div>
 <main class="w">
 <div class="pitch"><h2>Vous aussi, gardez chaque première fois</h2>
-<p>Tibou note les biberons, les couches et les dodos en un geste, à deux, et garde les souvenirs de bébé dans un joli livre. Gratuit, sans compte.</p>
-<div class="boutons"><a class="cta" href="/monsuivibebe/">Découvrir Tibou</a>%(bouton)s</div></div>
+<p>Tibou : suivi bébé note les biberons, les couches et les dodos en un geste, à deux, et garde les souvenirs de bébé dans un joli livre. Gratuit (financé par la pub), sans compte.</p>
+<div class="boutons"><a class="cta" href="/monsuivibebe/">Découvrir Tibou : suivi bébé</a>%(bouton)s</div></div>
 <div class="tuiles">
 <div class="tuile" style="background:var(--peche)"><i>🍼</i><b>En un geste</b><span>Biberon, tétée, couche, dodo : noté en une seconde, même d'une main.</span></div>
 <div class="tuile" style="background:var(--menthe)"><i>👨‍👩‍👧</i><b>À deux</b><span>L'autre parent voit tout en direct, la nounou aussi.</span></div>
 <div class="tuile" style="background:var(--miel)"><i>📸</i><b>Le livre de bébé</b><span>Une photo par jour et les grandes premières, rangées par mois.</span></div>
 </div>
-<footer><a href="/monsuivibebe/">Tibou</a> - <a href="/monsuivibebe/guides/">Guides pour les parents</a> - <a href="/monsuivibebe/confidentialite/">Confidentialité</a></footer>
+<footer><a href="/monsuivibebe/">Tibou : suivi bébé</a> - <a href="/monsuivibebe/guides/">Guides pour les parents</a> - <a href="/monsuivibebe/confidentialite/">Confidentialité</a></footer>
 </main>
 <script>
 (function(){
@@ -69,7 +69,7 @@ var net=function(s,n){return (s||'').replace(/[\\u0000-\\u001f<>]/g,'').trim().s
 var p=net(q.p,30),e=net(q.e,8),t=net(q.t,60),x=net(q.x,160);
 var $=function(i){return document.getElementById(i)};
 if(e)$('e').textContent=e;
-if(t){$('t').textContent=t;document.title=(p?p+' : ':'')+t+' | Tibou'}
+if(t){$('t').textContent=t;document.title=(p?p+' : ':'')+t+' | Tibou : suivi bébé'}
 $('qui').textContent=p?p+' a débloqué un succès':'Un nouveau succès';
 if(x)$('x').textContent=x;
 })();

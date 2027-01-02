@@ -129,7 +129,7 @@ export default function Sante() {
           ))}
         </>}
       </Carte>
-      <T style={{ color: C.doux, fontSize: 12, textAlign: "center" }}>Tibou aide à noter, il ne remplace pas l'avis d'un médecin. En cas d'urgence, appelle le 15.</T>
+      <T style={{ color: C.doux, fontSize: 12, textAlign: "center" }}>Tibou : suivi bébé aide à noter, mais ne remplace pas l'avis d'un médecin. En cas d'urgence, appelle le 15.</T>
       <BannierePub />
     </ScrollView>
   );

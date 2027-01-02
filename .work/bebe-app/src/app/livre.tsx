@@ -53,7 +53,7 @@ export default function Livre() {
 
       <View style={{ flexDirection: "row", alignItems: "center", backgroundColor: C.blanc, borderRadius: 18, padding: 14, gap: 10 }}>
         <View style={{ flex: 1 }}><T f="gras">Me rappeler la photo du jour</T><T style={{ fontSize: 13, color: C.doux }}>Une notification chaque soir à 19 h</T></View>
-        <Switch value={notif} onValueChange={async (v) => { const ok = await setRappelPhoto(v, bb.prenom); setNotif(ok ? v : false); if (!ok && v) Alert.alert("Notifications désactivées", "Autorise les notifications de Tibou dans les Réglages."); }} />
+        <Switch value={notif} onValueChange={async (v) => { const ok = await setRappelPhoto(v, bb.prenom); setNotif(ok ? v : false); if (!ok && v) Alert.alert("Notifications désactivées", "Autorise les notifications de Tibou : suivi bébé dans les Réglages."); }} />
       </View>
 
       <View>

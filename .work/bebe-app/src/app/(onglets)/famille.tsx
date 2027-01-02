@@ -39,7 +39,7 @@ export default function Famille() {
   const [msgCode, setMsgCode] = useState("");
   const noms = bebes.map((b) => b.prenom || "bébé").join(" et ") || profil.bebe || "bébé";
   const ouvrir = (id: string | null) => { const b = bebes.find((x) => x.id === id); setEdite(id || "nouveau"); setBebe(b?.prenom || ""); setNaiss(fr(b?.naissance || null)); };
-  const parrainer = () => parr && Share.share({ message: `J'utilise Tibou pour noter les biberons, couches et dodos, c'est gratuit et on le partage à deux. Installe-le et entre mon code ${parr.code} dans Famille : https://tibou-app.com/?parrain=${parr.code}` }).catch(() => {});
+  const parrainer = () => parr && Share.share({ message: `J'utilise Tibou : suivi bébé pour noter les biberons, couches et dodos, c'est gratuit et on le partage à deux. Installe-le et entre mon code ${parr.code} dans Famille : https://tibou-app.com/?parrain=${parr.code}` }).catch(() => {});
   const valider = async () => {
     const r = await entrerCodeParrain(code);
     setMsgCode(({ ok: "Merci ! Ton parrain gagnera 1 mois sans pub quand tu auras utilisé l'appli quelques jours.", code: "Ce code n'existe pas. Vérifie-le.", soi: "C'est ton propre code.", deja: "Tu as déjà un parrain.", trop_tard: "Le code se met dans les 7 jours après l'installation." } as any)[r] || "Pas de connexion, réessaie.");
@@ -48,13 +48,13 @@ export default function Famille() {
   const basculerRappel = async (on: boolean) => {
     setRapBib(on);
     const ok = await setRappelBiberon(on);
-    if (!ok) { setRapBib(false); Alert.alert("Notifications désactivées", "Pour recevoir les rappels, autorise les notifications de Tibou dans les Réglages de l'iPhone.", [{ text: "Plus tard", style: "cancel" }, { text: "Ouvrir les Réglages", onPress: () => Linking.openSettings() }]); }
+    if (!ok) { setRapBib(false); Alert.alert("Notifications désactivées", "Pour recevoir les rappels, autorise les notifications de Tibou : suivi bébé dans les Réglages de l'iPhone.", [{ text: "Plus tard", style: "cancel" }, { text: "Ouvrir les Réglages", onPress: () => Linking.openSettings() }]); }
   };
   const jours = parr?.sansPubJusqu ? new Date(parr.sansPubJusqu) : null;
 
   const inviter = (role: "parent" | "garde") => Share.share({ message: role === "garde"
-    ? `Tu peux noter les biberons, couches et dodos de ${noms} pendant que tu le gardes, avec l'appli gratuite Tibou : ${lienWeb(profil.famille, "garde", profil.moi.prenom)}`
-    : `Rejoins le suivi de ${noms} sur Tibou, on verra tout en direct à deux : ${lienWeb(profil.famille, "parent", profil.moi.prenom)}` }).catch(() => {});
+    ? `Tu peux noter les biberons, couches et dodos de ${noms} pendant que tu le gardes, avec l'appli gratuite Tibou : suivi bébé. ${lienWeb(profil.famille, "garde", profil.moi.prenom)}`
+    : `Rejoins le suivi de ${noms} sur Tibou : suivi bébé, on verra tout en direct à deux : ${lienWeb(profil.famille, "parent", profil.moi.prenom)}` }).catch(() => {});
 
   return (
     <ScrollView style={{ backgroundColor: C.fond }} contentContainerStyle={{ paddingTop: ins.top + 10, paddingHorizontal: 20, paddingBottom: 120, gap: 14 }} keyboardShouldPersistTaps="handled">
@@ -139,7 +139,7 @@ export default function Famille() {
         <Pressable onPress={() => confirmer("Quitter ce suivi ?", "Le suivi reste pour les autres membres. Tu pourras le rejoindre avec une nouvelle invitation.", "Quitter", () => quitter())} style={{ minHeight: 44, justifyContent: "center" }}><T f="gras" style={{ color: C.rouge }}>Quitter ce suivi sur ce téléphone</T></Pressable>
         {profil.moi.role === "parent" && <Pressable onPress={() => confirmer("Tout supprimer ?", "Toutes les données de " + noms + " seront effacées pour toute la famille. C'est définitif.", "Tout supprimer", () => toutSupprimer())} style={{ minHeight: 44, justifyContent: "center" }}><T f="gras" style={{ color: C.rouge }}>Supprimer toutes les données</T></Pressable>}
       </Carte>
-      <T style={{ color: C.doux, fontSize: 12, textAlign: "center" }}>Tibou : suivre son bébé ne devrait jamais être payant.</T>
+      <T style={{ color: C.doux, fontSize: 12, textAlign: "center" }}>Tibou : suivi bébé. Suivre son bébé ne devrait jamais être payant : l'appli reste gratuite grâce à la pub.</T>
       <BannierePub />
     </ScrollView>
   );
