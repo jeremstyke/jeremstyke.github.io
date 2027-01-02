@@ -1,5 +1,5 @@
 // Couleurs et polices de Mon suivi bébé (style doux et enfantin validé par Jeremy le 1er janv. 2027).
-export const C = {
+const JOUR = {
   fond: "#EEF4FF", blanc: "#FFFFFF", encre: "#26244A", doux: "#5B5880", ligne: "#E3E8F5",
   violet: "#5B4BDB", violetPale: "#E6E1FF",
   peche: "#FFE1D2", pecheEncre: "#B4501F",
@@ -9,9 +9,26 @@ export const C = {
   jaune: "#FFF1C9", jauneEncre: "#8A6400",
   relais: "#FFF1E8", relaisEncre: "#4A3428",
   rouge: "#C8323F",
-  // Mode nuit : ciel de nuit bleu profond, lumière douce et chaude, pour ne réveiller personne
-  nuitFond: "#100E24", nuitCarte: "#1C1938", nuitBouton: "#262046", nuitTexte: "#EDE6FF", nuitDoux: "#9A93C4", nuitLigne: "#2E2954", nuitAmbre: "#F4C38E", nuitAmbrePale: "#25204A",
 };
+// Mode nuit (2 janv. 2027, Jeremy) : le même accueil qu'en journée, en couleurs sombres et douces, faible luminosité
+const NUIT: typeof JOUR = {
+  fond: "#14131C", blanc: "#201F2C", encre: "#ECE8F4", doux: "#A7A3BE", ligne: "#2E2C3D",
+  violet: "#ABA0FF", violetPale: "#2E2A48",
+  peche: "#3B2B26", pecheEncre: "#FFBB9C",
+  menthe: "#1F3631", mentheEncre: "#86DCC2",
+  ciel: "#1F2E41", cielEncre: "#93C5FF",
+  rose: "#3C2531", roseEncre: "#FFA3C0",
+  jaune: "#38321F", jauneEncre: "#F0D27E",
+  relais: "#332823", relaisEncre: "#F3CDB8",
+  rouge: "#FF7D87",
+};
+export const C = { ...JOUR };
+export let NUIT_ACTIVE = false;
+export function appliquerTheme(nuit: boolean) {
+  NUIT_ACTIVE = nuit;
+  Object.assign(C, nuit ? NUIT : JOUR);
+  (Object.keys(GENRES) as Kind[]).forEach((k) => { const [f, e] = PAIRES[k]; GENRES[k].fond = (C as any)[f]; GENRES[k].encre = (C as any)[e]; });
+}
 
 export const F = {
   titre: "Fredoka_600SemiBold",
@@ -22,6 +39,8 @@ export const F = {
 
 export type Kind = "bib" | "couche" | "dodo" | "soin" | "med" | "mesure" | "vaccin" | "note";
 
+const PAIRES: Record<Kind, [string, string]> = { bib: ["peche", "pecheEncre"], couche: ["menthe", "mentheEncre"], dodo: ["violetPale", "violet"], soin: ["ciel", "cielEncre"],
+  med: ["rose", "roseEncre"], mesure: ["jaune", "jauneEncre"], vaccin: ["rose", "roseEncre"], note: ["relais", "relaisEncre"] };
 export const GENRES: Record<Kind, { nom: string; fond: string; encre: string }> = {
   bib: { nom: "Biberon", fond: C.peche, encre: C.pecheEncre },
   couche: { nom: "Couche", fond: C.menthe, encre: C.mentheEncre },

@@ -53,7 +53,7 @@ export default function Famille() {
       <Carte>
         <T f="titre" style={{ fontSize: 18, marginBottom: 4 }}>Qui suit {noms}</T>
         {membres.map((m) => (
-          <View key={m.id} style={{ flexDirection: "row", alignItems: "center", paddingVertical: 10, borderTopWidth: 1, borderTopColor: "#EEF1FA" }}>
+          <View key={m.id} style={{ flexDirection: "row", alignItems: "center", paddingVertical: 10, borderTopWidth: 1, borderTopColor: C.ligne }}>
             <View style={{ flex: 1 }}><T f="gras" style={{ fontSize: 16 }}>{m.prenom}{m.id === profil.moi.id ? " (toi)" : ""}</T><T style={{ color: C.doux, fontSize: 13 }}>{m.role === "garde" ? "Garde l'enfant" : "Parent"}</T></View>
             {m.id !== profil.moi.id && profil.moi.role === "parent" && (
               <Pressable accessibilityRole="button" onPress={() => confirmer("Retirer " + m.prenom + " ?", "Cette personne ne verra plus le suivi.", "Retirer", () => retirerMembre(m.id))} style={{ minHeight: 44, paddingHorizontal: 10, justifyContent: "center" }}><T f="gras" style={{ color: C.rouge }}>Retirer</T></Pressable>
@@ -69,7 +69,7 @@ export default function Famille() {
       <Carte>
         <T f="titre" style={{ fontSize: 18, marginBottom: 4 }}>{bebes.length > 1 ? "Les bébés" : "Bébé"}</T>
         {bebes.map((b, i) => (
-          <View key={b.id} style={{ borderTopWidth: 1, borderTopColor: "#EEF1FA", paddingVertical: 8 }}>
+          <View key={b.id} style={{ borderTopWidth: 1, borderTopColor: C.ligne, paddingVertical: 8 }}>
             <Pressable accessibilityRole="button" onPress={() => (edite === b.id ? setEdite(null) : ouvrir(b.id))} style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 44 }}>
               <View style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: teinteBebe(i), alignItems: "center", justifyContent: "center" }}><T f="titre" style={{ fontSize: 16 }}>{(b.prenom || "B").slice(0, 1).toUpperCase()}</T></View>
               <View style={{ flex: 1 }}><T f="gras" style={{ fontSize: 16 }}>{b.prenom || "Bébé"}</T><T style={{ color: C.doux, fontSize: 13 }}>{b.naissance ? "Né(e) le " + fr(b.naissance) : "Date de naissance à ajouter"}</T></View>
@@ -79,7 +79,7 @@ export default function Famille() {
               retirer={b.id !== profil.famille && profil.moi.role === "parent" ? () => confirmer("Retirer " + (b.prenom || "ce bébé") + " ?", "Ses notes restent enregistrées mais il n'apparaîtra plus.", "Retirer", () => { retirerBebe(b.id); setEdite(null); }) : undefined} />}
           </View>
         ))}
-        {edite === "nouveau" && <View style={{ borderTopWidth: 1, borderTopColor: "#EEF1FA", paddingTop: 8 }}><T f="gras" style={{ fontSize: 16 }}>Nouveau bébé</T>
+        {edite === "nouveau" && <View style={{ borderTopWidth: 1, borderTopColor: C.ligne, paddingTop: 8 }}><T f="gras" style={{ fontSize: 16 }}>Nouveau bébé</T>
           <FicheBebe bebe={bebe} setBebe={setBebe} naiss={naiss} setNaiss={setNaiss} enregistrer={async () => { if (bebe.trim()) { await majBebe(null, bebe.trim(), lireDate(naiss)); setEdite(null); } }} /></View>}
         {profil.moi.role === "parent" && bebes.length < MAX_BEBES && edite !== "nouveau" && <Bouton titre="Ajouter un bébé" fond={C.violetPale} encre={C.violet} style={{ marginTop: 10 }} onPress={() => ouvrir(null)} />}
         <T style={{ color: C.doux, fontSize: 13, marginTop: 8 }}>Jumeaux, frères et sœurs : jusqu'à {MAX_BEBES} bébés. Choisis le bébé en haut de l'accueil, chaque note est rangée au bon endroit.</T>
@@ -111,7 +111,7 @@ export default function Famille() {
       <Carte>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
           <IconeGenre k="nuit" c={C.violet} />
-          <View style={{ flex: 1 }}><T f="gras" style={{ fontSize: 16 }}>Mode nuit automatique</T><T style={{ color: C.doux, fontSize: 13 }}>De 21 h à 7 h : écran sombre et doux, gros boutons.</T></View>
+          <View style={{ flex: 1 }}><T f="gras" style={{ fontSize: 16 }}>Mode nuit automatique</T><T style={{ color: C.doux, fontSize: 13 }}>De 21 h à 7 h, toute l'appli passe en couleurs sombres et douces.</T></View>
           <Switch value={profil.nuitAuto} onValueChange={setNuitAuto} trackColor={{ true: C.violet }} />
         </View>
       </Carte>

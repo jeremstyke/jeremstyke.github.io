@@ -9,10 +9,10 @@ import { IconeGenre, Nuage } from "../../composants/icones";
 import { T, vibrer } from "../../composants/ui";
 import { age, dernier, dernierPoids, dodoEnCours, duree, heure, ilYa, nuitsCompletes, prochainBiberon, texte, debutJour } from "../../lib/calc";
 import { BannierePub } from "../../lib/pub";
-import { ajouter, Ev, liste, modifier, setEcranNuit, supprimer, useStore } from "../../lib/store";
+import { ajouter, calculerNuit, Ev, liste, modifier, setNuitForcee, supprimer, useStore } from "../../lib/store";
 import { C, GENRES, Kind } from "../../lib/theme";
 
-const COULEURS_MEMBRES = [["#FFD8C2", "#8A3A12"], ["#CDEFE3", "#14614F"], ["#E6E1FF", "#4335C4"], ["#D9EEFF", "#2467A8"], ["#FFF1C9", "#8A6400"]];
+const couleursMembres = () => [[C.peche, C.pecheEncre], [C.menthe, C.mentheEncre], [C.violetPale, C.violet], [C.ciel, C.cielEncre], [C.jaune, C.jauneEncre]];
 const initiale = (s: string) => (s || "?").trim().slice(0, 1).toUpperCase();
 
 export default function Accueil() {
@@ -23,7 +23,6 @@ export default function Accueil() {
   const enLigne = useStore((e) => e.enLigne);
   const [, tic] = useState(0);
   useEffect(() => { const t = setInterval(() => tic((n) => n + 1), 30000); return () => clearInterval(t); }, []);
-  const [nuitForcee, setNuitForcee] = useState<boolean | null>(null);
   const [toast, setToast] = useState<{ msg: string; ev: Ev; annuler: () => void } | null>(null);
   const opacite = useRef(new Animated.Value(0)).current;
 
@@ -32,8 +31,7 @@ export default function Accueil() {
   const bb = useBebe();
   const garde = profil.moi.role === "garde";
   const h = new Date().getHours();
-  const nuit = nuitForcee ?? (profil.nuitAuto && (h >= 21 || h < 7));
-  useEffect(() => { setEcranNuit(!!nuit); return () => setEcranNuit(false); }, [nuit]);
+  const nuit = useStore(calculerNuit);
   const dodo = dodoEnCours(ev);
   const prevu = prochainBiberon(ev);
   const nuits = nuitsCompletes(ev);
@@ -70,7 +68,6 @@ export default function Accueil() {
   const autres = membres.filter((m) => m.id !== profil.moi.id);
   const relais = !garde ? ev.find((e) => e.auteur && e.auteur !== profil.moi.prenom && Date.now() - new Date(e.t).getTime() < 12 * 3600000) : null;
 
-  if (nuit) return <Nuit ev={ev} tape={tape} dodo={dodo} quitter={() => setNuitForcee(false)} garde={garde} />;
 
   return (
     <View style={{ flex: 1, backgroundColor: C.fond }}>
@@ -82,11 +79,11 @@ export default function Accueil() {
             <T f="titre" style={{ fontSize: bb.nb > 1 ? 22 : 26 }} numberOfLines={1} adjustsFontSizeToFit>{bb.prenom}{age(bb.naissance) ? ", " + age(bb.naissance) : ""}</T>
           </View>
           <View style={{ flexDirection: "row" }}>
-            {[profil.moi, ...autres].slice(0, bb.nb > 1 ? 2 : 3).map((m, i) => { const c = COULEURS_MEMBRES[i % 5]; return (
+            {[profil.moi, ...autres].slice(0, bb.nb > 1 ? 2 : 3).map((m, i) => { const c = couleursMembres()[i % 5]; return (
               <View key={m.id} accessibilityLabel={m.prenom} style={{ width: 32, height: 32, borderRadius: 16, backgroundColor: c[0], borderWidth: 2, borderColor: C.fond, marginLeft: i ? -8 : 0, alignItems: "center", justifyContent: "center" }}><T f="gras" style={{ fontSize: 13, color: c[1] }}>{initiale(m.prenom)}</T></View>
             ); })}
           </View>
-          <Pressable accessibilityRole="button" accessibilityLabel="Passer en mode nuit" onPress={() => setNuitForcee(true)} style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: C.blanc, alignItems: "center", justifyContent: "center" }}><IconeGenre k="nuit" c={C.violet} t={22} /></Pressable>
+          <Pressable accessibilityRole="button" accessibilityLabel={nuit ? "Revenir au mode jour" : "Passer en mode nuit"} onPress={() => setNuitForcee(!nuit)} style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: C.blanc, alignItems: "center", justifyContent: "center" }}><IconeGenre k="nuit" c={C.violet} t={22} /></Pressable>
         </View>
         {bb.nb > 1 && <View style={{ marginTop: 12 }}><ChoixBebe /></View>}
 
@@ -100,7 +97,7 @@ export default function Accueil() {
           ) : (
             <View style={{ flex: 1 }}><T style={{ fontSize: 13, color: C.doux }}>Prévisions</T><T f="gras" style={{ fontSize: 15 }}>Note quelques biberons, je prévois le suivant.</T></View>
           )}
-          {nuits >= 2 && !dodo && <View style={{ backgroundColor: C.violetPale, borderRadius: 16, paddingHorizontal: 12, paddingVertical: 8 }}><T f="gras" style={{ color: "#4335C4", fontSize: 13, textAlign: "center" }}>Nuits complètes{"\n"}depuis {nuits} jours</T></View>}
+          {nuits >= 2 && !dodo && <View style={{ backgroundColor: C.violetPale, borderRadius: 16, paddingHorizontal: 12, paddingVertical: 8 }}><T f="gras" style={{ color: C.violet, fontSize: 13, textAlign: "center" }}>Nuits complètes{"\n"}depuis {nuits} jours</T></View>}
           {dodo && <Pressable accessibilityRole="button" onPress={() => tape("dodo")} style={{ backgroundColor: C.violet, borderRadius: 16, paddingHorizontal: 14, minHeight: 46, justifyContent: "center" }}><T f="gras" style={{ color: C.blanc }}>Il est réveillé</T></Pressable>}
         </View>
 
@@ -110,7 +107,7 @@ export default function Accueil() {
               style={({ pressed }) => ({ width: "31.5%", minHeight: 104, borderRadius: 24, backgroundColor: g.fond, alignItems: "center", justifyContent: "center", paddingVertical: 10, paddingHorizontal: 4, transform: [{ scale: pressed ? 0.95 : 1 }] })}>
               <View style={{ width: 46, height: 46, borderRadius: 23, backgroundColor: C.blanc, alignItems: "center", justifyContent: "center" }}><IconeGenre k={k} c={g.encre} /></View>
               <T f="titre" style={{ fontSize: 16, marginTop: 6 }}>{k === "dodo" && dodo ? "Réveil" : g.nom}</T>
-              <T style={{ fontSize: 11, color: "#4A4770", textAlign: "center" }} numberOfLines={1}>{depuis(k)}</T>
+              <T style={{ fontSize: 11, color: C.doux, textAlign: "center" }} numberOfLines={1}>{depuis(k)}</T>
             </Pressable>
           ); })}
         </View>
@@ -118,7 +115,7 @@ export default function Accueil() {
 
         {relais && (
           <View style={{ marginTop: 14, backgroundColor: C.relais, borderRadius: 22, padding: 12, flexDirection: "row", gap: 10, alignItems: "center" }}>
-            <View style={{ width: 34, height: 34, borderRadius: 17, backgroundColor: "#FFD8C2", alignItems: "center", justifyContent: "center" }}><T f="gras" style={{ color: "#8A3A12", fontSize: 13 }}>{initiale(relais.auteur)}</T></View>
+            <View style={{ width: 34, height: 34, borderRadius: 17, backgroundColor: C.peche, alignItems: "center", justifyContent: "center" }}><T f="gras" style={{ color: C.pecheEncre, fontSize: 13 }}>{initiale(relais.auteur)}</T></View>
             <T style={{ flex: 1, fontSize: 13, color: C.relaisEncre }}>{relais.auteur} a noté : {texte(relais).toLowerCase()}, {heure(relais.t)}.</T>
           </View>
         )}
@@ -130,7 +127,7 @@ export default function Accueil() {
         <View style={{ marginTop: 8, backgroundColor: C.blanc, borderRadius: 24, paddingHorizontal: 14 }}>
           {aujourd.length === 0 && <T style={{ color: C.doux, paddingVertical: 18, textAlign: "center" }}>Rien de noté aujourd'hui. Touche un bouton pour commencer.</T>}
           {aujourd.slice(0, 30).map((e, i) => (
-            <Pressable key={e.id} onPress={() => router.push({ pathname: "/noter", params: { id: e.id } })} style={{ flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 9, borderTopWidth: i ? 1 : 0, borderTopColor: "#EEF1FA" }}>
+            <Pressable key={e.id} onPress={() => router.push({ pathname: "/noter", params: { id: e.id } })} style={{ flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 9, borderTopWidth: i ? 1 : 0, borderTopColor: C.ligne }}>
               <T f="gras" style={{ width: 62, color: C.doux, fontSize: 14 }}>{heure(e.t)}</T>
               <View style={{ width: 32, height: 32, borderRadius: 10, backgroundColor: GENRES[e.kind].fond, alignItems: "center", justifyContent: "center" }}><IconeGenre k={e.kind} c={GENRES[e.kind].encre} t={18} /></View>
               <T style={{ flex: 1, fontSize: 15 }} numberOfLines={2}>{texte(e)}</T>
@@ -138,12 +135,12 @@ export default function Accueil() {
             </Pressable>
           ))}
         </View>
-        {!garde && <BannierePub />}
+        {!garde && !nuit && <BannierePub />}
       </ScrollView>
 
       {toast && (
-        <Animated.View style={{ opacity: opacite, position: "absolute", left: 20, right: 20, bottom: garde ? ins.bottom + 20 : 104, backgroundColor: C.encre, borderRadius: 18, paddingVertical: 10, paddingHorizontal: 14, flexDirection: "row", alignItems: "center" }}>
-          <T f="gras" style={{ color: C.blanc, flex: 1 }}>{toast.msg}</T>
+        <Animated.View style={{ opacity: opacite, position: "absolute", left: 20, right: 20, bottom: garde ? ins.bottom + 20 : 104, backgroundColor: "#2A2846", borderWidth: 1, borderColor: "#3A3760", borderRadius: 18, paddingVertical: 10, paddingHorizontal: 14, flexDirection: "row", alignItems: "center" }}>
+          <T f="gras" style={{ color: "#FFFFFF", flex: 1 }}>{toast.msg}</T>
           <Pressable onPress={() => { const e = toast.ev; setToast(null); router.push({ pathname: "/noter", params: { id: e.id } }); }} style={{ padding: 8 }}><T f="gras" style={{ color: "#C3BAFF" }}>Modifier</T></Pressable>
           <Pressable onPress={() => { const a = toast.annuler; setToast(null); a(); }} style={{ padding: 8 }}><T f="gras" style={{ color: "#C3BAFF" }}>Annuler</T></Pressable>
         </Animated.View>
@@ -166,69 +163,3 @@ function Relais({ ev }: { ev: Ev[] }) {
   );
 }
 
-// Mode nuit : ciel étoilé bleu profond, lumière chaude et douce, énorme bouton Biberon, utilisable d'une main
-function Ciel() {
-  const e = [[18, 14, 1.6], [62, 30, 1.1], [120, 10, 1.4], [178, 38, 1], [236, 16, 1.7], [300, 34, 1.2], [340, 12, 1], [96, 52, 0.9], [270, 58, 1]];
-  return (
-    <Svg width="100%" height={70} viewBox="0 0 360 70" preserveAspectRatio="xMidYMid slice" style={{ position: "absolute", top: 0, left: 0, right: 0 }}>
-      {e.map(([x, y, r], i) => <Circle key={i} cx={x} cy={y} r={r} fill="#EDE6FF" opacity={0.55} />)}
-      <Path d="M206 48l1.6 3.6 3.6 1.6-3.6 1.6-1.6 3.6-1.6-3.6-3.6-1.6 3.6-1.6z" fill={C.nuitAmbre} opacity={0.8} />
-    </Svg>
-  );
-}
-function Lune({ t = 46 }: { t?: number }) {
-  return (
-    <Svg width={t} height={t} viewBox="0 0 46 46">
-      <Circle cx={23} cy={23} r={21} fill={C.nuitAmbre} opacity={0.14} />
-      <Path d="M29 9a15 15 0 1 0 8 25A12 12 0 0 1 29 9z" fill={C.nuitAmbre} />
-      <Path d="M17 26q2 2 4 0M25 28q2 2 4 0" fill="none" stroke="#5A3F2E" strokeWidth={1.8} strokeLinecap="round" />
-    </Svg>
-  );
-}
-function Nuit({ ev, tape, dodo, quitter, garde }: { ev: Ev[]; tape: (k: Kind) => void; dodo: Ev | null; quitter: () => void; garde: boolean }) {
-  const ins = useSafeAreaInsets();
-  const bb = useBebe();
-  const b = dernier(ev, "bib");
-  const petit = (k: Kind, titre: string, sous: string) => (
-    <Pressable key={k} accessibilityRole="button" accessibilityLabel={titre} onPress={() => tape(k)} style={({ pressed }) => ({ flex: 1, borderRadius: 26, backgroundColor: pressed ? C.nuitBouton : C.nuitCarte, alignItems: "center", justifyContent: "center", gap: 8, paddingVertical: 16 })}>
-      <View style={{ width: 52, height: 52, borderRadius: 26, backgroundColor: C.nuitBouton, alignItems: "center", justifyContent: "center" }}><IconeGenre k={k} c={C.nuitAmbre} t={26} /></View>
-      <T f="titre" style={{ color: C.nuitTexte, fontSize: 20 }}>{titre}</T>
-      <T style={{ color: C.nuitDoux, fontSize: 13 }}>{sous}</T>
-    </Pressable>
-  );
-  const c = dernier(ev, "couche");
-  return (
-    <View style={{ flex: 1, backgroundColor: C.nuitFond, paddingTop: ins.top + 10, paddingHorizontal: 20, paddingBottom: ins.bottom + 16, gap: 14 }}>
-      <Ciel />
-      <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
-          <Lune t={40} />
-          <T f="titre" style={{ color: C.nuitTexte, fontSize: 20 }}>Bonne nuit</T>
-        </View>
-        <Pressable accessibilityRole="button" accessibilityLabel="Revenir au mode jour" onPress={quitter} style={{ minHeight: 44, paddingHorizontal: 16, justifyContent: "center", borderRadius: 22, backgroundColor: C.nuitCarte }}>
-          <T f="gras" style={{ color: C.nuitDoux }}>{garde ? "Retour" : "Mode jour"}</T>
-        </Pressable>
-      </View>
-      <ChoixBebe sombre />
-      <View style={{ borderRadius: 26, backgroundColor: C.nuitCarte, paddingVertical: 16, paddingHorizontal: 18, flexDirection: "row", alignItems: "center", gap: 14 }}>
-        <View style={{ flex: 1 }}>
-          <T style={{ color: C.nuitDoux, fontSize: 14 }}>Dernier biberon{bb.nb > 1 ? " de " + bb.prenom : ""}</T>
-          <T f="titre" style={{ color: C.nuitTexte, fontSize: 34 }}>{b ? heure(b.t) : "Pas encore"}</T>
-        </View>
-        {b && <View style={{ alignItems: "flex-end" }}>
-          <T f="gras" style={{ color: C.nuitAmbre, fontSize: 15 }}>{ilYa(b.t)}</T>
-          <T style={{ color: C.nuitDoux, fontSize: 13 }}>{b.data?.ml ? b.data.ml + " ml" : ""}{b.auteur ? (b.data?.ml ? ", " : "") + b.auteur : ""}</T>
-        </View>}
-      </View>
-      <Pressable accessibilityRole="button" accessibilityLabel="Noter un biberon" onPress={() => tape("bib")} style={({ pressed }) => ({ flex: 1, borderRadius: 32, backgroundColor: pressed ? "#332C62" : C.nuitAmbrePale, alignItems: "center", justifyContent: "center", gap: 10, borderWidth: 1.5, borderColor: "#37306A" })}>
-        <View style={{ width: 92, height: 92, borderRadius: 46, backgroundColor: "#342C66", alignItems: "center", justifyContent: "center" }}><IconeGenre k="bib" c={C.nuitAmbre} t={48} /></View>
-        <T f="titre" style={{ color: C.nuitAmbre, fontSize: 32 }}>Biberon</T>
-        <T style={{ color: C.nuitDoux, fontSize: 15 }}>Toucher pour noter à {heure(new Date())}</T>
-      </Pressable>
-      <View style={{ flexDirection: "row", gap: 14 }}>
-        {petit("couche", "Couche", c ? ilYa(c.t) : "-")}
-        {petit("dodo", dodo ? "Réveil" : "Dodo", dodo ? "dort depuis " + duree(Date.now() - new Date(dodo.t).getTime()) : "il s'endort")}
-      </View>
-    </View>
-  );
-}

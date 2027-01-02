@@ -15,8 +15,8 @@ export type Parrainage = { code: string; sansPubJusqu: string | null; filleuls: 
 export type Membre = { id: string; prenom: string; role: "parent" | "garde"; vu?: string };
 export type Profil = { famille: string; moi: Membre; bebe: string; naissance: string | null; nuitAuto: boolean };
 
-type Etat = { pret: boolean; profil: Profil | null; events: Record<string, Ev>; membres: Membre[]; enLigne: boolean; nuit: boolean; bebes: Bebe[]; bebeActif: string; parrainage: Parrainage | null };
-let etat: Etat = { pret: false, profil: null, events: {}, membres: [], enLigne: true, nuit: false, bebes: [], bebeActif: "", parrainage: null };
+type Etat = { pret: boolean; profil: Profil | null; events: Record<string, Ev>; membres: Membre[]; enLigne: boolean; nuitForcee: boolean | null; nuit: boolean; bebes: Bebe[]; bebeActif: string; parrainage: Parrainage | null };
+let etat: Etat = { pret: false, profil: null, events: {}, membres: [], enLigne: true, nuitForcee: null, nuit: false, bebes: [], bebeActif: "", parrainage: null };
 const abonnes = new Set<() => void>();
 function changer(p: Partial<Etat>) { etat = { ...etat, ...p }; abonnes.forEach((f) => f()); }
 export function useStore<T>(sel: (e: Etat) => T): T {
@@ -26,6 +26,9 @@ export function useStore<T>(sel: (e: Etat) => T): T {
 }
 export const lire = () => etat;
 export function setEcranNuit(v: boolean) { if (etat.nuit !== v) changer({ nuit: v }); }
+export function setNuitForcee(v: boolean | null) { changer({ nuitForcee: v }); }
+// Mode nuit : forcé par la lune, sinon automatique de 21 h à 7 h si le réglage est activé
+export function calculerNuit(e: Etat) { const h = new Date().getHours(); return e.nuitForcee ?? (!!e.profil?.nuitAuto && (h >= 21 || h < 7)); }
 
 const K = { profil: "msb.profil", events: "msb.events", file: "msb.file", pull: "msb.pull", membres: "msb.membres", bebes: "msb.bebes", actif: "msb.actif", parr: "msb.parrainage" };
 const TOUTES = () => [K.profil, K.events, K.file, K.pull, K.membres, K.bebes, K.actif, K.parr];

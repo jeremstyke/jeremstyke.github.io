@@ -50,7 +50,7 @@ export default function Stats() {
       <T f="titre" style={{ fontSize: 28 }}>Les stats de {bebe}</T>
       <ChoixBebe />
       {vide && <Carte><T style={{ color: C.doux }}>Les statistiques apparaîtront dès les premiers biberons, couches et dodos notés.</T></Carte>}
-      {nuits >= 2 && <Carte style={{ backgroundColor: C.violetPale }}><T f="titre" style={{ fontSize: 18, color: "#4335C4" }}>Bravo, nuits complètes depuis {nuits} jours</T><T style={{ color: "#4335C4", marginTop: 2 }}>Aucun biberon noté entre 22 h et 6 h.</T></Carte>}
+      {nuits >= 2 && <Carte style={{ backgroundColor: C.violetPale }}><T f="titre" style={{ fontSize: 18, color: C.violet }}>Bravo, nuits complètes depuis {nuits} jours</T><T style={{ color: C.violet, marginTop: 2 }}>Aucun biberon noté entre 22 h et 6 h.</T></Carte>}
       <View style={{ flexDirection: "row", gap: 10 }}>
         <Compare titre="Lait par jour" cette={moy(sem, (j) => j.ml)} avant={moy(avant, (j) => j.ml)} fmt={(n) => Math.round(n) + " ml"} />
         <Compare titre="Sommeil noté par jour" cette={moy(sem, (j) => j.sommeil)} avant={moy(avant, (j) => j.sommeil)} fmt={(n) => duree(n)} />

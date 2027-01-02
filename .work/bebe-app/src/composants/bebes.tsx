@@ -4,8 +4,7 @@ import { Bebe, choisirBebe, useStore } from "../lib/store";
 import { C } from "../lib/theme";
 import { T, vibrer } from "./ui";
 
-const TEINTES = [C.peche, C.menthe, C.violetPale, C.ciel, C.rose, C.jaune];
-export const teinteBebe = (i: number) => TEINTES[i % TEINTES.length];
+export const teinteBebe = (i: number) => { const t = [C.peche, C.menthe, C.violetPale, C.ciel, C.rose, C.jaune]; return t[i % t.length]; };
 
 export function useBebe(): Bebe & { index: number; nb: number } {
   const bebes = useStore((e) => e.bebes);

@@ -9,26 +9,42 @@ import { IconeGenre } from "../composants/icones";
 import { Bouton, Champ, Puce, T, vibrer } from "../composants/ui";
 import { dernier, dernierPoids, heure, ilYa } from "../lib/calc";
 import { ajouter, Ev, liste, lire, modifier, supprimer, useStore } from "../lib/store";
-import { C, GENRES, Kind } from "../lib/theme";
+import DateTimePicker from "@react-native-community/datetimepicker";
+import { C, GENRES, Kind, NUIT_ACTIVE } from "../lib/theme";
 
 const ML = [60, 90, 120, 150, 180, 210, 240];
 const SOINS: [string, string][] = [["bain", "Bain"], ["cheveux", "Cheveux lavés"], ["nez", "Nez"], ["creme", "Crème"], ["ongles", "Ongles"], ["cordon", "Cordon"], ["massage", "Massage"]];
 const MEDS = ["Paracétamol", "Ventoline", "Vitamine D", "Autre"];
 const DOSE_AIDE: Record<string, string> = { "Paracétamol": "Graduation utilisée, ex. 6 kg", "Ventoline": "Ex. 2 bouffées avec chambre", "Vitamine D": "Ex. 1 goutte", Autre: "Dose indiquée sur l'ordonnance" };
 
+// Heure d'une note (2 janv. 2027, Jeremy) : roue de l'iPhone (jour, heure, minute) + boutons rapides
 function Heure({ t, set, titre = "Heure" }: { t: Date; set: (d: Date) => void; titre?: string }) {
-  const b = (min: number) => (
-    <Pressable accessibilityRole="button" onPress={() => { vibrer(); set(new Date(Math.min(Date.now(), t.getTime() + min * 60000))); }} style={{ minWidth: 56, minHeight: 46, borderRadius: 23, backgroundColor: C.blanc, alignItems: "center", justifyContent: "center", borderWidth: 2, borderColor: C.ligne }}>
-      <T f="gras">{min > 0 ? "+" + min : min}</T>
+  const [roue, setRoue] = useState(false);
+  const rapide = (nom: string, min: number) => (
+    <Pressable key={nom} accessibilityRole="button" onPress={() => { vibrer(); set(new Date(Date.now() - min * 60000)); }}
+      style={{ minHeight: 40, paddingHorizontal: 14, borderRadius: 20, backgroundColor: C.blanc, alignItems: "center", justifyContent: "center", borderWidth: 2, borderColor: C.ligne }}>
+      <T f="gras" style={{ fontSize: 14 }}>{nom}</T>
     </Pressable>
   );
+  const jour = t.toDateString() === new Date().toDateString() ? "aujourd'hui" : t.toDateString() === new Date(Date.now() - 86400000).toDateString() ? "hier" : t.getDate() + "/" + (t.getMonth() + 1);
   return (
     <View style={{ marginBottom: 18 }}>
       <T f="gras" style={{ marginBottom: 8 }}>{titre}</T>
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-        {b(-15)}{b(-5)}
-        <View style={{ flex: 1, alignItems: "center" }}><T f="titre" style={{ fontSize: 26 }}>{heure(t)}</T><T style={{ color: C.doux, fontSize: 12 }}>{t.toDateString() === new Date().toDateString() ? "aujourd'hui" : t.getDate() + "/" + (t.getMonth() + 1)}</T></View>
-        {b(5)}{b(15)}
+      <Pressable accessibilityRole="button" accessibilityLabel={"Changer l'heure, " + heure(t) + " " + jour} onPress={() => { vibrer(); setRoue(!roue); }}
+        style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", backgroundColor: C.blanc, borderRadius: 18, borderWidth: 2, borderColor: roue ? C.violet : C.ligne, paddingHorizontal: 16, minHeight: 60 }}>
+        <View><T f="titre" style={{ fontSize: 26 }}>{heure(t)}</T><T style={{ color: C.doux, fontSize: 12 }}>{jour}</T></View>
+        <T f="gras" style={{ color: C.violet }}>{roue ? "OK" : "Changer"}</T>
+      </Pressable>
+      {roue && (Platform.OS === "web" ? (
+        <View style={{ flexDirection: "row", gap: 8, marginTop: 10, justifyContent: "center" }}>
+          {[-15, -5, 5, 15].map((m) => <Pressable key={m} onPress={() => set(new Date(Math.min(Date.now(), t.getTime() + m * 60000)))} style={{ minWidth: 56, minHeight: 44, borderRadius: 22, backgroundColor: C.blanc, alignItems: "center", justifyContent: "center", borderWidth: 2, borderColor: C.ligne }}><T f="gras">{m > 0 ? "+" + m : m}</T></Pressable>)}
+        </View>
+      ) : (
+        <DateTimePicker value={t} mode="datetime" display="spinner" locale="fr-FR" maximumDate={new Date()} minuteInterval={1}
+          themeVariant={NUIT_ACTIVE ? "dark" : "light"} textColor={C.encre} onChange={(_: any, d?: Date) => { if (d) set(d); }} style={{ alignSelf: "stretch" }} />
+      ))}
+      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 10 }}>
+        {rapide("Maintenant", 0)}{rapide("-15 min", 15)}{rapide("-30 min", 30)}{rapide("-1 h", 60)}
       </View>
     </View>
   );

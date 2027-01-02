@@ -56,7 +56,7 @@ export default function Sante() {
         <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}><T f="titre" style={{ fontSize: 18 }}>Médicaments</T><Ajouter k="med" titre="Noter" /></View>
         {!Object.keys(parMed).length && <T style={{ color: C.doux }}>Note chaque prise : toute la famille verra l'heure de la dernière dose, pour ne jamais en donner deux.</T>}
         {Object.entries(parMed).map(([n, m]) => (
-          <Pressable key={n} onPress={() => router.push({ pathname: "/noter", params: { id: m.id } })} style={{ paddingVertical: 10, borderTopWidth: 1, borderTopColor: "#EEF1FA" }}>
+          <Pressable key={n} onPress={() => router.push({ pathname: "/noter", params: { id: m.id } })} style={{ paddingVertical: 10, borderTopWidth: 1, borderTopColor: C.ligne }}>
             <T f="gras" style={{ fontSize: 16 }}>{n}</T>
             <T style={{ color: C.roseEncre }}>Dernière prise {ilYa(m.t)}, à {heure(m.t)}{m.data?.dose ? " (" + m.data.dose + ")" : ""}{m.auteur ? ", par " + m.auteur : ""}</T>
           </Pressable>
@@ -68,7 +68,7 @@ export default function Sante() {
         {!mesures.length && <T style={{ color: C.doux }}>Note le poids à chaque pesée (pédiatre, PMI, pharmacie) pour suivre sa courbe.</T>}
         <Courbe pts={poids} />
         {mesures.slice(0, 8).map((m) => (
-          <Pressable key={m.id} onPress={() => router.push({ pathname: "/noter", params: { id: m.id } })} style={{ flexDirection: "row", justifyContent: "space-between", paddingVertical: 9, borderTopWidth: 1, borderTopColor: "#EEF1FA" }}>
+          <Pressable key={m.id} onPress={() => router.push({ pathname: "/noter", params: { id: m.id } })} style={{ flexDirection: "row", justifyContent: "space-between", paddingVertical: 9, borderTopWidth: 1, borderTopColor: C.ligne }}>
             <T style={{ color: C.doux }}>{new Date(m.t).toLocaleDateString("fr-FR")}</T><T f="gras">{texte(m)}</T>
           </Pressable>
         ))}
@@ -78,7 +78,7 @@ export default function Sante() {
         <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}><T f="titre" style={{ fontSize: 18 }}>Vaccins faits</T><Ajouter k="vaccin" titre="Vaccin" /></View>
         {!vaccins.length && <T style={{ color: C.doux }}>Note chaque vaccin fait, comme dans le carnet de santé. Le calendrier des vaccins arrive dans une prochaine version.</T>}
         {vaccins.map((v) => (
-          <Pressable key={v.id} onPress={() => router.push({ pathname: "/noter", params: { id: v.id } })} style={{ flexDirection: "row", justifyContent: "space-between", paddingVertical: 9, borderTopWidth: 1, borderTopColor: "#EEF1FA" }}>
+          <Pressable key={v.id} onPress={() => router.push({ pathname: "/noter", params: { id: v.id } })} style={{ flexDirection: "row", justifyContent: "space-between", paddingVertical: 9, borderTopWidth: 1, borderTopColor: C.ligne }}>
             <T f="gras" style={{ flex: 1 }}>{v.data?.nom}</T><T style={{ color: C.doux }}>{new Date(v.t).toLocaleDateString("fr-FR")}</T>
           </Pressable>
         ))}
