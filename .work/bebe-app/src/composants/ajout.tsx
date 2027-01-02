@@ -7,7 +7,7 @@ import { IconeGenre } from "./icones";
 import { T, vibrer } from "./ui";
 import { C, GENRES, Kind } from "../lib/theme";
 
-const ORDRE: [Kind, string][] = [["bib", "Repas"], ["couche", "Couche"], ["dodo", "Dodo"], ["soin", "Soins"], ["med", "Médicament"], ["mesure", "Mesure"], ["vaccin", "Vaccin"], ["note", "Note"]];
+const SECTIONS: [string, [Kind, string][]][] = [["Au quotidien", [["bib", "Repas"], ["couche", "Couche"], ["dodo", "Dodo"], ["soin", "Soins"]]], ["Santé", [["med", "Médicament"], ["mesure", "Poids, taille"], ["vaccin", "Vaccin"], ["note", "Note"]]]];
 
 export function BoutonAjout({ bas }: { bas: number }) {
   const [ouvert, setOuvert] = useState(false);
@@ -24,14 +24,19 @@ export function BoutonAjout({ bas }: { bas: number }) {
         <Pressable onPress={() => {}} style={{ backgroundColor: C.fond, borderTopLeftRadius: 28, borderTopRightRadius: 28, paddingTop: 10, paddingHorizontal: 16, paddingBottom: ins.bottom + 18 }}>
           <View style={{ alignSelf: "center", width: 40, height: 5, borderRadius: 3, backgroundColor: C.ligne, marginBottom: 14 }} />
           <T f="titre" style={{ fontSize: 20, marginBottom: 14, marginLeft: 4 }}>Ajouter</T>
-          <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
-            {ORDRE.map(([k, nom]) => (
-              <Pressable key={k} accessibilityRole="button" accessibilityLabel={nom} onPress={() => aller(k)} style={({ pressed }) => ({ width: "25%", alignItems: "center", paddingVertical: 10, opacity: pressed ? 0.6 : 1 })}>
-                <View style={{ width: 56, height: 56, borderRadius: 18, backgroundColor: GENRES[k].fond, alignItems: "center", justifyContent: "center", marginBottom: 6 }}><IconeGenre k={k} c={GENRES[k].encre} t={28} /></View>
-                <T style={{ fontSize: 13 }}>{nom}</T>
-              </Pressable>
-            ))}
-          </View>
+          {SECTIONS.map(([titre, items]) => (
+            <View key={titre} style={{ marginBottom: 6 }}>
+              <T f="gras" style={{ fontSize: 13, color: C.doux, marginLeft: 4, marginBottom: 2 }}>{titre}</T>
+              <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
+                {items.map(([k, nom]) => (
+                  <Pressable key={k} accessibilityRole="button" accessibilityLabel={nom} onPress={() => aller(k)} style={({ pressed }) => ({ width: "25%", alignItems: "center", paddingVertical: 10, opacity: pressed ? 0.6 : 1 })}>
+                    <View style={{ width: 56, height: 56, borderRadius: 18, backgroundColor: GENRES[k].fond, alignItems: "center", justifyContent: "center", marginBottom: 6 }}><IconeGenre k={k} c={GENRES[k].encre} t={28} /></View>
+                    <T style={{ fontSize: 13, textAlign: "center" }} numberOfLines={1}>{nom}</T>
+                  </Pressable>
+                ))}
+              </View>
+            </View>
+          ))}
         </Pressable>
       </Pressable>
     </Modal>
