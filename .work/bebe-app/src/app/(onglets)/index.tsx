@@ -83,11 +83,11 @@ export default function Accueil() {
             <T style={{ fontSize: 13, color: C.doux }} numberOfLines={1}>{garde ? "Tu gardes" : "Tibou"}{!enLigne ? " - hors ligne" : ""}</T>
             <T f="titre" style={{ fontSize: bb.nb > 1 ? 22 : 26 }} numberOfLines={1} adjustsFontSizeToFit>{bb.prenom}{age(bb.naissance) ? ", " + age(bb.naissance) : ""}</T>
           </View>
-          <View style={{ flexDirection: "row" }}>
+          <Pressable accessibilityRole="button" accessibilityLabel="Voir la famille" hitSlop={8} disabled={garde} onPress={() => { vibrer(); router.navigate("/famille"); }} style={{ flexDirection: "row", paddingVertical: 6 }}>
             {[profil.moi, ...autres].slice(0, bb.nb > 1 ? 2 : 3).map((m, i) => { const c = couleursMembres()[i % 5]; return (
               <View key={m.id} style={{ marginLeft: i ? -8 : 0 }}><Avatar id={m.id} nom={m.prenom} t={32} fond={c[0]} encre={c[1]} bord={C.fond} /></View>
             ); })}
-          </View>
+          </Pressable>
           <Pressable accessibilityRole="button" accessibilityLabel={nuit ? "Revenir au mode jour" : "Passer en mode nuit"} onPress={() => setNuitForcee(!nuit)} style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: C.blanc, alignItems: "center", justifyContent: "center" }}><IconeGenre k="nuit" c={C.violet} t={22} /></Pressable>
         </View>
         {bb.nb > 1 && <View style={{ marginTop: 12 }}><ChoixBebe /></View>}
