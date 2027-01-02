@@ -114,6 +114,9 @@ def mini_site(dest):
         pages.append(('guides/%s/' % g['id'], '', '', '', True))
     open(os.path.join(d, 'guides', 'index.html'), 'w', encoding='utf-8').write(msb_guides.page_liste(lot['guides'], STORE, VIVANT))
     pages.append(('guides/', '', '', '', True))
+    import msb_invitation   # 2 janv. 2027 : vraie page d'invitation, personnalisée
+    open(os.path.join(d, 'rejoindre', 'index.html'), 'w', encoding='utf-8').write(msb_invitation.page(STORE, VIVANT, MAIL))
+    shutil.copy(os.path.join(ICI, 'monsuivibebe-src', 'invitation.png'), os.path.join(d, 'invitation.png'))
     import msb_accueil   # 2 janv. 2027 : vraie page d'accueil, très jolie
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(msb_accueil.accueil(STORE, VIVANT, lot['guides'], MAIL))
     open(os.path.join(d, 'sitemap.xml'), 'w').write(

@@ -10,7 +10,7 @@ import { entrerCodeParrain, majBebe, majPrenom, MAX_BEBES, quitter, retirerBebe,
 import { teinteBebe } from "../../composants/bebes";
 import { C } from "../../lib/theme";
 
-const lienWeb = (f: string, r: string) => "https://jdjweb.app/monsuivibebe/rejoindre/#f=" + f + "&r=" + r;
+const lienWeb = (f: string, r: string, de?: string) => "https://jdjweb.app/monsuivibebe/rejoindre/#f=" + f + "&r=" + r + (de ? "&de=" + encodeURIComponent(de) : "");
 const fr = (iso: string | null) => (iso ? iso.split("-").reverse().join("/") : "");
 function lireDate(s: string): string | null {
   const m = s.trim().match(/^(\d{1,2})[\/\.\- ](\d{1,2})[\/\.\- ](\d{4})$/);
@@ -43,8 +43,8 @@ export default function Famille() {
   const jours = parr?.sansPubJusqu ? new Date(parr.sansPubJusqu) : null;
 
   const inviter = (role: "parent" | "garde") => Share.share({ message: role === "garde"
-    ? `Tu peux noter les biberons, couches et dodos de ${noms} pendant que tu le gardes, avec l'appli gratuite Mon suivi bébé : ${lienWeb(profil.famille, "garde")}`
-    : `Rejoins le suivi de ${noms} sur Mon suivi bébé, on verra tout en direct à deux : ${lienWeb(profil.famille, "parent")}` }).catch(() => {});
+    ? `Tu peux noter les biberons, couches et dodos de ${noms} pendant que tu le gardes, avec l'appli gratuite Mon suivi bébé : ${lienWeb(profil.famille, "garde", profil.moi.prenom)}`
+    : `Rejoins le suivi de ${noms} sur Mon suivi bébé, on verra tout en direct à deux : ${lienWeb(profil.famille, "parent", profil.moi.prenom)}` }).catch(() => {});
 
   return (
     <ScrollView style={{ backgroundColor: C.fond }} contentContainerStyle={{ paddingTop: ins.top + 10, paddingHorizontal: 20, paddingBottom: 120, gap: 14 }} keyboardShouldPersistTaps="handled">
