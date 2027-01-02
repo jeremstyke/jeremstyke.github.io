@@ -12,11 +12,13 @@ const CLE = "sb_publishable_7aA-njoU5fU2ialO0ExwQQ_REHjAEIe"; // clé publique (
 export type Ev = { id: string; kind: Kind; t: string; data: any; auteur: string; supprime?: boolean };
 export type Bebe = { id: string; prenom: string; naissance: string | null };
 export type Parrainage = { code: string; sansPubJusqu: string | null; filleuls: number; aParrain: boolean };
+// Chrono d'allaitement (2 janv. 2027) : un côté à la fois, gardé même si on quitte l'écran ou ferme l'appli.
+export type Chrono = { b: string; debut: string; g: number; d: number; cote: "g" | "d" | null; depuis: string | null; dernier?: "g" | "d" };
 export type Membre = { id: string; prenom: string; role: "parent" | "garde"; vu?: string };
 export type Profil = { famille: string; moi: Membre; bebe: string; naissance: string | null; nuitAuto: boolean };
 
-type Etat = { pret: boolean; profil: Profil | null; events: Record<string, Ev>; membres: Membre[]; enLigne: boolean; nuitForcee: boolean | null; nuit: boolean; bebes: Bebe[]; bebeActif: string; parrainage: Parrainage | null };
-let etat: Etat = { pret: false, profil: null, events: {}, membres: [], enLigne: true, nuitForcee: null, nuit: false, bebes: [], bebeActif: "", parrainage: null };
+type Etat = { pret: boolean; profil: Profil | null; events: Record<string, Ev>; membres: Membre[]; enLigne: boolean; nuitForcee: boolean | null; nuit: boolean; bebes: Bebe[]; bebeActif: string; parrainage: Parrainage | null; chrono: Chrono | null };
+let etat: Etat = { pret: false, profil: null, events: {}, membres: [], enLigne: true, nuitForcee: null, nuit: false, bebes: [], bebeActif: "", parrainage: null, chrono: null };
 const abonnes = new Set<() => void>();
 function changer(p: Partial<Etat>) { etat = { ...etat, ...p }; abonnes.forEach((f) => f()); }
 export function useStore<T>(sel: (e: Etat) => T): T {
@@ -46,8 +48,8 @@ export function calculerNuit(e: Etat) {
   return !!e.profil?.nuitAuto && dort;
 }
 
-const K = { profil: "msb.profil", events: "msb.events", file: "msb.file", pull: "msb.pull", membres: "msb.membres", bebes: "msb.bebes", actif: "msb.actif", parr: "msb.parrainage" };
-const TOUTES = () => [K.profil, K.events, K.file, K.pull, K.membres, K.bebes, K.actif, K.parr];
+const K = { profil: "msb.profil", events: "msb.events", file: "msb.file", pull: "msb.pull", membres: "msb.membres", bebes: "msb.bebes", actif: "msb.actif", parr: "msb.parrainage", chrono: "msb.chrono" };
+const TOUTES = () => [K.profil, K.events, K.file, K.pull, K.membres, K.bebes, K.actif, K.parr, K.chrono];
 let file: Ev[] = [];
 let dernierPull: string | null = null;
 
@@ -60,12 +62,12 @@ async function rpc(nom: string, corps: any) {
 
 export async function charger() {
   try {
-    const [p, e, f, d, m, b, a, pa] = await Promise.all([K.profil, K.events, K.file, K.pull, K.membres, K.bebes, K.actif, K.parr].map((k) => AsyncStorage.getItem(k)));
+    const [p, e, f, d, m, b, a, pa, ch] = await Promise.all([K.profil, K.events, K.file, K.pull, K.membres, K.bebes, K.actif, K.parr, K.chrono].map((k) => AsyncStorage.getItem(k)));
     file = f ? JSON.parse(f) : [];
     dernierPull = d || null;
     const profil: Profil | null = p ? JSON.parse(p) : null;
     const bebes: Bebe[] = b ? JSON.parse(b) : profil ? [{ id: profil.famille, prenom: profil.bebe, naissance: profil.naissance }] : [];
-    changer({ pret: true, profil, events: e ? JSON.parse(e) : {}, membres: m ? JSON.parse(m) : [], bebes, bebeActif: a && bebes.some((x) => x.id === a) ? a : profil?.famille || "", parrainage: pa ? JSON.parse(pa) : null });
+    changer({ pret: true, profil, events: e ? JSON.parse(e) : {}, membres: m ? JSON.parse(m) : [], bebes, bebeActif: a && bebes.some((x) => x.id === a) ? a : profil?.famille || "", parrainage: pa ? JSON.parse(pa) : null, chrono: ch ? JSON.parse(ch) : null });
   } catch { changer({ pret: true }); }
   demarrerSync();
 }
@@ -249,4 +251,24 @@ export function liste(events: Record<string, Ev>, bebe?: string): Ev[] {
 export function lienInvitation(role: "parent" | "garde") {
   const p = etat.profil; if (!p) return "";
   return "monsuivibebe://rejoindre?f=" + p.famille + "&r=" + role;
+}
+
+// --- Chrono d'allaitement ---
+function setChrono(c: Chrono | null) { changer({ chrono: c }); if (c) AsyncStorage.setItem(K.chrono, JSON.stringify(c)).catch(() => {}); else AsyncStorage.removeItem(K.chrono).catch(() => {}); }
+export function tempsCote(c: Chrono, cote: "g" | "d") { return c[cote] + (c.cote === cote && c.depuis ? Date.now() - new Date(c.depuis).getTime() : 0); }
+export function chronoCote(cote: "g" | "d") {
+  const now = new Date().toISOString();
+  const c = etat.chrono || { b: etat.bebeActif, debut: now, g: 0, d: 0, cote: null, depuis: null };
+  const cumul = { g: tempsCote(c, "g"), d: tempsCote(c, "d") };
+  if (c.cote === cote) setChrono({ ...c, ...cumul, cote: null, depuis: null });
+  else setChrono({ ...c, ...cumul, cote, depuis: now, dernier: cote });
+}
+export function chronoAnnuler() { setChrono(null); }
+export function chronoFin(): Ev | null {
+  const c = etat.chrono; if (!c) return null;
+  const mn = (ms: number) => (ms > 0 ? Math.max(1, Math.round(ms / 60000)) : 0);
+  const g = mn(tempsCote(c, "g")), d = mn(tempsCote(c, "d"));
+  setChrono(null);
+  if (!g && !d) return null;
+  return ajouter("bib", { mode: "sein", g, d, cote: c.dernier, b: c.b }, new Date(c.debut));
 }

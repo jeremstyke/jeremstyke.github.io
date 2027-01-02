@@ -1,14 +1,14 @@
 // Noter ou modifier un moment (biberon, couche, dodo, soins, médicament, mesure, vaccin, note).
 // Règle d'or : des cases à toucher plutôt que du texte à taper. L'appli ne calcule jamais de dose de médicament.
 import { router, Stack, useLocalSearchParams } from "expo-router";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useBebe } from "../composants/bebes";
 import { IconeGenre } from "../composants/icones";
 import { Bouton, Champ, Puce, T, vibrer } from "../composants/ui";
 import { dernier, dernierPoids, heure, ilYa } from "../lib/calc";
-import { ajouter, Ev, liste, lire, modifier, supprimer, useStore } from "../lib/store";
+import { ajouter, chronoAnnuler, chronoCote, chronoFin, Ev, liste, lire, modifier, supprimer, tempsCote, useStore } from "../lib/store";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import { C, GENRES, Kind, NUIT_ACTIVE } from "../lib/theme";
 import { annulerRappelMed, rappelMedicament } from "../lib/rappels";
@@ -49,6 +49,37 @@ function Heure({ t, set, titre = "Heure" }: { t: Date; set: (d: Date) => void; t
   );
 }
 
+// Tétée (2 janv. 2027) : chrono un côté à la fois, qui continue même si on quitte l'écran
+const mmss = (ms: number) => { const s = Math.floor(ms / 1000); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+function ChronoTetee({ dernierCote, onFini }: { dernierCote?: string; onFini: () => void }) {
+  const chrono = useStore((e) => e.chrono);
+  const [, tic] = useState(0);
+  useEffect(() => { const i = setInterval(() => tic((n) => n + 1), 1000); return () => clearInterval(i); }, []);
+  const tg = chrono ? tempsCote(chrono, "g") : 0, td = chrono ? tempsCote(chrono, "d") : 0;
+  const conseil = dernierCote === "g" ? "d" : dernierCote === "d" ? "g" : null;
+  const Cote = ({ c, nom, ms }: { c: "g" | "d"; nom: string; ms: number }) => {
+    const actif = chrono?.cote === c;
+    return (
+      <Pressable accessibilityRole="button" accessibilityLabel={(actif ? "Mettre en pause " : "Démarrer ") + nom} onPress={() => { vibrer(); chronoCote(c); }}
+        style={({ pressed }) => ({ flex: 1, aspectRatio: 1, borderRadius: 999, backgroundColor: actif ? C.pecheEncre : C.peche, alignItems: "center", justifyContent: "center", transform: [{ scale: pressed ? 0.96 : 1 }], borderWidth: conseil === c && !chrono ? 3 : 0, borderColor: C.pecheEncre })}>
+        <T f="titre" style={{ fontSize: 22, color: actif ? C.blanc : C.pecheEncre }}>{nom}</T>
+        <T f="titre" style={{ fontSize: 30, color: actif ? C.blanc : C.encre, marginTop: 2 }}>{mmss(ms)}</T>
+        <T f="gras" style={{ fontSize: 13, color: actif ? C.blanc : C.doux, marginTop: 2 }}>{actif ? "Pause" : ms ? "Reprendre" : "Démarrer"}</T>
+      </Pressable>
+    );
+  };
+  return (
+    <View style={{ marginBottom: 10 }}>
+      {conseil && !chrono && <T f="gras" style={{ color: C.pecheEncre, marginBottom: 12 }}>Dernière fois : sein {dernierCote === "g" ? "gauche" : "droit"}. Commence plutôt par le {conseil === "g" ? "gauche" : "droit"}.</T>}
+      <View style={{ flexDirection: "row", gap: 14 }}><Cote c="g" nom="Gauche" ms={tg} /><Cote c="d" nom="Droit" ms={td} /></View>
+      <T f="titre" style={{ textAlign: "center", fontSize: 18, marginTop: 14 }}>{chrono ? "Total " + mmss(tg + td) + (chrono.cote ? "" : " (en pause)") : "Touche le sein par lequel tu commences"}</T>
+      {chrono && <T style={{ textAlign: "center", color: C.doux, fontSize: 13, marginTop: 4 }}>Le chrono continue même si tu quittes l'appli.</T>}
+      {chrono && <Bouton titre="Terminer la tétée" style={{ marginTop: 18 }} onPress={() => { chronoFin(); onFini(); }} />}
+      {chrono && <Pressable accessibilityRole="button" onPress={() => Alert.alert("Annuler le chrono ?", "Rien ne sera noté.", [{ text: "Non", style: "cancel" }, { text: "Annuler", style: "destructive", onPress: chronoAnnuler }])} style={{ minHeight: 44, alignItems: "center", justifyContent: "center", marginTop: 8 }}><T f="gras" style={{ color: C.doux }}>Annuler le chrono</T></Pressable>}
+    </View>
+  );
+}
+
 export default function Noter() {
   const ins = useSafeAreaInsets();
   const q = useLocalSearchParams<{ k?: string; id?: string }>();
@@ -65,14 +96,20 @@ export default function Noter() {
   const [data, setData] = useState<any>(existant ? { ...d0 } : k === "soin" ? { ...Object.fromEntries(SOINS.map(([c]) => [c, !!derSoin[c]])), bain: true } : k === "bib" ? { ml: dernier(ev, "bib")?.data?.ml || 120, type: dernier(ev, "bib")?.data?.type || "infantile" } : k === "med" ? { nom: "Paracétamol" } : {});
   const [fin, setFin] = useState<Date | null>(existant?.data?.fin ? new Date(existant.data.fin) : null);
   const [mlLibre, setMlLibre] = useState("");
-  const [rappelH, setRappelH] = useState(0); // rappel médicament demandé (heures), 0 = aucun
+  const [rappelH, setRappelH] = useState(0);
+  const chronoEnCours = useStore((e) => e.chrono);
+  const derTetee = dernier(ev, "bib", (e) => e.data?.mode === "sein");
+  const [mode, setMode] = useState<"bib" | "sein">(existant ? (d0.mode === "sein" ? "sein" : "bib") : chronoEnCours || dernier(ev, "bib")?.data?.mode === "sein" ? "sein" : "bib");
+  const [manuel, setManuel] = useState(!!existant); // rappel médicament demandé (heures), 0 = aucun
   const set = (c: string, v: any) => setData((x: any) => ({ ...x, [c]: v }));
   const poids = dernierPoids(ev);
   const derMed = k === "med" ? dernier(ev, "med", (e) => e.data?.nom === data.nom && e.id !== existant?.id) : null;
 
   function enregistrer(extra?: any) {
     const d = { ...data, ...(extra || {}) };
-    if (k === "bib" && mlLibre.trim()) d.ml = Number(mlLibre.replace(",", ".")) || d.ml;
+    if (k === "bib" && mode === "sein") { d.mode = "sein"; delete d.ml; delete d.type; d.g = Number(d.g) || 0; d.d = Number(d.d) || 0; }
+    else if (k === "bib") { delete d.mode; delete d.g; delete d.d; delete d.cote; }
+    if (k === "bib" && mode === "bib" && mlLibre.trim()) d.ml = Number(mlLibre.replace(",", ".")) || d.ml;
     if (k === "dodo") { if (fin) d.fin = fin.toISOString(); else delete d.fin; }
     if (k === "mesure") { for (const c of ["kg", "cm", "pc"]) if (d[c] !== undefined && d[c] !== "") d[c] = Number(String(d[c]).replace(",", ".")) || undefined; }
     const e = existant ? { ...existant, t: t.toISOString(), data: d } : ajouter(k, d, t);
@@ -80,7 +117,7 @@ export default function Noter() {
     if (k === "med" && rappelH) { annulerRappelMed(e.id); rappelMedicament(e, rappelH).then((ok) => { if (!ok && Platform.OS !== "web") Alert.alert("Rappel non programmé", "Autorise les notifications de Mon suivi bébé dans les Réglages de l'iPhone pour recevoir ce rappel."); }); }
     router.back();
   }
-  const titre = existant ? "Modifier" : k === "mesure" ? "Nouvelle mesure" : k === "med" ? "Médicament" : k === "note" ? "Note pour la famille" : g.nom;
+  const titre = existant ? "Modifier" : k === "bib" ? (mode === "sein" ? "Tétée" : "Biberon") : k === "mesure" ? "Nouvelle mesure" : k === "med" ? "Médicament" : k === "note" ? "Note pour la famille" : g.nom;
 
   return (
     <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1, backgroundColor: C.fond }}>
@@ -101,9 +138,31 @@ export default function Noter() {
           </>
         ) : (
           <>
+            {k === "bib" && (
+              <View style={{ flexDirection: "row", backgroundColor: C.blanc, borderRadius: 18, padding: 4, marginBottom: 18 }}>
+                {([["bib", "🍼  Biberon"], ["sein", "🤱  Tétée"]] as const).map(([m, nom]) => (
+                  <Pressable key={m} accessibilityRole="tab" accessibilityState={{ selected: mode === m }} onPress={() => { vibrer(); setMode(m); }} style={{ flex: 1, minHeight: 44, borderRadius: 14, alignItems: "center", justifyContent: "center", backgroundColor: mode === m ? C.peche : "transparent" }}>
+                    <T f="gras" style={{ color: mode === m ? C.pecheEncre : C.doux }}>{nom}</T>
+                  </Pressable>
+                ))}
+              </View>
+            )}
+            {k === "bib" && mode === "sein" && !manuel ? (<>
+              <ChronoTetee dernierCote={derTetee?.data?.cote} onFini={() => router.back()} />
+              {!chronoEnCours && <Pressable accessibilityRole="button" onPress={() => setManuel(true)} style={{ minHeight: 44, alignItems: "center", justifyContent: "center" }}><T f="gras" style={{ color: C.violet }}>Noter une tétée déjà finie</T></Pressable>}
+            </>) : (<>
             {k !== "mesure" && k !== "vaccin" && <Heure t={t} set={setT} titre={k === "dodo" ? "Début" : "Heure"} />}
 
-            {k === "bib" && (<>
+            {k === "bib" && mode === "sein" && (<>
+              {(["g", "d"] as const).map((c) => (
+                <View key={c} style={{ marginBottom: 12 }}>
+                  <T f="gras" style={{ marginBottom: 8 }}>Sein {c === "g" ? "gauche" : "droit"} (minutes)</T>
+                  <View style={{ flexDirection: "row", flexWrap: "wrap" }}>{[0, 5, 10, 15, 20, 30].map((m) => <Puce key={m} titre={m ? m + " min" : "Non"} actif={(Number(data[c]) || 0) === m} couleur={C.pecheEncre} onPress={() => set(c, m)} />)}</View>
+                </View>
+              ))}
+            </>)}
+
+            {k === "bib" && mode === "bib" && (<>
               <T f="gras" style={{ marginBottom: 8 }}>Quantité</T>
               <View style={{ flexDirection: "row", flexWrap: "wrap" }}>{ML.map((m) => <Puce key={m} titre={m + " ml"} actif={!mlLibre && data.ml === m} couleur={C.pecheEncre} onPress={() => { setMlLibre(""); set("ml", m); }} />)}</View>
               <Champ valeur={mlLibre} onChange={setMlLibre} placeholder="Autre quantité (ml)" clavier="number-pad" style={{ marginBottom: 16 }} />
@@ -176,7 +235,8 @@ export default function Noter() {
             {k === "note" && <Champ valeur={data.texte || ""} onChange={(s) => set("texte", s)} placeholder="Ex. Il a bien mangé sa purée, un peu grognon après la sieste" multiline style={{ minHeight: 110, textAlignVertical: "top" }} />}
 
             {k !== "note" && <Remarque valeur={data.remarque || ""} set={(v) => set("remarque", v)} k={k} />}
-            <Bouton titre="Enregistrer" style={{ marginTop: 24 }} desactive={(k === "note" && !data.texte?.trim()) || (k === "med" && !data.nom?.trim()) || (k === "vaccin" && !data.nom?.trim()) || (k === "mesure" && !data.kg && !data.cm && !data.pc)} onPress={() => enregistrer()} />
+            <Bouton titre="Enregistrer" style={{ marginTop: 24 }} desactive={(k === "note" && !data.texte?.trim()) || (k === "med" && !data.nom?.trim()) || (k === "vaccin" && !data.nom?.trim()) || (k === "mesure" && !data.kg && !data.cm && !data.pc) || (k === "bib" && mode === "sein" && !Number(data.g) && !Number(data.d))} onPress={() => enregistrer()} />
+            </>)}
           </>
         )}
 

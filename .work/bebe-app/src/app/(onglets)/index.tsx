@@ -9,7 +9,7 @@ import { IconeGenre, Nuage } from "../../composants/icones";
 import { T, vibrer } from "../../composants/ui";
 import { age, dernier, dernierPoids, dodoEnCours, duree, heure, ilYa, nuitsCompletes, prochainBiberon, texte, debutJour } from "../../lib/calc";
 import { BannierePub } from "../../lib/pub";
-import { ajouter, calculerNuit, Ev, liste, modifier, setNuitForcee, supprimer, useStore } from "../../lib/store";
+import { ajouter, calculerNuit, Ev, liste, modifier, setNuitForcee, supprimer, tempsCote, useStore } from "../../lib/store";
 import { C, GENRES, Kind } from "../../lib/theme";
 
 const couleursMembres = () => [[C.peche, C.pecheEncre], [C.menthe, C.mentheEncre], [C.violetPale, C.violet], [C.ciel, C.cielEncre], [C.jaune, C.jauneEncre]];
@@ -37,6 +37,9 @@ export default function Accueil() {
   const nuits = nuitsCompletes(ev);
   const aujourd = ev.filter((e) => new Date(e.t) >= debutJour(new Date()));
   const bibsJour = aujourd.filter((e) => e.kind === "bib");
+  const nbSein = bibsJour.filter((e) => e.data?.mode === "sein").length, nbBib = bibsJour.length - nbSein;
+  const chrono = useStore((e) => e.chrono);
+  const allaite = dernier(ev, "bib")?.data?.mode === "sein";
   const mlJour = bibsJour.reduce((s, e) => s + (Number(e.data?.ml) || 0), 0);
 
   function montrer(msg: string, e: Ev, annuler?: () => void) {
@@ -49,7 +52,7 @@ export default function Accueil() {
     vibrer();
     if (k === "bib") {
       const der = dernier(ev, "bib");
-      if (!der?.data?.ml) { router.push({ pathname: "/noter", params: { k } }); return; }
+      if (chrono || allaite || !der?.data?.ml) { router.push({ pathname: "/noter", params: { k } }); return; }
       const e = ajouter("bib", { ml: der.data.ml, type: der.data.type || "infantile" });
       montrer("Biberon " + der.data.ml + " ml noté à " + heure(e.t), e);
     } else if (k === "dodo") {
@@ -60,6 +63,7 @@ export default function Accueil() {
   function depuis(k: Kind) {
     if (k === "dodo") return dodo ? "dort depuis " + duree(Date.now() - new Date(dodo.t).getTime()) : (() => { const d = dernier(ev, "dodo"); return d?.data?.fin ? "réveillé " + heure(d.data.fin) : "appuie pour commencer"; })();
     if (k === "mesure") { const p = dernierPoids(ev); return p ? String(p.data.kg).replace(".", ",") + " kg" : "noter une mesure"; }
+    if (k === "bib" && chrono) return "tétée en cours";
     const d = dernier(ev, k);
     return d ? ilYa(d.t) : k === "bib" ? "noter le premier" : "rien aujourd'hui";
   }
@@ -89,13 +93,19 @@ export default function Accueil() {
 
         {garde && <Relais ev={ev} />}
 
+        {chrono && (
+          <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: "/noter", params: { k: "bib" } })} style={{ marginTop: 14, backgroundColor: C.peche, borderRadius: 22, padding: 14, paddingHorizontal: 18, flexDirection: "row", alignItems: "center", gap: 12 }}>
+            <T style={{ fontSize: 26 }}>🤱</T>
+            <View style={{ flex: 1 }}><T f="titre" style={{ fontSize: 17, color: C.pecheEncre }}>Tétée en cours{chrono.cote ? " : sein " + (chrono.cote === "g" ? "gauche" : "droit") : " (en pause)"}</T><T style={{ color: C.pecheEncre, fontSize: 13 }}>{(() => { const m = Math.floor((tempsCote(chrono, "g") + tempsCote(chrono, "d")) / 60000); return m ? m + " min au total" : "Moins d'une minute"; })()}. Touche pour continuer.</T></View>
+          </Pressable>
+        )}
         <View style={{ marginTop: 14, backgroundColor: C.blanc, borderRadius: 26, padding: 14, paddingHorizontal: 18, flexDirection: "row", alignItems: "center", gap: 12 }}>
           {dodo ? (
             <View style={{ flex: 1 }}><T style={{ fontSize: 13, color: C.doux }}>{bb.prenom} dort depuis {heure(dodo.t)}</T><T f="titre" style={{ fontSize: 24 }}>{duree(Date.now() - new Date(dodo.t).getTime())}</T></View>
           ) : prevu ? (
-            <View style={{ flex: 1 }}><T style={{ fontSize: 13, color: C.doux }}>{prevu.nuit ? "Il fait ses nuits, prochain biberon" : "Prochain biberon vers"}</T><T f="titre" style={{ fontSize: 24 }}>{prevu.nuit ? "au réveil" : heure(prevu.quand)}</T></View>
+            <View style={{ flex: 1 }}><T style={{ fontSize: 13, color: C.doux }}>{prevu.nuit ? "Il fait ses nuits, prochain repas" : allaite ? "Prochaine tétée vers" : "Prochain biberon vers"}</T><T f="titre" style={{ fontSize: 24 }}>{prevu.nuit ? "au réveil" : heure(prevu.quand)}</T></View>
           ) : (
-            <View style={{ flex: 1 }}><T style={{ fontSize: 13, color: C.doux }}>Prévisions</T><T f="gras" style={{ fontSize: 15 }}>Note quelques biberons, je prévois le suivant.</T></View>
+            <View style={{ flex: 1 }}><T style={{ fontSize: 13, color: C.doux }}>Prévisions</T><T f="gras" style={{ fontSize: 15 }}>Note quelques repas, je prévois le suivant.</T></View>
           )}
           {nuits >= 2 && !dodo && <View style={{ backgroundColor: C.violetPale, borderRadius: 16, paddingHorizontal: 12, paddingVertical: 8 }}><T f="gras" style={{ color: C.violet, fontSize: 13, textAlign: "center" }}>Nuits complètes{"\n"}depuis {nuits} jours</T></View>}
           {dodo && <Pressable accessibilityRole="button" onPress={() => tape("dodo")} style={{ backgroundColor: C.violet, borderRadius: 16, paddingHorizontal: 14, minHeight: 46, justifyContent: "center" }}><T f="gras" style={{ color: C.blanc }}>Il est réveillé</T></Pressable>}
@@ -106,7 +116,7 @@ export default function Accueil() {
             <Pressable key={k} accessibilityRole="button" accessibilityLabel={g.nom + ", " + depuis(k)} onPress={() => (k === "note" ? router.push({ pathname: "/noter", params: { k } }) : tape(k))} onLongPress={() => router.push({ pathname: "/noter", params: { k } })} delayLongPress={350}
               style={({ pressed }) => ({ width: "31.5%", minHeight: 104, borderRadius: 24, backgroundColor: g.fond, alignItems: "center", justifyContent: "center", paddingVertical: 10, paddingHorizontal: 4, transform: [{ scale: pressed ? 0.95 : 1 }] })}>
               <View style={{ width: 46, height: 46, borderRadius: 23, backgroundColor: C.blanc, alignItems: "center", justifyContent: "center" }}><IconeGenre k={k} c={g.encre} /></View>
-              <T f="titre" style={{ fontSize: 16, marginTop: 6 }}>{k === "dodo" && dodo ? "Réveil" : g.nom}</T>
+              <T f="titre" style={{ fontSize: 16, marginTop: 6 }}>{k === "dodo" && dodo ? "Réveil" : k === "bib" && (allaite || chrono) ? "Tétée" : g.nom}</T>
               <T style={{ fontSize: 11, color: C.doux, textAlign: "center" }} numberOfLines={1}>{depuis(k)}</T>
             </Pressable>
           ); })}
@@ -122,7 +132,7 @@ export default function Accueil() {
 
         <View style={{ marginTop: 16, flexDirection: "row", justifyContent: "space-between", alignItems: "baseline" }}>
           <T f="titre" style={{ fontSize: 19 }}>Aujourd'hui</T>
-          <T style={{ fontSize: 13, color: C.doux }}>{bibsJour.length} biberon{bibsJour.length > 1 ? "s" : ""}{mlJour ? ", " + mlJour + " ml" : ""}</T>
+          <T style={{ fontSize: 13, color: C.doux }}>{[nbBib && nbBib + " biberon" + (nbBib > 1 ? "s" : "") + (mlJour ? ", " + mlJour + " ml" : ""), nbSein && nbSein + " tétée" + (nbSein > 1 ? "s" : "")].filter(Boolean).join(" · ") || "Rien noté"}</T>
         </View>
         <View style={{ marginTop: 8, backgroundColor: C.blanc, borderRadius: 24, paddingHorizontal: 14 }}>
           {aujourd.length === 0 && <T style={{ color: C.doux, paddingVertical: 18, textAlign: "center" }}>Rien de noté aujourd'hui. Touche un bouton pour commencer.</T>}

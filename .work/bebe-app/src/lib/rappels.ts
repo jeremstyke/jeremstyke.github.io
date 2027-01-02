@@ -55,7 +55,7 @@ export async function planifierBiberons() {
     const nom = b.prenom || "Bébé";
     await Notifications.scheduleNotificationAsync({
       identifier: idBib(b.id),
-      content: { title: "🍼 Biberon bientôt", body: nom + " devrait avoir faim vers " + heure(p.quand) + ".", data: { k: "bib", b: b.id } },
+      content: { title: liste(e.events, b.id).find((x) => x.kind === "bib")?.data?.mode === "sein" ? "🤱 Tétée bientôt" : "🍼 Biberon bientôt", body: nom + " devrait avoir faim vers " + heure(p.quand) + ".", data: { k: "bib", b: b.id } },
       trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: quand },
     }).catch(() => {});
   }

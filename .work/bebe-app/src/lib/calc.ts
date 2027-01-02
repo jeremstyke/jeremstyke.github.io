@@ -32,7 +32,8 @@ const estNuit = (d: Date) => { const h = d.getHours(); return h >= 21 || h < 7; 
 export function texte(e: Ev): string {
   const d = e.data || {};
   switch (e.kind) {
-    case "bib": return "Biberon" + (d.ml ? " " + d.ml + " ml" : "") + (d.type === "maternel" ? " (lait maternel)" : "");
+    case "bib": if (d.mode === "sein") return "Tétée" + ((d.g || 0) + (d.d || 0) ? " " + ((d.g || 0) + (d.d || 0)) + " min" : "") + (d.g && d.d ? " (G " + d.g + ", D " + d.d + ")" : d.g ? " (gauche)" : d.d ? " (droit)" : "");
+      return "Biberon" + (d.ml ? " " + d.ml + " ml" : "") + (d.type === "maternel" ? " (lait maternel)" : "");
     case "couche": return "Couche " + (d.pipi && d.selles ? "💧💩 pipi et caca" : d.selles ? "💩 caca" : "💧 pipi");
     case "dodo": return d.fin ? "Sieste de " + duree(new Date(d.fin).getTime() - new Date(e.t).getTime()) : "Dort depuis " + heure(e.t);
     case "soin": {

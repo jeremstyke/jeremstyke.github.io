@@ -123,7 +123,7 @@ export default function Famille() {
         </View>
         {Platform.OS !== "web" && <View style={{ flexDirection: "row", alignItems: "center", gap: 12, marginTop: 14, paddingTop: 14, borderTopWidth: 1, borderTopColor: C.ligne }}>
           <IconeGenre k="bib" c={C.violet} />
-          <View style={{ flex: 1 }}><T f="gras" style={{ fontSize: 16 }}>Rappel du prochain biberon</T><T style={{ color: C.doux, fontSize: 13 }}>Une notification 10 minutes avant l'heure prévue. Rien quand bébé fait ses nuits.</T></View>
+          <View style={{ flex: 1 }}><T f="gras" style={{ fontSize: 16 }}>Rappel du prochain repas</T><T style={{ color: C.doux, fontSize: 13 }}>Une notification 10 minutes avant l'heure prévue du biberon ou de la tétée. Rien quand bébé fait ses nuits.</T></View>
           <Switch value={rapBib} onValueChange={basculerRappel} trackColor={{ true: C.violet }} />
         </View>}
       </Carte>

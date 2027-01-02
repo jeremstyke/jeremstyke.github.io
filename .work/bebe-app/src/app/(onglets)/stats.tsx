@@ -53,13 +53,13 @@ export default function Stats() {
       <T f="titre" style={{ fontSize: 28 }}>Les stats de {bebe}</T>
       <ChoixBebe />
       {vide && <Carte><T style={{ color: C.doux }}>Les statistiques apparaîtront dès les premiers biberons, couches et dodos notés.</T></Carte>}
-      {nuits >= 2 && <Carte style={{ backgroundColor: C.violetPale }}><T f="titre" style={{ fontSize: 18, color: C.violet }}>Bravo, nuits complètes depuis {nuits} jours</T><T style={{ color: C.violet, marginTop: 2 }}>Aucun biberon noté entre 22 h et 6 h.</T></Carte>}
+      {nuits >= 2 && <Carte style={{ backgroundColor: C.violetPale }}><T f="titre" style={{ fontSize: 18, color: C.violet }}>Bravo, nuits complètes depuis {nuits} jours</T><T style={{ color: C.violet, marginTop: 2 }}>Aucun repas noté entre 22 h et 6 h.</T></Carte>}
       <View style={{ flexDirection: "row", gap: 10 }}>
         <Compare titre="Lait par jour" cette={moy(sem, (j) => j.ml)} avant={moy(avant, (j) => j.ml)} fmt={(n) => Math.round(n) + " ml"} />
         <Compare titre="Sommeil noté par jour" cette={moy(sem, (j) => j.sommeil)} avant={moy(avant, (j) => j.sommeil)} fmt={(n) => duree(n)} />
       </View>
       <View style={{ flexDirection: "row", gap: 10 }}>
-        <Compare titre="Biberons par jour" cette={moy(sem, (j) => j.bibs)} avant={moy(avant, (j) => j.bibs)} fmt={(n) => String(Math.round(n * 10) / 10).replace(".", ",")} />
+        <Compare titre="Repas par jour" cette={moy(sem, (j) => j.bibs)} avant={moy(avant, (j) => j.bibs)} fmt={(n) => String(Math.round(n * 10) / 10).replace(".", ",")} />
         <Compare titre="Couches par jour" cette={moy(sem, (j) => j.couches)} avant={moy(avant, (j) => j.couches)} fmt={(n) => String(Math.round(n * 10) / 10).replace(".", ",")} />
       </View>
       <Carte><T f="titre" style={{ fontSize: 17 }}>Lait bu (ml)</T><Barres jours={sem} val={(j) => j.ml} couleur="#F07A45" fmt={(n) => String(n)} /></Carte>
