@@ -3,7 +3,7 @@
 import os
 os.environ["APP"] = "6855256110"
 from asc import req
-for ident in ("com.monsuivibebe.app", "com.monsuivibebe.app.ExpoWidgetsTarget"):
+for ident in ("com.monsuivibebe.app.ExpoWidgetsTarget",):
     s, b = req("GET", f"/v1/bundleIds?filter[identifier]={ident}&include=bundleIdCapabilities,profiles&limit=5", quiet=True)
     bid = next((x for x in b.get("data", []) if x["attributes"]["identifier"] == ident), None)
     if not bid: print("ABSENT", ident); continue
