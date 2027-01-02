@@ -47,6 +47,11 @@ export default function Stats() {
   const sem = parJour(ev, 7), avant = parJour(ev, 7, 7);
   const moy = (a: any[], f: (j: any) => number) => { const v = a.filter((j) => j.bibs || j.couches || j.sommeil); return v.length ? v.reduce((s, j) => s + f(j), 0) / v.length : 0; };
   const nuits = nuitsCompletes(ev);
+  // 2 janv. 2027 (Jeremy) : combien bébé a bu aujourd'hui, et la moyenne sur 7 et 30 jours (jours complets, hors aujourd'hui)
+  const auj = parJour(ev, 1)[0];
+  const moyLait = (n: number) => { const v = parJour(ev, n, 1).filter((j) => j.ml > 0); return v.length ? Math.round(v.reduce((a, j) => a + j.ml, 0) / v.length) : 0; };
+  const m7 = moyLait(7), m30 = moyLait(30);
+  const teteesAuj = ev.filter((e) => e.kind === "bib" && e.data?.mode === "sein" && new Date(e.t) >= auj.d).length;
   const vide = !ev.length;
   return (
     <ScrollView style={{ backgroundColor: C.fond }} contentContainerStyle={{ paddingTop: ins.top + 10, paddingHorizontal: 20, paddingBottom: 120, gap: 14 }}>
@@ -54,6 +59,19 @@ export default function Stats() {
       <ChoixBebe />
       {vide && <Carte><T style={{ color: C.doux }}>Les statistiques apparaîtront dès les premiers biberons, couches et dodos notés.</T></Carte>}
       {nuits >= 2 && <Carte style={{ backgroundColor: C.violetPale }}><T f="titre" style={{ fontSize: 18, color: C.violet }}>Bravo, nuits complètes depuis {nuits} jours</T><T style={{ color: C.violet, marginTop: 2 }}>Aucun repas noté entre 22 h et 6 h.</T></Carte>}
+      {!vide && <Carte style={{ backgroundColor: C.peche }}>
+        <T f="titre" style={{ fontSize: 17, color: C.pecheEncre }}>Lait bu</T>
+        <View style={{ flexDirection: "row", marginTop: 10 }}>
+          {([["Aujourd'hui", auj.ml, auj.bibs - teteesAuj > 0 ? (auj.bibs - teteesAuj) + " biberon" + (auj.bibs - teteesAuj > 1 ? "s" : "") : "aucun biberon"], ["Moyenne 7 jours", m7, "par jour"], ["Moyenne 30 jours", m30, "par jour"]] as [string, number, string][]).map(([t, v, sous], i) => (
+            <View key={i} style={{ flex: 1, alignItems: "center", borderLeftWidth: i ? 1 : 0, borderColor: C.pecheEncre + "33" }}>
+              <T style={{ fontSize: 12, color: C.pecheEncre }}>{t}</T>
+              <T f="titre" style={{ fontSize: i ? 22 : 28, color: C.pecheEncre }}>{v ? v + " ml" : "-"}</T>
+              <T style={{ fontSize: 11, color: C.pecheEncre }}>{sous}</T>
+            </View>
+          ))}
+        </View>
+        {teteesAuj > 0 && <T style={{ fontSize: 12, color: C.pecheEncre, marginTop: 10, textAlign: "center" }}>+ {teteesAuj} tétée{teteesAuj > 1 ? "s" : ""} aujourd'hui (non comptées en ml)</T>}
+      </Carte>}
       <View style={{ flexDirection: "row", gap: 10 }}>
         <Compare titre="Lait par jour" cette={moy(sem, (j) => j.ml)} avant={moy(avant, (j) => j.ml)} fmt={(n) => Math.round(n) + " ml"} />
         <Compare titre="Sommeil noté par jour" cette={moy(sem, (j) => j.sommeil)} avant={moy(avant, (j) => j.sommeil)} fmt={(n) => duree(n)} />
