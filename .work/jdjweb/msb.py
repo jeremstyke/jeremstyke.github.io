@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # 1er janv. 2027 : mini-site de l'appli iPhone « Tibou » sur jdjweb.app/monsuivibebe/
 # Pages : accueil, rejoindre (lien d'invitation entre parents), confidentialité, assistance.
-import os, shutil, json, html as H
+import os, re, shutil, json, html as H
 
 P = 'monsuivibebe'
 STORE = 'https://apps.apple.com/app/id6855256110'
@@ -125,6 +125,26 @@ def mini_site(dest):
     shutil.copy(os.path.join(ICI, 'monsuivibebe-src', 'succes.png'), os.path.join(d, 'succes.png'))
     import msb_accueil   # 2 janv. 2027 : vraie page d'accueil, très jolie
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(msb_accueil.accueil(STORE, VIVANT, lot['guides'], MAIL))
+    # 2 janv. 2027 (Jeremy : « des super belles images de partage pour toutes les pages ») : images faites par msb_og.py
+    shutil.copytree(os.path.join(ICI, 'monsuivibebe-src', 'og'), os.path.join(d, 'og'), dirs_exist_ok=True)
+    nog = 0
+    for racine, _, fichiers in os.walk(d):
+        if 'index.html' not in fichiers: continue
+        rel = os.path.relpath(racine, d).replace(os.sep, '/'); rel = '' if rel == '.' else rel + '/'
+        g = rel[len('guides/'):-1] if rel.startswith('guides/') and rel != 'guides/' else ''
+        nom = {'': 'accueil', 'guides/': 'guides', 'rejoindre/': 'invitation', 'succes/': 'succes', 'confidentialite/': 'confidentialite', 'assistance/': 'assistance'}.get(rel, 'guide-' + g if g else '')
+        if not nom or not os.path.exists(os.path.join(d, 'og', nom + '.jpg')): nom = 'guides' if g else 'accueil'
+        f = os.path.join(racine, 'index.html'); t = open(f, encoding='utf-8').read()
+        t = re.sub(r'<meta property="og:image(:width|:height)?" content="[^"]*">', '', t)
+        t = re.sub(r'<meta name="twitter:[a-z]+" content="[^"]*">', '', t)
+        titre = re.search(r'<title>(.*?)</title>', t, re.S); desc = re.search(r'<meta name="description" content="([^"]*)"', t)
+        meta = '<meta property="og:image" content="https://jdjweb.app/%s/og/%s.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">' % (P, nom)
+        if 'property="og:title"' not in t and titre: meta += '<meta property="og:title" content="%s">' % titre.group(1).strip()
+        if 'property="og:description"' not in t and desc: meta += '<meta property="og:description" content="%s">' % desc.group(1)
+        if 'property="og:site_name"' not in t: meta += '<meta property="og:site_name" content="Tibou : suivi bébé">'
+        if 'property="og:type"' not in t: meta += '<meta property="og:type" content="website">'
+        t = t.replace('</head>', meta + '</head>', 1); open(f, 'w', encoding='utf-8').write(t); nog += 1
+    print('images de partage Tibou :', nog, 'pages')
     open(os.path.join(d, 'sitemap.xml'), 'w').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + ''.join('<url><loc>https://jdjweb.app/%s/%s</loc></url>\n' % (P, c) for c, _, _, _, i in pages if i) + '</urlset>\n')
