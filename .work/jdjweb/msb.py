@@ -106,20 +106,14 @@ def mini_site(dest):
     src = os.path.join(ICI, '..', 'bebe-app', 'src', 'lib', 'guides.json')
     lot = json.load(open(src, encoding='utf-8'))
     open(os.path.join(d, 'guides.json'), 'w', encoding='utf-8').write(json.dumps(lot, ensure_ascii=False))
-    for g in lot['guides']:
-        corps = '<p><a href="/monsuivibebe/guides/">Tous les guides</a></p><p style="font-size:44px;margin:0">%s</p><h1>%s</h1><p class="doux">%s</p>' % (g['emoji'], H.escape(g['titre']), H.escape(g['resume']))
-        for b in g['blocs']:
-            if b[0] == 'h': corps += '<h2>%s</h2>' % H.escape(b[1])
-            elif b[0] == 'l': corps += '<div class="carte"><ul>%s</ul></div>' % ''.join('<li>%s</li>' % H.escape(x) for x in b[1:])
-            else: corps += '<p>%s</p>' % H.escape(b[1])
-        corps += '<div class="carte"><b>Suis ton bébé avec l\'appli gratuite Mon suivi bébé</b><br>Biberons, couches, dodos, santé, synchronisés entre les parents.<br><a class="btn" href="%s">Télécharger sur l\'App Store</a></div><p class="doux">Repères généraux, qui ne remplacent pas l\'avis d\'un médecin. En cas d\'urgence, appelle le 15.</p>' % STORE
-        pages.append(('guides/%s/' % g['id'], '%s | Mon suivi bébé' % g['titre'], g['resume'], corps, True))
-    liste = '<h1>Guides pour les parents</h1><p class="doux">Un guide pour chaque mois de bébé, et des conseils pratiques.</p>' + ''.join(
-        '<div class="carte"><a href="/monsuivibebe/guides/%s/">%s %s</a><br><span class="doux">%s</span></div>' % (g['id'], g['emoji'], H.escape(g['titre']), H.escape(g['resume'])) for g in lot['guides'])
-    pages.append(('guides/', 'Guides pour les parents, mois par mois | Mon suivi bébé', 'Un guide pour chaque mois de bébé et des conseils pratiques : sommeil, biberons, fièvre, diversification, vaccins.', liste, True))
-    for chemin, t, desc, corps, idx in pages[4:]:
-        f = os.path.join(d, chemin, 'index.html'); os.makedirs(os.path.dirname(f), exist_ok=True)
-        open(f, 'w', encoding='utf-8').write(page(t, desc, corps, idx, chemin))
+    import msb_guides   # 2 janv. 2027 : pages des guides avec couvertures illustrées
+    shutil.copytree(os.path.join(ICI, 'monsuivibebe-src', 'guides'), os.path.join(d, 'guides', 'img'), dirs_exist_ok=True)
+    for n, g in enumerate(lot['guides']):
+        f = os.path.join(d, 'guides', g['id'], 'index.html'); os.makedirs(os.path.dirname(f), exist_ok=True)
+        open(f, 'w', encoding='utf-8').write(msb_guides.page_guide(g, lot['guides'], n, STORE, VIVANT))
+        pages.append(('guides/%s/' % g['id'], '', '', '', True))
+    open(os.path.join(d, 'guides', 'index.html'), 'w', encoding='utf-8').write(msb_guides.page_liste(lot['guides'], STORE, VIVANT))
+    pages.append(('guides/', '', '', '', True))
     import msb_accueil   # 2 janv. 2027 : vraie page d'accueil, très jolie
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(msb_accueil.accueil(STORE, VIVANT, lot['guides'], MAIL))
     open(os.path.join(d, 'sitemap.xml'), 'w').write(
