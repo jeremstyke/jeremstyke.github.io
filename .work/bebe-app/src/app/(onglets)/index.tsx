@@ -48,17 +48,17 @@ export default function Accueil() {
     Animated.timing(opacite, { toValue: 1, duration: 160, useNativeDriver: true }).start();
     setTimeout(() => setToast((t) => (t && t.ev.id === e.id ? null : t)), 5000);
   }
+  // 2 janv. 2027 (Jeremy) : un appui ouvre toujours la fiche, pour choisir la quantité, l'heure et les détails
   function tape(k: Kind) {
     vibrer();
-    if (k === "bib") {
-      const der = dernier(ev, "bib");
-      if (chrono || allaite || !der?.data?.ml) { router.push({ pathname: "/noter", params: { k } }); return; }
-      const e = ajouter("bib", { ml: der.data.ml, type: der.data.type || "infantile" });
-      montrer("Biberon " + der.data.ml + " ml noté à " + heure(e.t), e);
-    } else if (k === "dodo") {
-      if (dodo) { const avant = dodo; const apres = { ...dodo, data: { ...dodo.data, fin: new Date().toISOString() } }; modifier(apres); montrer("Réveil noté, sieste de " + duree(Date.now() - new Date(dodo.t).getTime()), apres, () => modifier({ ...avant, data: { ...avant.data, fin: undefined } })); }
-      else { const e = ajouter("dodo", {}); montrer("Dodo commencé à " + heure(e.t), e); }
-    } else router.push({ pathname: "/noter", params: { k } });
+    if (k === "dodo" && dodo) { router.push({ pathname: "/noter", params: { id: dodo.id } }); return; }
+    router.push({ pathname: "/noter", params: { k } });
+  }
+  function reveil() {
+    if (!dodo) return;
+    vibrer();
+    const avant = dodo; const apres = { ...dodo, data: { ...dodo.data, fin: new Date().toISOString() } }; modifier(apres);
+    montrer("Réveil noté, sieste de " + duree(Date.now() - new Date(dodo.t).getTime()), apres, () => modifier({ ...avant, data: { ...avant.data, fin: undefined } }));
   }
   function depuis(k: Kind) {
     if (k === "dodo") return dodo ? "dort depuis " + duree(Date.now() - new Date(dodo.t).getTime()) : (() => { const d = dernier(ev, "dodo"); return d?.data?.fin ? "réveillé " + heure(d.data.fin) : "appuie pour commencer"; })();
@@ -108,7 +108,7 @@ export default function Accueil() {
             <View style={{ flex: 1 }}><T style={{ fontSize: 13, color: C.doux }}>Prévisions</T><T f="gras" style={{ fontSize: 15 }}>Note quelques repas, je prévois le suivant.</T></View>
           )}
           {nuits >= 2 && !dodo && <View style={{ backgroundColor: C.violetPale, borderRadius: 16, paddingHorizontal: 12, paddingVertical: 8 }}><T f="gras" style={{ color: C.violet, fontSize: 13, textAlign: "center" }}>Nuits complètes{"\n"}depuis {nuits} jours</T></View>}
-          {dodo && <Pressable accessibilityRole="button" onPress={() => tape("dodo")} style={{ backgroundColor: C.violet, borderRadius: 16, paddingHorizontal: 14, minHeight: 46, justifyContent: "center" }}><T f="gras" style={{ color: C.blanc }}>Il est réveillé</T></Pressable>}
+          {dodo && <Pressable accessibilityRole="button" onPress={reveil} style={{ backgroundColor: C.violet, borderRadius: 16, paddingHorizontal: 14, minHeight: 46, justifyContent: "center" }}><T f="gras" style={{ color: C.blanc }}>Il est réveillé</T></Pressable>}
         </View>
 
         <View style={{ marginTop: 14, flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", rowGap: 10 }}>
@@ -121,7 +121,7 @@ export default function Accueil() {
             </Pressable>
           ); })}
         </View>
-        {!garde && <T style={{ fontSize: 12, color: C.doux, textAlign: "center", marginTop: 8 }}>Un appui : c'est noté. Appui long : quantité et détails.</T>}
+        {!garde && <T style={{ fontSize: 12, color: C.doux, textAlign: "center", marginTop: 8 }}>Touche une case pour noter.</T>}
 
         {relais && (
           <View style={{ marginTop: 14, backgroundColor: C.relais, borderRadius: 22, padding: 12, flexDirection: "row", gap: 10, alignItems: "center" }}>
