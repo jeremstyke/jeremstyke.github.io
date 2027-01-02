@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # 1er janv. 2027 : mini-site de l'appli iPhone « Mon suivi bébé » sur jdjweb.app/monsuivibebe/
 # Pages : accueil, rejoindre (lien d'invitation entre parents), confidentialité, assistance.
-import os, shutil
+import os, shutil, json, html as H
 
 P = 'monsuivibebe'
 STORE = 'https://apps.apple.com/app/id6855256110'
@@ -43,6 +43,7 @@ ACCUEIL = '''<img class="ic" src="/monsuivibebe/icone.png" alt="Icône de l'appl
 <div style="background:var(--lilas)"><b>Jumeaux, frères et sœurs</b><br>Jusqu'à 6 bébés dans la même famille, chacun son suivi.</div>
 <div style="background:var(--miel)"><b>Courbe de poids et stats</b><br>Lait, sommeil, couches sur 7 jours, comparés à la semaine d'avant.</div>
 </div>
+<p><a href="/monsuivibebe/guides/">Lire les guides pour les parents, mois par mois</a></p>
 <h2>Questions</h2>
 <div class="carte"><p><b>Faut-il créer un compte ?</b><br>Non. Un prénom suffit. Pour partager, on envoie un lien d'invitation.</p>
 <p><b>C'est vraiment gratuit ?</b><br>Oui. L'appli est financée par une petite publicité discrète, jamais la nuit ni pendant qu'on note.</p>
@@ -97,6 +98,24 @@ def mini_site(dest):
              ('confidentialite/', 'Confidentialité | Mon suivi bébé', "Politique de confidentialité de l'appli Mon suivi bébé.", CONFID, True),
              ('assistance/', 'Assistance | Mon suivi bébé', "Aide et contact pour l'appli Mon suivi bébé.", ASSIST, True)]
     for chemin, t, desc, corps, idx in pages:
+        f = os.path.join(d, chemin, 'index.html'); os.makedirs(os.path.dirname(f), exist_ok=True)
+        open(f, 'w', encoding='utf-8').write(page(t, desc, corps, idx, chemin))
+    # 2 janv. 2027 : guides de l'appli (mis à jour dans l'appli sans build) + une page web par guide
+    src = os.path.join(ICI, '..', 'bebe-app', 'src', 'lib', 'guides.json')
+    lot = json.load(open(src, encoding='utf-8'))
+    open(os.path.join(d, 'guides.json'), 'w', encoding='utf-8').write(json.dumps(lot, ensure_ascii=False))
+    for g in lot['guides']:
+        corps = '<p><a href="/monsuivibebe/guides/">Tous les guides</a></p><p style="font-size:44px;margin:0">%s</p><h1>%s</h1><p class="doux">%s</p>' % (g['emoji'], H.escape(g['titre']), H.escape(g['resume']))
+        for b in g['blocs']:
+            if b[0] == 'h': corps += '<h2>%s</h2>' % H.escape(b[1])
+            elif b[0] == 'l': corps += '<div class="carte"><ul>%s</ul></div>' % ''.join('<li>%s</li>' % H.escape(x) for x in b[1:])
+            else: corps += '<p>%s</p>' % H.escape(b[1])
+        corps += '<div class="carte"><b>Suis ton bébé avec l\'appli gratuite Mon suivi bébé</b><br>Biberons, couches, dodos, santé, synchronisés entre les parents.<br><a class="btn" href="%s">Télécharger sur l\'App Store</a></div><p class="doux">Repères généraux, qui ne remplacent pas l\'avis d\'un médecin. En cas d\'urgence, appelle le 15.</p>' % STORE
+        pages.append(('guides/%s/' % g['id'], '%s | Mon suivi bébé' % g['titre'], g['resume'], corps, True))
+    liste = '<h1>Guides pour les parents</h1><p class="doux">Un guide pour chaque mois de bébé, et des conseils pratiques.</p>' + ''.join(
+        '<div class="carte"><a href="/monsuivibebe/guides/%s/">%s %s</a><br><span class="doux">%s</span></div>' % (g['id'], g['emoji'], H.escape(g['titre']), H.escape(g['resume'])) for g in lot['guides'])
+    pages.append(('guides/', 'Guides pour les parents, mois par mois | Mon suivi bébé', 'Un guide pour chaque mois de bébé et des conseils pratiques : sommeil, biberons, fièvre, diversification, vaccins.', liste, True))
+    for chemin, t, desc, corps, idx in pages[4:]:
         f = os.path.join(d, chemin, 'index.html'); os.makedirs(os.path.dirname(f), exist_ok=True)
         open(f, 'w', encoding='utf-8').write(page(t, desc, corps, idx, chemin))
     open(os.path.join(d, 'sitemap.xml'), 'w').write(

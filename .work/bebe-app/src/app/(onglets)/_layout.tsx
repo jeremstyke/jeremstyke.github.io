@@ -18,6 +18,7 @@ export default function Onglets() {
       <Tabs.Screen name="index" options={{ title: "Accueil", tabBarIcon: icone("accueil") }} />
       <Tabs.Screen name="stats" options={{ title: "Stats", tabBarIcon: icone("stats"), href: garde ? null : undefined }} />
       <Tabs.Screen name="sante" options={{ title: "Santé", tabBarIcon: icone("sante"), href: garde ? null : undefined }} />
+      <Tabs.Screen name="guides" options={{ title: "Guides", tabBarIcon: icone("guides"), href: garde ? null : undefined }} />
       <Tabs.Screen name="famille" options={{ title: "Famille", tabBarIcon: icone("famille"), href: garde ? null : undefined }} />
     </Tabs>
   );

@@ -1,12 +1,13 @@
 // Santé : médicaments (heure de la dernière prise), poids et taille, vaccins faits.
 import { router } from "expo-router";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Circle, Path } from "react-native-svg";
 import { ChoixBebe, useBebe } from "../../composants/bebes";
 import { IconeGenre } from "../../composants/icones";
-import { Carte, T } from "../../composants/ui";
+import { Bouton, Carte, Puce, T } from "../../composants/ui";
+import { exporterPDF } from "../../lib/export";
 import { heure, ilYa, texte } from "../../lib/calc";
 import { liste, useStore } from "../../lib/store";
 import { C, GENRES, Kind } from "../../lib/theme";
@@ -47,10 +48,20 @@ export default function Sante() {
   const mesures = ev.filter((e) => e.kind === "mesure");
   const poids = mesures.filter((e) => e.data?.kg).map((e) => ({ t: new Date(e.t).getTime(), v: Number(e.data.kg) })).reverse();
   const vaccins = ev.filter((e) => e.kind === "vaccin");
+  const [periode, setPeriode] = useState(30);
+  const [enCours, setEnCours] = useState(false);
+  const pdf = async () => { setEnCours(true); try { await exporterPDF(bb, ev, periode); } catch {} setEnCours(false); };
   return (
     <ScrollView style={{ backgroundColor: C.fond }} contentContainerStyle={{ paddingTop: ins.top + 10, paddingHorizontal: 20, paddingBottom: 120, gap: 14 }}>
       <T f="titre" style={{ fontSize: 28 }}>Santé{bb.nb > 1 ? " de " + bb.prenom : ""}</T>
       <ChoixBebe />
+
+      <Carte style={{ backgroundColor: C.violetPale }}>
+        <T f="titre" style={{ fontSize: 18 }}>PDF pour le médecin</T>
+        <T style={{ color: C.doux, fontSize: 13, marginTop: 2, marginBottom: 10 }}>Poids, vaccins, médicaments, biberons, couches, sommeil et tes notes, sur une page à envoyer ou à montrer au pédiatre.</T>
+        <View style={{ flexDirection: "row", flexWrap: "wrap" }}>{[[7, "7 jours"], [30, "30 jours"], [90, "3 mois"]].map(([n, nom]) => <Puce key={n} titre={String(nom)} actif={periode === n} couleur={C.violet} onPress={() => setPeriode(Number(n))} />)}</View>
+        <Bouton titre={enCours ? "Création du PDF..." : "Créer le PDF"} desactive={enCours} style={{ marginTop: 8 }} onPress={pdf} />
+      </Carte>
 
       <Carte>
         <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}><T f="titre" style={{ fontSize: 18 }}>Médicaments</T><Ajouter k="med" titre="Noter" /></View>

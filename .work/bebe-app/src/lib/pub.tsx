@@ -7,9 +7,10 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { getTrackingPermissionsAsync, requestTrackingPermissionsAsync } from "expo-tracking-transparency";
 import { useEffect, useState } from "react";
-import { AppState, Platform, View } from "react-native";
+import { AppState, Image, Platform, Text, View } from "react-native";
 import { sansPub, useStore } from "./store";
-import mobileAds, { AdEventType, AdsConsent, AdsConsentPrivacyOptionsRequirementStatus, BannerAd, BannerAdSize, InterstitialAd } from "react-native-google-mobile-ads";
+import mobileAds, { AdEventType, AdsConsent, AdsConsentPrivacyOptionsRequirementStatus, BannerAd, BannerAdSize, InterstitialAd, NativeAdView, NativeAsset, NativeAssetType, NativeMediaView, useNativeAd } from "react-native-google-mobile-ads";
+import { C } from "./theme";
 
 export const ADMOB = {
   appId: "ca-app-pub-8638687738606649~4701572302",
@@ -80,4 +81,29 @@ export async function interstitielGuide(): Promise<void> {
     await AsyncStorage.setItem(CLE_INTER, String(Date.now()));
     await new Promise<void>((ok) => { finInter = ok; inter!.show().catch(() => { finInter = null; ok(); }); });
   } catch {}
+}
+
+// Pub native dans la liste des guides (2 janv. 2027) : une carte au style de l'appli, avec la mention « Annonce ».
+// Rien ne s'affiche sans pub prête, sans consentement, ou pendant un mois sans pub gagné par parrainage.
+export function PubNative() {
+  const [ok, setOk] = useState(pret);
+  useStore((e) => e.parrainage);
+  useEffect(() => { abonnes.add(setOk); demarrerPub(); return () => { abonnes.delete(setOk); }; }, []);
+  const { status, nativeAd } = useNativeAd({ adUnitId: ok && !sansPub() ? ADMOB.natif : null });
+  if (status !== "loaded" || !nativeAd || sansPub()) return null;
+  return (
+    <NativeAdView nativeAd={nativeAd} style={{ backgroundColor: C.blanc, borderRadius: 22, padding: 14 }}>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+        {nativeAd.icon ? <NativeAsset assetType={NativeAssetType.ICON}><Image source={{ uri: nativeAd.icon.url }} style={{ width: 40, height: 40, borderRadius: 10 }} /></NativeAsset> : null}
+        <View style={{ flex: 1 }}>
+          <NativeAsset assetType={NativeAssetType.HEADLINE}><Text numberOfLines={1} style={{ fontSize: 15, fontFamily: "Nunito_800ExtraBold", color: C.encre }}>{nativeAd.headline}</Text></NativeAsset>
+          {nativeAd.advertiser ? <NativeAsset assetType={NativeAssetType.ADVERTISER}><Text numberOfLines={1} style={{ fontSize: 12.5, color: C.doux }}>{nativeAd.advertiser}</Text></NativeAsset> : null}
+        </View>
+        <Text style={{ fontSize: 11, fontFamily: "Nunito_800ExtraBold", color: C.doux, borderWidth: 1, borderColor: C.ligne, borderRadius: 6, paddingHorizontal: 6, paddingVertical: 2, overflow: "hidden" }}>Annonce</Text>
+      </View>
+      <NativeMediaView style={{ width: "100%", aspectRatio: 1.91, marginTop: 10, borderRadius: 14, overflow: "hidden" }} resizeMode="cover" />
+      {nativeAd.body ? <NativeAsset assetType={NativeAssetType.BODY}><Text numberOfLines={2} style={{ fontSize: 14, color: C.encre, marginTop: 8, lineHeight: 19 }}>{nativeAd.body}</Text></NativeAsset> : null}
+      {nativeAd.callToAction ? <NativeAsset assetType={NativeAssetType.CALL_TO_ACTION}><Text style={{ marginTop: 10, textAlign: "center", backgroundColor: C.violet, color: C.blanc, fontFamily: "Nunito_800ExtraBold", fontSize: 15, paddingVertical: 11, borderRadius: 14, overflow: "hidden" }}>{nativeAd.callToAction}</Text></NativeAsset> : null}
+    </NativeAdView>
+  );
 }

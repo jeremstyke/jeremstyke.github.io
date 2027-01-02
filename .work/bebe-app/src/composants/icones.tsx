@@ -1,6 +1,6 @@
 // Icônes mignonnes de Mon suivi bébé (dessinées à la main, trait épais et rond).
 import Svg, { Circle, Path, Rect } from "react-native-svg";
-import type { Kind } from "../lib/theme";
+import { C, type Kind } from "../lib/theme";
 
 const trait = { fill: "none", strokeWidth: 2.2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
 
@@ -24,13 +24,14 @@ export function IconeGenre({ k, c, t = 24 }: { k: Kind | "nuit" | "plus" | "reto
 }
 
 // Icônes colorées du menu du bas
-export function IconeOnglet({ nom }: { nom: "accueil" | "stats" | "sante" | "famille" }) {
-  const s = { stroke: "#26244A", strokeWidth: 2, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
+export function IconeOnglet({ nom }: { nom: "accueil" | "stats" | "sante" | "guides" | "famille" }) {
+  const s = { stroke: C.encre, strokeWidth: 2, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
   return (
     <Svg width={28} height={28} viewBox="0 0 28 28">
       {nom === "accueil" && (<><Path {...s} d="M5 13.5 14 6l9 7.5V22a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z" fill="#FFD8C2" /><Path d="M14 20.5c-2.6-1.7-3.8-3-3.8-4.4a1.9 1.9 0 0 1 3.8-.6 1.9 1.9 0 0 1 3.8.6c0 1.4-1.2 2.7-3.8 4.4z" fill="#F07A8C" /></>)}
       {nom === "stats" && (<><Rect {...s} x={5} y={15} width={4.5} height={8} rx={2.2} fill="#CDEFE3" /><Rect {...s} x={11.8} y={11} width={4.5} height={12} rx={2.2} fill="#D9EEFF" /><Rect {...s} x={18.6} y={13} width={4.5} height={10} rx={2.2} fill="#E6E1FF" /><Path d="M14 3.5l1.2 2.4 2.6.4-1.9 1.8.5 2.6L14 9.5l-2.4 1.2.5-2.6-1.9-1.8 2.6-.4z" fill="#FFCF4A" stroke="#26244A" strokeWidth={1.3} strokeLinejoin="round" /></>)}
       {nom === "sante" && (<><Path {...s} d="M14 23.5C7.5 19.4 4.5 16 4.5 12.2A4.8 4.8 0 0 1 14 9.6a4.8 4.8 0 0 1 9.5 2.6c0 3.8-3 7.2-9.5 11.3z" fill="#FFE0EA" /><Path d="M14 12.5v6M11 15.5h6" stroke="#E0567A" strokeWidth={2.4} strokeLinecap="round" /></>)}
+      {nom === "guides" && (<><Path {...s} d="M4.5 7.5c3-1.5 6-1.5 9.5.8v15c-3.5-2.3-6.5-2.3-9.5-.8z" fill="#D9EEFF" /><Path {...s} d="M23.5 7.5c-3-1.5-6-1.5-9.5.8v15c3.5-2.3 6.5-2.3 9.5-.8z" fill="#FFF1C9" /><Path d="M18.5 11.5l.9 1.8 2 .3-1.4 1.4.3 2-1.8-.9-1.8.9.3-2-1.4-1.4 2-.3z" fill="#FFCF4A" stroke={C.encre} strokeWidth={1.1} strokeLinejoin="round" /></>)}
       {nom === "famille" && (<><Circle {...s} cx={10} cy={10} r={4} fill="#FFD8C2" /><Circle {...s} cx={19} cy={11.5} r={3.2} fill="#CDEFE3" /><Path {...s} d="M3.5 22.5c.6-3.8 3.2-6 6.5-6s5.9 2.2 6.5 6z" fill="#FFD8C2" /><Path {...s} d="M15.5 17.2c1-.8 2.2-1.2 3.5-1.2 2.7 0 4.6 1.9 5 5h-7" fill="#CDEFE3" /></>)}
     </Svg>
   );

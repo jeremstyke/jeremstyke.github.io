@@ -29,6 +29,7 @@ export default function Racine() {
         <Stack.Screen name="bienvenue" options={{ headerShown: false }} />
         <Stack.Screen name="rejoindre" options={{ title: "Rejoindre" }} />
         <Stack.Screen name="noter" options={{ presentation: "modal", title: "" }} />
+        <Stack.Screen name="guide" options={{ title: "" }} />
         <Stack.Screen name="confidentialite" options={{ title: "Confidentialité" }} />
       </Stack>
     </View>

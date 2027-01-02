@@ -19,7 +19,7 @@ const DOSE_AIDE: Record<string, string> = { "Paracétamol": "Graduation utilisé
 
 // Heure d'une note (2 janv. 2027, Jeremy) : roue de l'iPhone (jour, heure, minute) + boutons rapides
 function Heure({ t, set, titre = "Heure" }: { t: Date; set: (d: Date) => void; titre?: string }) {
-  const [roue, setRoue] = useState(false);
+  const roue = true; // 2 janv. 2027 (Jeremy) : la roue est toujours affichée, on choisit l'heure directement
   const rapide = (nom: string, min: number) => (
     <Pressable key={nom} accessibilityRole="button" onPress={() => { vibrer(); set(new Date(Date.now() - min * 60000)); }}
       style={{ minHeight: 40, paddingHorizontal: 14, borderRadius: 20, backgroundColor: C.blanc, alignItems: "center", justifyContent: "center", borderWidth: 2, borderColor: C.ligne }}>
@@ -30,18 +30,16 @@ function Heure({ t, set, titre = "Heure" }: { t: Date; set: (d: Date) => void; t
   return (
     <View style={{ marginBottom: 18 }}>
       <T f="gras" style={{ marginBottom: 8 }}>{titre}</T>
-      <Pressable accessibilityRole="button" accessibilityLabel={"Changer l'heure, " + heure(t) + " " + jour} onPress={() => { vibrer(); setRoue(!roue); }}
-        style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", backgroundColor: C.blanc, borderRadius: 18, borderWidth: 2, borderColor: roue ? C.violet : C.ligne, paddingHorizontal: 16, minHeight: 60 }}>
-        <View><T f="titre" style={{ fontSize: 26 }}>{heure(t)}</T><T style={{ color: C.doux, fontSize: 12 }}>{jour}</T></View>
-        <T f="gras" style={{ color: C.violet }}>{roue ? "OK" : "Changer"}</T>
-      </Pressable>
+      <View accessibilityLabel={titre + " : " + heure(t) + ", " + jour} style={{ flexDirection: "row", alignItems: "baseline", gap: 10 }}>
+        <T f="titre" style={{ fontSize: 26 }}>{heure(t)}</T><T style={{ color: C.doux }}>{jour}</T>
+      </View>
       {roue && (Platform.OS === "web" ? (
         <View style={{ flexDirection: "row", gap: 8, marginTop: 10, justifyContent: "center" }}>
           {[-15, -5, 5, 15].map((m) => <Pressable key={m} onPress={() => set(new Date(Math.min(Date.now(), t.getTime() + m * 60000)))} style={{ minWidth: 56, minHeight: 44, borderRadius: 22, backgroundColor: C.blanc, alignItems: "center", justifyContent: "center", borderWidth: 2, borderColor: C.ligne }}><T f="gras">{m > 0 ? "+" + m : m}</T></Pressable>)}
         </View>
       ) : (
-        <DateTimePicker value={t} mode="datetime" display="spinner" locale="fr-FR" maximumDate={new Date()} minuteInterval={1}
-          themeVariant={NUIT_ACTIVE ? "dark" : "light"} textColor={C.encre} onChange={(_: any, d?: Date) => { if (d) set(d); }} style={{ alignSelf: "stretch" }} />
+        <View style={{ backgroundColor: C.blanc, borderRadius: 18, marginTop: 8, overflow: "hidden" }}><DateTimePicker value={t} mode="datetime" display="spinner" locale="fr-FR" maximumDate={new Date()} minuteInterval={1}
+          themeVariant={NUIT_ACTIVE ? "dark" : "light"} textColor={C.encre} onChange={(_: any, d?: Date) => { if (d) set(d); }} style={{ alignSelf: "stretch", height: 180 }} /></View>
       ))}
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 10 }}>
         {rapide("Maintenant", 0)}{rapide("-15 min", 15)}{rapide("-30 min", 30)}{rapide("-1 h", 60)}
@@ -92,6 +90,7 @@ export default function Noter() {
         {k === "couche" && !existant ? (
           <>
             <Heure t={t} set={setT} />
+            <Remarque valeur={data.remarque || ""} set={(v) => set("remarque", v)} k={k} />
             {([["pipi", "💧  Pipi", { pipi: true }], ["selles", "💩  Caca", { selles: true }], ["deux", "💧💩  Les deux", { pipi: true, selles: true }]] as [string, string, any][]).map(([c, nom, v]) => (
               <Bouton key={c} titre={nom} fond={C.menthe} encre={C.mentheEncre} style={{ marginBottom: 12, minHeight: 64 }} onPress={() => enregistrer(v)} />
             ))}
@@ -168,6 +167,7 @@ export default function Noter() {
 
             {k === "note" && <Champ valeur={data.texte || ""} onChange={(s) => set("texte", s)} placeholder="Ex. Il a bien mangé sa purée, un peu grognon après la sieste" multiline style={{ minHeight: 110, textAlignVertical: "top" }} />}
 
+            {k !== "note" && <Remarque valeur={data.remarque || ""} set={(v) => set("remarque", v)} k={k} />}
             <Bouton titre="Enregistrer" style={{ marginTop: 24 }} desactive={(k === "note" && !data.texte?.trim()) || (k === "med" && !data.nom?.trim()) || (k === "vaccin" && !data.nom?.trim()) || (k === "mesure" && !data.kg && !data.cm && !data.pc)} onPress={() => enregistrer()} />
           </>
         )}
@@ -183,5 +183,16 @@ export default function Noter() {
         {existant?.auteur ? <T style={{ textAlign: "center", color: C.doux, fontSize: 13, marginTop: 8 }}>Noté par {existant.auteur === lire().profil?.moi.prenom ? "toi" : existant.auteur}</T> : null}
       </ScrollView>
     </KeyboardAvoidingView>
+  );
+}
+
+// Note libre sur n'importe quel moment (2 janv. 2027, Jeremy) : « un peu mal au ventre »...
+const EXEMPLES: Partial<Record<Kind, string>> = { bib: "Ex. a un peu régurgité, mal au ventre", couche: "Ex. selles très liquides, érythème", dodo: "Ex. réveils fréquents, a pleuré", soin: "Ex. peau sèche sur les joues", med: "Ex. fièvre à 38,5 avant la prise", mesure: "Ex. mesuré chez le pédiatre", vaccin: "Ex. un peu de fièvre le soir" };
+function Remarque({ valeur, set, k }: { valeur: string; set: (v: string) => void; k: Kind }) {
+  return (
+    <View style={{ marginTop: 14, marginBottom: 14 }}>
+      <T f="gras" style={{ marginBottom: 6 }}>Note <T style={{ color: C.doux }}>(facultatif)</T></T>
+      <Champ valeur={valeur} onChange={set} placeholder={EXEMPLES[k] || "Ce que tu veux retenir"} multiline style={{ minHeight: 64, textAlignVertical: "top" }} />
+    </View>
   );
 }

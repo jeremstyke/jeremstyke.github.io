@@ -130,7 +130,7 @@ export default function Accueil() {
             <Pressable key={e.id} onPress={() => router.push({ pathname: "/noter", params: { id: e.id } })} style={{ flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 9, borderTopWidth: i ? 1 : 0, borderTopColor: C.ligne }}>
               <T f="gras" style={{ width: 62, color: C.doux, fontSize: 14 }}>{heure(e.t)}</T>
               <View style={{ width: 32, height: 32, borderRadius: 10, backgroundColor: GENRES[e.kind].fond, alignItems: "center", justifyContent: "center" }}><IconeGenre k={e.kind} c={GENRES[e.kind].encre} t={18} /></View>
-              <T style={{ flex: 1, fontSize: 15 }} numberOfLines={2}>{texte(e)}</T>
+              <View style={{ flex: 1 }}><T style={{ fontSize: 15 }} numberOfLines={2}>{texte(e)}</T>{!!e.data?.remarque && <T style={{ fontSize: 13, color: C.doux }} numberOfLines={2}>« {e.data.remarque} »</T>}</View>
               <T style={{ fontSize: 12, color: C.doux }}>{e.auteur === profil.moi.prenom ? "Toi" : e.auteur}</T>
             </Pressable>
           ))}

@@ -1,0 +1,962 @@
+{
+ "maj": "2027-01-02",
+ "guides": [
+  {
+   "id": "mois-1",
+   "mois": 1,
+   "titre": "Le 1er mois de bébé",
+   "resume": "Découvrir son bébé, trouver un rythme, et prendre soin de toi.",
+   "emoji": "👶",
+   "de": 0,
+   "a": 1,
+   "blocs": [
+    [
+     "p",
+     "Chaque bébé avance à son rythme : ces repères sont des moyennes, pas des examens."
+    ],
+    [
+     "h",
+     "Ce qu'il découvre"
+    ],
+    [
+     "l",
+     "Il voit surtout de près, à 20 à 30 cm : ton visage est son spectacle préféré.",
+     "Il a de nombreux réflexes, comme sursauter ou agripper ton doigt.",
+     "Il dort beaucoup, souvent 16 à 18 heures par jour, en petites périodes."
+    ],
+    [
+     "h",
+     "Repas et sommeil"
+    ],
+    [
+     "l",
+     "Les tétées ou biberons sont fréquents, jour et nuit : c'est normal.",
+     "Il perd un peu de poids les premiers jours puis le reprend vers 10 à 15 jours."
+    ],
+    [
+     "h",
+     "Pour toi ce mois-ci"
+    ],
+    [
+     "l",
+     "Un examen médical est prévu dans les 8 jours, puis chaque mois jusqu'à 6 mois.",
+     "Dors quand il dort et accepte l'aide proposée. Le baby blues est fréquent ; si la tristesse dure, parles-en à un professionnel."
+    ],
+    [
+     "p",
+     "Un doute sur son développement, son alimentation ou son sommeil ? Parles-en à ton médecin ou à la PMI."
+    ]
+   ]
+  },
+  {
+   "id": "mois-2",
+   "mois": 2,
+   "titre": "Le 2e mois de bébé",
+   "resume": "Les premiers vrais sourires et les premiers vaccins.",
+   "emoji": "👶",
+   "de": 1,
+   "a": 2,
+   "blocs": [
+    [
+     "p",
+     "Chaque bébé avance à son rythme : ces repères sont des moyennes, pas des examens."
+    ],
+    [
+     "h",
+     "Ce qu'il découvre"
+    ],
+    [
+     "l",
+     "Il fait ses premiers sourires en réponse aux tiens.",
+     "Il suit un objet ou un visage des yeux.",
+     "Il commence à émettre de petits sons."
+    ],
+    [
+     "h",
+     "Repas et sommeil"
+    ],
+    [
+     "l",
+     "Les pleurs du soir peuvent être à leur maximum vers 6 semaines, puis diminuent.",
+     "Les quantités de lait augmentent doucement, suis sa faim."
+    ],
+    [
+     "h",
+     "Pour toi ce mois-ci"
+    ],
+    [
+     "l",
+     "Vers 2 mois ont lieu les premiers vaccins obligatoires : ton médecin te donne le calendrier.",
+     "Parle-lui, chante, décris ce que tu fais : il adore ta voix."
+    ],
+    [
+     "p",
+     "Un doute sur son développement, son alimentation ou son sommeil ? Parles-en à ton médecin ou à la PMI."
+    ]
+   ]
+  },
+  {
+   "id": "mois-3",
+   "mois": 3,
+   "titre": "Le 3e mois de bébé",
+   "resume": "Il tient mieux sa tête et découvre ses mains.",
+   "emoji": "👶",
+   "de": 2,
+   "a": 3,
+   "blocs": [
+    [
+     "p",
+     "Chaque bébé avance à son rythme : ces repères sont des moyennes, pas des examens."
+    ],
+    [
+     "h",
+     "Ce qu'il découvre"
+    ],
+    [
+     "l",
+     "Il tient mieux sa tête quand tu le portes.",
+     "Il regarde et porte ses mains à la bouche.",
+     "Il gazouille et « répond » quand on lui parle."
+    ],
+    [
+     "h",
+     "Repas et sommeil"
+    ],
+    [
+     "l",
+     "Les nuits s'allongent pour certains bébés, pas pour tous : les deux sont normaux.",
+     "Les coliques s'atténuent souvent vers 3 à 4 mois."
+    ],
+    [
+     "h",
+     "Pour toi ce mois-ci"
+    ],
+    [
+     "l",
+     "Installe-le un peu sur le ventre quand il est éveillé et surveillé : ça muscle son cou et son dos.",
+     "Toujours sur le dos pour dormir."
+    ],
+    [
+     "p",
+     "Un doute sur son développement, son alimentation ou son sommeil ? Parles-en à ton médecin ou à la PMI."
+    ]
+   ]
+  },
+  {
+   "id": "mois-4",
+   "mois": 4,
+   "titre": "Le 4e mois de bébé",
+   "resume": "Il rit aux éclats et attrape les objets.",
+   "emoji": "👶",
+   "de": 3,
+   "a": 4,
+   "blocs": [
+    [
+     "p",
+     "Chaque bébé avance à son rythme : ces repères sont des moyennes, pas des examens."
+    ],
+    [
+     "h",
+     "Ce qu'il découvre"
+    ],
+    [
+     "l",
+     "Il rit aux éclats.",
+     "Il attrape les objets et les secoue.",
+     "Sur le ventre, il se soulève sur les avant-bras."
+    ],
+    [
+     "h",
+     "Repas et sommeil"
+    ],
+    [
+     "l",
+     "La diversification peut commencer entre 4 et 6 mois, pas avant 4 mois : parles-en avec ton médecin.",
+     "Le lait reste son aliment principal."
+    ],
+    [
+     "h",
+     "Pour toi ce mois-ci"
+    ],
+    [
+     "l",
+     "Vers 4 mois, une nouvelle série de vaccins est prévue.",
+     "Attention aux petits objets : tout ce qu'il attrape va à la bouche."
+    ],
+    [
+     "p",
+     "Un doute sur son développement, son alimentation ou son sommeil ? Parles-en à ton médecin ou à la PMI."
+    ]
+   ]
+  },
+  {
+   "id": "mois-5",
+   "mois": 5,
+   "titre": "Le 5e mois de bébé",
+   "resume": "Il se retourne et porte tout à la bouche.",
+   "emoji": "👶",
+   "de": 4,
+   "a": 5,
+   "blocs": [
+    [
+     "p",
+     "Chaque bébé avance à son rythme : ces repères sont des moyennes, pas des examens."
+    ],
+    [
+     "h",
+     "Ce qu'il découvre"
+    ],
+    [
+     "l",
+     "Il peut commencer à se retourner : ne le laisse jamais seul sur une table à langer.",
+     "Il porte tout à la bouche pour découvrir.",
+     "Il reconnaît les voix familières."
+    ],
+    [
+     "h",
+     "Repas et sommeil"
+    ],
+    [
+     "l",
+     "Si la diversification a commencé : une nouveauté à la fois, à la cuillère, en petite quantité.",
+     "Pas de sel ni de sucre ajoutés."
+    ],
+    [
+     "h",
+     "Pour toi ce mois-ci"
+    ],
+    [
+     "l",
+     "Sécurise la maison à sa hauteur : prises, fils, petits objets.",
+     "Le sommeil peut être plus agité quand il apprend de nouvelles choses."
+    ],
+    [
+     "p",
+     "Un doute sur son développement, son alimentation ou son sommeil ? Parles-en à ton médecin ou à la PMI."
+    ]
+   ]
+  },
+  {
+   "id": "mois-6",
+   "mois": 6,
+   "titre": "Le 6e mois de bébé",
+   "resume": "Il tient assis avec un appui et babille.",
+   "emoji": "👶",
+   "de": 5,
+   "a": 6,
+   "blocs": [
+    [
+     "p",
+     "Chaque bébé avance à son rythme : ces repères sont des moyennes, pas des examens."
+    ],
+    [
+     "h",
+     "Ce qu'il découvre"
+    ],
+    [
+     "l",
+     "Il tient assis avec un appui.",
+     "Il babille (« ba-ba », « da-da »).",
+     "Les premières dents peuvent arriver, parfois bien plus tard."
+    ],
+    [
+     "h",
+     "Repas et sommeil"
+    ],
+    [
+     "l",
+     "La diversification est en général bien lancée : légumes, fruits, féculents, puis viande, poisson, œuf bien cuits.",
+     "Les aliments allergènes peuvent être introduits tôt : vois avec ton médecin."
+    ],
+    [
+     "h",
+     "Pour toi ce mois-ci"
+    ],
+    [
+     "l",
+     "Un examen médical est prévu vers 6 mois.",
+     "Lis-lui des imagiers : il aime les images simples et les couleurs vives."
+    ],
+    [
+     "p",
+     "Un doute sur son développement, son alimentation ou son sommeil ? Parles-en à ton médecin ou à la PMI."
+    ]
+   ]
+  },
+  {
+   "id": "mois-7",
+   "mois": 7,
+   "titre": "Le 7e mois de bébé",
+   "resume": "Il tient assis seul et passe les objets d'une main à l'autre.",
+   "emoji": "👶",
+   "de": 6,
+   "a": 7,
+   "blocs": [
+    [
+     "p",
+     "Chaque bébé avance à son rythme : ces repères sont des moyennes, pas des examens."
+    ],
+    [
+     "h",
+     "Ce qu'il découvre"
+    ],
+    [
+     "l",
+     "Il tient assis seul, un moment.",
+     "Il passe un objet d'une main à l'autre.",
+     "Il commence à comprendre son prénom."
+    ],
+    [
+     "h",
+     "Repas et sommeil"
+    ],
+    [
+     "l",
+     "Il peut goûter des textures un peu plus épaisses, écrasées à la fourchette.",
+     "Propose de l'eau pendant les repas."
+    ],
+    [
+     "h",
+     "Pour toi ce mois-ci"
+    ],
+    [
+     "l",
+     "Il peut avoir peur quand tu t'éloignes : c'est une étape normale.",
+     "Les jeux de coucou-caché l'aident à comprendre que tu reviens."
+    ],
+    [
+     "p",
+     "Un doute sur son développement, son alimentation ou son sommeil ? Parles-en à ton médecin ou à la PMI."
+    ]
+   ]
+  },
+  {
+   "id": "mois-8",
+   "mois": 8,
+   "titre": "Le 8e mois de bébé",
+   "resume": "Il commence à se déplacer et peut se méfier des inconnus.",
+   "emoji": "👶",
+   "de": 7,
+   "a": 8,
+   "blocs": [
+    [
+     "p",
+     "Chaque bébé avance à son rythme : ces repères sont des moyennes, pas des examens."
+    ],
+    [
+     "h",
+     "Ce qu'il découvre"
+    ],
+    [
+     "l",
+     "Il commence à ramper ou à se déplacer sur les fesses.",
+     "Il peut se méfier des personnes qu'il ne connaît pas.",
+     "Il tape les objets, les fait tomber, les ramasse."
+    ],
+    [
+     "h",
+     "Repas et sommeil"
+    ],
+    [
+     "l",
+     "Les morceaux très fondants peuvent arriver petit à petit, sous surveillance.",
+     "Reste toujours à côté de lui pendant qu'il mange."
+    ],
+    [
+     "h",
+     "Pour toi ce mois-ci"
+    ],
+    [
+     "l",
+     "Installe des barrières aux escaliers.",
+     "Range les produits ménagers et les médicaments en hauteur."
+    ],
+    [
+     "p",
+     "Un doute sur son développement, son alimentation ou son sommeil ? Parles-en à ton médecin ou à la PMI."
+    ]
+   ]
+  },
+  {
+   "id": "mois-9",
+   "mois": 9,
+   "titre": "Le 9e mois de bébé",
+   "resume": "Quatre pattes, premiers « mama » et la pince des doigts.",
+   "emoji": "👶",
+   "de": 8,
+   "a": 9,
+   "blocs": [
+    [
+     "p",
+     "Chaque bébé avance à son rythme : ces repères sont des moyennes, pas des examens."
+    ],
+    [
+     "h",
+     "Ce qu'il découvre"
+    ],
+    [
+     "l",
+     "Il peut se déplacer à quatre pattes.",
+     "Il attrape les petits objets entre le pouce et l'index.",
+     "Il dit « mama » ou « papa » sans toujours savoir ce que ça veut dire."
+    ],
+    [
+     "h",
+     "Repas et sommeil"
+    ],
+    [
+     "l",
+     "Il peut manger des petits morceaux tendres avec les doigts.",
+     "Pas de miel avant 1 an, pas de lait de vache comme boisson principale."
+    ],
+    [
+     "h",
+     "Pour toi ce mois-ci"
+    ],
+    [
+     "l",
+     "Un examen médical obligatoire est prévu vers 9 mois.",
+     "Parle-lui beaucoup en nommant les objets."
+    ],
+    [
+     "p",
+     "Un doute sur son développement, son alimentation ou son sommeil ? Parles-en à ton médecin ou à la PMI."
+    ]
+   ]
+  },
+  {
+   "id": "mois-10",
+   "mois": 10,
+   "titre": "Le 10e mois de bébé",
+   "resume": "Il se met debout en s'accrochant.",
+   "emoji": "👶",
+   "de": 9,
+   "a": 10,
+   "blocs": [
+    [
+     "p",
+     "Chaque bébé avance à son rythme : ces repères sont des moyennes, pas des examens."
+    ],
+    [
+     "h",
+     "Ce qu'il découvre"
+    ],
+    [
+     "l",
+     "Il se met debout en s'accrochant aux meubles.",
+     "Il fait « au revoir » ou « bravo ».",
+     "Il comprend des mots simples comme « non »."
+    ],
+    [
+     "h",
+     "Repas et sommeil"
+    ],
+    [
+     "l",
+     "Il participe aux repas en famille, avec des aliments adaptés à son âge.",
+     "Évite les aliments ronds et durs qui peuvent l'étouffer (noix entières, raisins entiers)."
+    ],
+    [
+     "h",
+     "Pour toi ce mois-ci"
+    ],
+    [
+     "l",
+     "Fixe les meubles qui pourraient basculer.",
+     "Les réveils la nuit peuvent revenir : rassure-le calmement."
+    ],
+    [
+     "p",
+     "Un doute sur son développement, son alimentation ou son sommeil ? Parles-en à ton médecin ou à la PMI."
+    ]
+   ]
+  },
+  {
+   "id": "mois-11",
+   "mois": 11,
+   "titre": "Le 11e mois de bébé",
+   "resume": "Il marche en se tenant et comprend de plus en plus.",
+   "emoji": "👶",
+   "de": 10,
+   "a": 11,
+   "blocs": [
+    [
+     "p",
+     "Chaque bébé avance à son rythme : ces repères sont des moyennes, pas des examens."
+    ],
+    [
+     "h",
+     "Ce qu'il découvre"
+    ],
+    [
+     "l",
+     "Il marche en se tenant aux meubles ou à tes mains.",
+     "Il montre du doigt ce qu'il veut.",
+     "Il imite les gestes et les sons."
+    ],
+    [
+     "h",
+     "Repas et sommeil"
+    ],
+    [
+     "l",
+     "Il mange de plus en plus comme toi, avec des textures adaptées.",
+     "Garde un rythme de repas régulier."
+    ],
+    [
+     "h",
+     "Pour toi ce mois-ci"
+    ],
+    [
+     "l",
+     "Vers 11 mois, des rappels de vaccins sont prévus : vérifie avec ton médecin.",
+     "Laisse-le marcher pieds nus à la maison : c'est bon pour son équilibre."
+    ],
+    [
+     "p",
+     "Un doute sur son développement, son alimentation ou son sommeil ? Parles-en à ton médecin ou à la PMI."
+    ]
+   ]
+  },
+  {
+   "id": "mois-12",
+   "mois": 12,
+   "titre": "Le 12e mois de bébé",
+   "resume": "Un an ! Premiers pas et premiers mots, à son rythme.",
+   "emoji": "🎂",
+   "de": 11,
+   "a": 12,
+   "blocs": [
+    [
+     "p",
+     "Chaque bébé avance à son rythme : ces repères sont des moyennes, pas des examens."
+    ],
+    [
+     "h",
+     "Ce qu'il découvre"
+    ],
+    [
+     "l",
+     "Il peut faire ses premiers pas : entre 9 et 18 mois, c'est normal.",
+     "Il dit parfois ses premiers mots.",
+     "Il empile deux objets, met et enlève des choses d'une boîte."
+    ],
+    [
+     "h",
+     "Repas et sommeil"
+    ],
+    [
+     "l",
+     "Il peut passer progressivement au lait de croissance sur les conseils de ton médecin.",
+     "Il mange à table avec la famille."
+    ],
+    [
+     "h",
+     "Pour toi ce mois-ci"
+    ],
+    [
+     "l",
+     "Vers 12 mois, de nouveaux vaccins sont prévus, et un examen médical.",
+     "Bravo pour cette première année !"
+    ],
+    [
+     "p",
+     "Un doute sur son développement, son alimentation ou son sommeil ? Parles-en à ton médecin ou à la PMI."
+    ]
+   ]
+  },
+  {
+   "id": "sommeil-en-securite",
+   "titre": "Faire dormir bébé en sécurité",
+   "resume": "Les gestes simples qui protègent bébé pendant son sommeil.",
+   "emoji": "🌙",
+   "de": 0,
+   "a": 24,
+   "blocs": [
+    [
+     "p",
+     "Chaque nuit et chaque sieste, quelques règles simples réduisent fortement le risque de mort inattendue du nourrisson."
+    ],
+    [
+     "h",
+     "Les bons réflexes"
+    ],
+    [
+     "l",
+     "Toujours sur le dos, jamais sur le ventre ni sur le côté.",
+     "Dans son propre lit à barreaux, idéalement dans ta chambre les 6 premiers mois.",
+     "Un matelas ferme, bien ajusté, avec un drap housse.",
+     "Une gigoteuse (turbulette) adaptée à sa taille, à la place de la couette.",
+     "Rien dans le lit : pas d'oreiller, de tour de lit, de couverture ni de peluche.",
+     "Une chambre à 18 à 20 °C, sans tabac."
+    ],
+    [
+     "h",
+     "À éviter"
+    ],
+    [
+     "l",
+     "Dormir avec bébé dans ton lit ou sur un canapé, surtout si tu es très fatigué.",
+     "Le laisser dormir dans un transat, un siège auto ou une poussette hors des trajets."
+    ],
+    [
+     "p",
+     "En cas de doute sur une situation précise, parles-en à ton pédiatre ou à la PMI."
+    ]
+   ]
+  },
+  {
+   "id": "combien-de-biberons",
+   "titre": "Combien de lait et combien de biberons ?",
+   "resume": "Repérer la faim de bébé plutôt que suivre une règle stricte.",
+   "emoji": "🍼",
+   "de": 0,
+   "a": 12,
+   "blocs": [
+    [
+     "p",
+     "Chaque bébé a son rythme. Les quantités indiquées sur la boîte de lait ou dans le carnet de santé sont des repères, pas des objectifs à atteindre à tout prix."
+    ],
+    [
+     "h",
+     "Les signes de faim"
+    ],
+    [
+     "l",
+     "Il tourne la tête et ouvre la bouche, il cherche le sein ou la tétine.",
+     "Il porte ses mains à la bouche, il s'agite.",
+     "Les pleurs arrivent souvent en dernier : mieux vaut proposer avant."
+    ],
+    [
+     "h",
+     "Les signes qu'il n'a plus faim"
+    ],
+    [
+     "l",
+     "Il ralentit, tourne la tête, repousse la tétine ou s'endort.",
+     "Pas besoin de finir le biberon s'il n'en veut plus."
+    ],
+    [
+     "h",
+     "Ce qui rassure"
+    ],
+    [
+     "l",
+     "Des couches mouillées plusieurs fois par jour.",
+     "Une prise de poids régulière, suivie par ton médecin sur la courbe du carnet de santé."
+    ],
+    [
+     "p",
+     "Prépare toujours le biberon avec de l'eau adaptée et la dose indiquée par le fabricant : une mesurette rase pour 30 ml d'eau, sauf avis contraire. Si bébé boit très peu, vomit souvent ou prend mal du poids, consulte."
+    ]
+   ]
+  },
+  {
+   "id": "fievre-quand-consulter",
+   "titre": "Fièvre : quand consulter ?",
+   "resume": "Les situations où il faut appeler le médecin ou le 15 sans attendre.",
+   "emoji": "🌡️",
+   "de": 0,
+   "a": 36,
+   "blocs": [
+    [
+     "p",
+     "On parle de fièvre à partir de 38 °C, mesurée par voie rectale chez le bébé. La fièvre est un signal : ce qui compte surtout, c'est l'âge de bébé et son comportement."
+    ],
+    [
+     "h",
+     "Consulter rapidement si"
+    ],
+    [
+     "l",
+     "Bébé a moins de 3 mois et une température de 38 °C ou plus : appelle ton médecin le jour même, ou le 15 la nuit.",
+     "La fièvre dure plus de 48 heures.",
+     "Il boit beaucoup moins que d'habitude ou mouille peu ses couches."
+    ],
+    [
+     "h",
+     "Appeler le 15 tout de suite si"
+    ],
+    [
+     "l",
+     "Il est très mou, difficile à réveiller, ou pleure de façon inhabituelle et inconsolable.",
+     "Il respire vite ou avec difficulté, ou son teint est gris ou bleuté.",
+     "Des taches rouges ou violettes apparaissent sur la peau et ne s'effacent pas quand on appuie dessus.",
+     "Il fait une convulsion."
+    ],
+    [
+     "h",
+     "En attendant"
+    ],
+    [
+     "l",
+     "Ne le couvre pas trop et propose-lui à boire souvent.",
+     "Pour un médicament, suis la dose au poids indiquée sur la notice ou l'ordonnance, et note chaque prise dans l'appli pour éviter un double dosage."
+    ]
+   ]
+  },
+  {
+   "id": "coliques-pleurs",
+   "titre": "Coliques et pleurs du soir",
+   "resume": "Pourquoi bébé pleure autant en fin de journée, et comment l'apaiser.",
+   "emoji": "🤱",
+   "de": 0,
+   "a": 5,
+   "blocs": [
+    [
+     "p",
+     "Beaucoup de bébés pleurent longtemps en fin de journée, souvent à partir de 2 à 3 semaines, avec un pic vers 6 semaines. Ça s'améliore en général vers 3 à 4 mois."
+    ],
+    [
+     "h",
+     "Ce qui peut aider"
+    ],
+    [
+     "l",
+     "Le porter contre toi, en écharpe ou dans les bras, et le bercer doucement.",
+     "Une ambiance calme, peu de lumière, un bruit régulier.",
+     "Le bain tiède ou un massage doux du ventre dans le sens des aiguilles d'une montre.",
+     "Faire des pauses pendant le biberon pour qu'il fasse son rot."
+    ],
+    [
+     "h",
+     "Si tu n'en peux plus"
+    ],
+    [
+     "p",
+     "C'est normal d'être à bout. Pose bébé sur le dos dans son lit, en sécurité, sors de la pièce quelques minutes et respire, ou passe le relais. Ne secoue jamais un bébé : ça peut provoquer des lésions graves."
+    ],
+    [
+     "h",
+     "Consulter si"
+    ],
+    [
+     "l",
+     "Il a de la fièvre, vomit souvent, a du sang dans les selles ou prend mal du poids.",
+     "Les pleurs te semblent différents de d'habitude."
+    ]
+   ]
+  },
+  {
+   "id": "diversification",
+   "titre": "Commencer la diversification",
+   "resume": "Quand et comment proposer les premiers aliments.",
+   "emoji": "🥕",
+   "de": 3,
+   "a": 12,
+   "blocs": [
+    [
+     "p",
+     "Les recommandations françaises conseillent de commencer la diversification entre 4 et 6 mois, jamais avant 4 mois. Le lait reste l'aliment principal pendant la première année."
+    ],
+    [
+     "h",
+     "Pour bien démarrer"
+    ],
+    [
+     "l",
+     "Une nouveauté à la fois, en petite quantité, à la cuillère.",
+     "Légumes, fruits, féculents, puis viande, poisson et œuf bien cuits.",
+     "Les aliments allergènes (œuf, arachide en poudre fine ou en purée, gluten...) peuvent être proposés dès le début de la diversification : en parler avec ton médecin, surtout en cas d'eczéma ou d'allergie connue."
+    ],
+    [
+     "h",
+     "À éviter avant 1 an"
+    ],
+    [
+     "l",
+     "Le miel.",
+     "Le lait de vache comme boisson principale.",
+     "Le sel et le sucre ajoutés.",
+     "Les aliments crus ou peu cuits à risque : viande, poisson, œuf, lait cru."
+    ],
+    [
+     "p",
+     "Bébé refuse ? C'est normal. Il faut parfois proposer un aliment 8 à 10 fois avant qu'il l'accepte. Note ses réactions dans l'appli, c'est pratique pour en parler au pédiatre."
+    ]
+   ]
+  },
+  {
+   "id": "poids-premiers-jours",
+   "titre": "Le poids de bébé : ce qui est normal",
+   "resume": "La perte de poids des premiers jours et la courbe du carnet de santé.",
+   "emoji": "⚖️",
+   "de": 0,
+   "a": 24,
+   "blocs": [
+    [
+     "p",
+     "Il est normal que bébé perde un peu de poids juste après la naissance, jusqu'à environ 7 à 10 %. Il retrouve en général son poids de naissance vers 10 à 15 jours."
+    ],
+    [
+     "h",
+     "La courbe de croissance"
+    ],
+    [
+     "l",
+     "Le carnet de santé contient les courbes de poids, de taille et de tour de tête.",
+     "Ce qui compte, c'est que bébé suive régulièrement son propre couloir, plus que le chiffre d'un jour.",
+     "Les pesées à la maison varient selon la balance, l'heure et la couche : note-les dans l'appli, ton médecin regardera la tendance."
+    ],
+    [
+     "h",
+     "Consulter si"
+    ],
+    [
+     "l",
+     "Il n'a pas repris son poids de naissance à 2 semaines.",
+     "Sa courbe stagne ou baisse.",
+     "Il boit peu, mouille peu ses couches ou semble très fatigué."
+    ]
+   ]
+  },
+  {
+   "id": "vaccins-bebe",
+   "titre": "Les vaccins de bébé",
+   "resume": "Les vaccins obligatoires en France et comment suivre le calendrier.",
+   "emoji": "💉",
+   "de": 0,
+   "a": 24,
+   "blocs": [
+    [
+     "p",
+     "En France, 11 vaccinations sont obligatoires pour les enfants nés depuis 2018. Elles se font pour la plupart pendant les deux premières années, en plusieurs injections."
+    ],
+    [
+     "h",
+     "Comment s'organiser"
+    ],
+    [
+     "l",
+     "Le calendrier est indiqué dans le carnet de santé, et ton médecin ou la PMI te dira quand revenir.",
+     "Note chaque vaccin dans l'appli, dans l'onglet Santé : toute la famille le voit.",
+     "Garde le carnet de santé à jour, il est demandé en crèche et à l'école."
+    ],
+    [
+     "h",
+     "Après le vaccin"
+    ],
+    [
+     "l",
+     "Une petite fièvre, une rougeur ou un gonflement au point d'injection sont fréquents et passent en un à deux jours.",
+     "Si la fièvre est élevée ou dure, ou si bébé a un comportement inhabituel, appelle ton médecin."
+    ]
+   ]
+  },
+  {
+   "id": "poussees-dentaires",
+   "titre": "Les poussées dentaires",
+   "resume": "Reconnaître une poussée dentaire et soulager bébé.",
+   "emoji": "🦷",
+   "de": 3,
+   "a": 36,
+   "blocs": [
+    [
+     "p",
+     "Les premières dents apparaissent souvent vers 6 mois, parfois plus tôt ou bien plus tard. Une poussée peut rendre bébé grognon, le faire baver et mordiller."
+    ],
+    [
+     "h",
+     "Pour le soulager"
+    ],
+    [
+     "l",
+     "Un anneau de dentition rafraîchi au réfrigérateur, jamais au congélateur.",
+     "Masser doucement la gencive avec un doigt propre."
+    ],
+    [
+     "h",
+     "Les idées reçues"
+    ],
+    [
+     "l",
+     "Les dents ne donnent pas de forte fièvre : au-delà de 38,5 °C, cherche une autre cause avec ton médecin.",
+     "Pas de collier d'ambre ni de collier de dentition : risque d'étouffement et d'étranglement."
+    ],
+    [
+     "p",
+     "Dès la première dent, tu peux la nettoyer avec une brosse à dents souple adaptée à son âge. Demande conseil à ton médecin ou ton pharmacien pour le dentifrice."
+    ]
+   ]
+  },
+  {
+   "id": "bain-de-bebe",
+   "titre": "Le bain de bébé sans stress",
+   "resume": "Préparer le bain et les bons gestes de sécurité.",
+   "emoji": "🛁",
+   "de": 0,
+   "a": 24,
+   "blocs": [
+    [
+     "p",
+     "Le bain n'a pas besoin d'être quotidien les premières semaines : deux à trois fois par semaine suffisent, avec une toilette du visage et du siège les autres jours."
+    ],
+    [
+     "h",
+     "Avant de commencer"
+    ],
+    [
+     "l",
+     "Prépare tout à portée de main : serviette, couche, vêtements.",
+     "Une pièce bien chauffée, autour de 22 °C.",
+     "Une eau à environ 37 °C, vérifiée avec un thermomètre de bain ou le coude."
+    ],
+    [
+     "h",
+     "La règle la plus importante"
+    ],
+    [
+     "p",
+     "Ne laisse jamais bébé seul dans l'eau, même quelques secondes et même dans un siège de bain. S'il faut t'absenter, emporte-le enroulé dans sa serviette."
+    ],
+    [
+     "h",
+     "Les petits plus"
+    ],
+    [
+     "l",
+     "Un savon doux sans parfum.",
+     "Bien sécher les plis.",
+     "Le bain peut devenir un rituel apaisant avant le coucher."
+    ]
+   ]
+  },
+  {
+   "id": "preparer-rendez-vous-pediatre",
+   "titre": "Bien préparer le rendez-vous chez le pédiatre",
+   "resume": "Arriver avec les bonnes infos pour profiter au mieux de la consultation.",
+   "emoji": "🩺",
+   "de": 0,
+   "a": 36,
+   "blocs": [
+    [
+     "p",
+     "Une consultation passe vite. Quelques minutes de préparation t'aident à ne rien oublier."
+    ],
+    [
+     "h",
+     "À emporter"
+    ],
+    [
+     "l",
+     "Le carnet de santé et la carte Vitale.",
+     "La liste des médicaments donnés ces derniers jours.",
+     "Tes questions, notées à l'avance."
+    ],
+    [
+     "h",
+     "Avec l'appli"
+    ],
+    [
+     "l",
+     "Dans l'onglet Santé, touche « PDF pour le médecin » : poids, vaccins, médicaments, résumé des biberons, couches et sommeil, et tes notes, sur une seule page.",
+     "Tu peux l'envoyer par e-mail ou le montrer sur ton téléphone."
+    ],
+    [
+     "p",
+     "Pense aussi à noter au fil des jours ce qui t'interroge (« un peu mal au ventre après le biberon ») : ce sont souvent ces détails qui aident le médecin."
+    ]
+   ]
+  }
+ ]
+}
