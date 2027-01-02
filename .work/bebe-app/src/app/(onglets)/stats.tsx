@@ -5,7 +5,9 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Carte, T } from "../../composants/ui";
 import { duree, jourCourt, nuitsCompletes, parJour } from "../../lib/calc";
 import { BannierePub, interstitiel } from "../../lib/pub";
-import { useFocusEffect } from "expo-router";
+import { router, useFocusEffect } from "expo-router";
+import { Pressable } from "react-native";
+import { useSucces } from "../../composants/succes";
 import { useCallback } from "react";
 import { ChoixBebe, useBebe } from "../../composants/bebes";
 import { liste, useStore } from "../../lib/store";
@@ -53,10 +55,17 @@ export default function Stats() {
   const m7 = moyLait(7), m30 = moyLait(30);
   const teteesAuj = ev.filter((e) => e.kind === "bib" && e.data?.mode === "sein" && new Date(e.t) >= auj.d).length;
   const vide = !ev.length;
+  const succes = useSucces(); const nbOk = succes.filter((x) => x.ok).length;
+  const derniers = succes.filter((x) => x.ok).slice(-4);
   return (
     <ScrollView style={{ backgroundColor: C.fond }} contentContainerStyle={{ paddingTop: ins.top + 10, paddingHorizontal: 20, paddingBottom: 120, gap: 14 }}>
       <T f="titre" style={{ fontSize: 28 }}>Les stats de {bebe}</T>
       <ChoixBebe />
+      <Pressable accessibilityRole="button" onPress={() => router.push("/succes")} style={{ flexDirection: "row", alignItems: "center", backgroundColor: C.violetPale, borderRadius: 20, padding: 14, gap: 10 }}>
+        <T style={{ fontSize: 26, lineHeight: 34 }}>🏅</T>
+        <View style={{ flex: 1 }}><T f="titre" style={{ fontSize: 17, color: C.violet }}>Succès</T><T style={{ fontSize: 13, color: C.violet }}>{nbOk} sur {succes.length} débloqués {derniers.map((x) => x.emoji).join(" ")}</T></View>
+        <T f="gras" style={{ color: C.violet, fontSize: 20 }}>›</T>
+      </Pressable>
       {vide && <Carte><T style={{ color: C.doux }}>Les statistiques apparaîtront dès les premiers biberons, couches et dodos notés.</T></Carte>}
       {nuits >= 2 && <Carte style={{ backgroundColor: C.violetPale }}><T f="titre" style={{ fontSize: 18, color: C.violet }}>Bravo, nuits complètes depuis {nuits} jours</T><T style={{ color: C.violet, marginTop: 2 }}>Aucun repas noté entre 22 h et 6 h.</T></Carte>}
       {!vide && <Carte style={{ backgroundColor: C.peche }}>

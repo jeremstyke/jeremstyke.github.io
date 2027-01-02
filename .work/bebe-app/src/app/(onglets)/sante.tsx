@@ -9,6 +9,7 @@ import { IconeGenre } from "../../composants/icones";
 import { Bouton, Carte, Puce, T, vibrer } from "../../composants/ui";
 import { CALENDRIER, moisDate } from "../../lib/vaccins";
 import { exporterPDF } from "../../lib/export";
+import { BannierePub, PubNative } from "../../lib/pub";
 import { heure, ilYa, texte } from "../../lib/calc";
 import { ajouter, liste, useStore } from "../../lib/store";
 import { C, GENRES, Kind } from "../../lib/theme";
@@ -54,7 +55,8 @@ export default function Sante() {
   const autres = vaccins.filter((v) => !ids.has(v.data?.cal) && !CALENDRIER.some((r) => r.doses.some((d) => d.nom.toLowerCase() === (v.data?.nom || "").trim().toLowerCase())));
   const [periode, setPeriode] = useState(30);
   const [enCours, setEnCours] = useState(false);
-  const pdf = async () => { setEnCours(true); try { await exporterPDF(bb, ev, periode); } catch {} setEnCours(false); };
+  const [pdfFait, setPdfFait] = useState(false);
+  const pdf = async () => { setEnCours(true); try { await exporterPDF(bb, ev, periode); setPdfFait(true); } catch {} setEnCours(false); };
   return (
     <ScrollView style={{ backgroundColor: C.fond }} contentContainerStyle={{ paddingTop: ins.top + 10, paddingHorizontal: 20, paddingBottom: 120, gap: 14 }}>
       <T f="titre" style={{ fontSize: 28 }}>Santé{bb.nb > 1 ? " de " + bb.prenom : ""}</T>
@@ -66,6 +68,7 @@ export default function Sante() {
         <View style={{ flexDirection: "row", flexWrap: "wrap" }}>{[[7, "7 jours"], [30, "30 jours"], [90, "3 mois"]].map(([n, nom]) => <Puce key={n} titre={String(nom)} actif={periode === n} couleur={C.violet} onPress={() => setPeriode(Number(n))} />)}</View>
         <Bouton titre={enCours ? "Création du PDF..." : "Créer le PDF"} desactive={enCours} style={{ marginTop: 8 }} onPress={pdf} />
       </Carte>
+      {pdfFait && <PubNative />}
 
       <Carte>
         <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}><T f="titre" style={{ fontSize: 18 }}>Médicaments</T><Ajouter k="med" titre="Noter" /></View>
@@ -126,6 +129,7 @@ export default function Sante() {
         </>}
       </Carte>
       <T style={{ color: C.doux, fontSize: 12, textAlign: "center" }}>Mon suivi bébé aide à noter, il ne remplace pas l'avis d'un médecin. En cas d'urgence, appelle le 15.</T>
+      <BannierePub />
     </ScrollView>
   );
 }

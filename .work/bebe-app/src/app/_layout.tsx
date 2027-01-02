@@ -9,6 +9,7 @@ import * as Notifications from "expo-notifications";
 import { chargerRappels, replanifierBientot } from "../lib/rappels";
 import { majWidget } from "../lib/widget";
 import { majActivite } from "../lib/activite";
+import { AnnonceSucces } from "../composants/succes";
 import { calculerNuit, charger, useStore } from "../lib/store";
 import { appliquerTheme, C, F } from "../lib/theme";
 
@@ -45,7 +46,9 @@ export default function Racine() {
         <Stack.Screen name="noter" options={{ presentation: "modal", title: "" }} />
         <Stack.Screen name="guide" options={{ title: "" }} />
         <Stack.Screen name="confidentialite" options={{ title: "Confidentialité" }} />
+        <Stack.Screen name="succes" options={{ title: "Succès" }} />
       </Stack>
+      {profil && <AnnonceSucces />}
     </View>
   );
 }
