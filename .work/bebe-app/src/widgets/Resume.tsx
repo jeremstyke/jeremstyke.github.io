@@ -1,9 +1,8 @@
 // Widget d'écran d'accueil (2 janv. 2027, refait le soir : Jeremy « pas très beau » puis « des widgets ultra pratiques »).
-// On note directement depuis l'écran d'accueil, sans ouvrir l'appli : biberon (dernière quantité), pipi, caca, dodo / réveil.
-// Chaque appui met le widget à jour tout de suite et garde l'action dans « file » ; l'appli la lit et l'enregistre à la prochaine ouverture.
+// Chaque bouton ouvre l'appli directement sur la bonne fiche (biberon, couche, dodo ou réveil, photo du jour).
 // Règle d'expo-widgets : le composant marqué 'widget' tourne à part, sans hooks ni valeurs du module.
-import { Button, HStack, Spacer, Text, VStack } from "@expo/ui/swift-ui";
-import { background, buttonStyle, containerBackground, font, foregroundStyle, frame, lineLimit, minimumScaleFactor, padding, shapes, widgetURL } from "@expo/ui/swift-ui/modifiers";
+import { HStack, Link, Spacer, Text, VStack } from "@expo/ui/swift-ui";
+import { background, containerBackground, font, foregroundStyle, frame, lineLimit, minimumScaleFactor, padding, shapes, widgetURL } from "@expo/ui/swift-ui/modifiers";
 import { createWidget, type WidgetEnvironment } from "expo-widgets";
 
 export type ResumeProps = { prenom: string; repasNom: string; repasT: number; dort: boolean; dodoT: number; prochainT: number; prochainNuit: boolean; coucheT: number; ml: number; file: string };
@@ -18,7 +17,6 @@ const Resume = (p: ResumeProps, env: WidgetEnvironment) => {
   const repasEmoji = p.repasNom === "Tétée" ? "🤱" : "🍼";
   const arrondi = (r: number) => shapes.roundedRectangle({ cornerRadius: r, roundedCornerStyle: "continuous" });
   const r = (size: number, weight: "regular" | "semibold" | "bold" | "heavy" = "bold") => font({ size, weight, design: "rounded" });
-  const ajoute = (a: string) => (p.file ? p.file + ";" : "") + a + "@" + Date.now();
 
   // Écran verrouillé : sobre et lisible
   if (fam === "accessoryRectangular") {
@@ -40,18 +38,18 @@ const Resume = (p: ResumeProps, env: WidgetEnvironment) => {
   const encre = nuit ? "#FFFFFF" : "#26244A";
   const doux = nuit ? "#C9C4FF" : "#6E6A92";
 
-  // Bouton d'action rapide (gros, facile à toucher d'une main)
-  const action = (cible: string, texte: string, teinte: string, fondB: string, presse: () => Partial<ResumeProps>) => (
-    <Button target={cible} onPress={presse as any} modifiers={[buttonStyle("plain")]}>
+  // Bouton d'action rapide (2 janv. 2027, Jeremy) : ouvre l'appli directement sur la bonne fiche
+  const action = (page: string, texte: string, teinte: string, fondB: string) => (
+    <Link destination={"monsuivibebe://" + page + (page.includes("?") ? "&" : "?") + "src=widget"}>
       <Text modifiers={[r(13, "heavy"), foregroundStyle(teinte), lineLimit(1), minimumScaleFactor(0.7), frame({ maxWidth: 9999, minHeight: 36 }), background(fondB, arrondi(12))]}>{texte}</Text>
-    </Button>
+    </Link>
   );
-  const bib = action("bib", "🍼 " + ml, nuit ? "#FFFFFF" : "#B4501F", nuit ? "#FFFFFF26" : "#FFE3D3", () => ({ repasT: Date.now(), repasNom: "Biberon", file: ajoute("bib:" + ml) }));
-  const pipi = action("pipi", "💧 Pipi", nuit ? "#FFFFFF" : "#1C7A65", nuit ? "#FFFFFF26" : "#D6F3EA", () => ({ coucheT: Date.now(), file: ajoute("pipi") }));
-  const caca = action("caca", "💩 Caca", nuit ? "#FFFFFF" : "#1C7A65", nuit ? "#FFFFFF26" : "#D6F3EA", () => ({ coucheT: Date.now(), file: ajoute("caca") }));
+  const bib = action("noter?k=bib", repasEmoji + " " + (p.repasNom === "Tétée" ? "Tétée" : "Biberon"), nuit ? "#FFFFFF" : "#B4501F", nuit ? "#FFFFFF26" : "#FFE3D3");
+  const pipi = action("noter?k=couche", "🧷 Couche", nuit ? "#FFFFFF" : "#1C7A65", nuit ? "#FFFFFF26" : "#D6F3EA");
+  const caca = action("souvenir", "📸 Photo", nuit ? "#FFFFFF" : "#8A6A00", nuit ? "#FFFFFF26" : "#FFF1C2");
   const dodo = nuit
-    ? action("reveil", "☀️ Réveil", "#2B2870", "#FFFFFF", () => ({ dort: false, dodoT: 0, file: ajoute("reveil") }))
-    : action("dodo", "😴 Dodo", "#5B4BDB", "#E6E1FF", () => ({ dort: true, dodoT: Date.now(), file: ajoute("dodo") }));
+    ? action("noter?k=reveil", "☀️ Réveil", "#2B2870", "#FFFFFF")
+    : action("noter?k=dodo", "😴 Dodo", "#5B4BDB", "#E6E1FF");
 
   // Info : petit titre + temps écoulé
   const info = (emoji: string, titre: string, t: number, vide: string, minuteur?: boolean) => (

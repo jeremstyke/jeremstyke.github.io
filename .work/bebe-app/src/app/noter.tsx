@@ -7,7 +7,8 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useBebe } from "../composants/bebes";
 import { IconeGenre } from "../composants/icones";
 import { Bouton, Champ, Puce, T, vibrer } from "../composants/ui";
-import { dernier, dernierPoids, heure, ilYa } from "../lib/calc";
+import { dernier, dernierPoids, dodoEnCours, heure, ilYa } from "../lib/calc";
+import { interstitiel } from "../lib/pub";
 import { ajouter, chronoAnnuler, chronoCote, chronoFin, Ev, liste, lire, modifier, supprimer, tempsCote, useStore } from "../lib/store";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import { pas, Roue } from "../composants/roue";
@@ -84,13 +85,16 @@ function ChronoTetee({ dernierCote, onFini }: { dernierCote?: string; onFini: ()
 
 export default function Noter() {
   const ins = useSafeAreaInsets();
-  const q = useLocalSearchParams<{ k?: string; id?: string }>();
+  const q = useLocalSearchParams<{ k?: string; id?: string; src?: string }>();
   const events = useStore((e) => e.events);
   const bebeActif = useStore((e) => e.bebeActif);
   const ev = useMemo(() => liste(events, bebeActif), [events, bebeActif]);
   const bb = useBebe();
-  const existant: Ev | undefined = q.id ? events[q.id] : undefined;
-  const k = (existant?.kind || q.k || "bib") as Kind;
+  // 2 janv. 2027 : depuis le widget, « Réveil » ouvre le dodo en cours ; un plein écran possible (1 par heure au plus, jamais la nuit)
+  const reveil = q.k === "reveil" && !q.id ? dodoEnCours(ev) : null;
+  const existant: Ev | undefined = q.id ? events[q.id] : reveil || undefined;
+  const k = (existant?.kind || (q.k === "reveil" ? "dodo" : q.k) || "bib") as Kind;
+  useEffect(() => { if (q.src === "widget") interstitiel(); }, []);
   const g = GENRES[k];
   const d0 = existant?.data || {};
   const derSoin = dernier(ev, "soin")?.data || { bain: true };
