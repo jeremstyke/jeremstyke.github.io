@@ -5,6 +5,7 @@ import os, shutil, json, html as H
 
 P = 'monsuivibebe'
 STORE = 'https://apps.apple.com/app/id6855256110'
+VIVANT = False   # passer à True quand l'appli est publiée sur l'App Store
 MAIL = 'contact@qrcodegratuit.org'
 ICI = os.path.dirname(os.path.abspath(__file__))
 
@@ -23,7 +24,7 @@ def page(titre, desc, corps, index=True, chemin=''):
     return ('<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>%s</title><meta name="description" content="%s">%s'
             '<link rel="canonical" href="https://jdjweb.app/%s/%s"><link rel="icon" href="/%s/icone.png">'
-            '<meta name="apple-itunes-app" content="app-id=6855256110">%s</head><body><div class="w">%s'
+            '<meta name="apple-itunes-app" content="app-id=6855256110"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">%s</head><body><div class="w">%s'
             '<footer><a href="/%s/">Mon suivi bébé</a> - <a href="/%s/confidentialite/">Confidentialité</a> - '
             '<a href="/%s/assistance/">Assistance</a> - <a href="https://jdjweb.app/">JDJWeb</a></footer></div></body></html>') % (
         titre, desc, '' if index else '<meta name="robots" content="noindex">', P, chemin, P, CSS, corps, P, P, P)
@@ -92,6 +93,7 @@ def mini_site(dest):
     d = os.path.join(dest, P)
     os.makedirs(d, exist_ok=True)
     shutil.copy(os.path.join(ICI, 'monsuivibebe-src', 'icone.png'), os.path.join(d, 'icone.png'))
+    shutil.copytree(os.path.join(ICI, 'monsuivibebe-src', 'captures'), os.path.join(d, 'captures'), dirs_exist_ok=True)
     pages = [('', "Mon suivi bébé : appli gratuite de suivi de bébé sur iPhone",
               "Biberons, couches, dodos, médicaments et poids notés en un geste, synchronisés entre les parents. Gratuit, sans compte.", ACCUEIL, True),
              ('rejoindre/', 'Rejoindre le suivi | Mon suivi bébé', "Invitation à suivre un bébé dans l'appli Mon suivi bébé.", REJOINDRE, False),
@@ -118,6 +120,8 @@ def mini_site(dest):
     for chemin, t, desc, corps, idx in pages[4:]:
         f = os.path.join(d, chemin, 'index.html'); os.makedirs(os.path.dirname(f), exist_ok=True)
         open(f, 'w', encoding='utf-8').write(page(t, desc, corps, idx, chemin))
+    import msb_accueil   # 2 janv. 2027 : vraie page d'accueil, très jolie
+    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(msb_accueil.accueil(STORE, VIVANT, lot['guides'], MAIL))
     open(os.path.join(d, 'sitemap.xml'), 'w').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + ''.join('<url><loc>https://jdjweb.app/%s/%s</loc></url>\n' % (P, c) for c, _, _, _, i in pages if i) + '</urlset>\n')
