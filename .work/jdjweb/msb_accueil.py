@@ -19,8 +19,10 @@ def accueil(store, vivant, guides, mail):
     bouton = ('<a class="store" href="%s">%s<span><small>Télécharger dans</small>l\'App Store</span></a>' % (store, APPLE)) if vivant else \
              ('<span class="store off">%s<span><small>Bientôt dans</small>l\'App Store</span></span>' % APPLE)
     bouton = '<span class="stores">' + bouton + BOUTON_ANDROID + '</span>'
-    mois = [g for g in guides if g.get('mois')][:6]
-    prat = [g for g in guides if not g.get('mois')][:6]
+    mois = [g for g in guides if g.get('mois')]
+    prat = [g for g in guides if not g.get('mois')]
+    # 2 janv. 2027 (Jeremy : « la page d'accueil est trop longue et les guides doivent apparaître ») : page courte, guides en cartes illustrées
+    carte = lambda g: '<a class="gc" href="/monsuivibebe/guides/%s/"><img src="/monsuivibebe/guides/img/%s-p.webp" alt="" width="600" height="315" loading="lazy" decoding="async"><span><b>%s</b>%s</span></a>' % (g['id'], g['id'], H.escape(g['titre']), H.escape(g['resume']))
     lien = lambda g: '<a class="gd" href="/monsuivibebe/guides/%s/"><i>%s</i><span><b>%s</b>%s</span></a>' % (g['id'], g['emoji'], H.escape(g['titre']), H.escape(g['resume']))
     faq = [
         ("C'est vraiment gratuit ?", "Oui, toutes les fonctions sont gratuites. L'appli est financée par une petite publicité discrète, jamais la nuit ni pendant que tu notes. En parrainant une autre famille, tu gagnes même un mois sans pub."),
@@ -61,8 +63,10 @@ h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;font-weight:600;line-height:1.
 .bulle.b1{left:-2%;top:330px}.bulle.b2{right:0;top:20px}.bulle.b3{right:10%;bottom:40px}
 .bande{background:var(--encre);color:#fff;border-radius:32px;padding:42px 40px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin:10px 0 90px}
 .bande b{display:block;font:600 26px Fredoka,sans-serif;margin-bottom:4px}.bande p{margin:0;color:#C9C6E6}
-section{margin:0 0 100px}.titre{max-width:640px;margin-bottom:34px}.titre h2{font-size:clamp(32px,4vw,46px)}.titre p{color:var(--doux);font-size:19px;margin:12px 0 0}
+section{margin:0 0 72px}.titre{max-width:640px;margin-bottom:34px}.titre h2{font-size:clamp(32px,4vw,46px)}.titre p{color:var(--doux);font-size:19px;margin:12px 0 0}
 .tuiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gcov{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.gc{display:flex;flex-direction:column;background:#fff;border-radius:24px;overflow:hidden;text-decoration:none;color:var(--encre);box-shadow:0 6px 20px rgba(38,36,74,.08);transition:transform .15s}.gc:hover{transform:translateY(-3px)}.gc img{width:100%;height:auto;aspect-ratio:600/315;object-fit:cover;display:block;background:var(--vpale)}.gc span{padding:14px 16px 18px;font-size:14.5px;color:var(--doux);line-height:1.4}.gc b{display:block;color:var(--encre);font-size:17px;margin-bottom:4px}.fin2{display:flex;justify-content:center;margin-top:34px}
+@media (max-width:900px){.gcov{grid-template-columns:1fr 1fr}}@media (max-width:560px){.gcov{grid-template-columns:1fr}.gc{flex-direction:row}.gc img{width:120px;aspect-ratio:1;flex:none}.gc span{padding:12px 14px}}
 .tuile{border-radius:28px;padding:24px}.tuile i{font-style:normal;font-size:30px;display:block;margin-bottom:8px}.tuile h3{font-size:22px;margin-bottom:6px}.tuile p{margin:0;font-size:16px}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}.duo.inv>:first-child{order:2}
 .duo .vis{position:relative;height:630px}.duo .vis .tel{left:50%;transform:translateX(-50%) rotate(-2deg)}
@@ -86,7 +90,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--violet);outline-of
 </style></head><body>
 <div class="w">
 <header class="nav"><a class="marque" href="/monsuivibebe/">''' + NUAGE + '''Tibou : suivi bébé</a>
-<nav><a href="#fonctions">Fonctions</a><a href="#nuit">Mode nuit</a><a href="/monsuivibebe/guides/">Guides</a><a href="#questions">Questions</a></nav></header>
+<nav><a href="#fonctions">Fonctions</a><a href="/monsuivibebe/guides/">Guides</a><a href="#questions">Questions</a><a href="https://tibou-app.com/app/">Ouvrir l'appli</a></nav></header>
 
 <main>
 <div class="hero">
@@ -98,71 +102,33 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--violet);outline-of
   </div>
   <div class="scene">
     ''' + tel('accueil', "Écran d'accueil de Tibou : suivi bébé, avec le prochain biberon, boutons Biberon, Couche, Dodo", 'a') + tel('stats', 'Écran des statistiques de la semaine', 'b') + '''
-    <div class="bulle b1">🍼 Biberon noté, 150 ml</div><div class="bulle b2">✨ Il fait ses nuits !</div><div class="bulle b3">👵 Mamie a noté : couche 💧</div>
+    <div class="bulle b1">🍼 Biberon noté, 150 ml</div><div class="bulle b3">👵 Mamie a noté : couche 💧</div>
   </div>
-</div>
-
-<div class="bande">
-  <div><b>1 appui</b><p>Le biberon reprend ta dernière quantité. Un appui long pour les détails.</p></div>
-  <div><b>En direct</b><p>Ce que l'un des parents note, l'autre le voit dans la seconde.</p></div>
-  <div><b>0 €</b><p>Toutes les fonctions gratuites, financées par la pub. Pas d'abonnement, pas de piège.</p></div>
 </div>
 
 <section id="fonctions">
-  <div class="titre"><h2>Tout le quotidien de bébé, au même endroit</h2><p>Des gros boutons pensés pour une main, à 3 h du matin, un biberon dans l'autre.</p></div>
+  <div class="titre"><h2>Tout le quotidien de bébé, au même endroit</h2><p>Des gros boutons pensés pour une main, à 3 h du matin.</p></div>
   <div class="tuiles">
-    <div class="tuile" style="background:var(--peche)"><i>🍼</i><h3>Biberons</h3><p>Quantité, lait infantile ou maternel, et l'heure du prochain biberon prévue selon ses habitudes.</p></div>
-    <div class="tuile" style="background:var(--menthe)"><i>💧</i><h3>Couches</h3><p>Pipi, caca ou les deux, en un geste. Le compte de la journée se fait tout seul.</p></div>
-    <div class="tuile" style="background:var(--vpale)"><i>🌙</i><h3>Dodos</h3><p>Un appui quand il s'endort, un autre au réveil. L'appli repère quand il fait ses nuits.</p></div>
-    <div class="tuile" style="background:var(--ciel)"><i>🛁</i><h3>Soins</h3><p>Bain, nez, crème, ongles, cordon : des cases à cocher, pré-remplies avec ta routine.</p></div>
-    <div class="tuile" style="background:var(--rose)"><i>💊</i><h3>Médicaments</h3><p>La dernière prise visible par toute la famille, pour ne jamais donner deux doses.</p></div>
-    <div class="tuile" style="background:var(--miel)"><i>⚖️</i><h3>Poids et vaccins</h3><p>La courbe de poids en un coup d'œil, et chaque vaccin noté comme dans le carnet.</p></div>
+    <div class="tuile" style="background:var(--peche)"><i>🍼</i><h3>Biberons</h3><p>Quantité, et l'heure du prochain prévue selon ses habitudes.</p></div>
+    <div class="tuile" style="background:var(--menthe)"><i>💧</i><h3>Couches</h3><p>Pipi, caca ou les deux, en un geste.</p></div>
+    <div class="tuile" style="background:var(--vpale)"><i>🌙</i><h3>Dodos</h3><p>L'appli repère quand il fait ses nuits, et passe en mode nuit.</p></div>
+    <div class="tuile" style="background:var(--ciel)"><i>👨‍👩‍👧</i><h3>À deux en direct</h3><p>L'autre parent, la nounou ou mamie voient tout dans la seconde.</p></div>
+    <div class="tuile" style="background:var(--rose)"><i>💊</i><h3>Santé</h3><p>Médicaments, poids, vaccins, et un PDF prêt pour le pédiatre.</p></div>
+    <div class="tuile" style="background:var(--miel)"><i>📸</i><h3>Livre de bébé</h3><p>La photo du jour et ses grandes premières, gardées à vie.</p></div>
   </div>
 </section>
 
-<section class="duo">
-  <div class="vis">''' + tel('famille', "Écran Famille : les parents et la personne qui garde l'enfant") + '''</div>
-  <div>
-    <h2>À deux, et même à trois avec la nounou</h2>
-    <p>Invite l'autre parent avec un simple lien. Pour la nounou ou les grands-parents, il existe une version très simple : l'essentiel à savoir et de gros boutons pour noter.</p>
-    <ul class="liste"><li>Synchronisé en quelques secondes, sans compte ni mot de passe</li><li>« Marie a noté : paracétamol à 16 h 40 » s'affiche sur l'accueil</li><li>Jumeaux ou frères et sœurs : jusqu'à 6 bébés</li><li>Une note libre sur chaque moment : « un peu mal au ventre »</li></ul>
-  </div>
-</section>
-
-<section class="nuitbloc" id="nuit">
-  <div>
-    <h2>La nuit, l'appli se fait toute douce</h2>
-    <p>Dès que tu notes que bébé s'endort, toute l'appli passe en couleurs sombres et chaudes, pour noter un biberon sans te réveiller complètement ni éblouir bébé. À son réveil, elle repasse en mode jour toute seule.</p>
-    <ul class="liste" style="color:#ECE8F4"><li>Automatique quand bébé dort, ou d'un appui sur la lune</li><li>Pas de publicité la nuit</li><li>Les mêmes boutons qu'en journée</li></ul>
-  </div>
-  <div class="vis">''' + tel('nuit', "L'accueil de Tibou : suivi bébé en mode nuit") + '''</div>
-</section>
-
-<section class="duo inv">
-  <div class="vis">''' + tel('sante', "Écran Santé avec l'export PDF pour le médecin") + '''</div>
-  <div>
-    <h2>Un PDF tout prêt pour le pédiatre</h2>
-    <p>Avant la consultation, crée en un appui une page claire avec le poids, les vaccins, les médicaments, le résumé des biberons, couches et sommeil, et tes notes. À envoyer par e-mail ou à montrer sur ton téléphone.</p>
-    <ul class="liste"><li>Sur 7 jours, 30 jours ou 3 mois</li><li>Les stats de la semaine comparées à la précédente</li><li>L'appli ne calcule jamais de dose : elle t'aide à noter, pas à soigner</li></ul>
-  </div>
-</section>
-
-<section class="duo">
-  <div>
-    <h2>Un guide pour chaque mois de bébé</h2>
-    <p>Chaque mois, le guide qui correspond à son âge arrive en premier : ce qu'il découvre, ses repas, son sommeil, les rendez-vous à prévoir. Et des guides pratiques autour, écrits simplement.</p>
-    <div class="gds">''' + ''.join(lien(g) for g in (mois[:2] + prat[:4])) + '''</div>
-    <a class="voir" href="/monsuivibebe/guides/">Voir tous les guides</a>
-  </div>
-  <div class="vis">''' + tel('guides', "Écran des guides : le guide du mois de bébé") + '''</div>
+<section id="guides">
+  <div class="titre"><h2>Les guides des jeunes parents</h2><p>Un guide pour chaque mois de bébé, et des conseils pratiques écrits simplement.</p></div>
+  <div class="gcov">''' + ''.join(carte(g) for g in (mois[:4] + prat[:4])) + '''</div>
+  <a class="voir" href="/monsuivibebe/guides/">Voir tous les guides</a>
 </section>
 
 <section id="questions">
   <div class="titre"><h2>Questions fréquentes</h2></div>
-  ''' + ''.join('<details><summary>%s</summary><p>%s</p></details>' % (H.escape(q), H.escape(r)) for q, r in faq) + '''
+  ''' + ''.join('<details><summary>%s</summary><p>%s</p></details>' % (H.escape(q), H.escape(r)) for q, r in faq[:4]) + '''
+  <div class="fin2">''' + bouton + '''</div>
 </section>
-
-<div class="fin">''' + NUAGE + '''<h2>Prêt à souffler un peu ?</h2><p>Gratuit grâce à la pub, sans compte, et partagé avec toute la famille.</p>''' + bouton + '''</div>
 </main>
 
 <footer><div><a href="/monsuivibebe/guides/">Guides</a><a href="/monsuivibebe/confidentialite/">Confidentialité</a><a href="/monsuivibebe/assistance/">Assistance</a><a href="mailto:''' + mail + '''?subject=Mon%20suivi%20b%C3%A9b%C3%A9">Contact</a></div>
