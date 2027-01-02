@@ -9,7 +9,7 @@ export type Guide = { id: string; titre: string; resume: string; emoji: string; 
 type Lot = { maj: string; guides: Guide[] };
 const URL = "https://jdjweb.app/monsuivibebe/guides.json";
 const CLE = "msb.guides";
-let lot: Lot = LIVRES as Lot;
+let lot: Lot = LIVRES as unknown as Lot;
 let charge = false;
 const abonnes = new Set<() => void>();
 

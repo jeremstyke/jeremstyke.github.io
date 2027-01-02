@@ -1,3 +1,4 @@
+// Pub (2 janv. 2027, Jeremy) : une pub native toutes les 4 cartes environ.
 // Guides : le guide du mois de bébé en premier, puis les autres guides adaptés à son âge (2 janv. 2027, Jeremy).
 import { router } from "expo-router";
 import { Fragment } from "react";
@@ -48,9 +49,9 @@ export default function Guides() {
         </Fragment>
       ))}
       {!!autres.length && <T f="titre" style={{ fontSize: 20, marginTop: 10 }}>Autres guides</T>}
-      {autres.map((g) => <Carte key={g.id} g={g} />)}
+      {autres.map((g, i) => <Fragment key={g.id}><Carte g={g} />{i % 4 === 3 && <PubNative />}</Fragment>)}
       <T f="titre" style={{ fontSize: 20, marginTop: 10 }}>Mois par mois</T>
-      {mensuels.map((g) => <Carte key={g.id} g={g} />)}
+      {mensuels.map((g, i) => <Fragment key={g.id}><Carte g={g} />{i % 4 === 3 && <PubNative />}</Fragment>)}
       <T style={{ color: C.doux, fontSize: 12, textAlign: "center", marginTop: 8 }}>Ces guides donnent des repères généraux et ne remplacent pas l'avis d'un médecin. En cas d'urgence, appelle le 15.</T>
     </ScrollView>
   );
