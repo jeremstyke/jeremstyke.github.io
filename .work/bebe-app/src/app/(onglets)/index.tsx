@@ -149,7 +149,7 @@ export default function Accueil() {
       </ScrollView>
 
       {toast && (
-        <Animated.View style={{ opacity: opacite, position: "absolute", left: 20, right: 20, bottom: garde ? ins.bottom + 20 : 104, backgroundColor: "#2A2846", borderWidth: 1, borderColor: "#3A3760", borderRadius: 18, paddingVertical: 10, paddingHorizontal: 14, flexDirection: "row", alignItems: "center" }}>
+        <Animated.View style={{ opacity: opacite, position: "absolute", left: 20, right: 84, bottom: garde ? ins.bottom + 20 : 104, backgroundColor: "#2A2846", borderWidth: 1, borderColor: "#3A3760", borderRadius: 18, paddingVertical: 10, paddingHorizontal: 14, flexDirection: "row", alignItems: "center" }}>
           <T f="gras" style={{ color: "#FFFFFF", flex: 1 }}>{toast.msg}</T>
           <Pressable onPress={() => { const e = toast.ev; setToast(null); router.push({ pathname: "/noter", params: { id: e.id } }); }} style={{ padding: 8 }}><T f="gras" style={{ color: "#C3BAFF" }}>Modifier</T></Pressable>
           <Pressable onPress={() => { const a = toast.annuler; setToast(null); a(); }} style={{ padding: 8 }}><T f="gras" style={{ color: "#C3BAFF" }}>Annuler</T></Pressable>

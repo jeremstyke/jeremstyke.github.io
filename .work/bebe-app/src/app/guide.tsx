@@ -10,7 +10,7 @@ import { Guide, guideParId, minutes, useGuides } from "../lib/guides";
 import { interstitielGuide, PubNative } from "../lib/pub";
 import { C } from "../lib/theme";
 
-const age = (g: Guide) => g.mois ? "Mois " + g.mois : g.a >= 36 ? "Dès " + g.de + " mois" : "De " + g.de + " à " + g.a + " mois";
+const age = (g: Guide) => g.mois ? "De " + g.de + " à " + g.a + " mois" : g.a >= 36 ? "Dès " + g.de + " mois" : "De " + g.de + " à " + g.a + " mois";
 
 function Intertitre({ txt }: { txt: string }) {
   return (
